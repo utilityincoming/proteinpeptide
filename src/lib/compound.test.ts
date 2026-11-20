@@ -52,6 +52,24 @@ test("semaglutide cites STEP 1 without a placeholder on that claim", () => {
   assert.equal(step.url, "https://pubmed.ncbi.nlm.nih.gov/33567185/");
 });
 
+test("filgrastim is a protein monograph with a UniProt identity line", () => {
+  const filgrastim = getCompound("filgrastim");
+  assert.ok(filgrastim);
+  assert.equal(filgrastim.kind, "protein");
+  assert.equal(filgrastim.molecularClass, "hematopoietic");
+  const identity = filgrastim.claims.find((claim) => claim.id === "gcsf-uniprot");
+  assert.ok(identity);
+  assert.equal(identity.url, "https://www.uniprot.org/uniprotkb/P09919/entry");
+});
+
+test("octreotide is a peptide in the growth hormone family", () => {
+  const octreotide = getCompound("octreotide");
+  assert.ok(octreotide);
+  assert.equal(octreotide.kind, "peptide");
+  assert.equal(octreotide.molecularClass, "growth_hormone_family");
+  assert.equal(isStub(octreotide), false);
+});
+
 test("HGH is a monograph limited to reference and clinical", () => {
   const hgh = getCompound("hgh");
   assert.ok(hgh);

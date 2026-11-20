@@ -120,6 +120,35 @@ export const compounds: Compound[] = [
     ],
   },
   {
+    slug: "octreotide",
+    name: "Octreotide",
+    aliases: ["Sandostatin"],
+    kind: "peptide",
+    molecularClass: "growth_hormone_family",
+    overview:
+      "Octreotide is a synthetic somatostatin analog. It is filed with growth hormone because it suppresses GH release, the opposite action of tesamorelin. Both the identity line and the approval line are still placeholders.",
+    claims: [
+      {
+        id: "octreotide-identity",
+        tier: "reference",
+        text: "Octreotide is an eight-residue synthetic analog of somatostatin, not a fragment of growth hormone.",
+        source:
+          "Placeholder citation — FDA label for Sandostatin (octreotide acetate), drug-substance description. Confirm the sequence wording and URL.",
+        date: "2019-04-01",
+        placeholder: true,
+      },
+      {
+        id: "octreotide-acromegaly",
+        tier: "clinical",
+        text: "Octreotide is approved for the treatment of acromegaly.",
+        source:
+          "Placeholder citation — FDA prescribing information for Sandostatin. Confirm the indication wording, revision date, and URL.",
+        date: "1988-10-21",
+        placeholder: true,
+      },
+    ],
+  },
+  {
     slug: "insulin",
     name: "Insulin",
     aliases: ["human insulin", "INS"],
@@ -199,6 +228,34 @@ export const compounds: Compound[] = [
         source:
           "Placeholder citation — FDA prescribing information for epoetin alfa (Epogen or Procrit). Confirm the indication wording, revision date, and URL.",
         date: "1989-06-01",
+        placeholder: true,
+      },
+    ],
+  },
+  {
+    slug: "filgrastim",
+    name: "Filgrastim",
+    aliases: ["G-CSF", "Neupogen", "CSF3"],
+    kind: "protein",
+    molecularClass: "hematopoietic",
+    overview:
+      "Filgrastim is recombinant G-CSF, filed beside erythropoietin as the neutrophil counterpart. The registry line cites UniProt. The approval line is still a placeholder.",
+    claims: [
+      {
+        id: "gcsf-uniprot",
+        tier: "reference",
+        text: "Granulocyte colony-stimulating factor is the product of CSF3, a secreted cytokine that drives neutrophil production.",
+        source: "UniProtKB P09919 (CSF3). Registry lookup.",
+        date: "2026-11-20",
+        url: "https://www.uniprot.org/uniprotkb/P09919/entry",
+      },
+      {
+        id: "filgrastim-neutropenia",
+        tier: "clinical",
+        text: "Filgrastim is approved to reduce the incidence of infection, as manifested by febrile neutropenia, in patients receiving myelosuppressive chemotherapy.",
+        source:
+          "Placeholder citation — FDA prescribing information for Neupogen (filgrastim). Confirm the indication wording, revision date, and URL.",
+        date: "1991-02-20",
         placeholder: true,
       },
     ],

@@ -75,7 +75,8 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
   growth_hormone_family: {
     id: "growth_hormone_family",
     label: "Growth hormone family",
-    description: "Growth hormone and IGF-1, with the GHRH analog tesamorelin.",
+    description:
+      "Growth hormone and IGF-1. Tesamorelin raises GH release. Octreotide suppresses it.",
   },
   metabolic: {
     id: "metabolic",
@@ -85,7 +86,7 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
   hematopoietic: {
     id: "hematopoietic",
     label: "Hematopoietic",
-    description: "Factors of red-cell production.",
+    description: "Erythropoietin for red cells, and G-CSF for neutrophils.",
   },
   growth_factors: {
     id: "growth_factors",
