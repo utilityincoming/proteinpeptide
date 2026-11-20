@@ -1,0 +1,20 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-sans), "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: var(--font-serif), "Source Serif 4", Georgia, serif;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  font-family: var(--font-serif), Georgia, serif;
+  text-rendering: optimizeLegibility;
+}
+
+:focus-visible {
+  outline: 2px solid #1c1917;
+  outline-offset: 3px;
+}
