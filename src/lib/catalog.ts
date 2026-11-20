@@ -97,25 +97,25 @@ export const compounds: Compound[] = [
     kind: "peptide",
     molecularClass: "growth_hormone_family",
     overview:
-      "Tesamorelin is a synthetic analog of growth-hormone-releasing hormone, filed beside growth hormone rather than as a form of it. The approval line is still a placeholder pending a checked label.",
+      "Tesamorelin is a synthetic analog of growth-hormone-releasing factor, filed beside growth hormone rather than as a form of it. Both lines quote the March 2025 EGRIFTA WR label.",
     claims: [
       {
         id: "tesamorelin-identity",
         tier: "reference",
-        text: "Tesamorelin is a synthetic analog of human GHRH, not the growth hormone protein itself.",
+        text: "Tesamorelin is a synthetic analog of human growth hormone-releasing factor: the 44-residue sequence of human GRF with a hexenoyl moiety on the N-terminal tyrosine. It is not growth hormone.",
         source:
-          "Placeholder citation — FDA label for Egrifta (tesamorelin), description of the drug substance. Confirm the wording and URL.",
-        date: "2019-07-01",
-        placeholder: true,
+          "DailyMed, EGRIFTA WR (tesamorelin), description. Label revised March 2025.",
+        date: "2025-03-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
       },
       {
         id: "tesamorelin-indication",
         tier: "clinical",
-        text: "Tesamorelin is approved to reduce excess abdominal fat in adults with HIV-associated lipodystrophy.",
+        text: "EGRIFTA WR is indicated to reduce excess abdominal fat in HIV-infected adults with lipodystrophy. It is not indicated for weight-loss management.",
         source:
-          "Placeholder citation — FDA prescribing information for Egrifta. Confirm the indication wording, revision date, and URL.",
-        date: "2010-11-01",
-        placeholder: true,
+          "DailyMed, EGRIFTA WR (tesamorelin), indications and limitations of use. Label revised March 2025. Initial U.S. approval 2010.",
+        date: "2025-03-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
       },
     ],
   },
@@ -155,7 +155,7 @@ export const compounds: Compound[] = [
     kind: "protein",
     molecularClass: "metabolic",
     overview:
-      "Human insulin is recorded as the protein product of INS. The clinical line names the recombinant drug class and is still a placeholder pending a checked label.",
+      "Human insulin is recorded as the protein product of INS. The clinical line quotes the June 2023 Humulin R label.",
     claims: [
       {
         id: "insulin-uniprot",
@@ -168,11 +168,11 @@ export const compounds: Compound[] = [
       {
         id: "insulin-humulin",
         tier: "clinical",
-        text: "Recombinant human insulin is approved for the treatment of diabetes mellitus.",
+        text: "Humulin R is indicated to improve glycemic control in adults and children with diabetes mellitus.",
         source:
-          "Placeholder citation — FDA approval of Humulin (recombinant human insulin). Confirm the approval document and URL.",
-        date: "1982-10-28",
-        placeholder: true,
+          "DailyMed, Humulin R (insulin human), indications. Label revised June 2023. Purple Book BLA 018780 lists an original approval date of 28 October 1982.",
+        date: "2023-06-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f",
       },
     ],
   },
@@ -212,7 +212,7 @@ export const compounds: Compound[] = [
     kind: "protein",
     molecularClass: "hematopoietic",
     overview:
-      "Erythropoietin is recorded as the glycoprotein product of EPO. The clinical line for epoetin alfa is still a placeholder.",
+      "Erythropoietin is recorded as the glycoprotein product of EPO. The clinical line quotes the April 2024 Epogen label for chronic kidney disease.",
     claims: [
       {
         id: "epo-uniprot",
@@ -225,11 +225,11 @@ export const compounds: Compound[] = [
       {
         id: "epo-epoetin",
         tier: "clinical",
-        text: "Epoetin alfa, recombinant erythropoietin, is approved for anemia associated with chronic kidney disease.",
+        text: "Epogen is indicated for anemia due to chronic kidney disease, in patients on dialysis and not on dialysis, to decrease the need for red-blood-cell transfusion.",
         source:
-          "Placeholder citation — FDA prescribing information for epoetin alfa (Epogen or Procrit). Confirm the indication wording, revision date, and URL.",
-        date: "1989-06-01",
-        placeholder: true,
+          "FDA label for Epogen (epoetin alfa), section 1.1. Revised April 2024. Initial U.S. approval 1989.",
+        date: "2024-04-01",
+        url: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/103234s5378lbl.pdf",
       },
     ],
   },
