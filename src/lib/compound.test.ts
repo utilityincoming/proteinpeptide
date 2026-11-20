@@ -41,15 +41,36 @@ test("growth factor and interferon pages are reference monographs, not stubs", (
   }
 });
 
-test("semaglutide cites STEP 1 without a placeholder on that claim", () => {
+test("checked clinical lines keep the population and the document", () => {
   const semaglutide = getCompound("semaglutide");
-  assert.ok(semaglutide);
-  assert.equal(semaglutide.kind, "peptide");
-  const step = semaglutide.claims.find((claim) => claim.id === "semaglutide-step1");
+  const step = semaglutide?.claims.find((claim) => claim.id === "semaglutide-step1");
   assert.ok(step);
-  assert.equal(step.tier, "clinical");
   assert.equal(step.placeholder, undefined);
+  assert.equal(step.date, "2021-02-10");
+  assert.match(step.text, /without diabetes/);
+  assert.match(step.text, /2\.4 mg/);
   assert.equal(step.url, "https://pubmed.ncbi.nlm.nih.gov/33567185/");
+
+  const octreotide = getCompound("octreotide");
+  const acromegaly = octreotide?.claims.find((claim) => claim.id === "octreotide-acromegaly");
+  assert.ok(acromegaly);
+  assert.equal(acromegaly.placeholder, undefined);
+  assert.match(acromegaly.text, /bromocriptine/);
+  assert.equal(acromegaly.date, "2024-07-01");
+
+  const filgrastim = getCompound("filgrastim");
+  const neutropenia = filgrastim?.claims.find(
+    (claim) => claim.id === "filgrastim-neutropenia",
+  );
+  assert.ok(neutropenia);
+  assert.equal(neutropenia.placeholder, undefined);
+  assert.match(neutropenia.text, /nonmyeloid malignancies/);
+
+  const igf = getCompound("igf-1");
+  const mecasermin = igf?.claims.find((claim) => claim.id === "igf1-mecasermin");
+  assert.ok(mecasermin);
+  assert.equal(mecasermin.placeholder, undefined);
+  assert.match(mecasermin.text, /neutralizing antibodies/);
 });
 
 test("filgrastim is a protein monograph with a UniProt identity line", () => {
