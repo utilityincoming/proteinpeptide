@@ -6,13 +6,12 @@ import {
 } from "./compound";
 
 /**
- * First-pass catalog.
+ * Catalog.
  *
- * HGH is the only worked monograph, and only at reference and clinical.
- * Its citations are labeled placeholders: the accession and the label family
- * are the records to confirm, not verified quotations.
- * Every other entry is a stub (no cited claims) so the class index has a place
- * to hang the proteins named in the brief.
+ * Protein entries carry registry identity (UniProtKB) so they can be read
+ * beside any peptide under the same claim rule. Clinical lines for approved
+ * biologics stay labeled placeholders until a specific label is checked.
+ * Human growth hormone citations are still placeholders throughout.
  */
 export const compounds: Compound[] = [
   {
@@ -67,32 +66,99 @@ export const compounds: Compound[] = [
     name: "IGF-1",
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
     molecularClass: "growth_hormone_family",
-    overview: "Catalog entry only. No claims are cited yet.",
-    claims: [],
+    overview:
+      "IGF-1 is recorded here as the protein, with mecasermin named as the recombinant form used in an approved product. The clinical line is still a placeholder.",
+    claims: [
+      {
+        id: "igf1-uniprot",
+        tier: "reference",
+        text: "IGF-1 is the product of IGF1, a secreted member of the insulin family. The mature chain is 70 residues.",
+        source: "UniProtKB P05019 (IGF1). Registry lookup.",
+        date: "2026-11-20",
+        url: "https://www.uniprot.org/uniprotkb/P05019/entry",
+      },
+      {
+        id: "igf1-mecasermin",
+        tier: "clinical",
+        text: "Mecasermin, recombinant IGF-1, is approved for growth failure in children with severe primary IGF-1 deficiency.",
+        source:
+          "Placeholder citation — FDA prescribing information for Increlex (mecasermin). Confirm the indication wording, revision date, and URL.",
+        date: "2005-08-30",
+        placeholder: true,
+      },
+    ],
   },
   {
     slug: "insulin",
     name: "Insulin",
-    aliases: ["human insulin"],
+    aliases: ["human insulin", "INS"],
     molecularClass: "metabolic",
-    overview: "Catalog entry only. No claims are cited yet.",
-    claims: [],
+    overview:
+      "Human insulin is recorded as the protein product of INS. The clinical line names the recombinant drug class and is still a placeholder pending a checked label.",
+    claims: [
+      {
+        id: "insulin-uniprot",
+        tier: "reference",
+        text: "Human insulin is the product of INS. The mature hormone is an A chain of 21 residues and a B chain of 30 residues, joined by disulfide bonds.",
+        source: "UniProtKB P01308 (INS). Registry lookup.",
+        date: "2026-11-20",
+        url: "https://www.uniprot.org/uniprotkb/P01308/entry",
+      },
+      {
+        id: "insulin-humulin",
+        tier: "clinical",
+        text: "Recombinant human insulin is approved for the treatment of diabetes mellitus.",
+        source:
+          "Placeholder citation — FDA approval of Humulin (recombinant human insulin). Confirm the approval document and URL.",
+        date: "1982-10-28",
+        placeholder: true,
+      },
+    ],
   },
   {
     slug: "epo",
     name: "Erythropoietin",
     aliases: ["EPO", "epoetin"],
     molecularClass: "hematopoietic",
-    overview: "Catalog entry only. No claims are cited yet.",
-    claims: [],
+    overview:
+      "Erythropoietin is recorded as the glycoprotein product of EPO. The clinical line for epoetin alfa is still a placeholder.",
+    claims: [
+      {
+        id: "epo-uniprot",
+        tier: "reference",
+        text: "Erythropoietin is the product of EPO, a secreted glycoprotein that regulates erythrocyte production.",
+        source: "UniProtKB P01588 (EPO). Registry lookup.",
+        date: "2026-11-20",
+        url: "https://www.uniprot.org/uniprotkb/P01588/entry",
+      },
+      {
+        id: "epo-epoetin",
+        tier: "clinical",
+        text: "Epoetin alfa, recombinant erythropoietin, is approved for anemia associated with chronic kidney disease.",
+        source:
+          "Placeholder citation — FDA prescribing information for epoetin alfa (Epogen or Procrit). Confirm the indication wording, revision date, and URL.",
+        date: "1989-06-01",
+        placeholder: true,
+      },
+    ],
   },
   {
     slug: "egf",
     name: "Epidermal growth factor",
     aliases: ["EGF"],
     molecularClass: "growth_factors",
-    overview: "Catalog entry only. No claims are cited yet.",
-    claims: [],
+    overview:
+      "Epidermal growth factor is recorded from the registry only. No clinical claim is cited on this entry.",
+    claims: [
+      {
+        id: "egf-uniprot",
+        tier: "reference",
+        text: "Epidermal growth factor is the product of EGF, a secreted protein that stimulates cell growth.",
+        source: "UniProtKB P01133 (EGF). Registry lookup.",
+        date: "2026-11-20",
+        url: "https://www.uniprot.org/uniprotkb/P01133/entry",
+      },
+    ],
   },
   {
     slug: "follistatin",
@@ -100,16 +166,35 @@ export const compounds: Compound[] = [
     aliases: ["FST"],
     molecularClass: "growth_factors",
     overview:
-      "Catalog entry only. Placed with growth factors as an activin-binding protein in that superfamily. No claims are cited yet.",
-    claims: [],
+      "Follistatin is filed with growth factors as an activin-binding protein. The entry is registry identity only.",
+    claims: [
+      {
+        id: "fst-uniprot",
+        tier: "reference",
+        text: "Follistatin is the product of FST, a secreted protein that binds activin.",
+        source: "UniProtKB P19883 (FST). Registry lookup.",
+        date: "2026-11-20",
+        url: "https://www.uniprot.org/uniprotkb/P19883/entry",
+      },
+    ],
   },
   {
     slug: "interferon-alfa",
     name: "Interferon alfa",
-    aliases: ["IFN-α", "interferon alpha"],
+    aliases: ["IFN-α", "interferon alpha", "IFNA2"],
     molecularClass: "immunomodulators",
-    overview: "Catalog entry only. No claims are cited yet.",
-    claims: [],
+    overview:
+      "This page records interferon alpha-2, the protein behind the interferon alfa drug names. No clinical claim is cited until a specific label is checked.",
+    claims: [
+      {
+        id: "ifna2-uniprot",
+        tier: "reference",
+        text: "Interferon alpha-2 is the product of IFNA2, a secreted type I interferon.",
+        source: "UniProtKB P01563 (IFNA2). Registry lookup.",
+        date: "2026-11-20",
+        url: "https://www.uniprot.org/uniprotkb/P01563/entry",
+      },
+    ],
   },
 ];
 

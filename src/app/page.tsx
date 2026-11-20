@@ -17,9 +17,11 @@ export default function HomePage() {
         <div className="mt-6 max-w-2xl space-y-4 text-[1.075rem] leading-relaxed text-ink-soft">
           <p>
             Protein Peptide records peptides and the bioactive proteins filed
-            with them: human growth hormone, insulin, IGF-1, erythropoietin,
-            growth factors, interferons, and follistatin. A molecule is not
-            given a rank. Each sentence is.
+            with them on the same page and under the same rule. Human growth
+            hormone, insulin, IGF-1, erythropoietin, epidermal growth factor,
+            follistatin, and interferon alfa each carry registry identity, so
+            a protein is not a thinner kind of entry than a peptide. A molecule
+            is not given a rank. Each sentence is.
           </p>
           <p>
             Every factual claim carries two marks that do not collapse. The

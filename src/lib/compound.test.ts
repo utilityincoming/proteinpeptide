@@ -4,10 +4,40 @@ import { getCompound } from "./catalog";
 import { groupClaimsByTier, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
+  const empty = {
+    slug: "empty",
+    name: "Empty",
+    aliases: [],
+    molecularClass: "metabolic" as const,
+    overview: "No claims.",
+    claims: [],
+  };
+  assert.equal(isStub(empty), true);
+  assert.deepEqual(tiersPresent(empty), []);
+});
+
+test("insulin balances a registry identity with a placeholder clinical line", () => {
   const insulin = getCompound("insulin");
   assert.ok(insulin);
-  assert.equal(isStub(insulin), true);
-  assert.deepEqual(tiersPresent(insulin), []);
+  assert.equal(isStub(insulin), false);
+  assert.deepEqual(tiersPresent(insulin), ["reference", "clinical"]);
+  const registry = insulin.claims.find((claim) => claim.id === "insulin-uniprot");
+  assert.ok(registry);
+  assert.equal(registry.placeholder, undefined);
+  assert.equal(registry.url, "https://www.uniprot.org/uniprotkb/P01308/entry");
+  assert.equal(
+    insulin.claims.find((claim) => claim.tier === "clinical")?.placeholder,
+    true,
+  );
+});
+
+test("growth factor and interferon pages are reference monographs, not stubs", () => {
+  for (const slug of ["egf", "follistatin", "interferon-alfa"]) {
+    const compound = getCompound(slug);
+    assert.ok(compound);
+    assert.equal(isStub(compound), false);
+    assert.deepEqual(tiersPresent(compound), ["reference"]);
+  }
 });
 
 test("HGH is a monograph limited to reference and clinical", () => {
