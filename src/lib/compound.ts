@@ -66,27 +66,28 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
   growth_hormone_family: {
     id: "growth_hormone_family",
     label: "Growth hormone family",
-    description: "Pituitary growth hormone and the IGF axis that carries much of its signal.",
+    description: "Pituitary growth hormone and IGF-1.",
   },
   metabolic: {
     id: "metabolic",
     label: "Metabolic",
-    description: "Peptide hormones that regulate fuel use, beginning with insulin.",
+    description: "Peptide hormones of fuel use.",
   },
   hematopoietic: {
     id: "hematopoietic",
     label: "Hematopoietic",
-    description: "Factors that drive red-cell production, beginning with erythropoietin.",
+    description: "Factors of red-cell production.",
   },
   growth_factors: {
     id: "growth_factors",
     label: "Growth factors",
-    description: "Secreted proteins that direct cell proliferation and differentiation.",
+    description:
+      "Secreted proteins of cell growth. Follistatin is filed here as an activin-binding protein.",
   },
   immunomodulators: {
     id: "immunomodulators",
     label: "Immunomodulators",
-    description: "Cytokines and related proteins that alter immune activity.",
+    description: "Cytokines that change immune activity.",
   },
 };
 

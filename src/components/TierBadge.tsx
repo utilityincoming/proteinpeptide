@@ -1,12 +1,12 @@
 import { TIER_META, type EvidenceTier } from "@/lib/compound";
 
 const tone: Record<EvidenceTier, string> = {
-  reference: "border-teal-800 text-teal-900 bg-teal-50",
-  clinical: "border-teal-800 text-teal-900 bg-teal-50",
-  preclinical: "border-slate-500 text-slate-800 bg-slate-50",
-  third_party: "border-slate-500 text-slate-800 bg-slate-50",
-  vendor_reported: "border-amber-700 text-amber-950 bg-amber-50",
-  community: "border-amber-700 text-amber-950 bg-amber-50",
+  reference: "border-[#1f4d48] text-[#143633] bg-[#e6f0ee]",
+  clinical: "border-[#1f4d48] text-[#143633] bg-[#e6f0ee]",
+  preclinical: "border-[#5c564e] text-[#2c2824] bg-[#f3efe8]",
+  third_party: "border-[#5c564e] text-[#2c2824] bg-[#f3efe8]",
+  vendor_reported: "border-[#8a5a1a] text-[#4a2f0c] bg-[#f8f1e4]",
+  community: "border-[#8a5a1a] text-[#4a2f0c] bg-[#f8f1e4]",
 };
 
 export function TierBadge({ tier }: { tier: EvidenceTier }) {

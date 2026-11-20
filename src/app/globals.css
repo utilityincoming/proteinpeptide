@@ -1,20 +1,39 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-sans), "Source Sans 3", "Segoe UI", sans-serif;
-  --font-serif: var(--font-serif), "Source Serif 4", Georgia, serif;
-}
-
-html {
+:root {
+  --paper: #f4f0e8;
+  --ink: #1c1915;
+  --ink-soft: #3c362f;
+  --muted: #6e655c;
+  --rule: #d4cbbd;
+  --paper-raised: #fbf8f2;
   color-scheme: light;
 }
 
+@theme inline {
+  --font-sans: var(--font-sans), "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+}
+
 body {
+  background: var(--paper);
+  color: var(--ink);
   font-family: var(--font-serif), Georgia, serif;
   text-rendering: optimizeLegibility;
 }
 
 :focus-visible {
-  outline: 2px solid #1c1917;
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
+}
+
+::selection {
+  background: #e4d7bc;
+  color: var(--ink);
 }

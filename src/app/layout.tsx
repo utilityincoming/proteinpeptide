@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s · Protein Peptide",
   },
   description:
-    "Evidence-tiered reference for peptides and the bioactive proteins recorded with them. Every factual claim carries a provenance tier and a cited source.",
+    "A reference that records peptides and the bioactive proteins beside them claim by claim. Each claim carries a provenance tier and the date of its source.",
   metadataBase: new URL("https://proteinpeptide.com"),
 };
 
@@ -32,30 +32,30 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body className="min-h-screen bg-stone-50 text-stone-900 antialiased">
+      <body className="min-h-screen bg-paper text-ink antialiased">
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-stone-950 focus:px-3 focus:py-2 focus:text-sm focus:text-stone-50"
+          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
         >
           Skip to content
         </a>
-        <header className="border-b border-stone-300">
+        <header className="border-b border-rule">
           <div className="mx-auto flex w-full max-w-3xl items-baseline justify-between gap-4 px-5 py-4 sm:px-8">
-            <Link href="/" className="font-serif text-lg text-stone-950">
+            <Link href="/" className="font-serif text-lg tracking-tight text-ink">
               Protein Peptide
             </Link>
-            <p className="font-sans text-xs tracking-wide text-stone-500 uppercase">
-              Claim-level provenance
+            <p className="font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase">
+              proteinpeptide.com
             </p>
           </div>
         </header>
         <main id="content">{children}</main>
-        <footer className="border-t border-stone-300">
-          <div className="mx-auto w-full max-w-3xl px-5 py-6 font-sans text-xs leading-relaxed text-stone-500 sm:px-8">
-            Tiers, strongest provenance first: reference, clinical, preclinical,
-            third party, vendor reported, community. Source date is recorded
-            separately and does not change the tier. This site does not give
-            dosing or medical advice.
+        <footer className="border-t border-rule">
+          <div className="mx-auto w-full max-w-3xl px-5 py-6 font-sans text-xs leading-relaxed text-muted sm:px-8">
+            Provenance runs reference, clinical, preclinical, third party,
+            vendor reported, community. The source date is a separate mark and
+            does not change the tier. This record describes what a source says.
+            It does not set a dose or give medical advice.
           </div>
         </footer>
       </body>
