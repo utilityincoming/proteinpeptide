@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -58,6 +59,7 @@ export default function RootLayout({
             dosing or medical advice.
           </div>
         </footer>
+        <Analytics />
       </body>
     </html>
   );
