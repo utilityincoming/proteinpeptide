@@ -17,7 +17,7 @@ test("a compound with no sourced claims is a stub", () => {
   assert.deepEqual(tiersPresent(empty), []);
 });
 
-test("insulin balances a registry identity with a placeholder clinical line", () => {
+test("insulin balances a registry identity with the Humulin R indication", () => {
   const insulin = getCompound("insulin");
   assert.ok(insulin);
   assert.equal(isStub(insulin), false);
@@ -26,10 +26,11 @@ test("insulin balances a registry identity with a placeholder clinical line", ()
   assert.ok(registry);
   assert.equal(registry.placeholder, undefined);
   assert.equal(registry.url, "https://www.uniprot.org/uniprotkb/P01308/entry");
-  assert.equal(
-    insulin.claims.find((claim) => claim.tier === "clinical")?.placeholder,
-    true,
-  );
+  const humulin = insulin.claims.find((claim) => claim.id === "insulin-humulin");
+  assert.ok(humulin);
+  assert.equal(humulin.placeholder, undefined);
+  assert.equal(humulin.date, "2023-06-01");
+  assert.match(humulin.text, /glycemic control/);
 });
 
 test("growth factor and interferon pages are reference monographs, not stubs", () => {
@@ -71,6 +72,18 @@ test("checked clinical lines keep the population and the document", () => {
   assert.ok(mecasermin);
   assert.equal(mecasermin.placeholder, undefined);
   assert.match(mecasermin.text, /neutralizing antibodies/);
+
+  const tesamorelin = getCompound("tesamorelin");
+  const egrifta = tesamorelin?.claims.find((claim) => claim.id === "tesamorelin-indication");
+  assert.ok(egrifta);
+  assert.equal(egrifta.placeholder, undefined);
+  assert.match(egrifta.text, /not indicated for weight-loss management/);
+
+  const epo = getCompound("epo");
+  const epogen = epo?.claims.find((claim) => claim.id === "epo-epoetin");
+  assert.ok(epogen);
+  assert.equal(epogen.placeholder, undefined);
+  assert.match(epogen.text, /on dialysis and not on dialysis/);
 });
 
 test("filgrastim is a protein monograph with a UniProt identity line", () => {
