@@ -8,6 +8,7 @@ test("a compound with no sourced claims is a stub", () => {
     slug: "empty",
     name: "Empty",
     aliases: [],
+    kind: "protein" as const,
     molecularClass: "metabolic" as const,
     overview: "No claims.",
     claims: [],
@@ -38,6 +39,17 @@ test("growth factor and interferon pages are reference monographs, not stubs", (
     assert.equal(isStub(compound), false);
     assert.deepEqual(tiersPresent(compound), ["reference"]);
   }
+});
+
+test("semaglutide cites STEP 1 without a placeholder on that claim", () => {
+  const semaglutide = getCompound("semaglutide");
+  assert.ok(semaglutide);
+  assert.equal(semaglutide.kind, "peptide");
+  const step = semaglutide.claims.find((claim) => claim.id === "semaglutide-step1");
+  assert.ok(step);
+  assert.equal(step.tier, "clinical");
+  assert.equal(step.placeholder, undefined);
+  assert.equal(step.url, "https://pubmed.ncbi.nlm.nih.gov/33567185/");
 });
 
 test("HGH is a monograph limited to reference and clinical", () => {

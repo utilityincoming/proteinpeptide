@@ -18,6 +18,7 @@ export const compounds: Compound[] = [
     slug: "hgh",
     name: "Human growth hormone",
     aliases: ["HGH", "somatotropin", "somatropin", "GH1"],
+    kind: "protein",
     molecularClass: "growth_hormone_family",
     overview:
       "Recombinant and pituitary human growth hormone are treated here as one compound page. Somatropin is the recombinant form used in approved products. The claims below are limited to reference identity and clinical use; each citation is still a placeholder pending a checked quotation.",
@@ -65,6 +66,7 @@ export const compounds: Compound[] = [
     slug: "igf-1",
     name: "IGF-1",
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
+    kind: "protein",
     molecularClass: "growth_hormone_family",
     overview:
       "IGF-1 is recorded here as the protein, with mecasermin named as the recombinant form used in an approved product. The clinical line is still a placeholder.",
@@ -89,9 +91,39 @@ export const compounds: Compound[] = [
     ],
   },
   {
+    slug: "tesamorelin",
+    name: "Tesamorelin",
+    aliases: ["Egrifta"],
+    kind: "peptide",
+    molecularClass: "growth_hormone_family",
+    overview:
+      "Tesamorelin is a synthetic analog of growth-hormone-releasing hormone, filed beside growth hormone rather than as a form of it. The approval line is still a placeholder pending a checked label.",
+    claims: [
+      {
+        id: "tesamorelin-identity",
+        tier: "reference",
+        text: "Tesamorelin is a synthetic analog of human GHRH, not the growth hormone protein itself.",
+        source:
+          "Placeholder citation — FDA label for Egrifta (tesamorelin), description of the drug substance. Confirm the wording and URL.",
+        date: "2019-07-01",
+        placeholder: true,
+      },
+      {
+        id: "tesamorelin-indication",
+        tier: "clinical",
+        text: "Tesamorelin is approved to reduce excess abdominal fat in adults with HIV-associated lipodystrophy.",
+        source:
+          "Placeholder citation — FDA prescribing information for Egrifta. Confirm the indication wording, revision date, and URL.",
+        date: "2010-11-01",
+        placeholder: true,
+      },
+    ],
+  },
+  {
     slug: "insulin",
     name: "Insulin",
     aliases: ["human insulin", "INS"],
+    kind: "protein",
     molecularClass: "metabolic",
     overview:
       "Human insulin is recorded as the protein product of INS. The clinical line names the recombinant drug class and is still a placeholder pending a checked label.",
@@ -116,9 +148,38 @@ export const compounds: Compound[] = [
     ],
   },
   {
+    slug: "semaglutide",
+    name: "Semaglutide",
+    aliases: ["Ozempic", "Wegovy"],
+    kind: "peptide",
+    molecularClass: "metabolic",
+    overview:
+      "Semaglutide is a modified GLP-1 analog, filed beside insulin as a metabolic peptide. The weight-loss figure is cited to the STEP 1 trial. The chemical description is still a placeholder.",
+    claims: [
+      {
+        id: "semaglutide-identity",
+        tier: "reference",
+        text: "Semaglutide is a long-acting analog of human GLP-1, modified so that it is not the native peptide.",
+        source:
+          "Placeholder citation — FDA prescribing information for semaglutide, drug-substance description. Confirm the wording and URL.",
+        date: "2021-06-04",
+        placeholder: true,
+      },
+      {
+        id: "semaglutide-step1",
+        tier: "clinical",
+        text: "In adults with obesity, once-weekly semaglutide produced a mean body-weight change of about −14.9% at 68 weeks, compared with about −2.4% on placebo (STEP 1).",
+        source: "Wilding et al., 2021, New England Journal of Medicine. STEP 1.",
+        date: "2021-03-18",
+        url: "https://pubmed.ncbi.nlm.nih.gov/33567185/",
+      },
+    ],
+  },
+  {
     slug: "epo",
     name: "Erythropoietin",
     aliases: ["EPO", "epoetin"],
+    kind: "protein",
     molecularClass: "hematopoietic",
     overview:
       "Erythropoietin is recorded as the glycoprotein product of EPO. The clinical line for epoetin alfa is still a placeholder.",
@@ -146,6 +207,7 @@ export const compounds: Compound[] = [
     slug: "egf",
     name: "Epidermal growth factor",
     aliases: ["EGF"],
+    kind: "protein",
     molecularClass: "growth_factors",
     overview:
       "Epidermal growth factor is recorded from the registry only. No clinical claim is cited on this entry.",
@@ -164,6 +226,7 @@ export const compounds: Compound[] = [
     slug: "follistatin",
     name: "Follistatin",
     aliases: ["FST"],
+    kind: "protein",
     molecularClass: "growth_factors",
     overview:
       "Follistatin is filed with growth factors as an activin-binding protein. The entry is registry identity only.",
@@ -182,6 +245,7 @@ export const compounds: Compound[] = [
     slug: "interferon-alfa",
     name: "Interferon alfa",
     aliases: ["IFN-α", "interferon alpha", "IFNA2"],
+    kind: "protein",
     molecularClass: "immunomodulators",
     overview:
       "This page records interferon alpha-2, the protein behind the interferon alfa drug names. No clinical claim is cited until a specific label is checked.",

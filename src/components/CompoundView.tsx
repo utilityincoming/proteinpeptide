@@ -1,6 +1,7 @@
 import { TierBadge } from "@/components/TierBadge";
 import {
   CLASS_META,
+  SUBSTANCE_KIND_LABEL,
   TIER_META,
   citedClaims,
   groupClaimsByTier,
@@ -28,7 +29,7 @@ export function CompoundView({ compound }: { compound: Compound }) {
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-        {classLabel}
+        {SUBSTANCE_KIND_LABEL[compound.kind]} · {classLabel}
       </p>
       <h1 className="mt-2 font-serif text-4xl leading-tight text-ink">
         {compound.name}

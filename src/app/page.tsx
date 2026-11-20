@@ -1,6 +1,11 @@
 import Link from "next/link";
 import { catalogByClass, compoundStatus } from "@/lib/catalog";
-import { EVIDENCE_TIERS, TIER_META, tiersPresent } from "@/lib/compound";
+import {
+  EVIDENCE_TIERS,
+  SUBSTANCE_KIND_LABEL,
+  TIER_META,
+  tiersPresent,
+} from "@/lib/compound";
 
 export default function HomePage() {
   const sections = catalogByClass();
@@ -17,11 +22,10 @@ export default function HomePage() {
         <div className="mt-6 max-w-2xl space-y-4 text-[1.075rem] leading-relaxed text-ink-soft">
           <p>
             Protein Peptide records peptides and the bioactive proteins filed
-            with them on the same page and under the same rule. Human growth
-            hormone, insulin, IGF-1, erythropoietin, epidermal growth factor,
-            follistatin, and interferon alfa each carry registry identity, so
-            a protein is not a thinner kind of entry than a peptide. A molecule
-            is not given a rank. Each sentence is.
+            with them under the same rule. The proteins carry registry
+            identity. The peptides filed beside them, tesamorelin and
+            semaglutide, are approved analogs, not shorter versions of those
+            proteins. A molecule is not given a rank. Each sentence is.
           </p>
           <p>
             Every factual claim carries two marks that do not collapse. The
@@ -99,6 +103,8 @@ export default function HomePage() {
                         )}
                       </span>
                       <span className="shrink-0 font-sans text-xs tracking-[0.12em] text-ink-soft uppercase">
+                        {SUBSTANCE_KIND_LABEL[compound.kind]}
+                        {" · "}
                         {status === "stub"
                           ? "Stub"
                           : tiers.map((tier) => TIER_META[tier].label).join(" · ")}

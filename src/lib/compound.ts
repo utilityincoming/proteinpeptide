@@ -30,6 +30,14 @@ export const MOLECULAR_CLASSES = [
 
 export type MolecularClass = (typeof MOLECULAR_CLASSES)[number];
 
+/** Protein and peptide entries use the same claim rule. The kind is identity, not rank. */
+export type SubstanceKind = "protein" | "peptide";
+
+export const SUBSTANCE_KIND_LABEL: Record<SubstanceKind, string> = {
+  protein: "Protein",
+  peptide: "Peptide",
+};
+
 export type Claim = {
   id: string;
   text: string;
@@ -50,6 +58,7 @@ export type Compound = {
   slug: string;
   name: string;
   aliases: string[];
+  kind: SubstanceKind;
   molecularClass: MolecularClass;
   /** Editorial overview. On a stub this must not assert unsourced biology. */
   overview: string;
@@ -66,12 +75,12 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
   growth_hormone_family: {
     id: "growth_hormone_family",
     label: "Growth hormone family",
-    description: "Pituitary growth hormone and IGF-1.",
+    description: "Growth hormone and IGF-1, with the GHRH analog tesamorelin.",
   },
   metabolic: {
     id: "metabolic",
     label: "Metabolic",
-    description: "Peptide hormones of fuel use.",
+    description: "Insulin, and the GLP-1 analog semaglutide.",
   },
   hematopoietic: {
     id: "hematopoietic",
