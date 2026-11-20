@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
+import { Mark } from "@/components/Mark";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -24,6 +25,13 @@ export const metadata: Metadata = {
   description:
     "A reference that records peptides and the bioactive proteins beside them claim by claim. Each claim carries a provenance tier and the date of its source.",
   metadataBase: new URL("https://proteinpeptide.com"),
+  openGraph: {
+    title: "Protein Peptide",
+    description:
+      "Peptides and the bioactive proteins beside them, claim by claim. Provenance and source date stay separate.",
+    siteName: "Protein Peptide",
+    type: "website",
+  },
 };
 
 export default function RootLayout({
@@ -42,7 +50,11 @@ export default function RootLayout({
         </a>
         <header className="border-b border-rule">
           <div className="mx-auto flex w-full max-w-5xl items-baseline justify-between gap-4 px-5 py-4 sm:px-8">
-            <Link href="/" className="font-serif text-lg tracking-tight text-ink">
+            <Link
+              href="/"
+              className="flex items-center gap-2.5 font-serif text-lg tracking-tight text-ink"
+            >
+              <Mark />
               Protein Peptide
             </Link>
             <p className="font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase">
