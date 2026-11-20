@@ -69,7 +69,7 @@ export const compounds: Compound[] = [
     kind: "protein",
     molecularClass: "growth_hormone_family",
     overview:
-      "IGF-1 is recorded here as the protein, with mecasermin named as the recombinant form used in an approved product. The clinical line is still a placeholder.",
+      "IGF-1 is recorded here as the protein. The mecasermin line quotes the 30 August 2005 FDA approval letter for Increlex.",
     claims: [
       {
         id: "igf1-uniprot",
@@ -82,11 +82,11 @@ export const compounds: Compound[] = [
       {
         id: "igf1-mecasermin",
         tier: "clinical",
-        text: "Mecasermin, recombinant IGF-1, is approved for growth failure in children with severe primary IGF-1 deficiency.",
+        text: "Increlex (mecasermin) was approved for the long-term treatment of growth failure in children with severe primary IGF-1 deficiency, or with growth hormone gene deletion who have developed neutralizing antibodies to growth hormone.",
         source:
-          "Placeholder citation — FDA prescribing information for Increlex (mecasermin). Confirm the indication wording, revision date, and URL.",
+          "FDA approval letter for NDA 021839, Increlex (mecasermin), 30 August 2005.",
         date: "2005-08-30",
-        placeholder: true,
+        url: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/021839ltr.pdf",
       },
     ],
   },
@@ -126,25 +126,25 @@ export const compounds: Compound[] = [
     kind: "peptide",
     molecularClass: "growth_hormone_family",
     overview:
-      "Octreotide is a synthetic somatostatin analog. It is filed with growth hormone because it suppresses GH release, the opposite action of tesamorelin. Both the identity line and the approval line are still placeholders.",
+      "Octreotide is a synthetic somatostatin analog. It is filed with growth hormone because it suppresses GH release, the opposite action of tesamorelin. The identity and acromegaly lines cite the July 2024 Sandostatin label.",
     claims: [
       {
         id: "octreotide-identity",
         tier: "reference",
-        text: "Octreotide is an eight-residue synthetic analog of somatostatin, not a fragment of growth hormone.",
+        text: "Octreotide acetate is a cyclic octapeptide whose actions mimic somatostatin. It is not a fragment of growth hormone.",
         source:
-          "Placeholder citation — FDA label for Sandostatin (octreotide acetate), drug-substance description. Confirm the sequence wording and URL.",
-        date: "2019-04-01",
-        placeholder: true,
+          "DailyMed, Sandostatin (octreotide acetate) injection, description. Label revised July 2024.",
+        date: "2024-07-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4e2c9856-1836-49f0-9472-4dbeeb408f39",
       },
       {
         id: "octreotide-acromegaly",
         tier: "clinical",
-        text: "Octreotide is approved for the treatment of acromegaly.",
+        text: "Sandostatin is indicated to reduce growth hormone and IGF-1 in acromegaly when surgery, pituitary irradiation, and bromocriptine at maximally tolerated doses have failed or cannot be used.",
         source:
-          "Placeholder citation — FDA prescribing information for Sandostatin. Confirm the indication wording, revision date, and URL.",
-        date: "1988-10-21",
-        placeholder: true,
+          "DailyMed, Sandostatin (octreotide acetate) injection, indications. Label revised July 2024. Initial U.S. approval 21 October 1988 (NDA 019667).",
+        date: "2024-07-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4e2c9856-1836-49f0-9472-4dbeeb408f39",
       },
     ],
   },
@@ -197,9 +197,10 @@ export const compounds: Compound[] = [
       {
         id: "semaglutide-step1",
         tier: "clinical",
-        text: "In adults with obesity, once-weekly semaglutide produced a mean body-weight change of about −14.9% at 68 weeks, compared with about −2.4% on placebo (STEP 1).",
-        source: "Wilding et al., 2021, New England Journal of Medicine. STEP 1.",
-        date: "2021-03-18",
+        text: "In adults with overweight or obesity and without diabetes, once-weekly semaglutide 2.4 mg plus lifestyle intervention produced a mean body-weight change of −14.9% at 68 weeks, compared with −2.4% with placebo (treatment-policy estimand, STEP 1).",
+        source:
+          "Wilding et al., New England Journal of Medicine. Published online 10 February 2021. PMID 33567185.",
+        date: "2021-02-10",
         url: "https://pubmed.ncbi.nlm.nih.gov/33567185/",
       },
     ],
@@ -239,7 +240,7 @@ export const compounds: Compound[] = [
     kind: "protein",
     molecularClass: "hematopoietic",
     overview:
-      "Filgrastim is recombinant G-CSF, filed beside erythropoietin as the neutrophil counterpart. The registry line cites UniProt. The approval line is still a placeholder.",
+      "Filgrastim is recombinant G-CSF, filed beside erythropoietin as the neutrophil counterpart. The registry line cites UniProt. The neutropenia line quotes FDA’s account of the 20 February 1991 licensure.",
     claims: [
       {
         id: "gcsf-uniprot",
@@ -252,11 +253,11 @@ export const compounds: Compound[] = [
       {
         id: "filgrastim-neutropenia",
         tier: "clinical",
-        text: "Filgrastim is approved to reduce the incidence of infection, as manifested by febrile neutropenia, in patients receiving myelosuppressive chemotherapy.",
+        text: "Filgrastim was first licensed to decrease the incidence of infection, as manifested by febrile neutropenia, in patients with nonmyeloid malignancies receiving myelosuppressive anticancer drugs associated with a significant incidence of severe neutropenia with fever.",
         source:
-          "Placeholder citation — FDA prescribing information for Neupogen (filgrastim). Confirm the indication wording, revision date, and URL.",
+          "FDA memorandum on BLA 103353 (Neupogen): first licensed 20 February 1991, with that original indication.",
         date: "1991-02-20",
-        placeholder: true,
+        url: "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/125553Orig1s000AdminCorres.pdf",
       },
     ],
   },
