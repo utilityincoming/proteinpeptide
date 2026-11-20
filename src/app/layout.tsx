@@ -41,7 +41,7 @@ export default function RootLayout({
           Skip to content
         </a>
         <header className="border-b border-rule">
-          <div className="mx-auto flex w-full max-w-3xl items-baseline justify-between gap-4 px-5 py-4 sm:px-8">
+          <div className="mx-auto flex w-full max-w-5xl items-baseline justify-between gap-4 px-5 py-4 sm:px-8">
             <Link href="/" className="font-serif text-lg tracking-tight text-ink">
               Protein Peptide
             </Link>
@@ -52,7 +52,7 @@ export default function RootLayout({
         </header>
         <main id="content">{children}</main>
         <footer className="border-t border-rule">
-          <div className="mx-auto w-full max-w-3xl px-5 py-6 font-sans text-xs leading-relaxed text-muted sm:px-8">
+          <div className="mx-auto w-full max-w-5xl px-5 py-6 font-sans text-xs leading-relaxed text-muted sm:px-8">
             Provenance runs reference, clinical, preclinical, third party,
             vendor reported, community. The source date is a separate mark and
             does not change the tier. This record describes what a source says.
