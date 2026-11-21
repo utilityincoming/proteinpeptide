@@ -26,7 +26,34 @@ export const MOLECULAR_CLASSES = [
   "hematopoietic",
   "growth_factors",
   "immunomodulators",
+  "reproductive",
+  "endocrine",
+  "melanocortin",
+  "named",
 ] as const;
+
+/** How the homepage groups the catalog. Not a rank and not a provenance tier. */
+export const CATALOG_PARTS = [
+  "proteins",
+  "prescribed_peptides",
+  "research_peptides",
+] as const;
+
+export type CatalogPart = (typeof CATALOG_PARTS)[number];
+
+/**
+ * A filing label for the row. It is not a cited claim.
+ * `reference` means the molecule is on the record without being filed as a
+ * routine US prescription.
+ */
+export const MARKET_LABELS = [
+  "approved",
+  "discontinued",
+  "research_use_only",
+  "reference",
+] as const;
+
+export type MarketLabel = (typeof MARKET_LABELS)[number];
 
 export type MolecularClass = (typeof MOLECULAR_CLASSES)[number];
 
@@ -60,6 +87,10 @@ export type Compound = {
   aliases: string[];
   kind: SubstanceKind;
   molecularClass: MolecularClass;
+  /** Homepage part. Proteins, then prescribed peptides, then research-use-only. */
+  part: CatalogPart;
+  /** Row label. Not a provenance tier and not a quoted claim. */
+  market: MarketLabel;
   /** Editorial overview. On a stub this must not assert unsourced biology. */
   overview: string;
   claims: Claim[];
@@ -75,30 +106,82 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
   growth_hormone_family: {
     id: "growth_hormone_family",
     label: "Growth hormone family",
-    description:
-      "Growth hormone and IGF-1. Tesamorelin raises GH release. Octreotide suppresses it.",
+    description: "Growth hormone, IGF-1, and the peptides filed on that axis.",
   },
   metabolic: {
     id: "metabolic",
     label: "Metabolic",
-    description: "Insulin, and the GLP-1 analog semaglutide.",
+    description: "Insulin, its analogs, glucagon, and incretin peptides.",
   },
   hematopoietic: {
     id: "hematopoietic",
     label: "Hematopoietic",
-    description: "Erythropoietin for red cells, and G-CSF for neutrophils.",
+    description: "Erythropoietin products and G-CSF products.",
   },
   growth_factors: {
     id: "growth_factors",
     label: "Growth factors",
     description:
-      "Secreted proteins of cell growth. Follistatin is filed here as an activin-binding protein.",
+      "Secreted proteins of cell growth, including entries that are reference-only.",
   },
   immunomodulators: {
     id: "immunomodulators",
     label: "Immunomodulators",
-    description: "Cytokines that change immune activity.",
+    description: "Interferons filed as proteins.",
   },
+  reproductive: {
+    id: "reproductive",
+    label: "Reproductive axis",
+    description: "GnRH analogs and the pituitary peptides filed with them.",
+  },
+  endocrine: {
+    id: "endocrine",
+    label: "Endocrine",
+    description:
+      "Peptide hormones and analogs that do not sit in the classes above, including gut peptides.",
+  },
+  melanocortin: {
+    id: "melanocortin",
+    label: "Melanocortin",
+    description:
+      "Melanocortin peptides. An approved product and a research compound do not share a page.",
+  },
+  named: {
+    id: "named",
+    label: "Filed by name",
+    description: "No mechanism class is assigned until a source supports one.",
+  },
+};
+
+export const PART_META: Record<
+  CatalogPart,
+  { id: CatalogPart; label: string; description: string }
+> = {
+  proteins: {
+    id: "proteins",
+    label: "Proteins",
+    description:
+      "Proteins commonly prescribed in the United States, then reference entries that are not routine prescriptions.",
+  },
+  prescribed_peptides: {
+    id: "prescribed_peptides",
+    label: "Peptides prescribed in the United States",
+    description:
+      "Approved peptide products, plus a discontinued product that is still looked up under its old name. A discontinued label is not research-use-only.",
+  },
+  research_peptides: {
+    id: "research_peptides",
+    label: "Research-use-only peptides",
+    description:
+      "Names that are popular as research-use-only products. The label places the row. It is not a provenance tier, and a stub is not a monograph. GHK-Cu is left off. It is a cosmetic raw material, not a prescription peptide.",
+  },
+};
+
+export const MARKET_META: Record<MarketLabel, { id: MarketLabel; label: string }> = {
+  approved: { id: "approved", label: "Approved" },
+  discontinued: { id: "discontinued", label: "Discontinued" },
+  research_use_only: { id: "research_use_only", label: "Research use only" },
+  reference: { id: "reference", label: "Reference" },
 };
 
 export type TierMeta = {
