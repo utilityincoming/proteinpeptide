@@ -26,6 +26,9 @@ export function CompoundView({ compound }: { compound: Compound }) {
   const stub = isStub(compound);
   const groups = groupClaimsByTier(citedClaims(compound));
   const classLabel = CLASS_META[compound.molecularClass].label;
+  const unusedTiers = Object.values(TIER_META).filter(
+    (meta) => !groups.some((group) => group.tier === meta.id),
+  );
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
@@ -114,20 +117,18 @@ export function CompoundView({ compound }: { compound: Compound }) {
             ))}
           </ol>
 
-          <section className="mt-12 border-t border-rule pt-4">
-            <h2 className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-              Tiers not used on this page
-            </h2>
-            <ul className="mt-2 font-sans text-sm text-muted">
-              {Object.values(TIER_META)
-                .filter((meta) => !groups.some((group) => group.tier === meta.id))
-                .map((meta) => (
-                  <li key={meta.id}>
-                    {meta.label} — no cited claims.
-                  </li>
+          {unusedTiers.length > 0 && (
+            <section className="mt-12 border-t border-rule pt-4">
+              <h2 className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
+                Tiers not used on this page
+              </h2>
+              <ul className="mt-2 font-sans text-sm text-muted">
+                {unusedTiers.map((meta) => (
+                  <li key={meta.id}>{meta.label} — no cited claims.</li>
                 ))}
-            </ul>
-          </section>
+              </ul>
+            </section>
+          )}
         </>
       )}
     </article>
