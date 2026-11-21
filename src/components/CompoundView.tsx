@@ -1,6 +1,7 @@
 import { TierBadge } from "@/components/TierBadge";
 import {
   CLASS_META,
+  MARKET_META,
   SUBSTANCE_KIND_LABEL,
   TIER_META,
   citedClaims,
@@ -29,7 +30,8 @@ export function CompoundView({ compound }: { compound: Compound }) {
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-        {SUBSTANCE_KIND_LABEL[compound.kind]} · {classLabel}
+        {SUBSTANCE_KIND_LABEL[compound.kind]} · {classLabel} ·{" "}
+        {MARKET_META[compound.market].label}
       </p>
       <h1 className="mt-2 font-serif text-4xl leading-tight text-ink">
         {compound.name}
@@ -47,8 +49,9 @@ export function CompoundView({ compound }: { compound: Compound }) {
           </h2>
           <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
             {compound.overview} A compound page becomes a monograph only after
-            at least one claim carries a named source. Nothing on this entry is
-            offered as established.
+            at least one claim carries a named source. The catalog label{" "}
+            {MARKET_META[compound.market].label} places the row. It is not a
+            cited claim.
           </p>
         </section>
       ) : (

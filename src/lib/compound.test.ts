@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { getCompound } from "./catalog";
+import { catalogByPart, compounds, getCompound } from "./catalog";
 import { groupClaimsByTier, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
@@ -10,6 +10,8 @@ test("a compound with no sourced claims is a stub", () => {
     aliases: [],
     kind: "protein" as const,
     molecularClass: "metabolic" as const,
+    part: "proteins" as const,
+    market: "reference" as const,
     overview: "No claims.",
     claims: [],
   };
@@ -111,6 +113,33 @@ test("HGH is a monograph limited to reference and clinical", () => {
   assert.deepEqual(tiersPresent(hgh), ["reference", "clinical"]);
   assert.ok(hgh.claims.every((claim) => claim.placeholder === true));
   assert.ok(hgh.claims.every((claim) => claim.source.includes("Placeholder")));
+});
+
+test("the catalog lists proteins, then prescribed peptides, then research-use-only names", () => {
+  const parts = catalogByPart().map((part) => part.meta.id);
+  assert.deepEqual(parts, ["proteins", "prescribed_peptides", "research_peptides"]);
+
+  const slugs = compounds.map((compound) => compound.slug);
+  assert.equal(new Set(slugs).size, slugs.length);
+
+  const bpc = getCompound("bpc-157");
+  assert.ok(bpc);
+  assert.equal(bpc.part, "research_peptides");
+  assert.equal(bpc.market, "research_use_only");
+  assert.equal(isStub(bpc), true);
+
+  const sermorelin = getCompound("sermorelin");
+  assert.ok(sermorelin);
+  assert.equal(sermorelin.part, "prescribed_peptides");
+  assert.equal(sermorelin.market, "discontinued");
+
+  const lispro = getCompound("insulin-lispro");
+  assert.ok(lispro);
+  assert.equal(lispro.kind, "protein");
+  assert.equal(lispro.part, "proteins");
+
+  const egf = getCompound("egf");
+  assert.equal(egf?.market, "reference");
 });
 
 test("claims group by tier and sort by source date inside the tier", () => {

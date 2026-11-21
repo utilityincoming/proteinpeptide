@@ -1,5 +1,9 @@
+import { catalogStubs } from "./catalog-stubs";
 import {
+  CATALOG_PARTS,
   CLASS_META,
+  PART_META,
+  type CatalogPart,
   type Compound,
   type MolecularClass,
   isStub,
@@ -20,6 +24,8 @@ export const compounds: Compound[] = [
     aliases: ["HGH", "somatotropin", "somatropin", "GH1"],
     kind: "protein",
     molecularClass: "growth_hormone_family",
+    part: "proteins",
+    market: "approved",
     overview:
       "Recombinant and pituitary human growth hormone are treated here as one compound page. Somatropin is the recombinant form used in approved products. The claims below are limited to reference identity and clinical use; each citation is still a placeholder pending a checked quotation.",
     claims: [
@@ -68,6 +74,8 @@ export const compounds: Compound[] = [
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
     kind: "protein",
     molecularClass: "growth_hormone_family",
+    part: "proteins",
+    market: "approved",
     overview:
       "IGF-1 is recorded here as the protein. The mecasermin line quotes the 30 August 2005 FDA approval letter for Increlex.",
     claims: [
@@ -96,6 +104,8 @@ export const compounds: Compound[] = [
     aliases: ["Egrifta"],
     kind: "peptide",
     molecularClass: "growth_hormone_family",
+    part: "prescribed_peptides",
+    market: "approved",
     overview:
       "Tesamorelin is a synthetic analog of growth-hormone-releasing factor, filed beside growth hormone rather than as a form of it. Both lines quote the March 2025 EGRIFTA WR label.",
     claims: [
@@ -125,6 +135,8 @@ export const compounds: Compound[] = [
     aliases: ["Sandostatin"],
     kind: "peptide",
     molecularClass: "growth_hormone_family",
+    part: "prescribed_peptides",
+    market: "approved",
     overview:
       "Octreotide is a synthetic somatostatin analog. It is filed with growth hormone because it suppresses GH release, the opposite action of tesamorelin. The identity and acromegaly lines cite the July 2024 Sandostatin label.",
     claims: [
@@ -154,6 +166,8 @@ export const compounds: Compound[] = [
     aliases: ["human insulin", "INS"],
     kind: "protein",
     molecularClass: "metabolic",
+    part: "proteins",
+    market: "approved",
     overview:
       "Human insulin is recorded as the protein product of INS. The clinical line quotes the June 2023 Humulin R label.",
     claims: [
@@ -182,6 +196,8 @@ export const compounds: Compound[] = [
     aliases: ["Ozempic", "Wegovy"],
     kind: "peptide",
     molecularClass: "metabolic",
+    part: "prescribed_peptides",
+    market: "approved",
     overview:
       "Semaglutide is a modified GLP-1 analog, filed beside insulin as a metabolic peptide. The weight-loss figure is cited to the STEP 1 trial. The chemical description is still a placeholder.",
     claims: [
@@ -211,6 +227,8 @@ export const compounds: Compound[] = [
     aliases: ["EPO", "epoetin"],
     kind: "protein",
     molecularClass: "hematopoietic",
+    part: "proteins",
+    market: "approved",
     overview:
       "Erythropoietin is recorded as the glycoprotein product of EPO. The clinical line quotes the April 2024 Epogen label for chronic kidney disease.",
     claims: [
@@ -239,6 +257,8 @@ export const compounds: Compound[] = [
     aliases: ["G-CSF", "Neupogen", "CSF3"],
     kind: "protein",
     molecularClass: "hematopoietic",
+    part: "proteins",
+    market: "approved",
     overview:
       "Filgrastim is recombinant G-CSF, filed beside erythropoietin as the neutrophil counterpart. The registry line cites UniProt. The neutropenia line quotes FDA’s account of the 20 February 1991 licensure.",
     claims: [
@@ -267,6 +287,8 @@ export const compounds: Compound[] = [
     aliases: ["EGF"],
     kind: "protein",
     molecularClass: "growth_factors",
+    part: "proteins",
+    market: "reference",
     overview:
       "Epidermal growth factor is recorded from the registry only. No clinical claim is cited on this entry.",
     claims: [
@@ -286,6 +308,8 @@ export const compounds: Compound[] = [
     aliases: ["FST"],
     kind: "protein",
     molecularClass: "growth_factors",
+    part: "proteins",
+    market: "reference",
     overview:
       "Follistatin is filed with growth factors as an activin-binding protein. The entry is registry identity only.",
     claims: [
@@ -305,6 +329,8 @@ export const compounds: Compound[] = [
     aliases: ["IFN-α", "interferon alpha", "IFNA2"],
     kind: "protein",
     molecularClass: "immunomodulators",
+    part: "proteins",
+    market: "approved",
     overview:
       "This page records interferon alpha-2, the protein behind the interferon alfa drug names. No clinical claim is cited until a specific label is checked.",
     claims: [
@@ -318,6 +344,7 @@ export const compounds: Compound[] = [
       },
     ],
   },
+  ...catalogStubs,
 ];
 
 const bySlug = new Map(compounds.map((compound) => [compound.slug, compound]));
@@ -342,4 +369,21 @@ export function catalogByClass(): {
 
 export function compoundStatus(compound: Compound): "stub" | "monograph" {
   return isStub(compound) ? "stub" : "monograph";
+}
+
+export function catalogByPart(): {
+  meta: (typeof PART_META)[CatalogPart];
+  classes: { meta: (typeof CLASS_META)[MolecularClass]; compounds: Compound[] }[];
+}[] {
+  return CATALOG_PARTS.map((part) => ({
+    meta: PART_META[part],
+    classes: (Object.keys(CLASS_META) as MolecularClass[])
+      .map((id) => ({
+        meta: CLASS_META[id],
+        compounds: compounds.filter(
+          (compound) => compound.part === part && compound.molecularClass === id,
+        ),
+      }))
+      .filter((section) => section.compounds.length > 0),
+  }));
 }
