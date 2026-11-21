@@ -6,7 +6,7 @@ Every factual claim on a compound page carries a provenance tier and a named sou
 
 Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`. The names follow [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
 
-The first monograph is human growth hormone, populated only at reference and clinical. Those citations are labeled placeholders.
+The catalog lists proteins, peptides prescribed in the United States, and names popular as research-use-only products. Most entries are stubs. A handful carry cited claims — among them human growth hormone, IGF-1, insulin, semaglutide, and erythropoietin — and those citations are still labeled placeholders until each quotation is checked against its source.
 
 ## Run locally
 
@@ -23,4 +23,4 @@ The mark is a protein square joined to a two-residue peptide chain. The teal res
 
 ## Stack
 
-Next.js 15 App Router, TypeScript, Tailwind CSS 4. No database, auth, or analytics.
+Next.js 15 App Router, TypeScript, Tailwind CSS 4. Vercel Web Analytics is wired in `layout.tsx`; there is no database and no auth.
