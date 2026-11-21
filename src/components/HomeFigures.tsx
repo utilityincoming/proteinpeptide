@@ -19,42 +19,40 @@ const INK: Record<EvidenceTier, string> = {
 };
 
 /**
- * The hero molecule: a tripeptide backbone drawn as the repeating
- * N–Cα–C(=O) unit. Nitrogen atoms are the lit blue nodes; the amide (peptide)
- * bonds are the heavy links between residues. This is the complex the record
- * is named for.
+ * Hero drawing of one tripeptide: N–Cα–C, three times.
+ * The heavy blue link is the amide (peptide) bond between carbonyl carbon
+ * and the next nitrogen. Carbonyl oxygen hangs off the chain. Side chains
+ * are unmarked stubs, so the figure does not invent residues.
  */
 export function PeptideBackbone() {
-  // Zig-zag backbone across the width. One residue = three atoms.
-  const yHi = 44;
-  const yLo = 92;
-  const step = 52;
-  const x0 = 24;
-  // atom kinds in order: N, Ca, C, N, Ca, C, N, Ca, C, N
-  const kinds = ["N", "C", "O", "N", "C", "O", "N", "C", "O", "N"] as const;
+  const yHi = 46;
+  const yLo = 102;
+  const step = 58;
+  const x0 = 32;
+  const kinds = ["N", "Ca", "C", "N", "Ca", "C", "N", "Ca", "C"] as const;
   const atoms = kinds.map((kind, i) => ({
     kind,
     x: x0 + i * step,
-    y: i % 2 === 0 ? yHi : yLo,
+    y: i % 2 === 0 ? yLo : yHi,
   }));
 
   return (
     <svg
-      viewBox="0 0 520 148"
+      viewBox="0 0 528 156"
       role="img"
       aria-labelledby="backbone-title backbone-desc"
       className="h-auto w-full"
     >
-      <title id="backbone-title">A peptide backbone</title>
+      <title id="backbone-title">A tripeptide backbone</title>
       <desc id="backbone-desc">
-        The repeating nitrogen, alpha-carbon and carbonyl-carbon chain of a
-        peptide, with the nitrogen atoms highlighted.
+        Three residues of nitrogen, alpha-carbon, and carbonyl carbon. Nitrogen
+        is blue. The peptide bond between carbonyl carbon and the next nitrogen
+        is the heavy blue link. Carbonyl oxygen is the teal node off the chain.
       </desc>
 
-      {/* backbone bonds */}
       {atoms.slice(0, -1).map((a, i) => {
         const b = atoms[i + 1];
-        const isAmide = a.kind === "O" && b.kind === "N";
+        const amide = a.kind === "C" && b.kind === "N";
         return (
           <line
             key={`bond-${i}`}
@@ -62,51 +60,97 @@ export function PeptideBackbone() {
             y1={a.y}
             x2={b.x}
             y2={b.y}
-            stroke={isAmide ? "var(--nitrogen)" : "var(--carbon)"}
-            strokeWidth={isAmide ? 3.2 : 1.9}
+            stroke={amide ? "var(--nitrogen)" : "var(--carbon)"}
+            strokeWidth={amide ? 3.4 : 1.8}
             strokeLinecap="round"
-            className="bond-draw"
-            style={{ animationDelay: `${i * 70}ms` }}
           />
         );
       })}
 
-      {/* atoms */}
       {atoms.map((a, i) => {
+        const up = a.y === yLo;
+        const dir = up ? 1 : -1;
         if (a.kind === "N") {
           return (
             <g key={`atom-${i}`}>
               <circle cx={a.x} cy={a.y} r="11" fill="var(--nitrogen)" />
-              <circle cx={a.x} cy={a.y} r="11" fill="none" stroke="var(--nitrogen)" strokeWidth="1" opacity="0.25">
-                <animate attributeName="r" values="11;17;11" dur="3.4s" begin={`${i * 0.2}s`} repeatCount="indefinite" />
-                <animate attributeName="opacity" values="0.3;0;0.3" dur="3.4s" begin={`${i * 0.2}s`} repeatCount="indefinite" />
-              </circle>
-              <text x={a.x} y={a.y + 4} textAnchor="middle" fontSize="11" fontFamily="sans-serif" fontWeight="700" fill="#fff">
+              <text
+                x={a.x}
+                y={a.y + 4}
+                textAnchor="middle"
+                fontSize="12"
+                fontFamily="sans-serif"
+                fontWeight="700"
+                fill="#f4f0e8"
+              >
                 N
               </text>
             </g>
           );
         }
-        if (a.kind === "C") {
-          // alpha carbon with an R-group stub
+        if (a.kind === "Ca") {
+          const stub = a.y + dir * 20;
           return (
             <g key={`atom-${i}`}>
-              <line x1={a.x} y1={a.y} x2={a.x} y2={a.y + (a.y === yHi ? -18 : 18)} stroke="var(--muted)" strokeWidth="1.5" />
-              <circle cx={a.x} cy={a.y + (a.y === yHi ? -18 : 18)} r="3" fill="var(--muted)" />
-              <circle cx={a.x} cy={a.y} r="8.5" fill="var(--paper-raised)" stroke="var(--carbon)" strokeWidth="1.8" />
+              <line
+                x1={a.x}
+                y1={a.y}
+                x2={a.x}
+                y2={stub}
+                stroke="#6e655c"
+                strokeWidth="1.5"
+              />
+              <circle cx={a.x} cy={stub} r="2.6" fill="#6e655c" />
+              <circle
+                cx={a.x}
+                cy={a.y}
+                r="8"
+                fill="var(--paper-raised)"
+                stroke="var(--carbon)"
+                strokeWidth="1.7"
+              />
             </g>
           );
         }
-        // carbonyl carbon with a double bond to O
+        const oxy = a.y + dir * 24;
         return (
           <g key={`atom-${i}`}>
-            <line x1={a.x - 2.4} y1={a.y} x2={a.x - 2.4} y2={a.y + (a.y === yHi ? -17 : 17)} stroke="var(--reference)" strokeWidth="1.5" />
-            <line x1={a.x + 2.4} y1={a.y} x2={a.x + 2.4} y2={a.y + (a.y === yHi ? -17 : 17)} stroke="var(--reference)" strokeWidth="1.5" />
-            <circle cx={a.x} cy={a.y + (a.y === yHi ? -20 : 20)} r="6.5" fill="var(--reference)" />
-            <text x={a.x} y={a.y + (a.y === yHi ? -16.5 : 23.5)} textAnchor="middle" fontSize="8.5" fontFamily="sans-serif" fontWeight="700" fill="#fff">
+            <line
+              x1={a.x - 2.2}
+              y1={a.y}
+              x2={a.x - 2.2}
+              y2={oxy + dir * -6}
+              stroke="var(--reference)"
+              strokeWidth="1.45"
+            />
+            <line
+              x1={a.x + 2.2}
+              y1={a.y}
+              x2={a.x + 2.2}
+              y2={oxy + dir * -6}
+              stroke="var(--reference)"
+              strokeWidth="1.45"
+            />
+            <circle cx={a.x} cy={oxy} r="7" fill="var(--reference)" />
+            <text
+              x={a.x}
+              y={oxy + 3.2}
+              textAnchor="middle"
+              fontSize="9"
+              fontFamily="sans-serif"
+              fontWeight="700"
+              fill="#f4f0e8"
+            >
               O
             </text>
-            <circle cx={a.x} cy={a.y} r="8.5" fill="var(--paper-raised)" stroke="var(--carbon)" strokeWidth="1.8" />
+            <circle
+              cx={a.x}
+              cy={a.y}
+              r="8"
+              fill="var(--paper-raised)"
+              stroke="var(--carbon)"
+              strokeWidth="1.7"
+            />
           </g>
         );
       })}

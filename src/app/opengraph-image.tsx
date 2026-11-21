@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Protein Peptide, an evidence-tiered reference";
+export const alt = "Protein Peptide — claims kept with their sources";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -15,48 +15,94 @@ export default function OpenGraphImage() {
           color: "#1c1915",
           display: "flex",
           flexDirection: "column",
-          justifyContent: "space-between",
-          padding: "72px 80px",
+          padding: "68px 76px",
           fontFamily: "Georgia, serif",
         }}
       >
         <div style={{ display: "flex", alignItems: "center" }}>
           <div
             style={{
-              width: 42,
-              height: 50,
-              border: "4px solid #1c1915",
-              marginRight: 10,
+              width: 36,
+              height: 44,
+              border: "3px solid #1c1915",
+              marginRight: 8,
             }}
           />
-          <div style={{ width: 14, height: 4, background: "#1c1915", marginRight: 2 }} />
+          <div style={{ width: 12, height: 3, background: "#1c1915" }} />
           <div
             style={{
               width: 14,
               height: 14,
-              borderRadius: 7,
+              borderRadius: 8,
               background: "#1f4d48",
+              marginLeft: 2,
               marginRight: 2,
             }}
           />
-          <div style={{ width: 10, height: 4, background: "#1c1915", marginRight: 2 }} />
+          <div style={{ width: 10, height: 3, background: "#1c1915" }} />
           <div
             style={{
               width: 14,
               height: 14,
-              borderRadius: 7,
+              borderRadius: 8,
               background: "#1c1915",
+              marginLeft: 2,
             }}
           />
-          <div style={{ marginLeft: 22, fontSize: 28, letterSpacing: "0.18em" }}>
+          <div
+            style={{
+              marginLeft: 22,
+              fontSize: 22,
+              letterSpacing: "0.16em",
+              color: "#6e655c",
+              fontFamily: "sans-serif",
+            }}
+          >
             PROTEINPEPTIDE.COM
           </div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ fontSize: 84, lineHeight: 1 }}>Protein Peptide</div>
-          <div style={{ marginTop: 24, fontSize: 32, color: "#3c362f", maxWidth: 860 }}>
-            Peptides and the bioactive proteins beside them, claim by claim.
-            Provenance and source date stay separate.
+        <div style={{ display: "flex", flexDirection: "column", marginTop: 48 }}>
+          <div style={{ fontSize: 68, lineHeight: 1.05, display: "flex", flexDirection: "column" }}>
+            <span>Claims, kept with their</span>
+            <span style={{ color: "#1d5fa8" }}>sources.</span>
+          </div>
+          <div
+            style={{
+              marginTop: 28,
+              fontSize: 30,
+              lineHeight: 1.35,
+              color: "#3c362f",
+              maxWidth: 860,
+            }}
+          >
+            Proteins and peptides share one record. Each sentence carries its own provenance.
+          </div>
+        </div>
+        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 18 }}>
+          <div style={{ width: 16, height: 16, borderRadius: 8, background: "#1d5fa8" }} />
+          <div style={{ fontSize: 20, fontFamily: "sans-serif", color: "#3c362f" }}>Nitrogen</div>
+          <div
+            style={{
+              width: 16,
+              height: 16,
+              borderRadius: 8,
+              background: "#fbf8f2",
+              border: "2px solid #2a2622",
+              marginLeft: 12,
+            }}
+          />
+          <div style={{ fontSize: 20, fontFamily: "sans-serif", color: "#3c362f" }}>Carbon</div>
+          <div
+            style={{
+              width: 16,
+              height: 16,
+              borderRadius: 8,
+              background: "#1f4d48",
+              marginLeft: 12,
+            }}
+          />
+          <div style={{ fontSize: 20, fontFamily: "sans-serif", color: "#3c362f" }}>
+            Carbonyl oxygen
           </div>
         </div>
       </div>

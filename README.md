@@ -19,7 +19,7 @@ The dev server listens on port 3847. `npm run build` produces a Vercel-compatibl
 
 ## Mark
 
-The mark is a protein square joined to a two-residue peptide chain. The teal residue uses the reference color from the pages. Files: `public/brand/mark.svg`, `public/brand/mark-on-ink.svg`, and `public/brand/wordmark.svg`. The site icon is `src/app/icon.svg`.
+The mark is a protein square joined to a two-residue peptide chain. The teal residue uses the reference color from the pages. Files: `public/brand/mark.svg`, `public/brand/mark-on-ink.svg`, and `public/brand/wordmark.svg`. The site icon is `src/app/icon.svg`. The hero drawing is a tripeptide, N–Cα–C three times, with the amide bond in nitrogen blue.
 
 ## Stack
 
