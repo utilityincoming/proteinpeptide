@@ -23,4 +23,4 @@ The mark is a protein square joined to a two-residue peptide chain. The teal res
 
 ## Stack
 
-Next.js 15 App Router, TypeScript, Tailwind CSS 4. Vercel Web Analytics is wired in `layout.tsx`; there is no database and no auth.
+Next.js 16 App Router, TypeScript, Tailwind CSS 4. Vercel Web Analytics is wired in `layout.tsx`; there is no database and no auth.
