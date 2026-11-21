@@ -49,12 +49,12 @@ export default function RootLayout({
           Skip to content
         </a>
         <header className="border-b border-rule">
-          <div className="mx-auto flex w-full max-w-5xl items-baseline justify-between gap-4 px-5 py-4 sm:px-8">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
             <Link
               href="/"
               className="flex items-center gap-2.5 font-serif text-lg tracking-tight text-ink"
             >
-              <Mark />
+              <Mark className="h-7 w-7" />
               Protein Peptide
             </Link>
             <p className="font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase">
@@ -64,11 +64,14 @@ export default function RootLayout({
         </header>
         <main id="content">{children}</main>
         <footer className="border-t border-rule">
-          <div className="mx-auto w-full max-w-5xl px-5 py-6 font-sans text-xs leading-relaxed text-muted sm:px-8">
-            Provenance runs reference, clinical, preclinical, third party,
-            vendor reported, community. The source date is a separate mark and
-            does not change the tier. This record describes what a source says.
-            It does not set a dose or give medical advice.
+          <div className="mx-auto flex w-full max-w-5xl items-start gap-3 px-5 py-6 font-sans text-xs leading-relaxed text-muted sm:px-8">
+            <Mark className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
+            <p>
+              Provenance runs reference, clinical, preclinical, third party,
+              vendor reported, community. The source date is a separate mark and
+              does not change the tier. This record describes what a source says.
+              It does not set a dose or give medical advice.
+            </p>
           </div>
         </footer>
         <Analytics />
