@@ -2,15 +2,17 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Protein, and the discovery of peptide science",
+  title: "How a protein became a peptide",
   description:
-    "Why a protein and a peptide stay separate on this record, told through four Nobel citations: insulin, its structure, the first polypeptide hormone synthesis, and solid-phase synthesis.",
+    "The turn from a protein taken out of the body to a short chain a chemist could finish, told in four Nobel citations and nothing past them.",
 };
 
 const beats = [
   {
     year: "1923",
-    title: "A protein hormone becomes a medicine",
+    title: "A protein, taken from the body",
+    telling:
+      "Insulin entered medicine as a substance drawn out of an animal. The prize is for the discovery. The chain itself is not yet the subject.",
     text: "The Nobel Prize in Physiology or Medicine was awarded jointly to Frederick Grant Banting and John James Rickard Macleod for the discovery of insulin.",
     source: "Nobel Prize in Physiology or Medicine 1923, summary.",
     href: "https://www.nobelprize.org/prizes/medicine/1923/summary/",
@@ -18,7 +20,9 @@ const beats = [
   },
   {
     year: "1955",
-    title: "A peptide hormone can be made",
+    title: "The short chain is the whole work",
+    telling:
+      "A polypeptide hormone was assembled. The peptide is no longer a piece broken off a protein. It is the hormone, finished by hand.",
     text: "The Nobel Prize in Chemistry was awarded to Vincent du Vigneaud for his work on biochemically important sulphur compounds, especially for the first synthesis of a polypeptide hormone.",
     source: "Nobel Prize in Chemistry 1955, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1955/summary/",
@@ -26,7 +30,9 @@ const beats = [
   },
   {
     year: "1958",
-    title: "The chain can be read",
+    title: "The protein is a sequence",
+    telling:
+      "The same insulin is read residue by residue. A protein, seen this way, is a chain. A peptide is that chain when someone keeps only the stretch they can complete.",
     text: "The Nobel Prize in Chemistry was awarded to Frederick Sanger for his work on the structure of proteins, especially that of insulin.",
     source: "Nobel Prize in Chemistry 1958, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1958/summary/",
@@ -34,7 +40,9 @@ const beats = [
   },
   {
     year: "1984",
-    title: "Synthesis becomes a method",
+    title: "The chain becomes a decision",
+    telling:
+      "Synthesis moves onto a solid support, one residue after another. After this, a peptide is chosen. The protein on the facing page is still the chain a body folded.",
     text: "The Nobel Prize in Chemistry was awarded to Robert Bruce Merrifield for his development of methodology for chemical synthesis on a solid matrix.",
     source: "Nobel Prize in Chemistry 1984, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1984/summary/",
@@ -49,20 +57,17 @@ export default function StoryPage() {
         The story
       </p>
       <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
-        A protein is read. A peptide is made.
+        How a protein became a peptide.
       </h1>
       <p className="mt-6 text-[1.125rem] leading-relaxed text-ink-soft">
-        The value of this record is the split. A protein is a molecule with its
-        own page. A peptide is a molecule with its own page. Neither is a
-        grade of the other. What changed in the last century is that both
-        became legible: a long chain could be sequenced, and a short chain
-        could be synthesized and then designed.
+        It did not shrink. A protein was a substance taken from a body. Then
+        it was a sequence. The short sequence, built rather than extracted,
+        is a peptide. That is the turn this record is for. The two are kin,
+        and they are not the same filing.
       </p>
       <p className="mt-4 text-[1.075rem] leading-relaxed text-ink-soft">
-        That is the science worth keeping straight. The market talks about
-        proteins and peptides as if one were a fragment, a trend, or a weaker
-        claim. The sentences below are the prizes that mark the turn. Each one
-        quotes the Nobel summary and nothing past it.
+        Four prizes mark the turn. Under each one, a line says what changed.
+        The sentence after it quotes the Nobel summary and stops.
       </p>
 
       <ol className="mt-12 space-y-10">
@@ -72,6 +77,7 @@ export default function StoryPage() {
               {beat.year}
             </p>
             <h2 className="mt-2 font-serif text-2xl text-ink">{beat.title}</h2>
+            <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">{beat.telling}</p>
             <p className="mt-3 text-[1.05rem] leading-relaxed text-ink">{beat.text}</p>
             <p className="mt-2 font-sans text-sm text-muted">
               <a
@@ -94,14 +100,55 @@ export default function StoryPage() {
       </ol>
 
       <section className="mt-14 border-t border-ink pt-6">
-        <h2 className="font-serif text-2xl text-ink">What the catalog does with that</h2>
+        <h2 className="font-serif text-2xl text-ink">Beauty, science, demand</h2>
         <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
-          Proteins come first: insulin, growth hormone, erythropoietin, the
-          growth factors. Prescribed peptides come next, including the ones
-          synthesis made possible, from oxytocin to the incretin drugs.
-          Research-use-only names stay in their own part, as stubs, until a
-          sentence has a source. A newer note does not climb above an older
-          one.
+          A premium chain is not a louder claim. It is an exact one. Three
+          things meet, and either way of making it can qualify.
+        </p>
+        <div className="mt-8 space-y-8">
+          <div>
+            <h3 className="font-serif text-xl text-ink">Beauty</h3>
+            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
+              The beauty is the sequence itself: residues in an order, bonds
+              in a repeat, a fold the body already knew or a short chain small
+              enough to see whole. Nothing is added to make it pretty. The
+              chain is the form.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-serif text-xl text-ink">Science</h3>
+            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
+              Science is what makes that form reproducible. A protein made in
+              a living system — first extracted, later grown in cells — is the
+              organic product. A peptide assembled residue by residue is the
+              synthetic product. Organic here means made by a life. It does
+              not mean a softer grade. Synthetic does not mean a lesser one.
+              Both are premium when the chain in the vial is the chain that
+              was named.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-serif text-xl text-ink">Demand</h3>
+            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
+              Demand is a person who needs that named chain: insulin for
+              glucose, growth hormone for a missing signal, a designed peptide
+              where the short chain is the whole drug. Demand does not promote
+              a molecule. It asks the catalog to keep the sentence that says
+              what the product is for, and to leave unsaid what no source has
+              said.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-14 border-t border-ink pt-6">
+        <h2 className="font-serif text-2xl text-ink">How the catalog keeps the turn</h2>
+        <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
+          Proteins are filed first, as the chains a body made: insulin, growth
+          hormone, erythropoietin. Peptides are filed next, as the chains that
+          were made, from oxytocin to the incretin drugs. A research-use-only
+          name waits as a stub until a source says what it is. Nothing in that
+          order is a rank. A newer note does not climb above an older one.
         </p>
         <p className="mt-4 font-sans text-sm">
           <Link href="/#record" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-ink">
