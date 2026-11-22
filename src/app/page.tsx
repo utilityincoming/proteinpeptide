@@ -86,11 +86,11 @@ export default function HomePage() {
               Protein
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              A folded chain, filed as itself.
+              Taken from a body.
             </p>
             <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              Insulin, growth hormone, erythropoietin. The value is the named
-              molecule, not a shorter version of something else.
+              Insulin, growth hormone, erythropoietin. First a substance, then
+              a sequence. Filed as itself.
             </p>
           </div>
           <div>
@@ -98,11 +98,11 @@ export default function HomePage() {
               Peptide
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              A short chain, made on purpose.
+              The chain, finished.
             </p>
             <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              Once a hormone could be synthesized, a peptide became a designed
-              drug. It is still not a fragment of the protein beside it.
+              A peptide is the stretch a chemist completed. It is kin to the
+              protein. It is not a fragment of the page beside it.
             </p>
           </div>
           <div>
@@ -110,10 +110,10 @@ export default function HomePage() {
               The discovery
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              Read, and made.
+              How one became the other.
             </p>
             <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              Four Nobel citations carry that arc.{" "}
+              Four prizes, and a line under each.{" "}
               <Link href="/story" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-nitrogen">
                 Read the story
               </Link>
