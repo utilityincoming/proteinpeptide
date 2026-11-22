@@ -52,7 +52,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
   }),
-  stub({
+  {
     slug: "insulin-glargine",
     name: "Insulin glargine",
     aliases: ["Lantus"],
@@ -60,7 +60,20 @@ export const catalogStubs: Compound[] = [
     molecularClass: "metabolic",
     part: "proteins",
     market: "approved",
-  }),
+    overview:
+      "This page quotes the Lantus SoloStar indication. It does not describe the amino-acid substitutions, and it does not cover other insulin glargine products.",
+    claims: [
+      {
+        id: "glargine-lantus-indication",
+        tier: "clinical",
+        text: "Lantus is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus. It is not recommended for the treatment of diabetic ketoacidosis.",
+        source:
+          "DailyMed, Lantus SoloStar (insulin glargine), indications and usage. Label effective 22 July 2023.",
+        date: "2023-07-22",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a97c40f-0c83-42d7-a8ee-484b208db4e3",
+      },
+    ],
+  },
   stub({
     slug: "insulin-detemir",
     name: "Insulin detemir",
@@ -152,7 +165,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "discontinued",
   }),
-  stub({
+  {
     slug: "liraglutide",
     name: "Liraglutide",
     aliases: ["Victoza", "Saxenda"],
@@ -160,7 +173,20 @@ export const catalogStubs: Compound[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview:
+      "The claim below quotes the Victoza label. Saxenda is another liraglutide product and is not cited on this page.",
+    claims: [
+      {
+        id: "liraglutide-victoza",
+        tier: "clinical",
+        text: "Victoza is indicated as an adjunct to diet and exercise to improve glycemic control in patients 10 years and older with type 2 diabetes mellitus, and to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. It should not be used in patients with type 1 diabetes mellitus.",
+        source:
+          "DailyMed, Victoza (liraglutide), indications and usage. Label effective 6 February 2023.",
+        date: "2023-02-06",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d18f106-0584-4fee-97ab-32771a64b809",
+      },
+    ],
+  },
   stub({
     slug: "dulaglutide",
     name: "Dulaglutide",
@@ -188,7 +214,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
   }),
-  stub({
+  {
     slug: "tirzepatide",
     name: "Tirzepatide",
     aliases: ["Mounjaro", "Zepbound"],
@@ -196,7 +222,20 @@ export const catalogStubs: Compound[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview:
+      "The claim below quotes the Mounjaro label for type 2 diabetes. Zepbound is another tirzepatide product and is not cited on this page.",
+    claims: [
+      {
+        id: "tirzepatide-mounjaro",
+        tier: "clinical",
+        text: "Mounjaro is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. The label describes it as a glucose-dependent insulinotropic polypeptide receptor and glucagon-like peptide-1 receptor agonist.",
+        source:
+          "DailyMed, Mounjaro (tirzepatide), indications and usage. Label effective 29 July 2026.",
+        date: "2026-07-29",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964",
+      },
+    ],
+  },
   stub({
     slug: "glucagon",
     name: "Glucagon",
@@ -205,7 +244,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
   }),
-  stub({
+  {
     slug: "leuprolide",
     name: "Leuprolide",
     aliases: ["Lupron"],
@@ -213,7 +252,20 @@ export const catalogStubs: Compound[] = [
     molecularClass: "reproductive",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview:
+      "The claim below quotes the Lupron Depot 3.75 mg label only. Other leuprolide products have other indications and are not cited here.",
+    claims: [
+      {
+        id: "leuprolide-lupron-375",
+        tier: "clinical",
+        text: "Lupron Depot 3.75 mg is indicated for management of endometriosis, including pain relief and reduction of endometriotic lesions, and, with iron, for preoperative hematologic improvement of women with anemia caused by uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",
+        source:
+          "DailyMed, Lupron Depot 3.75 mg (leuprolide acetate), indications and usage. Label effective 18 September 2025.",
+        date: "2025-09-18",
+        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb",
+      },
+    ],
+  },
   stub({
     slug: "goserelin",
     name: "Goserelin",

@@ -115,6 +115,36 @@ test("HGH is a monograph limited to reference and clinical", () => {
   assert.ok(hgh.claims.every((claim) => claim.source.includes("Placeholder")));
 });
 
+test("checked product labels stay on the product they quote", () => {
+  const glargine = getCompound("insulin-glargine");
+  const lantus = glargine?.claims.find((claim) => claim.id === "glargine-lantus-indication");
+  assert.ok(lantus);
+  assert.equal(lantus.placeholder, undefined);
+  assert.equal(lantus.date, "2023-07-22");
+  assert.match(lantus.text, /diabetic ketoacidosis/);
+  assert.equal(isStub(glargine!), false);
+
+  const tirzepatide = getCompound("tirzepatide");
+  const mounjaro = tirzepatide?.claims.find((claim) => claim.id === "tirzepatide-mounjaro");
+  assert.ok(mounjaro);
+  assert.equal(mounjaro.date, "2026-07-29");
+  assert.match(tirzepatide?.overview ?? "", /Zepbound/);
+  assert.doesNotMatch(mounjaro.text, /Zepbound/);
+
+  const liraglutide = getCompound("liraglutide");
+  const victoza = liraglutide?.claims.find((claim) => claim.id === "liraglutide-victoza");
+  assert.ok(victoza);
+  assert.match(victoza.text, /type 1 diabetes/);
+  assert.doesNotMatch(victoza.text, /Saxenda/);
+
+  const leuprolide = getCompound("leuprolide");
+  const lupron = leuprolide?.claims.find((claim) => claim.id === "leuprolide-lupron-375");
+  assert.ok(lupron);
+  assert.match(lupron.text, /3\.75 mg/);
+  assert.match(lupron.text, /endometriosis/);
+  assert.doesNotMatch(lupron.text, /prostate/);
+});
+
 test("the catalog lists proteins, then prescribed peptides, then research-use-only names", () => {
   const parts = catalogByPart().map((part) => part.meta.id);
   assert.deepEqual(parts, ["proteins", "prescribed_peptides", "research_peptides"]);

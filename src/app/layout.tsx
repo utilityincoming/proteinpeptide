@@ -57,9 +57,17 @@ export default function RootLayout({
               <Mark className="h-7 w-7" />
               Protein Peptide
             </Link>
-            <p className="font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase">
-              proteinpeptide.com
-            </p>
+            <nav className="flex items-center gap-4">
+              <Link
+                href="/method"
+                className="font-sans text-[0.7rem] tracking-[0.14em] text-muted uppercase hover:text-ink"
+              >
+                How to read
+              </Link>
+              <p className="hidden font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase sm:block">
+                proteinpeptide.com
+              </p>
+            </nav>
           </div>
         </header>
         <main id="content">{children}</main>
