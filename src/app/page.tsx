@@ -79,6 +79,50 @@ export default function HomePage() {
         </div>
       </section>
 
+      <section className="border-b border-rule">
+        <div className="mx-auto grid w-full max-w-5xl gap-8 px-5 py-12 sm:px-8 sm:grid-cols-3">
+          <div>
+            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+              Protein
+            </p>
+            <p className="mt-2 font-serif text-2xl leading-snug text-ink">
+              A folded chain, filed as itself.
+            </p>
+            <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
+              Insulin, growth hormone, erythropoietin. The value is the named
+              molecule, not a shorter version of something else.
+            </p>
+          </div>
+          <div>
+            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+              Peptide
+            </p>
+            <p className="mt-2 font-serif text-2xl leading-snug text-ink">
+              A short chain, made on purpose.
+            </p>
+            <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
+              Once a hormone could be synthesized, a peptide became a designed
+              drug. It is still not a fragment of the protein beside it.
+            </p>
+          </div>
+          <div>
+            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+              The discovery
+            </p>
+            <p className="mt-2 font-serif text-2xl leading-snug text-ink">
+              Read, and made.
+            </p>
+            <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
+              Four Nobel citations carry that arc.{" "}
+              <Link href="/story" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-nitrogen">
+                Read the story
+              </Link>
+              .
+            </p>
+          </div>
+        </div>
+      </section>
+
       <div className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
         <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
           <aside className="border-b border-rule pb-8 lg:border-b-0 lg:pb-0">

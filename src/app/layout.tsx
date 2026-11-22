@@ -59,6 +59,12 @@ export default function RootLayout({
             </Link>
             <nav className="flex items-center gap-4">
               <Link
+                href="/story"
+                className="font-sans text-[0.7rem] tracking-[0.14em] text-muted uppercase hover:text-ink"
+              >
+                The story
+              </Link>
+              <Link
                 href="/method"
                 className="font-sans text-[0.7rem] tracking-[0.14em] text-muted uppercase hover:text-ink"
               >
