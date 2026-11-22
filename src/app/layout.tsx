@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
@@ -16,6 +16,12 @@ const serif = Source_Serif_4({
   variable: "--font-serif",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  themeColor: "#f4f0e8",
+};
 
 export const metadata: Metadata = {
   title: {
@@ -48,29 +54,31 @@ export default function RootLayout({
         >
           Skip to content
         </a>
-        <header className="border-b border-rule">
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-4 px-5 py-3.5 sm:px-8">
+        <header className="sticky top-0 z-20 border-b border-rule bg-paper/95 backdrop-blur-sm">
+          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-2 sm:gap-4 sm:px-8 sm:py-3.5">
             <Link
               href="/"
-              className="flex items-center gap-2.5 font-serif text-lg tracking-tight text-ink"
+              className="flex min-w-0 items-center gap-2 font-serif text-[1.05rem] tracking-tight whitespace-nowrap text-ink sm:gap-2.5 sm:text-lg"
             >
-              <Mark className="h-7 w-7" />
+              <Mark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
               Protein Peptide
             </Link>
-            <nav className="flex items-center gap-4">
+            <nav className="flex shrink-0 items-center">
               <Link
                 href="/story"
-                className="font-sans text-[0.7rem] tracking-[0.14em] text-muted uppercase hover:text-ink"
+                className="px-2 py-2.5 font-sans text-[0.68rem] tracking-[0.08em] whitespace-nowrap text-muted uppercase hover:text-ink sm:px-3 sm:text-[0.7rem] sm:tracking-[0.14em]"
               >
-                The story
+                <span className="sm:hidden">Story</span>
+                <span className="hidden sm:inline">The story</span>
               </Link>
               <Link
                 href="/method"
-                className="font-sans text-[0.7rem] tracking-[0.14em] text-muted uppercase hover:text-ink"
+                className="px-2 py-2.5 font-sans text-[0.68rem] tracking-[0.08em] whitespace-nowrap text-muted uppercase hover:text-ink sm:px-3 sm:text-[0.7rem] sm:tracking-[0.14em]"
               >
-                How to read
+                <span className="sm:hidden">Method</span>
+                <span className="hidden sm:inline">How to read</span>
               </Link>
-              <p className="hidden font-sans text-[0.7rem] tracking-[0.16em] text-muted uppercase sm:block">
+              <p className="hidden pl-3 font-sans text-[0.7rem] tracking-[0.16em] whitespace-nowrap text-muted uppercase sm:block">
                 proteinpeptide.com
               </p>
             </nav>

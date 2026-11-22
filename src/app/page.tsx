@@ -193,7 +193,7 @@ export default function HomePage() {
                             <li key={compound.slug} className="border-b border-rule">
                               <Link
                                 href={`/compounds/${compound.slug}`}
-                                className="group grid grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 rounded-md py-2.5 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:hover:bg-nitrogen-wash"
+                                className="group grid grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 rounded-md py-3.5 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:py-2.5 sm:hover:bg-nitrogen-wash"
                               >
                                 <span className="translate-y-0.5 self-center">
                                   <KindMark kind={compound.kind} />
