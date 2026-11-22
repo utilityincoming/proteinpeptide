@@ -100,6 +100,48 @@ export default function StoryPage() {
       </ol>
 
       <section className="mt-14 border-t border-ink pt-6">
+        <h2 className="font-serif text-2xl text-ink">Beauty, science, demand</h2>
+        <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
+          A premium chain is not a louder claim. It is an exact one. Three
+          things meet, and either way of making it can qualify.
+        </p>
+        <div className="mt-8 space-y-8">
+          <div>
+            <h3 className="font-serif text-xl text-ink">Beauty</h3>
+            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
+              The beauty is the sequence itself: residues in an order, bonds
+              in a repeat, a fold the body already knew or a short chain small
+              enough to see whole. Nothing is added to make it pretty. The
+              chain is the form.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-serif text-xl text-ink">Science</h3>
+            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
+              Science is what makes that form reproducible. A protein made in
+              a living system — first extracted, later grown in cells — is the
+              organic product. A peptide assembled residue by residue is the
+              synthetic product. Organic here means made by a life. It does
+              not mean a softer grade. Synthetic does not mean a lesser one.
+              Both are premium when the chain in the vial is the chain that
+              was named.
+            </p>
+          </div>
+          <div>
+            <h3 className="font-serif text-xl text-ink">Demand</h3>
+            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
+              Demand is a person who needs that named chain: insulin for
+              glucose, growth hormone for a missing signal, a designed peptide
+              where the short chain is the whole drug. Demand does not promote
+              a molecule. It asks the catalog to keep the sentence that says
+              what the product is for, and to leave unsaid what no source has
+              said.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="mt-14 border-t border-ink pt-6">
         <h2 className="font-serif text-2xl text-ink">How the catalog keeps the turn</h2>
         <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
           Proteins are filed first, as the chains a body made: insulin, growth
