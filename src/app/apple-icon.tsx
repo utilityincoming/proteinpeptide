@@ -10,7 +10,7 @@ export default function AppleIcon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#f4f0e8",
+          background: "#1c1915",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -19,43 +19,29 @@ export default function AppleIcon() {
         <div style={{ display: "flex", alignItems: "center" }}>
           <div
             style={{
-              width: 64,
-              height: 76,
-              border: "6px solid #1c1915",
-              marginRight: 8,
+              width: 58,
+              height: 92,
+              border: "10px solid #f4f0e8",
+              marginRight: 10,
             }}
           />
+          <div style={{ width: 16, height: 10, background: "#f4f0e8", marginRight: 4 }} />
           <div
             style={{
-              width: 18,
-              height: 6,
-              background: "#1c1915",
-              marginRight: 2,
+              width: 22,
+              height: 22,
+              borderRadius: 11,
+              background: "#7daba4",
+              marginRight: 4,
             }}
           />
+          <div style={{ width: 14, height: 10, background: "#f4f0e8", marginRight: 4 }} />
           <div
             style={{
-              width: 18,
-              height: 18,
-              borderRadius: 9,
-              background: "#1f4d48",
-              marginRight: 2,
-            }}
-          />
-          <div
-            style={{
-              width: 14,
-              height: 6,
-              background: "#1c1915",
-              marginRight: 2,
-            }}
-          />
-          <div
-            style={{
-              width: 18,
-              height: 18,
-              borderRadius: 9,
-              background: "#1c1915",
+              width: 20,
+              height: 20,
+              borderRadius: 10,
+              background: "#f4f0e8",
             }}
           />
         </div>
