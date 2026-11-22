@@ -70,31 +70,44 @@ export default function StoryPage() {
         The sentence after it quotes the Nobel summary and stops.
       </p>
 
-      <ol className="mt-12 space-y-10">
-        {beats.map((beat) => (
-          <li key={beat.year} className="border-t border-rule pt-6">
-            <p className="font-sans text-xs font-semibold tracking-[0.16em] text-muted uppercase">
-              {beat.year}
-            </p>
-            <h2 className="mt-2 font-serif text-2xl text-ink">{beat.title}</h2>
-            <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">{beat.telling}</p>
-            <p className="mt-3 text-[1.05rem] leading-relaxed text-ink">{beat.text}</p>
-            <p className="mt-2 font-sans text-sm text-muted">
-              <a
-                href={beat.href}
-                className="underline decoration-rule underline-offset-2 hover:decoration-ink"
-              >
-                {beat.source}
-              </a>
-            </p>
-            <p className="mt-3 font-sans text-sm">
-              <Link
-                href={beat.compound.href}
-                className="text-nitrogen underline decoration-nitrogen/30 underline-offset-2 hover:decoration-nitrogen"
-              >
-                {beat.compound.label}
-              </Link>
-            </p>
+      <ol className="mt-14">
+        {beats.map((beat, index) => (
+          <li key={beat.year} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-8">
+            <div className="flex flex-col items-center">
+              <span className="font-serif text-[1.35rem] leading-none tracking-tight text-nitrogen tabular-nums sm:text-2xl">
+                {beat.year}
+              </span>
+              {index < beats.length - 1 ? (
+                <span aria-hidden className="mt-3 w-px flex-1 bg-gradient-to-b from-nitrogen/70 to-rule" />
+              ) : (
+                <span aria-hidden className="mt-3 h-3 w-3 rounded-full bg-nitrogen" />
+              )}
+            </div>
+            <div className={index < beats.length - 1 ? "pb-12" : ""}>
+              <h2 className="font-serif text-2xl leading-tight text-ink">{beat.title}</h2>
+              <p className="mt-3 font-serif text-[1.15rem] leading-relaxed text-ink-soft italic">
+                {beat.telling}
+              </p>
+              <blockquote className="mt-4 border-l-2 border-nitrogen/40 bg-paper-raised px-4 py-3">
+                <p className="text-[1.02rem] leading-relaxed text-ink">{beat.text}</p>
+                <footer className="mt-2 font-sans text-sm text-muted">
+                  <a
+                    href={beat.href}
+                    className="underline decoration-rule underline-offset-2 hover:decoration-ink"
+                  >
+                    {beat.source}
+                  </a>
+                </footer>
+              </blockquote>
+              <p className="mt-3 font-sans text-sm">
+                <Link
+                  href={beat.compound.href}
+                  className="text-nitrogen underline decoration-nitrogen/30 underline-offset-2 hover:decoration-nitrogen"
+                >
+                  {beat.compound.label}
+                </Link>
+              </p>
+            </div>
           </li>
         ))}
       </ol>

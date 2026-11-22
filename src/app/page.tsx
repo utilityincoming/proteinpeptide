@@ -80,9 +80,10 @@ export default function HomePage() {
       </section>
 
       <section className="border-b border-rule">
-        <div className="mx-auto grid w-full max-w-5xl gap-8 px-5 py-12 sm:px-8 sm:grid-cols-3">
-          <div>
-            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+        <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-14 sm:px-8 sm:grid-cols-3 sm:gap-0">
+          <div className="sm:pr-8">
+            <p className="font-serif text-3xl leading-none text-nitrogen/80">01</p>
+            <p className="mt-4 font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
               Protein
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
@@ -93,8 +94,9 @@ export default function HomePage() {
               a sequence. Filed as itself.
             </p>
           </div>
-          <div>
-            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+          <div className="border-rule sm:border-l sm:px-8">
+            <p className="font-serif text-3xl leading-none text-nitrogen/80">02</p>
+            <p className="mt-4 font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
               Peptide
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
@@ -105,8 +107,9 @@ export default function HomePage() {
               protein. It is not a fragment of the page beside it.
             </p>
           </div>
-          <div>
-            <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+          <div className="border-rule sm:border-l sm:pl-8">
+            <p className="font-serif text-3xl leading-none text-nitrogen/80">03</p>
+            <p className="mt-4 font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
               The discovery
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
