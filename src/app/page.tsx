@@ -1,10 +1,9 @@
 import Link from "next/link";
 import { AxesFigure, KindMark, PeptideBackbone, TierScale } from "@/components/HomeFigures";
-import { catalogByPart, compounds, compoundStatus } from "@/lib/catalog";
-import { MARKET_META, TIER_META, tiersPresent } from "@/lib/compound";
+import { RecordIndex } from "@/components/RecordIndex";
+import { compounds } from "@/lib/catalog";
 
 export default function HomePage() {
-  const parts = catalogByPart();
   const total = compounds.length;
 
   return (
@@ -141,7 +140,7 @@ export default function HomePage() {
               checked against the document. Neither is offered as established.
             </p>
 
-            <div id="record" className="mt-12 scroll-mt-6 space-y-14">
+            <div id="record" className="mt-12 scroll-mt-24 space-y-14">
               <div className="flex flex-wrap items-baseline justify-between gap-3">
                 <h2 className="font-serif text-3xl text-ink">The record</h2>
                 <p className="flex items-center gap-4 font-sans text-xs tracking-[0.12em] text-muted uppercase">
@@ -153,77 +152,7 @@ export default function HomePage() {
                   </span>
                 </p>
               </div>
-              {parts.map((part) => (
-                <div key={part.meta.id} className="space-y-8">
-                  <header>
-                    <h3
-                      id={part.meta.id}
-                      className="font-serif text-3xl text-ink"
-                    >
-                      {part.meta.label}
-                    </h3>
-                    <p className="mt-2 max-w-xl font-sans text-sm leading-relaxed text-muted">
-                      {part.meta.description}
-                    </p>
-                  </header>
-                  {part.classes.map((section) => (
-                    <section
-                      key={`${part.meta.id}-${section.meta.id}`}
-                      aria-labelledby={`${part.meta.id}-${section.meta.id}`}
-                    >
-                      <div className="flex items-baseline justify-between gap-4 border-b-2 border-ink pb-1.5">
-                        <h4
-                          id={`${part.meta.id}-${section.meta.id}`}
-                          className="font-serif text-2xl text-ink"
-                        >
-                          {section.meta.label}
-                        </h4>
-                        <p className="font-sans text-xs tracking-[0.12em] text-nitrogen uppercase">
-                          {section.compounds.length}
-                        </p>
-                      </div>
-                      <p className="mt-2 font-sans text-sm text-muted">
-                        {section.meta.description}
-                      </p>
-                      <ul className="mt-2">
-                        {section.compounds.map((compound) => {
-                          const status = compoundStatus(compound);
-                          const tiers = tiersPresent(compound);
-                          return (
-                            <li key={compound.slug} className="border-b border-rule">
-                              <Link
-                                href={`/compounds/${compound.slug}`}
-                                className="group grid grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 rounded-md py-3.5 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:py-2.5 sm:hover:bg-nitrogen-wash"
-                              >
-                                <span className="translate-y-0.5 self-center">
-                                  <KindMark kind={compound.kind} />
-                                </span>
-                                <span className="min-w-0">
-                                  <span className="font-serif text-xl text-ink transition-colors group-hover:text-nitrogen">
-                                    {compound.name}
-                                  </span>
-                                  <span className="mt-0.5 block font-sans text-xs tracking-[0.12em] text-muted uppercase sm:hidden">
-                                    {MARKET_META[compound.market].label}
-                                  </span>
-                                </span>
-                                <span className="col-start-2 font-sans text-xs tracking-[0.12em] text-ink-soft uppercase sm:col-start-auto sm:text-right">
-                                  <span className="hidden sm:inline">
-                                    {MARKET_META[compound.market].label}
-                                    {" · "}
-                                  </span>
-                                  {status === "stub"
-                                    ? "Stub"
-                                    : tiers.map((tier) => TIER_META[tier].short).join(" · ")}
-                                </span>
-                              </Link>
-                            </li>
-                          );
-                        })}
-                      </ul>
-                    </section>
-                  ))}
-                </div>
-              ))}
+              <RecordIndex />
             </div>
           </div>
         </div>
