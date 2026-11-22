@@ -14,6 +14,10 @@
   --nitrogen: #1d5fa8;
   --nitrogen-soft: #3f7ec4;
   --nitrogen-wash: #e7eef7;
+
+  /* Unverified pages and stand-in citations. Cooler than the warm paper card. */
+  --stub: #1a4d86;
+  --stub-wash: #e7eef7;
   --carbon: #2a2622;
   color-scheme: light;
 }
@@ -31,6 +35,8 @@
   --color-nitrogen: var(--nitrogen);
   --color-nitrogen-soft: var(--nitrogen-soft);
   --color-nitrogen-wash: var(--nitrogen-wash);
+  --color-stub: var(--stub);
+  --color-stub-wash: var(--stub-wash);
 }
 
 body {
