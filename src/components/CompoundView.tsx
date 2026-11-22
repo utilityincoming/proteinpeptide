@@ -1,14 +1,62 @@
 import { TierBadge } from "@/components/TierBadge";
 import {
   CLASS_META,
+  EVIDENCE_TIERS,
   MARKET_META,
   SUBSTANCE_KIND_LABEL,
   TIER_META,
   citedClaims,
   groupClaimsByTier,
   isStub,
+  tiersPresent,
   type Compound,
+  type EvidenceTier,
 } from "@/lib/compound";
+
+function provenanceName(present: EvidenceTier[]): string {
+  if (present.length === 0) return "Provenance tiers cited on this page: none";
+  const labels = present.map((tier) => TIER_META[tier].label);
+  return `Provenance tiers cited on this page: ${labels.join(", ")}`;
+}
+
+function ProvenanceStrip({ compound }: { compound: Compound }) {
+  const present = tiersPresent(compound);
+  const citedTiers = new Set(present);
+
+  return (
+    <ol
+      aria-label={provenanceName(present)}
+      className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2"
+    >
+      {EVIDENCE_TIERS.map((tier) => {
+        const meta = TIER_META[tier];
+        const cited = citedTiers.has(tier);
+        const fill =
+          tier === "reference" ? "bg-reference" : "bg-nitrogen";
+        return (
+          <li key={tier}>
+            <span className="sr-only">
+              {meta.label}, {cited ? "cited" : "not cited"}
+            </span>
+            <span
+              aria-hidden
+              className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] tracking-normal text-ink-soft"
+            >
+              <span
+                className={`inline-block h-2.5 w-2.5 shrink-0 border ${
+                  cited
+                    ? `${fill} border-transparent`
+                    : "border-rule bg-transparent"
+                }`}
+              />
+              {meta.short}
+            </span>
+          </li>
+        );
+      })}
+    </ol>
+  );
+}
 
 function formatSourceDate(iso: string): string {
   const [year, month, day] = iso.split("-");
@@ -36,9 +84,12 @@ export function CompoundView({ compound }: { compound: Compound }) {
         {SUBSTANCE_KIND_LABEL[compound.kind]} · {classLabel} ·{" "}
         {MARKET_META[compound.market].label}
       </p>
-      <h1 className="mt-2 font-serif text-4xl leading-tight text-ink">
-        {compound.name}
-      </h1>
+      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
+        <h1 className="font-serif text-4xl leading-tight text-ink">
+          {compound.name}
+        </h1>
+        <ProvenanceStrip compound={compound} />
+      </div>
       {compound.aliases.length > 0 && (
         <p className="mt-2 font-sans text-sm text-muted">
           Also recorded as {compound.aliases.join(", ")}.
@@ -46,8 +97,8 @@ export function CompoundView({ compound }: { compound: Compound }) {
       )}
 
       {stub ? (
-        <section className="mt-8 border border-rule bg-paper-raised px-4 py-4">
-          <h2 className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
+        <section className="mt-8 border border-dashed border-stub bg-stub-wash px-4 py-4">
+          <h2 className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-stub uppercase">
             Stub
           </h2>
           <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
@@ -90,7 +141,7 @@ export function CompoundView({ compound }: { compound: Compound }) {
                           Source date {formatSourceDate(claim.date)}
                         </span>
                         {claim.placeholder && (
-                          <span className="border border-dashed border-rule px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-ink-soft uppercase">
+                          <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
                             Placeholder citation
                           </span>
                         )}
