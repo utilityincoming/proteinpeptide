@@ -1,24 +1,24 @@
 @import "tailwindcss";
 
 :root {
-  --paper: #f4f0e8;
-  --ink: #1c1915;
-  --ink-soft: #3c362f;
-  --muted: #6e655c;
-  --rule: #d4cbbd;
-  --paper-raised: #fbf8f2;
+  --paper: #f5f8fc;
+  --ink: #101d32;
+  --ink-soft: #354963;
+  --muted: #50647a;
+  --rule: #d4dfea;
+  --paper-raised: #ffffff;
 
   /* Nitrogen peptide complex accents. Teal is the reference residue carried
      over from the mark; nitrogen blue is the amine the backbone turns on. */
-  --reference: #1f4d48;
-  --nitrogen: #1d5fa8;
+  --reference: #176354;
+  --nitrogen: #194fb3;
   --nitrogen-soft: #3f7ec4;
-  --nitrogen-wash: #e7eef7;
+  --nitrogen-wash: #eaf2fe;
 
-  /* Unverified pages and stand-in citations. Cooler than the warm paper card. */
+  /* Unverified pages and stand-in citations. */
   --stub: #1a4d86;
-  --stub-wash: #e7eef7;
-  --carbon: #2a2622;
+  --stub-wash: #eaf2fe;
+  --carbon: #23344b;
   color-scheme: light;
 }
 
@@ -44,7 +44,7 @@ body {
   background-color: var(--paper);
   background-image: radial-gradient(
     ellipse 55% 28% at 100% -4%,
-    rgb(29 95 168 / 0.07),
+    rgb(25 79 179 / 0.06),
     transparent 60%
   );
   color: var(--ink);
@@ -63,15 +63,15 @@ body {
 }
 
 .home-hero {
-  background: radial-gradient(ellipse at 90% 22%, #deebea, transparent 70%),
+  background: radial-gradient(ellipse at 90% 22%, #e1edfd, transparent 70%),
     var(--paper-raised);
 }
 
 .backbone-grid {
   background-image:
-    radial-gradient(ellipse at center, rgb(65 138 153 / 0.24), transparent 75%),
-    linear-gradient(rgb(169 220 230 / 0.09) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(169 220 230 / 0.09) 1px, transparent 1px);
+    radial-gradient(ellipse at center, rgb(171 202 250 / 0.38), transparent 75%),
+    linear-gradient(rgb(58 95 145 / 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(58 95 145 / 0.11) 1px, transparent 1px);
   background-size: auto, 24px 24px, 24px 24px;
   background-position: center;
 }

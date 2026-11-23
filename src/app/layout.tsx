@@ -21,21 +21,22 @@ const serif = Source_Serif_4({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f4f0e8",
+  themeColor: "#f5f8fc",
 };
+
+const description =
+  "Look up proteins and peptides and see the type of evidence and source date for each claim.";
 
 export const metadata: Metadata = {
   title: {
     default: "Protein Peptide",
     template: "%s · Protein Peptide",
   },
-  description:
-    "A reference that records peptides and the bioactive proteins beside them claim by claim. Each claim carries a provenance tier and the date of its source.",
+  description,
   metadataBase: new URL("https://proteinpeptide.com"),
   openGraph: {
     title: "Protein Peptide",
-    description:
-      "Peptides and the bioactive proteins beside them, claim by claim. Provenance and source date stay separate.",
+    description,
     siteName: "Protein Peptide",
     type: "website",
   },
