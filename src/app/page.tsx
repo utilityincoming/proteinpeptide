@@ -8,21 +8,8 @@ export default function HomePage() {
 
   return (
     <div>
-      {/* Hero: the nitrogen peptide complex */}
-      <section className="relative overflow-hidden border-b border-rule bg-paper-raised">
-        <div
-          aria-hidden
-          className="lattice pointer-events-none absolute inset-0 opacity-[0.07]"
-        />
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -top-24 -right-24 h-72 w-72 rounded-full"
-          style={{
-            background:
-              "radial-gradient(closest-side, var(--nitrogen-wash), transparent)",
-          }}
-        />
-        <div className="relative mx-auto grid w-full max-w-5xl gap-10 px-5 py-14 sm:px-8 sm:py-20 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
+      <section className="home-hero border-b border-rule">
+        <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-12 sm:px-8 sm:py-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
           <div className="max-w-xl">
             <p className="inline-flex items-center gap-2 rounded-full border border-nitrogen/30 bg-nitrogen-wash px-3 py-1 font-sans text-[0.68rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
               <span className="inline-block h-1.5 w-1.5 rounded-full bg-nitrogen" />
@@ -47,7 +34,6 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-nitrogen"
               >
                 Open the record
-                <span aria-hidden>↓</span>
               </a>
               <p className="text-sm text-muted">
                 <span className="font-semibold text-ink">{total}</span>{" "}
@@ -58,34 +44,14 @@ export default function HomePage() {
             </div>
           </div>
 
-          <figure className="rounded-xl border border-rule bg-paper/60 p-5 shadow-sm backdrop-blur-sm sm:p-7">
-            <PeptideBackbone />
-            <figcaption className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 font-sans text-xs text-muted">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-full bg-nitrogen" />
-                Nitrogen
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-full border" style={{ borderColor: "var(--carbon)" }} />
-                Carbon
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="inline-block h-2.5 w-2.5 rounded-full" style={{ background: "var(--reference)" }} />
-                Carbonyl oxygen
-              </span>
-              <span className="ml-auto tracking-[0.12em] uppercase">
-                Amide bond in blue
-              </span>
-            </figcaption>
-          </figure>
+          <PeptideBackbone />
         </div>
       </section>
 
       <section className="border-b border-rule">
         <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-14 sm:px-8 sm:grid-cols-3 sm:gap-0">
           <div className="sm:pr-8">
-            <p className="font-serif text-3xl leading-none text-nitrogen/80">01</p>
-            <p className="mt-4 font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+            <p className="font-sans text-sm font-semibold tracking-[0.12em] text-nitrogen uppercase">
               Protein
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
@@ -99,8 +65,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="border-rule sm:border-l sm:px-8">
-            <p className="font-serif text-3xl leading-none text-nitrogen/80">02</p>
-            <p className="mt-4 font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+            <p className="font-sans text-sm font-semibold tracking-[0.12em] text-nitrogen uppercase">
               Peptide
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
@@ -114,8 +79,7 @@ export default function HomePage() {
             </p>
           </div>
           <div className="border-rule sm:border-l sm:pl-8">
-            <p className="font-serif text-3xl leading-none text-nitrogen/80">03</p>
-            <p className="mt-4 font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
+            <p className="font-sans text-sm font-semibold tracking-[0.12em] text-nitrogen uppercase">
               The discovery
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
