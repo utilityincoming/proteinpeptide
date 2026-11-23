@@ -293,10 +293,10 @@ function research(entry: {
 
 /**
  * Names added so the catalog can be read in order: proteins, prescribed
- * peptides, research-use-only peptides. Every one of these is a stub.
+ * peptides, research-use-only peptides. Sourced records retain their catalog position.
  */
 export const catalogStubs: Compound[] = [
-  stub({
+  {
     slug: "insulin-lispro",
     name: "Insulin lispro",
     aliases: ["Humalog"],
@@ -304,7 +304,29 @@ export const catalogStubs: Compound[] = [
     molecularClass: "metabolic",
     part: "proteins",
     market: "approved",
-  }),
+    overview:
+      "Insulin lispro is a rapid-acting analog of human insulin. The Humalog label describes the analog and identifies the patients covered by its indication.",
+    claims: [
+      {
+        id: "insulin-lispro-identity",
+        tier: "reference",
+        text:
+          "Insulin lispro is a rapid-acting human insulin analog in which the amino acids at positions B28 and B29 are reversed relative to human insulin.",
+        source: "DailyMed, Humalog prescribing information, Description. SPL version 87.",
+        date: "2026-06-16",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87",
+      },
+      {
+        id: "insulin-lispro-indication",
+        tier: "clinical",
+        text:
+          "Humalog is indicated to improve glycemic control in adults and children with diabetes mellitus.",
+        source: "DailyMed, Humalog prescribing information, Indications and Usage, section 1. SPL version 87.",
+        date: "2026-06-16",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87",
+      },
+    ],
+  },
   stub({
     slug: "insulin-aspart",
     name: "Insulin aspart",
@@ -363,7 +385,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
   }),
-  stub({
+  {
     slug: "darbepoetin",
     name: "Darbepoetin alfa",
     aliases: ["Aranesp"],
@@ -371,8 +393,30 @@ export const catalogStubs: Compound[] = [
     molecularClass: "hematopoietic",
     part: "proteins",
     market: "approved",
-  }),
-  stub({
+    overview:
+      "Darbepoetin alfa belongs to the erythropoietin family. The Aranesp label describes its structure and lists anemia associated with chronic kidney disease among its indications.",
+    claims: [
+      {
+        id: "darbepoetin-identity",
+        tier: "reference",
+        text:
+          "Darbepoetin alfa is a 165-amino-acid erythropoiesis-stimulating protein. It has five N-linked carbohydrate chains, compared with three on recombinant human erythropoietin.",
+        source: "DailyMed, Aranesp prescribing information, Description. SPL version 161.",
+        date: "2026-07-07",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0fd36cb9-c4f6-4167-93c9-8530865db3f9&version=161",
+      },
+      {
+        id: "darbepoetin-indication",
+        tier: "clinical",
+        text:
+          "Aranesp is indicated for anemia due to chronic kidney disease in patients on dialysis and in patients who are not on dialysis.",
+        source: "DailyMed, Aranesp prescribing information, Indications and Usage, section 1.1. SPL version 161.",
+        date: "2026-07-07",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0fd36cb9-c4f6-4167-93c9-8530865db3f9&version=161",
+      },
+    ],
+  },
+  {
     slug: "pegfilgrastim",
     name: "Pegfilgrastim",
     aliases: ["Neulasta"],
@@ -380,7 +424,29 @@ export const catalogStubs: Compound[] = [
     molecularClass: "hematopoietic",
     part: "proteins",
     market: "approved",
-  }),
+    overview:
+      "Pegfilgrastim is filgrastim linked to polyethylene glycol. The Neulasta label describes the conjugate and its use in certain patients receiving chemotherapy.",
+    claims: [
+      {
+        id: "pegfilgrastim-identity",
+        tier: "reference",
+        text:
+          "Pegfilgrastim is a conjugate of filgrastim and monomethoxy polyethylene glycol.",
+        source: "DailyMed, Neulasta prescribing information, Description. SPL version 161.",
+        date: "2026-08-05",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fdfe5d72-6b80-435a-afa4-c5d74dd852ce&version=161",
+      },
+      {
+        id: "pegfilgrastim-indication",
+        tier: "clinical",
+        text:
+          "Neulasta is indicated to reduce infections manifested by febrile neutropenia in adults and children with non-myeloid cancers receiving myelosuppressive anticancer drugs associated with a clinically significant risk of febrile neutropenia.",
+        source: "DailyMed, Neulasta prescribing information, Indications and Usage, section 1.1. SPL version 161.",
+        date: "2026-08-05",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fdfe5d72-6b80-435a-afa4-c5d74dd852ce&version=161",
+      },
+    ],
+  },
   stub({
     slug: "palifermin",
     name: "Palifermin",
@@ -458,7 +524,7 @@ export const catalogStubs: Compound[] = [
       },
     ],
   },
-  stub({
+  {
     slug: "dulaglutide",
     name: "Dulaglutide",
     aliases: ["Trulicity"],
@@ -466,7 +532,29 @@ export const catalogStubs: Compound[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview:
+      "Dulaglutide is a GLP-1 receptor agonist. Its fusion protein structure includes a GLP-1 analog, and the Trulicity label describes its use in type 2 diabetes.",
+    claims: [
+      {
+        id: "dulaglutide-identity",
+        tier: "reference",
+        text:
+          "The Trulicity label describes dulaglutide as a fusion protein with two identical chains. Each contains a GLP-1 analog linked to a modified human IgG4 Fc portion.",
+        source: "DailyMed, Trulicity prescribing information, Description. SPL version 62.",
+        date: "2026-06-16",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309&version=62",
+      },
+      {
+        id: "dulaglutide-indication",
+        tier: "clinical",
+        text:
+          "Trulicity is indicated alongside diet and exercise to improve glycemic control in adults and children aged 10 years and older with type 2 diabetes.",
+        source: "DailyMed, Trulicity prescribing information, Indications and Usage, section 1. SPL version 62.",
+        date: "2026-06-16",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309&version=62",
+      },
+    ],
+  },
   stub({
     slug: "exenatide",
     name: "Exenatide",
@@ -590,7 +678,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
   }),
-  stub({
+  {
     slug: "oxytocin",
     name: "Oxytocin",
     aliases: ["Pitocin"],
@@ -598,7 +686,29 @@ export const catalogStubs: Compound[] = [
     molecularClass: "reproductive",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview:
+      "Oxytocin is a nine-residue peptide. The Pitocin label describes its synthetic form and lists specific obstetric indications.",
+    claims: [
+      {
+        id: "oxytocin-identity",
+        tier: "reference",
+        text:
+          "Pitocin contains synthetic oxytocin, a peptide of nine amino acid residues.",
+        source: "DailyMed, Pitocin prescribing information, Description. SPL version 16.",
+        date: "2026-05-06",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=969d5b35-0add-4c23-9605-6a5b6ab65c95&version=16",
+      },
+      {
+        id: "oxytocin-indication",
+        tier: "clinical",
+        text:
+          "The Pitocin label lists control of postpartum uterine bleeding or hemorrhage among its indications.",
+        source: "DailyMed, Pitocin prescribing information, Indications and Usage. SPL version 16.",
+        date: "2026-05-06",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=969d5b35-0add-4c23-9605-6a5b6ab65c95&version=16",
+      },
+    ],
+  },
   stub({
     slug: "cosyntropin",
     name: "Cosyntropin",
