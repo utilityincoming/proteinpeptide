@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { InsulinFigure } from "@/components/InsulinFigure";
 
 export function ProteinPeptideGuide() {
   return (
@@ -70,6 +71,7 @@ export function ProteinPeptideGuide() {
             </article>
           </div>
         </div>
+        <InsulinFigure />
         <Link href="/glossary" className="mt-5 inline-flex min-h-11 items-center font-sans text-base font-semibold text-nitrogen underline underline-offset-4">
           Explore the illustrated glossary
         </Link>

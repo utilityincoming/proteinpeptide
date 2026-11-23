@@ -158,38 +158,34 @@ export function TierScale() {
   );
 }
 
-export function AxesFigure() {
+export function EvidenceDateFigure() {
   return (
     <figure className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
       <figcaption className="font-serif text-xl text-ink">
         Evidence tier and source date
       </figcaption>
-      <svg
-        viewBox="0 0 360 164"
-        role="img"
-        aria-labelledby="axes-title axes-desc"
-        className="mt-3 h-auto w-full max-w-lg"
-      >
-        <title id="axes-title">Two examples of evidence tier and source date</title>
-        <desc id="axes-desc">
-          A 2019 clinical claim sits higher on the evidence tier axis than a 2024
-          community claim. Each point aligns with its date on the horizontal axis.
-        </desc>
-        <g fill="var(--muted)" fontFamily="inherit" fontSize="13">
-          <text x="16" y="16">Evidence tier</text>
-          <text x="70" y="144" textAnchor="middle">2019</text>
-          <text x="263" y="144" textAnchor="middle">2024</text>
-          <text x="344" y="160" textAnchor="end">Source date</text>
-        </g>
-        <path d="M16 24 V124 H344" fill="none" stroke="var(--muted)" />
-        <path d="M16 48 H70 V124 M16 96 H263 V124" fill="none" stroke="var(--muted)" strokeDasharray="3 4" />
-        <circle cx="70" cy="48" r="6" fill={INK.clinical} />
-        <circle cx="263" cy="96" r="6" fill={INK.community} />
-        <g fill="var(--ink)" fontFamily="inherit" fontSize="15" fontWeight="600">
-          <text x="83" y="53">Clinical</text>
-          <text x="263" y="83" textAnchor="middle">Community</text>
-        </g>
-      </svg>
+      <table className="mt-4 w-full table-fixed border-collapse text-center font-sans text-sm leading-snug text-ink">
+        <caption className="mb-2 text-left font-sans text-sm text-muted">Two example claims</caption>
+        <thead>
+          <tr>
+            <th scope="col" className="w-1/2 border-b border-rule pb-2 text-left font-semibold">Evidence tier</th>
+            <th scope="col" className="border-b border-rule pb-2 font-semibold">2019</th>
+            <th scope="col" className="border-b border-rule pb-2 font-semibold">2024</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" className="border-b border-rule py-2 text-left font-medium">Clinical</th>
+            <td className="border-b border-rule bg-nitrogen-wash px-1 py-2 font-semibold">Claim A</td>
+            <td className="border-b border-rule"><span aria-hidden>–</span></td>
+          </tr>
+          <tr>
+            <th scope="row" className="border-b border-rule py-2 text-left font-medium">Community</th>
+            <td className="border-b border-rule"><span aria-hidden>–</span></td>
+            <td className="border-b border-rule bg-nitrogen-wash px-1 py-2 font-semibold">Claim B</td>
+          </tr>
+        </tbody>
+      </table>
       <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">
         Source dates are recorded separately from evidence tiers.
       </p>

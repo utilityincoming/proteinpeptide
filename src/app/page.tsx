@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { AxesFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
+import { EvidenceDateFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
 import { ProteinPeptideGuide } from "@/components/ProteinPeptideGuide";
 import { RecordIndex } from "@/components/RecordIndex";
 import { compounds } from "@/lib/catalog";
@@ -59,13 +59,13 @@ export default function HomePage() {
               Read the evidence method
             </Link>
           </section>
-          <AxesFigure />
+          <EvidenceDateFigure />
           <TierScale />
           <Link href="/story" className="group block overflow-hidden rounded-xl border border-rule bg-paper-raised hover:border-nitrogen">
             <Image
-              src="/story/lab-bench.webp"
-              width={1536}
-              height={1024}
+              src="/story/iletin-packaging.jpg"
+              width={836}
+              height={690}
               alt=""
               sizes="(min-width: 1024px) 272px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
               className="aspect-video w-full object-cover"
