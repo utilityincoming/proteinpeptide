@@ -1,7 +1,15 @@
-import type { Compound, MarketLabel, MolecularClass } from "./compound";
+import type { Claim, Compound, MarketLabel, MolecularClass } from "./compound";
 
-const STUB_OVERVIEW =
-  "This page records the name only. No claim here has a named source, so nothing on the entry is offered as established.";
+const STUB_OVERVIEW: Record<MarketLabel, string> = {
+  approved:
+    "An approved medicine whose write-up here is not finished yet. The approval is a filing fact, not something this page has sourced — so read the blank entry as work still pending, not as any doubt about the drug.",
+  discontinued:
+    "A medicine that was approved and later pulled from the market, though it is still looked up under its old name. The write-up here is not finished yet, so the page holds the name and little else.",
+  research_use_only:
+    "This name is sold and discussed as a research-use-only compound, never approved as a medicine. Claims about these peptides tend to run well ahead of the evidence, so the page stays bare until a specific source can be cited. A popular name is not a proven one.",
+  reference:
+    "This page records the name only. No claim here has a named source, so nothing on the entry is offered as established.",
+};
 
 function stub(entry: {
   slug: string;
@@ -14,8 +22,271 @@ function stub(entry: {
 }): Compound {
   return {
     aliases: entry.aliases ?? [],
-    overview: STUB_OVERVIEW,
+    overview: STUB_OVERVIEW[entry.market],
     claims: [],
+    ...entry,
+  };
+}
+
+const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = {
+  "cjc-1295": {
+    overview:
+      "CJC-1295 is a synthetic analog of growth-hormone-releasing hormone (GHRH), designed to persist far longer than the natural signal. It is sold for research use only and is not an approved medicine; the line below is registry identity, not evidence of an effect in people.",
+    claim: {
+      id: "cjc-1295-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 91971820, molecular formula C165H269N47O46, molecular weight 3647.2 g/mol.",
+      source: "PubChem CID 91971820. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/91971820",
+    },
+  },
+  "ipamorelin": {
+    overview:
+      "Ipamorelin is a small synthetic peptide in the growth-hormone-secretagogue group — the same “tell the pituitary to release GH” family as the GHRPs. Sold for research use only, not approved as a drug; the entry below is registry identity only.",
+    claim: {
+      id: "ipamorelin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 9831659, molecular formula C38H49N9O5, molecular weight 711.9 g/mol. The sequence recorded there is Aib-His-D-2-Nal-D-Phe-Lys-NH2.",
+      source: "PubChem CID 9831659. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/9831659",
+    },
+  },
+  "ghrp-2": {
+    overview:
+      "GHRP-2 (pralmorelin) is a growth-hormone-releasing peptide, one of the ghrelin-receptor agonists studied for their effect on GH release. Sold for research use only; the line below records its registry identity, not a clinical claim.",
+    claim: {
+      id: "ghrp-2-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 6918245, molecular formula C45H55N9O6, molecular weight 818.0 g/mol. The sequence recorded there is Ala-β-Nal-Ala-Trp-Phe-Lys-NH2.",
+      source: "PubChem CID 6918245. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918245",
+    },
+  },
+  "ghrp-6": {
+    overview:
+      "GHRP-6 is one of the original growth-hormone-releasing peptides, an agonist at the ghrelin receptor. It is sold for research use only and is not an approved medicine; the entry below is registry identity only.",
+    claim: {
+      id: "ghrp-6-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 4345065, molecular formula C46H56N12O6, molecular weight 873.0 g/mol. The sequence recorded there is H-His-D-Trp-Ala-Trp-D-Phe-Lys-NH2.",
+      source: "PubChem CID 4345065. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/4345065",
+    },
+  },
+  "hexarelin": {
+    overview:
+      "Hexarelin (examorelin) is a synthetic growth-hormone-releasing peptide related to the GHRP series. Sold for research use only, not approved as a drug; the line below is registry identity, not evidence of an effect.",
+    claim: {
+      id: "hexarelin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 6918297, molecular formula C47H58N12O6, molecular weight 887.0 g/mol. The sequence recorded there is His-D-2-methyl-Trp-Ala-Trp-D-Phe-Lys-NH2.",
+      source: "PubChem CID 6918297. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918297",
+    },
+  },
+  "aod-9604": {
+    overview:
+      "AOD-9604 is a modified fragment of the C-terminus of growth hormone, built to isolate a metabolic region of the molecule. It is sold for research use only and is not an approved medicine; the entry below is registry identity only.",
+    claim: {
+      id: "aod-9604-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 71300630, molecular formula C78H123N23O23S2, molecular weight 1815.1 g/mol.",
+      source: "PubChem CID 71300630. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/71300630",
+    },
+  },
+  "hgh-fragment-176-191": {
+    overview:
+      "This is residues 176–191 of human growth hormone, the C-terminal fragment that AOD-9604 is based on. Sold for research use only; the line below records its registry identity, not a clinical effect.",
+    claim: {
+      id: "hgh-fragment-176-191-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16131230, molecular formula C78H123N23O22S2, molecular weight 1799.1 g/mol.",
+      source: "PubChem CID 16131230. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16131230",
+    },
+  },
+  "igf-1-lr3": {
+    overview:
+      "IGF-1 LR3 (Long R3 IGF-1) is an engineered analog of IGF-1, altered at the N-terminus so it evades the binding proteins that normally restrain IGF-1. Sold for research use only, not an approved medicine. It is not resolved to a single registry entry, so the identity line below is marked as a placeholder to confirm.",
+    claim: {
+      id: "igf-1-lr3-identity",
+      tier: "reference",
+      text: "IGF-1 LR3 (Long R3 IGF-1) is an engineered analog of IGF-1: the human IGF-1 sequence carrying an arginine in place of the glutamate at position 3, with a 13-residue N-terminal extension.",
+      source:
+        "Placeholder citation — confirm this engineered IGF-1 analog’s sequence against a primary source. It does not resolve to a single PubChem or UniProt registry entry.",
+      date: "2026-11-23",
+      placeholder: true,
+    },
+  },
+  "igf-1-des": {
+    overview:
+      "IGF-1 DES is an engineered analog of IGF-1 missing the first three N-terminal residues. Sold for research use only, not an approved medicine. It is not resolved to a single registry entry, so the identity line below is marked as a placeholder to confirm.",
+    claim: {
+      id: "igf-1-des-identity",
+      tier: "reference",
+      text: "IGF-1 DES (DES(1–3)IGF-1) is an engineered analog of IGF-1 lacking the first three N-terminal residues of the mature protein.",
+      source:
+        "Placeholder citation — confirm this engineered IGF-1 analog’s sequence against a primary source. It does not resolve to a single PubChem or UniProt registry entry.",
+      date: "2026-11-23",
+      placeholder: true,
+    },
+  },
+  "kisspeptin-10": {
+    overview:
+      "Kisspeptin-10 is the ten-residue active fragment of kisspeptin, the hormone that sits upstream of GnRH and helps switch on the reproductive axis. Sold for research use only; the line below is registry identity, not a clinical claim.",
+    claim: {
+      id: "kisspeptin-10-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 25240297, molecular formula C63H83N17O14, molecular weight 1302.4 g/mol.",
+      source: "PubChem CID 25240297. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/25240297",
+    },
+  },
+  "melanotan-ii": {
+    overview:
+      "Melanotan II is a synthetic cyclic analog of α-melanocyte-stimulating hormone (α-MSH), an agonist across several melanocortin receptors. It is sold for research use only and is not an approved medicine; the entry below is registry identity only.",
+    claim: {
+      id: "melanotan-ii-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 92432, molecular formula C50H69N15O9, molecular weight 1024.2 g/mol. The sequence recorded there is Ac-Nle-Cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-NH2.",
+      source: "PubChem CID 92432. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/92432",
+    },
+  },
+  "bpc-157": {
+    overview:
+      "BPC-157 is a synthetic peptide whose sequence is drawn from a protein found in gastric juice. Almost all of the evidence for it is preclinical, in animals and cells. It is sold for research use only and is not an approved medicine; the line below is registry identity, not proof of an effect in people.",
+    claim: {
+      id: "bpc-157-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 9941957, molecular formula C62H98N16O22, molecular weight 1419.5 g/mol. The sequence recorded there is Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val.",
+      source: "PubChem CID 9941957. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941957",
+    },
+  },
+  "tb-500": {
+    overview:
+      "TB-500 is the acetylated active fragment of thymosin β-4, a protein involved in cell migration and tissue repair. Its evidence is largely preclinical. Sold for research use only, not an approved drug; the entry below is registry identity only.",
+    claim: {
+      id: "tb-500-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 62707662, molecular formula C38H68N10O14, molecular weight 889.0 g/mol. The sequence recorded there is Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH.",
+      source: "PubChem CID 62707662. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/62707662",
+    },
+  },
+  "thymosin-alpha-1": {
+    overview:
+      "Thymosin alpha-1 (thymalfasin) is an immune-signaling peptide; it is an approved medicine in some countries but is listed here under the research-use-only names by which it is also sold. The line below records its registry identity, not a U.S. clinical claim.",
+    claim: {
+      id: "thymosin-alpha-1-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16130571, molecular formula C129H215N33O55, molecular weight 3108.3 g/mol.",
+      source: "PubChem CID 16130571. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16130571",
+    },
+  },
+  "ll-37": {
+    overview:
+      "LL-37 is the human cathelicidin, a natural antimicrobial peptide of the innate immune system. It is a genuine endogenous human peptide, sold here as a research-use-only compound; the line below is registry identity, not a clinical claim.",
+    claim: {
+      id: "ll-37-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16198951, molecular formula C205H340N60O53, molecular weight 4493 g/mol. The sequence recorded there is Leu-Leu-Gly-Asp-Phe-Phe-Arg-Lys-Ser-Lys-Glu-Lys-Ile-Gly-Lys-Glu-Phe-Lys-Arg-Ile-Val-Gln-Arg-Ile-Lys-Asp-Phe-Leu-Arg-Asn-Leu-Val-Pro-Arg-Thr-Glu-Ser.",
+      source: "PubChem CID 16198951. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16198951",
+    },
+  },
+  "selank": {
+    overview:
+      "Selank is a synthetic peptide based on the immune-signaling peptide tuftsin, studied in Russia as an anxiolytic. Sold for research use only and not an approved medicine; the entry below is registry identity only.",
+    claim: {
+      id: "selank-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 11765600, molecular formula C33H57N11O9, molecular weight 751.9 g/mol. The sequence recorded there is Thr-Lys-Pro-Arg-Pro-Gly-Pro.",
+      source: "PubChem CID 11765600. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/11765600",
+    },
+  },
+  "semax": {
+    overview:
+      "Semax is a synthetic peptide related to a fragment of ACTH, studied in Russia for the brain. It is sold for research use only and is not an approved medicine elsewhere; the line below is registry identity, not a clinical claim.",
+    claim: {
+      id: "semax-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 9811102, molecular formula C37H51N9O10S, molecular weight 813.9 g/mol. The sequence recorded there is Met-Glu-His-Phe-Pro-Gly-Pro.",
+      source: "PubChem CID 9811102. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/9811102",
+    },
+  },
+  "epitalon": {
+    overview:
+      "Epitalon is a synthetic tetrapeptide derived from a pineal extract, promoted around aging claims that rest on very thin evidence. Sold for research use only, not an approved medicine; the entry below is registry identity only.",
+    claim: {
+      id: "epitalon-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 219042, molecular formula C14H22N4O9, molecular weight 390.35 g/mol. The sequence recorded there is Ala-Glu-Asp-Gly.",
+      source: "PubChem CID 219042. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/219042",
+    },
+  },
+  "dsip": {
+    overview:
+      "DSIP, delta sleep-inducing peptide, is a short endogenous peptide named for an effect reported in early animal work that has never been firmly established. Sold for research use only; the line below is registry identity, not a clinical claim.",
+    claim: {
+      id: "dsip-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 68816, molecular formula C35H48N10O15, molecular weight 848.8 g/mol. The sequence recorded there is H-Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu-OH.",
+      source: "PubChem CID 68816. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/68816",
+    },
+  },
+  "mots-c": {
+    overview:
+      "MOTS-c is a mitochondrial-derived peptide — a small peptide encoded within mitochondrial DNA — studied for a role in metabolism. Its evidence is preclinical. Sold for research use only, not an approved drug; the entry below is registry identity only.",
+    claim: {
+      id: "mots-c-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 146675088, molecular formula C101H152N28O22S2, molecular weight 2174.6 g/mol. The sequence recorded there is Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg.",
+      source: "PubChem CID 146675088. Registry lookup.",
+      date: "2026-11-23",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/146675088",
+    },
+  },
+};
+
+function research(entry: {
+  slug: string;
+  name: string;
+  aliases?: string[];
+  kind: Compound["kind"];
+  molecularClass: MolecularClass;
+  part: Compound["part"];
+  market: MarketLabel;
+}): Compound {
+  const mono = RESEARCH_MONOGRAPHS[entry.slug];
+  return {
+    aliases: entry.aliases ?? [],
+    overview: mono.overview,
+    claims: [mono.claim],
     ...entry,
   };
 }
@@ -61,7 +332,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "This page quotes the Lantus SoloStar indication. It does not describe the amino-acid substitutions, and it does not cover other insulin glargine products.",
+      "Insulin glargine is a long-acting insulin, engineered to come out of solution slowly under the skin so one dose covers a day of baseline need rather than a single meal. This page quotes the Lantus SoloStar indication; it does not describe the amino-acid substitutions, and it does not cover other insulin glargine products.",
     claims: [
       {
         id: "glargine-lantus-indication",
@@ -174,7 +445,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "The claim below quotes the Victoza label. Saxenda is another liraglutide product and is not cited on this page.",
+      "Liraglutide is a GLP-1 analog carrying a fatty-acid chain that binds albumin and stretches its action to roughly a day — the same incretin idea as semaglutide, a generation earlier. The claim below quotes the Victoza label; Saxenda is another liraglutide product and is not cited on this page.",
     claims: [
       {
         id: "liraglutide-victoza",
@@ -223,7 +494,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "The claim below quotes the Mounjaro label for type 2 diabetes. Zepbound is another tirzepatide product and is not cited on this page.",
+      "Tirzepatide is a single peptide that activates two incretin receptors at once, GIP and GLP-1 — the dual approach the label itself spells out. The claim below quotes the Mounjaro label for type 2 diabetes; Zepbound is another tirzepatide product and is not cited on this page.",
     claims: [
       {
         id: "tirzepatide-mounjaro",
@@ -253,7 +524,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "The claim below quotes the Lupron Depot 3.75 mg label only. Other leuprolide products have other indications and are not cited here.",
+      "Leuprolide is a GnRH analog with a paradox at its center: in natural pulses GnRH switches sex-hormone production on, but a potent analog given steadily overwhelms the pituitary and shuts that production down — which is how it treats hormone-driven conditions. The claim below quotes the Lupron Depot 3.75 mg label only; other leuprolide products have other indications and are not cited here.",
     claims: [
       {
         id: "leuprolide-lupron-375",
@@ -437,7 +708,7 @@ export const catalogStubs: Compound[] = [
     market: "approved",
   }),
 
-  stub({
+  research({
     slug: "cjc-1295",
     name: "CJC-1295",
     kind: "peptide",
@@ -445,7 +716,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "ipamorelin",
     name: "Ipamorelin",
     kind: "peptide",
@@ -453,7 +724,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "ghrp-2",
     name: "GHRP-2",
     kind: "peptide",
@@ -461,7 +732,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "ghrp-6",
     name: "GHRP-6",
     kind: "peptide",
@@ -469,7 +740,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "hexarelin",
     name: "Hexarelin",
     kind: "peptide",
@@ -477,7 +748,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "aod-9604",
     name: "AOD-9604",
     kind: "peptide",
@@ -485,7 +756,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "hgh-fragment-176-191",
     name: "hGH fragment 176–191",
     kind: "peptide",
@@ -493,7 +764,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "igf-1-lr3",
     name: "IGF-1 LR3",
     kind: "peptide",
@@ -501,7 +772,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "igf-1-des",
     name: "IGF-1 DES",
     kind: "peptide",
@@ -509,7 +780,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "kisspeptin-10",
     name: "Kisspeptin-10",
     kind: "peptide",
@@ -517,7 +788,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "melanotan-ii",
     name: "Melanotan II",
     kind: "peptide",
@@ -525,7 +796,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "bpc-157",
     name: "BPC-157",
     kind: "peptide",
@@ -533,7 +804,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "tb-500",
     name: "TB-500",
     aliases: ["thymosin beta-4 fragment"],
@@ -542,7 +813,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "thymosin-alpha-1",
     name: "Thymosin alpha-1",
     aliases: ["thymalfasin"],
@@ -551,7 +822,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "ll-37",
     name: "LL-37",
     kind: "peptide",
@@ -559,7 +830,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "selank",
     name: "Selank",
     kind: "peptide",
@@ -567,7 +838,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "semax",
     name: "Semax",
     kind: "peptide",
@@ -575,7 +846,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "epitalon",
     name: "Epitalon",
     kind: "peptide",
@@ -583,7 +854,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "dsip",
     name: "DSIP",
     aliases: ["delta sleep-inducing peptide"],
@@ -592,7 +863,7 @@ export const catalogStubs: Compound[] = [
     part: "research_peptides",
     market: "research_use_only",
   }),
-  stub({
+  research({
     slug: "mots-c",
     name: "MOTS-c",
     kind: "peptide",

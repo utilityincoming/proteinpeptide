@@ -156,7 +156,8 @@ test("the catalog lists proteins, then prescribed peptides, then research-use-on
   assert.ok(bpc);
   assert.equal(bpc.part, "research_peptides");
   assert.equal(bpc.market, "research_use_only");
-  assert.equal(isStub(bpc), true);
+  assert.equal(isStub(bpc), false);
+  assert.deepEqual(tiersPresent(bpc), ["reference"]);
 
   const sermorelin = getCompound("sermorelin");
   assert.ok(sermorelin);
@@ -170,6 +171,32 @@ test("the catalog lists proteins, then prescribed peptides, then research-use-on
 
   const egf = getCompound("egf");
   assert.equal(egf?.market, "reference");
+});
+
+test("research-use-only peptides are reference monographs with a registry identity", () => {
+  const mots = getCompound("mots-c");
+  assert.ok(mots);
+  assert.equal(isStub(mots), false);
+  assert.deepEqual(tiersPresent(mots), ["reference"]);
+  const identity = mots.claims.find((claim) => claim.id === "mots-c-pubchem");
+  assert.ok(identity);
+  assert.equal(identity.placeholder, undefined);
+  assert.match(identity.source, /PubChem CID/);
+  assert.ok(identity.url?.startsWith("https://pubchem.ncbi.nlm.nih.gov/compound/"));
+  // Where PubChem lists a residue sequence, it is carried on the identity line.
+  assert.match(identity.text, /Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg/);
+  const bpc = getCompound("bpc-157");
+  assert.match(bpc?.claims[0].text ?? "", /sequence recorded there is Gly-Glu-Pro/);
+
+  // The two engineered IGF-1 analogs resolve to no single registry entry, so
+  // they are honest placeholders rather than fabricated registry hits.
+  for (const slug of ["igf-1-lr3", "igf-1-des"]) {
+    const analog = getCompound(slug);
+    assert.ok(analog);
+    assert.equal(isStub(analog), false);
+    assert.equal(analog.claims[0].placeholder, true);
+    assert.match(analog.claims[0].source, /Placeholder/);
+  }
 });
 
 test("claims group by tier and sort by source date inside the tier", () => {
