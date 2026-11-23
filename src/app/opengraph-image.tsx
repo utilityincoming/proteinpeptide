@@ -1,8 +1,15 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Protein Peptide — claims kept with their sources";
+export const alt = "Protein Peptide, a reference for proteins and peptides with sources for each claim.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
+
+const chain = [
+  { x: 816, y: 314, color: "#7ccaff" },
+  { x: 914, y: 216, color: "#eff9f6" },
+  { x: 1012, y: 314, color: "#72d2a6" },
+  { x: 1110, y: 216, color: "#7ccaff" },
+];
 
 export default function OpenGraphImage() {
   return new ImageResponse(
@@ -11,102 +18,41 @@ export default function OpenGraphImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#f4f0e8",
-          color: "#1c1915",
           display: "flex",
           flexDirection: "column",
-          padding: "68px 76px",
-          fontFamily: "Georgia, serif",
+          justifyContent: "space-between",
+          padding: "64px 72px",
+          backgroundColor: "#10262d",
+          backgroundImage: "radial-gradient(ellipse at 88% 48%, #214955, #10262d 68%)",
+          color: "#f5faf9",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center" }}>
-          <div
-            style={{
-              width: 36,
-              height: 44,
-              border: "3px solid #1c1915",
-              marginRight: 8,
-            }}
-          />
-          <div style={{ width: 12, height: 3, background: "#1c1915" }} />
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 8,
-              background: "#1f4d48",
-              marginLeft: 2,
-              marginRight: 2,
-            }}
-          />
-          <div style={{ width: 10, height: 3, background: "#1c1915" }} />
-          <div
-            style={{
-              width: 14,
-              height: 14,
-              borderRadius: 8,
-              background: "#1c1915",
-              marginLeft: 2,
-            }}
-          />
-          <div
-            style={{
-              marginLeft: 22,
-              fontSize: 22,
-              letterSpacing: "0.16em",
-              color: "#6e655c",
-              fontFamily: "sans-serif",
-            }}
-          >
-            PROTEINPEPTIDE.COM
-          </div>
+        <span style={{ color: "#9fe2c3", fontSize: 28, fontWeight: 700 }}>
+          Protein Peptide
+        </span>
+
+        <div style={{ display: "flex", flexDirection: "column", width: 690 }}>
+          <span style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.06 }}>
+            A reference for proteins and peptides
+          </span>
+          <span style={{ color: "#d5e9e8", fontSize: 30, marginTop: 24 }}>
+            See the evidence and source date for each claim.
+          </span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", marginTop: 48 }}>
-          <div style={{ fontSize: 68, lineHeight: 1.05, display: "flex", flexDirection: "column" }}>
-            <span>Claims, kept with their</span>
-            <span style={{ color: "#1d5fa8" }}>sources.</span>
-          </div>
-          <div
-            style={{
-              marginTop: 28,
-              fontSize: 30,
-              lineHeight: 1.35,
-              color: "#3c362f",
-              maxWidth: 860,
-            }}
-          >
-            Proteins and peptides share one record. Each sentence carries its own provenance.
-          </div>
-        </div>
-        <div style={{ marginTop: "auto", display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ width: 16, height: 16, borderRadius: 8, background: "#1d5fa8" }} />
-          <div style={{ fontSize: 20, fontFamily: "sans-serif", color: "#3c362f" }}>Nitrogen</div>
-          <div
-            style={{
-              width: 16,
-              height: 16,
-              borderRadius: 8,
-              background: "#fbf8f2",
-              border: "2px solid #2a2622",
-              marginLeft: 12,
-            }}
-          />
-          <div style={{ fontSize: 20, fontFamily: "sans-serif", color: "#3c362f" }}>Carbon</div>
-          <div
-            style={{
-              width: 16,
-              height: 16,
-              borderRadius: 8,
-              background: "#1f4d48",
-              marginLeft: 12,
-            }}
-          />
-          <div style={{ fontSize: 20, fontFamily: "sans-serif", color: "#3c362f" }}>
-            Carbonyl oxygen
-          </div>
-        </div>
+
+        <span style={{ color: "#9fe2c3", fontSize: 24 }}>proteinpeptide.com</span>
+
+        <svg width="1200" height="630" viewBox="0 0 1200 630" style={{ position: "absolute", top: 0, left: 0 }}>
+          <path d="M816 314L914 216L1012 314L1110 216" fill="none" stroke="#81a3ab" strokeWidth="5" />
+          {chain.map(({ x, y, color }) => (
+            <g key={x}>
+              <circle cx={x} cy={y} r="37" stroke={color} strokeWidth="1" fill="none" />
+              <circle cx={x} cy={y} r="23" fill={color} />
+            </g>
+          ))}
+        </svg>
       </div>
     ),
-    { ...size },
+    size,
   );
 }

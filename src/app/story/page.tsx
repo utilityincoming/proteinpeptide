@@ -1,52 +1,53 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "How a protein became a peptide",
+  title: "From insulin discovery to peptide synthesis",
   description:
-    "The turn from a protein taken out of the body to a short chain a chemist could finish, told in four Nobel citations and nothing past them.",
+    "Four milestones in insulin discovery, protein sequencing, and peptide synthesis.",
 };
 
 const beats = [
   {
     year: "1923",
-    title: "A protein, taken from the body",
+    title: "A team discovers insulin",
     telling:
-      "Insulin entered medicine as a substance drawn out of an animal. The prize is for the discovery. The chain itself is not yet the subject.",
+      "Frederick Banting and Charles Best carried out early experiments in John Macleod’s laboratory. James Collip helped purify the insulin extract for clinical use.",
     text: "The Nobel Prize in Physiology or Medicine was awarded jointly to Frederick Grant Banting and John James Rickard Macleod for the discovery of insulin.",
     source: "Nobel Prize in Physiology or Medicine 1923, summary.",
     href: "https://www.nobelprize.org/prizes/medicine/1923/summary/",
-    compound: { href: "/compounds/insulin", label: "Insulin on this record" },
+    compound: { href: "/compounds/insulin", label: "Insulin in the catalog" },
   },
   {
     year: "1955",
-    title: "The short chain is the whole work",
+    title: "A team makes oxytocin",
     telling:
-      "A polypeptide hormone was assembled. The peptide is no longer a piece broken off a protein. It is the hormone, finished by hand.",
+      "Vincent du Vigneaud’s team synthesized oxytocin, a hormone made up of nine amino acids.",
     text: "The Nobel Prize in Chemistry was awarded to Vincent du Vigneaud for his work on biochemically important sulphur compounds, especially for the first synthesis of a polypeptide hormone.",
     source: "Nobel Prize in Chemistry 1955, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1955/summary/",
-    compound: { href: "/compounds/oxytocin", label: "Oxytocin on this record" },
+    compound: { href: "/compounds/oxytocin", label: "Oxytocin in the catalog" },
   },
   {
     year: "1958",
-    title: "The protein is a sequence",
+    title: "Insulin’s sequence is determined",
     telling:
-      "The same insulin is read residue by residue. A protein, seen this way, is a chain. A peptide is that chain when someone keeps only the stretch they can complete.",
+      "Frederick Sanger and his colleagues determined the order of amino acids in insulin. Their work showed that a protein has a defined sequence.",
     text: "The Nobel Prize in Chemistry was awarded to Frederick Sanger for his work on the structure of proteins, especially that of insulin.",
     source: "Nobel Prize in Chemistry 1958, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1958/summary/",
-    compound: { href: "/compounds/insulin", label: "The same protein, now a sequence" },
+    compound: { href: "/compounds/insulin", label: "Insulin in the catalog" },
   },
   {
     year: "1984",
-    title: "The chain becomes a decision",
+    title: "Peptide synthesis moves to a solid support",
     telling:
-      "Synthesis moves onto a solid support, one residue after another. After this, a peptide is chosen. The protein on the facing page is still the chain a body folded.",
+      "Robert Bruce Merrifield developed a way to assemble peptides on a solid support, making it easier to automate the repeated steps.",
     text: "The Nobel Prize in Chemistry was awarded to Robert Bruce Merrifield for his development of methodology for chemical synthesis on a solid matrix.",
     source: "Nobel Prize in Chemistry 1984, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1984/summary/",
-    compound: { href: "/compounds/octreotide", label: "A designed peptide on this record" },
+    compound: { href: "/compounds/octreotide", label: "Octreotide in the catalog" },
   },
 ] as const;
 
@@ -57,18 +58,28 @@ export default function StoryPage() {
         The story
       </p>
       <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
-        How a protein became a peptide.
+        From insulin discovery to peptide synthesis
       </h1>
       <p className="mt-6 text-[1.125rem] leading-relaxed text-ink-soft">
-        It did not shrink. A protein was a substance taken from a body. Then
-        it was a sequence. The short sequence, built rather than extracted,
-        is a peptide. That is the turn this record is for. The two are kin,
-        and they are not the same filing.
+        Insulin research helped scientists learn how to determine the order of
+        amino acids in a protein. Around the same time, chemists learned to build
+        short amino acid chains. These four Nobel Prize milestones trace the
+        development of both techniques.
       </p>
-      <p className="mt-4 text-[1.075rem] leading-relaxed text-ink-soft">
-        Four prizes mark the turn. Under each one, a line says what changed.
-        The sentence after it quotes the Nobel summary and stops.
-      </p>
+
+      <figure className="mt-8">
+        <Image
+          src="/story/lab-bench.webp"
+          width={1536}
+          height={1024}
+          sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), 704px"
+          alt="Sample vials, a chromatogram, and a notebook on a laboratory bench"
+          className="h-auto w-full rounded-xl border border-rule"
+        />
+        <figcaption className="mt-2 font-sans text-sm text-muted">
+          AI-generated illustration of a modern laboratory bench.
+        </figcaption>
+      </figure>
 
       <ol className="mt-14">
         {beats.map((beat, index) => (
@@ -88,7 +99,17 @@ export default function StoryPage() {
               <p className="mt-3 font-serif text-[1.15rem] leading-relaxed text-ink-soft italic">
                 {beat.telling}
               </p>
-              <blockquote className="mt-4 border-l-2 border-nitrogen/40 bg-paper-raised px-4 py-3">
+              {beat.year === "1923" && (
+                <p className="mt-2 font-sans text-sm">
+                  <a
+                    href="https://www.sciencehistory.org/education/scientific-biographies/frederick-banting-charles-best-james-collip-and-john-macleod/"
+                    className="text-nitrogen underline decoration-nitrogen/30 underline-offset-2 hover:decoration-nitrogen"
+                  >
+                    Science History Institute’s account of the insulin team
+                  </a>
+                </p>
+              )}
+              <div className="mt-4 border-l-2 border-nitrogen/40 bg-paper-raised px-4 py-3">
                 <p className="text-[1.02rem] leading-relaxed text-ink">{beat.text}</p>
                 <footer className="mt-2 font-sans text-sm text-muted">
                   <a
@@ -98,7 +119,7 @@ export default function StoryPage() {
                     {beat.source}
                   </a>
                 </footer>
-              </blockquote>
+              </div>
               <p className="mt-3 font-sans text-sm">
                 <Link
                   href={beat.compound.href}
@@ -112,56 +133,13 @@ export default function StoryPage() {
         ))}
       </ol>
 
-      <section className="mt-14 border-t border-ink pt-6">
-        <h2 className="font-serif text-2xl text-ink">Beauty, science, demand</h2>
+      <section className="mt-14 border-t border-rule pt-6">
+        <h2 className="font-serif text-2xl text-ink">How to read the catalog</h2>
         <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
-          A premium chain is not a louder claim. It is an exact one. Three
-          things meet, and either way of making it can qualify.
-        </p>
-        <div className="mt-8 space-y-8">
-          <div>
-            <h3 className="font-serif text-xl text-ink">Beauty</h3>
-            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
-              The beauty is the sequence itself: residues in an order, bonds
-              in a repeat, a fold the body already knew or a short chain small
-              enough to see whole. Nothing is added to make it pretty. The
-              chain is the form.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-serif text-xl text-ink">Science</h3>
-            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
-              Science is what makes that form reproducible. A protein made in
-              a living system — first extracted, later grown in cells — is the
-              organic product. A peptide assembled residue by residue is the
-              synthetic product. Organic here means made by a life. It does
-              not mean a softer grade. Synthetic does not mean a lesser one.
-              Both are premium when the chain in the vial is the chain that
-              was named.
-            </p>
-          </div>
-          <div>
-            <h3 className="font-serif text-xl text-ink">Demand</h3>
-            <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
-              Demand is a person who needs that named chain: insulin for
-              glucose, growth hormone for a missing signal, a designed peptide
-              where the short chain is the whole drug. Demand does not promote
-              a molecule. It asks the catalog to keep the sentence that says
-              what the product is for, and to leave unsaid what no source has
-              said.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="mt-14 border-t border-ink pt-6">
-        <h2 className="font-serif text-2xl text-ink">How the catalog keeps the turn</h2>
-        <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">
-          Proteins are filed first, as the chains a body made: insulin, growth
-          hormone, erythropoietin. Peptides are filed next, as the chains that
-          were made, from oxytocin to the incretin drugs. A research-use-only
-          name waits as a stub until a source says what it is. Nothing in that
-          order is a rank. A newer note does not climb above an older one.
+          The catalog groups records by compound type. Each claim gives the
+          date and type of its source. A reference entry might establish what
+          a compound is, while a clinical source can describe how it was
+          studied or used in people.
         </p>
         <p className="mt-4 font-sans text-sm">
           <Link href="/#record" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-ink">

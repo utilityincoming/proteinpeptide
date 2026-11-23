@@ -11,22 +11,13 @@ export default function HomePage() {
       <section className="home-hero border-b border-rule">
         <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-12 sm:px-8 sm:py-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
           <div className="max-w-xl">
-            <p className="inline-flex items-center gap-2 rounded-full border border-nitrogen/30 bg-nitrogen-wash px-3 py-1 font-sans text-[0.68rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
-              <span className="inline-block h-1.5 w-1.5 rounded-full bg-nitrogen" />
-              Evidence-tiered reference
-            </p>
-            <h1 className="mt-5 font-serif text-[2.7rem] leading-[1.03] text-ink sm:text-[3.4rem]">
-              The same alphabet,
-              <br className="hidden sm:block" /> read with{" "}
-              <span className="text-nitrogen">sources</span>.
+            <h1 className="font-serif text-[2.7rem] leading-[1.03] text-ink sm:text-[3.4rem]">
+              A reference for <span className="text-nitrogen">proteins and peptides</span>
             </h1>
             <p className="mt-6 text-[1.1rem] leading-relaxed text-ink-soft">
-              A protein is a long chain of amino acids that a living cell folds
-              into a working shape. A peptide is a shorter chain of the very
-              same amino acids, often built on purpose in a lab. They are kin,
-              not parent and fragment — so this reference files them side by
-              side, under one rule: every sentence is kept with the source it
-              came from.
+              Look up a compound and see what its sources say about it.
+              Each claim carries the type of evidence behind it and the date
+              of its source.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 font-sans">
               <a
@@ -55,13 +46,12 @@ export default function HomePage() {
               Protein
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              A chain a body folds.
+              From sequence to structure
             </p>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              Insulin, growth hormone, and erythropoietin are built by living
-              cells — tens to hundreds of residues long — and folded into shape.
-              Medicine first met them as substances drawn from tissue, long
-              before anyone could read the sequence.
+            <p className="mt-3 font-sans text-base leading-relaxed text-muted">
+              A protein contains one or more amino acid chains. The chains can
+              fold into shapes that help them do their jobs. Insulin, growth
+              hormone, and erythropoietin are examples.
             </p>
           </div>
           <div className="border-rule sm:border-l sm:px-8">
@@ -69,30 +59,29 @@ export default function HomePage() {
               Peptide
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              A chain a chemist builds.
+              Short amino acid chains
             </p>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              A peptide is a shorter run of the same amino acids, assembled one
-              residue at a time. When that short chain is the whole molecule —
-              oxytocin, semaglutide — the peptide is itself the drug, not a
-              piece broken off the protein beside it.
+            <p className="mt-3 font-sans text-base leading-relaxed text-muted">
+              Peptides generally have fewer amino acids than proteins. They
+              occur naturally, as oxytocin does, and can also be developed as
+              medicines, like semaglutide.
             </p>
           </div>
           <div className="border-rule sm:border-l sm:pl-8">
             <p className="font-sans text-sm font-semibold tracking-[0.12em] text-nitrogen uppercase">
-              The discovery
+              History
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              How one became the other.
+              Discovering, reading, and building chains
             </p>
-            <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              Across four Nobel prizes, a protein pulled from an animal became a
-              sequence that could be read, then a chain that could be made by
-              hand.{" "}
+            <p className="mt-3 font-sans text-base leading-relaxed text-muted">
+              Follow the teams and techniques behind insulin discovery, protein
+              sequencing, and peptide synthesis.
+            </p>
+            <p className="mt-3 font-sans text-base">
               <Link href="/story" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-nitrogen">
                 Read the story
               </Link>
-              .
             </p>
           </div>
         </div>
@@ -109,8 +98,8 @@ export default function HomePage() {
           <div>
             <AxesFigure />
             <p className="mt-4 font-sans text-sm leading-relaxed text-muted">
-              A stub has no cited claim. A placeholder citation has not been
-              checked against the document. Neither is offered as established.
+              A stub is an entry awaiting its first sourced claim. A
+              placeholder citation is marked for verification against the source.
             </p>
 
             <div id="record" className="mt-12 scroll-mt-24 space-y-14">
