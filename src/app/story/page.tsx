@@ -69,15 +69,23 @@ export default function StoryPage() {
 
       <figure className="mt-8">
         <Image
-          src="/story/lab-bench.webp"
-          width={1536}
-          height={1024}
+          src="/story/iletin-packaging.jpg"
+          width={836}
+          height={690}
           sizes="(max-width: 639px) calc(100vw - 40px), (max-width: 767px) calc(100vw - 64px), 704px"
-          alt="Sample vials, a chromatogram, and a notebook on a laboratory bench"
+          alt="Three cylindrical Iletin insulin packages with wooden caps and printed Lilly labels."
           className="h-auto w-full rounded-xl border border-rule"
         />
         <figcaption className="mt-2 font-sans text-sm text-muted">
-          AI-generated illustration of a modern laboratory bench.
+          Eli Lilly’s Iletin insulin packaging, about 1930. The label names both
+          Lilly and the University of Toronto.{" "}
+          <a
+            href="https://www.si.edu/object/u-10-iletin-insulin-lilly-5cc-50-units:nmah_716728"
+            className="text-nitrogen underline underline-offset-4"
+          >
+            Smithsonian National Museum of American History (CC0)
+          </a>
+          .
         </figcaption>
       </figure>
 
