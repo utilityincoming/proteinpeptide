@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { TierBadge } from "@/components/TierBadge";
 import {
   CLASS_META,
@@ -71,7 +72,7 @@ function formatSourceDate(iso: string): string {
   }).format(date);
 }
 
-export function CompoundView({ compound }: { compound: Compound }) {
+export function CompoundView({ compound, illustration }: { compound: Compound; illustration?: ReactNode }) {
   const stub = isStub(compound);
   const groups = groupClaimsByTier(citedClaims(compound));
   const classLabel = CLASS_META[compound.molecularClass].label;
@@ -108,6 +109,7 @@ export function CompoundView({ compound }: { compound: Compound }) {
           <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
             {compound.overview}
           </p>
+          {illustration}
           <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
             Each claim below carries an{" "}
             <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">

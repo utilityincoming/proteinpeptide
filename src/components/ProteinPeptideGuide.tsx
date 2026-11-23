@@ -21,7 +21,7 @@ export function ProteinPeptideGuide() {
               <figcaption className="font-sans text-sm font-semibold text-ink">Two examples, by amino acid count</figcaption>
               <div>
                 <div className="flex justify-between gap-3 font-sans text-sm">
-                  <Link href="/compounds/oxytocin" className="text-nitrogen underline underline-offset-4">Oxytocin</Link>
+                  <Link href="/compounds/oxytocin#molecular-figure" className="text-nitrogen underline underline-offset-4">Oxytocin</Link>
                   <span>9 residues</span>
                 </div>
                 <div aria-hidden className="mt-1 h-2 rounded-full bg-rule">
@@ -30,7 +30,7 @@ export function ProteinPeptideGuide() {
               </div>
               <div>
                 <div className="flex justify-between gap-3 font-sans text-sm">
-                  <Link href="/compounds/insulin" className="text-nitrogen underline underline-offset-4">Human insulin</Link>
+                  <Link href="/compounds/insulin#molecular-figure" className="text-nitrogen underline underline-offset-4">Human insulin</Link>
                   <span>51 residues (21 + 30)</span>
                 </div>
                 <div aria-hidden className="mt-1 flex h-2 gap-0.5 overflow-hidden rounded-full">
