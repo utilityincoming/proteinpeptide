@@ -14,7 +14,7 @@ const groups = [
   {
     label: "Evidence",
     links: [
-      { href: "/method", label: "How claims are filed" },
+      { href: "/method", label: "How we cite claims" },
       { href: "/method#evidence-tiers", label: "Evidence tiers" },
     ],
   },

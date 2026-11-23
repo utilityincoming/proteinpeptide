@@ -167,19 +167,19 @@ export const PART_META: Record<
     id: "proteins",
     label: "Proteins",
     description:
-      "These are the body's own signaling proteins, manufactured and given back as medicine: insulin for glucose, growth hormone for a missing signal, erythropoietin for red cells. The ones prescribed across the United States come first. After them are reference entries — proteins central to the science but not routine prescriptions, kept here for identity rather than for the pharmacy.",
+      "Protein medicines and reference entries for proteins such as insulin, growth hormone, and erythropoietin.",
   },
   prescribed_peptides: {
     id: "prescribed_peptides",
     label: "Peptides prescribed in the United States",
     description:
-      "Short chains approved as medicines in their own right — from the incretin drugs that reshaped diabetes and weight care to the somatostatin analogs. One name is discontinued but still searched for under its old label; discontinued means withdrawn from sale, not sold for research only.",
+      "Peptide medicines organized by class, including discontinued products that readers may know by brand name.",
   },
   research_peptides: {
     id: "research_peptides",
     label: "Research-use-only peptides",
     description:
-      "Peptides sold and discussed as research-use-only compounds. None is an approved drug, and each is described here only as far as a cited source allows. The label marks where a name sits in the catalog; it does not say whether any claim is true, and most of these entries are still stubs, waiting on a source.",
+      "Research-use-only entries. Check each record for the claims its sources support.",
   },
 };
 
