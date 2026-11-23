@@ -66,6 +66,7 @@ export const SUBSTANCE_KIND_LABEL: Record<SubstanceKind, string> = {
 };
 
 export type Claim = {
+  /** Stable within a compound. Used in the public link to this claim. */
   id: string;
   text: string;
   tier: EvidenceTier;

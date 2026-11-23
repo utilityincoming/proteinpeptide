@@ -109,62 +109,83 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
             {compound.overview}
           </p>
-          {illustration}
-          <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
-            Each claim below carries an{" "}
-            <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
-              evidence tier
-            </Link>{" "}
-            and the date of its source.
-          </p>
+          {illustration && (
+            <>
+              <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
+                Jump to evidence
+              </a>
+              {illustration}
+            </>
+          )}
+          <section aria-labelledby="evidence" className="mt-8">
+            <h2 id="evidence" className="scroll-mt-24 font-serif text-3xl text-ink">Evidence</h2>
+            <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
+              Each claim below carries an{" "}
+              <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
+                evidence tier
+              </Link>{" "}
+              and the date of its source.
+            </p>
 
-          <ol className="mt-8 space-y-10">
-            {groups.map((group) => (
-              <li key={group.tier}>
-                <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-2">
-                  <h2 className="font-serif text-2xl text-ink">
-                    {group.meta.label}
-                  </h2>
-                  <TierBadge tier={group.tier} />
-                </header>
-                <p className="mt-2 font-sans text-sm text-muted">
-                  {group.meta.meaning}
-                </p>
-                <ul className="mt-4 space-y-6">
-                  {group.claims.map((claim) => (
-                    <li key={claim.id} className="grid gap-2">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <TierBadge tier={claim.tier} />
-                        <span className="font-sans text-xs text-muted">
-                          Source date {formatSourceDate(claim.date)}
-                        </span>
-                        {claim.placeholder && (
-                          <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
-                            Placeholder citation
+            <ol className="mt-8 space-y-10">
+              {groups.map((group) => (
+                <li key={group.tier}>
+                  <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-2">
+                    <h3 className="font-serif text-2xl text-ink">
+                      {group.meta.label}
+                    </h3>
+                    <TierBadge tier={group.tier} />
+                  </header>
+                  <p className="mt-2 font-sans text-sm text-muted">
+                    {group.meta.meaning}
+                  </p>
+                  <ul className="mt-4 space-y-6">
+                    {group.claims.map((claim) => (
+                      <li
+                        key={claim.id}
+                        id={`claim-${claim.id}`}
+                        className="grid scroll-mt-24 gap-2 rounded-lg target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
+                      >
+                        <div className="flex flex-wrap items-center gap-2">
+                          <TierBadge tier={claim.tier} />
+                          <span className="font-sans text-xs text-muted">
+                            Source date {formatSourceDate(claim.date)}
                           </span>
-                        )}
-                      </div>
-                      <p className="text-[1.05rem] leading-relaxed text-ink">
-                        {claim.text}
-                      </p>
-                      <p className="font-sans text-sm leading-relaxed text-muted">
-                        {claim.url ? (
-                          <a
-                            href={claim.url}
-                            className="underline decoration-rule underline-offset-2 hover:decoration-ink"
-                          >
-                            {claim.source}
-                          </a>
-                        ) : (
-                          claim.source
-                        )}
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ))}
-          </ol>
+                          {claim.placeholder && (
+                            <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
+                              Placeholder citation
+                            </span>
+                          )}
+                        </div>
+                        <p id={`claim-text-${claim.id}`} className="text-[1.05rem] leading-relaxed text-ink">
+                          {claim.text}
+                        </p>
+                        <p className="font-sans text-sm leading-relaxed text-muted">
+                          {claim.url ? (
+                            <a
+                              href={claim.url}
+                              className="underline decoration-rule underline-offset-2 hover:decoration-ink"
+                            >
+                              {claim.source}
+                            </a>
+                          ) : (
+                            claim.source
+                          )}
+                        </p>
+                        <a
+                          href={`#claim-${claim.id}`}
+                          aria-describedby={`claim-text-${claim.id}`}
+                          className="justify-self-start rounded-sm font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen"
+                        >
+                          Link to this claim
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ))}
+            </ol>
+          </section>
         </>
       )}
     </article>
