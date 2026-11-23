@@ -106,50 +106,56 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
   growth_hormone_family: {
     id: "growth_hormone_family",
     label: "Growth hormone family",
-    description: "Growth hormone, IGF-1, and the peptides filed on that axis.",
+    description:
+      "Growth hormone drives the body to grow; IGF-1 is the factor through which much of that work is carried out. Filed with them are the peptides that raise or suppress the same signal.",
   },
   metabolic: {
     id: "metabolic",
     label: "Metabolic",
-    description: "Insulin, its analogs, glucagon, and incretin peptides.",
+    description:
+      "Insulin and the peptides that govern blood sugar and appetite — glucagon, and the incretin analogs now used across diabetes and weight management.",
   },
   hematopoietic: {
     id: "hematopoietic",
     label: "Hematopoietic",
-    description: "Erythropoietin products and G-CSF products.",
+    description:
+      "The factors that tell bone marrow to make blood cells: erythropoietin for red cells, G-CSF for the neutrophils that fight infection.",
   },
   growth_factors: {
     id: "growth_factors",
     label: "Growth factors",
     description:
-      "Secreted proteins of cell growth, including entries that are reference-only.",
+      "Secreted proteins that signal cells to grow, divide, or hold back. Several sit here for identity alone, with no prescribed product.",
   },
   immunomodulators: {
     id: "immunomodulators",
     label: "Immunomodulators",
-    description: "Interferons filed as proteins.",
+    description:
+      "Interferons — proteins a cell releases to warn its neighbors of a threat — filed here under the protein behind each drug name.",
   },
   reproductive: {
     id: "reproductive",
     label: "Reproductive axis",
-    description: "GnRH analogs and the pituitary peptides filed with them.",
+    description:
+      "Peptides of the reproductive axis: the hypothalamic releasing hormone, its synthetic analogs, and the pituitary hormones they act through.",
   },
   endocrine: {
     id: "endocrine",
     label: "Endocrine",
     description:
-      "Peptide hormones and analogs that do not sit in the classes above, including gut peptides.",
+      "Peptide hormones and analogs outside the classes above, including the gut peptides that carry signals between the digestive tract and the brain.",
   },
   melanocortin: {
     id: "melanocortin",
     label: "Melanocortin",
     description:
-      "Melanocortin peptides. An approved product and a research compound do not share a page.",
+      "Melanocortin peptides, which act on pigment, appetite, and arousal. An approved product and a research compound are kept on separate pages, never merged into one.",
   },
   named: {
     id: "named",
     label: "Filed by name",
-    description: "No mechanism class is assigned until a source supports one.",
+    description:
+      "Entries filed by name alone. No mechanism is assigned until a cited source supports one.",
   },
 };
 
@@ -161,19 +167,19 @@ export const PART_META: Record<
     id: "proteins",
     label: "Proteins",
     description:
-      "Proteins commonly prescribed in the United States, then reference entries that are not routine prescriptions.",
+      "These are the body's own signaling proteins, manufactured and given back as medicine: insulin for glucose, growth hormone for a missing signal, erythropoietin for red cells. The ones prescribed across the United States come first. After them are reference entries — proteins central to the science but not routine prescriptions, kept here for identity rather than for the pharmacy.",
   },
   prescribed_peptides: {
     id: "prescribed_peptides",
     label: "Peptides prescribed in the United States",
     description:
-      "Approved peptide products, plus a discontinued product that is still looked up under its old name. A discontinued label is not research-use-only.",
+      "Short chains approved as medicines in their own right — from the incretin drugs that reshaped diabetes and weight care to the somatostatin analogs. One name is discontinued but still searched for under its old label; discontinued means withdrawn from sale, not sold for research only.",
   },
   research_peptides: {
     id: "research_peptides",
     label: "Research-use-only peptides",
     description:
-      "Names that are popular as research-use-only products. The label places the row. It is not a provenance tier, and a stub is not a monograph. GHK-Cu is left off. It is a cosmetic raw material, not a prescription peptide.",
+      "Peptides sold and discussed as research-use-only compounds. None is an approved drug, and each is described here only as far as a cited source allows. The label marks where a name sits in the catalog; it does not say whether any claim is true, and most of these entries are still stubs, waiting on a source.",
   },
 };
 

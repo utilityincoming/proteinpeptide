@@ -29,14 +29,17 @@ export default function HomePage() {
               Evidence-tiered reference
             </p>
             <h1 className="mt-5 font-serif text-[2.7rem] leading-[1.03] text-ink sm:text-[3.4rem]">
-              Claims, kept with
-              <br className="hidden sm:block" /> their{" "}
+              The same alphabet,
+              <br className="hidden sm:block" /> read with{" "}
               <span className="text-nitrogen">sources</span>.
             </h1>
             <p className="mt-6 text-[1.1rem] leading-relaxed text-ink-soft">
-              Proteins and peptides are filed under one rule. A protein is not a
-              shorter entry, and a peptide is not a fragment of the protein
-              beside it. A molecule is not ranked. Each sentence is.
+              A protein is a long chain of amino acids that a living cell folds
+              into a working shape. A peptide is a shorter chain of the very
+              same amino acids, often built on purpose in a lab. They are kin,
+              not parent and fragment — so this reference files them side by
+              side, under one rule: every sentence is kept with the source it
+              came from.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 font-sans">
               <a
@@ -86,11 +89,13 @@ export default function HomePage() {
               Protein
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              Taken from a body.
+              A chain a body folds.
             </p>
             <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              Insulin, growth hormone, erythropoietin. First a substance, then
-              a sequence. Filed as itself.
+              Insulin, growth hormone, and erythropoietin are built by living
+              cells — tens to hundreds of residues long — and folded into shape.
+              Medicine first met them as substances drawn from tissue, long
+              before anyone could read the sequence.
             </p>
           </div>
           <div className="border-rule sm:border-l sm:px-8">
@@ -99,11 +104,13 @@ export default function HomePage() {
               Peptide
             </p>
             <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              The chain, finished.
+              A chain a chemist builds.
             </p>
             <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              A peptide is the stretch a chemist completed. It is kin to the
-              protein. It is not a fragment of the page beside it.
+              A peptide is a shorter run of the same amino acids, assembled one
+              residue at a time. When that short chain is the whole molecule —
+              oxytocin, semaglutide — the peptide is itself the drug, not a
+              piece broken off the protein beside it.
             </p>
           </div>
           <div className="border-rule sm:border-l sm:pl-8">
@@ -115,7 +122,9 @@ export default function HomePage() {
               How one became the other.
             </p>
             <p className="mt-3 font-sans text-sm leading-relaxed text-muted">
-              Four prizes, and a line under each.{" "}
+              Across four Nobel prizes, a protein pulled from an animal became a
+              sequence that could be read, then a chain that could be made by
+              hand.{" "}
               <Link href="/story" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-nitrogen">
                 Read the story
               </Link>
