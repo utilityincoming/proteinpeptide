@@ -48,8 +48,8 @@ export default function MethodPage() {
         </p>
       </section>
 
-      <section className="mt-10">
-        <h2 className="font-serif text-2xl text-ink">Tiers</h2>
+      <section id="evidence-tiers" aria-labelledby="evidence-tiers-title" className="mt-10 scroll-mt-24">
+        <h2 id="evidence-tiers-title" className="font-serif text-2xl text-ink">Evidence tiers</h2>
         <p className="mt-2 font-sans text-sm text-muted">Strongest provenance first.</p>
         <ol className="mt-4 space-y-4">
           {EVIDENCE_TIERS.map((tier) => (

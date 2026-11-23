@@ -3,37 +3,38 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const LINKS = [
-  { href: "/story", short: "Story", long: "The story" },
-  { href: "/method", short: "Method", long: "How to read" },
+const links = [
+  { href: "/#record", label: "Catalog" },
+  { href: "/#basics", label: "Basics" },
+  { href: "/story", label: "History" },
+  { href: "/method", label: "Evidence method" },
 ] as const;
 
 export function SiteNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="flex shrink-0 items-center">
-      {LINKS.map((link) => {
-        const current = pathname === link.href;
-        return (
-          <Link
-            key={link.href}
-            href={link.href}
-            aria-current={current ? "page" : undefined}
-            className={`px-2 py-2.5 font-sans text-[0.68rem] tracking-[0.08em] whitespace-nowrap uppercase sm:px-3 sm:text-[0.7rem] sm:tracking-[0.14em] ${
-              current
-                ? "text-ink underline decoration-nitrogen decoration-2 underline-offset-[6px]"
-                : "text-muted hover:text-ink"
-            }`}
-          >
-            <span className="sm:hidden">{link.short}</span>
-            <span className="hidden sm:inline">{link.long}</span>
-          </Link>
-        );
-      })}
-      <p className="hidden pl-3 font-sans text-[0.7rem] tracking-[0.16em] whitespace-nowrap text-muted uppercase sm:block">
-        proteinpeptide.com
-      </p>
+    <nav aria-label="Main navigation" className="border-t border-rule sm:border-0">
+      <ul className="flex flex-wrap items-center justify-between gap-x-1 sm:justify-end sm:gap-x-3">
+        {links.map(({ href, label }) => {
+          const current = pathname === href;
+          return (
+            <li key={href}>
+              <Link
+                href={href}
+                aria-current={current ? "page" : undefined}
+                className={`inline-flex min-h-11 items-center rounded-md px-1.5 font-sans text-sm font-semibold whitespace-nowrap hover:bg-nitrogen-wash hover:text-nitrogen sm:px-2.5 sm:text-base ${
+                  current
+                    ? "text-nitrogen underline decoration-2 underline-offset-4"
+                    : "text-ink"
+                }`}
+              >
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
     </nav>
   );
 }

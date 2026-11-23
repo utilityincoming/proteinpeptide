@@ -3,6 +3,7 @@ import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
 import { Analytics } from "@vercel/analytics/next";
 import { Mark } from "@/components/Mark";
+import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import "./globals.css";
 
@@ -57,10 +58,10 @@ export default function RootLayout({
           Skip to content
         </a>
         <header className="sticky top-0 z-20 border-b border-rule bg-paper/95 backdrop-blur-sm">
-          <div className="mx-auto flex w-full max-w-5xl items-center justify-between gap-2 px-4 py-2 sm:gap-4 sm:px-8 sm:py-3.5">
+          <div className="mx-auto w-full max-w-5xl px-4 sm:flex sm:min-h-16 sm:items-center sm:justify-between sm:gap-4 sm:px-8">
             <Link
               href="/"
-              className="flex min-w-0 items-center gap-2 font-serif text-[1.05rem] tracking-tight whitespace-nowrap text-ink sm:gap-2.5 sm:text-lg"
+              className="inline-flex min-h-11 items-center gap-2 font-serif text-lg tracking-tight whitespace-nowrap text-ink sm:gap-2.5 sm:text-xl"
             >
               <Mark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
               Protein Peptide
@@ -68,18 +69,8 @@ export default function RootLayout({
             <SiteNav />
           </div>
         </header>
-        <main id="content">{children}</main>
-        <footer className="border-t border-rule">
-          <div className="mx-auto flex w-full max-w-5xl items-start gap-3 px-5 py-6 font-sans text-xs leading-relaxed text-muted sm:px-8">
-            <Mark className="mt-0.5 h-5 w-5 shrink-0 text-ink" />
-            <p>
-              Provenance runs reference, clinical, preclinical, third party,
-              vendor reported, community. The source date is a separate mark and
-              does not change the tier. This record describes what a source says.
-              It does not set a dose or give medical advice.
-            </p>
-          </div>
-        </footer>
+        <main id="content" tabIndex={-1} className="scroll-mt-24">{children}</main>
+        <SiteFooter />
         <Analytics />
       </body>
     </html>
