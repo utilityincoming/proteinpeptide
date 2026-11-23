@@ -1,11 +1,11 @@
+import Image from "next/image";
 import Link from "next/link";
-import { AxesFigure, KindMark, PeptideBackbone, TierScale } from "@/components/HomeFigures";
+import { AxesFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
 import { RecordIndex } from "@/components/RecordIndex";
 import { compounds } from "@/lib/catalog";
+import { EVIDENCE_TIERS } from "@/lib/compound";
 
 export default function HomePage() {
-  const total = compounds.length;
-
   return (
     <div>
       <section className="home-hero border-b border-rule">
@@ -24,12 +24,12 @@ export default function HomePage() {
                 href="#record"
                 className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-nitrogen"
               >
-                Open the record
+                Browse compounds
               </a>
               <p className="text-sm text-muted">
-                <span className="font-semibold text-ink">{total}</span>{" "}
+                <span className="font-semibold text-ink">{compounds.length}</span>{" "}
                 compounds ·{" "}
-                <span className="font-semibold text-ink">6</span> provenance
+                <span className="font-semibold text-ink">{EVIDENCE_TIERS.length}</span> provenance
                 tiers
               </p>
             </div>
@@ -39,85 +39,39 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="border-b border-rule">
-        <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-14 sm:px-8 sm:grid-cols-3 sm:gap-0">
-          <div className="sm:pr-8">
-            <p className="font-sans text-sm font-semibold tracking-[0.12em] text-nitrogen uppercase">
-              Protein
-            </p>
-            <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              From sequence to structure
-            </p>
-            <p className="mt-3 font-sans text-base leading-relaxed text-muted">
-              A protein contains one or more amino acid chains. The chains can
-              fold into shapes that help them do their jobs. Insulin, growth
-              hormone, and erythropoietin are examples.
-            </p>
-          </div>
-          <div className="border-rule sm:border-l sm:px-8">
-            <p className="font-sans text-sm font-semibold tracking-[0.12em] text-nitrogen uppercase">
-              Peptide
-            </p>
-            <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              Short amino acid chains
-            </p>
-            <p className="mt-3 font-sans text-base leading-relaxed text-muted">
-              Peptides generally have fewer amino acids than proteins. They
-              occur naturally, as oxytocin does, and can also be developed as
-              medicines, like semaglutide.
-            </p>
-          </div>
-          <div className="border-rule sm:border-l sm:pl-8">
-            <p className="font-sans text-sm font-semibold tracking-[0.12em] text-nitrogen uppercase">
-              History
-            </p>
-            <p className="mt-2 font-serif text-2xl leading-snug text-ink">
-              Discovering, reading, and building chains
-            </p>
-            <p className="mt-3 font-sans text-base leading-relaxed text-muted">
-              Follow the teams and techniques behind insulin discovery, protein
-              sequencing, and peptide synthesis.
-            </p>
-            <p className="mt-3 font-sans text-base">
-              <Link href="/story" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-nitrogen">
-                Read the story
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
+      <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
+        <section id="record" aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
+          <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
+          <RecordIndex />
+        </section>
 
-      <div className="mx-auto w-full max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
-        <div className="lg:grid lg:grid-cols-[17rem_minmax(0,1fr)] lg:gap-12">
-          <aside className="border-b border-rule pb-8 lg:border-b-0 lg:pb-0">
-            <div className="lg:sticky lg:top-6">
-              <TierScale />
+        <aside aria-label="Catalog reading guides" className="min-w-0 space-y-6">
+          <section className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+            <h2 className="font-serif text-xl text-ink">How to read a record</h2>
+            <p className="mt-2 font-sans text-base leading-relaxed text-muted">
+              The evidence tier describes the type of source behind a claim. The
+              source date tells you when it was published.
+            </p>
+            <Link href="/method" className="mt-3 inline-block font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
+              Read the evidence method
+            </Link>
+          </section>
+          <AxesFigure />
+          <TierScale />
+          <Link href="/story" className="group block overflow-hidden rounded-xl border border-rule bg-paper-raised hover:border-nitrogen">
+            <Image
+              src="/story/lab-bench.webp"
+              width={1536}
+              height={1024}
+              alt=""
+              sizes="(min-width: 1024px) 272px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+              className="aspect-video w-full object-cover"
+            />
+            <div className="p-4">
+              <h2 className="font-serif text-xl text-ink group-hover:text-nitrogen">From insulin discovery to peptide synthesis</h2>
             </div>
-          </aside>
-
-          <div>
-            <AxesFigure />
-            <p className="mt-4 font-sans text-sm leading-relaxed text-muted">
-              A stub is an entry awaiting its first sourced claim. A
-              placeholder citation is marked for verification against the source.
-            </p>
-
-            <div id="record" className="mt-12 scroll-mt-24 space-y-14">
-              <div className="flex flex-wrap items-baseline justify-between gap-3">
-                <h2 className="font-serif text-3xl text-ink">The record</h2>
-                <p className="flex items-center gap-4 font-sans text-xs tracking-[0.12em] text-muted uppercase">
-                  <span className="inline-flex items-center gap-1.5">
-                    <KindMark kind="protein" /> Protein
-                  </span>
-                  <span className="inline-flex items-center gap-1.5">
-                    <KindMark kind="peptide" /> Peptide
-                  </span>
-                </p>
-              </div>
-              <RecordIndex />
-            </div>
-          </div>
-        </div>
+          </Link>
+        </aside>
       </div>
     </div>
   );

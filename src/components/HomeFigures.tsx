@@ -10,10 +10,10 @@ const WEIGHT: Record<EvidenceTier, number> = {
 };
 
 const INK: Record<EvidenceTier, string> = {
-  reference: "#1f4d48",
-  clinical: "#1f4d48",
-  preclinical: "#5c564e",
-  third_party: "#5c564e",
+  reference: "var(--reference)",
+  clinical: "var(--reference)",
+  preclinical: "#50647a",
+  third_party: "#50647a",
   vendor_reported: "#8a5a1a",
   community: "#8a5a1a",
 };
@@ -27,12 +27,12 @@ const atoms = BACKBONE.map((kind, index) => ({
 
 export function PeptideBackbone() {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-[#23434b] bg-[#10262d] text-[#d5e9e8] shadow-[0_20px_45px_-25px_#10262d]">
-      <figcaption className="border-b border-white/15 px-4 py-4 sm:px-6">
-        <h2 className="font-serif text-xl text-white">Tripeptide backbone</h2>
+    <figure className="overflow-hidden rounded-2xl border border-rule bg-paper-raised text-ink-soft shadow-[0_18px_40px_-25px_#344d71]">
+      <figcaption className="border-b border-rule px-4 py-4 sm:px-6">
+        <h2 className="font-serif text-xl text-ink">Tripeptide backbone</h2>
         <p className="mt-1 font-sans text-sm">Three residues linked by two peptide bonds</p>
       </figcaption>
-      <div className="backbone-grid px-2 py-4 sm:px-4">
+      <div className="backbone-grid bg-nitrogen-wash/40 px-2 py-4 sm:px-4">
         <svg
           viewBox="0 0 523 218"
           role="img"
@@ -42,17 +42,17 @@ export function PeptideBackbone() {
           <title id="backbone-title">A tripeptide backbone</title>
           <desc id="backbone-desc">
             Three repeating units of nitrogen, alpha carbon, and carbonyl carbon.
-            Each carbonyl carbon is double bonded to oxygen. Two bright blue peptide
+            Each carbonyl carbon is double bonded to oxygen. Two thick blue peptide
             bonds join the three residues. R denotes an unspecified side chain.
           </desc>
           <defs>
             <radialGradient id="nitrogen-node" cx="35%" cy="25%" r="75%">
-              <stop stopColor="#bce5ff" />
-              <stop offset="1" stopColor="#67bdfa" />
+              <stop stopColor="#e2efff" />
+              <stop offset="1" stopColor="#93bdf8" />
             </radialGradient>
             <radialGradient id="oxygen-node" cx="35%" cy="25%" r="75%">
-              <stop stopColor="#c9f7df" />
-              <stop offset="1" stopColor="#71d1a6" />
+              <stop stopColor="#dbf6eb" />
+              <stop offset="1" stopColor="#8ed2be" />
             </radialGradient>
           </defs>
 
@@ -66,7 +66,7 @@ export function PeptideBackbone() {
                 y1={y}
                 x2={next.x}
                 y2={next.y}
-                stroke={peptideBond ? "#7ccaff" : "#a4bbc0"}
+                stroke={peptideBond ? "#194fb3" : "#526981"}
                 strokeWidth={peptideBond ? 5.5 : 2}
               />
             );
@@ -79,48 +79,48 @@ export function PeptideBackbone() {
                 <g key={x}>
                   {kind === "Cα" && (
                     <>
-                      <path d={`M${x} ${y} V${branchY}`} stroke="#a4bbc0" strokeWidth="2" />
-                      <circle cx={x} cy={branchY} r="14" fill="#17343d" stroke="#a4bbc0" strokeDasharray="3 3" />
-                      <text x={x} y={branchY} fill="#d5e9e8">R</text>
+                      <path d={`M${x} ${y} V${branchY}`} stroke="#526981" strokeWidth="2" />
+                      <circle cx={x} cy={branchY} r="14" fill="#f5f8fc" stroke="#526981" strokeDasharray="3 3" />
+                      <text x={x} y={branchY} fill="#354963">R</text>
                     </>
                   )}
                   {kind === "C" && (
                     <>
-                      <path d={`M${x - 3} ${y} V${branchY} M${x + 3} ${y} V${branchY}`} stroke="#8fe2b9" strokeWidth="1.8" />
+                      <path d={`M${x - 3} ${y} V${branchY} M${x + 3} ${y} V${branchY}`} stroke="#176354" strokeWidth="1.8" />
                       <circle cx={x} cy={branchY} r="14" fill="url(#oxygen-node)" />
-                      <text x={x} y={branchY} fill="#10262d">O</text>
+                      <text x={x} y={branchY} fill="#101d32">O</text>
                     </>
                   )}
                   <circle
                     cx={x}
                     cy={y}
                     r="18"
-                    fill={kind === "N" ? "url(#nitrogen-node)" : "#1e3d46"}
-                    stroke={kind === "N" ? "#bce5ff" : "#a4bbc0"}
+                    fill={kind === "N" ? "url(#nitrogen-node)" : "#ffffff"}
+                    stroke={kind === "N" ? "#e2efff" : "#526981"}
                     strokeWidth="1.5"
                   />
-                  <text x={x} y={y} fill={kind === "N" ? "#10262d" : "#f5faf9"}>{kind}</text>
+                  <text x={x} y={y} fill={kind === "N" ? "#101d32" : "#101d32"}>{kind}</text>
                 </g>
               );
             })}
           </g>
         </svg>
       </div>
-      <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-white/15 px-4 py-4 font-sans text-sm sm:px-6">
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-rule px-4 py-4 font-sans text-sm sm:px-6">
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-2.5 rounded-full bg-[#7ccaff]" />
+          <span aria-hidden className="size-2.5 rounded-full border border-nitrogen bg-[#93bdf8]" />
           Nitrogen
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-2.5 rounded-full border border-[#a4bbc0]" />
+          <span aria-hidden className="size-2.5 rounded-full border border-[#526981]" />
           Carbon
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-2.5 rounded-full bg-[#8fe2b9]" />
+          <span aria-hidden className="size-2.5 rounded-full border border-reference bg-[#8ed2be]" />
           Oxygen
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden className="h-1 w-4 rounded-full bg-[#7ccaff]" />
+          <span aria-hidden className="h-1 w-4 rounded-full bg-[#194fb3]" />
           Peptide bond
         </li>
         <li>R = side chain</li>
@@ -202,17 +202,17 @@ export function KindMark({ kind }: { kind: SubstanceKind }) {
   if (kind === "protein") {
     return (
       <svg viewBox="0 0 16 16" aria-hidden className="inline-block h-3.5 w-3.5 shrink-0">
-        <rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="#1c1915" strokeWidth="1.25" />
+        <rect x="1.5" y="1.5" width="13" height="13" fill="none" stroke="var(--ink)" strokeWidth="1.25" />
       </svg>
     );
   }
   return (
     <svg viewBox="0 0 28 16" aria-hidden className="inline-block h-3.5 w-6 shrink-0">
       <circle cx="4" cy="8" r="2.25" fill="var(--nitrogen)" />
-      <circle cx="14" cy="8" r="2.25" fill="#1c1915" />
+      <circle cx="14" cy="8" r="2.25" fill="var(--ink)" />
       <circle cx="24" cy="8" r="2.25" fill="var(--nitrogen)" />
-      <line x1="6.2" y1="8" x2="11.8" y2="8" stroke="#1c1915" strokeWidth="1" />
-      <line x1="16.2" y1="8" x2="21.8" y2="8" stroke="#1c1915" strokeWidth="1" />
+      <line x1="6.2" y1="8" x2="11.8" y2="8" stroke="var(--ink)" strokeWidth="1" />
+      <line x1="16.2" y1="8" x2="21.8" y2="8" stroke="var(--ink)" strokeWidth="1" />
     </svg>
   );
 }

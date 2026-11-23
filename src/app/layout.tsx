@@ -21,7 +21,7 @@ const serif = Source_Serif_4({
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f4f0e8",
+  themeColor: "#f5f8fc",
 };
 
 const description =

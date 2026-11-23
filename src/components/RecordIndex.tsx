@@ -8,7 +8,8 @@ import { MARKET_META, TIER_META, tiersPresent } from "@/lib/compound";
 
 type CatalogParts = ReturnType<typeof catalogByPart>;
 
-function visibleParts(parts: CatalogParts, hideStubs: boolean): CatalogParts {
+function visibleParts(parts: CatalogParts, hideStubs: boolean, query: string): CatalogParts {
+  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const next: CatalogParts = [];
   for (const part of parts) {
     const classes = [];
@@ -16,6 +17,8 @@ function visibleParts(parts: CatalogParts, hideStubs: boolean): CatalogParts {
       const compounds = [];
       for (const compound of section.compounds) {
         if (hideStubs && compoundStatus(compound) === "stub") continue;
+        const names = [compound.name, ...compound.aliases].map((name) => name.toLowerCase());
+        if (!names.some((name) => terms.every((term) => name.includes(term)))) continue;
         compounds.push(compound);
       }
       if (compounds.length === 0) continue;
@@ -29,14 +32,34 @@ function visibleParts(parts: CatalogParts, hideStubs: boolean): CatalogParts {
 
 export function RecordIndex() {
   const [hideStubs, setHideStubs] = useState(false);
-  const parts = catalogByPart();
-  const visible = visibleParts(parts, hideStubs);
+  const [query, setQuery] = useState("");
+  const visible = visibleParts(catalogByPart(), hideStubs, query);
+  const count = visible.reduce(
+    (total, part) => total + part.classes.reduce((subtotal, section) => subtotal + section.compounds.length, 0),
+    0,
+  );
 
   return (
     <div className="space-y-10">
-      <div className="flex flex-col gap-4 border-b border-rule pb-5">
+      <div className="flex flex-col gap-4 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+        <div role="search" aria-label="Compound catalog">
+          <label htmlFor="compound-search" className="block font-sans text-base font-semibold text-ink">
+            Search compounds
+          </label>
+          <input
+            id="compound-search"
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="Name or alias, e.g. insulin"
+            className="mt-2 min-h-12 w-full rounded-lg border border-muted/60 bg-white px-3 font-sans text-base text-ink placeholder:text-muted"
+          />
+        </div>
+        <p role="status" className="font-sans text-sm text-muted">
+          {count} {count === 1 ? "compound" : "compounds"}
+        </p>
         <nav aria-label="Catalog parts">
-          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+          <ul className="grid gap-2 sm:grid-cols-3">
             {visible.map((part) => {
               const count = part.classes.reduce(
                 (total, section) => total + section.compounds.length,
@@ -46,11 +69,11 @@ export function RecordIndex() {
                 <li key={part.meta.id} className="max-w-full">
                   <a
                     href={`#${part.meta.id}`}
-                    className="inline-block max-w-full font-sans text-sm tracking-[0.04em] text-nitrogen underline decoration-nitrogen/50 underline-offset-[5px] hover:decoration-nitrogen"
+                    className="flex h-full flex-col justify-between gap-1 rounded-lg border border-rule bg-nitrogen-wash/50 px-3 py-2 font-sans text-sm font-semibold leading-snug text-ink transition-colors hover:border-nitrogen hover:bg-nitrogen-wash"
                   >
                     {part.meta.label}
-                    <span className="ml-1.5 font-sans text-xs tracking-[0.12em] text-ink-soft tabular-nums">
-                      {count}
+                    <span className="font-sans text-sm font-normal text-muted tabular-nums">
+                      {count} {count === 1 ? "compound" : "compounds"}
                     </span>
                   </a>
                 </li>
@@ -75,7 +98,9 @@ export function RecordIndex() {
       </div>
 
       {visible.length === 0 ? (
-        <p className="font-sans text-sm text-muted">There are no cited entries.</p>
+        <p className="font-sans text-base text-muted">
+          {query.trim() ? "No compounds match your search and filters." : "There are no cited entries."}
+        </p>
       ) : (
         visible.map((part) => (
           <div key={part.meta.id} className="space-y-8">
