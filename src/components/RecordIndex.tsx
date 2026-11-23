@@ -88,18 +88,13 @@ export function RecordIndex() {
             onChange={(event) => setHideStubs(event.target.checked)}
             className="mt-1 h-4 w-4 shrink-0 accent-nitrogen"
           />
-          <span>
-            Hide stubs
-            <span className="mt-0.5 block text-xs leading-relaxed tracking-wide text-muted">
-              Stubs are entries with no cited claim.
-            </span>
-          </span>
+          <span>Only entries with citations</span>
         </label>
       </div>
 
       {visible.length === 0 ? (
         <p className="font-sans text-base text-muted">
-          {query.trim() ? "No compounds match your search and filters." : "There are no cited entries."}
+          {query.trim() ? "No matches. Try another name or clear the citation filter." : "No entries with citations."}
         </p>
       ) : (
         visible.map((part) => (

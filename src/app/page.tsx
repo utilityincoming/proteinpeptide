@@ -16,9 +16,8 @@ export default function HomePage() {
               Proteins and peptides, <span className="text-nitrogen">explained</span>
             </h1>
             <p className="mt-6 text-[1.1rem] leading-relaxed text-ink-soft">
-              Start with the amino acid chain and see what changes as chains
-              get longer and fold. Then look up individual compounds and read
-              the sources behind each claim.
+              See how amino acid chains form peptides and proteins. Look up a
+              compound and follow its claims to the evidence.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 font-sans">
               <a
@@ -33,8 +32,7 @@ export default function HomePage() {
               <p className="basis-full text-sm text-muted">
                 <span className="font-semibold text-ink">{compounds.length}</span>{" "}
                 compounds ·{" "}
-                <span className="font-semibold text-ink">{EVIDENCE_TIERS.length}</span> provenance
-                tiers
+                <span className="font-semibold text-ink">{EVIDENCE_TIERS.length}</span> evidence tiers
               </p>
             </div>
           </div>
@@ -55,8 +53,7 @@ export default function HomePage() {
           <section className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
             <h2 className="font-serif text-xl text-ink">How to read a record</h2>
             <p className="mt-2 font-sans text-base leading-relaxed text-muted">
-              The evidence tier describes the type of source behind a claim. The
-              source date tells you when it was published.
+              Each claim gives the type of evidence and the date of its source.
             </p>
             <Link href="/method" className="mt-3 inline-block font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
               Read the evidence method

@@ -15,9 +15,9 @@ import {
 } from "@/lib/compound";
 
 function provenanceName(present: EvidenceTier[]): string {
-  if (present.length === 0) return "Provenance tiers cited on this page: none";
+  if (present.length === 0) return "No evidence tiers cited";
   const labels = present.map((tier) => TIER_META[tier].label);
-  return `Provenance tiers cited on this page: ${labels.join(", ")}`;
+  return `Evidence tiers cited: ${labels.join(", ")}`;
 }
 
 function ProvenanceStrip({ compound }: { compound: Compound }) {
@@ -75,9 +75,6 @@ export function CompoundView({ compound }: { compound: Compound }) {
   const stub = isStub(compound);
   const groups = groupClaimsByTier(citedClaims(compound));
   const classLabel = CLASS_META[compound.molecularClass].label;
-  const unusedTiers = Object.values(TIER_META).filter(
-    (meta) => !groups.some((group) => group.tier === meta.id),
-  );
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
@@ -93,7 +90,7 @@ export function CompoundView({ compound }: { compound: Compound }) {
       </div>
       {compound.aliases.length > 0 && (
         <p className="mt-2 font-sans text-sm text-muted">
-          Also recorded as {compound.aliases.join(", ")}.
+          Also known as {compound.aliases.join(", ")}.
         </p>
       )}
 
@@ -103,10 +100,7 @@ export function CompoundView({ compound }: { compound: Compound }) {
             Stub
           </h2>
           <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
-            {compound.overview} A compound page becomes a monograph only after
-            at least one claim carries a named source. The catalog label{" "}
-            {MARKET_META[compound.market].label} places the row. It is not a
-            cited claim.
+            {compound.overview}
           </p>
         </section>
       ) : (
@@ -119,9 +113,7 @@ export function CompoundView({ compound }: { compound: Compound }) {
             <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
               evidence tier
             </Link>{" "}
-            and the date of its source. Tier and date are separate. An older clinical record stays
-            above a newer community report. Within a tier, claims are listed
-            from older source to newer.
+            and the date of its source.
           </p>
 
           <ol className="mt-8 space-y-10">
@@ -171,19 +163,6 @@ export function CompoundView({ compound }: { compound: Compound }) {
               </li>
             ))}
           </ol>
-
-          {unusedTiers.length > 0 && (
-            <section className="mt-12 border-t border-rule pt-4">
-              <h2 className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-                Tiers not used on this page
-              </h2>
-              <ul className="mt-2 font-sans text-sm text-muted">
-                {unusedTiers.map((meta) => (
-                  <li key={meta.id}>{meta.label} — no cited claims.</li>
-                ))}
-              </ul>
-            </section>
-          )}
         </>
       )}
     </article>

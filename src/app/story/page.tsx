@@ -147,7 +147,7 @@ export default function StoryPage() {
           </Link>
           <span className="text-muted"> · </span>
           <Link href="/method" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-ink">
-            How a claim is filed
+            How we cite claims
           </Link>
         </p>
       </section>

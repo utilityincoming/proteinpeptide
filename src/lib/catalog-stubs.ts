@@ -1,16 +1,5 @@
 import type { Claim, Compound, MarketLabel, MolecularClass } from "./compound";
 
-const STUB_OVERVIEW: Record<MarketLabel, string> = {
-  approved:
-    "An approved medicine whose write-up here is not finished yet. The approval is a filing fact, not something this page has sourced — so read the blank entry as work still pending, not as any doubt about the drug.",
-  discontinued:
-    "A medicine that was approved and later pulled from the market, though it is still looked up under its old name. The write-up here is not finished yet, so the page holds the name and little else.",
-  research_use_only:
-    "This name is sold and discussed as a research-use-only compound, never approved as a medicine. Claims about these peptides tend to run well ahead of the evidence, so the page stays bare until a specific source can be cited. A popular name is not a proven one.",
-  reference:
-    "This page records the name only. No claim here has a named source, so nothing on the entry is offered as established.",
-};
-
 function stub(entry: {
   slug: string;
   name: string;
@@ -22,7 +11,7 @@ function stub(entry: {
 }): Compound {
   return {
     aliases: entry.aliases ?? [],
-    overview: STUB_OVERVIEW[entry.market],
+    overview: "This entry is awaiting its first cited claim.",
     claims: [],
     ...entry,
   };

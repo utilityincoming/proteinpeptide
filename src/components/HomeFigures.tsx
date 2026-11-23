@@ -133,7 +133,7 @@ export function TierScale() {
   return (
     <figure>
       <figcaption className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-        Provenance, strongest at the top
+        Evidence tiers
       </figcaption>
       <ol className="mt-4 space-y-2.5">
         {EVIDENCE_TIERS.map((tier) => (
@@ -152,8 +152,7 @@ export function TierScale() {
         ))}
       </ol>
       <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
-        Bar length is the tier weight from the evidence schema. It is not a
-        measure of how true a sentence is.
+        Bar length shows the weight assigned to each type of evidence by the schema.
       </p>
     </figure>
   );
@@ -163,7 +162,7 @@ export function AxesFigure() {
   return (
     <figure className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
       <figcaption className="font-serif text-xl text-ink">
-        Provenance and source date
+        Evidence tier and source date
       </figcaption>
       <svg
         viewBox="0 0 360 164"
@@ -171,13 +170,13 @@ export function AxesFigure() {
         aria-labelledby="axes-title axes-desc"
         className="mt-3 h-auto w-full max-w-lg"
       >
-        <title id="axes-title">Two examples of provenance and source date</title>
+        <title id="axes-title">Two examples of evidence tier and source date</title>
         <desc id="axes-desc">
-          A 2019 clinical claim sits higher on the provenance axis than a 2024
+          A 2019 clinical claim sits higher on the evidence tier axis than a 2024
           community claim. Each point aligns with its date on the horizontal axis.
         </desc>
         <g fill="var(--muted)" fontFamily="inherit" fontSize="13">
-          <text x="16" y="16">Stronger provenance</text>
+          <text x="16" y="16">Evidence tier</text>
           <text x="70" y="144" textAnchor="middle">2019</text>
           <text x="263" y="144" textAnchor="middle">2024</text>
           <text x="344" y="160" textAnchor="end">Source date</text>
@@ -192,7 +191,7 @@ export function AxesFigure() {
         </g>
       </svg>
       <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">
-        A newer source keeps its provenance tier.
+        Source dates are recorded separately from evidence tiers.
       </p>
     </figure>
   );
