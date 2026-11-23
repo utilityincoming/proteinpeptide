@@ -1,10 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import type { ReactNode } from "react";
 import { CompoundView } from "@/components/CompoundView";
+import { InsulinFigure } from "@/components/InsulinFigure";
+import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
 import { isStub } from "@/lib/compound";
 
 type Params = { slug: string };
+
+const illustrations: Record<string, ReactNode> = {
+  insulin: <InsulinFigure inRecord />,
+  oxytocin: <OxytocinFigure />,
+};
 
 export function generateStaticParams() {
   return compounds.map((compound) => ({ slug: compound.slug }));
@@ -33,5 +41,5 @@ export default async function CompoundPage({
   const { slug } = await params;
   const compound = getCompound(slug);
   if (!compound) notFound();
-  return <CompoundView compound={compound} />;
+  return <CompoundView compound={compound} illustration={illustrations[compound.slug]} />;
 }
