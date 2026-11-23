@@ -47,7 +47,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "ipamorelin-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 9831659, molecular formula C38H49N9O5, molecular weight 711.9 g/mol.",
+      text: "Recorded in PubChem as CID 9831659, molecular formula C38H49N9O5, molecular weight 711.9 g/mol. The sequence recorded there is Aib-His-D-2-Nal-D-Phe-Lys-NH2.",
       source: "PubChem CID 9831659. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/9831659",
@@ -59,7 +59,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "ghrp-2-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 6918245, molecular formula C45H55N9O6, molecular weight 818.0 g/mol.",
+      text: "Recorded in PubChem as CID 6918245, molecular formula C45H55N9O6, molecular weight 818.0 g/mol. The sequence recorded there is Ala-β-Nal-Ala-Trp-Phe-Lys-NH2.",
       source: "PubChem CID 6918245. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918245",
@@ -71,7 +71,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "ghrp-6-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 4345065, molecular formula C46H56N12O6, molecular weight 873.0 g/mol.",
+      text: "Recorded in PubChem as CID 4345065, molecular formula C46H56N12O6, molecular weight 873.0 g/mol. The sequence recorded there is H-His-D-Trp-Ala-Trp-D-Phe-Lys-NH2.",
       source: "PubChem CID 4345065. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/4345065",
@@ -83,7 +83,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "hexarelin-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 6918297, molecular formula C47H58N12O6, molecular weight 887.0 g/mol.",
+      text: "Recorded in PubChem as CID 6918297, molecular formula C47H58N12O6, molecular weight 887.0 g/mol. The sequence recorded there is His-D-2-methyl-Trp-Ala-Trp-D-Phe-Lys-NH2.",
       source: "PubChem CID 6918297. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918297",
@@ -157,7 +157,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "melanotan-ii-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 92432, molecular formula C50H69N15O9, molecular weight 1024.2 g/mol.",
+      text: "Recorded in PubChem as CID 92432, molecular formula C50H69N15O9, molecular weight 1024.2 g/mol. The sequence recorded there is Ac-Nle-Cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-NH2.",
       source: "PubChem CID 92432. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/92432",
@@ -169,7 +169,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "bpc-157-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 9941957, molecular formula C62H98N16O22, molecular weight 1419.5 g/mol.",
+      text: "Recorded in PubChem as CID 9941957, molecular formula C62H98N16O22, molecular weight 1419.5 g/mol. The sequence recorded there is Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val.",
       source: "PubChem CID 9941957. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941957",
@@ -181,7 +181,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "tb-500-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 62707662, molecular formula C38H68N10O14, molecular weight 889.0 g/mol.",
+      text: "Recorded in PubChem as CID 62707662, molecular formula C38H68N10O14, molecular weight 889.0 g/mol. The sequence recorded there is Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH.",
       source: "PubChem CID 62707662. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/62707662",
@@ -205,7 +205,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "ll-37-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 16198951, molecular formula C205H340N60O53, molecular weight 4493 g/mol.",
+      text: "Recorded in PubChem as CID 16198951, molecular formula C205H340N60O53, molecular weight 4493 g/mol. The sequence recorded there is Leu-Leu-Gly-Asp-Phe-Phe-Arg-Lys-Ser-Lys-Glu-Lys-Ile-Gly-Lys-Glu-Phe-Lys-Arg-Ile-Val-Gln-Arg-Ile-Lys-Asp-Phe-Leu-Arg-Asn-Leu-Val-Pro-Arg-Thr-Glu-Ser.",
       source: "PubChem CID 16198951. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/16198951",
@@ -217,7 +217,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "selank-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 11765600, molecular formula C33H57N11O9, molecular weight 751.9 g/mol.",
+      text: "Recorded in PubChem as CID 11765600, molecular formula C33H57N11O9, molecular weight 751.9 g/mol. The sequence recorded there is Thr-Lys-Pro-Arg-Pro-Gly-Pro.",
       source: "PubChem CID 11765600. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/11765600",
@@ -229,7 +229,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "semax-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 9811102, molecular formula C37H51N9O10S, molecular weight 813.9 g/mol.",
+      text: "Recorded in PubChem as CID 9811102, molecular formula C37H51N9O10S, molecular weight 813.9 g/mol. The sequence recorded there is Met-Glu-His-Phe-Pro-Gly-Pro.",
       source: "PubChem CID 9811102. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/9811102",
@@ -241,7 +241,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "epitalon-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 219042, molecular formula C14H22N4O9, molecular weight 390.35 g/mol.",
+      text: "Recorded in PubChem as CID 219042, molecular formula C14H22N4O9, molecular weight 390.35 g/mol. The sequence recorded there is Ala-Glu-Asp-Gly.",
       source: "PubChem CID 219042. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/219042",
@@ -253,7 +253,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "dsip-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 68816, molecular formula C35H48N10O15, molecular weight 848.8 g/mol.",
+      text: "Recorded in PubChem as CID 68816, molecular formula C35H48N10O15, molecular weight 848.8 g/mol. The sequence recorded there is H-Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu-OH.",
       source: "PubChem CID 68816. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/68816",
@@ -265,7 +265,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     claim: {
       id: "mots-c-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 146675088, molecular formula C101H152N28O22S2, molecular weight 2174.6 g/mol.",
+      text: "Recorded in PubChem as CID 146675088, molecular formula C101H152N28O22S2, molecular weight 2174.6 g/mol. The sequence recorded there is Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg.",
       source: "PubChem CID 146675088. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/146675088",

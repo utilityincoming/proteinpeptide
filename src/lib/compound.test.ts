@@ -183,6 +183,10 @@ test("research-use-only peptides are reference monographs with a registry identi
   assert.equal(identity.placeholder, undefined);
   assert.match(identity.source, /PubChem CID/);
   assert.ok(identity.url?.startsWith("https://pubchem.ncbi.nlm.nih.gov/compound/"));
+  // Where PubChem lists a residue sequence, it is carried on the identity line.
+  assert.match(identity.text, /Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg/);
+  const bpc = getCompound("bpc-157");
+  assert.match(bpc?.claims[0].text ?? "", /sequence recorded there is Gly-Glu-Pro/);
 
   // The two engineered IGF-1 analogs resolve to no single registry entry, so
   // they are honest placeholders rather than fabricated registry hits.
