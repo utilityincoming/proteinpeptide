@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Protein Peptide, a reference for proteins and peptides with sources for each claim.";
+export const alt = "Proteins and peptides, explained. An illustrated guide and a catalog with sourced claims.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -33,10 +33,10 @@ export default function OpenGraphImage() {
 
         <div style={{ display: "flex", flexDirection: "column", width: 690 }}>
           <span style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.06 }}>
-            A reference for proteins and peptides
+            Proteins and peptides, explained
           </span>
           <span style={{ color: "#354963", fontSize: 30, marginTop: 24 }}>
-            See the evidence and source date for each claim.
+            An illustrated guide and a catalog with sourced claims.
           </span>
         </div>
 

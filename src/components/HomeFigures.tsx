@@ -27,7 +27,7 @@ const atoms = BACKBONE.map((kind, index) => ({
 
 export function PeptideBackbone() {
   return (
-    <figure className="overflow-hidden rounded-2xl border border-rule bg-paper-raised text-ink-soft shadow-[0_18px_40px_-25px_#344d71]">
+    <figure id="tripeptide" className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-paper-raised text-ink-soft shadow-[0_18px_40px_-25px_#344d71]">
       <figcaption className="border-b border-rule px-4 py-4 sm:px-6">
         <h2 className="font-serif text-xl text-ink">Tripeptide backbone</h2>
         <p className="mt-1 font-sans text-sm">Three residues linked by two peptide bonds</p>
