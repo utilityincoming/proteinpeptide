@@ -1,7 +1,15 @@
 import type { Compound, MarketLabel, MolecularClass } from "./compound";
 
-const STUB_OVERVIEW =
-  "This page records the name only. No claim here has a named source, so nothing on the entry is offered as established.";
+const STUB_OVERVIEW: Record<MarketLabel, string> = {
+  approved:
+    "An approved medicine whose write-up here is not finished yet. The approval is a filing fact, not something this page has sourced — so read the blank entry as work still pending, not as any doubt about the drug.",
+  discontinued:
+    "A medicine that was approved and later pulled from the market, though it is still looked up under its old name. The write-up here is not finished yet, so the page holds the name and little else.",
+  research_use_only:
+    "This name is sold and discussed as a research-use-only compound, never approved as a medicine. Claims about these peptides tend to run well ahead of the evidence, so the page stays bare until a specific source can be cited. A popular name is not a proven one.",
+  reference:
+    "This page records the name only. No claim here has a named source, so nothing on the entry is offered as established.",
+};
 
 function stub(entry: {
   slug: string;
@@ -14,7 +22,7 @@ function stub(entry: {
 }): Compound {
   return {
     aliases: entry.aliases ?? [],
-    overview: STUB_OVERVIEW,
+    overview: STUB_OVERVIEW[entry.market],
     claims: [],
     ...entry,
   };
@@ -61,7 +69,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "This page quotes the Lantus SoloStar indication. It does not describe the amino-acid substitutions, and it does not cover other insulin glargine products.",
+      "Insulin glargine is a long-acting insulin, engineered to come out of solution slowly under the skin so one dose covers a day of baseline need rather than a single meal. This page quotes the Lantus SoloStar indication; it does not describe the amino-acid substitutions, and it does not cover other insulin glargine products.",
     claims: [
       {
         id: "glargine-lantus-indication",
@@ -174,7 +182,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "The claim below quotes the Victoza label. Saxenda is another liraglutide product and is not cited on this page.",
+      "Liraglutide is a GLP-1 analog carrying a fatty-acid chain that binds albumin and stretches its action to roughly a day — the same incretin idea as semaglutide, a generation earlier. The claim below quotes the Victoza label; Saxenda is another liraglutide product and is not cited on this page.",
     claims: [
       {
         id: "liraglutide-victoza",
@@ -223,7 +231,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "The claim below quotes the Mounjaro label for type 2 diabetes. Zepbound is another tirzepatide product and is not cited on this page.",
+      "Tirzepatide is a single peptide that activates two incretin receptors at once, GIP and GLP-1 — the dual approach the label itself spells out. The claim below quotes the Mounjaro label for type 2 diabetes; Zepbound is another tirzepatide product and is not cited on this page.",
     claims: [
       {
         id: "tirzepatide-mounjaro",
@@ -253,7 +261,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "The claim below quotes the Lupron Depot 3.75 mg label only. Other leuprolide products have other indications and are not cited here.",
+      "Leuprolide is a GnRH analog with a paradox at its center: in natural pulses GnRH switches sex-hormone production on, but a potent analog given steadily overwhelms the pituitary and shuts that production down — which is how it treats hormone-driven conditions. The claim below quotes the Lupron Depot 3.75 mg label only; other leuprolide products have other indications and are not cited here.",
     claims: [
       {
         id: "leuprolide-lupron-375",

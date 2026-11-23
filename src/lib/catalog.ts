@@ -27,7 +27,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Recombinant and pituitary human growth hormone are treated here as one compound page. Somatropin is the recombinant form used in approved products. The claims below are limited to reference identity and clinical use; each citation is still a placeholder pending a checked quotation.",
+      "Growth hormone is the pituitary's main signal for growth. It acts on the liver to raise IGF-1, which carries out much of the downstream work, and it pushes the body to build tissue. This page treats the natural pituitary hormone and its recombinant copy, somatropin, as one compound. The claims below cover identity and approved clinical use; each citation is still a placeholder pending a checked quotation.",
     claims: [
       {
         id: "hgh-uniprot-identity",
@@ -77,7 +77,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "IGF-1 is recorded here as the protein. The mecasermin line quotes the 30 August 2005 FDA approval letter for Increlex.",
+      "IGF-1 carries out much of growth hormone's work: the pituitary releases GH, the liver answers with IGF-1, and IGF-1 is what reaches the tissues and drives them to grow. It belongs to the insulin family, which is the resemblance its name records. Filed here as the protein; the mecasermin line quotes the 30 August 2005 FDA approval letter for Increlex.",
     claims: [
       {
         id: "igf1-uniprot",
@@ -107,7 +107,7 @@ export const compounds: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Tesamorelin is a synthetic analog of growth-hormone-releasing factor, filed beside growth hormone rather than as a form of it. Both lines quote the March 2025 EGRIFTA WR label.",
+      "Tesamorelin is a synthetic analog of growth-hormone-releasing factor. It does not replace growth hormone; it signals the pituitary to release more of its own. That is why it is filed beside growth hormone rather than as a form of it. Both lines quote the March 2025 EGRIFTA WR label.",
     claims: [
       {
         id: "tesamorelin-identity",
@@ -138,7 +138,7 @@ export const compounds: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Octreotide is a synthetic somatostatin analog. It is filed with growth hormone because it suppresses GH release, the opposite action of tesamorelin. The identity and acromegaly lines cite the July 2024 Sandostatin label.",
+      "Octreotide is a synthetic analog of somatostatin, the body's braking signal on hormone release. It suppresses growth hormone, the opposite of what tesamorelin does, which is why the two sit together on the growth-hormone axis. The identity and acromegaly lines cite the July 2024 Sandostatin label.",
     claims: [
       {
         id: "octreotide-identity",
@@ -169,7 +169,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Human insulin is recorded as the protein product of INS. The clinical line quotes the June 2023 Humulin R label.",
+      "Insulin is the hormone that lets cells take glucose out of the blood after a meal; without it, sugar builds up in the blood while the cells go hungry. It was the first protein to have its sequence read and the first to be made by recombinant DNA for medicine. Recorded here as the protein product of INS; the clinical line quotes the June 2023 Humulin R label.",
     claims: [
       {
         id: "insulin-uniprot",
@@ -199,7 +199,7 @@ export const compounds: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Semaglutide is a modified GLP-1 analog, filed beside insulin as a metabolic peptide. The weight-loss figure is cited to the STEP 1 trial. The chemical description is still a placeholder.",
+      "Semaglutide is a long-acting analog of GLP-1, a gut hormone released after eating that prompts insulin, slows how fast the stomach empties, and signals fullness. Its modifications stretch its action from minutes to about a week. Filed beside insulin as a metabolic peptide; the weight-loss figure is cited to the STEP 1 trial, and the chemical description is still a placeholder.",
     claims: [
       {
         id: "semaglutide-identity",
@@ -230,7 +230,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Erythropoietin is recorded as the glycoprotein product of EPO. The clinical line quotes the April 2024 Epogen label for chronic kidney disease.",
+      "Erythropoietin is the signal the kidney sends when oxygen runs low: it tells the bone marrow to make more red blood cells. That one job is why failing kidneys so often bring anemia with them, and why the recombinant hormone is used to treat it. Recorded as the glycoprotein product of EPO; the clinical line quotes the April 2024 Epogen label for chronic kidney disease.",
     claims: [
       {
         id: "epo-uniprot",
@@ -260,7 +260,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Filgrastim is recombinant G-CSF, filed beside erythropoietin as the neutrophil counterpart. The registry line cites UniProt. The neutropenia line quotes FDA’s account of the 20 February 1991 licensure.",
+      "Filgrastim is recombinant G-CSF, the factor that drives the marrow to make neutrophils, the first-responder white cells. It is given to rebuild that defense after chemotherapy knocks it down, the neutrophil counterpart to what erythropoietin does for red cells. The registry line cites UniProt; the neutropenia line quotes FDA’s account of the 20 February 1991 licensure.",
     claims: [
       {
         id: "gcsf-uniprot",
@@ -290,7 +290,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "reference",
     overview:
-      "Epidermal growth factor is recorded from the registry only. No clinical claim is cited on this entry.",
+      "Epidermal growth factor was among the first growth factors ever isolated: a small protein that binds its receptor to tell epithelial cells to grow and divide. That receptor later became one of the most studied targets in cancer biology. Recorded here from the registry only; no clinical claim is cited on this entry.",
     claims: [
       {
         id: "egf-uniprot",
@@ -311,7 +311,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "reference",
     overview:
-      "Follistatin is filed with growth factors as an activin-binding protein. The entry is registry identity only.",
+      "Follistatin works by binding and neutralizing members of the TGF-β family, among them activin and myostatin. Myostatin is a brake on muscle growth, which is where much of the outside interest in follistatin comes from. Filed with growth factors; the entry is registry identity only.",
     claims: [
       {
         id: "fst-uniprot",
@@ -332,7 +332,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "This page records interferon alpha-2, the protein behind the interferon alfa drug names. No clinical claim is cited until a specific label is checked.",
+      "Interferons are the proteins a cell releases when it detects a virus, warning the cells around it to raise their defenses. That interference with viral spread is what gave the family its name. This page records interferon alpha-2, the protein behind the interferon alfa drug names; no clinical claim is cited until a specific label is checked.",
     claims: [
       {
         id: "ifna2-uniprot",
