@@ -70,6 +70,9 @@ export function ProteinPeptideGuide() {
             </article>
           </div>
         </div>
+        <Link href="/glossary" className="mt-5 inline-flex min-h-11 items-center font-sans text-base font-semibold text-nitrogen underline underline-offset-4">
+          Explore the illustrated glossary
+        </Link>
       </div>
     </section>
   );

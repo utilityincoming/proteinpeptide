@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { TierBadge } from "@/components/TierBadge";
 import {
   CLASS_META,
@@ -114,8 +115,11 @@ export function CompoundView({ compound }: { compound: Compound }) {
             {compound.overview}
           </p>
           <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
-            Each claim below carries a provenance tier and the date of its
-            source. Tier and date are separate. An older clinical record stays
+            Each claim below carries an{" "}
+            <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
+              evidence tier
+            </Link>{" "}
+            and the date of its source. Tier and date are separate. An older clinical record stays
             above a newer community report. Within a tier, claims are listed
             from older source to newer.
           </p>
