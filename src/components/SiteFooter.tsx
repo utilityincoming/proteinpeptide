@@ -8,6 +8,7 @@ const groups = [
       { href: "/#record", label: "Compound catalog" },
       { href: "/#basics", label: "Protein and peptide basics" },
       { href: "/story", label: "History of peptide research" },
+      { href: "/glossary", label: "Illustrated glossary" },
     ],
   },
   {
