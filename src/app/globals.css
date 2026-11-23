@@ -62,14 +62,16 @@ body {
   color: var(--ink);
 }
 
-/* A faint peptide lattice: the dotted amine grid a complex fanatic reads as
-   backbone nitrogen sites. Decorative only. */
-.lattice {
-  background-image: radial-gradient(
-    var(--nitrogen) 0.9px,
-    transparent 0.9px
-  );
-  background-size: 22px 22px;
-  background-position: -11px -11px;
+.home-hero {
+  background: radial-gradient(ellipse at 90% 22%, #deebea, transparent 70%),
+    var(--paper-raised);
 }
 
+.backbone-grid {
+  background-image:
+    radial-gradient(ellipse at center, rgb(65 138 153 / 0.24), transparent 75%),
+    linear-gradient(rgb(169 220 230 / 0.09) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(169 220 230 / 0.09) 1px, transparent 1px);
+  background-size: auto, 24px 24px, 24px 24px;
+  background-position: center;
+}
