@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EvidenceDateFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
@@ -5,6 +6,10 @@ import { ProteinPeptideGuide } from "@/components/ProteinPeptideGuide";
 import { RecordIndex } from "@/components/RecordIndex";
 import { compounds } from "@/lib/catalog";
 import { EVIDENCE_TIERS } from "@/lib/compound";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 export default function HomePage() {
   return (

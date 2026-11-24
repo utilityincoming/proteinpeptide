@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Editorial standards and trust",
   description:
     "How Protein Peptide decides what goes on a page: reference and education only, provenance kept separate from freshness, and placeholders labeled until checked.",
+  alternates: { canonical: "/trust" },
 };
 
 const linkStyle =

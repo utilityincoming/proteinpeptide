@@ -6,6 +6,7 @@ import { Mark } from "@/components/Mark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { SITE_URL } from "@/lib/site";
+import { siteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -52,6 +53,10 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <body className="min-h-screen bg-paper text-ink antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
+        />
         <a
           href="#content"
           className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"

@@ -18,7 +18,7 @@ import {
   type Compound,
   type EvidenceTier,
 } from "@/lib/compound";
-import { absoluteUrl } from "@/lib/site";
+import { compoundJsonLd, newestSourceDate } from "@/lib/structured-data";
 
 function provenanceName(present: EvidenceTier[]): string {
   if (present.length === 0) return "No evidence tiers cited";
@@ -188,27 +188,13 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const stub = isStub(compound);
   const groups = groupClaimsByTier(citedClaims(compound));
   const classLabel = CLASS_META[compound.molecularClass].label;
-
-  const breadcrumbJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { name: "Protein Peptide", item: absoluteUrl("/") },
-      { name: PART_META[compound.part].label, item: absoluteUrl(`/#${compound.part}`) },
-      { name: compound.name, item: absoluteUrl(`/compounds/${compound.slug}`) },
-    ].map((entry, index) => ({
-      "@type": "ListItem",
-      position: index + 1,
-      name: entry.name,
-      item: entry.item,
-    })),
-  };
+  const newestDate = newestSourceDate(compound);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(compoundJsonLd(compound)) }}
       />
       <Breadcrumbs compound={compound} />
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
@@ -224,6 +210,15 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       {compound.aliases.length > 0 && (
         <p className="mt-2 font-sans text-sm text-muted">
           Also known as {compound.aliases.join(", ")}.
+        </p>
+      )}
+      {!stub && newestDate && (
+        <p className="mt-1 font-sans text-sm text-muted">
+          Sources dated through{" "}
+          <time dateTime={newestDate} className="text-ink-soft">
+            {formatSourceDate(newestDate)}
+          </time>
+          .
         </p>
       )}
 

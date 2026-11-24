@@ -6,6 +6,7 @@ export const metadata: Metadata = {
   title: "From insulin discovery to peptide synthesis",
   description:
     "Four milestones in insulin discovery, protein sequencing, and peptide synthesis.",
+  alternates: { canonical: "/story" },
 };
 
 const beats = [
