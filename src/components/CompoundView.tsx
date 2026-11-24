@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CopyCitation } from "@/components/CopyCitation";
 import { TierBadge } from "@/components/TierBadge";
 import {
   CLASS_META,
@@ -172,13 +173,28 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                             claim.source
                           )}
                         </p>
-                        <a
-                          href={`#claim-${claim.id}`}
-                          aria-describedby={`claim-text-${claim.id}`}
-                          className="justify-self-start rounded-sm font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen"
-                        >
-                          Link to this claim
-                        </a>
+                        <div className="flex min-w-0 flex-wrap items-start gap-x-4">
+                          <a
+                            href={`#claim-${claim.id}`}
+                            aria-describedby={`claim-text-${claim.id}`}
+                            className="inline-flex min-h-11 items-center rounded-sm font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen"
+                          >
+                            Link to this claim
+                          </a>
+                          <CopyCitation
+                            describedBy={`claim-text-${claim.id}`}
+                            claimPath={`/compounds/${compound.slug}#claim-${claim.id}`}
+                            citation={[
+                              `Protein Peptide · ${compound.name}`,
+                              claim.text,
+                              `Evidence tier: ${TIER_META[claim.tier].label}`,
+                              `Source date: ${claim.date}`,
+                              `Source: ${claim.source}`,
+                              claim.url,
+                              claim.placeholder ? "Citation status: Placeholder, pending verification." : undefined,
+                            ].filter(Boolean).join("\n")}
+                          />
+                        </div>
                       </li>
                     ))}
                   </ul>
