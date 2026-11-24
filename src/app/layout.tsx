@@ -18,13 +18,18 @@ const sans = Source_Sans_3({
 const serif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-serif",
+  weight: "400",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#f5f8fc",
+  colorScheme: "light dark",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f5f8fc" },
+    { media: "(prefers-color-scheme: dark)", color: "#111a29" },
+  ],
 };
 
 const description =
@@ -59,7 +64,7 @@ export default function RootLayout({
         />
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-10 focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
         >
           Skip to content
         </a>

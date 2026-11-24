@@ -5,6 +5,7 @@ import { CompoundView } from "@/components/CompoundView";
 import { InsulinFigure } from "@/components/InsulinFigure";
 import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
+import { compoundDescription } from "@/lib/compound-description";
 import { isStub } from "@/lib/compound";
 
 type Params = { slug: string };
@@ -27,16 +28,24 @@ export async function generateMetadata({
   const compound = getCompound(slug);
   if (!compound) return { title: "Not found" };
   const kind = isStub(compound) ? "Stub" : "Monograph";
+  const description = compoundDescription(compound);
   const path = `/compounds/${compound.slug}`;
   return {
     title: `${compound.name} — ${kind}`,
-    description: compound.overview,
+    description,
     alternates: { canonical: path },
     openGraph: {
       title: `${compound.name} · Protein Peptide`,
-      description: compound.overview,
+      description,
       url: path,
       type: "article",
+      images: [{
+        url: "/opengraph-image",
+        width: 1200,
+        height: 630,
+        type: "image/png",
+        alt: "Protein Peptide reference guide, illustrated with the human insulin backbone.",
+      }],
     },
   };
 }

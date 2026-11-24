@@ -18,8 +18,35 @@
   /* Unverified pages and stand-in citations. */
   --stub: #1a4d86;
   --stub-wash: #eaf2fe;
-  --carbon: #23344b;
+  --amber: #80521b;
+  --hero-wash: #e1edfd;
+  --grid-glow: rgb(171 202 250 / 0.38);
+  --grid-line: rgb(58 95 145 / 0.11);
+  --figure-paper: #f5f8fc;
   color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #111a29;
+    --paper-raised: #182437;
+    --ink: #e7edf6;
+    --ink-soft: #c3d1e3;
+    --muted: #9eafc5;
+    --rule: #364a64;
+    --reference: #82cab8;
+    --nitrogen: #a3c6fb;
+    --nitrogen-soft: #8fb4e7;
+    --nitrogen-wash: #213752;
+    --stub: #a3c6fb;
+    --stub-wash: #1e314a;
+    --amber: #e7bc83;
+    --hero-wash: #233b58;
+    --grid-glow: rgb(79 121 181 / 0.24);
+    --grid-line: rgb(158 183 220 / 0.14);
+    --figure-paper: #dbe5f2;
+  }
 }
 
 @theme inline {
@@ -37,6 +64,8 @@
   --color-nitrogen-wash: var(--nitrogen-wash);
   --color-stub: var(--stub);
   --color-stub-wash: var(--stub-wash);
+  --color-amber: var(--amber);
+  --color-figure-paper: var(--figure-paper);
 }
 
 body {
@@ -55,23 +84,30 @@ body {
 :focus-visible {
   outline: 2px solid var(--nitrogen);
   outline-offset: 3px;
+  scroll-margin-block-start: 6rem;
+}
+
+@media (width < 640px) {
+  :where(main, main [id], a, button, input) {
+    scroll-margin-block-start: 9rem;
+  }
 }
 
 ::selection {
-  background: #cfe0f2;
-  color: var(--ink);
+  background: var(--nitrogen);
+  color: var(--paper);
 }
 
 .home-hero {
-  background: radial-gradient(ellipse at 90% 22%, #e1edfd, transparent 70%),
+  background: radial-gradient(ellipse at 90% 22%, var(--hero-wash), transparent 70%),
     var(--paper-raised);
 }
 
 .backbone-grid {
   background-image:
-    radial-gradient(ellipse at center, rgb(171 202 250 / 0.38), transparent 75%),
-    linear-gradient(rgb(58 95 145 / 0.11) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(58 95 145 / 0.11) 1px, transparent 1px);
+    radial-gradient(ellipse at center, var(--grid-glow), transparent 75%),
+    linear-gradient(var(--grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
   background-size: auto, 24px 24px, 24px 24px;
   background-position: center;
 }

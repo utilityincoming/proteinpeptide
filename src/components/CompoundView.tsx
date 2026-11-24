@@ -134,6 +134,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
             <li key={entry.slug} className="border-b border-rule">
               <Link
                 href={`/compounds/${entry.slug}`}
+                prefetch={false}
                 className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 rounded-md py-3 transition-colors sm:px-2 sm:hover:bg-nitrogen-wash"
               >
                 <span className="translate-y-0.5 self-center">
@@ -147,7 +148,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
                   {" · "}
                   {status === "stub"
                     ? "Stub"
-                    : tiers.map((tier) => TIER_META[tier].short).join(" · ")}
+                    : tiers.map((tier) => TIER_META[tier].label).join(" · ")}
                 </span>
               </Link>
             </li>
@@ -245,7 +246,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             </>
           )}
           <section aria-labelledby="evidence" className="mt-8">
-            <h2 id="evidence" className="scroll-mt-24 font-serif text-3xl text-ink">Evidence</h2>
+            <h2 id="evidence" tabIndex={-1} className="scroll-mt-24 font-serif text-3xl text-ink">Evidence</h2>
             <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
               Each claim below carries an{" "}
               <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
@@ -271,6 +272,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                       <li
                         key={claim.id}
                         id={`claim-${claim.id}`}
+                        tabIndex={-1}
                         className="grid scroll-mt-24 gap-2 rounded-lg target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
                       >
                         <div className="flex flex-wrap items-center gap-2">

@@ -4,12 +4,27 @@ import Link from "next/link";
 import { EvidenceDateFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
 import { ProteinPeptideGuide } from "@/components/ProteinPeptideGuide";
 import { RecordIndex } from "@/components/RecordIndex";
-import { compounds } from "@/lib/catalog";
-import { EVIDENCE_TIERS } from "@/lib/compound";
+import { catalogByPart, compounds } from "@/lib/catalog";
+import { EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
+
+const catalogParts = catalogByPart().map(({ meta, classes }) => ({
+  meta,
+  classes: classes.map((section) => ({
+    meta: section.meta,
+    compounds: section.compounds.map((compound) => ({
+      slug: compound.slug,
+      name: compound.name,
+      kind: compound.kind,
+      market: compound.market,
+      searchNames: [compound.name, ...compound.aliases].map((name) => name.toLowerCase()),
+      tiers: tiersPresent(compound),
+    })),
+  })),
+}));
 
 export default function HomePage() {
   return (
@@ -49,9 +64,9 @@ export default function HomePage() {
       <ProteinPeptideGuide />
 
       <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <section id="record" aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
+        <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
           <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
-          <RecordIndex />
+          <RecordIndex parts={catalogParts} />
         </section>
 
         <aside aria-label="Catalog reading guides" className="min-w-0 space-y-6">
