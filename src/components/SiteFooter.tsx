@@ -16,6 +16,7 @@ const groups = [
     links: [
       { href: "/method", label: "How we cite claims" },
       { href: "/method#evidence-tiers", label: "Evidence tiers" },
+      { href: "/trust", label: "Editorial standards" },
     ],
   },
 ] as const;

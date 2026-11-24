@@ -8,6 +8,7 @@ const links = [
   { href: "/#basics", label: "Basics" },
   { href: "/story", label: "History" },
   { href: "/method", label: "Evidence method" },
+  { href: "/trust", label: "Trust" },
 ] as const;
 
 export function SiteNav() {

@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { Mark } from "@/components/Mark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const sans = Source_Sans_3({
@@ -34,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s · Protein Peptide",
   },
   description,
-  metadataBase: new URL("https://proteinpeptide.com"),
+  metadataBase: new URL(SITE_URL),
   openGraph: {
     title: "Protein Peptide",
     description,
