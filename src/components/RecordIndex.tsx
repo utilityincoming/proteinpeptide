@@ -110,7 +110,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
               aria-controls="catalog-results"
               className="h-4 w-4 shrink-0 accent-nitrogen"
             />
-            <span>Only entries with citations</span>
+            <span>Only entries with a named citation, including placeholders</span>
           </label>
         </div>
         <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />

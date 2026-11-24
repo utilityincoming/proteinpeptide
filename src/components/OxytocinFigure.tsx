@@ -1,6 +1,7 @@
 import Link from "next/link";
 
-import { OXYTOCIN_RESIDUES } from "@/lib/molecular-data";
+import { OXYTOCIN_RESIDUES, oxytocinSequenceSource } from "@/lib/molecular-data";
+import { evidenceDate } from "@/lib/evidence-copy";
 
 export function OxytocinFigure() {
   return (
@@ -33,7 +34,7 @@ export function OxytocinFigure() {
         </ol>
       </div>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-sans text-sm">
-        <a href="https://pubchem.ncbi.nlm.nih.gov/compound/439302" className="text-nitrogen underline underline-offset-4">PubChem oxytocin record</a>
+        <span>Reference sequence and structure · <a href={oxytocinSequenceSource.url} className="text-nitrogen underline underline-offset-4">{oxytocinSequenceSource.source}</a> · {evidenceDate(oxytocinSequenceSource)}.</span>
         <Link href="/#basics" className="text-nitrogen underline underline-offset-4">Compare oxytocin and human insulin</Link>
       </p>
     </figure>

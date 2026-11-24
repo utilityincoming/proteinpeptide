@@ -3,6 +3,7 @@ import type { EvidenceTier, MarketLabel, MolecularClass } from "./compound";
 export type SearchEntry = {
   slug: string;
   name: string;
+  evidence: string;
   text: string;
   names: string[];
   sequences: string[];

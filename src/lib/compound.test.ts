@@ -4,6 +4,8 @@ import { catalogByPart, compounds, getCompound } from "./catalog";
 import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
 import { alignSequences } from "./sequence-alignment";
+import { compoundDescription } from "./compound-description";
+import { molecularData } from "./molecular-data";
 import { groupClaimsByTier, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
@@ -261,4 +263,18 @@ test("catalog search combines sequence, claims, and shareable molecular filters"
   assert.ok(searchCatalog(entries, { ...emptyFilters, q: "wegovy metabolic" }).some((entry) => entry.slug === "semaglutide"));
   assert.ok(searchCatalog(entries, { ...emptyFilters, market: "discontinued" }).every((entry) => entry.market === "discontinued"));
   assert.ok(searchCatalog(entries, { ...emptyFilters, maxWeight: "500" }).every((entry) => entry.weight !== undefined && entry.weight <= 500));
+});
+
+test("display copy keeps registry and placeholder dates distinct", () => {
+  const insulin = getCompound("insulin")!;
+  const hgh = getCompound("hgh")!;
+  const semaglutide = getCompound("semaglutide")!;
+  assert.match(compoundDescription(insulin), /Reference · Registry lookup 2026-11-20/);
+  assert.match(compoundDescription(hgh), /Placeholder citations only.*Source dates unverified/);
+  assert.match(compoundDescription(getCompound("ll-37")!), /Research use only/);
+  const trial = semaglutide.claims.find(({ id }) => id === "semaglutide-step1")!;
+  assert.match(trial.summary ?? "", /STEP 1 reported.*−14.9%/);
+  assert.doesNotMatch(trial.summary ?? "", /2\.4 mg/);
+  assert.match(trial.text, /2\.4 mg/);
+  assert.equal(molecularData(insulin).sequenceSource?.source, "RCSB PDB 3I40");
 });

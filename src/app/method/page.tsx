@@ -15,8 +15,7 @@ export default function MethodPage() {
         How we cite claims
       </h1>
       <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
-        Each cited claim identifies its source, its evidence tier, and the
-        source date. A stub is a record awaiting its first cited claim.
+        Each cited claim identifies its source and evidence tier. Dates distinguish documents, registry lookups, and unverified dates. A stub is a record awaiting its first cited claim.
       </p>
 
       <section className="mt-10">
@@ -33,7 +32,7 @@ export default function MethodPage() {
             </a>
             .
           </li>
-          <li>The date of the source.</li>
+          <li>A document date, registry lookup date, or explicit date status.</li>
           <li>The name of the source, with a link when available.</li>
         </ul>
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">

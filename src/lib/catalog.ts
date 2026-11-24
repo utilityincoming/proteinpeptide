@@ -27,7 +27,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Growth hormone is the pituitary's main signal for growth. It acts on the liver to raise IGF-1, which carries out much of the downstream work, and it pushes the body to build tissue. This page treats the natural pituitary hormone and its recombinant copy, somatropin, as one compound. The claims below cover identity and approved clinical use; each citation is still a placeholder pending a checked quotation.",
+      "Human growth hormone (GH1) is cataloged with its recombinant counterpart, somatropin. The Reference and Clinical citations are placeholders.",
     claims: [
       {
         id: "hgh-uniprot-identity",
@@ -50,6 +50,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "hgh-pediatric-ghd",
+        summary: "The cited pediatric label is intended to document growth failure associated with childhood growth hormone deficiency. The wording is pending verification.",
         tier: "clinical",
         text: "Somatropin is approved to treat growth failure in children with growth hormone deficiency.",
         source:
@@ -59,6 +60,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "hgh-adult-ghd",
+        summary: "The cited adult label is intended to document the replacement-therapy indication for adult growth hormone deficiency. The wording is pending verification.",
         tier: "clinical",
         text: "Somatropin is approved as replacement therapy in adults with growth hormone deficiency.",
         source:
@@ -77,7 +79,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "IGF-1 carries out much of growth hormone's work: the pituitary releases GH, the liver answers with IGF-1, and IGF-1 is what reaches the tissues and drives them to grow. It belongs to the insulin family, which is the resemblance its name records. Filed here as the protein; the mecasermin line quotes the 30 August 2005 FDA approval letter for Increlex.",
+      "Insulin-like growth factor 1 (IGF1) is a secreted member of the insulin family. The Clinical citation concerns the Increlex approval letter.",
     claims: [
       {
         id: "igf1-uniprot",
@@ -89,6 +91,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "igf1-mecasermin",
+        summary: "The FDA letter records the original Increlex indication for long-term treatment of growth failure in children with severe primary IGF-1 deficiency or growth hormone gene deletion with neutralizing antibodies to growth hormone.",
         tier: "clinical",
         text: "Increlex (mecasermin) was approved for the long-term treatment of growth failure in children with severe primary IGF-1 deficiency, or with growth hormone gene deletion who have developed neutralizing antibodies to growth hormone.",
         source:
@@ -107,7 +110,7 @@ export const compounds: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Tesamorelin is a synthetic analog of growth-hormone-releasing factor. It does not replace growth hormone; it signals the pituitary to release more of its own. That is why it is filed beside growth hormone rather than as a form of it. Both lines quote the March 2025 EGRIFTA WR label.",
+      "Tesamorelin is a synthetic analog of human growth hormone-releasing factor, filed in the growth hormone family.",
     claims: [
       {
         id: "tesamorelin-identity",
@@ -120,6 +123,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "tesamorelin-indication",
+        summary: "The EGRIFTA WR label records reduction of excess abdominal fat in adults with HIV-associated lipodystrophy as the indication. The label excludes weight-loss management.",
         tier: "clinical",
         text: "EGRIFTA WR is indicated to reduce excess abdominal fat in HIV-infected adults with lipodystrophy. It is not indicated for weight-loss management.",
         source:
@@ -138,7 +142,7 @@ export const compounds: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Octreotide is a synthetic analog of somatostatin, the body's braking signal on hormone release. It suppresses growth hormone, the opposite of what tesamorelin does, which is why the two sit together on the growth-hormone axis. The identity and acromegaly lines cite the July 2024 Sandostatin label.",
+      "Octreotide acetate is a cyclic eight-residue somatostatin analog. The Clinical citation concerns the Sandostatin label.",
     claims: [
       {
         id: "octreotide-identity",
@@ -151,6 +155,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "octreotide-acromegaly",
+        summary: "The Sandostatin label records reduction of growth hormone and IGF-1 in acromegaly when surgery, pituitary irradiation, and bromocriptine have failed or cannot be used. See the label for the bromocriptine qualification.",
         tier: "clinical",
         text: "Sandostatin is indicated to reduce growth hormone and IGF-1 in acromegaly when surgery, pituitary irradiation, and bromocriptine at maximally tolerated doses have failed or cannot be used.",
         source:
@@ -169,7 +174,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Insulin is the hormone that lets cells take glucose out of the blood after a meal; without it, sugar builds up in the blood while the cells go hungry. It was the first protein to have its sequence read and the first to be made by recombinant DNA for medicine. Recorded here as the protein product of INS; the clinical line quotes the June 2023 Humulin R label.",
+      "Human insulin is the protein product of INS. Humulin R has a separate Clinical label citation.",
     claims: [
       {
         id: "insulin-uniprot",
@@ -181,6 +186,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "insulin-humulin",
+        summary: "The Humulin R label lists glycemic control in adults and children with diabetes mellitus as its indication.",
         tier: "clinical",
         text: "Humulin R is indicated to improve glycemic control in adults and children with diabetes mellitus.",
         source:
@@ -199,7 +205,7 @@ export const compounds: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Semaglutide is a long-acting analog of GLP-1, a gut hormone released after eating that prompts insulin, slows how fast the stomach empties, and signals fullness. Its modifications stretch its action from minutes to about a week. Filed beside insulin as a metabolic peptide; the weight-loss figure is cited to the STEP 1 trial, and the chemical description is still a placeholder.",
+      "Semaglutide is filed as a metabolic peptide. Its identity as a GLP-1 analog has a Reference placeholder. The separate Clinical entry cites STEP 1.",
     claims: [
       {
         id: "semaglutide-identity",
@@ -212,6 +218,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "semaglutide-step1",
+        summary: "STEP 1 reported mean body-weight changes of −14.9% with semaglutide plus lifestyle intervention and −2.4% with placebo at 68 weeks under its treatment-policy estimand. Participants were adults with overweight or obesity without diabetes. The cited paper records the study regimen.",
         tier: "clinical",
         text: "In adults with overweight or obesity and without diabetes, once-weekly semaglutide 2.4 mg plus lifestyle intervention produced a mean body-weight change of −14.9% at 68 weeks, compared with −2.4% with placebo (treatment-policy estimand, STEP 1).",
         source:
@@ -230,7 +237,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Erythropoietin is the signal the kidney sends when oxygen runs low: it tells the bone marrow to make more red blood cells. That one job is why failing kidneys so often bring anemia with them, and why the recombinant hormone is used to treat it. Recorded as the glycoprotein product of EPO; the clinical line quotes the April 2024 Epogen label for chronic kidney disease.",
+      "Erythropoietin is the secreted glycoprotein product of EPO. The Epogen label has a separate Clinical citation.",
     claims: [
       {
         id: "epo-uniprot",
@@ -242,6 +249,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "epo-epoetin",
+        summary: "The Epogen label lists anemia due to chronic kidney disease in patients on or off dialysis, with reduced need for red blood cell transfusion as the stated objective.",
         tier: "clinical",
         text: "Epogen is indicated for anemia due to chronic kidney disease, in patients on dialysis and not on dialysis, to decrease the need for red-blood-cell transfusion.",
         source:
@@ -260,7 +268,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Filgrastim is recombinant G-CSF, the factor that drives the marrow to make neutrophils, the first-responder white cells. It is given to rebuild that defense after chemotherapy knocks it down, the neutrophil counterpart to what erythropoietin does for red cells. The registry line cites UniProt; the neutropenia line quotes FDA’s account of the 20 February 1991 licensure.",
+      "Filgrastim is cataloged as recombinant granulocyte colony-stimulating factor. The CSF3 protein has a Reference citation. FDA licensure is recorded separately under Clinical.",
     claims: [
       {
         id: "gcsf-uniprot",
@@ -272,6 +280,7 @@ export const compounds: Compound[] = [
       },
       {
         id: "filgrastim-neutropenia",
+        summary: "FDA’s original licensure record lists decreased incidence of infection manifesting as febrile neutropenia as the endpoint in patients with nonmyeloid malignancies receiving myelosuppressive anticancer drugs associated with a significant incidence of severe neutropenia with fever.",
         tier: "clinical",
         text: "Filgrastim was first licensed to decrease the incidence of infection, as manifested by febrile neutropenia, in patients with nonmyeloid malignancies receiving myelosuppressive anticancer drugs associated with a significant incidence of severe neutropenia with fever.",
         source:
@@ -290,7 +299,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "reference",
     overview:
-      "Epidermal growth factor was among the first growth factors ever isolated: a small protein that binds its receptor to tell epithelial cells to grow and divide. That receptor later became one of the most studied targets in cancer biology. Recorded here from the registry only; no clinical claim is cited on this entry.",
+      "Epidermal growth factor is the secreted protein product of EGF. The record cites Reference evidence only.",
     claims: [
       {
         id: "egf-uniprot",
@@ -311,7 +320,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "reference",
     overview:
-      "Follistatin works by binding and neutralizing members of the TGF-β family, among them activin and myostatin. Myostatin is a brake on muscle growth, which is where much of the outside interest in follistatin comes from. Filed with growth factors; the entry is registry identity only.",
+      "Follistatin is the secreted FST protein. UniProtKB records activin binding.",
     claims: [
       {
         id: "fst-uniprot",
@@ -332,7 +341,7 @@ export const compounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Interferons are the proteins a cell releases when it detects a virus, warning the cells around it to raise their defenses. That interference with viral spread is what gave the family its name. This page records interferon alpha-2, the protein behind the interferon alfa drug names; no clinical claim is cited until a specific label is checked.",
+      "Interferon alpha-2 is the IFNA2 gene product and a secreted type I interferon. A product-specific Clinical citation is absent.",
     claims: [
       {
         id: "ifna2-uniprot",

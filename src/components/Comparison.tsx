@@ -6,6 +6,7 @@ import { useComparison } from "./ComparisonState";
 import { TierBadge } from "./TierBadge";
 import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
+import { evidenceDate, type EvidenceSource } from "@/lib/evidence-copy";
 import { alignSequences } from "@/lib/sequence-alignment";
 
 export type ComparisonRecord = {
@@ -16,10 +17,19 @@ export type ComparisonRecord = {
   status: string;
   molecular: ReturnType<typeof molecularData>;
   claims: Claim[];
-  related: { name: string; slug: string }[];
+  related: { name: string; slug: string; market: string }[];
 };
 
 const heading = "font-serif text-lg text-ink";
+
+function SourceNote({ source }: { source: EvidenceSource }) {
+  return (
+    <span className="block break-words font-sans text-xs text-muted">
+      Reference · {source.url ? <a href={source.url} className="underline">{source.source}</a> : source.source}
+      {" · "}{evidenceDate(source)}
+    </span>
+  );
+}
 
 export function Comparison({ records }: { records: ComparisonRecord[] }) {
   const { selected, ready, toggle } = useComparison();
@@ -89,11 +99,12 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
                 <div>
                   <h3 className={heading}>Molecular data and status</h3>
                   <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-sans text-sm [&_dd]:break-words [&_dt]:text-muted">
-                    <dt>Status</dt><dd>{market} · {status === "stub" ? "Stub" : "Monograph"}</dd>
+                    <dt>Catalog status</dt><dd>{market}</dd>
+                    <dt>Evidence status</dt><dd>{status}</dd>
                     <dt>Category</dt><dd>{category}</dd>
-                    <dt>Formula</dt><dd>{molecular.formula ?? "Not recorded"}</dd>
-                    <dt>Weight</dt><dd>{molecular.weight === undefined ? "Not recorded" : `${molecular.weight} g/mol`}</dd>
-                    <dt>Residues</dt><dd>{molecular.count ?? "Not recorded"}</dd>
+                    <dt>Formula</dt><dd>{molecular.formula ?? "No cited formula"}{molecular.formulaSource && <SourceNote source={molecular.formulaSource} />}</dd>
+                    <dt>Molar mass</dt><dd>{molecular.weight === undefined ? "No cited mass" : `${molecular.weight} g/mol`}{molecular.weightSource && <SourceNote source={molecular.weightSource} />}</dd>
+                    <dt>Residues</dt><dd>{molecular.count ?? "No cited count"}{molecular.countSource && <SourceNote source={molecular.countSource} />}</dd>
                   </dl>
                 </div>
                 <div>
@@ -108,27 +119,28 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
                     molecular.chains.map(({ name, sequence }) => (
                       <p key={name} className="mt-2 break-all font-mono text-xs">{name === "Sequence" ? "" : name + " · "}{sequence}</p>
                     ))
-                  ) : !molecular.notation && <p className="mt-1 text-sm text-muted">Not recorded</p>}
+                  ) : !molecular.notation && <p className="mt-1 text-sm text-muted">No cited sequence</p>}
                   {molecular.notation && <p className="mt-2 break-words font-mono text-xs text-muted">{molecular.notation}</p>}
+                  {molecular.sequenceSource && <SourceNote source={molecular.sequenceSource} />}
                 </div>
                 <div>
-                  <h3 className={heading}>Key claims</h3>
+                  <h3 className={heading}>Selected cited entries</h3>
                   {claims.length ? <ul className="mt-2 space-y-3">
                     {claims.map((claim) => (
                       <li key={claim.id} className="space-y-1 border-t border-rule pt-2 text-sm">
                         <TierBadge tier={claim.tier} />
                         {claim.placeholder && <p className="font-sans text-stub">Placeholder citation</p>}
                         <p>{claim.text}</p>
-                        <Link href={`/compounds/${slug}#claim-${claim.id}`} className="font-sans text-nitrogen underline">Citation · {claim.date}</Link>
+                        <Link href={`/compounds/${slug}#claim-${claim.id}`} className="font-sans text-nitrogen underline">{claim.source} · {evidenceDate(claim)}</Link>
                       </li>
                     ))}
                   </ul> : <p className="mt-1 text-sm text-muted">No cited claims</p>}
                 </div>
                 <div>
-                  <h3 className={heading}>Related compounds</h3>
+                  <h3 className={heading}>Nearby catalog records</h3>
                   {related.length ? <ul className="mt-1 space-y-1 font-sans text-sm">
                     {related.map((item) => (
-                      <li key={item.slug}><Link href={`/compounds/${item.slug}`} className="text-nitrogen underline">{item.name}</Link></li>
+                      <li key={item.slug}><Link href={`/compounds/${item.slug}`} className="text-nitrogen underline">{item.name}</Link> · {item.market}</li>
                     ))}
                   </ul> : <p className="mt-1 text-sm text-muted">None listed</p>}
                 </div>

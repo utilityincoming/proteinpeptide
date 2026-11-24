@@ -1,4 +1,5 @@
 import { citedClaims, type Compound } from "./compound";
+import type { EvidenceSource } from "./evidence-copy";
 
 export const INSULIN_CHAINS = [
   { name: "Chain A", sequence: "GIVEQCCTSICSLYQLENYCN" },
@@ -11,11 +12,31 @@ export const OXYTOCIN_RESIDUES = [
   ["Pro", "Proline"], ["Leu", "Leucine"], ["Gly", "Glycine"],
 ];
 
+export const insulinSequenceSource = {
+  tier: "reference",
+  source: "RCSB PDB 3I40",
+  date: "",
+  url: "https://www.rcsb.org/structure/3I40",
+} as const;
+
+export const oxytocinSequenceSource = {
+  tier: "reference",
+  source: "PubChem CID 439302",
+  date: "",
+  url: "https://pubchem.ncbi.nlm.nih.gov/compound/439302",
+} as const;
+
 const aminoAcids: Record<string, string> = {
   Ala: "A", Arg: "R", Asn: "N", Asp: "D", Cys: "C", Gln: "Q", Glu: "E", Gly: "G",
   His: "H", Ile: "I", Leu: "L", Lys: "K", Met: "M", Phe: "F", Pro: "P", Ser: "S",
   Thr: "T", Trp: "W", Tyr: "Y", Val: "V",
 };
+
+function sourceDetails(source?: EvidenceSource): EvidenceSource | undefined {
+  if (!source) return undefined;
+  const { tier, source: name, date, url, placeholder } = source;
+  return { tier, source: name, date, url, placeholder };
+}
 
 export function molecularData(compound: Compound) {
   const claims = citedClaims(compound).filter((claim) => claim.tier === "reference" && !claim.placeholder);
@@ -32,8 +53,21 @@ export function molecularData(compound: Compound) {
   const chains = compound.slug === "insulin" ? INSULIN_CHAINS
     : standard ? [{ name: "Sequence", sequence: residues.map((residue) => aminoAcids[residue]).join("") }]
     : [];
-  const explicitCount = claims.map((claim) => claim.text.match(/\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein)| residues\.)/)?.[1]).find(Boolean);
+  const sequenceSource = compound.slug === "insulin" ? insulinSequenceSource
+    : compound.slug === "oxytocin" ? oxytocinSequenceSource
+    : notation ? registry : undefined;
+  const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein)| residues\.)/;
+  const countSource = chains.length
+    ? sequenceSource
+    : claims.find((claim) => countPattern.test(claim.text));
+  const explicitCount = countSource && "text" in countSource ? countSource.text.match(countPattern)?.[1] : undefined;
   const count = chains.length ? chains.reduce((sum, chain) => sum + chain.sequence.length, 0)
     : explicitCount ? Number(explicitCount) : undefined;
-  return { formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count };
+  return {
+    formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count,
+    formulaSource: formula ? sourceDetails(registry) : undefined,
+    weightSource: mass ? sourceDetails(registry) : undefined,
+    sequenceSource: sourceDetails(sequenceSource),
+    countSource: sourceDetails(countSource),
+  };
 }

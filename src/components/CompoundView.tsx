@@ -19,7 +19,8 @@ import {
   type Compound,
   type EvidenceTier,
 } from "@/lib/compound";
-import { compoundJsonLd, newestSourceDate } from "@/lib/structured-data";
+import { compoundJsonLd } from "@/lib/structured-data";
+import { evidenceDate, evidenceStatus, evidenceSummary } from "@/lib/evidence-copy";
 
 function provenanceName(present: EvidenceTier[]): string {
   if (present.length === 0) return "No evidence tiers cited";
@@ -64,18 +65,6 @@ function ProvenanceStrip({ compound }: { compound: Compound }) {
       })}
     </ol>
   );
-}
-
-function formatSourceDate(iso: string): string {
-  const [year, month, day] = iso.split("-");
-  if (!year || !month || !day) return iso;
-  const date = new Date(Date.UTC(Number(year), Number(month) - 1, Number(day)));
-  return new Intl.DateTimeFormat("en-US", {
-    year: "numeric",
-    month: "short",
-    day: "numeric",
-    timeZone: "UTC",
-  }).format(date);
 }
 
 type Crumb = { label: string; href: string };
@@ -172,7 +161,7 @@ function TrustFooter() {
     <aside className="mt-10 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
       <h2 className="font-sans text-sm font-semibold text-ink">About the evidence on this page</h2>
       <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
-        Every claim is grouped by evidence tier and dated to its source. A
+        Cited entries are grouped by evidence tier. Dates distinguish documents from registry lookups. A
         placeholder citation still needs checking against the original document.
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm">
@@ -191,7 +180,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const stub = isStub(compound);
   const groups = groupClaimsByTier(citedClaims(compound));
   const classLabel = CLASS_META[compound.molecularClass].label;
-  const newestDate = newestSourceDate(compound);
+  const sourceSummary = evidenceSummary(compound);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
@@ -212,18 +201,10 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       </div>
       {compound.aliases.length > 0 && (
         <p className="mt-2 font-sans text-sm text-muted">
-          Also known as {compound.aliases.join(", ")}.
+          Other catalog search terms · {compound.aliases.join(", ")}.
         </p>
       )}
-      {!stub && newestDate && (
-        <p className="mt-1 font-sans text-sm text-muted">
-          Sources dated through{" "}
-          <time dateTime={newestDate} className="text-ink-soft">
-            {formatSourceDate(newestDate)}
-          </time>
-          .
-        </p>
-      )}
+      <p className="mt-1 font-sans text-sm text-muted">{evidenceStatus(compound)}.</p>
 
       <div className="mt-3"><CompareButton slug={compound.slug} name={compound.name} /></div>
 
@@ -241,6 +222,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
             {compound.overview}
           </p>
+          {sourceSummary && <p className="mt-2 font-sans text-sm text-muted">{sourceSummary}.</p>}
           {illustration && (
             <>
               <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
@@ -252,11 +234,11 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           <section aria-labelledby="evidence" className="mt-8">
             <h2 id="evidence" tabIndex={-1} className="scroll-mt-24 font-serif text-3xl text-ink">Evidence</h2>
             <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
-              Each claim below carries an{" "}
+              Each entry lists its source and{" "}
               <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
                 evidence tier
               </Link>{" "}
-              and the date of its source.
+              with a document date, registry lookup date, or an explicit date status.
             </p>
 
             <ol className="mt-8 space-y-10">
@@ -282,7 +264,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                         <div className="flex flex-wrap items-center gap-2">
                           <TierBadge tier={claim.tier} />
                           <span className="font-sans text-xs text-muted">
-                            Source date {formatSourceDate(claim.date)}
+                            {evidenceDate(claim)}
                           </span>
                           {claim.placeholder && (
                             <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
@@ -291,7 +273,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                           )}
                         </div>
                         <p id={`claim-text-${claim.id}`} className="text-[1.05rem] leading-relaxed text-ink">
-                          {claim.text}
+                          {claim.summary ?? claim.text}
                         </p>
                         <p className="font-sans text-sm leading-relaxed text-muted">
                           {claim.url ? (
@@ -318,9 +300,9 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                             claimPath={`/compounds/${compound.slug}#claim-${claim.id}`}
                             citation={[
                               `Protein Peptide · ${compound.name}`,
-                              claim.text,
+                              claim.summary ?? claim.text,
                               `Evidence tier: ${TIER_META[claim.tier].label}`,
-                              `Source date: ${claim.date}`,
+                              evidenceDate(claim),
                               `Source: ${claim.source}`,
                               claim.url,
                               claim.placeholder ? "Citation status: Placeholder, pending verification." : undefined,

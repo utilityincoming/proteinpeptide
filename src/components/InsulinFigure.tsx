@@ -1,7 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
 
-import { INSULIN_CHAINS } from "@/lib/molecular-data";
+import { INSULIN_CHAINS, insulinSequenceSource } from "@/lib/molecular-data";
+import { evidenceDate } from "@/lib/evidence-copy";
 
 export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
   return (
@@ -40,8 +41,8 @@ export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
         </div>
       </div>
       <p className="border-t border-rule px-5 py-3 font-sans text-sm leading-relaxed text-ink-soft sm:px-6">
-        Backbone traces from X-ray diffraction data,{" "}
-        <a href="https://www.rcsb.org/structure/3I40" className="text-nitrogen underline underline-offset-4">RCSB PDB 3I40</a>.
+        Reference structure and sequence from X-ray diffraction data.{" "}
+        <a href={insulinSequenceSource.url} className="text-nitrogen underline underline-offset-4">{insulinSequenceSource.source}</a> · {evidenceDate(insulinSequenceSource)}.
         {" "}
         {inRecord ? (
           <Link href="/#basics" className="text-nitrogen underline underline-offset-4">Compare insulin and oxytocin</Link>
