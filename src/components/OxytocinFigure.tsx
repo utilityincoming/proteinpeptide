@@ -1,10 +1,6 @@
 import Link from "next/link";
 
-const sequence = [
-  ["Cys", "Cysteine"], ["Tyr", "Tyrosine"], ["Ile", "Isoleucine"],
-  ["Gln", "Glutamine"], ["Asn", "Asparagine"], ["Cys", "Cysteine"],
-  ["Pro", "Proline"], ["Leu", "Leucine"], ["Gly", "Glycine"],
-];
+import { OXYTOCIN_RESIDUES } from "@/lib/molecular-data";
 
 export function OxytocinFigure() {
   return (
@@ -24,7 +20,7 @@ export function OxytocinFigure() {
           <span className="col-span-6 mx-[8.333%] mb-1 h-3 rounded-t-md border-x-2 border-t-2 border-nitrogen" />
         </div>
         <ol aria-label="Oxytocin residues in sequence order" className="grid grid-cols-9 gap-0.5 text-center font-mono text-xs sm:gap-1 sm:text-sm">
-          {sequence.map(([residue, name], index) => (
+          {OXYTOCIN_RESIDUES.map(([residue, name], index) => (
             <li
               key={index}
               className={`rounded py-2 ${index < 6 ? "bg-nitrogen-wash text-nitrogen" : "bg-reference/10 text-reference"} ${residue === "Cys" ? "font-bold underline underline-offset-2" : ""}`}

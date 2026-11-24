@@ -1,5 +1,8 @@
 "use client";
 
+import { useEffect } from "react";
+import { CompareNav } from "./ComparisonState";
+import { CatalogPalette } from "./CatalogPalette";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -13,6 +16,16 @@ const links = [
 
 export function SiteNav() {
   const pathname = usePathname();
+
+  useEffect(() => {
+    const header = document.getElementById("site-header");
+    if (!header) return;
+    const observer = new ResizeObserver(() => {
+      document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
 
   return (
     <nav aria-label="Main navigation" className="border-t border-rule sm:border-0">
@@ -35,6 +48,8 @@ export function SiteNav() {
             </li>
           );
         })}
+        <li><CompareNav /></li>
+        <li><CatalogPalette /></li>
       </ul>
     </nav>
   );

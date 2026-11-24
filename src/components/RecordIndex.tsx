@@ -1,14 +1,18 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useState } from "react";
+import { CatalogFilters } from "./CatalogFilters";
+import { CompareButton } from "./ComparisonState";
+import { useCatalogSearch } from "./useCatalogSearch";
+import { emptyFilters, filterKeys, readFilters, searchCatalog, type Filters } from "@/lib/catalog-search";
 import { KindMark } from "@/components/HomeFigures";
 import type { catalogByPart } from "@/lib/catalog";
 import { MARKET_META, TIER_META, type Compound, type EvidenceTier } from "@/lib/compound";
 
 type Part = ReturnType<typeof catalogByPart>[number];
 type CatalogEntry = Pick<Compound, "slug" | "name" | "kind" | "market"> & {
-  searchNames: string[];
   tiers: EvidenceTier[];
 };
 
@@ -17,9 +21,8 @@ export type CatalogParts = {
   classes: { meta: Part["classes"][number]["meta"]; compounds: CatalogEntry[] }[];
 }[];
 
-function visibleParts(parts: CatalogParts, hideStubs: boolean, query: string): CatalogParts {
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  if (!hideStubs && terms.length === 0) return parts;
+function visibleParts(parts: CatalogParts, hideStubs: boolean, matches?: Set<string>): CatalogParts {
+  if (!hideStubs && !matches) return parts;
   const next: CatalogParts = [];
   for (const part of parts) {
     const classes = [];
@@ -27,7 +30,7 @@ function visibleParts(parts: CatalogParts, hideStubs: boolean, query: string): C
       const compounds = [];
       for (const compound of section.compounds) {
         if (hideStubs && compound.tiers.length === 0) continue;
-        if (!compound.searchNames.some((name) => terms.every((term) => name.includes(term)))) continue;
+        if (matches && !matches.has(compound.slug)) continue;
         compounds.push(compound);
       }
       if (compounds.length === 0) continue;
@@ -39,10 +42,43 @@ function visibleParts(parts: CatalogParts, hideStubs: boolean, query: string): C
   return next;
 }
 
+function CatalogUrlState({ sync }: { sync: (params: URLSearchParams) => void }) {
+  const urlParams = useSearchParams();
+  useEffect(() => { sync(new URLSearchParams(urlParams.toString())); }, [urlParams, sync]);
+  return null;
+}
+
 export function RecordIndex({ parts }: { parts: CatalogParts }) {
   const [hideStubs, setHideStubs] = useState(false);
-  const [query, setQuery] = useState("");
-  const visible = visibleParts(parts, hideStubs, query);
+  const [filters, setFilters] = useState<Filters>(emptyFilters);
+  const [interacted, setInteracted] = useState(false);
+  const active = Object.values(filters).some((value) => value.trim() !== "");
+  const { entries, error, retry } = useCatalogSearch(active || interacted);
+  const waiting = active && !entries;
+  const matches = active && entries ? new Set(searchCatalog(entries, filters).map(({ slug }) => slug)) : undefined;
+  const visible = waiting ? [] : visibleParts(parts, hideStubs, matches);
+
+  const sync = useCallback((params: URLSearchParams) => {
+    setFilters((current) => {
+      const next = readFilters(params);
+      return filterKeys.every((key) => current[key].trim() === next[key]) ? current : next;
+    });
+    setHideStubs(params.get("cited") === "1");
+  }, []);
+
+  function update(next: Filters, cited = hideStubs) {
+    setFilters(next);
+    setHideStubs(cited);
+    const url = new URL(window.location.href);
+    for (const key of filterKeys) {
+      if (next[key].trim()) url.searchParams.set(key, next[key].trim());
+      else url.searchParams.delete(key);
+    }
+    if (cited) url.searchParams.set("cited", "1");
+    else url.searchParams.delete("cited");
+    window.history.replaceState(null, "", url);
+  }
+
   const count = visible.reduce(
     (total, part) => total + part.classes.reduce((subtotal, section) => subtotal + section.compounds.length, 0),
     0,
@@ -50,6 +86,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
 
   return (
     <div className="space-y-10">
+      <Suspense><CatalogUrlState sync={sync} /></Suspense>
       <div className="flex flex-col gap-4 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
         <div role="search" aria-label="Compound catalog filters">
           <label htmlFor="compound-search" className="block font-sans text-base font-semibold text-ink">
@@ -59,25 +96,33 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             id="compound-search"
             type="search"
             aria-controls="catalog-results"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="Name or alias, e.g. insulin"
+            value={filters.q}
+            onFocus={() => setInteracted(true)}
+            onChange={(event) => update({ ...filters, q: event.target.value })}
+            placeholder="Name, alias, sequence, category, or claim"
             className="mt-2 min-h-12 w-full rounded-lg border border-muted/60 bg-paper-raised px-3 font-sans text-base text-ink placeholder:text-muted"
           />
           <label className="mt-2 inline-flex min-h-11 items-center gap-2 font-sans text-sm text-ink">
             <input
               type="checkbox"
               checked={hideStubs}
-              onChange={(event) => setHideStubs(event.target.checked)}
+              onChange={(event) => update(filters, event.target.checked)}
               aria-controls="catalog-results"
               className="h-4 w-4 shrink-0 accent-nitrogen"
             />
             <span>Only entries with citations</span>
           </label>
         </div>
-        <p role="status" className="font-sans text-sm text-muted">
-          {count === 0 ? "No matching compounds" : `${count} ${count === 1 ? "compound" : "compounds"}`}
-        </p>
+        <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
+        <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-sm">
+          <p role="status" className="text-muted">
+            {waiting ? (error ? "Search could not load." : "Loading catalog search…") : count === 0 ? "No matching compounds" : `${count} ${count === 1 ? "compound" : "compounds"}`}
+          </p>
+          {(active || hideStubs) && (
+            <button type="button" onClick={() => update(emptyFilters, false)} className="min-h-11 font-semibold text-nitrogen underline">Clear filters</button>
+          )}
+        </div>
+        {waiting && error && <button type="button" onClick={retry} className="min-h-11 self-start text-sm text-nitrogen underline">Retry</button>}
         {visible.length > 0 && (
           <nav aria-label="Catalog parts">
             <ul className="grid gap-2 sm:grid-cols-3">
@@ -106,9 +151,9 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
       </div>
 
       <div id="catalog-results" className="space-y-10">
-        {visible.length === 0 ? (
+        {waiting ? null : visible.length === 0 ? (
           <p className="font-sans text-base text-muted">
-            {query.trim() ? "No matches. Try another name or clear the citation filter." : "No entries with citations."}
+            No matches. Try another search or clear the filters.
           </p>
         ) : (
           visible.map((part) => (
@@ -148,11 +193,11 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                     {section.compounds.map((compound) => {
                       const { tiers } = compound;
                       return (
-                        <li key={compound.slug} className="border-b border-rule">
+                        <li key={compound.slug} className="flex items-center gap-1 border-b border-rule">
                           <Link
                             href={`/compounds/${compound.slug}`}
                             prefetch={false}
-                            className="group grid grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 rounded-md py-3.5 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:py-2.5 sm:hover:bg-nitrogen-wash"
+                            className="group grid min-w-0 flex-1 grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 rounded-md py-3.5 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:py-2.5 sm:hover:bg-nitrogen-wash"
                           >
                             <span className="translate-y-0.5 self-center">
                               <KindMark kind={compound.kind} />
@@ -178,6 +223,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                               )}
                             </span>
                           </Link>
+                          <CompareButton slug={compound.slug} name={compound.name} compact />
                         </li>
                       );
                     })}
