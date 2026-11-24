@@ -27,6 +27,7 @@ export function ProteinPeptideGuide() {
                 <div aria-hidden className="mt-1 h-2 rounded-full bg-rule">
                   <div className="h-full rounded-full bg-nitrogen" style={{ width: `${(9 / 51) * 100}%` }} />
                 </div>
+                <p className="mt-1 font-sans text-xs text-muted">Reference · Pitocin label · 2026-05-06</p>
               </div>
               <div>
                 <div className="flex justify-between gap-3 font-sans text-sm">
@@ -37,10 +38,11 @@ export function ProteinPeptideGuide() {
                   <div className="bg-nitrogen" style={{ flex: 21 }} />
                   <div className="bg-reference" style={{ flex: 30 }} />
                 </div>
+                <p className="mt-1 font-sans text-xs text-muted">Reference · UniProtKB P01308 · Registry lookup 2026-11-20</p>
               </div>
             </figure>
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-sans text-sm">
-              <a href="https://imb.uq.edu.au/article/2017/11/explainer-peptides-vs-proteins-whats-difference" className="text-nitrogen underline underline-offset-4">University of Queensland explainer</a>
+              <a href="https://imb.uq.edu.au/article/2017/11/explainer-peptides-vs-proteins-whats-difference" className="text-nitrogen underline underline-offset-4">Reference · University of Queensland explainer</a> · Source date unavailable
               <a href="https://pdb101.rcsb.org/global-health/diabetes-mellitus/drugs/insulin/insulin" className="text-nitrogen underline underline-offset-4">RCSB PDB insulin reference</a>
               <a href="https://pubchem.ncbi.nlm.nih.gov/compound/439302" className="text-nitrogen underline underline-offset-4">PubChem oxytocin record</a>
             </p>

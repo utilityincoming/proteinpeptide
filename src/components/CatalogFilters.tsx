@@ -19,7 +19,7 @@ export function CatalogFilters({ filters, update }: {
           </select>
         </label>
         <label>
-          Approval status
+          Catalog status
           <select className={field} value={filters.market} onChange={(event) => update("market", event.target.value)}>
             <option value="">Any status</option>
             {Object.values(MARKET_META).map(({ id, label }) => <option key={id} value={id}>{label}</option>)}
@@ -37,15 +37,15 @@ export function CatalogFilters({ filters, update }: {
           <input className={field} type="number" min="1" step="1" value={filters.residues} onChange={(event) => update("residues", event.target.value)} />
         </label>
         <label>
-          Minimum molecular weight (g/mol)
+          Minimum molar mass (g/mol)
           <input className={field} type="number" min="0" step="any" value={filters.minWeight} onChange={(event) => update("minWeight", event.target.value)} />
         </label>
         <label>
-          Maximum molecular weight (g/mol)
+          Maximum molar mass (g/mol)
           <input className={field} type="number" min="0" step="any" value={filters.maxWeight} onChange={(event) => update("maxWeight", event.target.value)} />
         </label>
       </div>
-      <p className="mt-2 font-sans text-xs text-muted">Weight and residue filters only match records with those values.</p>
+      <p className="mt-2 font-sans text-xs text-muted">Molar mass and residue filters match records with those values available from cited data.</p>
     </details>
   );
 }

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { MARKET_META } from "@/lib/compound";
 import { emptyFilters, searchCatalog } from "@/lib/catalog-search";
 import { useCatalogSearch } from "./useCatalogSearch";
 
@@ -94,7 +95,7 @@ export function CatalogPalette() {
         </p>
         {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
         <ul id="palette-options" role="listbox" aria-label="Compound results" className="mt-2">
-          {visible.map(({ slug, name }, index) => (
+          {visible.map(({ slug, name, market, evidence }, index) => (
             <li
               id={`palette-option-${index}`}
               key={slug}
@@ -102,7 +103,7 @@ export function CatalogPalette() {
               aria-selected={active === index}
               className={active === index ? "rounded-md bg-nitrogen-wash" : undefined}
             >
-              <Link tabIndex={-1} prefetch={false} href={`/compounds/${slug}`} onClick={() => dialog.current?.close()} className="flex min-h-11 items-center px-2 hover:text-nitrogen">{name}</Link>
+              <Link tabIndex={-1} prefetch={false} href={`/compounds/${slug}`} onClick={() => dialog.current?.close()} className="flex min-h-11 items-center px-2 hover:text-nitrogen"><span>{name}<span className="block text-xs text-muted">{MARKET_META[market].label} · {evidence}</span></span></Link>
             </li>
           ))}
         </ul>

@@ -69,6 +69,8 @@ export type Claim = {
   /** Stable within a compound. Used in the public link to this claim. */
   id: string;
   text: string;
+  /** Source-attributed display wording when the record text needs editorial framing. */
+  summary?: string;
   tier: EvidenceTier;
   /** Named source. A claim with an empty source does not count as cited. */
   source: string;
@@ -108,49 +110,49 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
     id: "growth_hormone_family",
     label: "Growth hormone family",
     description:
-      "Growth hormone drives the body to grow; IGF-1 is the factor through which much of that work is carried out. Filed with them are the peptides that raise or suppress the same signal.",
+      "Growth hormone, IGF-1, and related entries. Research-use-only records have a separate listing.",
   },
   metabolic: {
     id: "metabolic",
     label: "Metabolic",
     description:
-      "Insulin and the peptides that govern blood sugar and appetite — glucagon, and the incretin analogs now used across diabetes and weight management.",
+      "Insulin, glucagon, and incretin-related records. Each entry gives its evidence status.",
   },
   hematopoietic: {
     id: "hematopoietic",
     label: "Hematopoietic",
     description:
-      "The factors that tell bone marrow to make blood cells: erythropoietin for red cells, G-CSF for the neutrophils that fight infection.",
+      "Erythropoietin and G-CSF family records.",
   },
   growth_factors: {
     id: "growth_factors",
     label: "Growth factors",
     description:
-      "Secreted proteins that signal cells to grow, divide, or hold back. Several sit here for identity alone, with no prescribed product.",
+      "Growth-factor records, including entries with identity evidence only.",
   },
   immunomodulators: {
     id: "immunomodulators",
     label: "Immunomodulators",
     description:
-      "Interferons — proteins a cell releases to warn its neighbors of a threat — filed here under the protein behind each drug name.",
+      "Interferon records filed under the protein name.",
   },
   reproductive: {
     id: "reproductive",
     label: "Reproductive axis",
     description:
-      "Peptides of the reproductive axis: the hypothalamic releasing hormone, its synthetic analogs, and the pituitary hormones they act through.",
+      "GnRH, its analogs, and related pituitary hormone records.",
   },
   endocrine: {
     id: "endocrine",
     label: "Endocrine",
     description:
-      "Peptide hormones and analogs outside the classes above, including the gut peptides that carry signals between the digestive tract and the brain.",
+      "Other peptide hormone and analog records, including gut peptides.",
   },
   melanocortin: {
     id: "melanocortin",
     label: "Melanocortin",
     description:
-      "Melanocortin peptides, which act on pigment, appetite, and arousal. An approved product and a research compound are kept on separate pages, never merged into one.",
+      "Melanocortin peptide records. Product records and research-use-only entries have separate listings.",
   },
   named: {
     id: "named",
@@ -168,13 +170,13 @@ export const PART_META: Record<
     id: "proteins",
     label: "Proteins",
     description:
-      "Protein medicines and reference entries for proteins such as insulin, growth hormone, and erythropoietin.",
+      "Protein records, including insulin, growth hormone, and erythropoietin.",
   },
   prescribed_peptides: {
     id: "prescribed_peptides",
-    label: "Peptides prescribed in the United States",
+    label: "U.S. peptide product records",
     description:
-      "Peptide medicines organized by class, including discontinued products that readers may know by brand name.",
+      "U.S. peptide product records, including discontinued products, grouped by molecular class.",
   },
   research_peptides: {
     id: "research_peptides",

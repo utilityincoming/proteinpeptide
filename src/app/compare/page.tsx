@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Comparison, type ComparisonRecord } from "@/components/Comparison";
-import { compoundStatus, compounds, relatedCompounds } from "@/lib/catalog";
+import { compounds, relatedCompounds } from "@/lib/catalog";
 import { CLASS_META, MARKET_META, citedClaims, groupClaimsByTier } from "@/lib/compound";
+import { evidenceStatus } from "@/lib/evidence-copy";
 import { molecularData } from "@/lib/molecular-data";
 
 export const metadata: Metadata = {
@@ -16,10 +17,13 @@ export default function ComparePage() {
     name: compound.name,
     market: MARKET_META[compound.market].label,
     category: CLASS_META[compound.molecularClass].label,
-    status: compoundStatus(compound),
+    status: evidenceStatus(compound),
     molecular: molecularData(compound),
-    claims: groupClaimsByTier(citedClaims(compound)).map(({ claims }) => claims[claims.length - 1]).slice(0, 3),
-    related: relatedCompounds(compound, 3).map(({ name, slug }) => ({ name, slug })),
+    claims: groupClaimsByTier(citedClaims(compound)).slice(0, 3).map(({ claims }) => {
+      const { summary, text, ...claim } = claims[claims.length - 1];
+      return { ...claim, text: summary ?? text };
+    }),
+    related: relatedCompounds(compound, 3).map(({ name, slug, market }) => ({ name, slug, market: MARKET_META[market].label })),
   }));
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">

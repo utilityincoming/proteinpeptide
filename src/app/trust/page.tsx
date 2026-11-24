@@ -15,12 +15,12 @@ const principles = [
   {
     id: "scope",
     title: "Reference and education, not medical advice",
-    body: "The catalog records what proteins and peptides are and what their cited sources say. It does not give dosing, recommend products, or offer medical advice. Approval and research-use labels describe a compound's regulatory standing; they are not endorsements.",
+    body: "The catalog records what proteins and peptides are and what their cited sources say. It does not give dosing, recommend products, or offer medical advice. Catalog labels describe how entries are filed. Dated product citations document specific regulatory decisions where available. Research-use-only entries have a separate listing.",
   },
   {
     id: "provenance",
     title: "Provenance and freshness are kept apart",
-    body: "Each claim carries an evidence tier for where it came from and a source date for when that source was issued. The two never collapse into one score: a 2019 clinical citation outranks a 2024 community report, and both stay on the page so a reader can weigh them.",
+    body: "Cited entries list an evidence tier and a date label. A Clinical entry from 2019 appears before a Community entry from 2024 because records follow the catalog tier order.",
   },
   {
     id: "placeholders",
@@ -30,12 +30,12 @@ const principles = [
   {
     id: "stubs",
     title: "A record with no sourced claim stays a stub",
-    body: "A compound is a stub until at least one claim names a source. Stubs assert no biology beyond their editorial overview, so an entry never implies evidence it does not have.",
+    body: "A compound is a stub until at least one claim names a source. A stub identifies the compound and states that no cited claims are available.",
   },
   {
     id: "sources",
     title: "Sources are named and linked",
-    body: "Every cited claim names its source, with a link where one is available, so a reader can go to the original record rather than take the page's word for it. Registry identity comes from public references such as UniProtKB and PubChem; clinical lines quote regulatory labels and the primary literature.",
+    body: "Every cited claim names its source, with a link where one is available, so a reader can go to the original record rather than take the page's word for it. Registry entries cite sources such as UniProtKB and PubChem. Clinical entries cite and summarize regulatory labels or primary research.",
   },
 ] as const;
 
@@ -46,9 +46,7 @@ export default function TrustPage() {
         Editorial standards and trust
       </h1>
       <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
-        This catalog is built so that every factual claim can be traced to a
-        named source and weighed on its own. These are the standards behind what
-        appears on a page.
+        These standards explain how the catalog labels cited evidence, placeholders, and records without cited claims.
       </p>
 
       <ol className="mt-10 space-y-8">

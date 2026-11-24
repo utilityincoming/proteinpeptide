@@ -35,7 +35,7 @@ export const viewport: Viewport = {
 };
 
 const description =
-  "Look up proteins and peptides and see the type of evidence and source date for each claim.";
+  "Protein and peptide identities, evidence tiers, and source dates. Research-use-only entries are listed separately.";
 
 export const metadata: Metadata = {
   title: {

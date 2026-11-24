@@ -5,16 +5,10 @@ import {
   citedClaims,
   type Compound,
 } from "./compound";
+import { compoundDescription } from "./compound-description";
 import { absoluteUrl } from "./site";
 
 const SITE_NAME = "Protein Peptide";
-
-/** Newest source date among a compound's cited claims (ISO), or undefined. */
-export function newestSourceDate(compound: Compound): string | undefined {
-  const dates = citedClaims(compound).map((claim) => claim.date).filter(Boolean);
-  if (dates.length === 0) return undefined;
-  return dates.reduce((latest, date) => (date > latest ? date : latest));
-}
 
 /** Publisher object reused across pages. */
 function organization() {
@@ -42,7 +36,7 @@ export function siteJsonLd() {
         name: SITE_NAME,
         url: absoluteUrl("/"),
         description:
-          "Look up proteins and peptides and see the type of evidence and source date for each claim.",
+          "Protein and peptide identities, evidence tiers, and source dates. Research-use-only entries are listed separately.",
         publisher: { "@id": absoluteUrl("/#organization") },
         inLanguage: "en",
       },
@@ -52,10 +46,8 @@ export function siteJsonLd() {
 
 /**
  * Per-compound graph: a MedicalWebPage describing the record, plus the
- * breadcrumb trail. Every field is drawn from cited claims already on the
- * page — registry links become `sameAs`, named sources become `citation`,
- * and the newest source date becomes `dateModified`. No reviewer or author
- * is asserted, because none is recorded.
+ * breadcrumb trail. Registry links populate `sameAs` and named sources
+ * populate `citation`. The catalog does not record page modification dates.
  */
 export function compoundJsonLd(compound: Compound) {
   const cited = citedClaims(compound);
@@ -65,7 +57,7 @@ export function compoundJsonLd(compound: Compound) {
   const sameAs = Array.from(
     new Set(
       cited
-        .filter((claim) => claim.tier === "reference" && claim.url)
+        .filter((claim) => claim.tier === "reference" && !claim.placeholder && claim.url)
         .map((claim) => claim.url as string),
     ),
   );
@@ -75,8 +67,6 @@ export function compoundJsonLd(compound: Compound) {
     name: claim.source,
     ...(claim.url ? { url: claim.url } : {}),
   }));
-
-  const dateModified = newestSourceDate(compound);
 
   const substance = {
     "@type": "ChemicalSubstance",
@@ -93,13 +83,12 @@ export function compoundJsonLd(compound: Compound) {
     "@id": pageUrl,
     url: pageUrl,
     name: `${compound.name} — ${SITE_NAME}`,
-    description: compound.overview,
+    description: compoundDescription(compound),
     inLanguage: "en",
     isPartOf: { "@id": absoluteUrl("/#website") },
     publisher: { "@id": absoluteUrl("/#organization") },
     about: substance,
     ...(citation.length > 0 ? { citation } : {}),
-    ...(dateModified ? { dateModified } : {}),
   };
 
   const breadcrumb = {

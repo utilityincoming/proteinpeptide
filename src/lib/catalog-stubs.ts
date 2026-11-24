@@ -20,7 +20,7 @@ function stub(entry: {
 const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = {
   "cjc-1295": {
     overview:
-      "CJC-1295 is a synthetic analog of growth-hormone-releasing hormone (GHRH), designed to persist far longer than the natural signal. It is sold for research use only and is not an approved medicine; the line below is registry identity, not evidence of an effect in people.",
+      "CJC-1295 · Research-use-only growth hormone family entry. Reference identity only.",
     claim: {
       id: "cjc-1295-pubchem",
       tier: "reference",
@@ -32,7 +32,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "ipamorelin": {
     overview:
-      "Ipamorelin is a small synthetic peptide in the growth-hormone-secretagogue group — the same “tell the pituitary to release GH” family as the GHRPs. Sold for research use only, not approved as a drug; the entry below is registry identity only.",
+      "Ipamorelin · Research-use-only growth hormone family entry. Reference identity only.",
     claim: {
       id: "ipamorelin-pubchem",
       tier: "reference",
@@ -44,7 +44,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "ghrp-2": {
     overview:
-      "GHRP-2 (pralmorelin) is a growth-hormone-releasing peptide, one of the ghrelin-receptor agonists studied for their effect on GH release. Sold for research use only; the line below records its registry identity, not a clinical claim.",
+      "GHRP-2 (pralmorelin) · Research-use-only growth hormone family entry. Reference identity only.",
     claim: {
       id: "ghrp-2-pubchem",
       tier: "reference",
@@ -56,7 +56,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "ghrp-6": {
     overview:
-      "GHRP-6 is one of the original growth-hormone-releasing peptides, an agonist at the ghrelin receptor. It is sold for research use only and is not an approved medicine; the entry below is registry identity only.",
+      "GHRP-6 · Research-use-only growth hormone family entry. Reference identity only.",
     claim: {
       id: "ghrp-6-pubchem",
       tier: "reference",
@@ -68,7 +68,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "hexarelin": {
     overview:
-      "Hexarelin (examorelin) is a synthetic growth-hormone-releasing peptide related to the GHRP series. Sold for research use only, not approved as a drug; the line below is registry identity, not evidence of an effect.",
+      "Hexarelin (examorelin) · Research-use-only growth hormone family entry. Reference identity only.",
     claim: {
       id: "hexarelin-pubchem",
       tier: "reference",
@@ -80,7 +80,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "aod-9604": {
     overview:
-      "AOD-9604 is a modified fragment of the C-terminus of growth hormone, built to isolate a metabolic region of the molecule. It is sold for research use only and is not an approved medicine; the entry below is registry identity only.",
+      "AOD-9604 · Research-use-only growth hormone family entry. Reference identity only.",
     claim: {
       id: "aod-9604-pubchem",
       tier: "reference",
@@ -92,7 +92,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "hgh-fragment-176-191": {
     overview:
-      "This is residues 176–191 of human growth hormone, the C-terminal fragment that AOD-9604 is based on. Sold for research use only; the line below records its registry identity, not a clinical effect.",
+      "Human growth hormone fragment 176–191 · Research-use-only growth hormone family entry. Reference identity only.",
     claim: {
       id: "hgh-fragment-176-191-pubchem",
       tier: "reference",
@@ -104,7 +104,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "igf-1-lr3": {
     overview:
-      "IGF-1 LR3 (Long R3 IGF-1) is an engineered analog of IGF-1, altered at the N-terminus so it evades the binding proteins that normally restrain IGF-1. Sold for research use only, not an approved medicine. It is not resolved to a single registry entry, so the identity line below is marked as a placeholder to confirm.",
+      "IGF-1 LR3 (Long R3 IGF-1) · Research-use-only entry. Identity pending verification. A verified source and source date are absent.",
     claim: {
       id: "igf-1-lr3-identity",
       tier: "reference",
@@ -117,7 +117,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "igf-1-des": {
     overview:
-      "IGF-1 DES is an engineered analog of IGF-1 missing the first three N-terminal residues. Sold for research use only, not an approved medicine. It is not resolved to a single registry entry, so the identity line below is marked as a placeholder to confirm.",
+      "IGF-1 DES · Research-use-only entry. Proposed identity is IGF-1 lacking the first three mature-chain residues. A verified source and source date are absent.",
     claim: {
       id: "igf-1-des-identity",
       tier: "reference",
@@ -130,7 +130,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "kisspeptin-10": {
     overview:
-      "Kisspeptin-10 is the ten-residue active fragment of kisspeptin, the hormone that sits upstream of GnRH and helps switch on the reproductive axis. Sold for research use only; the line below is registry identity, not a clinical claim.",
+      "Kisspeptin-10 · Research-use-only reproductive-axis entry. Reference identity only.",
     claim: {
       id: "kisspeptin-10-pubchem",
       tier: "reference",
@@ -142,7 +142,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "melanotan-ii": {
     overview:
-      "Melanotan II is a synthetic cyclic analog of α-melanocyte-stimulating hormone (α-MSH), an agonist across several melanocortin receptors. It is sold for research use only and is not an approved medicine; the entry below is registry identity only.",
+      "Melanotan II · Research-use-only melanocortin entry. Reference identity and sequence.",
     claim: {
       id: "melanotan-ii-pubchem",
       tier: "reference",
@@ -154,7 +154,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "bpc-157": {
     overview:
-      "BPC-157 is a synthetic peptide whose sequence is drawn from a protein found in gastric juice. Almost all of the evidence for it is preclinical, in animals and cells. It is sold for research use only and is not an approved medicine; the line below is registry identity, not proof of an effect in people.",
+      "BPC-157 · Research-use-only peptide. Reference identity and sequence. Preclinical and Clinical citations are absent.",
     claim: {
       id: "bpc-157-pubchem",
       tier: "reference",
@@ -166,7 +166,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "tb-500": {
     overview:
-      "TB-500 is the acetylated active fragment of thymosin β-4, a protein involved in cell migration and tissue repair. Its evidence is largely preclinical. Sold for research use only, not an approved drug; the entry below is registry identity only.",
+      "TB-500 · Research-use-only peptide. Reference identity and acetylated sequence. Preclinical and Clinical citations are absent.",
     claim: {
       id: "tb-500-pubchem",
       tier: "reference",
@@ -178,7 +178,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "thymosin-alpha-1": {
     overview:
-      "Thymosin alpha-1 (thymalfasin) is an immune-signaling peptide; it is an approved medicine in some countries but is listed here under the research-use-only names by which it is also sold. The line below records its registry identity, not a U.S. clinical claim.",
+      "Thymosin alpha-1 (thymalfasin) · Research-use-only catalog entry. Reference identity only. Foreign regulatory and U.S. Clinical citations are absent.",
     claim: {
       id: "thymosin-alpha-1-pubchem",
       tier: "reference",
@@ -190,7 +190,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "ll-37": {
     overview:
-      "LL-37 is the human cathelicidin, a natural antimicrobial peptide of the innate immune system. It is a genuine endogenous human peptide, sold here as a research-use-only compound; the line below is registry identity, not a clinical claim.",
+      "LL-37 · Research-use-only peptide. Reference identity and sequence.",
     claim: {
       id: "ll-37-pubchem",
       tier: "reference",
@@ -202,7 +202,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "selank": {
     overview:
-      "Selank is a synthetic peptide based on the immune-signaling peptide tuftsin, studied in Russia as an anxiolytic. Sold for research use only and not an approved medicine; the entry below is registry identity only.",
+      "Selank · Research-use-only peptide. Reference identity and sequence.",
     claim: {
       id: "selank-pubchem",
       tier: "reference",
@@ -214,7 +214,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "semax": {
     overview:
-      "Semax is a synthetic peptide related to a fragment of ACTH, studied in Russia for the brain. It is sold for research use only and is not an approved medicine elsewhere; the line below is registry identity, not a clinical claim.",
+      "Semax · Research-use-only peptide. Reference identity and sequence.",
     claim: {
       id: "semax-pubchem",
       tier: "reference",
@@ -226,7 +226,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "epitalon": {
     overview:
-      "Epitalon is a synthetic tetrapeptide derived from a pineal extract, promoted around aging claims that rest on very thin evidence. Sold for research use only, not an approved medicine; the entry below is registry identity only.",
+      "Epitalon · Research-use-only four-residue peptide. Reference sequence. No aging study is cited.",
     claim: {
       id: "epitalon-pubchem",
       tier: "reference",
@@ -238,7 +238,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "dsip": {
     overview:
-      "DSIP, delta sleep-inducing peptide, is a short endogenous peptide named for an effect reported in early animal work that has never been firmly established. Sold for research use only; the line below is registry identity, not a clinical claim.",
+      "Delta sleep-inducing peptide (DSIP) · Research-use-only entry. Reference identity and sequence. No animal study is cited.",
     claim: {
       id: "dsip-pubchem",
       tier: "reference",
@@ -250,7 +250,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "mots-c": {
     overview:
-      "MOTS-c is a mitochondrial-derived peptide — a small peptide encoded within mitochondrial DNA — studied for a role in metabolism. Its evidence is preclinical. Sold for research use only, not an approved drug; the entry below is registry identity only.",
+      "MOTS-c · Research-use-only peptide. Reference identity and sequence. No preclinical study is cited.",
     claim: {
       id: "mots-c-pubchem",
       tier: "reference",
@@ -294,7 +294,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Insulin lispro is a rapid-acting analog of human insulin. The Humalog label describes the analog and identifies the patients covered by its indication.",
+      "Insulin lispro is a rapid-acting human insulin analog with residues B28 and B29 reversed. The Humalog indication is a separate Clinical entry.",
     claims: [
       {
         id: "insulin-lispro-identity",
@@ -307,6 +307,7 @@ export const catalogStubs: Compound[] = [
       },
       {
         id: "insulin-lispro-indication",
+        summary: "The Humalog label lists glycemic control in adults and children with diabetes mellitus as its indication.",
         tier: "clinical",
         text:
           "Humalog is indicated to improve glycemic control in adults and children with diabetes mellitus.",
@@ -343,10 +344,11 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Insulin glargine is a long-acting insulin, engineered to come out of solution slowly under the skin so one dose covers a day of baseline need rather than a single meal. This page quotes the Lantus SoloStar indication; it does not describe the amino-acid substitutions, and it does not cover other insulin glargine products.",
+      "Insulin glargine is listed under the Lantus SoloStar product record. A separate identity citation and citations for other products are absent.",
     claims: [
       {
         id: "glargine-lantus-indication",
+        summary: "The Lantus label lists glycemic control in adult and pediatric patients with diabetes mellitus as its indication and excludes diabetic ketoacidosis from recommended uses.",
         tier: "clinical",
         text: "Lantus is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus. It is not recommended for the treatment of diabetic ketoacidosis.",
         source:
@@ -383,7 +385,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Darbepoetin alfa belongs to the erythropoietin family. The Aranesp label describes its structure and lists anemia associated with chronic kidney disease among its indications.",
+      "Darbepoetin alfa is an erythropoietin-family protein. The Aranesp indication is a separate Clinical entry.",
     claims: [
       {
         id: "darbepoetin-identity",
@@ -396,6 +398,7 @@ export const catalogStubs: Compound[] = [
       },
       {
         id: "darbepoetin-indication",
+        summary: "The Aranesp label lists anemia due to chronic kidney disease in patients on or off dialysis as its indication.",
         tier: "clinical",
         text:
           "Aranesp is indicated for anemia due to chronic kidney disease in patients on dialysis and in patients who are not on dialysis.",
@@ -414,7 +417,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Pegfilgrastim is filgrastim linked to polyethylene glycol. The Neulasta label describes the conjugate and its use in certain patients receiving chemotherapy.",
+      "Pegfilgrastim is a conjugate of filgrastim and monomethoxy polyethylene glycol. The Neulasta indication is a separate Clinical entry.",
     claims: [
       {
         id: "pegfilgrastim-identity",
@@ -427,6 +430,7 @@ export const catalogStubs: Compound[] = [
       },
       {
         id: "pegfilgrastim-indication",
+        summary: "The Neulasta label lists reduction of infections manifesting as febrile neutropenia in adults and children with non-myeloid cancers receiving myelosuppressive anticancer drugs associated with a clinically significant risk of febrile neutropenia.",
         tier: "clinical",
         text:
           "Neulasta is indicated to reduce infections manifested by febrile neutropenia in adults and children with non-myeloid cancers receiving myelosuppressive anticancer drugs associated with a clinically significant risk of febrile neutropenia.",
@@ -500,10 +504,11 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Liraglutide is a GLP-1 analog carrying a fatty-acid chain that binds albumin and stretches its action to roughly a day — the same incretin idea as semaglutide, a generation earlier. The claim below quotes the Victoza label; Saxenda is another liraglutide product and is not cited on this page.",
+      "Liraglutide is cataloged with a Clinical citation for Victoza. A molecular identity citation and a Saxenda citation are absent.",
     claims: [
       {
         id: "liraglutide-victoza",
+        summary: "The Victoza label lists glycemic control alongside diet and exercise in people aged 10 years and older with type 2 diabetes. It also lists reduction of major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease. The label excludes type 1 diabetes.",
         tier: "clinical",
         text: "Victoza is indicated as an adjunct to diet and exercise to improve glycemic control in patients 10 years and older with type 2 diabetes mellitus, and to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. It should not be used in patients with type 1 diabetes mellitus.",
         source:
@@ -522,7 +527,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Dulaglutide is a GLP-1 receptor agonist. Its fusion protein structure includes a GLP-1 analog, and the Trulicity label describes its use in type 2 diabetes.",
+      "Dulaglutide is a fusion protein containing a GLP-1 analog. The Trulicity indication is a separate Clinical entry.",
     claims: [
       {
         id: "dulaglutide-identity",
@@ -535,6 +540,7 @@ export const catalogStubs: Compound[] = [
       },
       {
         id: "dulaglutide-indication",
+        summary: "The Trulicity label lists glycemic control alongside diet and exercise in adults and children aged 10 years and older with type 2 diabetes.",
         tier: "clinical",
         text:
           "Trulicity is indicated alongside diet and exercise to improve glycemic control in adults and children aged 10 years and older with type 2 diabetes.",
@@ -571,10 +577,11 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Tirzepatide is a single peptide that activates two incretin receptors at once, GIP and GLP-1 — the dual approach the label itself spells out. The claim below quotes the Mounjaro label for type 2 diabetes; Zepbound is another tirzepatide product and is not cited on this page.",
+      "The Mounjaro label identifies tirzepatide as a GIP and GLP-1 receptor agonist. A Zepbound citation is absent.",
     claims: [
       {
         id: "tirzepatide-mounjaro",
+        summary: "The Mounjaro label lists glycemic control alongside diet and exercise in adults and children aged 10 years and older with type 2 diabetes. The same label identifies tirzepatide as a GIP and GLP-1 receptor agonist.",
         tier: "clinical",
         text: "Mounjaro is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. The label describes it as a glucose-dependent insulinotropic polypeptide receptor and glucagon-like peptide-1 receptor agonist.",
         source:
@@ -601,10 +608,11 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Leuprolide is a GnRH analog with a paradox at its center: in natural pulses GnRH switches sex-hormone production on, but a potent analog given steadily overwhelms the pituitary and shuts that production down — which is how it treats hormone-driven conditions. The claim below quotes the Lupron Depot 3.75 mg label only; other leuprolide products have other indications and are not cited here.",
+      "Leuprolide is filed in the reproductive-axis group. The Clinical citation covers Lupron Depot 3.75 mg. A separate identity citation and citations for other products are absent.",
     claims: [
       {
         id: "leuprolide-lupron-375",
+        summary: "The Lupron Depot 3.75 mg label lists management of endometriosis, including pain and lesions. A separate indication covers preoperative hematologic improvement with iron in women with anemia due to uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",
         tier: "clinical",
         text: "Lupron Depot 3.75 mg is indicated for management of endometriosis, including pain relief and reduction of endometriotic lesions, and, with iron, for preoperative hematologic improvement of women with anemia caused by uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",
         source:
@@ -676,7 +684,7 @@ export const catalogStubs: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Oxytocin is a nine-residue peptide. The Pitocin label describes its synthetic form and lists specific obstetric indications.",
+      "Oxytocin is a nine-residue peptide. The Pitocin label describes its synthetic form. The obstetric indication is a separate Clinical entry.",
     claims: [
       {
         id: "oxytocin-identity",
@@ -689,6 +697,7 @@ export const catalogStubs: Compound[] = [
       },
       {
         id: "oxytocin-indication",
+        summary: "The Pitocin label records control of postpartum uterine bleeding or hemorrhage among its indications.",
         tier: "clinical",
         text:
           "The Pitocin label lists control of postpartum uterine bleeding or hemorrhage among its indications.",
