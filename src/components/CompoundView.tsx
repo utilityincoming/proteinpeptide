@@ -1,11 +1,14 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CopyCitation } from "@/components/CopyCitation";
+import { KindMark } from "@/components/HomeFigures";
 import { TierBadge } from "@/components/TierBadge";
+import { compoundStatus, relatedCompounds } from "@/lib/catalog";
 import {
   CLASS_META,
   EVIDENCE_TIERS,
   MARKET_META,
+  PART_META,
   SUBSTANCE_KIND_LABEL,
   TIER_META,
   citedClaims,
@@ -15,6 +18,7 @@ import {
   type Compound,
   type EvidenceTier,
 } from "@/lib/compound";
+import { absoluteUrl } from "@/lib/site";
 
 function provenanceName(present: EvidenceTier[]): string {
   if (present.length === 0) return "No evidence tiers cited";
@@ -73,13 +77,140 @@ function formatSourceDate(iso: string): string {
   }).format(date);
 }
 
+type Crumb = { label: string; href: string };
+
+function Breadcrumbs({ compound }: { compound: Compound }) {
+  const crumbs: Crumb[] = [
+    { label: "Catalog", href: "/#record" },
+    { label: PART_META[compound.part].label, href: `/#${compound.part}` },
+    {
+      label: CLASS_META[compound.molecularClass].label,
+      href: `/#${compound.part}-${compound.molecularClass}`,
+    },
+  ];
+
+  return (
+    <nav aria-label="Breadcrumb" className="mb-3">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
+        {crumbs.map((crumb) => (
+          <li key={crumb.href} className="flex items-center gap-x-1.5">
+            <Link
+              href={crumb.href}
+              className="underline decoration-rule underline-offset-2 hover:text-nitrogen hover:decoration-nitrogen"
+            >
+              {crumb.label}
+            </Link>
+            <span aria-hidden className="text-rule">
+              /
+            </span>
+          </li>
+        ))}
+        <li aria-current="page" className="text-ink-soft">
+          {compound.name}
+        </li>
+      </ol>
+    </nav>
+  );
+}
+
+function RelatedCompounds({ compound }: { compound: Compound }) {
+  const related = relatedCompounds(compound);
+  if (related.length === 0) return null;
+  const classLabel = CLASS_META[compound.molecularClass].label;
+
+  return (
+    <section aria-labelledby="related-title" className="mt-14 border-t border-rule pt-8">
+      <h2 id="related-title" className="font-serif text-2xl text-ink">
+        Related compounds
+      </h2>
+      <p className="mt-1 font-sans text-sm text-muted">
+        Other entries filed under {classLabel.toLowerCase()} and nearby in the catalog.
+      </p>
+      <ul className="mt-4">
+        {related.map((entry) => {
+          const status = compoundStatus(entry);
+          const tiers = tiersPresent(entry);
+          return (
+            <li key={entry.slug} className="border-b border-rule">
+              <Link
+                href={`/compounds/${entry.slug}`}
+                className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 rounded-md py-3 transition-colors sm:px-2 sm:hover:bg-nitrogen-wash"
+              >
+                <span className="translate-y-0.5 self-center">
+                  <KindMark kind={entry.kind} />
+                </span>
+                <span className="min-w-0 font-serif text-lg text-ink transition-colors group-hover:text-nitrogen">
+                  {entry.name}
+                </span>
+                <span className="text-right font-sans text-xs tracking-[0.12em] text-ink-soft uppercase">
+                  {MARKET_META[entry.market].label}
+                  {" · "}
+                  {status === "stub"
+                    ? "Stub"
+                    : tiers.map((tier) => TIER_META[tier].short).join(" · ")}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+      <Link
+        href="/#record"
+        className="mt-4 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
+      >
+        Browse the full catalog
+      </Link>
+    </section>
+  );
+}
+
+function TrustFooter() {
+  return (
+    <aside className="mt-10 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+      <h2 className="font-sans text-sm font-semibold text-ink">About the evidence on this page</h2>
+      <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
+        Every claim is grouped by evidence tier and dated to its source. A
+        placeholder citation still needs checking against the original document.
+      </p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm">
+        <Link href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
+          How we cite claims
+        </Link>
+        <Link href="/trust" className="font-semibold text-nitrogen underline underline-offset-4">
+          Editorial standards
+        </Link>
+      </p>
+    </aside>
+  );
+}
+
 export function CompoundView({ compound, illustration }: { compound: Compound; illustration?: ReactNode }) {
   const stub = isStub(compound);
   const groups = groupClaimsByTier(citedClaims(compound));
   const classLabel = CLASS_META[compound.molecularClass].label;
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      { name: "Protein Peptide", item: absoluteUrl("/") },
+      { name: PART_META[compound.part].label, item: absoluteUrl(`/#${compound.part}`) },
+      { name: compound.name, item: absoluteUrl(`/compounds/${compound.slug}`) },
+    ].map((entry, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: entry.name,
+      item: entry.item,
+    })),
+  };
+
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      />
+      <Breadcrumbs compound={compound} />
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
         {SUBSTANCE_KIND_LABEL[compound.kind]} · {classLabel} ·{" "}
         {MARKET_META[compound.market].label}
@@ -204,6 +335,9 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           </section>
         </>
       )}
+
+      <TrustFooter />
+      <RelatedCompounds compound={compound} />
     </article>
   );
 }

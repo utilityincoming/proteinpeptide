@@ -371,6 +371,26 @@ export function compoundStatus(compound: Compound): "stub" | "monograph" {
   return isStub(compound) ? "stub" : "monograph";
 }
 
+/**
+ * Other compounds a reader is likely to want next: same molecular class first,
+ * then others in the same catalog part. The compound itself is never returned.
+ */
+export function relatedCompounds(compound: Compound, limit = 6): Compound[] {
+  const sameClass = compounds.filter(
+    (entry) => entry.slug !== compound.slug && entry.molecularClass === compound.molecularClass,
+  );
+  if (sameClass.length >= limit) return sameClass.slice(0, limit);
+
+  const seen = new Set(sameClass.map((entry) => entry.slug));
+  const samePart = compounds.filter(
+    (entry) =>
+      entry.slug !== compound.slug &&
+      entry.part === compound.part &&
+      !seen.has(entry.slug),
+  );
+  return [...sameClass, ...samePart].slice(0, limit);
+}
+
 export function catalogByPart(): {
   meta: (typeof PART_META)[CatalogPart];
   classes: { meta: (typeof CLASS_META)[MolecularClass]; compounds: Compound[] }[];
