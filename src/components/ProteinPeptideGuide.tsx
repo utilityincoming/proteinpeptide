@@ -3,7 +3,7 @@ import { InsulinFigure } from "@/components/InsulinFigure";
 
 export function ProteinPeptideGuide() {
   return (
-    <section id="basics" aria-labelledby="basics-title" className="scroll-mt-24 border-b border-rule bg-paper-raised">
+    <section id="basics" tabIndex={-1} aria-labelledby="basics-title" className="scroll-mt-24 border-b border-rule bg-paper-raised">
       <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
         <h2 id="basics-title" className="font-serif text-3xl text-ink sm:text-4xl">
           How proteins and peptides fit together

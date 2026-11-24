@@ -12,10 +12,10 @@ const WEIGHT: Record<EvidenceTier, number> = {
 const INK: Record<EvidenceTier, string> = {
   reference: "var(--reference)",
   clinical: "var(--reference)",
-  preclinical: "#50647a",
-  third_party: "#50647a",
-  vendor_reported: "#8a5a1a",
-  community: "#8a5a1a",
+  preclinical: "var(--muted)",
+  third_party: "var(--muted)",
+  vendor_reported: "var(--amber)",
+  community: "var(--amber)",
 };
 
 const BACKBONE = ["N", "Cα", "C", "N", "Cα", "C", "N", "Cα", "C"] as const;
@@ -27,7 +27,7 @@ const atoms = BACKBONE.map((kind, index) => ({
 
 export function PeptideBackbone() {
   return (
-    <figure id="tripeptide" className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-paper-raised text-ink-soft shadow-[0_18px_40px_-25px_#344d71]">
+    <figure id="tripeptide" tabIndex={-1} className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-paper-raised text-ink-soft shadow-[0_18px_40px_-25px_#344d71]">
       <figcaption className="border-b border-rule px-4 py-4 sm:px-6">
         <h2 className="font-serif text-xl text-ink">Tripeptide backbone</h2>
         <p className="mt-1 font-sans text-sm">Three residues linked by two peptide bonds</p>
@@ -66,7 +66,7 @@ export function PeptideBackbone() {
                 y1={y}
                 x2={next.x}
                 y2={next.y}
-                stroke={peptideBond ? "#194fb3" : "#526981"}
+                stroke={peptideBond ? "var(--nitrogen)" : "var(--muted)"}
                 strokeWidth={peptideBond ? 5.5 : 2}
               />
             );
@@ -79,14 +79,14 @@ export function PeptideBackbone() {
                 <g key={x}>
                   {kind === "Cα" && (
                     <>
-                      <path d={`M${x} ${y} V${branchY}`} stroke="#526981" strokeWidth="2" />
-                      <circle cx={x} cy={branchY} r="14" fill="#f5f8fc" stroke="#526981" strokeDasharray="3 3" />
-                      <text x={x} y={branchY} fill="#354963">R</text>
+                      <path d={`M${x} ${y} V${branchY}`} stroke="var(--muted)" strokeWidth="2" />
+                      <circle cx={x} cy={branchY} r="14" fill="var(--paper)" stroke="var(--muted)" strokeDasharray="3 3" />
+                      <text x={x} y={branchY} fill="var(--ink-soft)">R</text>
                     </>
                   )}
                   {kind === "C" && (
                     <>
-                      <path d={`M${x - 3} ${y} V${branchY} M${x + 3} ${y} V${branchY}`} stroke="#176354" strokeWidth="1.8" />
+                      <path d={`M${x - 3} ${y} V${branchY} M${x + 3} ${y} V${branchY}`} stroke="var(--reference)" strokeWidth="1.8" />
                       <circle cx={x} cy={branchY} r="14" fill="url(#oxygen-node)" />
                       <text x={x} y={branchY} fill="#101d32">O</text>
                     </>
@@ -95,11 +95,11 @@ export function PeptideBackbone() {
                     cx={x}
                     cy={y}
                     r="18"
-                    fill={kind === "N" ? "url(#nitrogen-node)" : "#ffffff"}
-                    stroke={kind === "N" ? "#e2efff" : "#526981"}
+                    fill={kind === "N" ? "url(#nitrogen-node)" : "var(--paper-raised)"}
+                    stroke={kind === "N" ? "#e2efff" : "var(--muted)"}
                     strokeWidth="1.5"
                   />
-                  <text x={x} y={y} fill={kind === "N" ? "#101d32" : "#101d32"}>{kind}</text>
+                  <text x={x} y={y} fill={kind === "N" ? "#101d32" : "var(--ink)"}>{kind}</text>
                 </g>
               );
             })}
@@ -112,7 +112,7 @@ export function PeptideBackbone() {
           Nitrogen
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden className="size-2.5 rounded-full border border-[#526981]" />
+          <span aria-hidden className="size-2.5 rounded-full border border-muted" />
           Carbon
         </li>
         <li className="flex items-center gap-2">
@@ -120,7 +120,7 @@ export function PeptideBackbone() {
           Oxygen
         </li>
         <li className="flex items-center gap-2">
-          <span aria-hidden className="h-1 w-4 rounded-full bg-[#194fb3]" />
+          <span aria-hidden className="h-1 w-4 rounded-full bg-nitrogen" />
           Peptide bond
         </li>
         <li>R = side chain</li>
@@ -138,8 +138,9 @@ export function TierScale() {
       <ol className="mt-4 space-y-2.5">
         {EVIDENCE_TIERS.map((tier) => (
           <li key={tier} className="grid grid-cols-[5rem_1fr] items-center gap-3">
-            <span className="font-sans text-sm font-medium text-ink">{TIER_META[tier].short}</span>
-            <span className="block h-2.5 rounded-full bg-rule/60">
+            <span aria-hidden className="font-sans text-sm font-medium text-ink">{TIER_META[tier].short}</span>
+            <span className="sr-only">{TIER_META[tier].label}, weight {WEIGHT[tier]}</span>
+            <span aria-hidden className="block h-2.5 rounded-full bg-rule/60">
               <span
                 className="block h-2.5 rounded-full"
                 style={{
