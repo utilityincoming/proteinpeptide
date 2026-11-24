@@ -1,10 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 
-const chains = [
-  { name: "A", sequence: "GIVEQCCTSICSLYQLENYCN", color: "text-nitrogen", panel: "bg-nitrogen-wash" },
-  { name: "B", sequence: "FVNQHLCGSHLVEALYLVCGERGFFYTPKA", color: "text-reference", panel: "bg-reference/10" },
-];
+import { INSULIN_CHAINS } from "@/lib/molecular-data";
 
 export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
   return (
@@ -20,9 +17,9 @@ export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
       <div className="grid items-start gap-3 p-5 sm:p-6 lg:grid-cols-2">
         <div className="space-y-3">
           <p className="font-sans text-base font-semibold text-ink">Sequence</p>
-          {chains.map(({ name, sequence, color, panel }) => (
-            <div key={name} className={`rounded-lg px-3 py-3 ${panel} ${color}`}>
-              <p className="font-sans text-sm font-semibold">Chain {name} · {sequence.length} residues</p>
+          {INSULIN_CHAINS.map(({ name, sequence }, index) => (
+            <div key={name} className={`rounded-lg px-3 py-3 ${index === 0 ? "bg-nitrogen-wash text-nitrogen" : "bg-reference/10 text-reference"}`}>
+              <p className="font-sans text-sm font-semibold">{name} · {sequence.length} residues</p>
               <p aria-hidden className="mt-1 font-mono text-sm leading-relaxed break-all">{sequence}</p>
               <p className="sr-only">Residues in sequence order: {Array.from(sequence).join(", ")}.</p>
             </div>

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { CompareButton } from "./ComparisonState";
 import { CopyCitation } from "@/components/CopyCitation";
 import { KindMark } from "@/components/HomeFigures";
 import { TierBadge } from "@/components/TierBadge";
@@ -131,11 +132,11 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
           const status = compoundStatus(entry);
           const tiers = tiersPresent(entry);
           return (
-            <li key={entry.slug} className="border-b border-rule">
+            <li key={entry.slug} className="flex items-center gap-1 border-b border-rule">
               <Link
                 href={`/compounds/${entry.slug}`}
                 prefetch={false}
-                className="group grid grid-cols-[1.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 rounded-md py-3 transition-colors sm:px-2 sm:hover:bg-nitrogen-wash"
+                className="group grid min-w-0 flex-1 grid-cols-[1.5rem_minmax(0,1fr)] sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] items-baseline gap-x-3 gap-y-0.5 rounded-md py-3 transition-colors sm:px-2 sm:hover:bg-nitrogen-wash"
               >
                 <span className="translate-y-0.5 self-center">
                   <KindMark kind={entry.kind} />
@@ -143,7 +144,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
                 <span className="min-w-0 font-serif text-lg text-ink transition-colors group-hover:text-nitrogen">
                   {entry.name}
                 </span>
-                <span className="text-right font-sans text-xs tracking-[0.12em] text-ink-soft uppercase">
+                <span className="col-start-2 font-sans text-xs tracking-[0.12em] text-ink-soft uppercase sm:col-start-auto sm:text-right">
                   {MARKET_META[entry.market].label}
                   {" · "}
                   {status === "stub"
@@ -151,6 +152,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
                     : tiers.map((tier) => TIER_META[tier].label).join(" · ")}
                 </span>
               </Link>
+              <CompareButton slug={entry.slug} name={entry.name} compact />
             </li>
           );
         })}
@@ -222,6 +224,8 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           .
         </p>
       )}
+
+      <div className="mt-3"><CompareButton slug={compound.slug} name={compound.name} /></div>
 
       {stub ? (
         <section className="mt-8 border border-dashed border-stub bg-stub-wash px-4 py-4">

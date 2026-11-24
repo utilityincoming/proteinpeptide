@@ -1,0 +1,106 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+
+const storageKey = "proteinpeptide.comparison";
+const limit = 4;
+
+function comparisonHref(selected: string[]) {
+  return selected.length ? `/compare?compounds=${selected.join(",")}` : "/compare";
+}
+
+const Context = createContext({
+  selected: [] as string[],
+  ready: false,
+  toggle: (_slug: string) => {},
+});
+
+export function ComparisonProvider({ children, slugs }: { children: ReactNode; slugs: string[] }) {
+  const pathname = usePathname();
+  const [selected, setSelected] = useState<string[]>([]);
+  const [ready, setReady] = useState(false);
+  const [announcement, setAnnouncement] = useState("");
+
+  useEffect(() => {
+    function sync() {
+      let saved = "";
+      try { saved = localStorage.getItem(storageKey) ?? ""; } catch {}
+      const url = new URL(window.location.href);
+      const explicit = url.pathname === "/compare" ? url.searchParams.get("compounds") : null;
+      const source = explicit ?? saved;
+      const valid = [...new Set(source.split(",").filter((slug) => slugs.includes(slug)))].slice(0, limit);
+      setSelected(valid);
+      setReady(true);
+      if (url.pathname === "/compare") {
+        if (valid.length || explicit !== null) url.searchParams.set("compounds", valid.join(","));
+        if (url.href !== window.location.href) window.history.replaceState(null, "", url);
+        try { localStorage.setItem(storageKey, valid.join(",")); } catch {}
+      }
+    }
+    sync();
+    window.addEventListener("popstate", sync);
+    if (pathname !== "/compare") window.addEventListener("storage", sync);
+    return () => {
+      window.removeEventListener("popstate", sync);
+      window.removeEventListener("storage", sync);
+    };
+  }, [pathname, slugs]);
+
+  function toggle(slug: string) {
+    const included = selected.includes(slug);
+    if (!included && selected.length === limit) return;
+    const next = included ? selected.filter((item) => item !== slug) : [...selected, slug];
+    setSelected(next);
+    if (window.location.pathname === "/compare") {
+      const url = new URL(window.location.href);
+      url.searchParams.set("compounds", next.join(","));
+      window.history.pushState(null, "", url);
+    }
+    try { localStorage.setItem(storageKey, next.join(",")); } catch {}
+    setAnnouncement(`${next.length} of ${limit} compounds selected for comparison.`);
+  }
+
+  return (
+    <Context.Provider value={{ selected, ready, toggle }}>
+      {children}
+      <p className="sr-only" role="status">{announcement}</p>
+    </Context.Provider>
+  );
+}
+
+export function useComparison() {
+  return useContext(Context);
+}
+
+export function CompareNav() {
+  const { selected } = useComparison();
+  return (
+    <Link
+      href={comparisonHref(selected)}
+      className="inline-flex min-h-11 items-center rounded-md px-1.5 font-sans text-sm font-semibold whitespace-nowrap text-nitrogen hover:bg-nitrogen-wash sm:px-2.5 sm:text-base"
+    >
+      Compare{selected.length > 0 && ` (${selected.length})`}
+    </Link>
+  );
+}
+
+export function CompareButton({ slug, name, compact = false }: { slug: string; name: string; compact?: boolean }) {
+  const { selected, toggle, ready } = useComparison();
+  const included = selected.includes(slug);
+  const full = !included && selected.length >= limit;
+  const label = compact ? "+ Compare" : "Add to comparison";
+  return (
+    <button
+      type="button"
+      disabled={!ready || full}
+      aria-label={`${label} · ${name}${full ? ", comparison full" : ""}`}
+      aria-pressed={included}
+      onClick={() => toggle(slug)}
+      className="min-h-11 shrink-0 rounded-md px-2 font-sans text-sm font-semibold text-nitrogen hover:bg-nitrogen-wash aria-pressed:bg-nitrogen-wash disabled:text-muted"
+    >
+      {label}
+    </button>
+  );
+}

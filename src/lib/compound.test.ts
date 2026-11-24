@@ -1,6 +1,9 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { catalogByPart, compounds, getCompound } from "./catalog";
+import { GET as catalogSearch } from "../app/catalog-search/route";
+import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
+import { alignSequences } from "./sequence-alignment";
 import { groupClaimsByTier, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
@@ -239,4 +242,23 @@ test("claims group by tier and sort by source date inside the tier", () => {
     groups[0].claims.map((claim) => claim.id),
     ["old-clinical", "later-clinical"],
   );
+});
+
+test("sequence comparison preserves residues and aligns insertions to the same columns", () => {
+  const sequences = ["ACDE", "ACGDE", "ADE"];
+  const aligned = alignSequences(sequences);
+  assert.deepEqual(aligned, ["AC-DE", "ACGDE", "A--DE"]);
+  assert.deepEqual(aligned.map((row) => row.replaceAll("-", "")), sequences);
+});
+
+test("catalog search combines sequence, claims, and shareable molecular filters", async () => {
+  const entries: SearchEntry[] = await catalogSearch().json();
+  assert.equal(entries.length, compounds.length);
+  const filters = readFilters(new URLSearchParams("q=epppgkp&market=research_use_only&tier=reference&minWeight=1400&maxWeight=1440&residues=15"));
+  // Search a continuous stretch in the registry sequence using one-letter notation.
+  assert.deepEqual(searchCatalog(entries, filters).map((entry) => entry.slug), ["bpc-157"]);
+  assert.ok(searchCatalog(entries, { ...emptyFilters, q: "adults children glycemic" }).some((entry) => entry.slug === "insulin"));
+  assert.ok(searchCatalog(entries, { ...emptyFilters, q: "wegovy metabolic" }).some((entry) => entry.slug === "semaglutide"));
+  assert.ok(searchCatalog(entries, { ...emptyFilters, market: "discontinued" }).every((entry) => entry.market === "discontinued"));
+  assert.ok(searchCatalog(entries, { ...emptyFilters, maxWeight: "500" }).every((entry) => entry.weight !== undefined && entry.weight <= 500));
 });

@@ -20,7 +20,6 @@ const catalogParts = catalogByPart().map(({ meta, classes }) => ({
       name: compound.name,
       kind: compound.kind,
       market: compound.market,
-      searchNames: [compound.name, ...compound.aliases].map((name) => name.toLowerCase()),
       tiers: tiersPresent(compound),
     })),
   })),
