@@ -6,6 +6,7 @@ import { TierBadge } from "@/components/TierBadge";
 export const metadata: Metadata = {
   title: "Illustrated glossary",
   description: "Learn what residue, peptide bond, polypeptide, and evidence tier mean in the Protein Peptide catalog.",
+  alternates: { canonical: "/glossary" },
 };
 
 const linkStyle = "text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen";

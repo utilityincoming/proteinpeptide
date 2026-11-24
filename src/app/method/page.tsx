@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "How we cite claims",
   description:
     "How Protein Peptide cites claims, groups evidence, and labels compound records.",
+  alternates: { canonical: "/method" },
 };
 
 export default function MethodPage() {

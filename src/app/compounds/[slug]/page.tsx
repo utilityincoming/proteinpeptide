@@ -27,9 +27,17 @@ export async function generateMetadata({
   const compound = getCompound(slug);
   if (!compound) return { title: "Not found" };
   const kind = isStub(compound) ? "Stub" : "Monograph";
+  const path = `/compounds/${compound.slug}`;
   return {
     title: `${compound.name} — ${kind}`,
     description: compound.overview,
+    alternates: { canonical: path },
+    openGraph: {
+      title: `${compound.name} · Protein Peptide`,
+      description: compound.overview,
+      url: path,
+      type: "article",
+    },
   };
 }
 
