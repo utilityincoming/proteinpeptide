@@ -20,7 +20,8 @@ import {
   type EvidenceTier,
 } from "@/lib/compound";
 import { compoundJsonLd } from "@/lib/structured-data";
-import { evidenceDate, evidenceStatus, evidenceSummary } from "@/lib/evidence-copy";
+import { evidenceDate } from "@/lib/evidence-copy";
+import { compoundOpening } from "@/lib/compound-opening";
 
 function provenanceName(present: EvidenceTier[]): string {
   if (present.length === 0) return "No evidence tiers cited";
@@ -180,7 +181,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const stub = isStub(compound);
   const groups = groupClaimsByTier(citedClaims(compound));
   const classLabel = CLASS_META[compound.molecularClass].label;
-  const sourceSummary = evidenceSummary(compound);
+  const opening = compoundOpening(compound);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
@@ -204,25 +205,18 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           Other catalog search terms · {compound.aliases.join(", ")}.
         </p>
       )}
-      <p className="mt-1 font-sans text-sm text-muted">{evidenceStatus(compound)}.</p>
 
       <div className="mt-3"><CompareButton slug={compound.slug} name={compound.name} /></div>
 
-      {stub ? (
-        <section className="mt-8 border border-dashed border-stub bg-stub-wash px-4 py-4">
-          <h2 className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-stub uppercase">
-            Stub
-          </h2>
-          <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
-            {compound.overview}
-          </p>
-        </section>
-      ) : (
+      <p
+        id="compound-opening"
+        className={`mt-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}
+      >
+        {opening}
+      </p>
+
+      {!stub && (
         <>
-          <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
-            {compound.overview}
-          </p>
-          {sourceSummary && <p className="mt-2 font-sans text-sm text-muted">{sourceSummary}.</p>}
           {illustration && (
             <>
               <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
