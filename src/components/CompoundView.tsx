@@ -158,13 +158,13 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
   );
 }
 
-function TrustFooter() {
+function TrustFooter({ showPlaceholders }: { showPlaceholders: boolean }) {
   return (
     <aside className="mt-10 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
       <h2 className="font-sans text-sm font-semibold text-ink">About the evidence on this page</h2>
       <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
-        Cited entries are grouped by evidence tier. Dates distinguish documents from registry lookups. A
-        placeholder citation still needs checking against the original document.
+        Cited entries are grouped by evidence tier. Dates distinguish documents from registry lookups.
+        {showPlaceholders && " A placeholder citation still needs checking against the original document."}
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm">
         <Link href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
@@ -393,7 +393,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         </>
       )}
 
-      <TrustFooter />
+      <TrustFooter showPlaceholders={showPlaceholders} />
       <RelatedCompounds compound={compound} />
     </article>
   );
