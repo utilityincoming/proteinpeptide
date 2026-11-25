@@ -6,7 +6,7 @@ import { InsulinFigure } from "@/components/InsulinFigure";
 import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
 import { compoundDescription } from "@/lib/compound-description";
-import { CLASS_META, isStub } from "@/lib/compound";
+import { CLASS_META, citedClaims, isStub } from "@/lib/compound";
 
 type Params = { slug: string };
 
@@ -27,7 +27,13 @@ export async function generateMetadata({
   const { slug } = await params;
   const compound = getCompound(slug);
   if (!compound) return { title: "Not found" };
-  const stub = isStub(compound);
+  const showPlaceholders =
+    process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true" ||
+    process.env.NODE_ENV !== "production";
+  const claims = citedClaims(compound);
+  const hasVisibleClaims =
+    !isStub(compound) &&
+    (showPlaceholders ? claims.length > 0 : claims.some((claim) => !claim.placeholder));
   const classLabel = CLASS_META[compound.molecularClass].label;
   const description = compoundDescription(compound);
   const path = `/compounds/${compound.slug}`;
@@ -36,20 +42,13 @@ export async function generateMetadata({
       absolute: `${compound.name} (${classLabel}) — Sequence, Status & Evidence Record | Protein Peptide`,
     },
     description,
-    robots: stub ? { index: false, follow: true } : { index: true, follow: true },
+    robots: hasVisibleClaims ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: path },
     openGraph: {
       title: `${compound.name} · Protein Peptide`,
       description,
       url: path,
       type: "article",
-      images: [{
-        url: "/opengraph-image",
-        width: 1200,
-        height: 630,
-        type: "image/png",
-        alt: "Protein Peptide reference guide, illustrated with the human insulin backbone.",
-      }],
     },
   };
 }

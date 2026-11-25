@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { compounds } from "@/lib/catalog";
+import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import { absoluteUrl } from "@/lib/site";
 
 /** Newest source date among a compound's claims, or undefined for a stub. */
@@ -29,5 +30,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...compoundPages];
+  const comparePages: MetadataRoute.Sitemap = indexableComparisonPairs().map((pair) => ({
+    url: absoluteUrl(`/compare/${pair.slugs}`),
+    lastModified: STATIC_LAST_MODIFIED,
+    changeFrequency: "monthly",
+    priority: 0.6,
+  }));
+
+  return [...staticPages, ...compoundPages, ...comparePages];
 }

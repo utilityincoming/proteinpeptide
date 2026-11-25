@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { compounds, getCompound } from "@/lib/catalog";
+import { getCompound } from "@/lib/catalog";
+import { indexableComparisonPairs, isIndexablePair } from "@/lib/compare-pairs";
 import {
   CLASS_META,
   MARKET_META,
@@ -9,7 +10,6 @@ import {
   SUBSTANCE_KIND_LABEL,
   TIER_META,
   citedClaims,
-  isStub,
   tiersPresent,
   type Compound,
 } from "@/lib/compound";
@@ -25,14 +25,6 @@ function parsePair(slugs: string): { slugA: string; slugB: string } | null {
   return { slugA, slugB };
 }
 
-function isIndexablePair(a: Compound, b: Compound): boolean {
-  return (
-    a.molecularClass === b.molecularClass &&
-    !isStub(a) &&
-    !isStub(b)
-  );
-}
-
 function primaryTarget(compound: Compound): string {
   const claims = citedClaims(compound);
   const text = `${compound.overview} ${claims.map((c) => c.summary ?? c.text).join(" ")}`;
@@ -46,16 +38,7 @@ function primaryTarget(compound: Compound): string {
 }
 
 export function generateStaticParams() {
-  const sorted = [...compounds].sort((a, b) => a.slug.localeCompare(b.slug));
-  const params: Params[] = [];
-  for (let i = 0; i < sorted.length; i++) {
-    for (let j = i + 1; j < sorted.length; j++) {
-      if (isIndexablePair(sorted[i], sorted[j])) {
-        params.push({ slugs: `${sorted[i].slug}-vs-${sorted[j].slug}` });
-      }
-    }
-  }
-  return params;
+  return indexableComparisonPairs().map(({ slugs }) => ({ slugs }));
 }
 
 export async function generateMetadata({
