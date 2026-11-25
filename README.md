@@ -1,26 +1,52 @@
 # Protein Peptide
 
-Evidence-tiered reference for peptides and the bioactive proteins recorded with them (human growth hormone, insulin, IGF-1, erythropoietin, growth factors, interferons, follistatin).
+Evidence-tiered reference for peptides and the bioactive proteins recorded alongside them (human growth hormone, insulin, IGF-1, erythropoietin, growth factors, interferons, follistatin).
 
-Every factual claim on a compound page carries a provenance tier and a named source. The source date is recorded separately. A 2019 clinical citation outranks a 2024 community report, and both stay on the page. A compound with no cited claims renders as a stub.
+Live at [proteinpeptide.com](https://proteinpeptide.com).
 
-Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`. The names follow [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
+## Provenance model
 
-The catalog lists proteins, peptides prescribed in the United States, and names popular as research-use-only products. Most entries are stubs. A handful carry cited claims — among them human growth hormone, IGF-1, insulin, semaglutide, and erythropoietin — and those citations are still labeled placeholders until each quotation is checked against its source.
+Every factual claim on a compound page carries a provenance tier and a named source, with the source date recorded separately. A 2019 clinical citation outranks a 2024 community report, and both stay on the page. Compounds with no cited claims render as stubs.
+
+Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`, following [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
+
+The catalog currently tracks **71** entries across proteins, US-prescribed peptides, and research-use-only compounds (**40** monographs with cited claims and **31** stubs).
+
+## Routes & endpoints
+
+- `/` — Catalog index grouped by part and molecular class, with client-side search and sequence/tier filters
+- `/compounds/[slug]` — Individual compound monographs and stubs (SSG)
+- `/compare` — Side-by-side compound and sequence alignment comparison
+- `/method`, `/trust`, `/glossary`, `/story` — Evidence methodology, disclosures, terminology, and historical background
+- `/catalog-search` — Static JSON index consumed by catalog search
+- `/llms.txt`, `/sitemap.xml`, `/robots.txt` — Machine-readable catalog index and crawler metadata
 
 ## Run locally
 
+Requires **Node.js 24.x** (`engines.node` in `package.json`).
+
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-The dev server listens on port 3847. `npm run build` produces a Vercel-compatible Next.js build. `npm test` checks stub detection and tier grouping.
+The dev server listens on `http://localhost:3847`.
+
+### Checks
+
+```bash
+npm run lint       # ESLint
+npm run typecheck  # tsc --noEmit
+npm test           # tsx --test src/lib/compound.test.ts
+npm run build      # Production Next.js static/SSG build
+```
+
+GitHub Actions CI (`.github/workflows/ci.yml`) runs all four checks on pushes to `main` and pull requests.
 
 ## Mark
 
-The mark is a protein square joined to a two-residue peptide chain. The teal residue uses the reference color from the pages. Files: `public/brand/mark.svg`, `public/brand/mark-on-ink.svg`, and `public/brand/wordmark.svg`. The site icon is `src/app/icon.svg`. The hero drawing is a tripeptide, N–Cα–C three times, with the amide bond in nitrogen blue.
+The mark is a protein square joined to a two-residue peptide chain, using the reference teal from the pages. Assets live in `public/brand/mark.svg`, `public/brand/mark-on-ink.svg`, and `public/brand/wordmark.svg`, with `src/app/icon.svg` as the site icon. The hero drawing depicts a tripeptide (`N–Cα–C` three times) with the amide bond in nitrogen blue.
 
 ## Stack
 
-Next.js 16 App Router, TypeScript, Tailwind CSS 4. Vercel Web Analytics is wired in `layout.tsx`; there is no database and no auth.
+Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4, and `@vercel/analytics`. Static/SSG deployment on Vercel with no database and no authentication.
