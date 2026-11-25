@@ -11,6 +11,7 @@ export default async function OpenGraphImage() {
     "Protein and peptide reference catalog",
     "Compound identities and cited evidence. Research-use-only entries are listed separately.",
     // ImageResponse renders native image elements.
+    // eslint-disable-next-line @next/next/no-img-element
     <img
       src={`data:image/png;base64,${structure.toString("base64")}`}
       width={410}
