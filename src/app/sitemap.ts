@@ -19,6 +19,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/trust"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/glossary"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.6 },
     { url: absoluteUrl("/story"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "yearly", priority: 0.5 },
+    { url: absoluteUrl("/compare"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
+    { url: absoluteUrl("/catalog-search"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const compoundPages: MetadataRoute.Sitemap = compounds.map((compound) => ({

@@ -13,6 +13,7 @@ export default async function OpenGraphImage() {
     "Four milestones in the science of amino acid chains.",
     <div style={{ display: "flex", flexDirection: "column", gap: 9 }}>
       {/* ImageResponse renders native image elements. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={`data:image/jpeg;base64,${photograph.toString("base64")}`}
         width={410}

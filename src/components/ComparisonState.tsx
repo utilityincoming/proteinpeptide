@@ -11,10 +11,14 @@ function comparisonHref(selected: string[]) {
   return selected.length ? `/compare?compounds=${selected.join(",")}` : "/compare";
 }
 
-const Context = createContext({
-  selected: [] as string[],
+const Context = createContext<{
+  selected: string[];
+  ready: boolean;
+  toggle: (slug: string) => void;
+}>({
+  selected: [],
   ready: false,
-  toggle: (_slug: string) => {},
+  toggle: () => {},
 });
 
 export function ComparisonProvider({ children, slugs }: { children: ReactNode; slugs: string[] }) {
