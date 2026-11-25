@@ -18,7 +18,6 @@ export function GET() {
     `- [Glossary](${absoluteUrl("/glossary")}): Peptide, protein, and pharmacology terminology`,
     `- [Story](${absoluteUrl("/story")}): Project background and scope`,
     `- [Compare](${absoluteUrl("/compare")}): Side-by-side compound comparison`,
-    `- [Catalog Search](${absoluteUrl("/catalog-search")}): Searchable compound index`,
     "",
     "## Compounds",
     ...compounds.map(
