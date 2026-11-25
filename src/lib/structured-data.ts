@@ -1,11 +1,11 @@
 import {
   CLASS_META,
-  PART_META,
   SUBSTANCE_KIND_LABEL,
   citedClaims,
   type Compound,
 } from "./compound";
 import { compoundDescription } from "./compound-description";
+import { molecularData } from "./molecular-data";
 import { absoluteUrl } from "./site";
 
 const SITE_NAME = "Protein Peptide";
@@ -45,34 +45,71 @@ export function siteJsonLd() {
 }
 
 /**
- * Per-compound graph: a MedicalWebPage describing the record, plus the
- * breadcrumb trail. Registry links populate `sameAs` and named sources
- * populate `citation`. The catalog does not record page modification dates.
+ * Per-compound graph: a MolecularEntity / Drug / ChemicalSubstance node,
+ * a MedicalWebPage describing the record with publishingPrinciples and
+ * lastReviewed, plus the 4-step BreadcrumbList.
  */
 export function compoundJsonLd(compound: Compound) {
   const cited = citedClaims(compound);
+  const verifiedCited = cited.filter((claim) => !claim.placeholder);
   const pageUrl = absoluteUrl(`/compounds/${compound.slug}`);
+  const molecular = molecularData(compound);
 
   // Registry identity links (UniProtKB, PubChem, …) carried on reference claims.
   const sameAs = Array.from(
     new Set(
-      cited
-        .filter((claim) => claim.tier === "reference" && !claim.placeholder && claim.url)
+      verifiedCited
+        .filter((claim) => claim.tier === "reference" && claim.url)
         .map((claim) => claim.url as string),
     ),
   );
 
-  const citation = cited.map((claim) => ({
+  const dates = verifiedCited
+    .map((claim) => claim.date)
+    .filter((date): date is string => Boolean(date));
+  const lastReviewed =
+    dates.length > 0
+      ? dates.reduce((latest, date) => (date > latest ? date : latest))
+      : undefined;
+
+  const sequenceRepresentation =
+    molecular.chains.length > 0
+      ? molecular.chains.map((chain) => chain.sequence).join(" / ")
+      : molecular.notation;
+
+  const citation = verifiedCited.map((claim) => ({
     "@type": "CreativeWork",
     name: claim.source,
     ...(claim.url ? { url: claim.url } : {}),
   }));
 
+  const entityType =
+    compound.market === "approved"
+      ? "Drug"
+      : compound.part === "proteins"
+        ? "MolecularEntity"
+        : "ChemicalSubstance";
+
+  const entityId = `${pageUrl}#entity`;
   const substance = {
-    "@type": "ChemicalSubstance",
+    "@type": entityType,
+    "@id": entityId,
     name: compound.name,
     ...(compound.aliases.length > 0 ? { alternateName: compound.aliases } : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
+    ...(molecular.formula ? { molecularFormula: molecular.formula } : {}),
+    ...(molecular.weight !== undefined
+      ? {
+          molecularWeight: {
+            "@type": "QuantitativeValue",
+            value: molecular.weight,
+            unitText: "g/mol",
+          },
+        }
+      : {}),
+    ...(sequenceRepresentation
+      ? { hasRepresentation: sequenceRepresentation }
+      : {}),
     description: `${SUBSTANCE_KIND_LABEL[compound.kind]} · ${
       CLASS_META[compound.molecularClass].label
     }`,
@@ -87,15 +124,22 @@ export function compoundJsonLd(compound: Compound) {
     inLanguage: "en",
     isPartOf: { "@id": absoluteUrl("/#website") },
     publisher: { "@id": absoluteUrl("/#organization") },
-    about: substance,
+    publishingPrinciples: absoluteUrl("/method"),
+    ...(lastReviewed ? { lastReviewed } : {}),
+    about: { "@id": entityId },
     ...(citation.length > 0 ? { citation } : {}),
   };
 
+  const classLabel = CLASS_META[compound.molecularClass].label;
   const breadcrumb = {
     "@type": "BreadcrumbList",
     itemListElement: [
-      { name: SITE_NAME, item: absoluteUrl("/") },
-      { name: PART_META[compound.part].label, item: absoluteUrl(`/#${compound.part}`) },
+      { name: "Home", item: absoluteUrl("/") },
+      { name: "Catalog", item: absoluteUrl("/#record") },
+      {
+        name: classLabel,
+        item: absoluteUrl(`/#${compound.part}-${compound.molecularClass}`),
+      },
       { name: compound.name, item: pageUrl },
     ].map((entry, index) => ({
       "@type": "ListItem",
@@ -107,6 +151,6 @@ export function compoundJsonLd(compound: Compound) {
 
   return {
     "@context": "https://schema.org",
-    "@graph": [medicalWebPage, breadcrumb],
+    "@graph": [substance, medicalWebPage, breadcrumb],
   };
 }

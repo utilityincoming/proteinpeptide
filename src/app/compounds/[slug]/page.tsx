@@ -6,7 +6,7 @@ import { InsulinFigure } from "@/components/InsulinFigure";
 import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
 import { compoundDescription } from "@/lib/compound-description";
-import { isStub } from "@/lib/compound";
+import { CLASS_META, isStub } from "@/lib/compound";
 
 type Params = { slug: string };
 
@@ -27,12 +27,16 @@ export async function generateMetadata({
   const { slug } = await params;
   const compound = getCompound(slug);
   if (!compound) return { title: "Not found" };
-  const kind = isStub(compound) ? "Stub" : "Monograph";
+  const stub = isStub(compound);
+  const classLabel = CLASS_META[compound.molecularClass].label;
   const description = compoundDescription(compound);
   const path = `/compounds/${compound.slug}`;
   return {
-    title: `${compound.name} — ${kind}`,
+    title: {
+      absolute: `${compound.name} (${classLabel}) — Sequence, Status & Evidence Record | Protein Peptide`,
+    },
     description,
+    robots: stub ? { index: false, follow: true } : { index: true, follow: true },
     alternates: { canonical: path },
     openGraph: {
       title: `${compound.name} · Protein Peptide`,

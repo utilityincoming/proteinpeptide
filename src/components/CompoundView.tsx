@@ -19,9 +19,10 @@ import {
   type Compound,
   type EvidenceTier,
 } from "@/lib/compound";
-import { compoundJsonLd } from "@/lib/structured-data";
 import { evidenceDate } from "@/lib/evidence-copy";
+import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { compoundOpening } from "@/lib/compound-opening";
+import { molecularData } from "@/lib/molecular-data";
 
 function provenanceName(present: EvidenceTier[]): string {
   if (present.length === 0) return "No evidence tiers cited";
@@ -138,7 +139,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
                   {MARKET_META[entry.market].label}
                   {" · "}
                   {status === "stub"
-                    ? "Stub"
+                    ? "Catalog entry"
                     : tiers.map((tier) => TIER_META[tier].label).join(" · ")}
                 </span>
               </Link>
@@ -177,18 +178,95 @@ function TrustFooter() {
   );
 }
 
+function StructuralIdentityBlock({ compound }: { compound: Compound }) {
+  const molecular = molecularData(compound);
+  const related = relatedCompounds(compound);
+  const classLabel = CLASS_META[compound.molecularClass].label;
+  const registryIds = Array.from(
+    new Set(
+      citedClaims(compound)
+        .filter((claim) => claim.tier === "reference" && !claim.placeholder && claim.url)
+        .map((claim) => claim.source),
+    ),
+  );
+
+  return (
+    <section aria-labelledby="structural-identity" className="mt-8 rounded-xl border border-rule bg-paper-raised p-5">
+      <h2 id="structural-identity" className="font-serif text-2xl text-ink">
+        Structural identity
+      </h2>
+      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
+        <div>
+          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
+            Amino acid count
+          </dt>
+          <dd className="mt-1 font-sans text-sm text-ink">
+            {molecular.count !== undefined ? `${molecular.count} residues` : "Not yet recorded"}
+          </dd>
+        </div>
+        <div>
+          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
+            Molecular class
+          </dt>
+          <dd className="mt-1 font-sans text-sm text-ink">{classLabel}</dd>
+        </div>
+        <div>
+          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
+            Regulatory / filing status
+          </dt>
+          <dd className="mt-1 font-sans text-sm text-ink">
+            {MARKET_META[compound.market].label} ({PART_META[compound.part].label})
+          </dd>
+        </div>
+        <div>
+          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
+            Registry / catalog ID
+          </dt>
+          <dd className="mt-1 font-mono text-sm text-ink">
+            {registryIds.length > 0 ? registryIds.join("; ") : compound.slug}
+          </dd>
+        </div>
+        <div className="sm:col-span-2">
+          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
+            Related class compounds
+          </dt>
+          <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-sans text-sm text-ink">
+            {related.length > 0 ? (
+              related.map((entry) => (
+                <Link
+                  key={entry.slug}
+                  href={`/compounds/${entry.slug}`}
+                  className="text-nitrogen underline underline-offset-2"
+                >
+                  {entry.name}
+                </Link>
+              ))
+            ) : (
+              <span className="text-muted">None in this class</span>
+            )}
+          </dd>
+        </div>
+      </dl>
+    </section>
+  );
+}
+
 export function CompoundView({ compound, illustration }: { compound: Compound; illustration?: ReactNode }) {
-  const stub = isStub(compound);
-  const groups = groupClaimsByTier(citedClaims(compound));
+  const showPlaceholders =
+    process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true" ||
+    process.env.NODE_ENV !== "production";
+  const allClaims = citedClaims(compound);
+  const visibleClaims = showPlaceholders
+    ? allClaims
+    : allClaims.filter((claim) => !claim.placeholder);
+  const stub = isStub(compound) || visibleClaims.length === 0;
+  const groups = groupClaimsByTier(visibleClaims);
   const classLabel = CLASS_META[compound.molecularClass].label;
   const opening = compoundOpening(compound);
 
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(compoundJsonLd(compound)) }}
-      />
+      <CompoundJsonLd compound={compound} />
       <Breadcrumbs compound={compound} />
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
         {SUBSTANCE_KIND_LABEL[compound.kind]} · {classLabel} ·{" "}
@@ -214,6 +292,8 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       >
         {opening}
       </p>
+
+      {stub && <StructuralIdentityBlock compound={compound} />}
 
       {!stub && (
         <>
