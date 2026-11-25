@@ -1,5 +1,380 @@
 import type { Claim, Compound, MarketLabel, MolecularClass } from "./compound";
 
+const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = {
+  "insulin-aspart": {
+    overview:
+      "Insulin aspart · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "insulin-aspart-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16132418, molecular formula C256H387N65O79S6, molecular weight 5832 g/mol.",
+      source: "PubChem CID 16132418. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
+    },
+  },
+  "insulin-glulisine": {
+    overview:
+      "Insulin glulisine · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "insulin-glulisine-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 168324398, molecular formula C258H384N64O78S6, molecular weight 5823 g/mol.",
+      source: "PubChem CID 168324398. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/168324398",
+    },
+  },
+  "insulin-detemir": {
+    overview:
+      "Insulin detemir · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "insulin-detemir-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16137271, molecular formula C267H402N64O76S6, molecular weight 5917 g/mol.",
+      source: "PubChem CID 16137271. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16137271",
+    },
+  },
+  "insulin-degludec": {
+    overview:
+      "Insulin degludec · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "insulin-degludec-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 118984462, molecular formula C274H411N65O81S6, molecular weight 6104 g/mol.",
+      source: "PubChem CID 118984462. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/118984462",
+    },
+  },
+  "lanreotide": {
+    overview:
+      "Lanreotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "lanreotide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 6918011, molecular formula C54H69N11O10S2, molecular weight 1096.3 g/mol.",
+      source: "PubChem CID 6918011. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918011",
+    },
+  },
+  "pasireotide": {
+    overview:
+      "Pasireotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "pasireotide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 9941444, molecular formula C58H66N10O9, molecular weight 1047.2 g/mol.",
+      source: "PubChem CID 9941444. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941444",
+    },
+  },
+  "sermorelin": {
+    overview:
+      "Sermorelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "sermorelin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16132413, molecular formula C149H246N44O42S, molecular weight 3357.9 g/mol.",
+      source: "PubChem CID 16132413. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132413",
+    },
+  },
+  "exenatide": {
+    overview:
+      "Exenatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "exenatide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 45588096, molecular formula C184H282N50O60S, molecular weight 4187 g/mol.",
+      source: "PubChem CID 45588096. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/45588096",
+    },
+  },
+  "lixisenatide": {
+    overview:
+      "Lixisenatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "lixisenatide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 90472060, molecular formula C215H347N61O65S, molecular weight 4858 g/mol.",
+      source: "PubChem CID 90472060. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/90472060",
+    },
+  },
+  "glucagon": {
+    overview:
+      "Glucagon · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "glucagon-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16132283, molecular formula C153H225N43O49S, molecular weight 3482.7 g/mol.",
+      source: "PubChem CID 16132283. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132283",
+    },
+  },
+  "goserelin": {
+    overview:
+      "Goserelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "goserelin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 5311128, molecular formula C59H84N18O14, molecular weight 1269.4 g/mol.",
+      source: "PubChem CID 5311128. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/5311128",
+    },
+  },
+  "triptorelin": {
+    overview:
+      "Triptorelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "triptorelin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 25074470, molecular formula C64H82N18O13, molecular weight 1311.4 g/mol.",
+      source: "PubChem CID 25074470. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/25074470",
+    },
+  },
+  "histrelin": {
+    overview:
+      "Histrelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "histrelin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 25077993, molecular formula C66H86N18O12, molecular weight 1323.5 g/mol.",
+      source: "PubChem CID 25077993. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/25077993",
+    },
+  },
+  "nafarelin": {
+    overview:
+      "Nafarelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "nafarelin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 25077405, molecular formula C66H83N17O13, molecular weight 1322.5 g/mol.",
+      source: "PubChem CID 25077405. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/25077405",
+    },
+  },
+  "ganirelix": {
+    overview:
+      "Ganirelix · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "ganirelix-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16130957, molecular formula C80H113ClN18O13, molecular weight 1570.3 g/mol.",
+      source: "PubChem CID 16130957. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16130957",
+    },
+  },
+  "cetrorelix": {
+    overview:
+      "Cetrorelix · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "cetrorelix-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 25074887, molecular formula C70H92ClN17O14, molecular weight 1431.0 g/mol.",
+      source: "PubChem CID 25074887. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/25074887",
+    },
+  },
+  "cosyntropin": {
+    overview:
+      "Cosyntropin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "cosyntropin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16129617, molecular formula C136H210N40O31S, molecular weight 2933.4 g/mol.",
+      source: "PubChem CID 16129617. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16129617",
+    },
+  },
+  "desmopressin": {
+    overview:
+      "Desmopressin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "desmopressin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 5311065, molecular formula C46H64N14O12S2, molecular weight 1069.2 g/mol.",
+      source: "PubChem CID 5311065. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/5311065",
+    },
+  },
+  "teriparatide": {
+    overview:
+      "Teriparatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "teriparatide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16133850, molecular formula C181H291N55O51S2, molecular weight 4118 g/mol.",
+      source: "PubChem CID 16133850. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16133850",
+    },
+  },
+  "abaloparatide": {
+    overview:
+      "Abaloparatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "abaloparatide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 76943386, molecular formula C174H300N56O49, molecular weight 3961 g/mol.",
+      source: "PubChem CID 76943386. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/76943386",
+    },
+  },
+  "calcitonin": {
+    overview:
+      "Calcitonin salmon · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "calcitonin-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16220016, molecular formula C145H240N44O48S2, molecular weight 3431.9 g/mol.",
+      source: "PubChem CID 16220016. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16220016",
+    },
+  },
+  "etelcalcetide": {
+    overview:
+      "Etelcalcetide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "etelcalcetide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 71511839, molecular formula C38H73N21O10S2, molecular weight 1048.3 g/mol.",
+      source: "PubChem CID 71511839. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/71511839",
+    },
+  },
+  "teduglutide": {
+    overview:
+      "Teduglutide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "teduglutide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16139605, molecular formula C164H252N44O55S, molecular weight 3752.1 g/mol.",
+      source: "PubChem CID 16139605. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16139605",
+    },
+  },
+  "linaclotide": {
+    overview:
+      "Linaclotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "linaclotide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16158208, molecular formula C59H79N15O21S6, molecular weight 1526.8 g/mol.",
+      source: "PubChem CID 16158208. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16158208",
+    },
+  },
+  "plecanatide": {
+    overview:
+      "Plecanatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "plecanatide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 70693500, molecular formula C65H104N18O26S4, molecular weight 1681.9 g/mol.",
+      source: "PubChem CID 70693500. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/70693500",
+    },
+  },
+  "setmelanotide": {
+    overview:
+      "Setmelanotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "setmelanotide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 11993702, molecular formula C49H68N18O9S2, molecular weight 1117.3 g/mol.",
+      source: "PubChem CID 11993702. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/11993702",
+    },
+  },
+  "bremelanotide": {
+    overview:
+      "Bremelanotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "bremelanotide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 9941379, molecular formula C50H68N14O10, molecular weight 1025.2 g/mol.",
+      source: "PubChem CID 9941379. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941379",
+    },
+  },
+  "afamelanotide": {
+    overview:
+      "Afamelanotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "afamelanotide-pubchem",
+      tier: "reference",
+      text: "Recorded in PubChem as CID 16197727, molecular formula C78H111N21O19, molecular weight 1646.8 g/mol.",
+      source: "PubChem CID 16197727. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16197727",
+    },
+  },
+  "palifermin": {
+    overview:
+      "Palifermin · Registry identity recorded in UniProtKB. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "palifermin-uniprot",
+      tier: "reference",
+      text: "Recorded in UniProtKB under accession P21781 (Fibroblast growth factor 7, precursor length 194 amino acids).",
+      source: "UniProtKB P21781. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://www.uniprot.org/uniprotkb/P21781/entry",
+    },
+  },
+  "becaplermin": {
+    overview:
+      "Becaplermin · Registry identity recorded in UniProtKB. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "becaplermin-uniprot",
+      tier: "reference",
+      text: "Recorded in UniProtKB under accession P01127 (Platelet-derived growth factor subunit B, precursor length 241 amino acids).",
+      source: "UniProtKB P01127. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://www.uniprot.org/uniprotkb/P01127/entry",
+    },
+  },
+  "interferon-beta": {
+    overview:
+      "Interferon beta · Registry identity recorded in UniProtKB. Clinical and label claims are not yet entered.",
+    claim: {
+      id: "interferon-beta-uniprot",
+      tier: "reference",
+      text: "Recorded in UniProtKB under accession P01574 (Interferon beta, precursor length 187 amino acids).",
+      source: "UniProtKB P01574. Registry lookup.",
+      date: "2026-11-24",
+      url: "https://www.uniprot.org/uniprotkb/P01574/entry",
+    },
+  },
+};
+
 function stub(entry: {
   slug: string;
   name: string;
@@ -9,10 +384,11 @@ function stub(entry: {
   part: Compound["part"];
   market: MarketLabel;
 }): Compound {
+  const mono = REFERENCE_MONOGRAPHS[entry.slug];
   return {
     aliases: entry.aliases ?? [],
-    overview: "This entry is awaiting its first cited claim.",
-    claims: [],
+    overview: mono ? mono.overview : "This entry is awaiting its first cited claim.",
+    claims: mono ? [mono.claim] : [],
     ...entry,
   };
 }
