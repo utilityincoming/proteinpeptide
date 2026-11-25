@@ -1,0 +1,231 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, permanentRedirect } from "next/navigation";
+import { compounds, getCompound } from "@/lib/catalog";
+import {
+  CLASS_META,
+  MARKET_META,
+  PART_META,
+  SUBSTANCE_KIND_LABEL,
+  TIER_META,
+  citedClaims,
+  isStub,
+  tiersPresent,
+  type Compound,
+} from "@/lib/compound";
+import { molecularData } from "@/lib/molecular-data";
+
+type Params = { slugs: string };
+
+function parsePair(slugs: string): { slugA: string; slugB: string } | null {
+  const parts = slugs.split("-vs-");
+  if (parts.length !== 2) return null;
+  const [slugA, slugB] = parts;
+  if (!slugA || !slugB || slugA === slugB) return null;
+  return { slugA, slugB };
+}
+
+function isIndexablePair(a: Compound, b: Compound): boolean {
+  return (
+    a.molecularClass === b.molecularClass &&
+    !isStub(a) &&
+    !isStub(b)
+  );
+}
+
+function primaryTarget(compound: Compound): string {
+  const claims = citedClaims(compound);
+  const text = `${compound.overview} ${claims.map((c) => c.summary ?? c.text).join(" ")}`;
+  const match = text.match(
+    /(?:binds?\s+(?:to\s+)?(?:the\s+)?|acts?\s+(?:at|on)\s+(?:the\s+)?|agonist\s+(?:at|of)\s+(?:the\s+)?|antagonist\s+(?:at|of)\s+(?:the\s+)?|activates?\s+(?:the\s+)?)([A-Za-z0-9\-\s/]{3,45}?(?:receptor|receptors|pathway|hormone|axis))/i,
+  );
+  if (match?.[1]) {
+    return match[1].trim().replace(/[.,;:]$/, "");
+  }
+  return CLASS_META[compound.molecularClass].label;
+}
+
+export function generateStaticParams() {
+  const sorted = [...compounds].sort((a, b) => a.slug.localeCompare(b.slug));
+  const params: Params[] = [];
+  for (let i = 0; i < sorted.length; i++) {
+    for (let j = i + 1; j < sorted.length; j++) {
+      if (isIndexablePair(sorted[i], sorted[j])) {
+        params.push({ slugs: `${sorted[i].slug}-vs-${sorted[j].slug}` });
+      }
+    }
+  }
+  return params;
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<Params>;
+}): Promise<Metadata> {
+  const { slugs } = await params;
+  const pair = parsePair(slugs);
+  if (!pair) return { title: "Not found" };
+  const [first, second] =
+    pair.slugA < pair.slugB ? [pair.slugA, pair.slugB] : [pair.slugB, pair.slugA];
+  const compoundA = getCompound(first);
+  const compoundB = getCompound(second);
+  if (!compoundA || !compoundB) return { title: "Not found" };
+
+  const indexable = isIndexablePair(compoundA, compoundB);
+  const classLabel = CLASS_META[compoundA.molecularClass].label;
+  return {
+    title: {
+      absolute: `${compoundA.name} vs ${compoundB.name} (${classLabel}) — Structure & Evidence Comparison | Protein Peptide`,
+    },
+    description: `Side-by-side structural and evidence comparison of ${compoundA.name} and ${compoundB.name}: residue counts, filing status, highest evidence tiers, and cited sources.`,
+    robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
+    alternates: { canonical: `/compare/${first}-vs-${second}` },
+  };
+}
+
+export default async function ComparePairPage({
+  params,
+}: {
+  params: Promise<Params>;
+}) {
+  const { slugs } = await params;
+  const pair = parsePair(slugs);
+  if (!pair) notFound();
+
+  if (pair.slugA > pair.slugB) {
+    permanentRedirect(`/compare/${pair.slugB}-vs-${pair.slugA}`);
+  }
+
+  const compoundA = getCompound(pair.slugA);
+  const compoundB = getCompound(pair.slugB);
+  if (!compoundA || !compoundB) notFound();
+
+  const molA = molecularData(compoundA);
+  const molB = molecularData(compoundB);
+  const tiersA = tiersPresent(compoundA);
+  const tiersB = tiersPresent(compoundB);
+  const claimsA = citedClaims(compoundA);
+  const claimsB = citedClaims(compoundB);
+
+  const highestTierA = tiersA[0] ? TIER_META[tiersA[0]].label : "None";
+  const highestTierB = tiersB[0] ? TIER_META[tiersB[0]].label : "None";
+  const classA = CLASS_META[compoundA.molecularClass].label;
+  const classB = CLASS_META[compoundB.molecularClass].label;
+
+  const residueSummary =
+    molA.count !== undefined && molB.count !== undefined
+      ? `${compoundA.name} spans ${molA.count} residues (${molA.weight !== undefined ? `${molA.weight} g/mol` : "weight not recorded"}), whereas ${compoundB.name} spans ${molB.count} residues (${molB.weight !== undefined ? `${molB.weight} g/mol` : "weight not recorded"}).`
+      : `${compoundA.name} (${SUBSTANCE_KIND_LABEL[compoundA.kind].toLowerCase()}, ${molA.count !== undefined ? `${molA.count} residues` : "residue count not recorded"}) and ${compoundB.name} (${SUBSTANCE_KIND_LABEL[compoundB.kind].toLowerCase()}, ${molB.count !== undefined ? `${molB.count} residues` : "residue count not recorded"}) are filed under ${classA === classB ? classA : `${classA} and ${classB}`}.`;
+
+  const evidenceSummary = `${compoundA.name} is cataloged as ${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label}) with ${claimsA.length} cited ${claimsA.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierA}), while ${compoundB.name} is cataloged as ${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label}) with ${claimsB.length} cited ${claimsB.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierB}).`;
+
+  const rows = [
+    {
+      label: "Residue count",
+      a: molA.count !== undefined ? `${molA.count} residues` : "Not recorded",
+      b: molB.count !== undefined ? `${molB.count} residues` : "Not recorded",
+    },
+    {
+      label: "Molecular class",
+      a: classA,
+      b: classB,
+    },
+    {
+      label: "Regulatory / filing status",
+      a: `${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label})`,
+      b: `${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label})`,
+    },
+    {
+      label: "Highest evidence tier",
+      a: highestTierA,
+      b: highestTierB,
+    },
+    {
+      label: "Primary receptor / pathway",
+      a: primaryTarget(compoundA),
+      b: primaryTarget(compoundB),
+    },
+  ];
+
+  return (
+    <article className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
+      <nav aria-label="Breadcrumb" className="mb-3">
+        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
+          <li>
+            <Link href="/" className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
+              Home
+            </Link>
+          </li>
+          <li aria-hidden className="text-rule">/</li>
+          <li>
+            <Link href="/compare" className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
+              Compare
+            </Link>
+          </li>
+          <li aria-hidden className="text-rule">/</li>
+          <li aria-current="page" className="text-ink-soft">
+            {compoundA.name} vs {compoundB.name}
+          </li>
+        </ol>
+      </nav>
+
+      <h1 className="font-serif text-4xl leading-tight text-ink">
+        {compoundA.name} vs {compoundB.name}
+      </h1>
+      <p className="mt-2 font-sans text-sm text-muted">
+        Side-by-side structural identity and evidence comparison.
+      </p>
+
+      <div className="mt-8 overflow-x-auto rounded-xl border border-rule bg-paper-raised">
+        <table className="w-full border-collapse text-left font-sans text-sm">
+          <thead>
+            <tr className="border-b border-rule">
+              <th scope="col" className="px-4 py-3 font-semibold text-muted">
+                Attribute
+              </th>
+              <th scope="col" className="px-4 py-3 font-serif text-lg text-ink">
+                <Link href={`/compounds/${compoundA.slug}`} className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
+                  {compoundA.name}
+                </Link>
+              </th>
+              <th scope="col" className="px-4 py-3 font-serif text-lg text-ink">
+                <Link href={`/compounds/${compoundB.slug}`} className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
+                  {compoundB.name}
+                </Link>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr key={row.label} className="border-b border-rule last:border-b-0">
+                <th scope="row" className="px-4 py-3 font-medium text-muted">
+                  {row.label}
+                </th>
+                <td className="px-4 py-3 text-ink">{row.a}</td>
+                <td className="px-4 py-3 text-ink">{row.b}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <section aria-labelledby="structural-comparison" className="mt-8 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
+        <h2 id="structural-comparison" className="font-serif text-2xl text-ink">
+          Structural and evidence divergence
+        </h2>
+        <p>{residueSummary}</p>
+        <p>{evidenceSummary}</p>
+      </section>
+
+      <p className="mt-8">
+        <Link
+          href={`/compare?compounds=${compoundA.slug},${compoundB.slug}`}
+          className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
+        >
+          Open interactive sequence alignment for {compoundA.name} and {compoundB.name}
+        </Link>
+      </p>
+    </article>
+  );
+}
