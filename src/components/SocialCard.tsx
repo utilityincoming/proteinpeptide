@@ -3,7 +3,12 @@ import type { ReactNode } from "react";
 
 export const socialCardSize = { width: 1200, height: 630 };
 
-export function socialCard(title: string, description: string, illustration: ReactNode) {
+export function socialCard(
+  title: string,
+  description: string,
+  illustration: ReactNode,
+  titleSize = 69,
+) {
   return new ImageResponse(
     (
       <div style={{
@@ -19,7 +24,7 @@ export function socialCard(title: string, description: string, illustration: Rea
       }}>
         <span style={{ color: "#194fb3", fontSize: 28, fontWeight: 700 }}>Protein Peptide</span>
         <div style={{ display: "flex", flexDirection: "column", width: 610 }}>
-          <span style={{ fontSize: 69, fontWeight: 700, lineHeight: 1.05 }}>{title}</span>
+          <span style={{ fontSize: titleSize, fontWeight: 700, lineHeight: 1.05 }}>{title}</span>
           <span style={{ color: "#354963", fontSize: 29, marginTop: 23 }}>{description}</span>
         </div>
         <span style={{ color: "#194fb3", fontSize: 24 }}>proteinpeptide.com</span>

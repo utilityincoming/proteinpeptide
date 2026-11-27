@@ -1,6 +1,6 @@
 import { socialCard, socialCardSize } from "@/components/SocialCard";
 import { compounds, getCompound } from "@/lib/catalog";
-import { CLASS_META, MARKET_META, TIER_META, tiersPresent } from "@/lib/compound";
+import { CLASS_META, MARKET_META, citedClaims, groupClaimsByTier } from "@/lib/compound";
 import { molecularData } from "@/lib/molecular-data";
 
 export const alt = "Compound identity and evidence card on Protein Peptide.";
@@ -29,8 +29,18 @@ export default async function OpenGraphImage({
   const classLabel = CLASS_META[compound.molecularClass].label;
   const marketLabel = MARKET_META[compound.market].label;
   const molecular = molecularData(compound);
-  const tiers = tiersPresent(compound);
-  const highestTier = tiers[0] ? TIER_META[tiers[0]].label : "Catalog entry";
+  const claims = citedClaims(compound);
+  const checked = claims.filter((claim) => !claim.placeholder);
+  const tiers = groupClaimsByTier(checked.length ? checked : claims);
+  const placeholdersOnly = claims.length > 0 && checked.length === 0;
+  const evidenceLabel = placeholdersOnly ? "Placeholders only" : tiers[0]?.meta.label ?? "No cited claims";
+  const evidenceNote = placeholdersOnly
+    ? tiers.map(({ meta }) => meta.label).join(" · ")
+    : checked.length < claims.length ? "Includes placeholders" : undefined;
+  const molecularValues = [
+    molecular.count !== undefined ? `${molecular.count} residues` : undefined,
+    molecular.weight !== undefined ? `${molecular.weight} g/mol` : undefined,
+  ].filter(Boolean);
 
   return socialCard(
     compound.name,
@@ -38,50 +48,37 @@ export default async function OpenGraphImage({
     <div
       style={{
         width: "100%",
-        border: "2px solid #d4dfea",
-        borderRadius: 21,
-        backgroundColor: "#ffffff",
-        padding: 27,
         display: "flex",
         flexDirection: "column",
-        gap: 17,
+        gap: 16,
+        padding: "28px 32px",
+        border: "2px solid #d4dfea",
+        borderLeft: "6px solid #194fb3",
+        borderRadius: 20,
+        backgroundColor: "#ffffff",
       }}
     >
-      <span style={{ fontSize: 26, fontWeight: 700 }}>Record summary</span>
-      <div
-        style={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          borderTop: "1px solid #d4dfea",
-          paddingTop: 17,
-        }}
-      >
-        <span style={{ fontSize: 21 }}>Highest tier</span>
-        <span
+      <span style={{ fontSize: 22, color: "#354963" }}>Evidence</span>
+      <span style={{ fontSize: 38, lineHeight: 1.1, fontWeight: 700, color: "#194fb3" }}>
+        {evidenceLabel}
+      </span>
+      {evidenceNote && <span style={{ fontSize: 28, color: "#354963" }}>{evidenceNote}</span>}
+      {molecularValues.length > 0 && (
+        <div
           style={{
-            fontSize: 20,
-            color: "#194fb3",
-            backgroundColor: "#eaf2fe",
-            borderRadius: 6,
-            padding: "5px 10px",
+            display: "flex",
+            flexDirection: "column",
+            gap: 8,
+            borderTop: "1px solid #d4dfea",
+            paddingTop: 16,
+            fontSize: 26,
+            color: "#354963",
           }}
         >
-          {highestTier}
-        </span>
-      </div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ fontSize: 21 }}>Residues</span>
-        <span style={{ fontSize: 20, color: "#354963" }}>
-          {molecular.count !== undefined ? `${molecular.count} aa` : "Not recorded"}
-        </span>
-      </div>
-      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-        <span style={{ fontSize: 21 }}>Weight</span>
-        <span style={{ fontSize: 20, color: "#354963" }}>
-          {molecular.weight !== undefined ? `${molecular.weight} g/mol` : "Not recorded"}
-        </span>
-      </div>
+          {molecularValues.map((value) => <span key={value}>{value}</span>)}
+        </div>
+      )}
     </div>,
+    compound.name.length >= 20 ? 58 : 69,
   );
 }
