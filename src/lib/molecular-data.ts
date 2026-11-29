@@ -3,7 +3,12 @@ import type { EvidenceSource } from "./evidence-copy";
 
 export const INSULIN_CHAINS = [
   { name: "Chain A", sequence: "GIVEQCCTSICSLYQLENYCN" },
-  { name: "Chain B", sequence: "FVNQHLCGSHLVEALYLVCGERGFFYTPKA" },
+  { name: "Chain B", sequence: "FVNQHLCGSHLVEALYLVCGERGFFYTPKT" },
+];
+
+export const LISPRO_CHAINS = [
+  INSULIN_CHAINS[0],
+  { name: "Chain B", sequence: INSULIN_CHAINS[1].sequence.slice(0, 27) + "KPT" },
 ];
 
 export const OXYTOCIN_RESIDUES = [
@@ -32,10 +37,10 @@ const aminoAcids: Record<string, string> = {
   Thr: "T", Trp: "W", Tyr: "Y", Val: "V",
 };
 
-function sourceDetails(source?: EvidenceSource): EvidenceSource | undefined {
+function sourceDetails(source?: EvidenceSource & { locator?: { url: string } }): EvidenceSource | undefined {
   if (!source) return undefined;
   const { tier, source: name, date, url, placeholder } = source;
-  return { tier, source: name, date, url, placeholder };
+  return { tier, source: name, date, url: source.locator?.url ?? url, placeholder };
 }
 
 export function molecularData(compound: Compound) {
@@ -51,9 +56,11 @@ export function molecularData(compound: Compound) {
   // A modified residue or bond notation stays in its original form.
   const standard = residues.length > 0 && residues.every((residue) => Object.hasOwn(aminoAcids, residue));
   const chains = compound.slug === "insulin" ? INSULIN_CHAINS
+    : compound.slug === "insulin-lispro" ? LISPRO_CHAINS
     : standard ? [{ name: "Sequence", sequence: residues.map((residue) => aminoAcids[residue]).join("") }]
     : [];
-  const sequenceSource = compound.slug === "insulin" ? insulinSequenceSource
+  const sequenceSource = compound.slug === "insulin" ? claims.find((claim) => claim.id === "insulin-uniprot")
+    : compound.slug === "insulin-lispro" ? claims.find((claim) => claim.id === "insulin-lispro-identity")
     : compound.slug === "oxytocin" ? oxytocinSequenceSource
     : notation ? registry : undefined;
   const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein)| residues\.)/;

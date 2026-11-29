@@ -178,6 +178,12 @@ export const compounds: Compound[] = [
     claims: [
       {
         id: "insulin-uniprot",
+        locator: {
+          label: "Feature table · Insulin A and B chains and disulfide bonds",
+          url: "https://rest.uniprot.org/uniprotkb/P01308.tsv?fields=accession,sequence,ft_peptide,ft_disulfid",
+        },
+        checkedOn: "2026-11-28",
+        scope: "Mature human insulin, UniProtKB P01308",
         tier: "reference",
         text: "Human insulin is the product of INS. The mature hormone is an A chain of 21 residues and a B chain of 30 residues, joined by disulfide bonds.",
         source: "UniProtKB P01308 (INS). Registry lookup.",
@@ -186,6 +192,12 @@ export const compounds: Compound[] = [
       },
       {
         id: "insulin-humulin",
+        locator: {
+          label: "SPL version 33 · §1 Indications and Usage",
+          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f&version=33#section-1",
+        },
+        checkedOn: "2026-11-28",
+        scope: "Humulin R, U.S. label. Adults and children with diabetes mellitus. Label indication.",
         summary: "The Humulin R label lists glycemic control in adults and children with diabetes mellitus as its indication.",
         tier: "clinical",
         text: "Humulin R is indicated to improve glycemic control in adults and children with diabetes mellitus.",

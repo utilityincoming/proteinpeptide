@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { useComparison } from "./ComparisonState";
+import { InsulinLesson } from "./InsulinLesson";
+import { ClaimSource } from "./ClaimSource";
 import { TierBadge } from "./TierBadge";
 import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
@@ -35,6 +37,8 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
   const { selected, ready, toggle } = useComparison();
   const [candidate, setCandidate] = useState("");
   const chosen = selected.map((slug) => records.find((record) => record.slug === slug)!);
+  const insulinSource = chosen.find(({ slug }) => slug === "insulin")?.claims.find(({ id }) => id === "insulin-uniprot");
+  const lisproSource = chosen.find(({ slug }) => slug === "insulin-lispro")?.claims.find(({ id }) => id === "insulin-lispro-identity");
   const singleChains = chosen.filter(({ molecular }) => molecular.chains.length === 1 && molecular.chains[0].sequence.length <= 30);
   const similarGroups = singleChains.map(({ molecular }) => {
     const minimum = molecular.chains[0].sequence.length;
@@ -79,6 +83,7 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
         <p className="text-sm text-muted">{selected.length} of 4 selected</p>
         <Link href="/#record" className="text-sm text-nitrogen underline">Browse catalog</Link>
       </div>
+      {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
       {chosen.length < 2 && <p className="mb-6 font-sans text-muted">Choose at least two compounds to compare.</p>}
       {alignment.length > 0 && (
         <p className="mb-4 font-sans text-sm text-muted">
@@ -131,7 +136,8 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
                         <TierBadge tier={claim.tier} />
                         {claim.placeholder && <p className="font-sans text-stub">Placeholder citation</p>}
                         <p>{claim.text}</p>
-                        <Link href={`/compounds/${slug}#claim-${claim.id}`} className="font-sans text-nitrogen underline">{claim.source} · {evidenceDate(claim)}</Link>
+                        <ClaimSource claim={claim} />
+                        <Link href={`/compounds/${slug}#claim-${claim.id}`} className="font-sans text-nitrogen underline">Open catalog claim</Link>
                       </li>
                     ))}
                   </ul> : <p className="mt-1 text-sm text-muted">No cited claims</p>}

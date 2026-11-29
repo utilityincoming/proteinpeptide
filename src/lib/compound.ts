@@ -77,6 +77,10 @@ export type Claim = {
   /** ISO 8601 date of the cited record (YYYY-MM-DD). Orthogonal to tier. */
   date: string;
   url?: string;
+  locator?: { label: string; url: string };
+  /** Date an editor checked the cited passage, independent of the source date. */
+  checkedOn?: string;
+  scope?: string;
   /**
    * The citation text is a stand-in. The claim stays on the page so the
    * shape can be reviewed; it is not a verified record.

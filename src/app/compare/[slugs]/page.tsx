@@ -1,3 +1,4 @@
+import { InsulinLesson } from "@/components/InsulinLesson";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
@@ -90,6 +91,9 @@ export default async function ComparePairPage({
   const tiersB = tiersPresent(compoundB);
   const claimsA = citedClaims(compoundA);
   const claimsB = citedClaims(compoundB);
+
+  const insulinSource = claimsA.find(({ id }) => id === "insulin-uniprot");
+  const lisproSource = claimsB.find(({ id }) => id === "insulin-lispro-identity");
 
   const highestTierA = tiersA[0] ? TIER_META[tiersA[0]].label : "None";
   const highestTierB = tiersB[0] ? TIER_META[tiersB[0]].label : "None";
@@ -192,6 +196,8 @@ export default async function ComparePairPage({
           </tbody>
         </table>
       </div>
+
+      {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
 
       <section aria-labelledby="structural-comparison" className="mt-8 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
         <h2 id="structural-comparison" className="font-serif text-2xl text-ink">
