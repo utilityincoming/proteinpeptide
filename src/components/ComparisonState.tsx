@@ -83,6 +83,7 @@ export function CompareNav() {
   return (
     <Link
       href={comparisonHref(selected)}
+      prefetch={false}
       className="inline-flex min-h-11 items-center rounded-md px-1.5 font-sans text-sm font-semibold whitespace-nowrap text-nitrogen hover:bg-nitrogen-wash sm:px-2.5 sm:text-base"
     >
       Compare{selected.length > 0 && ` (${selected.length})`}

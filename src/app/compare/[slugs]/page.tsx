@@ -142,7 +142,7 @@ export default async function ComparePairPage({
           </li>
           <li aria-hidden className="text-rule">/</li>
           <li>
-            <Link href="/compare" className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
+            <Link href="/compare" prefetch={false} className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
               Compare
             </Link>
           </li>
@@ -204,6 +204,7 @@ export default async function ComparePairPage({
       <p className="mt-8">
         <Link
           href={`/compare?compounds=${compoundA.slug},${compoundB.slug}`}
+          prefetch={false}
           className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
         >
           Open interactive sequence alignment for {compoundA.name} and {compoundB.name}
