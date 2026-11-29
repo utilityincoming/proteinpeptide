@@ -278,3 +278,19 @@ test("display copy keeps registry and placeholder dates distinct", () => {
   assert.match(trial.text, /2\.4 mg/);
   assert.equal(molecularData(insulin).sequenceSource?.source, "RCSB PDB 3I40");
 });
+
+test("insulin lesson sources pinpoint mature-chain annotations and the archived label", () => {
+  const insulin = getCompound("insulin")!;
+  const lispro = getCompound("insulin-lispro")!;
+  const humanB = molecularData(insulin).chains[1].sequence;
+  const lisproB = molecularData(lispro).chains[1].sequence;
+  assert.equal(humanB.length, lisproB.length);
+  assert.deepEqual([...humanB].flatMap((residue, i) => residue === lisproB[i] ? [] : [i + 1]), [28, 29]);
+  assert.equal(humanB.slice(27, 29), "PK");
+  assert.equal(lisproB.slice(27, 29), "KP");
+  for (const claim of [...insulin.claims, ...lispro.claims]) {
+    assert.ok(claim.locator?.url.startsWith("https://"));
+    assert.match(claim.checkedOn ?? "", /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(claim.scope);
+  }
+});

@@ -1,3 +1,6 @@
+import { InsulinLessonLink } from "./InsulinLesson";
+import { insulinIdentities } from "@/lib/insulin-identities";
+import { ClaimSource } from "./ClaimSource";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { CompareButton } from "./ComparisonState";
@@ -180,21 +183,30 @@ function TrustFooter({ showPlaceholders }: { showPlaceholders: boolean }) {
 
 function StructuralIdentityBlock({ compound }: { compound: Compound }) {
   const molecular = molecularData(compound);
-  const related = relatedCompounds(compound);
   const classLabel = CLASS_META[compound.molecularClass].label;
-  const registryIds = Array.from(
-    new Set(
-      citedClaims(compound)
-        .filter((claim) => claim.tier === "reference" && !claim.placeholder && claim.url)
-        .map((claim) => claim.source),
-    ),
-  );
+  const insulinIdentity = compound.slug === "insulin" || compound.slug === "insulin-lispro"
+    ? insulinIdentities[compound.slug]
+    : undefined;
+  const identityClaim = citedClaims(compound).find((claim) => claim.id === insulinIdentity?.claimId);
+  const identitySources = citedClaims(compound)
+    .filter((claim) => claim.tier === "reference" && !claim.placeholder && claim.url);
+
 
   return (
     <section aria-labelledby="structural-identity" className="mt-8 rounded-xl border border-rule bg-paper-raised p-5">
       <h2 id="structural-identity" className="font-serif text-2xl text-ink">
         Structural identity
       </h2>
+      {insulinIdentity && identityClaim && (
+        <div className="mt-3 space-y-2 text-sm text-ink-soft">
+          <p>{insulinIdentity.form} · <a href={insulinIdentity.url} className="text-nitrogen underline">{insulinIdentity.identifier}</a>.</p>
+          <p>{insulinIdentity.numbering}</p>
+          <p>{insulinIdentity.terms}</p>
+          <TierBadge tier={identityClaim.tier} />
+          <ClaimSource claim={identityClaim} />
+          <p><InsulinLessonLink /></p>
+        </div>
+      )}
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
@@ -218,34 +230,16 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
             {MARKET_META[compound.market].label} ({PART_META[compound.part].label})
           </dd>
         </div>
-        <div>
+        {!insulinIdentity && <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Registry / catalog ID
+            Identity sources
           </dt>
-          <dd className="mt-1 font-mono text-sm text-ink">
-            {registryIds.length > 0 ? registryIds.join("; ") : compound.slug}
+          <dd className="mt-1 space-y-2 font-sans text-sm text-ink">
+            {identitySources.length ? identitySources.map((claim) => (
+              <ClaimSource key={claim.id} claim={claim} />
+            )) : "No cited identity source"}
           </dd>
-        </div>
-        <div className="sm:col-span-2">
-          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Related class compounds
-          </dt>
-          <dd className="mt-1 flex flex-wrap gap-x-3 gap-y-1 font-sans text-sm text-ink">
-            {related.length > 0 ? (
-              related.map((entry) => (
-                <Link
-                  key={entry.slug}
-                  href={`/compounds/${entry.slug}`}
-                  className="text-nitrogen underline underline-offset-2"
-                >
-                  {entry.name}
-                </Link>
-              ))
-            ) : (
-              <span className="text-muted">None in this class</span>
-            )}
-          </dd>
-        </div>
+        </div>}
       </dl>
     </section>
   );
@@ -278,7 +272,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         </h1>
         <ProvenanceStrip compound={compound} />
       </div>
-      {compound.aliases.length > 0 && (
+      {compound.aliases.length > 0 && compound.slug !== "insulin" && compound.slug !== "insulin-lispro" && (
         <p className="mt-2 font-sans text-sm text-muted">
           Other catalog search terms · {compound.aliases.join(", ")}.
         </p>
@@ -293,7 +287,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         {opening}
       </p>
 
-      {stub && <StructuralIdentityBlock compound={compound} />}
+      <StructuralIdentityBlock compound={compound} />
 
       {!stub && (
         <>
@@ -337,9 +331,6 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                       >
                         <div className="flex flex-wrap items-center gap-2">
                           <TierBadge tier={claim.tier} />
-                          <span className="font-sans text-xs text-muted">
-                            {evidenceDate(claim)}
-                          </span>
                           {claim.placeholder && (
                             <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
                               Placeholder citation
@@ -349,18 +340,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                         <p id={`claim-text-${claim.id}`} className="text-[1.05rem] leading-relaxed text-ink">
                           {claim.summary ?? claim.text}
                         </p>
-                        <p className="font-sans text-sm leading-relaxed text-muted">
-                          {claim.url ? (
-                            <a
-                              href={claim.url}
-                              className="underline decoration-rule underline-offset-2 hover:decoration-ink"
-                            >
-                              {claim.source}
-                            </a>
-                          ) : (
-                            claim.source
-                          )}
-                        </p>
+                        <ClaimSource claim={claim} />
                         <div className="flex min-w-0 flex-wrap items-start gap-x-4">
                           <a
                             href={`#claim-${claim.id}`}
@@ -378,7 +358,10 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                               `Evidence tier: ${TIER_META[claim.tier].label}`,
                               evidenceDate(claim),
                               `Source: ${claim.source}`,
-                              claim.url,
+                              claim.locator?.label,
+                              claim.locator?.url ?? claim.url,
+                              claim.checkedOn ? `Source passage checked ${claim.checkedOn}` : undefined,
+                              claim.scope ? `Scope · ${claim.scope}` : undefined,
                               claim.placeholder ? "Citation status: Placeholder, pending verification." : undefined,
                             ].filter(Boolean).join("\n")}
                           />

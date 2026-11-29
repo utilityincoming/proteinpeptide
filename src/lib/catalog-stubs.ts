@@ -674,6 +674,12 @@ export const catalogStubs: Compound[] = [
     claims: [
       {
         id: "insulin-lispro-identity",
+        locator: {
+          label: "SPL version 87 · §11 Description",
+          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87#section-10",
+        },
+        checkedOn: "2026-11-28",
+        scope: "Insulin lispro as described in the Humalog label. B28 and B29 use mature B-chain numbering.",
         tier: "reference",
         text:
           "Insulin lispro is a rapid-acting human insulin analog in which the amino acids at positions B28 and B29 are reversed relative to human insulin.",
@@ -683,6 +689,12 @@ export const catalogStubs: Compound[] = [
       },
       {
         id: "insulin-lispro-indication",
+        locator: {
+          label: "SPL version 87 · §1 Indications and Usage",
+          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87#section-1",
+        },
+        checkedOn: "2026-11-28",
+        scope: "Humalog, U.S. label. Adults and children with diabetes mellitus. Label indication.",
         summary: "The Humalog label lists glycemic control in adults and children with diabetes mellitus as its indication.",
         tier: "clinical",
         text:
