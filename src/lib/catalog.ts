@@ -180,7 +180,7 @@ export const compounds: Compound[] = [
         id: "insulin-uniprot",
         locator: {
           label: "Feature table · Insulin A and B chains and disulfide bonds",
-          url: "https://rest.uniprot.org/uniprotkb/P01308.tsv?fields=accession,ft_peptide,ft_disulfid",
+          url: "https://rest.uniprot.org/uniprotkb/P01308.tsv?fields=accession,sequence,ft_peptide,ft_disulfid",
         },
         checkedOn: "2026-11-28",
         scope: "Mature human insulin, UniProtKB P01308",

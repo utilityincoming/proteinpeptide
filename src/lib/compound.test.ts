@@ -276,7 +276,7 @@ test("display copy keeps registry and placeholder dates distinct", () => {
   assert.match(trial.summary ?? "", /STEP 1 reported.*−14.9%/);
   assert.doesNotMatch(trial.summary ?? "", /2\.4 mg/);
   assert.match(trial.text, /2\.4 mg/);
-  assert.equal(molecularData(insulin).sequenceSource?.source, "RCSB PDB 3I40");
+  assert.match(molecularData(insulin).sequenceSource?.source ?? "", /UniProtKB P01308/);
 });
 
 test("insulin lesson sources pinpoint mature-chain annotations and the archived label", () => {

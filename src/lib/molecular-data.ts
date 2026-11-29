@@ -3,7 +3,7 @@ import type { EvidenceSource } from "./evidence-copy";
 
 export const INSULIN_CHAINS = [
   { name: "Chain A", sequence: "GIVEQCCTSICSLYQLENYCN" },
-  { name: "Chain B", sequence: "FVNQHLCGSHLVEALYLVCGERGFFYTPKA" },
+  { name: "Chain B", sequence: "FVNQHLCGSHLVEALYLVCGERGFFYTPKT" },
 ];
 
 export const LISPRO_CHAINS = [
@@ -59,7 +59,7 @@ export function molecularData(compound: Compound) {
     : compound.slug === "insulin-lispro" ? LISPRO_CHAINS
     : standard ? [{ name: "Sequence", sequence: residues.map((residue) => aminoAcids[residue]).join("") }]
     : [];
-  const sequenceSource = compound.slug === "insulin" ? insulinSequenceSource
+  const sequenceSource = compound.slug === "insulin" ? claims.find((claim) => claim.id === "insulin-uniprot")
     : compound.slug === "insulin-lispro" ? claims.find((claim) => claim.id === "insulin-lispro-identity")
     : compound.slug === "oxytocin" ? oxytocinSequenceSource
     : notation ? registry : undefined;
