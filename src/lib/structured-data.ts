@@ -49,7 +49,7 @@ export function siteJsonLd() {
  * a MedicalWebPage describing the record with publishingPrinciples and
  * lastReviewed, plus the 4-step BreadcrumbList.
  */
-export function compoundJsonLd(compound: Compound) {
+function compoundNodes(compound: Compound) {
   const cited = citedClaims(compound);
   const verifiedCited = cited.filter((claim) => !claim.placeholder);
   const pageUrl = absoluteUrl(`/compounds/${compound.slug}`);
@@ -72,11 +72,6 @@ export function compoundJsonLd(compound: Compound) {
       ? dates.reduce((latest, date) => (date > latest ? date : latest))
       : undefined;
 
-  const sequenceRepresentation =
-    molecular.chains.length > 0
-      ? molecular.chains.map((chain) => chain.sequence).join(" / ")
-      : molecular.notation;
-
   const citation = verifiedCited.map((claim) => ({
     "@type": "CreativeWork",
     name: claim.source,
@@ -92,7 +87,7 @@ export function compoundJsonLd(compound: Compound) {
 
   const entityId = `${pageUrl}#entity`;
   const substance = {
-    "@type": entityType,
+    "@type": entityType === "MolecularEntity" ? entityType : [entityType, "MolecularEntity"],
     "@id": entityId,
     name: compound.name,
     ...(compound.aliases.length > 0 ? { alternateName: compound.aliases } : {}),
@@ -100,15 +95,8 @@ export function compoundJsonLd(compound: Compound) {
     ...(molecular.formula ? { molecularFormula: molecular.formula } : {}),
     ...(molecular.weight !== undefined
       ? {
-          molecularWeight: {
-            "@type": "QuantitativeValue",
-            value: molecular.weight,
-            unitText: "g/mol",
-          },
+          molecularWeight: `${molecular.weight} g/mol`,
         }
-      : {}),
-    ...(sequenceRepresentation
-      ? { hasRepresentation: sequenceRepresentation }
       : {}),
     description: `${SUBSTANCE_KIND_LABEL[compound.kind]} · ${
       CLASS_META[compound.molecularClass].label
@@ -126,6 +114,7 @@ export function compoundJsonLd(compound: Compound) {
     publisher: { "@id": absoluteUrl("/#organization") },
     publishingPrinciples: absoluteUrl("/method"),
     ...(lastReviewed ? { lastReviewed } : {}),
+    breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     about: { "@id": entityId },
     ...(citation.length > 0 ? { citation } : {}),
   };
@@ -133,6 +122,7 @@ export function compoundJsonLd(compound: Compound) {
   const classLabel = CLASS_META[compound.molecularClass].label;
   const breadcrumb = {
     "@type": "BreadcrumbList",
+    "@id": `${pageUrl}#breadcrumb`,
     itemListElement: [
       { name: "Home", item: absoluteUrl("/") },
       { name: "Catalog", item: absoluteUrl("/#record") },
@@ -149,8 +139,39 @@ export function compoundJsonLd(compound: Compound) {
     })),
   };
 
+  return { substance, medicalWebPage, breadcrumb };
+}
+
+export function compoundJsonLd(compound: Compound, comparison?: Compound) {
+  const first = compoundNodes(compound);
+  if (!comparison) return {
+    "@context": "https://schema.org",
+    "@graph": [first.substance, first.medicalWebPage, first.breadcrumb],
+  };
+
+  const second = compoundNodes(comparison);
+  const url = absoluteUrl(`/compare/${[compound.slug, comparison.slug].sort().join("-vs-")}`);
+  const name = `${compound.name} vs ${comparison.name}`;
+  const dates = [first.medicalWebPage.lastReviewed, second.medicalWebPage.lastReviewed].filter((date): date is string => Boolean(date));
   return {
     "@context": "https://schema.org",
-    "@graph": [substance, medicalWebPage, breadcrumb],
+    "@graph": [
+      first.substance, second.substance,
+      {
+        "@type": "MedicalWebPage", "@id": url, url, name,
+        publishingPrinciples: absoluteUrl("/method"),
+        lastReviewed: dates.sort().at(-1),
+        about: [first.medicalWebPage.about, second.medicalWebPage.about],
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList", "@id": `${url}#breadcrumb`,
+        itemListElement: [
+          { name: "Home", item: absoluteUrl("/") },
+          { name: "Compare", item: absoluteUrl("/compare") },
+          { name, item: url },
+        ].map((entry, index) => ({ "@type": "ListItem", position: index + 1, ...entry })),
+      },
+    ],
   };
 }

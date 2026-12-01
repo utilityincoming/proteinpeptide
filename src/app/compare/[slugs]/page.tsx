@@ -1,3 +1,4 @@
+import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { InsulinLesson } from "@/components/InsulinLesson";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -26,16 +27,19 @@ function parsePair(slugs: string): { slugA: string; slugB: string } | null {
   return { slugA, slugB };
 }
 
-function primaryTarget(compound: Compound): string {
-  const claims = citedClaims(compound);
-  const text = `${compound.overview} ${claims.map((c) => c.summary ?? c.text).join(" ")}`;
-  const match = text.match(
-    /(?:binds?\s+(?:to\s+)?(?:the\s+)?|acts?\s+(?:at|on)\s+(?:the\s+)?|agonist\s+(?:at|of)\s+(?:the\s+)?|antagonist\s+(?:at|of)\s+(?:the\s+)?|activates?\s+(?:the\s+)?)([A-Za-z0-9\-\s/]{3,45}?(?:receptor|receptors|pathway|hormone|axis))/i,
-  );
-  if (match?.[1]) {
-    return match[1].trim().replace(/[.,;:]$/, "");
+function primaryTarget(compound: Compound) {
+  for (const claim of citedClaims(compound)) {
+    if (claim.placeholder) continue;
+    const sentence = claim.text.split(/(?<=[.!?])\s+/).find((line) =>
+      /\b(?:receptor agonist|receptor antagonist|binds to|activates the)\b/i.test(line),
+    );
+    if (sentence) return (
+      <Link href={`/compounds/${compound.slug}#claim-${claim.id}`} className="text-nitrogen underline">
+        {sentence}
+      </Link>
+    );
   }
-  return CLASS_META[compound.molecularClass].label;
+  return "Not recorded";
 }
 
 export function generateStaticParams() {
@@ -114,6 +118,11 @@ export default async function ComparePairPage({
       b: molB.count !== undefined ? `${molB.count} residues` : "Not recorded",
     },
     {
+      label: "Molar mass",
+      a: molA.weight === undefined ? "Not recorded" : `${molA.weight} g/mol`,
+      b: molB.weight === undefined ? "Not recorded" : `${molB.weight} g/mol`,
+    },
+    {
       label: "Molecular class",
       a: classA,
       b: classB,
@@ -124,12 +133,12 @@ export default async function ComparePairPage({
       b: `${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label})`,
     },
     {
-      label: "Highest evidence tier",
-      a: highestTierA,
-      b: highestTierB,
+      label: "Evidence tiers present",
+      a: tiersA.map((tier) => TIER_META[tier].label).join(", ") || "None",
+      b: tiersB.map((tier) => TIER_META[tier].label).join(", ") || "None",
     },
     {
-      label: "Primary receptor / pathway",
+      label: "Primary mechanism / target",
       a: primaryTarget(compoundA),
       b: primaryTarget(compoundB),
     },
@@ -137,6 +146,7 @@ export default async function ComparePairPage({
 
   return (
     <article className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
+      <CompoundJsonLd compound={compoundA} comparison={compoundB} />
       <nav aria-label="Breadcrumb" className="mb-3">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
           <li>

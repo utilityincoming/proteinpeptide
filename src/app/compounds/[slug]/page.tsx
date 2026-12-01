@@ -6,7 +6,7 @@ import { InsulinFigure } from "@/components/InsulinFigure";
 import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
 import { compoundDescription } from "@/lib/compound-description";
-import { CLASS_META, citedClaims, isStub } from "@/lib/compound";
+import { CLASS_META, hasVerifiedClaims } from "@/lib/compound";
 
 type Params = { slug: string };
 
@@ -27,13 +27,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const compound = getCompound(slug);
   if (!compound) return { title: "Not found" };
-  const showPlaceholders =
-    process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true" ||
-    process.env.NODE_ENV !== "production";
-  const claims = citedClaims(compound);
-  const hasVisibleClaims =
-    !isStub(compound) &&
-    (showPlaceholders ? claims.length > 0 : claims.some((claim) => !claim.placeholder));
+  const hasVisibleClaims = hasVerifiedClaims(compound);
   const classLabel = CLASS_META[compound.molecularClass].label;
   const description = compoundDescription(compound);
   const path = `/compounds/${compound.slug}`;

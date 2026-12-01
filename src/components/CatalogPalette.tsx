@@ -91,7 +91,7 @@ export function CatalogPalette() {
           className="min-h-12 w-full rounded-md border border-muted bg-paper px-3 font-sans"
         />
         <p role="status" className="mt-2 font-sans text-sm text-muted">
-          {error ? "Search could not load." : entries ? `${results.length} ${results.length === 1 ? "result" : "results"}` : "Loading catalog…"}
+          {error ? "Search could not load." : entries ? `${results.length} ${results.length === 1 ? "result" : "results"}` : open ? "Loading search…" : null}
         </p>
         {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
         <ul id="palette-options" role="listbox" aria-label="Compound results" className="mt-2">

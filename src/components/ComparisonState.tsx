@@ -8,6 +8,7 @@ const storageKey = "proteinpeptide.comparison";
 const limit = 4;
 
 function comparisonHref(selected: string[]) {
+  if (selected.length === 2) return `/compare/${[...selected].sort().join("-vs-")}`;
   return selected.length ? `/compare?compounds=${selected.join(",")}` : "/compare";
 }
 
@@ -95,6 +96,13 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
   const { selected, toggle, ready } = useComparison();
   const included = selected.includes(slug);
   const full = !included && selected.length >= limit;
+  if (ready && !included && selected.length === 1) {
+    return <Link href={comparisonHref([...selected, slug])} onClick={() => toggle(slug)}
+      aria-label={`Compare ${name} with the selected compound`}
+      className="inline-flex min-h-11 items-center px-2 font-sans text-sm font-semibold text-nitrogen hover:bg-nitrogen-wash">
+      + Compare
+    </Link>;
+  }
   const label = compact ? "+ Compare" : "Add to comparison";
   return (
     <button

@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { hasVerifiedClaims } from "@/lib/compound";
 import { compounds } from "@/lib/catalog";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import { absoluteUrl } from "@/lib/site";
@@ -6,7 +7,7 @@ import { absoluteUrl } from "@/lib/site";
 /** Newest source date among a compound's claims, or undefined for a stub. */
 function latestClaimDate(slug: string): string | undefined {
   const compound = compounds.find((entry) => entry.slug === slug);
-  const dates = compound?.claims.map((claim) => claim.date).filter(Boolean) ?? [];
+  const dates = compound?.claims.filter((claim) => !claim.placeholder && claim.source.trim()).map((claim) => claim.date).filter(Boolean) ?? [];
   if (dates.length === 0) return undefined;
   return dates.reduce((latest, date) => (date > latest ? date : latest));
 }
@@ -23,7 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absoluteUrl("/compare"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.5 },
   ];
 
-  const compoundPages: MetadataRoute.Sitemap = compounds.map((compound) => ({
+  const compoundPages: MetadataRoute.Sitemap = compounds.filter(hasVerifiedClaims).map((compound) => ({
     url: absoluteUrl(`/compounds/${compound.slug}`),
     lastModified: latestClaimDate(compound.slug) ?? STATIC_LAST_MODIFIED,
     changeFrequency: "monthly",
