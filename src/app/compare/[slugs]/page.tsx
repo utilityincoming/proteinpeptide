@@ -1,3 +1,4 @@
+import { ComparisonOpen } from "@/components/ResearchAnalytics";
 import { SourceNote } from "@/components/SourceNote";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { InsulinLesson } from "@/components/InsulinLesson";
@@ -158,6 +159,7 @@ export default async function ComparePairPage({
 
   return (
     <article data-research-pair={slugs} className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
+      <ComparisonOpen pair={slugs} />
       <CompoundJsonLd compound={compoundA} comparison={compoundB} />
       <nav aria-label="Breadcrumb" className="mb-3">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
