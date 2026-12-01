@@ -170,8 +170,14 @@ export default async function ComparePairPage({
       <h1 className="font-serif text-4xl leading-tight text-ink">
         {compoundA.name} vs {compoundB.name}
       </h1>
-      <p className="mt-2 font-sans text-sm text-muted">
-        Side-by-side structural identity and evidence comparison.
+      <p className="mt-2">
+        <Link
+          href={`/compare?compounds=${compoundA.slug},${compoundB.slug}`}
+          prefetch={false}
+          className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
+        >
+          Edit compared compounds
+        </Link>
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-xl border border-rule bg-paper-raised">
@@ -217,15 +223,7 @@ export default async function ComparePairPage({
         <p>{evidenceSummary}</p>
       </section>
 
-      <p className="mt-8">
-        <Link
-          href={`/compare?compounds=${compoundA.slug},${compoundB.slug}`}
-          prefetch={false}
-          className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
-        >
-          Open interactive sequence alignment for {compoundA.name} and {compoundB.name}
-        </Link>
-      </p>
+
     </article>
   );
 }

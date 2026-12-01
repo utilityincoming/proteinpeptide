@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
-import { useComparison } from "./ComparisonState";
+import { comparisonHref, useComparison } from "./ComparisonState";
 import { InsulinLesson } from "./InsulinLesson";
 import { ClaimSource } from "./ClaimSource";
 import { TierBadge } from "./TierBadge";
@@ -81,6 +81,11 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
           </button>
         </form>
         <p className="text-sm text-muted">{selected.length} of 4 selected</p>
+        {chosen.length === 2 && (
+          <Link href={comparisonHref(selected)} className="inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">
+            View pair comparison
+          </Link>
+        )}
         <Link href="/#record" className="text-sm text-nitrogen underline">Browse catalog</Link>
       </div>
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}

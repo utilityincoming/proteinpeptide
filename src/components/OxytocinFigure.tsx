@@ -35,7 +35,7 @@ export function OxytocinFigure() {
       </div>
       <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-sans text-sm">
         <span>Reference sequence and structure · <a href={oxytocinSequenceSource.url} className="text-nitrogen underline underline-offset-4">{oxytocinSequenceSource.source}</a> · {evidenceDate(oxytocinSequenceSource)}.</span>
-        <Link href="/#basics" className="text-nitrogen underline underline-offset-4">Compare oxytocin and human insulin</Link>
+        <Link href="/basics" className="text-nitrogen underline underline-offset-4">Compare oxytocin and human insulin</Link>
       </p>
     </figure>
   );

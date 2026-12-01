@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { EditorialFaq } from "@/components/EditorialFaq";
+import { MonographLink } from "@/components/MonographLink";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -12,49 +14,50 @@ export const metadata: Metadata = {
 const beats = [
   {
     year: "1923",
-    title: "A team discovers insulin",
-    telling:
-      "Frederick Banting and Charles Best carried out early experiments in John Macleod’s laboratory. James Collip helped purify the insulin extract for clinical use.",
+    question: "Who contributed to the discovery of insulin?",
+    answer:
+      "Frederick Banting and Charles Best carried out early insulin experiments in John Macleod’s laboratory. James Collip helped purify the insulin extract for clinical use.",
     text: "The Nobel Prize in Physiology or Medicine was awarded jointly to Frederick Grant Banting and John James Rickard Macleod for the discovery of insulin.",
     source: "Nobel Prize in Physiology or Medicine 1923, summary.",
     href: "https://www.nobelprize.org/prizes/medicine/1923/summary/",
-    compound: { href: "/compounds/insulin", label: "Insulin in the catalog" },
+    compound: "insulin",
   },
   {
     year: "1955",
-    title: "A team makes oxytocin",
-    telling:
+    question: "Who first synthesized oxytocin?",
+    answer:
       "Vincent du Vigneaud’s team synthesized oxytocin, a hormone made up of nine amino acids.",
     text: "The Nobel Prize in Chemistry was awarded to Vincent du Vigneaud for his work on biochemically important sulphur compounds, especially for the first synthesis of a polypeptide hormone.",
     source: "Nobel Prize in Chemistry 1955, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1955/summary/",
-    compound: { href: "/compounds/oxytocin", label: "Oxytocin in the catalog" },
+    compound: "oxytocin",
   },
   {
     year: "1958",
-    title: "Insulin’s sequence is determined",
-    telling:
+    question: "Who determined the sequence of insulin?",
+    answer:
       "Frederick Sanger and his colleagues determined the order of amino acids in insulin. Their work showed that a protein has a defined sequence.",
     text: "The Nobel Prize in Chemistry was awarded to Frederick Sanger for his work on the structure of proteins, especially that of insulin.",
     source: "Nobel Prize in Chemistry 1958, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1958/summary/",
-    compound: { href: "/compounds/insulin", label: "Insulin in the catalog" },
+    compound: "insulin",
   },
   {
     year: "1984",
-    title: "Peptide synthesis moves to a solid support",
-    telling:
+    question: "What did solid-phase peptide synthesis change?",
+    answer:
       "Robert Bruce Merrifield developed a way to assemble peptides on a solid support, making it easier to automate the repeated steps.",
     text: "The Nobel Prize in Chemistry was awarded to Robert Bruce Merrifield for his development of methodology for chemical synthesis on a solid matrix.",
     source: "Nobel Prize in Chemistry 1984, summary.",
     href: "https://www.nobelprize.org/prizes/chemistry/1984/summary/",
-    compound: { href: "/compounds/octreotide", label: "Octreotide in the catalog" },
+    compound: null,
   },
 ] as const;
 
 export default function StoryPage() {
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <EditorialFaq path="/story" entries={beats} />
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
         The story
       </p>
@@ -104,9 +107,13 @@ export default function StoryPage() {
               )}
             </div>
             <div className={index < beats.length - 1 ? "pb-12" : ""}>
-              <h2 className="font-serif text-2xl leading-tight text-ink">{beat.title}</h2>
+              <h2 className="font-serif text-2xl leading-tight text-ink">{beat.question}</h2>
               <p className="mt-3 font-serif text-[1.15rem] leading-relaxed text-ink-soft italic">
-                {beat.telling}
+                {beat.compound ? <>
+                  {beat.answer.slice(0, beat.answer.indexOf(beat.compound))}
+                  <MonographLink slug={beat.compound}>{beat.compound}</MonographLink>
+                  {beat.answer.slice(beat.answer.indexOf(beat.compound) + beat.compound.length)}
+                </> : beat.answer}
               </p>
               {beat.year === "1923" && (
                 <p className="mt-2 font-sans text-sm">
@@ -129,14 +136,7 @@ export default function StoryPage() {
                   </a>
                 </footer>
               </div>
-              <p className="mt-3 font-sans text-sm">
-                <Link
-                  href={beat.compound.href}
-                  className="text-nitrogen underline decoration-nitrogen/30 underline-offset-2 hover:decoration-nitrogen"
-                >
-                  {beat.compound.label}
-                </Link>
-              </p>
+
             </div>
           </li>
         ))}

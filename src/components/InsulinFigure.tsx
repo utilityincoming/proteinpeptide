@@ -1,3 +1,4 @@
+import { MonographLink } from "./MonographLink";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -45,9 +46,9 @@ export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
         <a href={insulinSequenceSource.url} className="text-nitrogen underline underline-offset-4">{insulinSequenceSource.source}</a> · {evidenceDate(insulinSequenceSource)}.
         {" "}
         {inRecord ? (
-          <Link href="/#basics" className="text-nitrogen underline underline-offset-4">Compare insulin and oxytocin</Link>
+          <Link href="/basics" className="text-nitrogen underline underline-offset-4">Compare insulin and oxytocin</Link>
         ) : (
-          <Link href="/compounds/insulin#molecular-figure" className="text-nitrogen underline underline-offset-4">Read the insulin record</Link>
+          <MonographLink slug="insulin" fragment="#molecular-figure">Read the insulin record</MonographLink>
         )}.
       </p>
     </figure>

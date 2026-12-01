@@ -1,6 +1,37 @@
 import Link from "next/link";
 import { InsulinFigure } from "@/components/InsulinFigure";
 
+import { MonographLink } from "./MonographLink";
+
+export function ResidueComparison() {
+  return (
+    <figure className="mt-5 space-y-3">
+      <figcaption className="font-sans text-sm font-semibold text-ink">Two examples, by amino acid count</figcaption>
+      <div>
+        <div className="flex justify-between gap-3 font-sans text-sm">
+          <MonographLink slug="oxytocin" fragment="#molecular-figure">Oxytocin</MonographLink>
+          <span>9 residues</span>
+        </div>
+        <div aria-hidden className="mt-1 h-2 rounded-full bg-rule">
+          <div className="h-full rounded-full bg-nitrogen" style={{ width: `${(9 / 51) * 100}%` }} />
+        </div>
+        <p className="mt-1 font-sans text-xs text-muted">Reference · Pitocin label · 2026-05-06</p>
+      </div>
+      <div>
+        <div className="flex justify-between gap-3 font-sans text-sm">
+          <MonographLink slug="insulin" fragment="#molecular-figure">Human insulin</MonographLink>
+          <span>51 residues (21 + 30)</span>
+        </div>
+        <div aria-hidden className="mt-1 flex h-2 gap-0.5 overflow-hidden rounded-full">
+          <div className="bg-nitrogen" style={{ flex: 21 }} />
+          <div className="bg-reference" style={{ flex: 30 }} />
+        </div>
+        <p className="mt-1 font-sans text-xs text-muted">Reference · UniProtKB P01308 · Registry lookup 2026-11-20</p>
+      </div>
+    </figure>
+  );
+}
+
 export function ProteinPeptideGuide() {
   return (
     <section id="basics" tabIndex={-1} aria-labelledby="basics-title" className="scroll-mt-24 border-b border-rule bg-paper-raised">
@@ -17,30 +48,7 @@ export function ProteinPeptideGuide() {
               chains that fold and assemble into a working structure.
               Different fields draw the line at different lengths.
             </p>
-            <figure className="mt-5 space-y-3">
-              <figcaption className="font-sans text-sm font-semibold text-ink">Two examples, by amino acid count</figcaption>
-              <div>
-                <div className="flex justify-between gap-3 font-sans text-sm">
-                  <Link href="/compounds/oxytocin#molecular-figure" className="text-nitrogen underline underline-offset-4">Oxytocin</Link>
-                  <span>9 residues</span>
-                </div>
-                <div aria-hidden className="mt-1 h-2 rounded-full bg-rule">
-                  <div className="h-full rounded-full bg-nitrogen" style={{ width: `${(9 / 51) * 100}%` }} />
-                </div>
-                <p className="mt-1 font-sans text-xs text-muted">Reference · Pitocin label · 2026-05-06</p>
-              </div>
-              <div>
-                <div className="flex justify-between gap-3 font-sans text-sm">
-                  <Link href="/compounds/insulin#molecular-figure" className="text-nitrogen underline underline-offset-4">Human insulin</Link>
-                  <span>51 residues (21 + 30)</span>
-                </div>
-                <div aria-hidden className="mt-1 flex h-2 gap-0.5 overflow-hidden rounded-full">
-                  <div className="bg-nitrogen" style={{ flex: 21 }} />
-                  <div className="bg-reference" style={{ flex: 30 }} />
-                </div>
-                <p className="mt-1 font-sans text-xs text-muted">Reference · UniProtKB P01308 · Registry lookup 2026-11-20</p>
-              </div>
-            </figure>
+            <ResidueComparison />
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-sans text-sm">
               <a href="https://imb.uq.edu.au/article/2017/11/explainer-peptides-vs-proteins-whats-difference" className="text-nitrogen underline underline-offset-4">Reference · University of Queensland explainer</a> · Source date unavailable
               <a href="https://pdb101.rcsb.org/global-health/diabetes-mellitus/drugs/insulin/insulin" className="text-nitrogen underline underline-offset-4">RCSB PDB insulin reference</a>
