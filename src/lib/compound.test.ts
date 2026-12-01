@@ -291,3 +291,12 @@ test("insulin lesson sources pinpoint mature-chain annotations and the archived 
     assert.ok(claim.scope);
   }
 });
+
+test("modified residue notation preserves stereochemistry and excludes terminal groups", () => {
+  const record = getCompound("ipamorelin")!;
+  const data = molecularData(record);
+  assert.deepEqual(data.tokens, ["Aib", "H", "D-2-Nal", "D-Phe", "K"]);
+  assert.equal(data.count, 5);
+  assert.equal(data.countSource?.url, data.sequenceSource?.url);
+  assert.deepEqual(data.chains, []);
+});
