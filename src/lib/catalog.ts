@@ -15,7 +15,6 @@ import {
  * Protein entries carry registry identity (UniProtKB) so they can be read
  * beside any peptide under the same claim rule. Clinical lines for approved
  * biologics stay labeled placeholders until a specific label is checked.
- * Human growth hormone citations are still placeholders throughout.
  */
 const filedCompounds: Compound[] = [
   {
@@ -27,46 +26,17 @@ const filedCompounds: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Human growth hormone (GH1) is cataloged with its recombinant counterpart, somatropin. The Reference and Clinical citations are placeholders.",
+      "UniProtKB annotates the mature human somatotropin chain in the GH1 precursor.",
     claims: [
       {
         id: "hgh-uniprot-identity",
         tier: "reference",
-        text: "Human growth hormone is the product of GH1, recorded as a 191-residue secreted protein of the anterior pituitary.",
-        source:
-          "Placeholder citation — UniProtKB P01241 (somatotropin). Confirm the accession text and revision date before treating this sentence as quoted.",
-        date: "2024-01-24",
+        text: "UniProtKB P01241 annotates human somatotropin at precursor positions 27–217, a mature chain of 191 residues.",
+        source: "UniProtKB P01241, Somatotropin (GH1). Entry version 257.",
+        date: "2026-11-04",
+        checkedOn: "2026-11-30",
         url: "https://www.uniprot.org/uniprotkb/P01241/entry",
-        placeholder: true,
-      },
-      {
-        id: "hgh-somatropin-name",
-        tier: "reference",
-        text: "Somatropin is the established name for recombinant human growth hormone with the native 191-amino-acid sequence.",
-        source:
-          "Placeholder citation — USP / FDA established name for somatropin. Confirm the monograph or label wording and its date.",
-        date: "2019-03-01",
-        placeholder: true,
-      },
-      {
-        id: "hgh-pediatric-ghd",
-        summary: "The cited pediatric label is intended to document growth failure associated with childhood growth hormone deficiency. The wording is pending verification.",
-        tier: "clinical",
-        text: "Somatropin is approved to treat growth failure in children with growth hormone deficiency.",
-        source:
-          "Placeholder citation — FDA prescribing information for a somatropin product (pediatric growth hormone deficiency indication). Confirm the specific label, revision date, and URL.",
-        date: "2019-06-01",
-        placeholder: true,
-      },
-      {
-        id: "hgh-adult-ghd",
-        summary: "The cited adult label is intended to document the replacement-therapy indication for adult growth hormone deficiency. The wording is pending verification.",
-        tier: "clinical",
-        text: "Somatropin is approved as replacement therapy in adults with growth hormone deficiency.",
-        source:
-          "Placeholder citation — FDA prescribing information for a somatropin product (adult growth hormone deficiency indication). Confirm the specific label, revision date, and URL.",
-        date: "2019-06-01",
-        placeholder: true,
+        locator: { label: "Chain annotation · positions 27–217", url: "https://rest.uniprot.org/uniprotkb/P01241.json" },
       },
     ],
   },

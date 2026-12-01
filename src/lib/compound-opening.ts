@@ -15,7 +15,7 @@ const filing: Record<MarketLabel, string> = {
 };
 
 const identities: Record<string, string> = {
-  hgh: "Human growth hormone (GH1) is cataloged with its recombinant counterpart, somatropin",
+  hgh: "The human GH1 record identifies the mature somatotropin chain",
   "igf-1": "Insulin-like growth factor 1 (IGF1) is a secreted member of the insulin family",
   tesamorelin: "Tesamorelin is a synthetic analog of human growth hormone-releasing factor, filed in the growth hormone family",
   octreotide: "Octreotide acetate is a cyclic eight-residue somatostatin analog",
@@ -38,15 +38,15 @@ const identities: Record<string, string> = {
   "ghrp-2": "GHRP-2 (pralmorelin) is a peptide filed in the growth hormone family",
   hexarelin: "Hexarelin (examorelin) is a peptide filed in the growth hormone family",
   "hgh-fragment-176-191": "Human growth hormone fragment 176–191 is filed in the growth hormone family",
-  "igf-1-lr3": "IGF-1 LR3 (Long R3 IGF-1) is cataloged as a protein analog with identity pending verification",
-  "igf-1-des": "IGF-1 DES has a proposed identity as IGF-1 lacking the first three mature-chain residues",
+  "igf-1-lr3": "Long-[Arg3]IGF-I is the protein recorded in PDB entry 3LRI",
+  "igf-1-des": "The IGF-1 DES record covers the N-terminal truncation identified in bovine IGF-I",
   "thymosin-alpha-1": "Thymosin alpha-1 (thymalfasin) is cataloged as a peptide",
   epitalon: "Epitalon is a four-residue peptide",
   dsip: "Delta sleep-inducing peptide (DSIP) is cataloged as a peptide",
 };
 
 const boundaries: Record<string, string> = {
-  hgh: "Reference and Clinical entries are placeholders pending verification",
+  hgh: "Reference evidence covers the annotated chain in UniProtKB P01241",
   "igf-1": "Clinical evidence is limited to the Increlex approval letter, with separate Reference evidence for protein identity",
   tesamorelin: "Clinical evidence is limited to the EGRIFTA WR label, which also provides Reference identity evidence",
   octreotide: "Clinical evidence is limited to the Sandostatin label, with separate Reference identity evidence",
