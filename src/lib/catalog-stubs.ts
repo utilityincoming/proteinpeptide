@@ -49,18 +49,6 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/118984462",
     },
   },
-  "pasireotide": {
-    overview:
-      "Pasireotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
-    claim: {
-      id: "pasireotide-pubchem",
-      tier: "reference",
-      text: "Recorded in PubChem as CID 9941444, molecular formula C58H66N10O9, molecular weight 1047.2 g/mol.",
-      source: "PubChem CID 9941444. Registry lookup.",
-      date: "2026-11-24",
-      url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941444",
-    },
-  },
   "sermorelin": {
     overview:
       "Sermorelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
@@ -877,7 +865,7 @@ export const catalogStubs: Compound[] = [
       },
     ],
   },
-  stub({
+  {
     slug: "pasireotide",
     name: "Pasireotide",
     aliases: ["Signifor"],
@@ -885,7 +873,31 @@ export const catalogStubs: Compound[] = [
     molecularClass: "growth_hormone_family",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview: "The Signifor LAR label describes the structure of pasireotide. PubChem records the formula and molar mass of the base.",
+    claims: [
+      {
+        id: "pasireotide-signifor-lar-structure",
+        tier: "reference",
+        text: "The Signifor LAR label describes pasireotide as a cyclic peptide containing 6 residues.",
+        source: "DailyMed, Signifor LAR prescribing information, Description. SPL version 17.",
+        date: "2024-07-16",
+        checkedOn: "2026-12-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0aad470-3f38-af97-e053-2995a90a383a&version=17",
+        locator: {
+          label: "SPL version 17 · §11 Description",
+          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=a0aad470-3f38-af97-e053-2995a90a383a&version=17#s11",
+        },
+      },
+      {
+        id: "pasireotide-pubchem",
+        tier: "reference",
+        text: "Recorded in PubChem as CID 9941444, molecular formula C58H66N10O9, molecular weight 1047.2 g/mol.",
+        source: "PubChem CID 9941444. Registry lookup.",
+        date: "2026-11-24",
+        url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941444",
+      },
+    ],
+  },
   stub({
     slug: "sermorelin",
     name: "Sermorelin",
