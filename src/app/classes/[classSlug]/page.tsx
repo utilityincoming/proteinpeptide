@@ -1,0 +1,98 @@
+import Link from "next/link";
+import { notFound } from "next/navigation";
+import { ClassTable } from "@/components/ClassTable";
+import { classPath, classRow, hubs } from "@/lib/class-hubs";
+import { indexableComparisonPairs } from "@/lib/compare-pairs";
+import { absoluteUrl } from "@/lib/site";
+
+type Props = { params: Promise<{ classSlug: string }> };
+export const dynamicParams = false;
+export function generateStaticParams() {
+  return hubs.map((h) => ({ classSlug: h.slug }));
+}
+async function load({ params }: Props) {
+  const { classSlug } = await params;
+  return hubs.find((h) => h.slug === classSlug) ?? notFound();
+}
+export async function generateMetadata(props: Props) {
+  const h = await load(props);
+  return {
+    title: h.meta.label,
+    description: h.overview,
+    alternates: { canonical: classPath(h.meta.id) },
+  };
+}
+export default async function ClassPage(props: Props) {
+  const h = await load(props);
+  const url = absoluteUrl(classPath(h.meta.id));
+  const rows = h.compounds.map(classRow);
+  const pairs = indexableComparisonPairs().filter(
+    (p) => p.first.molecularClass === h.meta.id,
+  );
+  const graph = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        "@id": url,
+        url,
+        name: h.meta.label,
+        description: h.overview,
+        breadcrumb: { "@id": url + "#breadcrumb" },
+        hasPart: rows
+          .filter((r) => r.verified)
+          .map((r) => ({ "@id": absoluteUrl("/compounds/" + r.slug) })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": url + "#breadcrumb",
+        itemListElement: [
+          ["Home", absoluteUrl("/")],
+          ["Molecular classes", absoluteUrl("/classes")],
+          [h.meta.label, url],
+        ].map(([name, item], i) => ({
+          "@type": "ListItem",
+          position: i + 1,
+          name,
+          item,
+        })),
+      },
+    ],
+  };
+  return (
+    <article className="mx-auto max-w-5xl px-5 py-12">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
+        }}
+      />
+      <Link href="/classes" className="text-sm text-nitrogen underline">
+        Molecular classes
+      </Link>
+      <h1 className="mt-3 font-serif text-4xl">{h.meta.label}</h1>
+      <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
+        {h.overview}
+      </p>
+      <ClassTable rows={rows} />
+      {pairs.length > 0 && (
+        <section className="mt-10">
+          <h2 className="font-serif text-2xl">Comparisons</h2>
+          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+            {pairs.map((p) => (
+              <li key={p.slugs}>
+                <Link
+                  prefetch={false}
+                  href={`/compare/${p.slugs}`}
+                  className="text-nitrogen underline"
+                >
+                  {p.first.name} vs {p.second.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </article>
+  );
+}

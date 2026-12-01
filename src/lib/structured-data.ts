@@ -6,6 +6,7 @@ import {
 } from "./compound";
 import { compoundDescription } from "./compound-description";
 import { molecularData } from "./molecular-data";
+import { provenance } from "./provenance";
 import { absoluteUrl } from "./site";
 
 const SITE_NAME = "Protein Peptide";
@@ -72,11 +73,8 @@ function compoundNodes(compound: Compound) {
       ? dates.reduce((latest, date) => (date > latest ? date : latest))
       : undefined;
 
-  const citation = verifiedCited.map((claim) => ({
-    "@type": "CreativeWork",
-    name: claim.source,
-    ...(claim.url ? { url: claim.url } : {}),
-  }));
+  const sources = verifiedCited.map(provenance);
+  const citation = [...new Map(sources.map(s => [s.key, s.schema])).values()];
 
   const entityType =
     compound.market === "approved"
@@ -128,7 +126,7 @@ function compoundNodes(compound: Compound) {
       { name: "Catalog", item: absoluteUrl("/#record") },
       {
         name: classLabel,
-        item: absoluteUrl(`/#${compound.part}-${compound.molecularClass}`),
+        item: absoluteUrl(`/classes/${compound.molecularClass.replaceAll("_", "-")}`),
       },
       { name: compound.name, item: pageUrl },
     ].map((entry, index) => ({
@@ -162,6 +160,7 @@ export function compoundJsonLd(compound: Compound, comparison?: Compound) {
         publishingPrinciples: absoluteUrl("/method"),
         lastReviewed: dates.sort().at(-1),
         about: [first.medicalWebPage.about, second.medicalWebPage.about],
+        citation: [...new Map([...(first.medicalWebPage.citation ?? []), ...(second.medicalWebPage.citation ?? [])].map(c => [c.url ?? c.name, c])).values()],
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },
       {

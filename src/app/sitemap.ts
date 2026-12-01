@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next";
 import { hasVerifiedClaims } from "@/lib/compound";
 import { compounds } from "@/lib/catalog";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
+import { classPath, hubs } from "@/lib/class-hubs";
 import { absoluteUrl } from "@/lib/site";
 
 /** Newest source date among a compound's claims, or undefined for a stub. */
@@ -39,5 +40,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.6,
   }));
 
-  return [...staticPages, ...compoundPages, ...comparePages];
+  return [...staticPages, ...["/sources", "/classes", ...hubs.map(h => classPath(h.meta.id))].map(path => ({url: absoluteUrl(path)})), ...compoundPages, ...comparePages];
 }

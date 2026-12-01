@@ -1,0 +1,28 @@
+import Link from "next/link";
+import { classPath, hubs } from "@/lib/class-hubs";
+
+export const metadata = {
+  title: "Molecular classes",
+  alternates: { canonical: "/classes" },
+};
+export default function Classes() {
+  return (
+    <article className="mx-auto max-w-4xl px-5 py-12">
+      <h1 className="font-serif text-4xl">Molecular classes</h1>
+      <ul className="mt-6">
+        {hubs.map(({ meta, compounds }) => (
+          <li className="border-b border-rule py-4" key={meta.id}>
+            <Link
+              href={classPath(meta.id)}
+              className="font-serif text-2xl text-nitrogen underline"
+            >
+              {meta.label}
+            </Link>{" "}
+            · {compounds.length} records
+            <p className="mt-2 text-muted">{meta.description}</p>
+          </li>
+        ))}
+      </ul>
+    </article>
+  );
+}

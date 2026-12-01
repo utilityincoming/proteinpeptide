@@ -3,9 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { MARKET_META } from "@/lib/compound";
-import { emptyFilters, searchCatalog } from "@/lib/catalog-search";
-import { useCatalogSearch } from "./useCatalogSearch";
+import { useQuickJump } from "./useCatalogSearch";
 
 export function CatalogPalette() {
   const dialog = useRef<HTMLDialogElement>(null);
@@ -15,17 +13,23 @@ export function CatalogPalette() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
-  const { entries, error, retry } = useCatalogSearch(open);
-  const results = searchCatalog(entries ?? [], { ...emptyFilters, q: query });
+  const { entries, error, retry } = useQuickJump(open);
   const normalized = query.trim().toLowerCase();
-  const rank = (entry: (typeof results)[number]) => entry.names.includes(normalized) ? 0
-    : entry.names.some((name) => name.startsWith(normalized)) ? 1 : 2;
-  const visible = results.sort((a, b) => rank(a) - rank(b)).slice(0, 8);
+  const terms = normalized.split(/\s+/);
+  const results = (entries ?? []).filter(e => {
+    const text = [e.name, e.terms, e.label].join(" ").toLowerCase();
+    return terms.every(term => text.includes(term));
+  });
+  const rank = (e: (typeof results)[number]) => e.name.toLowerCase() === normalized ? 0 : e.name.toLowerCase().startsWith(normalized) ? 1 : 2;
+  const visible = results.sort((a,b) => rank(a)-rank(b)).slice(0,8);
   const fullSearch = query.trim() ? `/?q=${encodeURIComponent(query.trim())}#record` : "/#record";
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
-      if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
+      const shortcut = (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k";
+      const slash = event.key === "/" && !event.altKey && !event.ctrlKey && !event.metaKey &&
+        !(event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"));
+      if (!shortcut && !slash) return;
       event.preventDefault();
       if (!dialog.current || dialog.current.open) return;
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
@@ -41,7 +45,7 @@ export function CatalogPalette() {
     <>
       <button
         type="button"
-        aria-keyshortcuts="Control+K Meta+K"
+        aria-keyshortcuts="Control+K Meta+K /"
         onClick={(event) => {
           opener.current = event.currentTarget;
           dialog.current?.showModal();
@@ -57,10 +61,10 @@ export function CatalogPalette() {
         className="fixed inset-x-4 top-[12vh] m-auto max-h-[75vh] w-[calc(100%-2rem)] max-w-xl rounded-xl border border-rule bg-paper-raised p-4 text-ink shadow-2xl backdrop:bg-black/50 sm:p-5"
       >
         <div className="flex items-center justify-between gap-3">
-          <h2 id="palette-title" className="font-serif text-2xl">Search compounds</h2>
+          <h2 id="palette-title" className="font-serif text-2xl">Search the catalog</h2>
           <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 px-2 font-sans text-sm text-nitrogen">Close</button>
         </div>
-        <label htmlFor="palette-search" className="sr-only">Search names, sequences, and claims</label>
+        <label htmlFor="palette-search" className="sr-only">Search compounds, classes, and comparisons</label>
         <input
           id="palette-search"
           ref={search}
@@ -79,7 +83,7 @@ export function CatalogPalette() {
             if (event.key === "Enter") {
               event.preventDefault();
               dialog.current?.close();
-              router.push(visible[active] ? `/compounds/${visible[active].slug}` : fullSearch);
+              router.push(visible[Math.max(active, 0)]?.href ?? fullSearch);
             }
           }}
           role="combobox"
@@ -87,7 +91,7 @@ export function CatalogPalette() {
           aria-controls="palette-options"
           aria-expanded={visible.length > 0}
           aria-activedescendant={visible[active] ? `palette-option-${active}` : undefined}
-          placeholder="Name, alias, sequence, category, or claim"
+          placeholder="Compound, class, or comparison"
           className="min-h-12 w-full rounded-md border border-muted bg-paper px-3 font-sans"
         />
         <p role="status" className="mt-2 font-sans text-sm text-muted">
@@ -95,15 +99,15 @@ export function CatalogPalette() {
         </p>
         {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
         <ul id="palette-options" role="listbox" aria-label="Compound results" className="mt-2">
-          {visible.map(({ slug, name, market, evidence }, index) => (
+          {visible.map(({ href, name, label }, index) => (
             <li
               id={`palette-option-${index}`}
-              key={slug}
+              key={href}
               role="option"
               aria-selected={active === index}
               className={active === index ? "rounded-md bg-nitrogen-wash" : undefined}
             >
-              <Link tabIndex={-1} prefetch={false} href={`/compounds/${slug}`} onClick={() => dialog.current?.close()} className="flex min-h-11 items-center px-2 hover:text-nitrogen"><span>{name}<span className="block text-xs text-muted">{MARKET_META[market].label} · {evidence}</span></span></Link>
+              <Link tabIndex={-1} prefetch={false} href={href} onClick={() => dialog.current?.close()} className="flex min-h-11 items-center px-2 hover:text-nitrogen"><span>{name}<span className="block text-xs text-muted">{label}</span></span></Link>
             </li>
           ))}
         </ul>

@@ -2,7 +2,6 @@ import Link from "next/link";
 import { INSULIN_CHAINS, LISPRO_CHAINS } from "@/lib/molecular-data";
 import type { Claim } from "@/lib/compound";
 import { ClaimSource } from "./ClaimSource";
-import { TierBadge } from "./TierBadge";
 
 export function InsulinLesson({ humanSource, lisproSource }: { humanSource: Claim; lisproSource: Claim }) {
   const human = INSULIN_CHAINS[1].sequence.slice(24);
@@ -33,9 +32,9 @@ export function InsulinLesson({ humanSource, lisproSource }: { humanSource: Clai
         <summary className="min-h-11 cursor-pointer py-3 font-sans font-semibold text-nitrogen">Reveal the positions and check the sources</summary>
         <p className="text-ink-soft">B28 and B29 are reversed. Human insulin has proline then lysine (P–K). Insulin lispro has lysine then proline (K–P).</p>
         <div className="my-4 space-y-3">
-          <TierBadge tier={humanSource.tier} />
+
           <ClaimSource claim={humanSource} />
-          <TierBadge tier={lisproSource.tier} />
+
           <ClaimSource claim={lisproSource} />
         </div>
       </details>
