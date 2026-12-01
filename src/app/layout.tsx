@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
 import Link from "next/link";
+import { ResearchAnalytics } from "@/components/ResearchAnalytics";
 import { Analytics } from "@vercel/analytics/next";
 import { ComparisonProvider } from "@/components/ComparisonState";
 import { compounds } from "@/lib/catalog";
@@ -89,6 +90,7 @@ export default function RootLayout({
           <SiteFooter />
         </ComparisonProvider>
         <Analytics />
+        <ResearchAnalytics />
       </body>
     </html>
   );

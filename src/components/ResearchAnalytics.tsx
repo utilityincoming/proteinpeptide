@@ -1,0 +1,80 @@
+"use client";
+
+import { track } from "@vercel/analytics";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef } from "react";
+
+type Visit = { organic: boolean; engaged: boolean; landing: string; last: number };
+const key = "proteinpeptide.research-visit.v1";
+const timeout = 30 * 60 * 1000;
+let visit: Visit | undefined;
+
+function pageType(path: string) {
+  if (path.startsWith("/compounds/")) return "compound";
+  if (path.startsWith("/compare/")) return "pair";
+  if (path === "/compare") return "selector";
+  if (path === "/") return "catalog";
+  return ["/basics", "/story", "/method", "/glossary", "/trust"].includes(path) ? path.slice(1) : "other";
+}
+
+function save(current: Visit) {
+  try { sessionStorage.setItem(key, JSON.stringify(current)); } catch { /* Memory lasts for this document. */ }
+}
+
+function session(path: string): Visit {
+  const first = !visit;
+  if (first) {
+    try { visit = JSON.parse(sessionStorage.getItem(key) ?? "null") ?? undefined; } catch {}
+  }
+  const ref = first && document.referrer ? new URL(document.referrer) : undefined;
+  const navigation = performance.getEntriesByType("navigation")[0] as PerformanceNavigationTiming | undefined;
+  const arrival = first && navigation?.type === "navigate" && ref?.origin !== location.origin;
+  if (!visit || Date.now() - visit.last >= timeout || arrival) {
+    const params = new URLSearchParams(location.search);
+    const paid = ["gclid", "msclkid", "gbraid", "wbraid"].some((tag) => params.has(tag));
+    const medium = params.get("utm_medium")?.toLowerCase();
+    const searchHost = /^(?:www\.)?(?:google\.(?:com|ca|co\.uk|com\.au|de|fr|co\.in|co\.jp)|bing\.com|duckduckgo\.com|search\.yahoo\.com|ecosia\.org|search\.brave\.com)$/i;
+    const organic = Boolean(arrival && !paid && (medium ? medium === "organic" : ref && searchHost.test(ref.hostname)));
+    visit = { organic, engaged: false, landing: pageType(path), last: Date.now() };
+    if (organic) track("organic_landing", { landing_page_type: visit.landing });
+  }
+  visit.last = Date.now();
+  save(visit);
+  return visit;
+}
+
+export function ResearchAnalytics() {
+  const path = usePathname();
+  const previous = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    const current = session(path);
+    const pair = document.querySelector<HTMLElement>("[data-research-pair]")?.dataset.researchPair;
+    if (pair && previous.current !== path) {
+      track("comparison_open", { pair, page_type: "pair", organic: current.organic, landing_page_type: current.landing });
+    }
+    previous.current = path;
+
+    function clicked(event: MouseEvent) {
+      if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-primary-source]") : null;
+      if (!link || link.origin === location.origin || !/^https?:$/.test(link.protocol)) return;
+      const active = session(path);
+      const first = !active.engaged;
+      active.engaged = true;
+      save(active);
+      track("primary_source_click", {
+        page_type: pageType(path), landing_page_type: active.landing, organic: active.organic,
+        first_in_session: first, source_domain: link.hostname,
+        ...(pair ? { pair } : {}),
+        compound: link.closest<HTMLElement>("[data-research-compound]")?.dataset.researchCompound ?? null,
+      });
+    }
+    document.addEventListener("click", clicked, true);
+    document.addEventListener("auxclick", clicked, true);
+    return () => {
+      document.removeEventListener("click", clicked, true);
+      document.removeEventListener("auxclick", clicked, true);
+    };
+  }, [path]);
+  return null;
+}

@@ -129,6 +129,7 @@ export default function StoryPage() {
                 <p className="text-[1.02rem] leading-relaxed text-ink">{beat.text}</p>
                 <footer className="mt-2 font-sans text-sm text-muted">
                   <a
+                    data-primary-source=""
                     href={beat.href}
                     className="underline decoration-rule underline-offset-2 hover:decoration-ink"
                   >

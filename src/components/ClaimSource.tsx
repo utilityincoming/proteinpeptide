@@ -8,7 +8,7 @@ export function ClaimSource({ claim }: { claim: Claim }) {
   return (
     <div className="space-y-1 font-sans text-sm leading-relaxed text-muted">
       {claim.locator && <p>{claim.source}</p>}
-      <p>{href ? <a href={href} className="text-nitrogen underline underline-offset-2">{label}</a> : label}</p>
+      <p>{href ? <a data-primary-source={!claim.placeholder && ["clinical", "preclinical", "reference"].includes(claim.tier) ? "" : undefined} href={href} className="text-nitrogen underline underline-offset-2">{label}</a> : label}</p>
       <p className="text-xs">
         {evidenceDate(claim)} · {claim.checkedOn && !claim.placeholder
           ? <>Source passage checked <time dateTime={claim.checkedOn}>{claim.checkedOn}</time></>

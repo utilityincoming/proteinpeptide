@@ -52,7 +52,7 @@ export function ProteinPeptideGuide() {
             <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 font-sans text-sm">
               <a href="https://imb.uq.edu.au/article/2017/11/explainer-peptides-vs-proteins-whats-difference" className="text-nitrogen underline underline-offset-4">Reference · University of Queensland explainer</a> · Source date unavailable
               <a href="https://pdb101.rcsb.org/global-health/diabetes-mellitus/drugs/insulin/insulin" className="text-nitrogen underline underline-offset-4">RCSB PDB insulin reference</a>
-              <a href="https://pubchem.ncbi.nlm.nih.gov/compound/439302" className="text-nitrogen underline underline-offset-4">PubChem oxytocin record</a>
+              <a data-primary-source="" data-research-compound="oxytocin" href="https://pubchem.ncbi.nlm.nih.gov/compound/439302" className="text-nitrogen underline underline-offset-4">PubChem oxytocin record</a>
             </p>
           </article>
 
