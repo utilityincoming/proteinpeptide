@@ -3,7 +3,7 @@ import { Mark } from "@/components/Mark";
 
 const destinations = [
   { href: "/#record", title: "Compound catalog", blurb: "Search proteins and peptides by name or brand." },
-  { href: "/#basics", title: "Protein and peptide basics", blurb: "How amino acid chains form peptides and proteins." },
+  { href: "/basics", title: "Protein and peptide basics", blurb: "How amino acid chains form peptides and proteins." },
   { href: "/glossary", title: "Illustrated glossary", blurb: "Residue, peptide bond, evidence tier, and more." },
   { href: "/method", title: "How we cite claims", blurb: "Evidence tiers, source dates, and catalog labels." },
 ] as const;

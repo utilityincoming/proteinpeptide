@@ -17,6 +17,7 @@ const STATIC_LAST_MODIFIED = "2026-11-24";
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: absoluteUrl("/"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "weekly", priority: 1 },
+    { url: absoluteUrl("/basics"), changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/method"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/trust"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.7 },
     { url: absoluteUrl("/glossary"), lastModified: STATIC_LAST_MODIFIED, changeFrequency: "monthly", priority: 0.6 },

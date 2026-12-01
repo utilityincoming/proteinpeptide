@@ -44,9 +44,9 @@ export default function HomePage() {
               >
                 Browse compounds
               </a>
-              <a href="#basics" className="text-sm font-semibold text-nitrogen underline underline-offset-4">
+              <Link href="/basics" className="text-sm font-semibold text-nitrogen underline underline-offset-4">
                 Learn the basics
-              </a>
+              </Link>
               <p className="basis-full text-sm text-muted">
                 <span className="font-semibold text-ink">{compounds.length}</span>{" "}
                 compounds ·{" "}

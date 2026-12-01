@@ -7,7 +7,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 const storageKey = "proteinpeptide.comparison";
 const limit = 4;
 
-function comparisonHref(selected: string[]) {
+export function comparisonHref(selected: string[]) {
   if (selected.length === 2) return `/compare/${[...selected].sort().join("-vs-")}`;
   return selected.length ? `/compare?compounds=${selected.join(",")}` : "/compare";
 }
@@ -108,12 +108,12 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
     <button
       type="button"
       disabled={!ready || full}
-      aria-label={`${label} · ${name}${full ? ", comparison full" : ""}`}
+      aria-label={`${included ? "Remove from comparison" : label} · ${name}${full ? ", comparison full" : ""}`}
       aria-pressed={included}
       onClick={() => toggle(slug)}
       className="min-h-11 shrink-0 rounded-md px-2 font-sans text-sm font-semibold text-nitrogen hover:bg-nitrogen-wash aria-pressed:bg-nitrogen-wash disabled:text-muted"
     >
-      {label}
+      {included ? "Remove" : label}
     </button>
   );
 }
