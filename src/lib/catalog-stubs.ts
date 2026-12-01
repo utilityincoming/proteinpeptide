@@ -49,18 +49,6 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/118984462",
     },
   },
-  "lanreotide": {
-    overview:
-      "Lanreotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
-    claim: {
-      id: "lanreotide-pubchem",
-      tier: "reference",
-      text: "Recorded in PubChem as CID 6918011, molecular formula C54H69N11O10S2, molecular weight 1096.3 g/mol.",
-      source: "PubChem CID 6918011. Registry lookup.",
-      date: "2026-11-24",
-      url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918011",
-    },
-  },
   "pasireotide": {
     overview:
       "Pasireotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
@@ -856,7 +844,7 @@ export const catalogStubs: Compound[] = [
     market: "approved",
   }),
 
-  stub({
+  {
     slug: "lanreotide",
     name: "Lanreotide",
     aliases: ["Somatuline"],
@@ -864,7 +852,31 @@ export const catalogStubs: Compound[] = [
     molecularClass: "growth_hormone_family",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview: "The Somatuline Depot label describes the peptide structure. PubChem records the molecular formula and molar mass of lanreotide.",
+    claims: [
+      {
+        id: "lanreotide-somatuline-structure",
+        tier: "reference",
+        text: "The Somatuline Depot label describes lanreotide acetate as a cyclic somatostatin analog containing 8 residues.",
+        source: "DailyMed, Somatuline Depot prescribing information, Description. SPL version 16.",
+        date: "2024-10-11",
+        checkedOn: "2026-12-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d&version=16",
+        locator: {
+          label: "SPL version 16 · §11 Description",
+          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d&version=16#S11",
+        },
+      },
+      {
+        id: "lanreotide-pubchem",
+        tier: "reference",
+        text: "Recorded in PubChem as CID 6918011, molecular formula C54H69N11O10S2, molecular weight 1096.3 g/mol.",
+        source: "PubChem CID 6918011. Registry lookup.",
+        date: "2026-11-24",
+        url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918011",
+      },
+    ],
+  },
   stub({
     slug: "pasireotide",
     name: "Pasireotide",
