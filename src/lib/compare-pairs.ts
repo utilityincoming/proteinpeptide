@@ -1,8 +1,8 @@
 import { compounds } from "./catalog";
-import { isStub, type Compound } from "./compound";
+import { hasVerifiedClaims, type Compound } from "./compound";
 
 export function isIndexablePair(a: Compound, b: Compound): boolean {
-  return a.molecularClass === b.molecularClass && !isStub(a) && !isStub(b);
+  return a.molecularClass === b.molecularClass && hasVerifiedClaims(a) && hasVerifiedClaims(b);
 }
 
 export function indexableComparisonPairs(): Array<{

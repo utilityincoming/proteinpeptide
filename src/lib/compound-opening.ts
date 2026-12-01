@@ -75,6 +75,7 @@ const boundaries: Record<string, string> = {
 };
 
 export function compoundOpening(compound: Compound): string {
+  if (!citedClaims(compound).length) return "No verified claims on file.";
   const kind = compound.kind;
   const category = compound.molecularClass === "named" ? "" : CLASS_META[compound.molecularClass].label;
   const identity = identities[compound.slug] ?? (
@@ -85,7 +86,8 @@ export function compoundOpening(compound: Compound): string {
   const claims = citedClaims(compound);
   const sourced = claims.filter((claim) => !claim.placeholder);
   const dominant = groupClaimsByTier(sourced.length ? sourced : claims)[0];
-  const evidence = boundaries[compound.slug] ?? (
+  const boundary = boundaries[compound.slug];
+  const evidence = (boundary?.includes("placeholder") && !claims.some((claim) => claim.placeholder) ? undefined : boundary) ?? (
     !dominant ? "This stub has no cited claims"
       : !sourced.length ? `${dominant.meta.label} identity is a placeholder pending verification`
       : dominant.tier === "reference"

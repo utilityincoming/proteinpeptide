@@ -7,7 +7,7 @@ import { CompareButton } from "./ComparisonState";
 import { CopyCitation } from "@/components/CopyCitation";
 import { KindMark } from "@/components/HomeFigures";
 import { TierBadge } from "@/components/TierBadge";
-import { compoundStatus, relatedCompounds } from "@/lib/catalog";
+import { compoundsInClass, compoundStatus, relatedCompounds } from "@/lib/catalog";
 import {
   CLASS_META,
   EVIDENCE_TIERS,
@@ -24,6 +24,7 @@ import {
 } from "@/lib/compound";
 import { evidenceDate } from "@/lib/evidence-copy";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
+import { isIndexablePair } from "@/lib/compare-pairs";
 import { compoundOpening } from "@/lib/compound-opening";
 import { molecularData } from "@/lib/molecular-data";
 
@@ -146,7 +147,13 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
                     : tiers.map((tier) => TIER_META[tier].label).join(" · ")}
                 </span>
               </Link>
-              <CompareButton slug={entry.slug} name={entry.name} compact />
+              {isIndexablePair(compound, entry) ? (
+                <Link href={`/compare/${[compound.slug, entry.slug].sort().join("-vs-")}`}
+                  aria-label={`Compare ${compound.name} and ${entry.name}`}
+                  className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-nitrogen">
+                  Compare
+                </Link>
+              ) : <CompareButton slug={entry.slug} name={entry.name} compact />}
             </li>
           );
         })}
@@ -210,7 +217,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Amino acid count
+            Residue count
           </dt>
           <dd className="mt-1 font-sans text-sm text-ink">
             {molecular.count !== undefined ? `${molecular.count} residues` : "Not yet recorded"}
@@ -224,13 +231,23 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
         </div>
         <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Regulatory / filing status
+            Regulatory status
           </dt>
           <dd className="mt-1 font-sans text-sm text-ink">
-            {MARKET_META[compound.market].label} ({PART_META[compound.part].label})
+            {MARKET_META[compound.market].label}
           </dd>
         </div>
-        {!insulinIdentity && <div>
+        <div>
+          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Filing category</dt>
+          <dd>{PART_META[compound.part].label}</dd>
+        </div>
+        {isStub(compound) && <div>
+          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Other records in this class</dt>
+          <dd><ul>{compoundsInClass(compound.molecularClass).filter((entry) => entry.slug !== compound.slug).map((entry) => (
+            <li key={entry.slug}><Link href={`/compounds/${entry.slug}`} className="text-nitrogen underline">{entry.name}</Link></li>
+          ))}</ul></dd>
+        </div>}
+        {!isStub(compound) && !insulinIdentity && <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
             Identity sources
           </dt>

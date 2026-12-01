@@ -17,7 +17,7 @@ import {
  * biologics stay labeled placeholders until a specific label is checked.
  * Human growth hormone citations are still placeholders throughout.
  */
-export const compounds: Compound[] = [
+const filedCompounds: Compound[] = [
   {
     slug: "hgh",
     name: "Human growth hormone",
@@ -367,6 +367,14 @@ export const compounds: Compound[] = [
   },
   ...catalogStubs,
 ];
+
+export const compounds = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true"
+  ? filedCompounds
+  : filedCompounds.map((compound) => ({
+      ...compound,
+      claims: compound.claims.filter((claim) => !claim.placeholder && claim.source.trim()),
+      overview: compound.claims.some((claim) => claim.placeholder) ? "" : compound.overview,
+    }));
 
 const bySlug = new Map(compounds.map((compound) => [compound.slug, compound]));
 

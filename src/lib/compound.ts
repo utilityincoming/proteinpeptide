@@ -248,6 +248,10 @@ export function isStub(compound: Compound): boolean {
   return !compound.claims.some((claim) => claim.source.trim().length > 0);
 }
 
+export function hasVerifiedClaims(compound: Compound): boolean {
+  return compound.claims.some((claim) => !claim.placeholder && claim.source.trim().length > 0);
+}
+
 export function citedClaims(compound: Compound): Claim[] {
   return compound.claims.filter((claim) => claim.source.trim().length > 0);
 }

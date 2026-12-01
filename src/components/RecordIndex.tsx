@@ -110,7 +110,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
               aria-controls="catalog-results"
               className="h-4 w-4 shrink-0 accent-nitrogen"
             />
-            <span>Only entries with a named citation, including placeholders</span>
+            <span>{process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true" ? "Only entries with a named citation, including placeholders" : "Only entries with verified citations"}</span>
           </label>
         </div>
         <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
