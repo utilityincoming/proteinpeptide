@@ -20,3 +20,10 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      - name: Check production SEO responses
+        run: |
+          ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3951 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3951/trust -o /dev/null
+          python3 scripts/test_seo.py

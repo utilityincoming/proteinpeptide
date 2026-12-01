@@ -4,7 +4,7 @@ import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { InsulinLesson } from "@/components/InsulinLesson";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound, permanentRedirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getCompound } from "@/lib/catalog";
 import { indexableComparisonPairs, isIndexablePair } from "@/lib/compare-pairs";
 import {
@@ -93,10 +93,6 @@ export default async function ComparePairPage({
   const { slugs } = await params;
   const pair = parsePair(slugs);
   if (!pair) notFound();
-
-  if (pair.slugA > pair.slugB) {
-    permanentRedirect(`/compare/${pair.slugB}-vs-${pair.slugA}`);
-  }
 
   const compoundA = getCompound(pair.slugA);
   const compoundB = getCompound(pair.slugB);
