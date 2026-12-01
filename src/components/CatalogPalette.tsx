@@ -31,15 +31,20 @@ export function CatalogPalette() {
         !(event.target instanceof Element && event.target.closest("input, textarea, select, [contenteditable]"));
       if (!shortcut && !slash) return;
       event.preventDefault();
-      if (!dialog.current || dialog.current.open) return;
+      if (dialog.current?.open) return;
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-      dialog.current.showModal();
-      search.current?.focus();
       setOpen(true);
     }
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
   }, []);
+
+  useEffect(() => {
+    if (open && !dialog.current?.open) {
+      dialog.current?.showModal();
+      search.current?.focus();
+    }
+  }, [open]);
 
   return (
     <>
@@ -48,15 +53,19 @@ export function CatalogPalette() {
         aria-keyshortcuts="Control+K Meta+K /"
         onClick={(event) => {
           opener.current = event.currentTarget;
-          dialog.current?.showModal();
-          search.current?.focus();
           setOpen(true);
         }}
         className="min-h-11 rounded-md px-1.5 font-sans text-sm font-semibold text-ink hover:bg-nitrogen-wash sm:px-2.5 sm:text-base"
       >Search</button>
-      <dialog
+      {open && <dialog
         ref={dialog}
         aria-labelledby="palette-title"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.currentTarget.close();
+          }
+        }}
         onClose={() => { setOpen(false); setActive(-1); opener.current?.focus(); }}
         className="fixed inset-x-4 top-[12vh] m-auto max-h-[75vh] w-[calc(100%-2rem)] max-w-xl rounded-xl border border-rule bg-paper-raised p-4 text-ink shadow-2xl backdrop:bg-black/50 sm:p-5"
       >
@@ -114,7 +123,7 @@ export function CatalogPalette() {
         <Link href={fullSearch} onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
           Open catalog filters
         </Link>
-      </dialog>
+      </dialog>}
     </>
   );
 }
