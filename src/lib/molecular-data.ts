@@ -75,6 +75,7 @@ export function molecularData(compound: Compound) {
     formulaSource: formula ? sourceDetails(registry) : undefined,
     weightSource: mass ? sourceDetails(registry) : undefined,
     sequenceSource: sourceDetails(sequenceSource),
+    countBasis: chains.length ? "Counted from sequence" : "Reported in reference",
     countSource: sourceDetails(countSource),
   };
 }

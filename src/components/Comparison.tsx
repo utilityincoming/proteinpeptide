@@ -8,7 +8,7 @@ import { ClaimSource } from "./ClaimSource";
 import { TierBadge } from "./TierBadge";
 import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
-import { evidenceDate, type EvidenceSource } from "@/lib/evidence-copy";
+import { SourceNote } from "./SourceNote";
 import { alignSequences } from "@/lib/sequence-alignment";
 
 export type ComparisonRecord = {
@@ -23,15 +23,6 @@ export type ComparisonRecord = {
 };
 
 const heading = "font-serif text-lg text-ink";
-
-function SourceNote({ source }: { source: EvidenceSource }) {
-  return (
-    <span className="block break-words font-sans text-xs text-muted">
-      Reference · {source.url ? <a href={source.url} className="underline">{source.source}</a> : source.source}
-      {" · "}{evidenceDate(source)}
-    </span>
-  );
-}
 
 export function Comparison({ records }: { records: ComparisonRecord[] }) {
   const { selected, ready, toggle } = useComparison();
@@ -114,7 +105,7 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
                     <dt>Category</dt><dd>{category}</dd>
                     <dt>Formula</dt><dd>{molecular.formula ?? "No cited formula"}{molecular.formulaSource && <SourceNote source={molecular.formulaSource} />}</dd>
                     <dt>Molar mass</dt><dd>{molecular.weight === undefined ? "No cited mass" : `${molecular.weight} g/mol`}{molecular.weightSource && <SourceNote source={molecular.weightSource} />}</dd>
-                    <dt>Residues</dt><dd>{molecular.count ?? "No cited count"}{molecular.countSource && <SourceNote source={molecular.countSource} />}</dd>
+                    <dt>Residues</dt><dd>{molecular.count ?? "No cited count"}{molecular.countSource && <SourceNote source={molecular.countSource} label={molecular.countBasis} />}</dd>
                   </dl>
                 </div>
                 <div>

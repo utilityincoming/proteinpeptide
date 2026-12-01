@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import type { Metadata } from "next";
 import { Comparison, type ComparisonRecord } from "@/components/Comparison";
 import { compounds, relatedCompounds } from "@/lib/catalog";
@@ -12,6 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function ComparePage() {
+  const pairs = indexableComparisonPairs();
   const records = compounds.map((compound): ComparisonRecord => ({
     slug: compound.slug,
     name: compound.name,
@@ -29,6 +32,30 @@ export default function ComparePage() {
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <h1 className="font-serif text-4xl text-ink">Compare compounds</h1>
       <Comparison records={records} />
+      <section className="mt-10 max-w-4xl border-t border-rule pt-6" aria-labelledby="browse-pairs">
+        <h2 id="browse-pairs" className="mb-4 font-serif text-3xl text-ink">Browse comparisons by molecular class</h2>
+        {Object.values(CLASS_META).map((group) => {
+          const entries = pairs.filter(({ first }) => first.molecularClass === group.id);
+          if (!entries.length) return null;
+          return (
+            <details key={group.id} className="border-b border-rule">
+              <summary className="cursor-pointer py-3 font-serif text-xl text-ink">
+                {group.label} <span className="ml-2 font-sans text-sm text-muted">{entries.length} {entries.length === 1 ? "pair" : "pairs"}</span>
+              </summary>
+              <p className="mb-2 text-sm text-muted">{group.description}</p>
+              <ul className="grid pb-4 sm:grid-cols-2 sm:gap-x-6">
+                {entries.map(({ first, second, slugs }) => (
+                  <li key={slugs}>
+                    <Link href={`/compare/${slugs}`} prefetch={false} className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
+                      {first.name} vs {second.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </details>
+          );
+        })}
+      </section>
     </div>
   );
 }
