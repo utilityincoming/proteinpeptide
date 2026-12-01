@@ -111,13 +111,14 @@ test("octreotide is a peptide in the growth hormone family", () => {
   assert.equal(isStub(octreotide), false);
 });
 
-test("HGH is a monograph limited to reference and clinical", () => {
-  const hgh = getCompound("hgh");
-  assert.ok(hgh);
-  assert.equal(isStub(hgh), false);
-  assert.deepEqual(tiersPresent(hgh), ["reference", "clinical"]);
-  assert.ok(hgh.claims.every((claim) => claim.placeholder === true));
-  assert.ok(hgh.claims.every((claim) => claim.source.includes("Placeholder")));
+test("HGH and Long R3 counts resolve to the verified structural references", () => {
+  for (const [slug, count] of [["hgh", 191], ["igf-1-lr3", 83]] as const) {
+    const record = getCompound(slug)!;
+    assert.deepEqual(tiersPresent(record), ["reference"]);
+    assert.equal(record.claims[0].placeholder, undefined);
+    assert.equal(molecularData(record).count, count);
+    assert.equal(molecularData(record).countSource?.url, record.claims[0].locator?.url);
+  }
 });
 
 test("checked product labels stay on the product they quote", () => {
@@ -193,15 +194,11 @@ test("research-use-only peptides are reference monographs with a registry identi
   const bpc = getCompound("bpc-157");
   assert.match(bpc?.claims[0].text ?? "", /sequence recorded there is Gly-Glu-Pro/);
 
-  // The two engineered IGF-1 analogs resolve to no single registry entry, so
-  // they are honest placeholders rather than fabricated registry hits.
-  for (const slug of ["igf-1-lr3", "igf-1-des"]) {
-    const analog = getCompound(slug);
-    assert.ok(analog);
-    assert.equal(isStub(analog), false);
-    assert.equal(analog.claims[0].placeholder, true);
-    assert.match(analog.claims[0].source, /Placeholder/);
-  }
+  const des = getCompound("igf-1-des")!;
+  assert.deepEqual(tiersPresent(des), ["preclinical"]);
+  assert.equal(des.claims[0].placeholder, undefined);
+  assert.match(des.claims[0].text, /bovine colostrum/);
+  assert.equal(des.claims[0].url, "https://pubmed.ncbi.nlm.nih.gov/3390164/");
 });
 
 test("claims group by tier and sort by source date inside the tier", () => {
@@ -270,7 +267,7 @@ test("display copy keeps registry and placeholder dates distinct", () => {
   const hgh = getCompound("hgh")!;
   const semaglutide = getCompound("semaglutide")!;
   assert.match(compoundDescription(insulin), /Reference · Registry lookup 2026-11-20/);
-  assert.match(compoundDescription(hgh), /Placeholder citations only.*Source dates unverified/);
+  assert.match(compoundDescription(hgh), /Reference · Source date 2026-11-04/);
   assert.match(compoundDescription(getCompound("ll-37")!), /Research use only/);
   const trial = semaglutide.claims.find(({ id }) => id === "semaglutide-step1")!;
   assert.match(trial.summary ?? "", /STEP 1 reported.*−14.9%/);

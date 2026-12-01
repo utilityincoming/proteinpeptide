@@ -479,29 +479,29 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     },
   },
   "igf-1-lr3": {
-    overview:
-      "IGF-1 LR3 (Long R3 IGF-1) · Research-use-only entry. Identity pending verification. A verified source and source date are absent.",
+    overview: "RCSB PDB records the solution structure of Long-[Arg3]IGF-I.",
     claim: {
       id: "igf-1-lr3-identity",
       tier: "reference",
-      text: "IGF-1 LR3 (Long R3 IGF-1) is an engineered analog of IGF-1: the human IGF-1 sequence carrying an arginine in place of the glutamate at position 3, with a 13-residue N-terminal extension.",
-      source:
-        "Placeholder citation — confirm this engineered IGF-1 analog’s sequence against a primary source. It does not resolve to a single PubChem or UniProt registry entry.",
-      date: "2026-11-23",
-      placeholder: true,
+      text: "The Long-[Arg3]IGF-I polymer deposited in PDB entry 3LRI contains 83 residues.",
+      source: "RCSB PDB 3LRI. Solution structure and backbone dynamics of long-[Arg(3)]insulin-like growth factor-I. Initial release.",
+      date: "2000-05-23",
+      checkedOn: "2026-11-30",
+      url: "https://www.rcsb.org/structure/3LRI",
+      locator: { label: "Polymer entity 1 · deposited length", url: "https://data.rcsb.org/rest/v1/core/polymer_entity/3LRI/1" },
     },
   },
   "igf-1-des": {
-    overview:
-      "IGF-1 DES · Research-use-only entry. Proposed identity is IGF-1 lacking the first three mature-chain residues. A verified source and source date are absent.",
+    overview: "The biochemical record identifies the N-terminal truncation in an IGF-I variant isolated from bovine colostrum.",
     claim: {
       id: "igf-1-des-identity",
-      tier: "reference",
-      text: "IGF-1 DES (DES(1–3)IGF-1) is an engineered analog of IGF-1 lacking the first three N-terminal residues of the mature protein.",
-      source:
-        "Placeholder citation — confirm this engineered IGF-1 analog’s sequence against a primary source. It does not resolve to a single PubChem or UniProt registry entry.",
-      date: "2026-11-23",
-      placeholder: true,
+      tier: "preclinical",
+      text: "Sequencing of an IGF-I variant isolated from bovine colostrum identified the absence of the N-terminal tripeptide Gly-Pro-Glu.",
+      source: "Francis et al. Insulin-like growth factors 1 and 2 in bovine colostrum. Biochemical Journal. PMID 3390164. DOI 10.1042/bj2510095.",
+      date: "1988-04-01",
+      checkedOn: "2026-11-30",
+      url: "https://pubmed.ncbi.nlm.nih.gov/3390164/",
+      locator: { label: "Abstract · sequence analysis, finding 3", url: "https://pubmed.ncbi.nlm.nih.gov/3390164/#abstract" },
     },
   },
   "kisspeptin-10": {
