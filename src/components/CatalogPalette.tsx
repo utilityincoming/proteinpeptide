@@ -60,6 +60,12 @@ export function CatalogPalette() {
       {open && <dialog
         ref={dialog}
         aria-labelledby="palette-title"
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.preventDefault();
+            event.currentTarget.close();
+          }
+        }}
         onClose={() => { setOpen(false); setActive(-1); opener.current?.focus(); }}
         className="fixed inset-x-4 top-[12vh] m-auto max-h-[75vh] w-[calc(100%-2rem)] max-w-xl rounded-xl border border-rule bg-paper-raised p-4 text-ink shadow-2xl backdrop:bg-black/50 sm:p-5"
       >
