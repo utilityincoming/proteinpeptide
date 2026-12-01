@@ -6,6 +6,7 @@ const groups = [
     label: "Explore",
     links: [
       { href: "/#record", label: "Compound catalog" },
+      { href: "/classes", label: "Molecular classes" },
       { href: "/basics", label: "Protein and peptide basics" },
       { href: "/story", label: "History of peptide research" },
       { href: "/glossary", label: "Illustrated glossary" },
@@ -16,6 +17,7 @@ const groups = [
     links: [
       { href: "/method", label: "How we cite claims" },
       { href: "/method#evidence-tiers", label: "Evidence tiers" },
+      { href: "/sources", label: "Citation sources" },
       { href: "/trust", label: "Editorial standards" },
     ],
   },

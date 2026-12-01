@@ -25,6 +25,7 @@ import {
 import { evidenceDate } from "@/lib/evidence-copy";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { isIndexablePair } from "@/lib/compare-pairs";
+import { classPath } from "@/lib/class-hubs";
 import { compoundOpening } from "@/lib/compound-opening";
 import { molecularData } from "@/lib/molecular-data";
 
@@ -81,7 +82,7 @@ function Breadcrumbs({ compound }: { compound: Compound }) {
     { label: PART_META[compound.part].label, href: `/#${compound.part}` },
     {
       label: CLASS_META[compound.molecularClass].label,
-      href: `/#${compound.part}-${compound.molecularClass}`,
+      href: classPath(compound.molecularClass),
     },
   ];
 
@@ -209,7 +210,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           <p>{insulinIdentity.form} · <a data-primary-source="" href={insulinIdentity.url} className="text-nitrogen underline">{insulinIdentity.identifier}</a>.</p>
           <p>{insulinIdentity.numbering}</p>
           <p>{insulinIdentity.terms}</p>
-          <TierBadge tier={identityClaim.tier} />
+
           <ClaimSource claim={identityClaim} />
           <p><InsulinLessonLink /></p>
         </div>
@@ -227,7 +228,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
             Molecular class
           </dt>
-          <dd className="mt-1 font-sans text-sm text-ink">{classLabel}</dd>
+          <dd className="mt-1 font-sans text-sm text-ink"><Link href={classPath(compound.molecularClass)} className="text-nitrogen underline">{classLabel}</Link></dd>
         </div>
         <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
@@ -280,7 +281,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       <CompoundJsonLd compound={compound} />
       <Breadcrumbs compound={compound} />
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-        {SUBSTANCE_KIND_LABEL[compound.kind]} · {classLabel} ·{" "}
+        {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link href={classPath(compound.molecularClass)} className="underline">{classLabel}</Link> ·{" "}
         {MARKET_META[compound.market].label}
       </p>
       <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
@@ -346,14 +347,11 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                         tabIndex={-1}
                         className="grid scroll-mt-24 gap-2 rounded-lg target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
                       >
-                        <div className="flex flex-wrap items-center gap-2">
-                          <TierBadge tier={claim.tier} />
-                          {claim.placeholder && (
+                        {claim.placeholder && (
                             <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
                               Placeholder citation
                             </span>
                           )}
-                        </div>
                         <p id={`claim-text-${claim.id}`} className="text-[1.05rem] leading-relaxed text-ink">
                           {claim.summary ?? claim.text}
                         </p>

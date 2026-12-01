@@ -5,7 +5,6 @@ import { useState } from "react";
 import { comparisonHref, useComparison } from "./ComparisonState";
 import { InsulinLesson } from "./InsulinLesson";
 import { ClaimSource } from "./ClaimSource";
-import { TierBadge } from "./TierBadge";
 import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
 import { SourceNote } from "./SourceNote";
@@ -129,7 +128,7 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
                   {claims.length ? <ul className="mt-2 space-y-3">
                     {claims.map((claim) => (
                       <li key={claim.id} className="space-y-1 border-t border-rule pt-2 text-sm">
-                        <TierBadge tier={claim.tier} />
+
                         {claim.placeholder && <p className="font-sans text-stub">Placeholder citation</p>}
                         <p>{claim.text}</p>
                         <ClaimSource claim={claim} />
