@@ -50,3 +50,9 @@ The mark is a protein square joined to a two-residue peptide chain, using the re
 ## Stack
 
 Next.js 16 (App Router, Turbopack), React 19, TypeScript, Tailwind CSS 4, and `@vercel/analytics`. Static/SSG deployment on Vercel with no database and no authentication.
+
+### Research engagement
+
+In Vercel Web Analytics custom events, use the same date range and production environment for both counts. Divide the number of `primary_source_click` events filtered to `organic=true` and `first_in_session=true` by the number of `organic_landing` events and multiply by 100. This measures the percentage of measured organic landing sessions that opened a source. Drop the first-click filter to measure total clicks per 100 sessions. Segment both counts by `landing_page_type`. Click properties also identify the current page type, filed compound or pair when available, and source hostname. `comparison_open` counts visits to rendered pair pages, including direct arrivals.
+
+A session is tab-scoped, with a 30-minute gap between measured interactions starting a new session. Organic attribution uses recognized search referrers or an explicit organic campaign medium on entry, excluding common paid-click identifiers. Hidden referrers and blocked analytics can reduce coverage. Citation clicks include filed registry, label and study references and marked original editorial sources. The custom event properties omit search terms, full outbound URLs, and visitor identifiers. Custom events require a Vercel Web Analytics plan that supports them.

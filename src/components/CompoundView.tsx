@@ -206,7 +206,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
       </h2>
       {insulinIdentity && identityClaim && (
         <div className="mt-3 space-y-2 text-sm text-ink-soft">
-          <p>{insulinIdentity.form} · <a href={insulinIdentity.url} className="text-nitrogen underline">{insulinIdentity.identifier}</a>.</p>
+          <p>{insulinIdentity.form} · <a data-primary-source="" href={insulinIdentity.url} className="text-nitrogen underline">{insulinIdentity.identifier}</a>.</p>
           <p>{insulinIdentity.numbering}</p>
           <p>{insulinIdentity.terms}</p>
           <TierBadge tier={identityClaim.tier} />
@@ -276,7 +276,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const opening = compoundOpening(compound);
 
   return (
-    <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+    <article data-research-compound={compound.slug} className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <CompoundJsonLd compound={compound} />
       <Breadcrumbs compound={compound} />
       <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">

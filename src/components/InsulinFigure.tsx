@@ -26,7 +26,7 @@ export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
             </div>
           ))}
           <p className="font-sans text-sm text-muted">Two disulfide bonds link the chains.</p>
-          <p className="font-sans text-sm text-muted">Reference sequence · <a href="https://rest.uniprot.org/uniprotkb/P01308.tsv?fields=accession,sequence,ft_peptide" className="text-nitrogen underline">UniProtKB P01308</a> · Registry lookup 2026-11-20.</p>
+          <p className="font-sans text-sm text-muted">Reference sequence · <a data-primary-source="" data-research-compound="insulin" href="https://rest.uniprot.org/uniprotkb/P01308.tsv?fields=accession,sequence,ft_peptide" className="text-nitrogen underline">UniProtKB P01308</a> · Registry lookup 2026-11-20.</p>
         </div>
         <div className="rounded-lg bg-paper-raised p-3">
           <p className="font-sans text-base font-semibold text-ink">Crystal structure</p>
@@ -43,7 +43,7 @@ export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
       </div>
       <p className="border-t border-rule px-5 py-3 font-sans text-sm leading-relaxed text-ink-soft sm:px-6">
         Reference structure from X-ray diffraction data. The 3I40 specimen records alanine at B30, where the mature human reference sequence has threonine.{" "}
-        <a href={insulinSequenceSource.url} className="text-nitrogen underline underline-offset-4">{insulinSequenceSource.source}</a> · {evidenceDate(insulinSequenceSource)}.
+        <a data-primary-source="" data-research-compound="insulin" href={insulinSequenceSource.url} className="text-nitrogen underline underline-offset-4">{insulinSequenceSource.source}</a> · {evidenceDate(insulinSequenceSource)}.
         {" "}
         {inRecord ? (
           <Link href="/basics" className="text-nitrogen underline underline-offset-4">Compare insulin and oxytocin</Link>

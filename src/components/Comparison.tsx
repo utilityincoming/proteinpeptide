@@ -91,7 +91,7 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
           const { slug, name, market, status, category, molecular, claims, related } = record;
           const aligned = alignment[comparable.indexOf(record)];
           return (
-            <article key={slug} className="comparison-card min-w-0 rounded-xl border border-rule bg-paper-raised">
+            <article data-research-compound={slug} key={slug} className="comparison-card min-w-0 rounded-xl border border-rule bg-paper-raised">
               <header className="comparison-heading sticky z-10 flex flex-wrap items-center justify-between gap-x-2 rounded-t-xl border-b border-rule bg-paper-raised px-4 py-2 lg:static">
                 <h2 className="font-serif text-xl"><Link href={`/compounds/${slug}`} className="hover:text-nitrogen">{name}</Link></h2>
                 <button type="button" aria-label={`Remove ${name} from comparison`} onClick={() => toggle(slug)} className="min-h-11 text-sm text-nitrogen underline">Remove</button>
