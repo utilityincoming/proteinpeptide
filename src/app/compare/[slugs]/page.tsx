@@ -1,3 +1,4 @@
+import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
 import { ComparisonOpen } from "@/components/ResearchAnalytics";
 import { SourceNote } from "@/components/SourceNote";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
@@ -161,6 +162,7 @@ export default async function ComparePairPage({
         {compoundA.name} vs {compoundB.name}
       </h1>
       <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
+      <ComparisonVisualDiff first={compoundA} second={compoundB} />
       <nav aria-label="Breadcrumb" className="mb-3">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
           <li>

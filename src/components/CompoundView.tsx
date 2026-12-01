@@ -1,3 +1,4 @@
+import { CompoundSequenceDiagram } from "@/components/StructuralDiagrams";
 import { InsulinLessonLink } from "./InsulinLesson";
 import { insulinIdentities } from "@/lib/insulin-identities";
 import { ClaimSource } from "./ClaimSource";
@@ -309,6 +310,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
       {!stub && (
         <>
+          <CompoundSequenceDiagram compound={compound} />
           {illustration && (
             <>
               <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">

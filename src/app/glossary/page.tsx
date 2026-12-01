@@ -1,3 +1,4 @@
+import { GlossaryDiagrams } from "@/components/EditorialDiagrams";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PeptideBackbone } from "@/components/HomeFigures";
@@ -51,6 +52,7 @@ export default function GlossaryPage() {
           </dl>
           <PeptideBackbone />
         </div>
+        <GlossaryDiagrams />
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm">
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK26830/" className={linkStyle}>Molecular Biology of the Cell on protein structure</a>
           <a href="https://pdb101.rcsb.org/global-health/diabetes-mellitus/drugs/insulin/insulin" className={linkStyle}>RCSB PDB on human insulin</a>

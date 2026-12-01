@@ -37,6 +37,18 @@ const aminoAcids: Record<string, string> = {
   Thr: "T", Trp: "W", Tyr: "Y", Val: "V",
 };
 
+// Preserve stereochemistry and nonstandard monomers as single residue tokens.
+function parseNotation(notation?: string) {
+  if (!notation) return;
+  const backbone = notation.replace(/^(?:H|Ac)-/, "").replace(/-(?:OH|NH2)$/, "");
+  const linear = backbone.replace(/Cyclo\[([^\[\]]+)\]/, "$1");
+  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|β-Nal|[A-Z][a-z]{2}/g);
+  if (!parts || parts.join("-") !== linear) return;
+  const modified = ["Aib", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe"];
+  if (!parts.every(part => Object.hasOwn(aminoAcids, part) || modified.includes(part))) return;
+  return parts.map(part => aminoAcids[part] ?? part);
+}
+
 function sourceDetails(source?: EvidenceSource & { locator?: { url: string } }): EvidenceSource | undefined {
   if (!source) return undefined;
   const { tier, source: name, date, url, placeholder } = source;
@@ -64,18 +76,19 @@ export function molecularData(compound: Compound) {
     : compound.slug === "oxytocin" ? oxytocinSequenceSource
     : notation ? registry : undefined;
   const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein)| residues\.)/;
-  const countSource = chains.length
+  const tokens = parseNotation(notation);
+  const countSource = chains.length || tokens?.length
     ? sequenceSource
     : claims.find((claim) => countPattern.test(claim.text));
   const explicitCount = countSource && "text" in countSource ? countSource.text.match(countPattern)?.[1] : undefined;
   const count = chains.length ? chains.reduce((sum, chain) => sum + chain.sequence.length, 0)
-    : explicitCount ? Number(explicitCount) : undefined;
+    : tokens?.length ?? (explicitCount ? Number(explicitCount) : undefined);
   return {
-    formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count,
+    formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count, tokens,
     formulaSource: formula ? sourceDetails(registry) : undefined,
     weightSource: mass ? sourceDetails(registry) : undefined,
     sequenceSource: sourceDetails(sequenceSource),
-    countBasis: chains.length ? "Counted from sequence" : "Reported in reference",
+    countBasis: chains.length || tokens?.length ? "Counted from sequence" : "Reported in reference",
     countSource: sourceDetails(countSource),
   };
 }

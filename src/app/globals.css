@@ -140,3 +140,9 @@ body {
 @media (scripting: none) {
   .noscript-hide { display: none; }
 }
+
+/* Native control keeps the full sequence visible before hydration. */
+div:has(> label > .sequence-zoom:checked) > div > .sequence-viewport > svg {
+  width: 600px;
+  max-width: none;
+}

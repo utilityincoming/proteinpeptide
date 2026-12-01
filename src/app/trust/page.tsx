@@ -1,3 +1,4 @@
+import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -49,6 +50,7 @@ export default function TrustPage() {
         These standards explain how the catalog labels cited evidence, placeholders, and records without cited claims.
       </p>
 
+      <EvidenceTierSpectrum />
       <ol className="mt-10 space-y-8">
         {principles.map((principle) => (
           <li key={principle.id} id={principle.id} className="scroll-mt-24 border-t border-rule pt-6">

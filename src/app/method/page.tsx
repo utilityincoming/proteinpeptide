@@ -1,3 +1,4 @@
+import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import type { Metadata } from "next";
 import { EVIDENCE_TIERS, MARKET_META, TIER_META } from "@/lib/compound";
 
@@ -42,6 +43,7 @@ export default function MethodPage() {
         </p>
       </section>
 
+      <EvidenceTierSpectrum />
       <section id="evidence-tiers" aria-labelledby="evidence-tiers-title" className="mt-10 scroll-mt-24">
         <h2 id="evidence-tiers-title" className="font-serif text-2xl text-ink">Evidence tiers</h2>
         <p className="mt-2 font-sans text-sm text-muted">Listed in the order used on compound records.</p>
