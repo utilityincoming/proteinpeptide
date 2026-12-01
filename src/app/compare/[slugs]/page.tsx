@@ -1,3 +1,4 @@
+import { SourceNote } from "@/components/SourceNote";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { InsulinLesson } from "@/components/InsulinLesson";
 import type { Metadata } from "next";
@@ -25,6 +26,17 @@ function parsePair(slugs: string): { slugA: string; slugB: string } | null {
   const [slugA, slugB] = parts;
   if (!slugA || !slugB || slugA === slugB) return null;
   return { slugA, slugB };
+}
+
+function measurement(data: ReturnType<typeof molecularData>, field: "count" | "weight") {
+  const value = data[field];
+  if (value === undefined) return "Not recorded";
+  const count = field === "count";
+  const source = count ? data.countSource : data.weightSource;
+  return <>
+    {value} {count ? "residues" : "g/mol"}
+    {source && <SourceNote source={source} label={count ? data.countBasis : "Reported in reference"} />}
+  </>;
 }
 
 function primaryTarget(compound: Compound) {
@@ -114,13 +126,13 @@ export default async function ComparePairPage({
   const rows = [
     {
       label: "Residue count",
-      a: molA.count !== undefined ? `${molA.count} residues` : "Not recorded",
-      b: molB.count !== undefined ? `${molB.count} residues` : "Not recorded",
+      a: measurement(molA, "count"),
+      b: measurement(molB, "count"),
     },
     {
       label: "Molar mass",
-      a: molA.weight === undefined ? "Not recorded" : `${molA.weight} g/mol`,
-      b: molB.weight === undefined ? "Not recorded" : `${molB.weight} g/mol`,
+      a: measurement(molA, "weight"),
+      b: measurement(molB, "weight"),
     },
     {
       label: "Molecular class",
