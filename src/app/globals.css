@@ -136,3 +136,7 @@ body {
     padding: 0.5rem 1rem;
   }
 }
+
+@media (scripting: none) {
+  .noscript-hide { display: none; }
+}
