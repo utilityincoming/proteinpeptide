@@ -22,6 +22,9 @@ function save(current: Visit) {
 }
 
 function session(path: string): Visit {
+  // Next's Analytics component can suspend during hydration. Use the SDK's
+  // command queue until its script installs the live dispatcher.
+  window.va ??= (...command) => { (window.vaq ??= []).push(command); };
   const first = !visit;
   if (first) {
     try { visit = JSON.parse(sessionStorage.getItem(key) ?? "null") ?? undefined; } catch {}
@@ -45,19 +48,14 @@ function session(path: string): Visit {
 
 export function ResearchAnalytics() {
   const path = usePathname();
-  const previous = useRef<string | undefined>(undefined);
   useEffect(() => {
-    const current = session(path);
-    const pair = document.querySelector<HTMLElement>("[data-research-pair]")?.dataset.researchPair;
-    if (pair && previous.current !== path) {
-      track("comparison_open", { pair, page_type: "pair", organic: current.organic, landing_page_type: current.landing });
-    }
-    previous.current = path;
+    session(path);
 
     function clicked(event: MouseEvent) {
       if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
       const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-primary-source]") : null;
       if (!link || link.origin === location.origin || !/^https?:$/.test(link.protocol)) return;
+      const pair = link.closest<HTMLElement>("[data-research-pair]")?.dataset.researchPair;
       const active = session(path);
       const first = !active.engaged;
       active.engaged = true;
@@ -76,5 +74,16 @@ export function ResearchAnalytics() {
       document.removeEventListener("auxclick", clicked, true);
     };
   }, [path]);
+  return null;
+}
+
+export function ComparisonOpen({ pair }: { pair: string }) {
+  const previous = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (previous.current === pair) return;
+    const current = session(window.location.pathname);
+    track("comparison_open", { pair, page_type: "pair", organic: current.organic, landing_page_type: current.landing });
+    previous.current = pair;
+  }, [pair]);
   return null;
 }
