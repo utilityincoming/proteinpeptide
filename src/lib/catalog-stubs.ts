@@ -61,18 +61,6 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132413",
     },
   },
-  "exenatide": {
-    overview:
-      "Exenatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
-    claim: {
-      id: "exenatide-pubchem",
-      tier: "reference",
-      text: "Recorded in PubChem as CID 45588096, molecular formula C184H282N50O60S, molecular weight 4187 g/mol.",
-      source: "PubChem CID 45588096. Registry lookup.",
-      date: "2026-11-24",
-      url: "https://pubchem.ncbi.nlm.nih.gov/compound/45588096",
-    },
-  },
   "lixisenatide": {
     overview:
       "Lixisenatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
@@ -962,7 +950,7 @@ export const catalogStubs: Compound[] = [
       },
     ],
   },
-  stub({
+  {
     slug: "exenatide",
     name: "Exenatide",
     aliases: ["Byetta", "Bydureon"],
@@ -970,7 +958,31 @@ export const catalogStubs: Compound[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-  }),
+    overview: "The Byetta label describes the structure of exenatide. PubChem records its formula and molar mass.",
+    claims: [
+      {
+        id: "exenatide-byetta-structure",
+        tier: "reference",
+        text: "The Byetta label describes exenatide as a peptide amide containing 39 residues.",
+        source: "DailyMed, Byetta prescribing information, Description. SPL version 26.",
+        date: "2025-09-02",
+        checkedOn: "2026-12-01",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f&version=26",
+        locator: {
+          label: "SPL version 26 · §11 Description",
+          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=53d03c03-ebf7-418d-88a8-533eabd2ee4f&version=26#section-10",
+        },
+      },
+      {
+        id: "exenatide-pubchem",
+        tier: "reference",
+        text: "Recorded in PubChem as CID 45588096, molecular formula C184H282N50O60S, molecular weight 4187 g/mol.",
+        source: "PubChem CID 45588096. Registry lookup.",
+        date: "2026-11-24",
+        url: "https://pubchem.ncbi.nlm.nih.gov/compound/45588096",
+      },
+    ],
+  },
   stub({
     slug: "lixisenatide",
     name: "Lixisenatide",
