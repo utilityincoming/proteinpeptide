@@ -4,6 +4,7 @@ import Link from "next/link";
 import { EvidenceDateFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
 import { ProteinPeptideGuide } from "@/components/ProteinPeptideGuide";
 import { RecordIndex } from "@/components/RecordIndex";
+import { classPath } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
 import { EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
@@ -15,6 +16,7 @@ const catalogParts = catalogByPart().map(({ meta, classes }) => ({
   meta,
   classes: classes.map((section) => ({
     meta: section.meta,
+    href: classPath(section.meta.id),
     compounds: section.compounds.map((compound) => ({
       slug: compound.slug,
       name: compound.name,

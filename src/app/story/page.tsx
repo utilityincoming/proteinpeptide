@@ -58,9 +58,6 @@ export default function StoryPage() {
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <EditorialFaq path="/story" entries={beats} />
-      <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-nitrogen uppercase">
-        The story
-      </p>
       <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
         From insulin discovery to peptide synthesis
       </h1>

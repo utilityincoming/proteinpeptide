@@ -18,7 +18,7 @@ type CatalogEntry = Pick<Compound, "slug" | "name" | "kind" | "market"> & {
 
 export type CatalogParts = {
   meta: Part["meta"];
-  classes: { meta: Part["classes"][number]["meta"]; compounds: CatalogEntry[] }[];
+  classes: { href: string; meta: Part["classes"][number]["meta"]; compounds: CatalogEntry[] }[];
 }[];
 
 function visibleParts(parts: CatalogParts, hideStubs: boolean, matches?: Set<string>): CatalogParts {
@@ -180,7 +180,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                       id={`${part.meta.id}-${section.meta.id}`}
                       className="scroll-mt-24 font-serif text-2xl text-ink"
                     >
-                      {section.meta.label}
+                      <Link href={section.href} className="underline decoration-rule underline-offset-4 hover:text-nitrogen">{section.meta.label}</Link>
                     </h4>
                     <p className="font-sans text-xs tracking-[0.12em] text-nitrogen uppercase">
                       {section.compounds.length}

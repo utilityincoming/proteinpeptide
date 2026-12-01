@@ -18,6 +18,8 @@ function organization() {
     "@id": absoluteUrl("/#organization"),
     name: SITE_NAME,
     url: absoluteUrl("/"),
+    publishingPrinciples: absoluteUrl("/trust"),
+    ethicsPolicy: absoluteUrl("/trust"),
     logo: {
       "@type": "ImageObject",
       url: absoluteUrl("/brand/mark.svg"),
@@ -110,11 +112,13 @@ function compoundNodes(compound: Compound) {
     inLanguage: "en",
     isPartOf: { "@id": absoluteUrl("/#website") },
     publisher: { "@id": absoluteUrl("/#organization") },
-    publishingPrinciples: absoluteUrl("/method"),
+    publishingPrinciples: absoluteUrl("/trust"),
     ...(lastReviewed ? { lastReviewed } : {}),
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
+    ethicsPolicy: absoluteUrl("/trust"),
+    mainEntity: { "@id": entityId },
     about: { "@id": entityId },
-    ...(citation.length > 0 ? { citation } : {}),
+    citation: [{ "@type": "WebPage", url: absoluteUrl("/method"), name: "How we cite claims" }, ...citation],
   };
 
   const classLabel = CLASS_META[compound.molecularClass].label;
@@ -157,7 +161,10 @@ export function compoundJsonLd(compound: Compound, comparison?: Compound) {
       first.substance, second.substance,
       {
         "@type": "MedicalWebPage", "@id": url, url, name,
-        publishingPrinciples: absoluteUrl("/method"),
+        publishingPrinciples: absoluteUrl("/trust"),
+        publisher: { "@id": absoluteUrl("/#organization") },
+        ethicsPolicy: absoluteUrl("/trust"),
+        mainEntity: [first.medicalWebPage.mainEntity, second.medicalWebPage.mainEntity],
         lastReviewed: dates.sort().at(-1),
         about: [first.medicalWebPage.about, second.medicalWebPage.about],
         citation: [...new Map([...(first.medicalWebPage.citation ?? []), ...(second.medicalWebPage.citation ?? [])].map(c => [c.url ?? c.name, c])).values()],

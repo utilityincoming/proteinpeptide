@@ -73,7 +73,7 @@ export async function generateMetadata({
   const compoundB = getCompound(second);
   if (!compoundA || !compoundB) return { title: "Not found" };
 
-  const indexable = isIndexablePair(compoundA, compoundB);
+  const indexable = pair.slugA < pair.slugB && isIndexablePair(compoundA, compoundB);
   const classLabel = CLASS_META[compoundA.molecularClass].label;
   return {
     title: {
@@ -161,6 +161,10 @@ export default async function ComparePairPage({
     <article data-research-pair={slugs} className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
       <ComparisonOpen pair={slugs} />
       <CompoundJsonLd compound={compoundA} comparison={compoundB} />
+      <h1 className="font-serif text-4xl leading-tight text-ink">
+        {compoundA.name} vs {compoundB.name}
+      </h1>
+      <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
       <nav aria-label="Breadcrumb" className="mb-3">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
           <li>
@@ -181,9 +185,6 @@ export default async function ComparePairPage({
         </ol>
       </nav>
 
-      <h1 className="font-serif text-4xl leading-tight text-ink">
-        {compoundA.name} vs {compoundB.name}
-      </h1>
       <p className="mt-2">
         <Link
           href={`/compare?compounds=${compoundA.slug},${compoundB.slug}`}
@@ -233,7 +234,6 @@ export default async function ComparePairPage({
         <h2 id="structural-comparison" className="font-serif text-2xl text-ink">
           Structural and evidence divergence
         </h2>
-        <p>{residueSummary}</p>
         <p>{evidenceSummary}</p>
       </section>
 

@@ -43,16 +43,16 @@ export const hubs = catalogByClass()
   }));
 
 export function classRow(compound: Compound) {
+  const tiers = groupClaimsByTier(compound.claims.filter(c => !c.placeholder && c.source.trim()))
+    .map(group => group.meta.short);
   return {
     slug: compound.slug,
     name: compound.name,
     count: molecularData(compound).count,
     part: PART_META[compound.part].label,
     market: MARKET_META[compound.market].label,
-    tier:
-      groupClaimsByTier(
-        compound.claims.filter((claim) => !claim.placeholder),
-      )[0]?.meta.short ?? "None",
+    tier: tiers[0] ?? "None",
+    tiers,
     verified: hasVerifiedClaims(compound),
   };
 }

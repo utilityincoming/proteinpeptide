@@ -14,7 +14,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
         r.name,
         r.part,
         r.market,
-        r.tier,
+        r.tiers.join(", ") || "None",
         r.verified ? "Monograph" : "Identity only",
       ]
         .join(" ")
@@ -63,7 +63,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
                 "Residues",
                 "Filing category",
                 "Regulatory status",
-                "Highest tier",
+                "Evidence tiers",
                 "Record status",
               ].map((h) => (
                 <th scope="col" className="border-b border-rule p-3" key={h}>
@@ -91,7 +91,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
                   r.count ?? "Not recorded",
                   r.part,
                   r.market,
-                  r.tier,
+                  r.tiers.join(", ") || "None",
                   r.verified ? "Monograph" : "Identity only",
                 ].map((v, i) => (
                   <td key={i} className="p-3">
