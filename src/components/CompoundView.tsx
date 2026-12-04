@@ -113,17 +113,19 @@ function Breadcrumbs({ compound }: { compound: Compound }) {
 
 function RelatedCompounds({ compound }: { compound: Compound }) {
   const related = relatedCompounds(compound);
-  if (related.length === 0) return null;
   const classLabel = CLASS_META[compound.molecularClass].label;
 
   return (
-    <section aria-labelledby="related-title" className="mt-14 border-t border-rule pt-8">
+    <section id="related" aria-labelledby="related-title" className="mt-14 scroll-mt-36 border-t border-rule pt-8">
       <h2 id="related-title" className="font-serif text-2xl text-ink">
         Related compounds
       </h2>
       <p className="mt-1 font-sans text-sm text-muted">
         Other entries filed under {classLabel.toLowerCase()} and nearby in the catalog.
       </p>
+      {related.length === 0 ? (
+        <p className="mt-4 font-sans text-sm text-muted">No nearby record is filed for this entry.</p>
+      ) : (
       <ul className="mt-4">
         {related.map((entry) => {
           const status = compoundStatus(entry);
@@ -160,6 +162,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
           );
         })}
       </ul>
+      )}
       <Link
         href="/#record"
         className="mt-4 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
@@ -172,7 +175,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
 
 function TrustFooter({ showPlaceholders }: { showPlaceholders: boolean }) {
   return (
-    <aside className="mt-10 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+    <aside id="sources" className="mt-10 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
       <h2 className="font-sans text-sm font-semibold text-ink">About the evidence on this page</h2>
       <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
         Cited entries are grouped by evidence tier. Dates distinguish documents from registry lookups.
@@ -202,7 +205,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
 
 
   return (
-    <section aria-labelledby="structural-identity" className="mt-8 rounded-xl border border-rule bg-paper-raised p-5">
+    <section id="architecture" aria-labelledby="structural-identity" className="mt-8 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5">
       <h2 id="structural-identity" className="font-serif text-2xl text-ink">
         Structural identity
       </h2>
@@ -297,7 +300,34 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         </p>
       )}
 
-      <div className="mt-3"><CompareButton slug={compound.slug} name={compound.name} /></div>
+      <div className="mt-3 flex flex-wrap items-center gap-3">
+        <CompareButton slug={compound.slug} name={compound.name} />
+      </div>
+
+      <nav
+        aria-label="On this record"
+        className="sticky top-[var(--site-header-height,0px)] z-20 -mx-5 mt-4 border-b border-rule bg-paper/95 px-5 backdrop-blur-sm sm:-mx-8 sm:px-8"
+      >
+        <div className="flex items-baseline gap-4 overflow-x-auto py-2">
+          <p className="shrink-0 font-sans text-[0.65rem] font-semibold tracking-[0.14em] text-muted uppercase">
+            On this record
+          </p>
+          <ul className="flex gap-4">
+            {[
+              ["#architecture", "Architecture"],
+              ["#claims", "Claims"],
+              ["#sources", "Sources"],
+              ["#related", "Related"],
+            ].map(([href, label]) => (
+              <li key={href} className="shrink-0">
+                <a href={href} className="inline-flex min-h-11 items-center font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4">
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </nav>
 
       <p
         id="compound-opening"
@@ -308,7 +338,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
       <StructuralIdentityBlock compound={compound} />
 
-      {!stub && (
+      {!stub ? (
         <>
           <CompoundSequenceDiagram compound={compound} />
           {illustration && (
@@ -319,8 +349,34 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
               {illustration}
             </>
           )}
-          <section aria-labelledby="evidence" className="mt-8">
-            <h2 id="evidence" tabIndex={-1} className="scroll-mt-24 font-serif text-3xl text-ink">Evidence</h2>
+          <section id="claims" aria-labelledby="evidence" className="mt-8 scroll-mt-36">
+            <div className="flex flex-wrap items-end justify-between gap-3">
+              <h2 id="evidence" tabIndex={-1} className="scroll-mt-36 font-serif text-3xl text-ink">Evidence</h2>
+              <ul aria-label="Evidence tiers on this record" className="flex flex-wrap gap-1.5">
+                {EVIDENCE_TIERS.map((tier) => {
+                  const cited = groups.some((group) => group.tier === tier);
+                  return (
+                    <li key={tier}>
+                      {cited ? (
+                        <a
+                          href={`#tier-${tier}`}
+                          className="inline-flex min-h-11 items-center border border-rule bg-paper-raised px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-ink uppercase"
+                        >
+                          {TIER_META[tier].short}
+                        </a>
+                      ) : (
+                        <span
+                          className="inline-flex min-h-11 items-center border border-dashed border-rule px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-muted uppercase"
+                          title={`${TIER_META[tier].label}, none cited`}
+                        >
+                          {TIER_META[tier].short}
+                        </span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
             <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
               Each entry lists its source and{" "}
               <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
@@ -331,7 +387,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
             <ol className="mt-8 space-y-10">
               {groups.map((group) => (
-                <li key={group.tier}>
+                <li key={group.tier} id={`tier-${group.tier}`} className="scroll-mt-36">
                   <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-2">
                     <h3 className="font-serif text-2xl text-ink">
                       {group.meta.label}
@@ -391,6 +447,13 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             </ol>
           </section>
         </>
+      ) : (
+        <section id="claims" className="mt-8 scroll-mt-36 rounded-xl border border-dashed border-stub bg-stub-wash px-4 py-4">
+          <h2 className="font-serif text-2xl text-ink">Claims</h2>
+          <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">
+            No claim on this record is shown with a named source. Nothing here is offered as established.
+          </p>
+        </section>
       )}
 
       <TrustFooter showPlaceholders={showPlaceholders} />
