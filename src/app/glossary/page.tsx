@@ -21,9 +21,18 @@ export default function GlossaryPage() {
       <p className="mt-4 max-w-2xl font-sans text-lg leading-relaxed text-ink-soft">
         Read a molecular diagram, follow a sequence, and understand the source labels on a compound record.
       </p>
-      <nav aria-label="Glossary sections" className="mt-4 flex flex-wrap gap-x-5 font-sans text-base">
-        <a href="#molecular-terms" className={`inline-flex min-h-11 items-center ${linkStyle}`}>Molecular terms</a>
-        <a href="#evidence-terms" className={`inline-flex min-h-11 items-center ${linkStyle}`}>Evidence terms</a>
+      <nav aria-label="Glossary sections" className="mt-4 space-y-2 font-sans text-base">
+        <ul className="flex flex-wrap gap-x-5">
+          <li><a href="#molecular-terms" className={`inline-flex min-h-11 items-center ${linkStyle}`}>Molecular terms</a></li>
+          <li><a href="#evidence-terms" className={`inline-flex min-h-11 items-center ${linkStyle}`}>Evidence terms</a></li>
+        </ul>
+        <ul className="flex gap-3 overflow-x-auto">
+          {["#residue", "#peptide-bond", "#disulfide-bridge", "#polypeptide", "#evidence-tier", "#preclinical", "#source-date"].map((href) => (
+            <li key={href}>
+              <a href={href} className={`inline-flex min-h-11 items-center ${linkStyle}`}>{href.slice(1)}</a>
+            </li>
+          ))}
+        </ul>
       </nav>
 
       <section id="molecular-terms" aria-labelledby="molecular-title" className="mt-8 scroll-mt-24 border-t border-rule pt-6">
@@ -40,6 +49,13 @@ export default function GlossaryPage() {
               <dt className="font-serif text-xl text-ink">Peptide bond</dt>
               <dd className={definitionStyle}>
                 The bond from the carbonyl carbon of one residue to the nitrogen of the next. The two thick blue lines mark these bonds.
+              </dd>
+            </div>
+            <div id="disulfide-bridge" className={termStyle}>
+              <dt className="font-serif text-xl text-ink">Disulfide bridge</dt>
+              <dd className={definitionStyle}>
+                A covalent bond between the sulfur atoms of two cysteine side chains. It can join parts of one chain or two chains. The insulin figure on{" "}
+                <Link href="/basics#disulfide-bridge" className={linkStyle}>basics</Link> shows the three bridges in mature human insulin.
               </dd>
             </div>
             <div id="polypeptide" className={termStyle}>

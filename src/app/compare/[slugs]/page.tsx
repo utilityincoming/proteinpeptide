@@ -194,10 +194,10 @@ export default async function ComparePairPage({
       </p>
 
       <div className="mt-8 overflow-x-auto rounded-xl border border-rule bg-paper-raised">
-        <table className="w-full border-collapse text-left font-sans text-sm">
+        <table className="w-full min-w-[36rem] border-collapse text-left font-sans text-sm">
           <thead>
             <tr className="border-b border-rule">
-              <th scope="col" className="px-4 py-3 font-semibold text-muted">
+              <th scope="col" className="sticky left-0 z-[1] bg-paper-raised px-4 py-3 font-semibold text-muted">
                 Attribute
               </th>
               <th scope="col" className="px-4 py-3 font-serif text-lg text-ink">
@@ -215,7 +215,7 @@ export default async function ComparePairPage({
           <tbody>
             {rows.map((row) => (
               <tr key={row.label} className="border-b border-rule last:border-b-0">
-                <th scope="row" className="px-4 py-3 font-medium text-muted">
+                <th scope="row" className="sticky left-0 z-[1] bg-paper-raised px-4 py-3 text-left font-medium whitespace-nowrap text-muted">
                   {row.label}
                 </th>
                 <td className="px-4 py-3 text-ink">{row.a}</td>

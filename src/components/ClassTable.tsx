@@ -30,6 +30,11 @@ export function ClassTable({ rows }: { rows: Row[] }) {
   return (
     <section aria-label="Class records" className="mt-8">
       <div className="mb-3 flex flex-wrap items-center gap-4 text-sm noscript-hide">
+        <p role="status" className="text-muted">
+          {visible.length === rows.length
+            ? `${rows.length} records`
+            : `${visible.length} of ${rows.length}`}
+        </p>
         <label>
           Filter records{" "}
           <input
@@ -50,9 +55,14 @@ export function ClassTable({ rows }: { rows: Row[] }) {
             <option value="count">Residue count</option>
           </select>
         </label>
+        {query.trim() ? (
+          <button type="button" onClick={() => setQuery("")} className="min-h-11 font-semibold text-nitrogen underline">
+            Reset filters
+          </button>
+        ) : null}
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full text-left font-sans text-sm">
+        <table className="w-full min-w-[40rem] text-left font-sans text-sm">
           <caption className="sr-only">
             Compound records in this molecular class
           </caption>
@@ -66,7 +76,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
                 "Evidence tiers",
                 "Record status",
               ].map((h) => (
-                <th scope="col" className="border-b border-rule p-3" key={h}>
+                <th scope="col" className={`border-b border-rule p-2 ${h === "Compound" ? "sticky left-0 z-[1] bg-paper" : ""}`} key={h}>
                   {h}
                 </th>
               ))}
@@ -75,7 +85,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
           <tbody>
             {visible.map((r) => (
               <tr key={r.slug} className="border-b border-rule">
-                <th scope="row" className="p-3">
+                <th scope="row" className="sticky left-0 z-[1] bg-paper p-2 text-left">
                   {r.verified ? (
                     <Link
                       href={`/compounds/${r.slug}`}
@@ -94,7 +104,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
                   r.tiers.join(", ") || "None",
                   r.verified ? "Monograph" : "Identity only",
                 ].map((v, i) => (
-                  <td key={i} className="p-3">
+                  <td key={i} className="p-2 whitespace-nowrap">
                     {v}
                   </td>
                 ))}
@@ -103,7 +113,14 @@ export function ClassTable({ rows }: { rows: Row[] }) {
           </tbody>
         </table>
       </div>
-      {!visible.length && <p role="status">No matching records.</p>}
+      {!visible.length && (
+        <div className="border border-dashed border-rule px-4 py-4">
+          <p role="status">No records match this filter.</p>
+          <button type="button" onClick={() => setQuery("")} className="mt-2 min-h-11 font-semibold text-nitrogen underline">
+            Reset filters
+          </button>
+        </div>
+      )}
     </section>
   );
 }

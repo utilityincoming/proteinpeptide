@@ -55,7 +55,7 @@ export default function BasicsPage() {
     <EditorialFaq path="/basics" entries={concepts} />
     <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">Protein and peptide basics</h1>
     {concepts.map(({ question, answer, figure, detail }) => (
-      <section key={question} className="mt-8 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
+      <section key={question} id={question === "What is a disulfide bridge?" ? "disulfide-bridge" : undefined} className="mt-8 scroll-mt-28 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
         <h2 className="font-serif text-2xl text-ink">{question}</h2>
         <p className="mt-3 font-sans text-base leading-relaxed text-ink-soft">{answer}</p>
         {figure}

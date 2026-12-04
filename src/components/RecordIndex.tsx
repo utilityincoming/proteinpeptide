@@ -152,9 +152,12 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
 
       <div id="catalog-results" className="space-y-10">
         {waiting ? null : visible.length === 0 ? (
-          <p className="font-sans text-base text-muted">
-            No matches. Try another search or clear the filters.
-          </p>
+          <div className="rounded-xl border border-dashed border-rule px-4 py-5">
+            <p className="font-sans text-base text-ink">No compounds match.</p>
+            <button type="button" onClick={() => update(emptyFilters, false)} className="mt-3 min-h-11 font-sans text-sm font-semibold text-nitrogen underline">
+              Reset filters
+            </button>
+          </div>
         ) : (
           visible.map((part) => (
             <div key={part.meta.id} className="space-y-8">
@@ -197,7 +200,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                           <Link
                             href={`/compounds/${compound.slug}`}
                             prefetch={false}
-                            className="group grid min-w-0 flex-1 grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-1 rounded-md py-3.5 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:py-2.5 sm:hover:bg-nitrogen-wash"
+                            className="group grid min-w-0 flex-1 grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-0.5 rounded-md py-2 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:hover:bg-nitrogen-wash"
                           >
                             <span className="translate-y-0.5 self-center">
                               <KindMark kind={compound.kind} />
