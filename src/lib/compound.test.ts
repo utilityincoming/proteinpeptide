@@ -3,10 +3,10 @@ import test from "node:test";
 import { catalogByPart, compounds, getCompound } from "./catalog";
 import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
-import { alignSequences } from "./sequence-alignment";
+import { alignChains, alignSequences, classifyPair, summarizeAlignment } from "./sequence-alignment";
 import { compoundDescription } from "./compound-description";
-import { molecularData } from "./molecular-data";
-import { groupClaimsByTier, isStub, tiersPresent } from "./compound";
+import { INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
+import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
   const empty = {
@@ -299,4 +299,41 @@ test("modified residue notation preserves stereochemistry and excludes terminal 
   assert.equal(data.count, 5);
   assert.equal(data.countSource?.url, data.sequenceSource?.url);
   assert.deepEqual(data.chains, []);
+});
+
+test("pairwise alignment classifies matches, substitutions, insertions and deletions", () => {
+  const columns = classifyPair("ACDEF", "AKDGEF");
+  assert.deepEqual(columns.map(({ kind }) => kind), ["match", "substitution", "match", "insertion", "match", "match"]);
+  assert.equal(columns[3].posA, undefined);
+  assert.equal(columns[3].posB, 4);
+  assert.deepEqual(classifyPair("ACD", "AD").map(({ kind }) => kind), ["match", "deletion", "match"]);
+});
+
+test("chain alignment keeps chains separate and counts lispro's B-chain swap", () => {
+  const columns = alignChains(INSULIN_CHAINS, LISPRO_CHAINS);
+  assert.equal(columns.filter(({ kind }) => kind === "boundary").length, 1);
+  const boundary = columns.findIndex(({ kind }) => kind === "boundary");
+  assert.ok(columns.slice(0, boundary).every(({ kind }) => kind === "match"));
+  const summary = summarizeAlignment(columns);
+  assert.equal(summary.match + summary.substitution + summary.insertion + summary.deletion, 51);
+  assert.equal(summary.insertion, summary.deletion);
+  assert.ok(summary.identity > 90);
+});
+
+test("claim date status separates checked, unchecked, undated and placeholder citations", () => {
+  const base = { id: "x", text: "t", tier: "reference" as const, source: "S", date: "2020-01-01" };
+  assert.equal(dateStatus({ ...base, checkedOn: "2026-01-01" }), "checked");
+  assert.equal(dateStatus(base), "unchecked");
+  assert.equal(dateStatus({ ...base, date: "" }), "undated");
+  assert.equal(dateStatus({ ...base, placeholder: true, checkedOn: "2026-01-01" }), "placeholder");
+});
+
+test("catalog search filters residue ranges and verified-citation records", async () => {
+  const entries: SearchEntry[] = await catalogSearch().json();
+  const cited = searchCatalog(entries, { ...emptyFilters, cited: "1" });
+  assert.equal(cited.length, compounds.filter(hasVerifiedClaims).length);
+  assert.ok(cited.every((entry) => entry.verified));
+  const ranged = searchCatalog(entries, { ...emptyFilters, minResidues: "20", maxResidues: "60" });
+  assert.ok(ranged.length > 0);
+  assert.ok(ranged.every((entry) => entry.count !== undefined && entry.count >= 20 && entry.count <= 60));
 });

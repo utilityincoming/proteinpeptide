@@ -1,5 +1,5 @@
 import { compounds } from "@/lib/catalog";
-import { CLASS_META, MARKET_META, PART_META, citedClaims, tiersPresent } from "@/lib/compound";
+import { CLASS_META, MARKET_META, PART_META, citedClaims, hasVerifiedClaims, tiersPresent } from "@/lib/compound";
 import type { SearchEntry } from "@/lib/catalog-search";
 import { evidenceStatus } from "@/lib/evidence-copy";
 import { molecularData } from "@/lib/molecular-data";
@@ -11,7 +11,7 @@ export function GET() {
     const { name, slug, aliases, market, molecularClass, part } = compound;
     const { chains, notation, weight, count, formula } = molecularData(compound);
     return {
-      name, slug, evidence: evidenceStatus(compound), market, category: molecularClass, weight, count, tiers: tiersPresent(compound),
+      name, slug, evidence: evidenceStatus(compound), market, category: molecularClass, weight, count, tiers: tiersPresent(compound), verified: hasVerifiedClaims(compound),
       names: [name, ...aliases].map((value) => value.toLowerCase()),
       text: [name, slug, ...aliases, CLASS_META[molecularClass].label, PART_META[part].label,
         MARKET_META[market].label, compound.overview, notation, formula,

@@ -12,9 +12,11 @@ export type SearchEntry = {
   category: MolecularClass;
   weight?: number;
   count?: number;
+  /** At least one named, non-placeholder citation. */
+  verified: boolean;
 };
 
-export const emptyFilters = { q: "", tier: "", market: "", category: "", minWeight: "", maxWeight: "", residues: "" };
+export const emptyFilters = { q: "", tier: "", market: "", category: "", minWeight: "", maxWeight: "", residues: "", minResidues: "", maxResidues: "", cited: "" };
 export type Filters = typeof emptyFilters;
 export const filterKeys = Object.keys(emptyFilters) as (keyof Filters)[];
 
@@ -31,6 +33,9 @@ export function searchCatalog(entries: SearchEntry[], filters: Filters): SearchE
     (!filters.minWeight || (entry.weight !== undefined && entry.weight >= Number(filters.minWeight))) &&
     (!filters.maxWeight || (entry.weight !== undefined && entry.weight <= Number(filters.maxWeight))) &&
     (!filters.residues || entry.count === Number(filters.residues)) &&
+    (!filters.minResidues || (entry.count !== undefined && entry.count >= Number(filters.minResidues))) &&
+    (!filters.maxResidues || (entry.count !== undefined && entry.count <= Number(filters.maxResidues))) &&
+    (!filters.cited || entry.verified) &&
     terms.every((term) => entry.text.includes(term) ||
       entry.sequences.some((sequence) => sequence.includes(term.replace(/-/g, "")) && /[a-z]/.test(term))),
   );

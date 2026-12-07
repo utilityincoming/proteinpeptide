@@ -19,6 +19,16 @@ import {
   type Compound,
 } from "@/lib/compound";
 import { molecularData } from "@/lib/molecular-data";
+import { AlignmentViewer } from "@/components/AlignmentViewer";
+import { provenance } from "@/lib/provenance";
+import type { Claim } from "@/lib/compound";
+
+function sourceSet(claims: Claim[]) {
+  return new Map(claims.filter((claim) => !claim.placeholder).map((claim) => {
+    const { key, title } = provenance(claim);
+    return [key, title] as const;
+  }));
+}
 
 type Params = { slugs: string };
 
@@ -128,6 +138,18 @@ export default async function ComparePairPage({
       b: measurement(molB, "count"),
     },
     {
+      label: "Residue delta",
+      a: molA.count !== undefined && molB.count !== undefined ? "Baseline" : "Not computable",
+      b: molA.count !== undefined && molB.count !== undefined
+        ? `${molB.count - molA.count > 0 ? "+" : ""}${molB.count - molA.count} residues vs ${compoundA.name}`
+        : "Needs a cited count on both records",
+    },
+    {
+      label: "Highest evidence tier",
+      a: highestTierA,
+      b: highestTierB,
+    },
+    {
       label: "Molar mass",
       a: measurement(molA, "weight"),
       b: measurement(molB, "weight"),
@@ -153,6 +175,15 @@ export default async function ComparePairPage({
       b: primaryTarget(compoundB),
     },
   ];
+
+  const sourcesA = sourceSet(claimsA);
+  const sourcesB = sourceSet(claimsB);
+  const shared = [...sourcesA.keys()].filter((key) => sourcesB.has(key));
+  const onlyA = [...sourcesA].filter(([key]) => !sourcesB.has(key));
+  const onlyB = [...sourcesB].filter(([key]) => !sourcesA.has(key));
+  const tierOnlyA = tiersA.filter((tier) => !tiersB.includes(tier));
+  const tierOnlyB = tiersB.filter((tier) => !tiersA.includes(tier));
+  const placeholders = (claims: Claim[]) => claims.filter((claim) => claim.placeholder).length;
 
   return (
     <article data-research-pair={slugs} className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
@@ -233,7 +264,31 @@ export default async function ComparePairPage({
           Structural and evidence divergence
         </h2>
         <p>{evidenceSummary}</p>
+        <dl className="grid gap-x-4 gap-y-2 font-sans text-sm sm:grid-cols-[auto_1fr]">
+          <dt className="text-muted">Tiers only on {compoundA.name}</dt>
+          <dd>{tierOnlyA.map((tier) => TIER_META[tier].short).join(", ") || "None"}</dd>
+          <dt className="text-muted">Tiers only on {compoundB.name}</dt>
+          <dd>{tierOnlyB.map((tier) => TIER_META[tier].short).join(", ") || "None"}</dd>
+          <dt className="text-muted">Shared verified sources</dt>
+          <dd>{shared.length ? shared.map((key) => sourcesA.get(key)).join("; ") : "None"}</dd>
+          <dt className="text-muted">Sources only on {compoundA.name}</dt>
+          <dd>{onlyA.length ? onlyA.map(([, title]) => title).join("; ") : "None"}</dd>
+          <dt className="text-muted">Sources only on {compoundB.name}</dt>
+          <dd>{onlyB.length ? onlyB.map(([, title]) => title).join("; ") : "None"}</dd>
+          <dt className="text-muted">Placeholder citations</dt>
+          <dd>{compoundA.name}: {placeholders(claimsA)} · {compoundB.name}: {placeholders(claimsB)} (excluded from source divergence)</dd>
+        </dl>
       </section>
+
+      {molA.chains.length > 0 && molB.chains.length > 0 ? (
+        <AlignmentViewer nameA={compoundA.name} nameB={compoundB.name} chainsA={molA.chains} chainsB={molB.chains} />
+      ) : (
+        <p className="mt-8 font-sans text-sm text-muted">
+          Residue alignment needs a cited standard-residue sequence on both records.
+          {molA.chains.length === 0 && ` ${compoundA.name} has none.`}
+          {molB.chains.length === 0 && ` ${compoundB.name} has none.`}
+        </p>
+      )}
 
 
     </article>

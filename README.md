@@ -6,7 +6,7 @@ Live at [proteinpeptide.com](https://proteinpeptide.com).
 
 ## Provenance model
 
-Every factual claim on a compound page carries a provenance tier and a named source, with the source date recorded separately. A 2019 clinical citation outranks a 2024 community report, and both stay on the page. Compounds with no cited claims render as stubs.
+Every factual claim on a compound page carries a provenance tier and a named source, with the source date recorded separately. A 2019 clinical citation outranks a 2024 community report, and both stay on the page. Compounds with no cited claims render as stubs. Each citation shows a derived date-status flag (`checked`, `unchecked`, `undated`, `placeholder`) so placeholder dates are never presented as source dates. Catalog search can filter by residue range and to records with verified (non-placeholder) citations.
 
 Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`, following [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
 
@@ -17,6 +17,7 @@ The catalog currently tracks **71** entries across proteins, US-prescribed pepti
 - `/` — Catalog index grouped by part and molecular class, with client-side search and sequence/tier filters
 - `/compounds/[slug]` — Individual compound monographs and stubs (SSG)
 - `/compare` — Side-by-side compound and sequence alignment comparison
+- `/compare/[a]-vs-[b]` — Pair view with residue delta, highest tiers, tier/source divergence, and a keyboard-navigable residue alignment (matches, substitutions, insertions, deletions, chain boundaries; ←/→, Home/End, N/Shift+N)
 - `/method`, `/trust`, `/glossary`, `/story` — Evidence methodology, disclosures, terminology, and historical background
 - `/catalog-search` — Static JSON index consumed by catalog search
 - `/llms.txt`, `/sitemap.xml`, `/robots.txt` — Machine-readable catalog index and crawler metadata

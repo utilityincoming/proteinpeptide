@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { TierBadge } from "./TierBadge";
 import { provenance } from "@/lib/provenance";
-import type { Claim } from "@/lib/compound";
+import { DATE_STATUS_LABEL, dateStatus, type Claim } from "@/lib/compound";
 import { evidenceDate } from "@/lib/evidence-copy";
 
 export function ClaimSource({ claim }: { claim: Claim }) {
@@ -30,6 +30,9 @@ export function ClaimSource({ claim }: { claim: Claim }) {
         )}
       </p>
       <p className="text-xs">
+        <span data-date-status={dateStatus(claim)} className="mr-1 rounded border border-rule px-1 font-semibold">
+          {DATE_STATUS_LABEL[dateStatus(claim)]}
+        </span>
         {evidenceDate(claim)} ·{" "}
         {claim.checkedOn && !claim.placeholder ? (
           <>
