@@ -49,3 +49,71 @@ export function alignSequences(sequences: string[]): string[] {
     (insertion, index) => insertion.padEnd(widths[index], "-") + (residues[index] ?? ""),
   ).join(""));
 }
+
+/** How one alignment column relates the first sequence to the second. */
+export type ColumnKind = "match" | "substitution" | "insertion" | "deletion" | "boundary";
+
+export type AlignmentColumn = {
+  kind: ColumnKind;
+  /** Residue in the first sequence, or "-" for a gap. */
+  a: string;
+  /** Residue in the second sequence, or "-" for a gap. */
+  b: string;
+  /** 1-based residue positions within each chain; undefined at a gap. */
+  posA?: number;
+  posB?: number;
+  /** Chain names for this column (boundary columns name the next chain). */
+  chainA: string;
+  chainB: string;
+};
+
+export type Chain = { name: string; sequence: string };
+
+export type AlignmentSummary = Record<Exclude<ColumnKind, "boundary">, number> & {
+  identity: number;
+};
+
+/**
+ * Classifies a pairwise alignment column by column.
+ * An insertion is a residue present only in the second sequence; a deletion
+ * is a residue present only in the first.
+ */
+export function classifyPair(first: string, second: string, chainA = "Sequence", chainB = "Sequence"): AlignmentColumn[] {
+  const [a, b] = alignPair(first, second);
+  let posA = 0;
+  let posB = 0;
+  return [...a].map((residueA, index) => {
+    const residueB = b[index];
+    const gapA = residueA === "-";
+    const gapB = residueB === "-";
+    if (!gapA) posA++;
+    if (!gapB) posB++;
+    const kind: ColumnKind = gapA ? "insertion" : gapB ? "deletion" : residueA === residueB ? "match" : "substitution";
+    return { kind, a: residueA, b: residueB, posA: gapA ? undefined : posA, posB: gapB ? undefined : posB, chainA, chainB };
+  });
+}
+
+/**
+ * Aligns chains pairwise by order (chain A with chain A, …). A chain with no
+ * partner aligns entirely as an insertion or deletion. Boundary columns
+ * separate chains so they are never aligned across a chain break.
+ */
+export function alignChains(first: Chain[], second: Chain[]): AlignmentColumn[] {
+  const count = Math.max(first.length, second.length);
+  const columns: AlignmentColumn[] = [];
+  for (let index = 0; index < count; index++) {
+    const chainA = first[index] ?? { name: "—", sequence: "" };
+    const chainB = second[index] ?? { name: "—", sequence: "" };
+    if (index > 0) columns.push({ kind: "boundary", a: "|", b: "|", chainA: chainA.name, chainB: chainB.name });
+    columns.push(...classifyPair(chainA.sequence, chainB.sequence, chainA.name, chainB.name));
+  }
+  return columns;
+}
+
+export function summarizeAlignment(columns: AlignmentColumn[]): AlignmentSummary {
+  const summary = { match: 0, substitution: 0, insertion: 0, deletion: 0, identity: 0 };
+  for (const column of columns) if (column.kind !== "boundary") summary[column.kind]++;
+  const aligned = summary.match + summary.substitution + summary.insertion + summary.deletion;
+  summary.identity = aligned ? Math.round((summary.match / aligned) * 1000) / 10 : 0;
+  return summary;
+}

@@ -277,3 +277,27 @@ export function groupClaimsByTier(claims: Claim[]): ClaimGroup[] {
 export function tiersPresent(compound: Compound): EvidenceTier[] {
   return groupClaimsByTier(citedClaims(compound)).map((group) => group.tier);
 }
+
+/**
+ * Date-status flag for a claim's citation. Derived, never stored, so a flag
+ * cannot claim more than the record holds.
+ * - `placeholder`: the citation is a stand-in; its date is not a source date.
+ * - `undated`: a named source with no recorded date.
+ * - `checked`: dated, and an editor checked the cited passage.
+ * - `unchecked`: dated, with no passage check recorded.
+ */
+export const DATE_STATUSES = ["checked", "unchecked", "undated", "placeholder"] as const;
+export type DateStatus = (typeof DATE_STATUSES)[number];
+
+export const DATE_STATUS_LABEL: Record<DateStatus, string> = {
+  checked: "Dated · passage checked",
+  unchecked: "Dated · passage not yet checked",
+  undated: "Undated source",
+  placeholder: "Unverified placeholder",
+};
+
+export function dateStatus(claim: Claim): DateStatus {
+  if (claim.placeholder) return "placeholder";
+  if (!claim.date.trim()) return "undated";
+  return claim.checkedOn ? "checked" : "unchecked";
+}

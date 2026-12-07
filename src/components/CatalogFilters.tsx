@@ -33,8 +33,20 @@ export function CatalogFilters({ filters, update }: {
           </select>
         </label>
         <label>
-          Residue count
+          Minimum residues
+          <input className={field} type="number" min="1" step="1" value={filters.minResidues} onChange={(event) => update("minResidues", event.target.value)} />
+        </label>
+        <label>
+          Maximum residues
+          <input className={field} type="number" min="1" step="1" value={filters.maxResidues} onChange={(event) => update("maxResidues", event.target.value)} />
+        </label>
+        <label>
+          Exact residue count
           <input className={field} type="number" min="1" step="1" value={filters.residues} onChange={(event) => update("residues", event.target.value)} />
+        </label>
+        <label className="flex min-h-11 items-center gap-2 self-end">
+          <input type="checkbox" className="size-5 accent-nitrogen" checked={filters.cited === "1"} onChange={(event) => update("cited", event.target.checked ? "1" : "")} />
+          Cited only (verified, non-placeholder sources)
         </label>
         <label>
           Minimum molar mass (g/mol)
