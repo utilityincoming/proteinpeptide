@@ -9,6 +9,7 @@ import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
 import { SourceNote } from "./SourceNote";
 import { alignSequences } from "@/lib/sequence-alignment";
+import { AlignmentViewer } from "./AlignmentViewer";
 
 export type ComparisonRecord = {
   slug: string;
@@ -79,6 +80,11 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
         <Link href="/#record" className="text-sm text-nitrogen underline">Browse catalog</Link>
       </div>
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
+      {chosen.length === 2 && chosen.every(({ molecular }) => molecular.chains.length > 0) && (
+        <div className="mb-6">
+          <AlignmentViewer nameA={chosen[0].name} nameB={chosen[1].name} chainsA={chosen[0].molecular.chains} chainsB={chosen[1].molecular.chains} />
+        </div>
+      )}
       {chosen.length < 2 && <p className="mb-6 font-sans text-muted">Choose at least two compounds to compare.</p>}
       {alignment.length > 0 && (
         <p className="mb-4 font-sans text-sm text-muted">

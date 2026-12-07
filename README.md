@@ -10,7 +10,7 @@ Every factual claim on a compound page carries a provenance tier and a named sou
 
 Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`, following [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
 
-The catalog currently tracks **71** entries across proteins, US-prescribed peptides, and research-use-only compounds (**40** monographs with cited claims and **31** stubs).
+The catalog currently tracks **71** entries across proteins, US-prescribed peptides, and research-use-only compounds (all **71** currently carry at least one verified citation; one includes a placeholder citation alongside verified ones).
 
 ## Routes & endpoints
 
