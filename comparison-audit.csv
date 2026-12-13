@@ -1,0 +1,431 @@
+Review group,Path,Class,Overlap before,Overlap after,Most similar page after,Both claims linked before,Both claims linked after,Alignment,Article words before,Article words after
+Review overlap,/compare/cetrorelix-vs-oxytocin,reproductive,0.8787,0.9251,/compare/ganirelix-vs-oxytocin,False,True,False,242,398
+Review overlap,/compare/ganirelix-vs-oxytocin,reproductive,0.8787,0.9251,/compare/cetrorelix-vs-oxytocin,False,True,False,243,399
+Review overlap,/compare/cetrorelix-vs-goserelin,reproductive,0.8798,0.9231,/compare/ganirelix-vs-goserelin,False,True,False,246,406
+Review overlap,/compare/ganirelix-vs-goserelin,reproductive,0.8803,0.9231,/compare/cetrorelix-vs-goserelin,False,True,False,247,407
+Review overlap,/compare/cetrorelix-vs-leuprolide,reproductive,0.8745,0.9216,/compare/ganirelix-vs-leuprolide,False,True,False,234,382
+Review overlap,/compare/ganirelix-vs-leuprolide,reproductive,0.8745,0.9216,/compare/cetrorelix-vs-leuprolide,False,True,False,235,383
+Review overlap,/compare/cetrorelix-vs-histrelin,reproductive,0.8798,0.9212,/compare/ganirelix-vs-histrelin,False,True,False,246,394
+Review overlap,/compare/ganirelix-vs-histrelin,reproductive,0.8803,0.9212,/compare/cetrorelix-vs-histrelin,False,True,False,247,395
+Review overlap,/compare/cetrorelix-vs-triptorelin,reproductive,0.8798,0.9208,/compare/ganirelix-vs-triptorelin,False,True,False,246,391
+Review overlap,/compare/ganirelix-vs-triptorelin,reproductive,0.8803,0.9208,/compare/cetrorelix-vs-triptorelin,False,True,False,247,392
+Review overlap,/compare/cetrorelix-vs-nafarelin,reproductive,0.8798,0.9203,/compare/ganirelix-vs-nafarelin,False,True,False,246,392
+Review overlap,/compare/ganirelix-vs-nafarelin,reproductive,0.8803,0.9203,/compare/cetrorelix-vs-nafarelin,False,True,False,247,393
+Review overlap,/compare/insulin-aspart-vs-lixisenatide,metabolic,0.7395,0.8221,/compare/insulin-glulisine-vs-lixisenatide,False,True,False,233,415
+Review overlap,/compare/insulin-glulisine-vs-lixisenatide,metabolic,0.8716,0.8221,/compare/insulin-aspart-vs-lixisenatide,False,True,False,225,407
+Review overlap,/compare/glucagon-vs-insulin-aspart,metabolic,0.7333,0.8204,/compare/glucagon-vs-insulin-glulisine,False,True,False,234,409
+Review overlap,/compare/glucagon-vs-insulin-glulisine,metabolic,0.8721,0.8204,/compare/glucagon-vs-insulin-aspart,False,True,False,226,401
+Review overlap,/compare/insulin-aspart-vs-liraglutide,metabolic,0.6763,0.8114,/compare/insulin-glulisine-vs-liraglutide,False,True,False,217,384
+Review overlap,/compare/insulin-glulisine-vs-liraglutide,metabolic,0.8685,0.8114,/compare/insulin-aspart-vs-liraglutide,False,True,False,209,376
+Review overlap,/compare/dulaglutide-vs-insulin-aspart,metabolic,0.7333,0.8053,/compare/dulaglutide-vs-insulin-glulisine,False,True,False,219,365
+Review overlap,/compare/dulaglutide-vs-insulin-glulisine,metabolic,0.871,0.8053,/compare/dulaglutide-vs-insulin-aspart,False,True,False,211,357
+Review relevance and missing structures,/compare/insulin-degludec-vs-insulin-glulisine,metabolic,0.8727,0.7714,/compare/insulin-glargine-vs-insulin-glulisine,False,True,False,225,407
+Review relevance and missing structures,/compare/insulin-glargine-vs-insulin-glulisine,metabolic,0.753,0.7714,/compare/insulin-degludec-vs-insulin-glulisine,False,True,False,224,412
+Review relevance and missing structures,/compare/insulin-degludec-vs-lixisenatide,metabolic,0.751,0.7663,/compare/insulin-glargine-vs-lixisenatide,False,True,False,233,414
+Review relevance and missing structures,/compare/insulin-glargine-vs-lixisenatide,metabolic,0.753,0.7663,/compare/insulin-degludec-vs-lixisenatide,False,True,False,232,419
+Review relevance and missing structures,/compare/glucagon-vs-insulin-degludec,metabolic,0.7377,0.7642,/compare/glucagon-vs-insulin-glargine,False,True,False,234,408
+Review relevance and missing structures,/compare/glucagon-vs-insulin-glargine,metabolic,0.75,0.7642,/compare/glucagon-vs-insulin-degludec,False,True,False,233,413
+Review relevance and missing structures,/compare/insulin-degludec-vs-liraglutide,metabolic,0.7143,0.7366,/compare/insulin-glargine-vs-liraglutide,False,True,False,217,383
+Review relevance and missing structures,/compare/insulin-glargine-vs-liraglutide,metabolic,0.6875,0.7366,/compare/insulin-degludec-vs-liraglutide,False,True,False,216,388
+Review relevance and missing structures,/compare/insulin-aspart-vs-insulin-degludec,metabolic,0.7257,0.7362,/compare/insulin-degludec-vs-insulin-glulisine,False,True,False,233,415
+Review relevance and missing structures,/compare/insulin-aspart-vs-insulin-detemir,metabolic,0.871,0.729,/compare/insulin-detemir-vs-insulin-glulisine,False,True,False,225,396
+Review relevance and missing structures,/compare/insulin-detemir-vs-insulin-glulisine,metabolic,0.7478,0.729,/compare/insulin-aspart-vs-insulin-detemir,False,True,False,217,388
+Review relevance and missing structures,/compare/dulaglutide-vs-insulin-degludec,metabolic,0.7377,0.7279,/compare/dulaglutide-vs-insulin-glargine,False,True,False,219,364
+Review relevance and missing structures,/compare/dulaglutide-vs-insulin-glargine,metabolic,0.7115,0.7279,/compare/dulaglutide-vs-insulin-degludec,False,True,False,218,369
+Review relevance and missing structures,/compare/exenatide-vs-insulin-aspart,metabolic,0.663,0.7225,/compare/exenatide-vs-insulin-glulisine,False,True,False,253,426
+Review relevance and missing structures,/compare/exenatide-vs-insulin-glulisine,metabolic,0.8838,0.7225,/compare/exenatide-vs-insulin-aspart,False,True,False,243,416
+Review relevance and missing structures,/compare/darbepoetin-vs-epo,hematopoietic,0.8381,0.6972,/compare/darbepoetin-vs-filgrastim,False,True,False,207,295
+Review relevance and missing structures,/compare/darbepoetin-vs-filgrastim,hematopoietic,0.8458,0.6972,/compare/darbepoetin-vs-epo,False,True,False,205,294
+Review relevance and missing structures,/compare/exenatide-vs-insulin,metabolic,0.811,0.6964,/compare/exenatide-vs-insulin-lispro,False,True,False,245,379
+Review relevance and missing structures,/compare/exenatide-vs-insulin-lispro,metabolic,0.811,0.6964,/compare/exenatide-vs-insulin,False,True,False,242,375
+Review relevance and missing structures,/compare/epo-vs-pegfilgrastim,hematopoietic,0.8381,0.6887,/compare/filgrastim-vs-pegfilgrastim,False,True,False,211,286
+Review relevance and missing structures,/compare/filgrastim-vs-pegfilgrastim,hematopoietic,0.845,0.6887,/compare/epo-vs-pegfilgrastim,False,True,False,209,285
+Review relevance and missing structures,/compare/insulin-vs-lixisenatide,metabolic,0.7908,0.6832,/compare/insulin-lispro-vs-lixisenatide,False,True,False,225,368
+Review relevance and missing structures,/compare/insulin-lispro-vs-lixisenatide,metabolic,0.7908,0.6832,/compare/insulin-vs-lixisenatide,False,True,False,222,364
+Review relevance and missing structures,/compare/epo-vs-filgrastim,hematopoietic,0.8458,0.681,/compare/epo-vs-pegfilgrastim,False,True,False,223,301
+Review relevance and missing structures,/compare/glucagon-vs-insulin,metabolic,0.7917,0.68,/compare/glucagon-vs-insulin-lispro,False,True,False,226,362
+Review relevance and missing structures,/compare/glucagon-vs-insulin-lispro,metabolic,0.7917,0.68,/compare/glucagon-vs-insulin,False,True,False,223,358
+Review relevance and missing structures,/compare/darbepoetin-vs-pegfilgrastim,hematopoietic,0.845,0.6792,/compare/darbepoetin-vs-filgrastim,False,True,False,193,279
+Review relevance and missing structures,/compare/exenatide-vs-insulin-degludec,metabolic,0.7424,0.6715,/compare/exenatide-vs-insulin-glargine,False,True,False,251,423
+Review relevance and missing structures,/compare/exenatide-vs-insulin-glargine,metabolic,0.6469,0.6715,/compare/exenatide-vs-insulin-degludec,False,True,False,252,430
+Review relevance and missing structures,/compare/insulin-vs-liraglutide,metabolic,0.7733,0.6641,/compare/insulin-lispro-vs-liraglutide,False,True,False,209,337
+Review relevance and missing structures,/compare/insulin-lispro-vs-liraglutide,metabolic,0.7733,0.6641,/compare/insulin-vs-liraglutide,False,True,False,206,333
+Review relevance and missing structures,/compare/dulaglutide-vs-insulin,metabolic,0.7713,0.6462,/compare/dulaglutide-vs-insulin-lispro,False,True,False,211,318
+Review relevance and missing structures,/compare/dulaglutide-vs-insulin-lispro,metabolic,0.7713,0.6462,/compare/dulaglutide-vs-insulin,False,True,False,208,314
+Review relevance and missing structures,/compare/dulaglutide-vs-lixisenatide,metabolic,0.8657,0.643,/compare/insulin-lispro-vs-lixisenatide,False,True,False,219,364
+Review relevance and missing structures,/compare/etelcalcetide-vs-teriparatide,endocrine,0.8651,0.6351,/compare/teduglutide-vs-teriparatide,False,True,False,234,400
+Review relevance and missing structures,/compare/teduglutide-vs-teriparatide,endocrine,0.8645,0.6351,/compare/etelcalcetide-vs-teriparatide,False,True,False,234,398
+Review relevance and missing structures,/compare/cosyntropin-vs-teriparatide,endocrine,0.8651,0.6323,/compare/teduglutide-vs-teriparatide,False,True,False,234,404
+Review relevance and missing structures,/compare/glucagon-vs-lixisenatide,metabolic,0.7686,0.6317,/compare/dulaglutide-vs-lixisenatide,False,True,False,234,408
+Review relevance and missing structures,/compare/goserelin-vs-histrelin,reproductive,0.8716,0.631,/compare/goserelin-vs-nafarelin,False,True,False,238,403
+Review relevance and missing structures,/compare/goserelin-vs-nafarelin,reproductive,0.8716,0.631,/compare/goserelin-vs-histrelin,False,True,False,238,401
+Review relevance and missing structures,/compare/egf-vs-palifermin,growth_factors,0.8483,0.6305,/compare/follistatin-vs-palifermin,False,True,False,209,361
+Review relevance and missing structures,/compare/follistatin-vs-palifermin,growth_factors,0.8483,0.6305,/compare/egf-vs-palifermin,False,True,False,205,339
+Review relevance and missing structures,/compare/nafarelin-vs-triptorelin,reproductive,0.8716,0.63,/compare/cetrorelix-vs-triptorelin,False,True,False,238,386
+Review relevance and missing structures,/compare/desmopressin-vs-etelcalcetide,endocrine,0.8651,0.6293,/compare/desmopressin-vs-teduglutide,False,True,False,235,398
+Review relevance and missing structures,/compare/desmopressin-vs-teduglutide,endocrine,0.8651,0.6293,/compare/desmopressin-vs-etelcalcetide,False,True,False,235,396
+Review relevance and missing structures,/compare/dulaglutide-vs-insulin-detemir,metabolic,0.871,0.6291,/compare/glucagon-vs-insulin-detemir,False,True,False,211,345
+Review relevance and missing structures,/compare/glucagon-vs-insulin-detemir,metabolic,0.8721,0.6291,/compare/dulaglutide-vs-insulin-detemir,False,True,False,226,389
+Review relevance and missing structures,/compare/calcitonin-vs-etelcalcetide,endocrine,0.8651,0.625,/compare/calcitonin-vs-teduglutide,False,True,False,235,392
+Review relevance and missing structures,/compare/calcitonin-vs-teduglutide,endocrine,0.8698,0.625,/compare/calcitonin-vs-etelcalcetide,False,True,False,235,390
+Review relevance and missing structures,/compare/leuprolide-vs-nafarelin,reproductive,0.8624,0.6241,/compare/leuprolide-vs-triptorelin,False,True,False,226,377
+Review relevance and missing structures,/compare/leuprolide-vs-triptorelin,reproductive,0.8624,0.6241,/compare/leuprolide-vs-nafarelin,False,True,False,226,376
+Review relevance and missing structures,/compare/calcitonin-vs-teriparatide,endocrine,0.8692,0.6239,/compare/teduglutide-vs-teriparatide,False,True,False,234,410
+Review relevance and missing structures,/compare/histrelin-vs-nafarelin,reproductive,0.867,0.6238,/compare/histrelin-vs-triptorelin,False,True,False,238,389
+Review relevance and missing structures,/compare/histrelin-vs-triptorelin,reproductive,0.8716,0.6238,/compare/histrelin-vs-nafarelin,False,True,False,238,388
+Review relevance and missing structures,/compare/abaloparatide-vs-etelcalcetide,endocrine,0.8651,0.6233,/compare/abaloparatide-vs-teduglutide,False,True,False,234,388
+Review relevance and missing structures,/compare/abaloparatide-vs-teduglutide,endocrine,0.8651,0.6233,/compare/abaloparatide-vs-etelcalcetide,False,True,False,234,386
+Review relevance and missing structures,/compare/cosyntropin-vs-linaclotide,endocrine,0.8651,0.6227,/compare/etelcalcetide-vs-linaclotide,False,True,False,235,401
+Review relevance and missing structures,/compare/cosyntropin-vs-plecanatide,endocrine,0.8651,0.6227,/compare/etelcalcetide-vs-plecanatide,False,True,False,235,400
+Review relevance and missing structures,/compare/etelcalcetide-vs-linaclotide,endocrine,0.8651,0.6227,/compare/cosyntropin-vs-linaclotide,False,True,False,235,397
+Review relevance and missing structures,/compare/etelcalcetide-vs-plecanatide,endocrine,0.8651,0.6227,/compare/cosyntropin-vs-plecanatide,False,True,False,235,396
+Review relevance and missing structures,/compare/linaclotide-vs-teriparatide,endocrine,0.8651,0.6225,/compare/teduglutide-vs-teriparatide,False,True,False,234,415
+Review relevance and missing structures,/compare/calcitonin-vs-cosyntropin,endocrine,0.8651,0.6221,/compare/calcitonin-vs-teduglutide,False,True,False,235,396
+Review relevance and missing structures,/compare/abaloparatide-vs-cosyntropin,endocrine,0.8651,0.6204,/compare/abaloparatide-vs-teduglutide,False,True,False,234,392
+Review relevance and missing structures,/compare/cosyntropin-vs-etelcalcetide,endocrine,0.8651,0.6197,/compare/cosyntropin-vs-teduglutide,False,True,False,235,386
+Review relevance and missing structures,/compare/cosyntropin-vs-teduglutide,endocrine,0.8651,0.6197,/compare/cosyntropin-vs-etelcalcetide,False,True,False,235,384
+Review relevance and missing structures,/compare/exenatide-vs-insulin-detemir,metabolic,0.8838,0.6189,/compare/exenatide-vs-insulin-glulisine,False,True,False,243,404
+Review relevance and missing structures,/compare/plecanatide-vs-teriparatide,endocrine,0.8692,0.6184,/compare/teduglutide-vs-teriparatide,False,True,False,234,414
+Review relevance and missing structures,/compare/abaloparatide-vs-plecanatide,endocrine,0.8692,0.6183,/compare/calcitonin-vs-plecanatide,False,True,False,234,402
+Review relevance and missing structures,/compare/calcitonin-vs-plecanatide,endocrine,0.8692,0.6183,/compare/abaloparatide-vs-plecanatide,False,True,False,235,406
+Review relevance and missing structures,/compare/dulaglutide-vs-liraglutide,metabolic,0.6964,0.6179,/compare/insulin-lispro-vs-liraglutide,False,True,False,203,333
+Review relevance and missing structures,/compare/abaloparatide-vs-desmopressin,endocrine,0.8651,0.6178,/compare/calcitonin-vs-desmopressin,False,True,False,234,404
+Review relevance and missing structures,/compare/calcitonin-vs-desmopressin,endocrine,0.8651,0.6178,/compare/abaloparatide-vs-desmopressin,False,True,False,235,408
+Review relevance and missing structures,/compare/abaloparatide-vs-linaclotide,endocrine,0.8651,0.6171,/compare/etelcalcetide-vs-linaclotide,False,True,False,234,403
+Review relevance and missing structures,/compare/desmopressin-vs-teriparatide,endocrine,0.8651,0.6171,/compare/teduglutide-vs-teriparatide,False,True,False,234,416
+Review relevance and missing structures,/compare/calcitonin-vs-linaclotide,endocrine,0.8651,0.6169,/compare/abaloparatide-vs-linaclotide,False,True,False,235,407
+Review relevance and missing structures,/compare/cosyntropin-vs-desmopressin,endocrine,0.8651,0.6161,/compare/calcitonin-vs-desmopressin,False,True,False,235,402
+Review relevance and missing structures,/compare/histrelin-vs-leuprolide,reproductive,0.8624,0.6128,/compare/cetrorelix-vs-leuprolide,False,True,False,226,379
+Review relevance and missing structures,/compare/desmopressin-vs-linaclotide,endocrine,0.8651,0.6125,/compare/desmopressin-vs-teduglutide,False,True,False,235,413
+Review relevance and missing structures,/compare/desmopressin-vs-plecanatide,endocrine,0.8651,0.6125,/compare/desmopressin-vs-teduglutide,False,True,False,235,412
+Review relevance and missing structures,/compare/abaloparatide-vs-calcitonin,endocrine,0.8692,0.6119,/compare/abaloparatide-vs-teduglutide,False,True,False,234,398
+Review relevance and missing structures,/compare/etelcalcetide-vs-teduglutide,endocrine,0.8651,0.6103,/compare/cosyntropin-vs-teduglutide,False,True,False,235,380
+Review relevance and missing structures,/compare/insulin-detemir-vs-lixisenatide,metabolic,0.8716,0.6082,/compare/insulin-glulisine-vs-lixisenatide,False,True,False,225,395
+Review relevance and missing structures,/compare/insulin-degludec-vs-insulin-detemir,metabolic,0.8727,0.6057,/compare/insulin-degludec-vs-insulin-glulisine,False,True,False,225,395
+Review relevance and missing structures,/compare/glucagon-vs-liraglutide,metabolic,0.7589,0.6053,/compare/dulaglutide-vs-liraglutide,False,True,False,218,377
+Review relevance and missing structures,/compare/linaclotide-vs-teduglutide,endocrine,0.8651,0.6049,/compare/linaclotide-vs-teriparatide,False,True,False,235,395
+Review relevance and missing structures,/compare/goserelin-vs-leuprolide,reproductive,0.8624,0.6031,/compare/histrelin-vs-leuprolide,False,True,False,226,391
+Review relevance and missing structures,/compare/plecanatide-vs-teduglutide,endocrine,0.8698,0.6009,/compare/plecanatide-vs-teriparatide,False,True,False,235,394
+Review relevance and missing structures,/compare/liraglutide-vs-lixisenatide,metabolic,0.7478,0.5991,/compare/dulaglutide-vs-lixisenatide,False,True,False,217,383
+Review relevance and missing structures,/compare/insulin-vs-insulin-degludec,metabolic,0.728,0.5972,/compare/dulaglutide-vs-insulin-degludec,False,True,False,225,368
+Review relevance and missing structures,/compare/insulin-detemir-vs-liraglutide,metabolic,0.8685,0.5969,/compare/insulin-glulisine-vs-liraglutide,False,True,False,209,364
+Review relevance and missing structures,/compare/dulaglutide-vs-glucagon,metabolic,0.8657,0.5927,/compare/glucagon-vs-lixisenatide,False,True,False,220,358
+Review relevance and missing structures,/compare/insulin-vs-insulin-glulisine,metabolic,0.8727,0.5887,/compare/dulaglutide-vs-insulin-glulisine,False,True,False,217,361
+Review relevance and missing structures,/compare/insulin-degludec-vs-insulin-lispro,metabolic,0.728,0.586,/compare/insulin-degludec-vs-insulin-detemir,False,True,False,222,364
+Review relevance and missing structures,/compare/insulin-vs-insulin-detemir,metabolic,0.8727,0.5797,/compare/dulaglutide-vs-insulin-detemir,False,True,False,217,349
+Review relevance and missing structures,/compare/hgh-fragment-176-191-vs-octreotide,growth_hormone_family,0.6479,0.5768,/compare/hgh-fragment-176-191-vs-pasireotide,False,True,False,232,364
+Review relevance and missing structures,/compare/hgh-fragment-176-191-vs-pasireotide,growth_hormone_family,0.6737,0.5768,/compare/hgh-fragment-176-191-vs-octreotide,False,True,False,266,432
+Review relevance and missing structures,/compare/exenatide-vs-glucagon,metabolic,0.8802,0.572,/compare/exenatide-vs-insulin-detemir,False,True,False,252,417
+Review relevance and missing structures,/compare/igf-1-des-vs-octreotide,growth_hormone_family,0.6404,0.5636,/compare/igf-1-des-vs-pasireotide,False,True,False,234,354
+Review relevance and missing structures,/compare/igf-1-des-vs-pasireotide,growth_hormone_family,0.6634,0.5636,/compare/igf-1-des-vs-octreotide,False,True,False,267,422
+Review relevance and missing structures,/compare/hgh-fragment-176-191-vs-lanreotide,growth_hormone_family,0.66,0.5633,/compare/hgh-fragment-176-191-vs-octreotide,False,True,False,263,424
+Review relevance and missing structures,/compare/insulin-detemir-vs-insulin-lispro,metabolic,0.8727,0.5628,/compare/insulin-glulisine-vs-insulin-lispro,False,True,False,214,345
+Review relevance and missing structures,/compare/insulin-glulisine-vs-insulin-lispro,metabolic,0.8727,0.5628,/compare/insulin-detemir-vs-insulin-lispro,False,True,False,214,357
+Review relevance and missing structures,/compare/octreotide-vs-pasireotide,growth_hormone_family,0.6737,0.5562,/compare/hgh-fragment-176-191-vs-pasireotide,False,True,False,253,382
+Review relevance and missing structures,/compare/igf-1-des-vs-lanreotide,growth_hormone_family,0.6634,0.554,/compare/hgh-fragment-176-191-vs-lanreotide,False,True,False,264,414
+Review relevance and missing structures,/compare/becaplermin-vs-follistatin,growth_factors,0.7752,0.5481,/compare/follistatin-vs-palifermin,False,True,False,206,339
+Review relevance and missing structures,/compare/dulaglutide-vs-exenatide,metabolic,0.6667,0.5443,/compare/exenatide-vs-glucagon,False,True,False,237,373
+Review relevance and missing structures,/compare/exenatide-vs-liraglutide,metabolic,0.6856,0.5388,/compare/exenatide-vs-glucagon,False,True,False,235,392
+Review relevance and missing structures,/compare/hgh-fragment-176-191-vs-igf-1,growth_hormone_family,0.607,0.5265,/compare/hgh-fragment-176-191-vs-octreotide,False,True,False,249,422
+Review relevance and missing structures,/compare/igf-1-vs-igf-1-des,growth_hormone_family,0.6215,0.5262,/compare/igf-1-vs-octreotide,False,True,False,251,412
+Review relevance and missing structures,/compare/igf-1-vs-octreotide,growth_hormone_family,0.5985,0.5262,/compare/igf-1-vs-igf-1-des,False,True,False,236,372
+Review relevance and missing structures,/compare/hgh-vs-igf-1-des,growth_hormone_family,0.6215,0.5248,/compare/igf-1-vs-igf-1-des,False,True,False,236,393
+Review relevance and missing structures,/compare/igf-1-vs-lanreotide,growth_hormone_family,0.6031,0.5221,/compare/igf-1-vs-pasireotide,False,True,False,268,433
+Review relevance and missing structures,/compare/igf-1-vs-pasireotide,growth_hormone_family,0.6031,0.5221,/compare/igf-1-vs-lanreotide,False,True,False,271,441
+Review relevance and missing structures,/compare/hgh-fragment-176-191-vs-igf-1-des,growth_hormone_family,0.6204,0.5214,/compare/aod-9604-vs-igf-1-des,False,True,False,246,403
+Review relevance and missing structures,/compare/hgh-vs-pasireotide,growth_hormone_family,0.5937,0.5196,/compare/igf-1-vs-pasireotide,False,True,False,257,422
+Review relevance and missing structures,/compare/hgh-vs-lanreotide,growth_hormone_family,0.5897,0.5123,/compare/igf-1-vs-lanreotide,False,True,False,254,414
+Review relevance and missing structures,/compare/hgh-vs-octreotide,growth_hormone_family,0.5985,0.5,/compare/hgh-vs-igf-1-des,False,True,False,222,353
+Review relevance and missing structures,/compare/lanreotide-vs-octreotide,growth_hormone_family,0.576,0.459,/compare/lanreotide-vs-tesamorelin,False,True,False,250,374
+Review relevance and missing structures,/compare/hgh-vs-igf-1,growth_hormone_family,0.4823,0.4524,/compare/igf-1-vs-octreotide,False,True,False,239,411
+Alignment available,/compare/cagrilintide-vs-insulin,metabolic,0.8476,0.7526,/compare/cagrilintide-vs-insulin-lispro,False,True,True,402,528
+Alignment available,/compare/cagrilintide-vs-insulin-lispro,metabolic,0.8476,0.7526,/compare/cagrilintide-vs-insulin,False,True,True,399,524
+Check structural coverage,/compare/insulin-aspart-vs-semaglutide,metabolic,0.678,0.7355,/compare/insulin-glulisine-vs-semaglutide,False,True,False,267,456
+Check structural coverage,/compare/insulin-glulisine-vs-semaglutide,metabolic,0.8927,0.7355,/compare/insulin-aspart-vs-semaglutide,False,True,False,257,446
+Check structural coverage,/compare/insulin-aspart-vs-tirzepatide,metabolic,0.6801,0.73,/compare/insulin-glulisine-vs-tirzepatide,False,True,False,269,439
+Check structural coverage,/compare/insulin-glulisine-vs-tirzepatide,metabolic,0.8935,0.73,/compare/insulin-aspart-vs-tirzepatide,False,True,False,259,429
+Check structural coverage,/compare/insulin-aspart-vs-survodutide,metabolic,0.6632,0.7234,/compare/insulin-glulisine-vs-survodutide,False,True,False,262,437
+Check structural coverage,/compare/insulin-glulisine-vs-survodutide,metabolic,0.8898,0.7234,/compare/insulin-aspart-vs-survodutide,False,True,False,252,427
+Check structural coverage,/compare/insulin-aspart-vs-mazdutide,metabolic,0.6772,0.721,/compare/insulin-glulisine-vs-mazdutide,False,True,False,256,430
+Check structural coverage,/compare/insulin-glulisine-vs-mazdutide,metabolic,0.8871,0.721,/compare/insulin-aspart-vs-mazdutide,False,True,False,246,420
+Check structural coverage,/compare/insulin-aspart-vs-retatrutide,metabolic,0.6772,0.7162,/compare/insulin-glulisine-vs-retatrutide,False,True,False,256,421
+Check structural coverage,/compare/insulin-glulisine-vs-retatrutide,metabolic,0.8871,0.7162,/compare/insulin-aspart-vs-retatrutide,False,True,False,246,411
+Check structural coverage,/compare/insulin-vs-semaglutide,metabolic,0.8125,0.7088,/compare/insulin-lispro-vs-semaglutide,False,True,False,258,409
+Check structural coverage,/compare/insulin-lispro-vs-semaglutide,metabolic,0.8125,0.7088,/compare/insulin-vs-semaglutide,False,True,False,255,405
+Check structural coverage,/compare/insulin-vs-tirzepatide,metabolic,0.8168,0.7037,/compare/insulin-lispro-vs-tirzepatide,False,True,False,260,392
+Check structural coverage,/compare/insulin-lispro-vs-tirzepatide,metabolic,0.8168,0.7037,/compare/insulin-vs-tirzepatide,False,True,False,257,388
+Check structural coverage,/compare/insulin-vs-survodutide,metabolic,0.8038,0.6956,/compare/insulin-lispro-vs-survodutide,False,True,False,253,390
+Check structural coverage,/compare/insulin-lispro-vs-survodutide,metabolic,0.8038,0.6956,/compare/insulin-vs-survodutide,False,True,False,250,386
+Check structural coverage,/compare/insulin-vs-mazdutide,metabolic,0.7992,0.6927,/compare/insulin-lispro-vs-mazdutide,False,True,False,247,383
+Check structural coverage,/compare/insulin-lispro-vs-mazdutide,metabolic,0.7992,0.6927,/compare/insulin-vs-mazdutide,False,True,False,244,379
+Check structural coverage,/compare/insulin-vs-retatrutide,metabolic,0.7992,0.6867,/compare/insulin-lispro-vs-retatrutide,False,True,False,247,374
+Check structural coverage,/compare/insulin-lispro-vs-retatrutide,metabolic,0.7992,0.6867,/compare/insulin-vs-retatrutide,False,True,False,244,370
+Check structural coverage,/compare/ghrp-2-vs-igf-1-lr3,growth_hormone_family,0.7617,0.6809,/compare/hexarelin-vs-igf-1-lr3,False,True,False,552,686
+Check structural coverage,/compare/hexarelin-vs-igf-1-lr3,growth_hormone_family,0.7617,0.6809,/compare/ghrp-2-vs-igf-1-lr3,False,True,False,550,679
+Check structural coverage,/compare/ghrp-6-vs-igf-1-lr3,growth_hormone_family,0.7612,0.6772,/compare/hexarelin-vs-igf-1-lr3,False,True,False,565,704
+Check structural coverage,/compare/insulin-degludec-vs-semaglutide,metabolic,0.7544,0.6757,/compare/insulin-glargine-vs-semaglutide,False,True,False,264,453
+Check structural coverage,/compare/insulin-glargine-vs-semaglutide,metabolic,0.6513,0.6757,/compare/insulin-degludec-vs-semaglutide,False,True,False,265,460
+Check structural coverage,/compare/insulin-degludec-vs-tirzepatide,metabolic,0.7561,0.6693,/compare/insulin-glargine-vs-tirzepatide,False,True,False,266,436
+Check structural coverage,/compare/insulin-glargine-vs-tirzepatide,metabolic,0.6525,0.6693,/compare/insulin-degludec-vs-tirzepatide,False,True,False,267,443
+Check structural coverage,/compare/insulin-degludec-vs-survodutide,metabolic,0.7482,0.6607,/compare/insulin-glargine-vs-survodutide,False,True,False,259,434
+Check structural coverage,/compare/insulin-glargine-vs-survodutide,metabolic,0.6644,0.6607,/compare/insulin-degludec-vs-survodutide,False,True,False,260,441
+Check structural coverage,/compare/insulin-degludec-vs-mazdutide,metabolic,0.7426,0.6579,/compare/insulin-glargine-vs-mazdutide,False,True,False,253,427
+Check structural coverage,/compare/insulin-glargine-vs-mazdutide,metabolic,0.6783,0.6579,/compare/insulin-degludec-vs-mazdutide,False,True,False,254,434
+Alignment available,/compare/cagrilintide-vs-insulin-aspart,metabolic,0.7556,0.6546,/compare/cagrilintide-vs-insulin,False,True,True,411,575
+Alignment available,/compare/ll-37-vs-selank,named,0.7539,0.6545,/compare/ll-37-vs-semax,False,True,True,580,720
+Alignment available,/compare/ll-37-vs-semax,named,0.7539,0.6545,/compare/ll-37-vs-selank,False,True,True,566,704
+Check structural coverage,/compare/dulaglutide-vs-semaglutide,metabolic,0.7719,0.6541,/compare/glucagon-vs-semaglutide,False,True,False,250,403
+Check structural coverage,/compare/glucagon-vs-semaglutide,metabolic,0.8893,0.6541,/compare/dulaglutide-vs-semaglutide,False,True,False,266,447
+Check structural coverage,/compare/insulin-degludec-vs-retatrutide,metabolic,0.7426,0.6524,/compare/insulin-glargine-vs-retatrutide,False,True,False,253,418
+Check structural coverage,/compare/insulin-glargine-vs-retatrutide,metabolic,0.6783,0.6524,/compare/insulin-degludec-vs-retatrutide,False,True,False,254,425
+Check structural coverage,/compare/kisspeptin-10-vs-nafarelin,reproductive,0.8897,0.6508,/compare/kisspeptin-10-vs-triptorelin,False,True,False,271,411
+Check structural coverage,/compare/kisspeptin-10-vs-triptorelin,reproductive,0.8897,0.6508,/compare/kisspeptin-10-vs-nafarelin,False,True,False,271,410
+Check structural coverage,/compare/selank-vs-thymosin-alpha-1,named,0.7582,0.6496,/compare/semax-vs-thymosin-alpha-1,False,True,False,462,621
+Check structural coverage,/compare/semax-vs-thymosin-alpha-1,named,0.7582,0.6496,/compare/selank-vs-thymosin-alpha-1,False,True,False,448,605
+Check structural coverage,/compare/lixisenatide-vs-semaglutide,metabolic,0.8893,0.6486,/compare/dulaglutide-vs-semaglutide,False,True,False,265,453
+Check structural coverage,/compare/dulaglutide-vs-tirzepatide,metabolic,0.7727,0.6481,/compare/glucagon-vs-tirzepatide,False,True,False,252,386
+Check structural coverage,/compare/glucagon-vs-tirzepatide,metabolic,0.8902,0.6481,/compare/dulaglutide-vs-tirzepatide,False,True,False,268,430
+Check structural coverage,/compare/ghrp-2-vs-tesamorelin,growth_hormone_family,0.7273,0.6477,/compare/hexarelin-vs-tesamorelin,False,True,False,457,597
+Check structural coverage,/compare/hexarelin-vs-tesamorelin,growth_hormone_family,0.7273,0.6477,/compare/ghrp-2-vs-tesamorelin,False,True,False,455,590
+Check structural coverage,/compare/nafarelin-vs-oxytocin,reproductive,0.8793,0.6473,/compare/cetrorelix-vs-oxytocin,False,True,False,234,393
+Check structural coverage,/compare/dulaglutide-vs-survodutide,metabolic,0.7701,0.6445,/compare/glucagon-vs-survodutide,False,True,False,245,384
+Check structural coverage,/compare/glucagon-vs-survodutide,metabolic,0.8889,0.6445,/compare/dulaglutide-vs-survodutide,False,True,False,261,428
+Check structural coverage,/compare/lixisenatide-vs-tirzepatide,metabolic,0.8902,0.6426,/compare/dulaglutide-vs-tirzepatide,False,True,False,267,436
+Check structural coverage,/compare/insulin-detemir-vs-semaglutide,metabolic,0.8927,0.6416,/compare/insulin-glulisine-vs-semaglutide,False,True,False,257,434
+Check structural coverage,/compare/dulaglutide-vs-mazdutide,metabolic,0.7647,0.6415,/compare/glucagon-vs-mazdutide,False,True,False,239,377
+Check structural coverage,/compare/glucagon-vs-mazdutide,metabolic,0.8863,0.6415,/compare/dulaglutide-vs-mazdutide,False,True,False,255,421
+Editorial answer,/compare/insulin-vs-insulin-aspart,metabolic,0.6037,0.6402,/compare/insulin-aspart-vs-insulin-lispro,True,True,True,806,816
+Editorial answer,/compare/insulin-aspart-vs-insulin-lispro,metabolic,0.6324,0.6402,/compare/insulin-vs-insulin-aspart,True,True,True,816,826
+Check structural coverage,/compare/histrelin-vs-oxytocin,reproductive,0.8793,0.6392,/compare/nafarelin-vs-oxytocin,False,True,False,234,395
+Check structural coverage,/compare/lixisenatide-vs-survodutide,metabolic,0.8889,0.6391,/compare/dulaglutide-vs-survodutide,False,True,False,260,434
+Check structural coverage,/compare/cetrorelix-vs-kisspeptin-10,reproductive,0.7526,0.6383,/compare/histrelin-vs-kisspeptin-10,False,True,False,278,416
+Check structural coverage,/compare/histrelin-vs-kisspeptin-10,reproductive,0.8897,0.6383,/compare/cetrorelix-vs-kisspeptin-10,False,True,False,271,413
+Check structural coverage,/compare/ghrp-2-vs-sermorelin,growth_hormone_family,0.7158,0.6366,/compare/hexarelin-vs-sermorelin,False,True,False,444,586
+Check structural coverage,/compare/hexarelin-vs-sermorelin,growth_hormone_family,0.7158,0.6366,/compare/ghrp-2-vs-sermorelin,False,True,False,442,579
+Check structural coverage,/compare/ghrp-6-vs-tesamorelin,growth_hormone_family,0.7149,0.6365,/compare/hexarelin-vs-tesamorelin,False,True,False,470,615
+Check structural coverage,/compare/lixisenatide-vs-mazdutide,metabolic,0.8863,0.636,/compare/dulaglutide-vs-mazdutide,False,True,False,254,427
+Check structural coverage,/compare/insulin-detemir-vs-tirzepatide,metabolic,0.8935,0.6356,/compare/insulin-glulisine-vs-tirzepatide,False,True,False,259,417
+Check structural coverage,/compare/dulaglutide-vs-retatrutide,metabolic,0.7647,0.6352,/compare/glucagon-vs-retatrutide,False,True,False,239,368
+Check structural coverage,/compare/glucagon-vs-retatrutide,metabolic,0.8863,0.6352,/compare/dulaglutide-vs-retatrutide,False,True,False,255,412
+Check structural coverage,/compare/cjc-1295-vs-ghrp-2,growth_hormone_family,0.7149,0.6313,/compare/cjc-1295-vs-hexarelin,False,True,False,449,580
+Check structural coverage,/compare/cjc-1295-vs-hexarelin,growth_hormone_family,0.7149,0.6313,/compare/cjc-1295-vs-ghrp-2,False,True,False,447,573
+Check structural coverage,/compare/cagrilintide-vs-dulaglutide,metabolic,0.7619,0.6311,/compare/cagrilintide-vs-glucagon,False,True,False,236,364
+Check structural coverage,/compare/cagrilintide-vs-glucagon,metabolic,0.8849,0.6311,/compare/cagrilintide-vs-dulaglutide,False,True,False,252,408
+Check structural coverage,/compare/goserelin-vs-kisspeptin-10,reproductive,0.8897,0.6303,/compare/histrelin-vs-kisspeptin-10,False,True,False,271,425
+Check structural coverage,/compare/insulin-detemir-vs-survodutide,metabolic,0.8898,0.6299,/compare/insulin-glulisine-vs-survodutide,False,True,False,252,415
+Check structural coverage,/compare/lixisenatide-vs-retatrutide,metabolic,0.8863,0.6296,/compare/dulaglutide-vs-retatrutide,False,True,False,254,418
+Alignment available,/compare/bpc-157-vs-selank,named,0.7324,0.6291,/compare/bpc-157-vs-semax,False,True,True,515,657
+Alignment available,/compare/bpc-157-vs-semax,named,0.7324,0.6291,/compare/bpc-157-vs-selank,False,True,True,501,641
+Check structural coverage,/compare/insulin-detemir-vs-mazdutide,metabolic,0.8871,0.6268,/compare/insulin-glulisine-vs-mazdutide,False,True,False,246,408
+Check structural coverage,/compare/ghrp-6-vs-sermorelin,growth_hormone_family,0.704,0.6258,/compare/hexarelin-vs-sermorelin,False,True,False,457,604
+Check structural coverage,/compare/cagrilintide-vs-lixisenatide,metabolic,0.8849,0.6256,/compare/cagrilintide-vs-dulaglutide,False,True,False,251,414
+Check structural coverage,/compare/liraglutide-vs-semaglutide,metabolic,0.7719,0.6232,/compare/dulaglutide-vs-semaglutide,False,True,False,249,423
+Check structural coverage,/compare/goserelin-vs-oxytocin,reproductive,0.8712,0.6231,/compare/nafarelin-vs-oxytocin,False,True,False,234,407
+Alignment available,/compare/humanin-vs-selank,named,0.7148,0.6209,/compare/humanin-vs-semax,False,True,True,527,667
+Alignment available,/compare/humanin-vs-semax,named,0.7148,0.6209,/compare/humanin-vs-selank,False,True,True,513,651
+Check structural coverage,/compare/insulin-detemir-vs-retatrutide,metabolic,0.8871,0.6205,/compare/insulin-glulisine-vs-retatrutide,False,True,False,246,399
+Alignment available,/compare/dsip-vs-selank,named,0.7244,0.6171,/compare/dsip-vs-semax,False,True,True,479,615
+Alignment available,/compare/dsip-vs-semax,named,0.7244,0.6171,/compare/dsip-vs-selank,False,True,True,465,599
+Check structural coverage,/compare/liraglutide-vs-tirzepatide,metabolic,0.7727,0.6169,/compare/dulaglutide-vs-tirzepatide,False,True,False,251,406
+Check structural coverage,/compare/cagrilintide-vs-insulin-detemir,metabolic,0.8857,0.6165,/compare/cagrilintide-vs-insulin-glulisine,False,True,False,243,395
+Check structural coverage,/compare/cagrilintide-vs-insulin-glulisine,metabolic,0.8857,0.6165,/compare/cagrilintide-vs-insulin-detemir,False,True,False,243,407
+Alignment available,/compare/selank-vs-shlp2,named,0.7016,0.6156,/compare/semax-vs-shlp2,False,True,True,542,687
+Alignment available,/compare/semax-vs-shlp2,named,0.7016,0.6156,/compare/selank-vs-shlp2,False,True,True,525,668
+Check structural coverage,/compare/liraglutide-vs-survodutide,metabolic,0.7701,0.6142,/compare/dulaglutide-vs-survodutide,False,True,False,244,404
+Check structural coverage,/compare/liraglutide-vs-mazdutide,metabolic,0.7647,0.6109,/compare/dulaglutide-vs-mazdutide,False,True,False,238,397
+Check structural coverage,/compare/ipamorelin-vs-tesamorelin,growth_hormone_family,0.6799,0.6107,/compare/hexarelin-vs-tesamorelin,False,True,False,460,609
+Check structural coverage,/compare/tb-500-vs-thymosin-alpha-1,named,0.693,0.6104,/compare/semax-vs-thymosin-alpha-1,False,True,False,456,608
+Check structural coverage,/compare/selank-vs-tb-500,named,0.7335,0.6096,/compare/semax-vs-tb-500,False,True,False,412,554
+Check structural coverage,/compare/semax-vs-tb-500,named,0.7335,0.6096,/compare/selank-vs-tb-500,False,True,False,398,538
+Check structural coverage,/compare/aod-9604-vs-ghrp-2,growth_hormone_family,0.6977,0.6077,/compare/aod-9604-vs-hexarelin,False,True,False,423,551
+Check structural coverage,/compare/aod-9604-vs-hexarelin,growth_hormone_family,0.6977,0.6077,/compare/aod-9604-vs-ghrp-2,False,True,False,421,544
+Check structural coverage,/compare/liraglutide-vs-retatrutide,metabolic,0.7647,0.604,/compare/dulaglutide-vs-retatrutide,False,True,False,238,388
+Check structural coverage,/compare/cagrilintide-vs-insulin-degludec,metabolic,0.7398,0.6017,/compare/cagrilintide-vs-insulin-detemir,False,True,False,250,414
+Check structural coverage,/compare/cagrilintide-vs-liraglutide,metabolic,0.7619,0.5996,/compare/cagrilintide-vs-dulaglutide,False,True,False,235,384
+Check structural coverage,/compare/ipamorelin-vs-sermorelin,growth_hormone_family,0.666,0.5982,/compare/hexarelin-vs-sermorelin,False,True,False,447,598
+Check structural coverage,/compare/aod-9604-vs-ghrp-6,growth_hormone_family,0.6879,0.598,/compare/aod-9604-vs-hexarelin,False,True,False,436,569
+Alignment available,/compare/ghk-cu-vs-selank,named,0.6842,0.5974,/compare/ghk-cu-vs-semax,False,True,True,471,622
+Alignment available,/compare/ghk-cu-vs-semax,named,0.6842,0.5974,/compare/ghk-cu-vs-selank,False,True,True,458,607
+Check structural coverage,/compare/cjc-1295-vs-igf-1-lr3,growth_hormone_family,0.6546,0.5937,/compare/ghrp-2-vs-igf-1-lr3,False,True,False,593,735
+Check structural coverage,/compare/ghrp-2-vs-pasireotide,growth_hormone_family,0.6809,0.593,/compare/hexarelin-vs-pasireotide,False,True,False,301,443
+Check structural coverage,/compare/hexarelin-vs-pasireotide,growth_hormone_family,0.6809,0.593,/compare/ghrp-2-vs-pasireotide,False,True,False,299,436
+Check structural coverage,/compare/ghrp-2-vs-igf-1,growth_hormone_family,0.6656,0.5914,/compare/hexarelin-vs-igf-1,False,True,False,282,432
+Check structural coverage,/compare/hexarelin-vs-igf-1,growth_hormone_family,0.6656,0.5914,/compare/ghrp-2-vs-igf-1,False,True,False,280,425
+Check structural coverage,/compare/mazdutide-vs-tirzepatide,metabolic,0.6861,0.5903,/compare/survodutide-vs-tirzepatide,False,True,False,502,665
+Check structural coverage,/compare/survodutide-vs-tirzepatide,metabolic,0.6861,0.5903,/compare/mazdutide-vs-tirzepatide,False,True,False,498,662
+Check structural coverage,/compare/ghrp-2-vs-igf-1-des,growth_hormone_family,0.6913,0.5895,/compare/hexarelin-vs-igf-1-des,False,True,False,280,414
+Check structural coverage,/compare/hexarelin-vs-igf-1-des,growth_hormone_family,0.6913,0.5895,/compare/ghrp-2-vs-igf-1-des,False,True,False,278,407
+Alignment available,/compare/insulin-aspart-vs-insulin-glargine,metabolic,0.6896,0.5895,/compare/insulin-glargine-vs-insulin-lispro,False,True,True,754,942
+Alignment available,/compare/insulin-glargine-vs-insulin-lispro,metabolic,0.63,0.5895,/compare/insulin-aspart-vs-insulin-glargine,False,True,True,749,897
+Check structural coverage,/compare/ghrp-2-vs-hgh-fragment-176-191,growth_hormone_family,0.6835,0.5887,/compare/hexarelin-vs-hgh-fragment-176-191,False,True,False,279,424
+Check structural coverage,/compare/hexarelin-vs-hgh-fragment-176-191,growth_hormone_family,0.686,0.5887,/compare/ghrp-2-vs-hgh-fragment-176-191,False,True,False,277,417
+Check structural coverage,/compare/mots-c-vs-thymosin-alpha-1,named,0.6591,0.5867,/compare/semax-vs-thymosin-alpha-1,False,True,False,465,616
+Check structural coverage,/compare/ghrp-2-vs-lanreotide,growth_hormone_family,0.6779,0.5865,/compare/hexarelin-vs-lanreotide,False,True,False,298,435
+Check structural coverage,/compare/hexarelin-vs-lanreotide,growth_hormone_family,0.6779,0.5865,/compare/ghrp-2-vs-lanreotide,False,True,False,296,428
+Check structural coverage,/compare/humanin-vs-thymosin-alpha-1,named,0.6047,0.5848,/compare/shlp2-vs-thymosin-alpha-1,False,True,False,472,622
+Check structural coverage,/compare/shlp2-vs-thymosin-alpha-1,named,0.5985,0.5848,/compare/humanin-vs-thymosin-alpha-1,False,True,False,482,637
+Check structural coverage,/compare/bpc-157-vs-thymosin-alpha-1,named,0.6503,0.5836,/compare/semax-vs-thymosin-alpha-1,False,True,False,469,621
+Alignment available,/compare/epitalon-vs-selank,named,0.6647,0.5814,/compare/epitalon-vs-semax,False,True,True,494,637
+Alignment available,/compare/epitalon-vs-semax,named,0.6647,0.5814,/compare/epitalon-vs-selank,False,True,True,477,618
+Check structural coverage,/compare/epitalon-vs-thymosin-alpha-1,named,0.6473,0.5796,/compare/selank-vs-thymosin-alpha-1,False,True,False,456,609
+Check structural coverage,/compare/dsip-vs-thymosin-alpha-1,named,0.6337,0.5769,/compare/semax-vs-thymosin-alpha-1,False,True,False,436,582
+Check structural coverage,/compare/ghrp-6-vs-pasireotide,growth_hormone_family,0.654,0.5769,/compare/hexarelin-vs-pasireotide,False,True,False,312,459
+Editorial answer,/compare/insulin-vs-insulin-glargine,metabolic,0.6896,0.5768,/compare/insulin-vs-insulin-aspart,True,True,True,820,826
+Check structural coverage,/compare/ghrp-6-vs-igf-1,growth_hormone_family,0.6442,0.5752,/compare/hexarelin-vs-igf-1,False,True,False,293,448
+Check structural coverage,/compare/cjc-1295-vs-tesamorelin,growth_hormone_family,0.6348,0.5751,/compare/hexarelin-vs-tesamorelin,False,True,False,498,646
+Alignment available,/compare/mots-c-vs-selank,named,0.6505,0.5736,/compare/mots-c-vs-semax,False,True,True,515,656
+Alignment available,/compare/mots-c-vs-semax,named,0.6505,0.5736,/compare/mots-c-vs-selank,False,True,True,497,636
+Check structural coverage,/compare/ghrp-2-vs-hgh,growth_hormone_family,0.6513,0.5726,/compare/hexarelin-vs-hgh,False,True,False,269,413
+Check structural coverage,/compare/hexarelin-vs-hgh,growth_hormone_family,0.6513,0.5726,/compare/ghrp-2-vs-hgh,False,True,False,267,406
+Check structural coverage,/compare/cagrilintide-vs-mazdutide,metabolic,0.6562,0.5714,/compare/cagrilintide-vs-retatrutide,False,True,False,485,642
+Check structural coverage,/compare/cagrilintide-vs-retatrutide,metabolic,0.6482,0.5714,/compare/cagrilintide-vs-mazdutide,False,True,False,495,643
+Check structural coverage,/compare/ghrp-6-vs-lanreotide,growth_hormone_family,0.6509,0.5703,/compare/hexarelin-vs-lanreotide,False,True,False,309,451
+Check structural coverage,/compare/exenatide-vs-mazdutide,metabolic,0.6984,0.5701,/compare/exenatide-vs-retatrutide,False,True,False,274,438
+Check structural coverage,/compare/exenatide-vs-retatrutide,metabolic,0.6984,0.5701,/compare/exenatide-vs-mazdutide,False,True,False,274,429
+Check structural coverage,/compare/ghrp-6-vs-hgh-fragment-176-191,growth_hormone_family,0.6958,0.5694,/compare/ghrp-6-vs-octreotide,False,True,False,290,440
+Check structural coverage,/compare/ghrp-6-vs-octreotide,growth_hormone_family,0.6731,0.5694,/compare/ghrp-6-vs-hgh-fragment-176-191,False,True,False,276,390
+Check structural coverage,/compare/ghrp-6-vs-igf-1-des,growth_hormone_family,0.6958,0.568,/compare/hexarelin-vs-igf-1-des,False,True,False,291,430
+Alignment available,/compare/cagrilintide-vs-insulin-glargine,metabolic,0.6499,0.567,/compare/cagrilintide-vs-insulin-lispro,False,True,True,412,582
+Check structural coverage,/compare/aod-9604-vs-ipamorelin,growth_hormone_family,0.6414,0.5647,/compare/aod-9604-vs-hexarelin,False,True,False,426,563
+Check structural coverage,/compare/cagrilintide-vs-survodutide,metabolic,0.6562,0.564,/compare/cagrilintide-vs-mazdutide,False,True,False,481,639
+Check structural coverage,/compare/hgh-fragment-176-191-vs-sermorelin,growth_hormone_family,0.691,0.5631,/compare/igf-1-des-vs-sermorelin,False,True,False,272,436
+Check structural coverage,/compare/igf-1-des-vs-sermorelin,growth_hormone_family,0.691,0.5631,/compare/hgh-fragment-176-191-vs-sermorelin,False,True,False,273,426
+Check structural coverage,/compare/ghrp-2-vs-octreotide,growth_hormone_family,0.6838,0.5628,/compare/hexarelin-vs-octreotide,False,True,False,265,374
+Check structural coverage,/compare/hexarelin-vs-octreotide,growth_hormone_family,0.6838,0.5628,/compare/ghrp-2-vs-octreotide,False,True,False,263,367
+Check structural coverage,/compare/ghk-cu-vs-thymosin-alpha-1,named,0.6273,0.562,/compare/epitalon-vs-thymosin-alpha-1,False,True,False,435,596
+Check structural coverage,/compare/cjc-1295-vs-sermorelin,growth_hormone_family,0.6209,0.5616,/compare/hexarelin-vs-sermorelin,False,True,False,485,635
+Check structural coverage,/compare/ipamorelin-vs-pasireotide,growth_hormone_family,0.6364,0.5606,/compare/hexarelin-vs-pasireotide,False,True,False,307,458
+Check structural coverage,/compare/aod-9604-vs-igf-1-des,growth_hormone_family,0.6858,0.5601,/compare/cjc-1295-vs-igf-1-des,False,True,False,278,417
+Check structural coverage,/compare/cjc-1295-vs-igf-1-des,growth_hormone_family,0.6803,0.5601,/compare/aod-9604-vs-igf-1-des,False,True,False,275,417
+Alignment available,/compare/epitalon-vs-ll-37,named,0.6238,0.5598,/compare/ghk-cu-vs-ll-37,False,True,True,571,705
+Check structural coverage,/compare/exenatide-vs-survodutide,metabolic,0.6849,0.5598,/compare/exenatide-vs-retatrutide,False,True,False,280,445
+Alignment available,/compare/ghk-cu-vs-ll-37,named,0.6238,0.5598,/compare/epitalon-vs-ll-37,False,True,True,549,691
+Check structural coverage,/compare/cjc-1295-vs-hgh-fragment-176-191,growth_hormone_family,0.6803,0.5595,/compare/cjc-1295-vs-octreotide,False,True,False,274,427
+Check structural coverage,/compare/cjc-1295-vs-octreotide,growth_hormone_family,0.6565,0.5595,/compare/cjc-1295-vs-hgh-fragment-176-191,False,True,False,260,377
+Check structural coverage,/compare/kisspeptin-10-vs-leuprolide,reproductive,0.7238,0.5574,/compare/kisspeptin-10-vs-nafarelin,False,True,False,259,402
+Editorial answer,/compare/mazdutide-vs-semaglutide,metabolic,0.5569,0.5569,/compare/retatrutide-vs-semaglutide,True,True,False,592,592
+Check structural coverage,/compare/octreotide-vs-sermorelin,growth_hormone_family,0.64,0.5569,/compare/hgh-fragment-176-191-vs-sermorelin,False,True,False,258,386
+Editorial answer,/compare/retatrutide-vs-semaglutide,metabolic,0.5569,0.5569,/compare/mazdutide-vs-semaglutide,True,True,False,585,585
+Check structural coverage,/compare/hgh-fragment-176-191-vs-ipamorelin,growth_hormone_family,0.6944,0.5564,/compare/igf-1-des-vs-ipamorelin,False,True,False,284,438
+Check structural coverage,/compare/igf-1-des-vs-ipamorelin,growth_hormone_family,0.6944,0.5564,/compare/hgh-fragment-176-191-vs-ipamorelin,False,True,False,285,428
+Editorial answer,/compare/insulin-vs-insulin-lispro,metabolic,0.549,0.5559,/compare/insulin-aspart-vs-insulin-lispro,True,True,True,987,987
+Alignment available,/compare/dsip-vs-shlp2,named,0.601,0.5548,/compare/epitalon-vs-shlp2,False,True,True,518,650
+Alignment available,/compare/epitalon-vs-shlp2,named,0.601,0.5548,/compare/dsip-vs-shlp2,False,True,True,533,672
+Check structural coverage,/compare/ghrp-6-vs-hgh,growth_hormone_family,0.6266,0.5545,/compare/hexarelin-vs-hgh,False,True,False,280,429
+Check structural coverage,/compare/ipamorelin-vs-lanreotide,growth_hormone_family,0.6331,0.5538,/compare/hexarelin-vs-lanreotide,False,True,False,304,450
+Check structural coverage,/compare/mazdutide-vs-retatrutide,metabolic,0.6224,0.5535,/compare/mazdutide-vs-tirzepatide,False,True,False,492,650
+Check structural coverage,/compare/aod-9604-vs-hgh-fragment-176-191,growth_hormone_family,0.6858,0.5534,/compare/aod-9604-vs-octreotide,False,True,False,277,426
+Check structural coverage,/compare/aod-9604-vs-octreotide,growth_hormone_family,0.6622,0.5534,/compare/aod-9604-vs-hgh-fragment-176-191,False,True,False,263,377
+Check structural coverage,/compare/igf-1-lr3-vs-ipamorelin,growth_hormone_family,0.6009,0.55,/compare/hexarelin-vs-igf-1-lr3,False,True,False,555,698
+Check structural coverage,/compare/aod-9604-vs-pasireotide,growth_hormone_family,0.6265,0.5497,/compare/cjc-1295-vs-pasireotide,False,True,False,300,447
+Check structural coverage,/compare/cjc-1295-vs-pasireotide,growth_hormone_family,0.625,0.5497,/compare/aod-9604-vs-pasireotide,False,True,False,297,447
+Check structural coverage,/compare/cagrilintide-vs-tirzepatide,metabolic,0.6203,0.5485,/compare/cagrilintide-vs-retatrutide,False,True,False,505,658
+Check structural coverage,/compare/ipamorelin-vs-octreotide,growth_hormone_family,0.6667,0.547,/compare/hexarelin-vs-octreotide,False,True,False,270,388
+Check structural coverage,/compare/hgh-fragment-176-191-vs-tesamorelin,growth_hormone_family,0.6644,0.5462,/compare/igf-1-des-vs-tesamorelin,False,True,False,256,418
+Check structural coverage,/compare/igf-1-des-vs-tesamorelin,growth_hormone_family,0.6644,0.5462,/compare/hgh-fragment-176-191-vs-tesamorelin,False,True,False,257,408
+Check structural coverage,/compare/aod-9604-vs-igf-1,growth_hormone_family,0.6087,0.5461,/compare/cjc-1295-vs-igf-1,False,True,False,281,434
+Check structural coverage,/compare/cjc-1295-vs-igf-1,growth_hormone_family,0.605,0.5461,/compare/aod-9604-vs-igf-1,False,True,False,278,436
+Check structural coverage,/compare/octreotide-vs-tesamorelin,growth_hormone_family,0.625,0.5458,/compare/hgh-fragment-176-191-vs-tesamorelin,False,True,False,242,368
+Check structural coverage,/compare/aod-9604-vs-lanreotide,growth_hormone_family,0.6265,0.5389,/compare/cjc-1295-vs-lanreotide,False,True,False,297,439
+Check structural coverage,/compare/cjc-1295-vs-lanreotide,growth_hormone_family,0.625,0.5389,/compare/aod-9604-vs-lanreotide,False,True,False,294,439
+Check structural coverage,/compare/humanin-vs-tb-500,named,0.5519,0.5362,/compare/shlp2-vs-tb-500,False,True,False,422,555
+Check structural coverage,/compare/shlp2-vs-tb-500,named,0.5519,0.5362,/compare/humanin-vs-tb-500,False,True,False,432,570
+Check structural coverage,/compare/leuprolide-vs-oxytocin,reproductive,0.6693,0.5339,/compare/nafarelin-vs-oxytocin,False,True,False,222,383
+Check structural coverage,/compare/mots-c-vs-tb-500,named,0.6123,0.5336,/compare/semax-vs-tb-500,False,True,False,415,549
+Check structural coverage,/compare/retatrutide-vs-survodutide,metabolic,0.6222,0.5333,/compare/mazdutide-vs-retatrutide,False,True,False,488,647
+Check structural coverage,/compare/epitalon-vs-tb-500,named,0.6105,0.5311,/compare/semax-vs-tb-500,False,True,False,406,542
+Editorial answer,/compare/ganirelix-vs-kisspeptin-10,reproductive,0.6695,0.5297,/compare/cetrorelix-vs-kisspeptin-10,True,True,False,366,366
+Alignment available,/compare/dsip-vs-ll-37,named,0.5687,0.5294,/compare/epitalon-vs-ll-37,False,True,True,553,680
+Check structural coverage,/compare/dsip-vs-tb-500,named,0.5779,0.5277,/compare/semax-vs-tb-500,False,True,False,385,515
+Check structural coverage,/compare/oxytocin-vs-triptorelin,reproductive,0.6429,0.5268,/compare/nafarelin-vs-triptorelin,False,True,False,234,392
+Alignment available,/compare/ghk-cu-vs-mots-c,named,0.577,0.5258,/compare/ghk-cu-vs-semax,False,True,True,484,627
+Check structural coverage,/compare/igf-1-lr3-vs-lanreotide,growth_hormone_family,0.6254,0.5255,/compare/igf-1-lr3-vs-pasireotide,False,True,False,289,438
+Check structural coverage,/compare/igf-1-lr3-vs-pasireotide,growth_hormone_family,0.6254,0.5255,/compare/igf-1-lr3-vs-lanreotide,False,True,False,292,446
+Alignment available,/compare/bpc-157-vs-shlp2,named,0.5674,0.5251,/compare/selank-vs-shlp2,False,True,True,557,695
+Alignment available,/compare/ghk-cu-vs-shlp2,named,0.5774,0.5251,/compare/epitalon-vs-shlp2,False,True,True,511,658
+Check structural coverage,/compare/aod-9604-vs-hgh,growth_hormone_family,0.6087,0.5245,/compare/cjc-1295-vs-hgh,False,True,False,268,417
+Check structural coverage,/compare/cjc-1295-vs-hgh,growth_hormone_family,0.605,0.5245,/compare/aod-9604-vs-hgh,False,True,False,265,417
+Editorial answer,/compare/becaplermin-vs-egf,growth_factors,0.5789,0.5234,/compare/becaplermin-vs-palifermin,True,True,False,308,308
+Editorial answer,/compare/becaplermin-vs-palifermin,growth_factors,0.5627,0.5234,/compare/becaplermin-vs-egf,True,True,False,289,289
+Alignment available,/compare/bpc-157-vs-dsip,named,0.5648,0.5223,/compare/bpc-157-vs-epitalon,False,True,True,493,622
+Alignment available,/compare/bpc-157-vs-epitalon,named,0.5648,0.5223,/compare/bpc-157-vs-dsip,False,True,True,508,644
+Check structural coverage,/compare/lanreotide-vs-sermorelin,growth_hormone_family,0.6138,0.5219,/compare/pasireotide-vs-sermorelin,False,True,False,292,448
+Check structural coverage,/compare/pasireotide-vs-sermorelin,growth_hormone_family,0.6138,0.5219,/compare/lanreotide-vs-sermorelin,False,True,False,295,456
+Alignment available,/compare/dsip-vs-humanin,named,0.5611,0.5213,/compare/epitalon-vs-humanin,False,True,True,503,630
+Alignment available,/compare/epitalon-vs-humanin,named,0.5638,0.5213,/compare/dsip-vs-humanin,False,True,True,521,655
+Check structural coverage,/compare/hgh-vs-sermorelin,growth_hormone_family,0.5987,0.5213,/compare/igf-1-vs-sermorelin,False,True,False,263,426
+Check structural coverage,/compare/igf-1-vs-sermorelin,growth_hormone_family,0.5987,0.5213,/compare/hgh-vs-sermorelin,False,True,False,276,445
+Alignment available,/compare/bpc-157-vs-ll-37,named,0.5624,0.5207,/compare/epitalon-vs-ll-37,False,True,True,595,728
+Check structural coverage,/compare/hgh-vs-ipamorelin,growth_hormone_family,0.6135,0.5204,/compare/igf-1-vs-ipamorelin,False,True,False,275,428
+Check structural coverage,/compare/igf-1-vs-ipamorelin,growth_hormone_family,0.6135,0.5204,/compare/hgh-vs-ipamorelin,False,True,False,288,447
+Alignment available,/compare/ll-37-vs-mots-c,named,0.5664,0.519,/compare/ll-37-vs-semax,False,True,True,592,724
+Alignment available,/compare/bpc-157-vs-humanin,named,0.5624,0.5182,/compare/epitalon-vs-humanin,False,True,True,545,678
+Editorial answer,/compare/ghrp-6-vs-hexarelin,growth_hormone_family,0.5609,0.5179,/compare/ghrp-6-vs-ipamorelin,True,True,False,484,484
+Editorial answer,/compare/ghrp-6-vs-ipamorelin,growth_hormone_family,0.5646,0.5179,/compare/ghrp-6-vs-hexarelin,True,True,False,511,511
+Check structural coverage,/compare/hexarelin-vs-ipamorelin,growth_hormone_family,0.5906,0.5175,/compare/aod-9604-vs-ipamorelin,False,True,False,409,536
+Check structural coverage,/compare/exenatide-vs-semaglutide,metabolic,0.6152,0.516,/compare/insulin-lispro-vs-semaglutide,False,True,False,285,464
+Alignment available,/compare/ghk-cu-vs-humanin,named,0.5638,0.5133,/compare/ghk-cu-vs-shlp2,False,True,True,499,641
+Check structural coverage,/compare/ghrp-2-vs-hexarelin,growth_hormone_family,0.5665,0.5122,/compare/aod-9604-vs-hexarelin,False,True,False,406,524
+Alignment available,/compare/dsip-vs-ghk-cu,named,0.5547,0.5112,/compare/epitalon-vs-ghk-cu,False,True,True,448,586
+Alignment available,/compare/epitalon-vs-ghk-cu,named,0.5436,0.5112,/compare/dsip-vs-ghk-cu,False,True,True,462,607
+Alignment available,/compare/bpc-157-vs-mots-c,named,0.5422,0.5106,/compare/dsip-vs-mots-c,False,True,True,530,664
+Alignment available,/compare/dsip-vs-mots-c,named,0.548,0.5106,/compare/bpc-157-vs-mots-c,False,True,True,491,619
+Check structural coverage,/compare/lanreotide-vs-tesamorelin,growth_hormone_family,0.5969,0.5094,/compare/pasireotide-vs-tesamorelin,False,True,False,275,429
+Check structural coverage,/compare/pasireotide-vs-tesamorelin,growth_hormone_family,0.5969,0.5094,/compare/lanreotide-vs-tesamorelin,False,True,False,278,437
+Check structural coverage,/compare/exenatide-vs-tirzepatide,metabolic,0.6152,0.5058,/compare/insulin-lispro-vs-tirzepatide,False,True,False,287,447
+Check structural coverage,/compare/hgh-vs-tesamorelin,growth_hormone_family,0.5784,0.5057,/compare/igf-1-vs-tesamorelin,False,True,False,246,407
+Check structural coverage,/compare/igf-1-vs-tesamorelin,growth_hormone_family,0.5784,0.5057,/compare/hgh-vs-tesamorelin,False,True,False,259,426
+Editorial answer,/compare/egf-vs-follistatin,growth_factors,0.5648,0.5054,/compare/becaplermin-vs-egf,True,True,False,299,299
+Check structural coverage,/compare/aod-9604-vs-cjc-1295,growth_hormone_family,0.5583,0.5038,/compare/aod-9604-vs-hexarelin,False,True,False,464,600
+Alignment available,/compare/dsip-vs-epitalon,named,0.5562,0.5035,/compare/dsip-vs-selank,False,True,True,470,600
+Alignment available,/compare/igf-1-lr3-vs-sermorelin,growth_hormone_family,0.5367,0.5034,/compare/igf-1-lr3-vs-tesamorelin,False,True,True,771,924
+Alignment available,/compare/igf-1-lr3-vs-tesamorelin,growth_hormone_family,0.5367,0.5034,/compare/igf-1-lr3-vs-sermorelin,False,True,True,799,950
+Editorial answer,/compare/afamelanotide-vs-bremelanotide,melanocortin,0.556,0.5009,/compare/afamelanotide-vs-setmelanotide,True,True,False,478,478
+Editorial answer,/compare/afamelanotide-vs-setmelanotide,melanocortin,0.5009,0.5009,/compare/afamelanotide-vs-bremelanotide,True,True,False,468,468
+Editorial answer,/compare/cjc-1295-vs-ghrp-6,growth_hormone_family,0.5993,0.5008,/compare/cjc-1295-vs-hexarelin,True,True,False,544,544
+Check structural coverage,/compare/ll-37-vs-tb-500,named,0.5503,0.4969,/compare/semax-vs-tb-500,False,True,False,459,592
+Check structural coverage,/compare/igf-1-lr3-vs-octreotide,growth_hormone_family,0.5263,0.4933,/compare/igf-1-lr3-vs-pasireotide,False,True,False,257,377
+Editorial answer,/compare/ghrp-2-vs-ghrp-6,growth_hormone_family,0.5451,0.4909,/compare/ghrp-6-vs-hexarelin,True,True,False,489,489
+Editorial answer,/compare/bremelanotide-vs-setmelanotide,melanocortin,0.5417,0.4899,/compare/afamelanotide-vs-setmelanotide,True,True,False,484,484
+Editorial answer,/compare/ghrp-2-vs-ipamorelin,growth_hormone_family,0.5906,0.4886,/compare/ghrp-6-vs-ipamorelin,True,True,False,471,471
+Alignment available,/compare/aod-9604-vs-sermorelin,growth_hormone_family,0.54,0.4883,/compare/aod-9604-vs-tesamorelin,False,True,True,572,719
+Alignment available,/compare/aod-9604-vs-tesamorelin,growth_hormone_family,0.54,0.4883,/compare/aod-9604-vs-sermorelin,False,True,True,600,745
+Alignment available,/compare/aod-9604-vs-igf-1-lr3,growth_hormone_family,0.5038,0.4877,/compare/ghrp-2-vs-igf-1-lr3,False,True,True,737,876
+Editorial answer,/compare/retatrutide-vs-tirzepatide,metabolic,0.6155,0.4851,/compare/mazdutide-vs-tirzepatide,True,True,False,581,581
+Check structural coverage,/compare/hgh-fragment-176-191-vs-igf-1-lr3,growth_hormone_family,0.6711,0.4835,/compare/hgh-fragment-176-191-vs-igf-1-des,False,True,False,270,427
+Check structural coverage,/compare/cagrilintide-vs-exenatide,metabolic,0.5503,0.4813,/compare/cagrilintide-vs-lixisenatide,False,True,False,271,425
+Editorial answer,/compare/cjc-1295-vs-ipamorelin,growth_hormone_family,0.5876,0.4778,/compare/cjc-1295-vs-hexarelin,True,True,False,513,513
+Alignment available,/compare/humanin-vs-ll-37,named,0.5072,0.4757,/compare/ghk-cu-vs-ll-37,False,True,True,604,735
+Editorial answer,/compare/insulin-degludec-vs-insulin-glargine,metabolic,0.506,0.4745,/compare/insulin-detemir-vs-insulin-glargine,True,True,False,314,320
+Editorial answer,/compare/insulin-detemir-vs-insulin-glargine,metabolic,0.75,0.4745,/compare/insulin-degludec-vs-insulin-glargine,False,True,False,224,304
+Editorial answer,/compare/semaglutide-vs-survodutide,metabolic,0.4711,0.4711,/compare/mazdutide-vs-semaglutide,True,True,False,585,585
+Editorial answer,/compare/exenatide-vs-lixisenatide,metabolic,0.8802,0.4684,/compare/exenatide-vs-glucagon,False,True,False,251,350
+Alignment available,/compare/ll-37-vs-shlp2,named,0.4818,0.4615,/compare/bpc-157-vs-shlp2,False,True,True,615,751
+Editorial answer,/compare/cagrilintide-vs-semaglutide,metabolic,0.5138,0.4613,/compare/mazdutide-vs-semaglutide,True,True,False,561,561
+Check structural coverage,/compare/afamelanotide-vs-melanotan-ii,melanocortin,0.5729,0.4602,/compare/afamelanotide-vs-bremelanotide,False,True,False,414,539
+Editorial answer,/compare/bremelanotide-vs-melanotan-ii,melanocortin,0.5729,0.4596,/compare/afamelanotide-vs-melanotan-ii,True,True,False,473,473
+Editorial answer,/compare/goserelin-vs-triptorelin,reproductive,0.867,0.4596,/compare/nafarelin-vs-triptorelin,False,True,False,238,329
+Editorial answer,/compare/semaglutide-vs-tirzepatide,metabolic,0.4686,0.4553,/compare/retatrutide-vs-semaglutide,True,True,False,589,589
+Editorial answer,/compare/epitalon-vs-mots-c,named,0.5277,0.4526,/compare/ghk-cu-vs-mots-c,True,True,True,568,568
+Editorial answer,/compare/linaclotide-vs-plecanatide,endocrine,0.8651,0.4525,/compare/linaclotide-vs-teduglutide,False,True,False,235,331
+Editorial answer,/compare/mazdutide-vs-survodutide,metabolic,0.5806,0.452,/compare/mazdutide-vs-retatrutide,True,True,False,551,551
+Editorial answer,/compare/bpc-157-vs-tb-500,named,0.5111,0.4475,/compare/ghk-cu-vs-tb-500,True,True,False,491,491
+Editorial answer,/compare/ghk-cu-vs-tb-500,named,0.4769,0.4475,/compare/bpc-157-vs-tb-500,True,True,False,475,475
+Editorial answer,/compare/cetrorelix-vs-ganirelix,reproductive,0.5591,0.4473,/compare/cetrorelix-vs-nafarelin,True,True,False,318,318
+Check structural coverage,/compare/melanotan-ii-vs-setmelanotide,melanocortin,0.5417,0.4434,/compare/bremelanotide-vs-setmelanotide,False,True,False,410,559
+Editorial answer,/compare/insulin-aspart-vs-insulin-glulisine,metabolic,0.871,0.4409,/compare/insulin-aspart-vs-insulin-detemir,False,True,False,225,309
+Editorial answer,/compare/humanin-vs-mots-c,named,0.5015,0.4303,/compare/humanin-vs-semax,True,True,True,624,624
+Editorial answer,/compare/ll-37-vs-thymosin-alpha-1,named,0.5114,0.4276,/compare/semax-vs-thymosin-alpha-1,True,True,False,595,595
+Editorial answer,/compare/mots-c-vs-shlp2,named,0.5066,0.4235,/compare/semax-vs-shlp2,True,True,True,627,627
+Check structural coverage,/compare/hgh-vs-igf-1-lr3,growth_hormone_family,0.5,0.4189,/compare/hgh-vs-tesamorelin,False,True,False,260,416
+Editorial answer,/compare/abaloparatide-vs-teriparatide,endocrine,0.8645,0.4169,/compare/teduglutide-vs-teriparatide,False,True,False,233,317
+Editorial answer,/compare/bpc-157-vs-ghk-cu,named,0.4828,0.4096,/compare/bpc-157-vs-epitalon,True,True,True,572,572
+Editorial answer,/compare/igf-1-des-vs-igf-1-lr3,growth_hormone_family,0.6711,0.4047,/compare/hgh-fragment-176-191-vs-igf-1-lr3,False,True,False,271,351
+Editorial answer,/compare/sermorelin-vs-tesamorelin,growth_hormone_family,0.466,0.3993,/compare/aod-9604-vs-tesamorelin,True,True,True,686,686
+Editorial answer,/compare/humanin-vs-shlp2,named,0.4248,0.3943,/compare/humanin-vs-mots-c,True,True,True,642,642
+Editorial answer,/compare/selank-vs-semax,named,0.4739,0.3874,/compare/epitalon-vs-semax,True,True,True,533,533
+Editorial answer,/compare/igf-1-vs-igf-1-lr3,growth_hormone_family,0.4512,0.3825,/compare/hgh-vs-igf-1-lr3,True,True,False,366,366
+Editorial answer,/compare/hgh-vs-hgh-fragment-176-191,growth_hormone_family,0.6087,0.3737,/compare/hgh-vs-igf-1-des,False,True,False,235,331
+Editorial answer,/compare/interferon-alfa-vs-interferon-beta,immunomodulators,0.4637,0.3722,/compare/becaplermin-vs-palifermin,True,True,False,302,302
+Editorial answer,/compare/lanreotide-vs-pasireotide,growth_hormone_family,0.5517,0.371,/compare/lanreotide-vs-octreotide,False,True,False,286,380
+Editorial answer,/compare/kisspeptin-10-vs-oxytocin,reproductive,0.2716,0.2458,/compare/kisspeptin-10-vs-nafarelin,True,True,True,534,534

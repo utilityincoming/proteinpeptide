@@ -1,3 +1,4 @@
+import { comparisonFinding } from "@/lib/comparison-evidence";
 import Link from "next/link";
 import { getCompound } from "@/lib/catalog";
 import type { Compound, MolecularClass } from "@/lib/compound";
@@ -36,7 +37,33 @@ export function FeaturedComparisons({ category }: { category?: MolecularClass })
 
 export function PairSummary({ first, second }: { first: Compound; second: Compound }) {
   const pair = featuredPairs[`${first.slug}-vs-${second.slug}`];
-  if (!pair) return null;
+  if (!pair) {
+    const findings = [first, second].map(record => ({ record, finding: comparisonFinding(record) }));
+    if (findings.some(({ finding }) => !finding)) return null;
+    return (
+      <section className="mt-6 border-l-2 border-reference pl-4">
+        <h2 className="font-serif text-2xl">What each source covers</h2>
+        <p className="mt-1 text-sm text-muted">These entries summarize separate sources. They cannot establish a head-to-head result.</p>
+        {findings.map(({ record, finding }) => {
+          if (!finding) return null;
+          const { claim, topic } = finding;
+          return (
+            <div key={record.slug} className="mt-4">
+              <h3 className="font-semibold">{record.name} · {topic}</h3>
+              <p className="mt-1 leading-relaxed text-ink-soft">{claim.summary ?? claim.text}</p>
+              {claim.limitation && <p className="mt-1 text-sm text-muted">{claim.limitation}</p>}
+              <p className="mt-2 font-sans text-sm text-muted">
+                <TierBadge tier={claim.tier} />{" "}
+                <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${claim.id}`}>
+                  {claim.source}
+                </Link>{" "}{evidenceDate(claim)}
+              </p>
+            </div>
+          );
+        })}
+      </section>
+    );
+  }
   return (
     <section className="mt-6 border-l-2 border-reference pl-4">
       <h2 className="font-serif text-2xl">{pair.question}</h2>

@@ -48,7 +48,129 @@ const antagonistTrial = paper("clinical", 16009165, "Wilcox et al., Fertility an
   "In an open-label randomized trial of 185 participants undergoing ovarian stimulation, investigators observed no premature luteinizing hormone surges in either the cetrorelix or ganirelix group.",
   "The result applies to the stimulation protocols studied. Zero observed surges in both groups cannot establish equivalent pregnancy rates.");
 
+const detemirTrial = paper("clinical", 18204830, "Rosenstock et al., Diabetologia", "2008-01-16",
+  "In a 52-week trial in type 2 diabetes, mean HbA1c fell from 8.6% to 7.2% with insulin detemir and to 7.1% with insulin glargine.",
+  "The between-group difference was not statistically significant. This glycemic endpoint cannot establish a difference in cardiovascular events.");
+
+const activeTrial = paper("clinical", 27533157, "Miller et al., JAMA", "2016-08",
+  "In ACTIVE, postmenopausal women with osteoporosis in both the abaloparatide and open-label teriparatide arms had fewer new morphometric vertebral fractures over 18 months than those receiving placebo.",
+  "The primary comparison was with placebo. The presence of an open-label teriparatide arm does not establish superiority over teriparatide.");
+
+const pumpTrial = paper("clinical", 21457066, "van Bon et al., Diabetes Technol Ther", "2011-04-02",
+  "In a crossover study of people with type 1 diabetes using pumps, investigators found no difference in endpoint HbA1c across the insulin aspart, glulisine and lispro periods.",
+  "HbA1c was a separate outcome from the primary endpoint of unexplained hyperglycemia or perceived infusion set occlusion. A nonsignificant difference does not prove equivalence.");
+
 const studies: Record<string, Claim[]> = {
+  "hgh": [
+    paper("clinical", 15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
+      "In 24 adolescents with growth hormone deficiency, mean serum IGF-I Z scores fell after growth hormone cessation and remained stable in those continuing replacement.",
+      "The study followed adolescents with established deficiency for one year. The measurement cannot establish a benefit in healthy adults."),
+  ],
+  "insulin-glulisine": [
+    pumpTrial,
+  ],
+  "insulin-detemir": [
+    detemirTrial,
+  ],
+  "lanreotide": [
+    paper("clinical", 25014687, "Caplin et al., N Engl J Med", "2014-07",
+      "In the CLARINET trial of advanced enteropancreatic neuroendocrine tumors, lanreotide prolonged progression-free survival compared with placebo (hazard ratio for progression or death 0.47).",
+      "The composite endpoint includes disease progression. It cannot by itself establish longer overall survival."),
+  ],
+  "pasireotide": [
+    paper("clinical", 22397653, "Colao et al., N Engl J Med", "2012-03",
+      "In a phase 3 study of Cushing’s disease, median urinary free cortisol fell by approximately 50% by month two in both pasireotide groups.",
+      "This was a comparison between two active groups. The median change does not describe how many participants reached normal cortisol levels."),
+  ],
+  "exenatide": [
+    paper("clinical", 28910237, "Holman et al., N Engl J Med", "2017-09-14",
+      "In EXSCEL, the primary cardiovascular composite occurred in 11.4% of participants assigned to extended-release exenatide and 12.2% assigned to placebo.",
+      "The difference did not reach statistical significance for superiority. The study concerned a specific formulation in type 2 diabetes."),
+  ],
+  "lixisenatide": [
+    paper("clinical", 26630143, "Pfeffer et al., N Engl J Med", "2015-12",
+      "In ELIXA, the cardiovascular composite occurred in 13.4% of participants assigned to lixisenatide and 13.2% assigned to placebo (hazard ratio 1.02, 95% CI 0.89–1.17).",
+      "The trial enrolled people with type 2 diabetes after a recent acute coronary event. It met the noninferiority criterion without demonstrating superiority."),
+  ],
+  "glucagon": [
+    paper("clinical", 26681725, "Rickels et al., Diabetes Care", "2015-12-17",
+      "In 75 adults with type 1 diabetes and experimentally induced hypoglycemia, 98.7% of intranasal glucagon visits and 100% of intramuscular glucagon visits met the study’s glucose recovery criterion within 30 minutes.",
+      "This crossover study measured glucose recovery under controlled conditions. It did not assess outcomes in community emergencies."),
+  ],
+  "goserelin": [
+    paper("clinical", 25738668, "Moore et al., N Engl J Med", "2015-03",
+      "Among 135 participants with complete endpoint data in a breast cancer trial, ovarian failure at two years occurred in 8% with goserelin plus chemotherapy and 22% with chemotherapy alone.",
+      "Missing endpoint data limit interpretation. The definition combined menstrual history and follicle-stimulating hormone levels and did not measure pregnancy."),
+  ],
+  "triptorelin": [
+    paper("clinical", 26720025, "Lambertini et al., JAMA", "2015-12",
+      "Among premenopausal women with breast cancer, estimated cumulative menstrual resumption at five years was 72.6% with triptorelin plus chemotherapy and 64.0% with chemotherapy alone.",
+      "Menstrual resumption and pregnancy are separate outcomes. The trial found no statistically significant difference in pregnancy rates."),
+  ],
+  "histrelin": [
+    paper("clinical", 24433825, "Fisher et al., J Pediatr", "2014-01-14",
+      "In a follow-up study, 26 of 30 girls with central precocious puberty reached menarche after histrelin implant removal, averaging 12.75 months among those who reached it.",
+      "This average describes the observed subgroup. It cannot predict timing for an individual."),
+  ],
+  "nafarelin": [
+    paper("clinical", 16038370, "Cheng et al., J Chin Med Assoc", "2005-07",
+      "In a randomized study of endometriosis, investigators found no significant difference in total symptom and sign scores between nafarelin and danazol at 90 or 180 days.",
+      "The measured scores do not establish equivalence or describe long-term recurrence."),
+  ],
+  "cosyntropin": [
+    paper("clinical", 30485501, "Blum et al., Clin Endocrinol (Oxf)", "2019-01-09",
+      "In hospitalized patients with community-acquired pneumonia, the cortisol response to cosyntropin did not predict the effect of prednisone on time to clinical stability.",
+      "This secondary analysis assessed prediction of a treatment response. It did not evaluate diagnostic accuracy for adrenal insufficiency."),
+  ],
+  "desmopressin": [
+    paper("clinical", 31397969, "Yamaguchi et al., Low Urin Tract Symptoms", "2019-08-09",
+      "In the Japanese phase 3 study of women with nocturia due to nocturnal polyuria, the change in nocturnal void count with desmopressin did not differ significantly from placebo (P = 0.0975).",
+      "The trial separately measured time to first awakening to void. A finding for one endpoint cannot be substituted for the other."),
+  ],
+  "teriparatide": [
+    paper("clinical", 11346808, "Neer et al., N Engl J Med", "2001-05",
+      "In a placebo-controlled trial in postmenopausal women with osteoporosis, new vertebral fractures occurred in 5% and 4% of the two parathyroid hormone (1–34) groups and 14% of the placebo group.",
+      "These rates concern vertebral fractures in the studied population. This study did not compare teriparatide with abaloparatide."),
+    activeTrial,
+  ],
+  "abaloparatide": [
+    activeTrial,
+  ],
+  "calcitonin": [
+    paper("clinical", 10996576, "Chesnut et al., Am J Med", "2000-09",
+      "In the PROOF trial of postmenopausal women with osteoporosis, one nasal salmon calcitonin arm recorded 51 new vertebral fracture cases among 287 participants versus 70 among 270 with placebo.",
+      "The estimate describes one study arm. Of 1,108 participants with follow-up radiographs, 511 completed five years."),
+  ],
+  "etelcalcetide": [
+    paper("clinical", 28097355, "Block et al., JAMA", "2017-01",
+      "In trial A of two randomized trials in hemodialysis patients with secondary hyperparathyroidism, mean parathyroid hormone during weeks 20–27 was 384 pg/mL with etelcalcetide and 897 pg/mL with placebo.",
+      "This biochemical endpoint cannot establish a difference in fracture risk."),
+  ],
+  "teduglutide": [
+    paper("clinical", 22982184, "Jeppesen et al., Gastroenterology", "2012-09-11",
+      "At week 24 in a short bowel syndrome trial, mean weekly parenteral support volume fell by 4.4 liters with teduglutide and 2.3 liters with placebo.",
+      "A decrease in mean volume does not establish independence from parenteral support."),
+  ],
+  "linaclotide": [
+    paper("clinical", 21830967, "Lembo et al., N Engl J Med", "2011-08",
+      "In two chronic constipation trials, more participants in each linaclotide group than in the placebo group met the complete spontaneous bowel movement endpoint in at least nine of twelve weeks.",
+      "The endpoint required both a minimum weekly frequency and an increase from baseline. It cannot establish a comparative effect against plecanatide."),
+  ],
+  "plecanatide": [
+    paper("clinical", 28169285, "Miner et al., Am J Gastroenterol", "2017-02-07",
+      "In a 12-week trial of chronic idiopathic constipation, 21.0% and 19.5% of the two plecanatide groups met the durable complete spontaneous bowel movement response criterion versus 10.2% with placebo.",
+      "These percentages depend on the trial definition of durable response. They cannot establish superiority to another peptide."),
+  ],
+  "hgh-fragment-176-191": [
+    paper("preclinical", 645904, "Ng et al., Am J Physiol", "1978-05",
+      "In normal rats, the synthetic peptide corresponding to residues 176–191 of human growth hormone produced a brief rise in blood glucose.",
+      "The authors studied a sequence-defined fragment in rats. This result cannot establish a human weight outcome or be assigned to the modified analog AOD-9604."),
+  ],
+  "dsip": [
+    paper("clinical", 3622582, "Schneider-Helmert, Eur Neurol", "1987",
+      "A double-blind study in 14 middle-aged participants with chronic insomnia reported improved nighttime sleep during DSIP exposure.",
+      "The small sample and short observation period cannot establish sustained improvement in chronic insomnia."),
+  ],
   cetrorelix: [antagonistTrial],
   ganirelix: [antagonistTrial],
   "igf-1": [
@@ -233,6 +355,11 @@ const studies: Record<string, Claim[]> = {
       limitation: "The IGF-1 observation cannot establish weight-loss efficacy or rule out other adverse effects.",
     },
   ],
+  "igf-1-des": [
+    paper("preclinical", 2005410, "Ballard et al., Journal of Endocrinology", "1991-02",
+      "In rats, labeled des(1–3)IGF-I cleared from plasma more rapidly than labeled IGF-I or IGF-II.",
+      "Tracer clearance in rats cannot establish human growth effects or a comparison with Long R3 IGF-I."),
+  ],
   "igf-1-lr3": [
     {
       id: "lr3-chain-a", tier: "reference", date: "2000-05-23", checkedOn: catalogReview,
@@ -288,6 +415,7 @@ const studies: Record<string, Claim[]> = {
     surpass,
   ],
   "insulin-aspart": [
+    pumpTrial,
     {
       id: "aspart-b28", tier: "reference", date: catalogReview, checkedOn: catalogReview,
       source: "PubChem CID 16132418. Registry lookup.", url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
@@ -296,6 +424,7 @@ const studies: Record<string, Claim[]> = {
   ],
   "insulin-glargine": [
     devote,
+    detemirTrial,
     {
       id: "glargine-chain", tier: "reference", date: "2023-07-22", checkedOn: catalogReview,
       source: "DailyMed, Lantus SoloStar, description. SPL version 6.",

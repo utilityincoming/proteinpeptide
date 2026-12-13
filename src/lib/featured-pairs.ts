@@ -5,6 +5,51 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "abaloparatide-vs-teriparatide": {
+    question: "Was ACTIVE designed to establish superiority over teriparatide?",
+    answer: "ACTIVE included an open-label teriparatide arm, but its primary fracture comparison was abaloparatide versus placebo. Both active groups had fewer new vertebral fractures than placebo. Those findings alone cannot rank the two peptides.",
+    citations: ["pmid-27533157", "pmid-27533157"],
+  },
+  "insulin-aspart-vs-insulin-glulisine": {
+    question: "What did the pump crossover trial find?",
+    answer: "Participants used aspart, glulisine and lispro in separate periods. Endpoint HbA1c did not differ across periods. The primary analysis concerned unexplained hyperglycemia or perceived infusion set occlusion, a separate question from average glycemia.",
+    citations: ["pmid-21457066", "pmid-21457066"],
+  },
+  "insulin-detemir-vs-insulin-glargine": {
+    question: "How did HbA1c change over 52 weeks?",
+    answer: "In the same type 2 diabetes trial, mean HbA1c fell from 8.6% to 7.2% with detemir and to 7.1% with glargine. The investigators found no significant between-group difference. These values describe glycemia, not cardiovascular events.",
+    citations: ["pmid-18204830", "pmid-18204830"],
+  },
+  "exenatide-vs-lixisenatide": {
+    question: "Were the cardiovascular studies head-to-head?",
+    answer: "EXSCEL compared extended-release exenatide with placebo. ELIXA compared lixisenatide with placebo after a recent acute coronary event. The placebo event rates were 12.2% and 13.2%, respectively. These separate trials cannot establish a difference between the peptides.",
+    citations: ["pmid-28910237", "pmid-26630143"],
+  },
+  "goserelin-vs-triptorelin": {
+    question: "Did the trials use the same definition of ovarian recovery?",
+    answer: "The goserelin analysis classified ovarian failure at two years using menstrual history and follicle-stimulating hormone levels. The triptorelin report estimated menstrual resumption over five years. The two percentages cannot be treated as complementary measures.",
+    citations: ["pmid-25738668", "pmid-26720025"],
+  },
+  "linaclotide-vs-plecanatide": {
+    question: "What did the constipation trials count?",
+    answer: "The linaclotide trials required both a minimum frequency of complete spontaneous bowel movements and an increase over baseline in at least nine of twelve weeks. The plecanatide trial used its own durable response definition. Each comparison was against placebo.",
+    citations: ["pmid-21830967", "pmid-28169285"],
+  },
+  "lanreotide-vs-pasireotide": {
+    question: "Which outcomes did the studies track?",
+    answer: "CLARINET followed time to tumor progression or death with lanreotide in enteropancreatic neuroendocrine tumors. The pasireotide study in Cushing’s disease tracked urinary free cortisol. A change in cortisol cannot serve as a tumor survival estimate.",
+    citations: ["pmid-25014687", "pmid-22397653"],
+  },
+  "hgh-vs-hgh-fragment-176-191": {
+    question: "Can the fragment study explain the human growth hormone findings?",
+    answer: "The human study tracked serum IGF-I after growth hormone continuation or cessation in adolescents with deficiency. The synthetic fragment study reported a brief blood glucose rise in rats. The molecule, species and endpoint all differ.",
+    citations: ["pmid-15292323", "pmid-645904"],
+  },
+  "igf-1-des-vs-igf-1-lr3": {
+    question: "Did the two studies measure the same property?",
+    answer: "The des(1–3)IGF-I tracer study examined plasma clearance in rats. The Long R3 IGF-I study measured relative kidney weight in guinea pigs. Neither result establishes comparative growth effects in people.",
+    citations: ["pmid-2005410", "pmid-7561636"],
+  },
   "igf-1-vs-igf-1-lr3": {
     question: "Does the pediatric growth study apply to Long R3 IGF-I?",
     answer: "The pediatric study measured height velocity during recombinant human IGF-I exposure. The Long R3 IGF-I experiment measured relative kidney weight in guinea pigs. Neither study establishes a height outcome for Long R3 IGF-I in children.",

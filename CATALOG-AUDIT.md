@@ -2,6 +2,14 @@
 
 The live catalog search index and sitemap were compared with the source tree before editing. All 71 slugs, their tier sets and the available residue counts agreed. The deployed site and source use Next.js 16, React and TypeScript. The requested priority list guided the review. No traffic or Search Console export was available to rank pages by observed visits.
 
+## Remaining identity records and comparisons
+
+All 24 records previously limited to REF gained primary study evidence. Twenty-three now include CLIN. The synthetic hGH fragment has PRE evidence from [Ng et al.](https://pubmed.ncbi.nlm.nih.gov/645904/) in rats. The IGF-1 DES record previously had a PRE identity observation only. Its [tracer study](https://pubmed.ncbi.nlm.nih.gov/2005410/) also concerns rats. Neither record makes a human outcome claim.
+
+The 24 new papers support 27 new record-level claims, bringing the total to 210 across 78 records. Three studies each appear on both sides of a comparison. The [pump crossover](https://pubmed.ncbi.nlm.nih.gov/21457066/) covers aspart and glulisine, the [52-week diabetes trial](https://pubmed.ncbi.nlm.nih.gov/18204830/) covers detemir and glargine, and [ACTIVE](https://pubmed.ncbi.nlm.nih.gov/27533157/) includes abaloparatide and teriparatide. ACTIVE used placebo for the primary comparison.
+
+See [the comparison audit](COMPARISON-AUDIT.md) for the rendered-page measurements and editorial priorities.
+
 ## Growth factors, reproductive peptides and immune signaling
 
 This review adds 12 CLIN claims to 12 records from 11 primary studies. The Wilcox trial appears on both antagonist records. Eight records previously had REF evidence alone. The catalog now contains 183 cited claims across 78 records. Three new guides connect nine comparisons.

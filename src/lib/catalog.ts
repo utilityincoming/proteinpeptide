@@ -29,7 +29,7 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "UniProtKB annotates the mature human somatotropin chain in the GH1 precursor.",
+      "Human growth hormone · Mature somatotropin and serum IGF-I in adolescents with GH deficiency.",
     claims: [
       {
         id: "hgh-uniprot-identity",

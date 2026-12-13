@@ -55,6 +55,8 @@ npm start          # Serve the production build on port 3847
 
 GitHub Actions CI (`.github/workflows/ci.yml`) runs all four checks on pushes to `main` and pull requests.
 
+To audit comparison pages after a build, run `python3 scripts/audit_comparisons.py > comparison-review.csv`. See [the audit method](COMPARISON-AUDIT.md) for interpretation.
+
 For the HTTP checks, serve the build with `node_modules/.bin/next start --hostname 127.0.0.1 --port 3951` and run `python3 scripts/test_seo.py` in another terminal. Deploy with the Next.js preset or a Node.js 24 server. The permanent redirects and dynamic comparison routes require Next.js routing support.
 
 ## Mark

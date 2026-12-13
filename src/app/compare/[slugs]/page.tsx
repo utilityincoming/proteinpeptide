@@ -1,3 +1,4 @@
+import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
@@ -92,7 +93,7 @@ export async function generateMetadata({
     title: {
       absolute: `${compoundA.name} vs ${compoundB.name} (${classLabel}) — Structure & Evidence Comparison | Protein Peptide`,
     },
-    description: `Side-by-side structural and evidence comparison of ${compoundA.name} and ${compoundB.name}: residue counts, filing status, highest evidence tiers, and cited sources.`,
+    description: comparisonDescription(compoundA, compoundB),
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: `/compare/${first}-vs-${second}` },
   };

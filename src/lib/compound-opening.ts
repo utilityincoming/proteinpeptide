@@ -46,7 +46,6 @@ const identities: Record<string, string> = {
 };
 
 const boundaries: Record<string, string> = {
-  hgh: "Reference evidence covers the annotated chain in UniProtKB P01241",
   octreotide: "Clinical evidence is limited to the Sandostatin label, with separate Reference identity evidence",
   insulin: "Clinical evidence is limited to the Humulin R label, with separate Reference evidence for protein identity",
   epo: "Clinical evidence is limited to the Epogen label, with separate Reference evidence for protein identity",
@@ -58,7 +57,6 @@ const boundaries: Record<string, string> = {
   liraglutide: "Clinical evidence is limited to the Victoza label. A molecular identity citation and a Saxenda citation are absent",
   dulaglutide: "Clinical evidence is limited to the Trulicity indication, with separate Reference identity evidence",
   leuprolide: "Clinical evidence is limited to the Lupron Depot 3.75 mg label. A separate identity citation and citations for other products are absent",
-  dsip: "Reference evidence is limited to registry identity and sequence. An animal study is absent from the cited record",
 };
 
 export function compoundOpening(compound: Compound): string {

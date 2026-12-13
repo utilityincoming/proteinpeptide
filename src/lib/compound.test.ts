@@ -1,3 +1,4 @@
+import { comparisonDescription, comparisonFinding } from "./comparison-evidence";
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
@@ -122,7 +123,7 @@ test("octreotide is a peptide in the growth hormone family", () => {
 test("HGH and Long R3 counts resolve to the verified structural references", () => {
   for (const [slug, count] of [["hgh", 191], ["igf-1-lr3", 83]] as const) {
     const record = getCompound(slug)!;
-    assert.deepEqual(tiersPresent(record), slug === "hgh" ? ["reference"] : ["reference", "preclinical"]);
+    assert.deepEqual(tiersPresent(record), slug === "hgh" ? ["reference", "clinical"] : ["reference", "preclinical"]);
     assert.equal(record.claims[0].placeholder, undefined);
     assert.equal(molecularData(record).count, count);
     assert.equal(molecularData(record).countSource?.url, record.claims.find(c => c.sequence)?.url ?? record.claims[0].locator?.url);
@@ -275,7 +276,7 @@ test("display copy keeps registry and placeholder dates distinct", () => {
   const hgh = getCompound("hgh")!;
   const semaglutide = getCompound("semaglutide")!;
   assert.match(compoundDescription(insulin), /Reference · Registry lookup 2026-11-20/);
-  assert.match(compoundDescription(hgh), /Reference · Source date 2026-11-04/);
+  assert.match(compoundDescription(hgh), /serum IGF-I/);
   assert.match(compoundDescription(getCompound("ll-37")!), /Research use only/);
   const trial = semaglutide.claims.find(({ id }) => id === "semaglutide-step1")!;
   assert.match(trial.summary ?? "", /STEP 1 reported.*−14.9%/);
@@ -437,5 +438,18 @@ test("mitochondrial sequences and clinical comparisons retain their study contex
   for (const slug of ["insulin-glargine", "insulin-degludec"]) {
     const study = getCompound(slug)!.claims.find(c => c.id === "pmid-28605603");
     assert.match(study!.limitation!, /noninferiority/);
+  }
+});
+
+test("comparison excerpts use separate named sources unless a pair has a cited answer", () => {
+  for (const { first, second, slugs } of indexableComparisonPairs()) {
+    const a = comparisonFinding(first);
+    const b = comparisonFinding(second);
+    assert.ok(a && b, slugs);
+    assert.ok(comparisonDescription(first, second).includes(first.name));
+    if (!featuredPairs[slugs]) {
+      assert.notEqual(a.claim.url, b.claim.url, slugs);
+      assert.ok(comparisonDescription(first, second).includes(b.topic));
+    }
   }
 });

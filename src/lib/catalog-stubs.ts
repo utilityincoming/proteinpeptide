@@ -3,7 +3,7 @@ import type { Claim, CatalogEntry, MarketLabel, MolecularClass } from "./compoun
 const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = {
   "insulin-aspart": {
     overview:
-      "Insulin aspart · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Insulin aspart · HbA1c in an insulin pump crossover trial.",
     claim: {
       id: "insulin-aspart-pubchem",
       tier: "reference",
@@ -15,7 +15,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "insulin-glulisine": {
     overview:
-      "Insulin glulisine · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Insulin glulisine · HbA1c in an insulin pump crossover trial.",
     claim: {
       id: "insulin-glulisine-pubchem",
       tier: "reference",
@@ -27,7 +27,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "insulin-detemir": {
     overview:
-      "Insulin detemir · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Insulin detemir · HbA1c in a comparison with insulin glargine.",
     claim: {
       id: "insulin-detemir-pubchem",
       tier: "reference",
@@ -63,7 +63,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "lixisenatide": {
     overview:
-      "Lixisenatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Lixisenatide · Cardiovascular outcomes after acute coronary syndrome.",
     claim: {
       id: "lixisenatide-pubchem",
       tier: "reference",
@@ -75,7 +75,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "glucagon": {
     overview:
-      "Glucagon · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Glucagon · Plasma glucose recovery in a crossover study.",
     claim: {
       id: "glucagon-pubchem",
       tier: "reference",
@@ -87,7 +87,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "goserelin": {
     overview:
-      "Goserelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Goserelin · Ovarian failure in a breast cancer chemotherapy trial.",
     claim: {
       id: "goserelin-pubchem",
       tier: "reference",
@@ -99,7 +99,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "triptorelin": {
     overview:
-      "Triptorelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Triptorelin · Menstrual recovery after breast cancer chemotherapy.",
     claim: {
       id: "triptorelin-pubchem",
       tier: "reference",
@@ -111,7 +111,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "histrelin": {
     overview:
-      "Histrelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Histrelin · Pubertal development after implant removal.",
     claim: {
       id: "histrelin-pubchem",
       tier: "reference",
@@ -123,7 +123,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "nafarelin": {
     overview:
-      "Nafarelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Nafarelin · Endometriosis symptom scores in a randomized study.",
     claim: {
       id: "nafarelin-pubchem",
       tier: "reference",
@@ -159,7 +159,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "cosyntropin": {
     overview:
-      "Cosyntropin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Cosyntropin · Stimulated cortisol in a pneumonia trial.",
     claim: {
       id: "cosyntropin-pubchem",
       tier: "reference",
@@ -171,7 +171,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "desmopressin": {
     overview:
-      "Desmopressin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Desmopressin · Nocturnal void counts in a placebo-controlled study.",
     claim: {
       id: "desmopressin-pubchem",
       tier: "reference",
@@ -183,7 +183,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "teriparatide": {
     overview:
-      "Teriparatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Teriparatide · Vertebral fractures in postmenopausal osteoporosis.",
     claim: {
       id: "teriparatide-pubchem",
       tier: "reference",
@@ -195,7 +195,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "abaloparatide": {
     overview:
-      "Abaloparatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Abaloparatide · Vertebral fractures in the ACTIVE trial.",
     claim: {
       id: "abaloparatide-pubchem",
       tier: "reference",
@@ -207,7 +207,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "calcitonin": {
     overview:
-      "Calcitonin salmon · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Calcitonin salmon · Vertebral fractures in the PROOF trial.",
     claim: {
       id: "calcitonin-pubchem",
       tier: "reference",
@@ -219,7 +219,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "etelcalcetide": {
     overview:
-      "Etelcalcetide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Etelcalcetide · Parathyroid hormone concentrations during hemodialysis.",
     claim: {
       id: "etelcalcetide-pubchem",
       tier: "reference",
@@ -231,7 +231,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "teduglutide": {
     overview:
-      "Teduglutide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Teduglutide · Parenteral support volume in short bowel syndrome.",
     claim: {
       id: "teduglutide-pubchem",
       tier: "reference",
@@ -243,7 +243,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "linaclotide": {
     overview:
-      "Linaclotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Linaclotide · Complete spontaneous bowel movements in chronic constipation.",
     claim: {
       id: "linaclotide-pubchem",
       tier: "reference",
@@ -255,7 +255,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "plecanatide": {
     overview:
-      "Plecanatide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Plecanatide · Durable response in chronic idiopathic constipation.",
     claim: {
       id: "plecanatide-pubchem",
       tier: "reference",
@@ -433,7 +433,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "hgh-fragment-176-191": {
     overview:
-      "Human growth hormone fragment 176–191 · Research-use-only growth hormone family entry. Reference identity only.",
+      "Human growth hormone fragment 176–191 · Blood glucose in a rat study of synthetic growth hormone fragments.",
     claim: {
       id: "hgh-fragment-176-191-pubchem",
       tier: "reference",
@@ -457,7 +457,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     },
   },
   "igf-1-des": {
-    overview: "The biochemical record identifies the N-terminal truncation in an IGF-I variant isolated from bovine colostrum.",
+    overview: "IGF-1 DES · N-terminal truncation in a bovine isolate and tracer clearance in rats.",
     claim: {
       id: "igf-1-des-identity",
       tier: "preclinical",
@@ -579,7 +579,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "dsip": {
     overview:
-      "Delta sleep-inducing peptide (DSIP) · Research-use-only entry. Reference identity and sequence. No animal study is cited.",
+      "Delta sleep-inducing peptide (DSIP) · Sleep measurements in a small insomnia study.",
     claim: {
       id: "dsip-pubchem",
       tier: "reference",
@@ -829,7 +829,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "growth_hormone_family",
     part: "prescribed_peptides",
     market: "approved",
-    overview: "The Somatuline Depot label describes the peptide structure. PubChem records the molecular formula and molar mass of lanreotide.",
+    overview: "Lanreotide · Progression-free survival in enteropancreatic neuroendocrine tumors.",
     claims: [
       {
         id: "lanreotide-somatuline-structure",
@@ -862,7 +862,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "growth_hormone_family",
     part: "prescribed_peptides",
     market: "approved",
-    overview: "The Signifor LAR label describes the structure of pasireotide. PubChem records the formula and molar mass of the base.",
+    overview: "Pasireotide · Urinary cortisol in Cushing’s disease.",
     claims: [
       {
         id: "pasireotide-signifor-lar-structure",
@@ -959,7 +959,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-    overview: "The Byetta label describes the structure of exenatide. PubChem records its formula and molar mass.",
+    overview: "Exenatide · Major cardiovascular events in EXSCEL.",
     claims: [
       {
         id: "exenatide-byetta-structure",

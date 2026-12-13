@@ -1,0 +1,94 @@
+import type { Compound } from "./compound";
+import { featuredPairs } from "./featured-pairs";
+
+// Keep each short topic attached to its supporting claim even when records are reordered.
+const topics: Record<string, string> = {
+  "pmid-15292323": "serum IGF-I in adolescents",
+  "pmid-17192294": "height velocity in children",
+  "pmid-20554713": "visceral fat area on CT",
+  "octreotide-identity": "cyclic peptide identity",
+  "insulin-uniprot": "mature chain structure",
+  "semaglutide-step1": "weight change in STEP 1",
+  "epo-uniprot": "red blood cell production",
+  "gcsf-uniprot": "neutrophil production",
+  "pmid-29902542": "diabetic foot ulcer healing",
+  "pmid-26652766": "endogenous liver secretion",
+  "pmid-8558223": "melanoma recurrence",
+  "insulin-lispro-identity": "B-chain substitutions",
+  "pmid-21457066": "HbA1c in a pump study",
+  "pmid-28605603": "cardiovascular events in DEVOTE",
+  "pmid-18204830": "HbA1c at 52 weeks",
+  "darbepoetin-identity": "carbohydrate chains",
+  "pegfilgrastim-identity": "protein conjugation",
+  "pmid-15602019": "severe oral mucositis",
+  "pmid-9589248": "ulcer closure",
+  "pmid-9820297": "multiple sclerosis relapses",
+  "pmid-25014687": "progression-free survival",
+  "pmid-22397653": "urinary cortisol",
+  "pmid-8772599": "childhood growth velocity",
+  "liraglutide-victoza": "label indications",
+  "dulaglutide-identity": "fusion protein structure",
+  "pmid-28910237": "cardiovascular events in EXSCEL",
+  "pmid-26630143": "cardiovascular events in ELIXA",
+  "pmid-34170647": "HbA1c in SURPASS-2",
+  "pmid-26681725": "glucose recovery",
+  "leuprolide-lupron-375": "label indications",
+  "pmid-25738668": "ovarian failure at two years",
+  "pmid-26720025": "menstrual resumption",
+  "pmid-24433825": "menarche after implant removal",
+  "pmid-16038370": "endometriosis symptoms",
+  "pmid-16009165": "premature LH surges",
+  "pmid-29949473": "postpartum blood loss",
+  "pmid-30485501": "stimulated cortisol",
+  "pmid-31397969": "nocturnal voids",
+  "pmid-11346808": "vertebral fracture incidence",
+  "pmid-27533157": "vertebral fractures in ACTIVE",
+  "pmid-10996576": "vertebral fractures in PROOF",
+  "pmid-28097355": "parathyroid hormone levels",
+  "pmid-22982184": "parenteral support volume",
+  "pmid-21830967": "bowel movement frequency",
+  "pmid-28169285": "durable response in constipation",
+  "pmid-33137293": "weight change in genetic obesity",
+  "pmid-31599840": "sexual desire scores",
+  "pmid-26132941": "pain-free sunlight exposure",
+  "pmid-16352683": "plasma growth hormone",
+  "pmid-25331030": "meal tolerance after surgery",
+  "pmid-15699539": "test meal intake",
+  "pmid-9509075": "peak growth hormone",
+  "pmid-15177700": "overnight hormone secretion",
+  "aod-9604-igf": "serum IGF-I",
+  "pmid-645904": "blood glucose in rats",
+  "pmid-7561636": "kidney weight in guinea pigs",
+  "pmid-2005410": "tracer clearance in rats",
+  "pmid-22956346": "acute LH secretion",
+  "pmid-8637402": "pigmentation in a pilot study",
+  "pmid-34324435": "self-reported knee pain",
+  "pmid-38382158": "a metabolite in cell culture",
+  "pmid-39814420": "sepsis mortality",
+  "pmid-34687253": "venous leg ulcer healing",
+  "pmid-18454096": "anxiety symptom scores",
+  "pmid-32342318": "MRI connectivity",
+  "pmid-12195242": "retinal disease",
+  "pmid-3622582": "nighttime sleep",
+  "pmid-33473109": "exercise and endogenous levels",
+  "pmid-32271093": "plasma levels after exercise",
+  "pmid-34798060": "weight change with monotherapy",
+  "pmid-38330987": "weight change at 46 weeks",
+  "pmid-38092790": "weight change in adults in China",
+  "pmid-37366315": "weight change at 24 weeks",
+  "pmid-16847171": "redness after laser resurfacing",
+};
+
+export function comparisonFinding(record: Compound) {
+  const claim = record.claims.find(c => !c.placeholder && c.source.trim() && topics[c.id]);
+  return claim && { claim, topic: topics[claim.id] };
+}
+
+export function comparisonDescription(a: Compound, b: Compound) {
+  const pair = featuredPairs[`${a.slug}-vs-${b.slug}`];
+  if (pair) return `${a.name} vs ${b.name}. ${pair.question} Review both cited records and their evidence tiers.`;
+  const first = comparisonFinding(a);
+  const second = comparisonFinding(b);
+  if (!first || !second) return `Compare the cited records for ${a.name} and ${b.name}.`;
+  return `Compare the evidence for ${a.name} (${first.topic}) and ${b.name} (${second.topic}). Check sources and study limits.`;
+}
