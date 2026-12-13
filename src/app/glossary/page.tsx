@@ -1,4 +1,5 @@
 import { GlossaryDiagrams } from "@/components/EditorialDiagrams";
+import { GlossaryIllustrations } from "@/components/GlossaryIllustrations";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PeptideBackbone } from "@/components/HomeFigures";
@@ -6,7 +7,7 @@ import { TierBadge } from "@/components/TierBadge";
 
 export const metadata: Metadata = {
   title: "Illustrated glossary",
-  description: "Learn what residue, peptide bond, polypeptide, and evidence tier mean in the Protein Peptide catalog.",
+  description: "Illustrated definitions of residue, peptide bond, termini, helix, sheet, D-residues, cyclic peptides, alignment terms, and evidence tier in the Protein Peptide catalog.",
   alternates: { canonical: "/glossary" },
 };
 
@@ -27,7 +28,7 @@ export default function GlossaryPage() {
           <li><a href="#evidence-terms" className={`inline-flex min-h-11 items-center ${linkStyle}`}>Evidence terms</a></li>
         </ul>
         <ul className="flex gap-3 overflow-x-auto">
-          {["#residue", "#peptide-bond", "#disulfide-bridge", "#polypeptide", "#evidence-tier", "#preclinical", "#source-date"].map((href) => (
+          {["#residue", "#peptide-bond", "#disulfide-bridge", "#polypeptide", "#termini", "#alpha-helix", "#beta-sheet", "#substitution", "#stereochemistry", "#cyclization", "#evidence-tier", "#preclinical", "#source-date"].map((href) => (
             <li key={href}>
               <a href={href} className={`inline-flex min-h-11 items-center ${linkStyle}`}>{href.slice(1)}</a>
             </li>
@@ -68,6 +69,7 @@ export default function GlossaryPage() {
           </dl>
           <PeptideBackbone />
         </div>
+        <GlossaryIllustrations />
         <GlossaryDiagrams />
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 font-sans text-sm">
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK26830/" className={linkStyle}>Molecular Biology of the Cell on protein structure</a>
