@@ -1,3 +1,8 @@
+import { featuredPairs } from "./featured-pairs";
+import { compoundJsonLd } from "./structured-data";
+import { compoundOpening } from "./compound-opening";
+import { indexableComparisonPairs } from "./compare-pairs";
+import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { catalogByPart, compounds, getCompound } from "./catalog";
@@ -11,6 +16,7 @@ import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent 
 test("a compound with no sourced claims is a stub", () => {
   const empty = {
     slug: "empty",
+    lastReviewed: "2026-12-12",
     name: "Empty",
     aliases: [],
     kind: "protein" as const,
@@ -56,7 +62,7 @@ test("checked clinical lines keep the population and the document", () => {
   assert.equal(step.placeholder, undefined);
   assert.equal(step.date, "2021-02-10");
   assert.match(step.text, /without diabetes/);
-  assert.match(step.text, /2\.4 mg/);
+  assert.doesNotMatch(step.text, /\d mg/);
   assert.equal(step.url, "https://pubmed.ncbi.nlm.nih.gov/33567185/");
 
   const octreotide = getCompound("octreotide");
@@ -114,10 +120,10 @@ test("octreotide is a peptide in the growth hormone family", () => {
 test("HGH and Long R3 counts resolve to the verified structural references", () => {
   for (const [slug, count] of [["hgh", 191], ["igf-1-lr3", 83]] as const) {
     const record = getCompound(slug)!;
-    assert.deepEqual(tiersPresent(record), ["reference"]);
+    assert.deepEqual(tiersPresent(record), slug === "hgh" ? ["reference"] : ["reference", "preclinical"]);
     assert.equal(record.claims[0].placeholder, undefined);
     assert.equal(molecularData(record).count, count);
-    assert.equal(molecularData(record).countSource?.url, record.claims[0].locator?.url);
+    assert.equal(molecularData(record).countSource?.url, record.claims.find(c => c.sequence)?.url ?? record.claims[0].locator?.url);
   }
 });
 
@@ -163,7 +169,7 @@ test("the catalog lists proteins, then prescribed peptides, then research-use-on
   assert.equal(bpc.part, "research_peptides");
   assert.equal(bpc.market, "research_use_only");
   assert.equal(isStub(bpc), false);
-  assert.deepEqual(tiersPresent(bpc), ["reference"]);
+  assert.deepEqual(tiersPresent(bpc), ["reference", "clinical", "preclinical"]);
 
   const sermorelin = getCompound("sermorelin");
   assert.ok(sermorelin);
@@ -272,7 +278,7 @@ test("display copy keeps registry and placeholder dates distinct", () => {
   const trial = semaglutide.claims.find(({ id }) => id === "semaglutide-step1")!;
   assert.match(trial.summary ?? "", /STEP 1 reported.*−14.9%/);
   assert.doesNotMatch(trial.summary ?? "", /2\.4 mg/);
-  assert.match(trial.text, /2\.4 mg/);
+  assert.doesNotMatch(trial.text, /\d mg/);
   assert.match(molecularData(insulin).sequenceSource?.source ?? "", /UniProtKB P01308/);
 });
 
@@ -336,4 +342,60 @@ test("catalog search filters residue ranges and verified-citation records", asyn
   const ranged = searchCatalog(entries, { ...emptyFilters, minResidues: "20", maxResidues: "60" });
   assert.ok(ranged.length > 0);
   assert.ok(ranged.every((entry) => entry.count !== undefined && entry.count >= 20 && entry.count <= 60));
+});
+
+test("review dates, citations and canonical claim links are complete", () => {
+  assert.deepEqual(EVIDENCE_TIERS.map(t => TIER_META[t].short), ["REF", "CLIN", "PRE", "3P", "VEN", "COMM"]);
+  for (const c of compounds) {
+    assert.match(c.lastReviewed, /^\d{4}-\d{2}-\d{2}$/);
+    assert.ok(hasVerifiedClaims(c), c.slug);
+    assert.equal(new Set(c.claims.map(a => a.id)).size, c.claims.length, c.slug);
+    for (const a of c.claims) {
+      assert.ok(a.source.trim() && a.text.trim() && !a.placeholder, a.id);
+      assert.match(a.url ?? "", /^https:\/\//);
+      assert.match(a.date, /^\d{4}(-\d{2}(-\d{2})?)?$/, a.id);
+      assert.ok(a.date <= c.lastReviewed, a.id);
+      if (a.checkedOn) assert.ok(a.date <= a.checkedOn && a.checkedOn <= c.lastReviewed, a.id);
+      if (a.sequence) assert.equal(a.tier, "reference");
+    }
+    const page = compoundJsonLd(c)["@graph"].find(n => n["@type"] === "MedicalWebPage");
+    assert.ok(page && "lastReviewed" in page && page.lastReviewed === c.lastReviewed);
+  }
+});
+
+test("priority sequences and study boundaries survive search and rendering", async () => {
+  const expected: Record<string, number> = {
+    "bpc-157": 15, "tb-500": 7, "cjc-1295": 30, ipamorelin: 5,
+    "ghrp-2": 6, "ghrp-6": 6, "melanotan-ii": 7, "aod-9604": 16,
+    "igf-1-lr3": 83, semaglutide: 31, tirzepatide: 39, retatrutide: 39,
+    "ghk-cu": 3, tesamorelin: 44, sermorelin: 29,
+  };
+  const search: SearchEntry[] = await catalogSearch().json();
+  for (const [slug, count] of Object.entries(expected)) {
+    const record = getCompound(slug)!;
+    const data = molecularData(record);
+    assert.equal(data.tokens?.length, count, slug);
+    assert.ok(data.sequenceSource?.url, slug);
+    assert.equal(search.find(s => s.slug === slug)?.count, count);
+    assert.ok(record.claims.some(c => c.limitation), slug);
+    assert.doesNotMatch(compoundOpening(record), /placeholder|citations are absent|limited to/i);
+    assert.deepEqual(tiersPresent(record), ["tb-500", "igf-1-lr3"].includes(slug)
+      ? ["reference", "preclinical"] : ["reference", "clinical", "preclinical"]);
+  }
+  assert.deepEqual(molecularData(getCompound("ghrp-2")!).tokens, ["D-Ala", "D-2-Nal", "A", "W", "D-Phe", "K"]);
+  assert.equal(molecularData(getCompound("retatrutide")!).tokens?.[12], "αMeLeu");
+  assert.equal(molecularData(getCompound("igf-1-lr3")!).tokens?.[51], "C");
+  assert.equal(molecularData(getCompound("insulin-aspart")!).chains[1].sequence[27], "D");
+  assert.equal(molecularData(getCompound("insulin-glargine")!).count, 53);
+});
+
+test("each featured answer cites both canonical records", () => {
+  const pairs = new Map(indexableComparisonPairs().map(p => [p.slugs, p]));
+  for (const [key, { citations }] of Object.entries(featuredPairs)) {
+    const pair = pairs.get(key);
+    assert.ok(pair, key);
+    [pair.first, pair.second].forEach((record, i) => {
+      assert.ok(record.claims.some(c => c.id === citations[i] && !c.placeholder), key);
+    });
+  }
 });

@@ -5,8 +5,9 @@ import { CompoundView } from "@/components/CompoundView";
 import { InsulinFigure } from "@/components/InsulinFigure";
 import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
+import { molecularData } from "@/lib/molecular-data";
 import { compoundDescription } from "@/lib/compound-description";
-import { CLASS_META, hasVerifiedClaims } from "@/lib/compound";
+import { hasVerifiedClaims } from "@/lib/compound";
 
 type Params = { slug: string };
 
@@ -28,12 +29,12 @@ export async function generateMetadata({
   const compound = getCompound(slug);
   if (!compound) return { title: "Not found" };
   const hasVisibleClaims = hasVerifiedClaims(compound);
-  const classLabel = CLASS_META[compound.molecularClass].label;
   const description = compoundDescription(compound);
+  const topic = molecularData(compound).sequenceSource ? "Sequence and evidence" : "Identity and evidence";
   const path = `/compounds/${compound.slug}`;
   return {
     title: {
-      absolute: `${compound.name} (${classLabel}) — Sequence, Status & Evidence Record | Protein Peptide`,
+      absolute: `${compound.name} — ${topic} | Protein Peptide`,
     },
     description,
     robots: hasVisibleClaims ? { index: true, follow: true } : { index: false, follow: true },

@@ -88,13 +88,16 @@ export default function GlossaryPage() {
             <div id="preclinical" className={termStyle}>
               <dt className="font-serif text-xl text-ink">Preclinical</dt>
               <dd className={definitionStyle}>
-                Evidence from animal studies or experiments outside a living organism, such as studies in cultured cells.
+                Evidence from animal studies or experiments outside a living organism, such as studies in cultured cells.{" "}
+                <Link href="/compounds/tb-500#tier-preclinical" className={linkStyle}>Read the TB-500 cell study</Link> or{" "}
+                <Link href="/compounds/ipamorelin#tier-preclinical" className={linkStyle}>compare ipamorelin evidence tiers</Link>.
               </dd>
             </div>
             <div id="source-date" className={termStyle}>
               <dt className="font-serif text-xl text-ink">Source date</dt>
               <dd className={definitionStyle}>
-                The date of the document behind a claim. Two documents in the same tier can have different dates.
+                The date of the document behind a claim. Two documents in the same tier can have different dates.{" "}
+                <Link href="/compounds/semaglutide#tier-clinical" className={linkStyle}>See the STEP 1 and SURPASS-2 citations</Link>.
               </dd>
             </div>
           </dl>

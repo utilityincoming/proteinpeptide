@@ -52,7 +52,7 @@ function notedFeatures(compound: Compound) {
   if (record.notation?.includes("Cyclo[") || citedClaims(compound).some(c =>
     c.tier === "reference" && !c.placeholder && /\bcyclic (?:peptide|octapeptide)\b/i.test(c.text))) features.push("Cyclic peptide");
   for (const match of record.notation?.matchAll(
-    /D-(?:2-methyl-Trp|2-Nal|Trp|Phe)/g,
+    /D-(?:2-methyl-Trp|2-Nal|Trp|Phe|Ala)/g,
   ) ?? [])
     features.push(match[0]);
   if (
@@ -86,9 +86,8 @@ function ResidueTrack({
   label: string;
   bridge?: [number, number];
 }) {
-  const columns = [...sequence, ...(other ?? [])].some((r) => r.length > 1)
-    ? 3
-    : 10;
+  const longest = Math.max(...[...sequence, ...(other ?? [])].map(r => r.length));
+  const columns = longest > 5 ? 3 : longest > 3 ? 5 : longest > 1 ? 7 : 10;
   const step = 300 / columns;
   const rows = Math.ceil(sequence.length / columns);
   const top = bridge ? 28 : 4;
@@ -114,9 +113,7 @@ function ResidueTrack({
             key={i}
             transform={`translate(${(i % columns) * step + 1} ${top + Math.floor(i / columns) * 55})`}
           >
-            <title>
-              {label} · {i + 1} · {residue}
-            </title>
+            <title>{`${label} · ${i + 1} · ${residue}`}</title>
             <rect
               x="1"
               y="1"
@@ -291,14 +288,15 @@ export function ComparisonVisualDiff({
             </label>
             <p>
               {chain.name} · double outlines mark identical residues at the same
-              position, counted from the N-terminus.
+              position, counted from the N-terminus. The comparison covers backbone residues. Terminal groups, side-chain attachments and bridges are described separately.
             </p>
             {[
-              { record: first, track: chain, other: partner },
-              { record: second, track: partner, other: chain },
-            ].map(({ record, track, other }) => (
+              { record: first, track: chain, other: partner, source: a.sequenceSource },
+              { record: second, track: partner, other: chain, source: b.sequenceSource },
+            ].map(({ record, track, other, source }) => (
               <div key={record.slug}>
                 <p>{record.name}</p>
+                {source && <SourceNote source={source} label="REF" />}
                 <div className="sequence-viewport overflow-x-auto">
                   <ResidueTrack
                     label={record.name + " · " + track.name}

@@ -39,7 +39,10 @@ export default function MethodPage() {
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
           Records group claims by evidence tier and list sources from oldest
           to newest within each tier. A placeholder citation still needs to
-          be checked against the original source.
+          be checked against the original source. Where a study reports only
+          a year or a month, the citation keeps that precision. Last reviewed
+          dates the catalog entry. A passage check applies only to the individual
+          citation that carries it.
         </p>
       </section>
 

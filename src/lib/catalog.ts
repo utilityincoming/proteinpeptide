@@ -1,8 +1,11 @@
+import { comparisonPeers } from "./featured-pairs";
+import { additions, reviewEntry } from "./research";
 import { catalogStubs } from "./catalog-stubs";
 import {
   CATALOG_PARTS,
   CLASS_META,
   PART_META,
+  type CatalogEntry,
   type CatalogPart,
   type Compound,
   type MolecularClass,
@@ -16,7 +19,7 @@ import {
  * beside any peptide under the same claim rule. Clinical lines for approved
  * biologics stay labeled placeholders until a specific label is checked.
  */
-const filedCompounds: Compound[] = [
+const entries: CatalogEntry[] = [
   {
     slug: "hgh",
     name: "Human growth hormone",
@@ -87,9 +90,10 @@ const filedCompounds: Compound[] = [
         tier: "reference",
         text: "Tesamorelin is a synthetic analog of human growth hormone-releasing factor: the 44-residue sequence of human GRF with a hexenoyl moiety on the N-terminal tyrosine. It is not growth hormone.",
         source:
-          "DailyMed, EGRIFTA WR (tesamorelin), description. Label revised March 2025.",
-        date: "2025-03-01",
-        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
+          "DailyMed, EGRIFTA WR (tesamorelin), description. SPL version 2 effective 29 July 2026.",
+        date: "2026-07-29",
+        checkedOn: "2026-12-12",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75&version=2",
       },
       {
         id: "tesamorelin-indication",
@@ -97,9 +101,10 @@ const filedCompounds: Compound[] = [
         tier: "clinical",
         text: "EGRIFTA WR is indicated to reduce excess abdominal fat in HIV-infected adults with lipodystrophy. It is not indicated for weight-loss management.",
         source:
-          "DailyMed, EGRIFTA WR (tesamorelin), indications and limitations of use. Label revised March 2025. Initial U.S. approval 2010.",
-        date: "2025-03-01",
-        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75",
+          "DailyMed, EGRIFTA WR (tesamorelin), indications and limitations of use. SPL version 2 effective 29 July 2026. Initial U.S. approval 2010.",
+        date: "2026-07-29",
+        checkedOn: "2026-12-12",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=839334d3-8c1d-4c26-9036-2ab524a6ea75&version=2",
       },
     ],
   },
@@ -187,22 +192,15 @@ const filedCompounds: Compound[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Semaglutide is filed as a metabolic peptide. Its identity as a GLP-1 analog has a Reference placeholder. The separate Clinical entry cites STEP 1.",
+      "Semaglutide · Molecular identity and STEP 1 clinical evidence.",
     claims: [
       {
-        id: "semaglutide-identity",
-        tier: "reference",
-        text: "Semaglutide is a long-acting analog of human GLP-1, modified so that it is not the native peptide.",
-        source:
-          "Placeholder citation — FDA prescribing information for semaglutide, drug-substance description. Confirm the wording and URL.",
-        date: "2021-06-04",
-        placeholder: true,
-      },
-      {
         id: "semaglutide-step1",
+        checkedOn: "2026-12-12",
+        limitation: "STEP 1 excluded people with diabetes. Its weight endpoint cannot answer the glycemic question studied in SURPASS-2.",
         summary: "STEP 1 reported mean body-weight changes of −14.9% with semaglutide plus lifestyle intervention and −2.4% with placebo at 68 weeks under its treatment-policy estimand. Participants were adults with overweight or obesity without diabetes. The cited paper records the study regimen.",
         tier: "clinical",
-        text: "In adults with overweight or obesity and without diabetes, once-weekly semaglutide 2.4 mg plus lifestyle intervention produced a mean body-weight change of −14.9% at 68 weeks, compared with −2.4% with placebo (treatment-policy estimand, STEP 1).",
+        text: "In adults with overweight or obesity and without diabetes, semaglutide plus lifestyle intervention produced a mean body-weight change of −14.9% at 68 weeks, compared with −2.4% with placebo (treatment-policy estimand, STEP 1).",
         source:
           "Wilding et al., New England Journal of Medicine. Published online 10 February 2021. PMID 33567185.",
         date: "2021-02-10",
@@ -336,7 +334,10 @@ const filedCompounds: Compound[] = [
     ],
   },
   ...catalogStubs,
+  ...additions,
 ];
+
+const filedCompounds = entries.map(reviewEntry);
 
 export const compounds = process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true"
   ? filedCompounds
@@ -375,9 +376,11 @@ export function compoundStatus(compound: Compound): "stub" | "monograph" {
  * then others in the same catalog part. The compound itself is never returned.
  */
 export function relatedCompounds(compound: Compound, limit = 6): Compound[] {
+  const peers = comparisonPeers(compound.slug);
   const sameClass = compounds.filter(
     (entry) => entry.slug !== compound.slug && entry.molecularClass === compound.molecularClass,
   );
+  sameClass.sort((a, b) => Number(peers.has(b.slug)) - Number(peers.has(a.slug)));
   if (sameClass.length >= limit) return sameClass.slice(0, limit);
 
   const seen = new Set(sameClass.map((entry) => entry.slug));

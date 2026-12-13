@@ -26,7 +26,7 @@ const principles = [
   {
     id: "placeholders",
     title: "Unverified citations are labeled, not hidden",
-    body: "Where a quotation has not yet been checked against its original document, the claim is marked a placeholder citation and stays visible. The label is removed only once the wording has been confirmed against the source.",
+    body: "Where a quotation has not yet been checked against its original document, the claim is marked as a placeholder and withheld from the public record. The label is removed only once the wording has been confirmed against the source.",
   },
   {
     id: "stubs",

@@ -48,26 +48,21 @@ const identities: Record<string, string> = {
 const boundaries: Record<string, string> = {
   hgh: "Reference evidence covers the annotated chain in UniProtKB P01241",
   "igf-1": "Clinical evidence is limited to the Increlex approval letter, with separate Reference evidence for protein identity",
-  tesamorelin: "Clinical evidence is limited to the EGRIFTA WR label, which also provides Reference identity evidence",
   octreotide: "Clinical evidence is limited to the Sandostatin label, with separate Reference identity evidence",
   insulin: "Clinical evidence is limited to the Humulin R label, with separate Reference evidence for protein identity",
-  semaglutide: "Clinical evidence is limited to STEP 1, and the Reference identity as a GLP-1 analog is a placeholder",
   epo: "Clinical evidence is limited to the Epogen label, with separate Reference evidence for protein identity",
   filgrastim: "Clinical evidence is limited to FDA licensure, with separate Reference evidence for the CSF3 protein",
   egf: "Reference evidence covers the EGF protein’s identity and recorded role in cell growth",
   follistatin: "Reference evidence is limited to the UniProtKB record for identity and activin binding",
   "interferon-alfa": "Reference evidence identifies the protein. A product-specific Clinical citation is absent",
   "insulin-lispro": "Clinical evidence is limited to the Humalog indication, with separate Reference identity evidence",
-  "insulin-glargine": "Clinical evidence is limited to the Lantus SoloStar label. A separate identity citation and citations for other products are absent",
+  "insulin-glargine": "The Lantus SoloStar label provides separate Reference and Clinical claims",
   darbepoetin: "Clinical evidence is limited to the Aranesp indication, with separate Reference identity evidence",
   pegfilgrastim: "Clinical evidence is limited to the Neulasta indication, with separate Reference identity evidence",
   liraglutide: "Clinical evidence is limited to the Victoza label. A molecular identity citation and a Saxenda citation are absent",
   dulaglutide: "Clinical evidence is limited to the Trulicity indication, with separate Reference identity evidence",
-  tirzepatide: "Clinical evidence is limited to the Mounjaro label. A Zepbound citation is absent",
   leuprolide: "Clinical evidence is limited to the Lupron Depot 3.75 mg label. A separate identity citation and citations for other products are absent",
   oxytocin: "Clinical evidence is limited to the Pitocin obstetric indication, with separate Reference identity evidence",
-  "bpc-157": "Reference evidence is limited to registry identity and sequence. Preclinical and Clinical citations are absent",
-  "tb-500": "Reference evidence is limited to registry identity and the acetylated sequence. Preclinical and Clinical citations are absent",
   "thymosin-alpha-1": "Reference evidence is limited to registry identity. Foreign regulatory and U.S. Clinical citations are absent",
   epitalon: "Reference evidence covers the registry sequence. An aging study is absent from the cited record",
   dsip: "Reference evidence is limited to registry identity and sequence. An animal study is absent from the cited record",
@@ -84,6 +79,9 @@ export function compoundOpening(compound: Compound): string {
       : `${compound.name} is listed in the catalog as a ${kind}`
   );
   const claims = citedClaims(compound);
+  if (claims.some(claim => claim.limitation || claim.sequence)) {
+    return `${identity}. ${filing[compound.market]}`;
+  }
   const sourced = claims.filter((claim) => !claim.placeholder);
   const dominant = groupClaimsByTier(sourced.length ? sourced : claims)[0];
   const boundary = boundaries[compound.slug];

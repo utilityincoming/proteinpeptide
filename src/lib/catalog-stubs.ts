@@ -1,4 +1,4 @@
-import type { Claim, Compound, MarketLabel, MolecularClass } from "./compound";
+import type { Claim, CatalogEntry, MarketLabel, MolecularClass } from "./compound";
 
 const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = {
   "insulin-aspart": {
@@ -51,7 +51,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "sermorelin": {
     overview:
-      "Sermorelin · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Sermorelin · Amidated GRF fragment, pituitary cell experiments and a pediatric growth study.",
     claim: {
       id: "sermorelin-pubchem",
       tier: "reference",
@@ -343,11 +343,11 @@ function stub(entry: {
   slug: string;
   name: string;
   aliases?: string[];
-  kind: Compound["kind"];
+  kind: CatalogEntry["kind"];
   molecularClass: MolecularClass;
-  part: Compound["part"];
+  part: CatalogEntry["part"];
   market: MarketLabel;
-}): Compound {
+}): CatalogEntry {
   const mono = REFERENCE_MONOGRAPHS[entry.slug];
   return {
     aliases: entry.aliases ?? [],
@@ -360,7 +360,7 @@ function stub(entry: {
 const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = {
   "cjc-1295": {
     overview:
-      "CJC-1295 · Research-use-only growth hormone family entry. Reference identity only.",
+      "CJC-1295 · Long-acting analog, rat hormone measurements and placebo-controlled studies in adults.",
     claim: {
       id: "cjc-1295-pubchem",
       tier: "reference",
@@ -372,7 +372,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "ipamorelin": {
     overview:
-      "Ipamorelin · Research-use-only growth hormone family entry. Reference identity only.",
+      "Ipamorelin · Pentapeptide identity, pituitary cell experiments and a postoperative trial.",
     claim: {
       id: "ipamorelin-pubchem",
       tier: "reference",
@@ -384,23 +384,24 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "ghrp-2": {
     overview:
-      "GHRP-2 (pralmorelin) · Research-use-only growth hormone family entry. Reference identity only.",
+      "GHRP-2 (pralmorelin) · Residue stereochemistry, pituitary cell experiments and a test-meal study.",
     claim: {
       id: "ghrp-2-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 6918245, molecular formula C45H55N9O6, molecular weight 818.0 g/mol. The sequence recorded there is Ala-β-Nal-Ala-Trp-Phe-Lys-NH2.",
+      text: "Recorded in PubChem as CID 6918245, molecular formula C45H55N9O6, molecular weight 818.0 g/mol. The sequence recorded there is D-Ala-D-2-Nal-Ala-Trp-D-Phe-Lys-NH2.",
       source: "PubChem CID 6918245. Registry lookup.",
-      date: "2026-11-23",
+      date: "2026-12-12",
+      checkedOn: "2026-12-12",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/6918245",
     },
   },
   "ghrp-6": {
     overview:
-      "GHRP-6 · Research-use-only growth hormone family entry. Reference identity only.",
+      "GHRP-6 · Hexapeptide identity, pituitary cell experiments and a study of growth hormone responses.",
     claim: {
       id: "ghrp-6-pubchem",
       tier: "reference",
-      text: "Recorded in PubChem as CID 4345065, molecular formula C46H56N12O6, molecular weight 873.0 g/mol. The sequence recorded there is H-His-D-Trp-Ala-Trp-D-Phe-Lys-NH2.",
+      text: "Recorded in PubChem as CID 4345065, molecular formula C46H56N12O6, molecular weight 873.0 g/mol.",
       source: "PubChem CID 4345065. Registry lookup.",
       date: "2026-11-23",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/4345065",
@@ -420,7 +421,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "aod-9604": {
     overview:
-      "AOD-9604 · Research-use-only growth hormone family entry. Reference identity only.",
+      "AOD-9604 · Disulfide bridge, mouse study and human IGF-1 measurements.",
     claim: {
       id: "aod-9604-pubchem",
       tier: "reference",
@@ -443,7 +444,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     },
   },
   "igf-1-lr3": {
-    overview: "RCSB PDB records the solution structure of Long-[Arg3]IGF-I.",
+    overview: "IGF-1 LR3 · PDB 3LRI chain A and a guinea pig study of Long R3 IGF-I.",
     claim: {
       id: "igf-1-lr3-identity",
       tier: "reference",
@@ -482,7 +483,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "melanotan-ii": {
     overview:
-      "Melanotan II · Research-use-only melanocortin entry. Reference identity and sequence.",
+      "Melanotan II · Cyclic peptide structure, mouse studies and a phase 1 pilot.",
     claim: {
       id: "melanotan-ii-pubchem",
       tier: "reference",
@@ -494,7 +495,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "bpc-157": {
     overview:
-      "BPC-157 · Research-use-only peptide. Reference identity and sequence. Preclinical and Clinical citations are absent.",
+      "BPC-157 · Registry sequence, rat tendon cell study and retrospective knee pain follow-up.",
     claim: {
       id: "bpc-157-pubchem",
       tier: "reference",
@@ -506,7 +507,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "tb-500": {
     overview:
-      "TB-500 · Research-use-only peptide. Reference identity and acetylated sequence. Preclinical and Clinical citations are absent.",
+      "TB-500 · Acetylated fragment, analytical identification and a fibroblast assay.",
     claim: {
       id: "tb-500-pubchem",
       tier: "reference",
@@ -606,11 +607,11 @@ function research(entry: {
   slug: string;
   name: string;
   aliases?: string[];
-  kind: Compound["kind"];
+  kind: CatalogEntry["kind"];
   molecularClass: MolecularClass;
-  part: Compound["part"];
+  part: CatalogEntry["part"];
   market: MarketLabel;
-}): Compound {
+}): CatalogEntry {
   const mono = RESEARCH_MONOGRAPHS[entry.slug];
   return {
     aliases: entry.aliases ?? [],
@@ -624,7 +625,7 @@ function research(entry: {
  * Names added so the catalog can be read in order: proteins, prescribed
  * peptides, research-use-only peptides. Sourced records retain their catalog position.
  */
-export const catalogStubs: Compound[] = [
+export const catalogStubs: CatalogEntry[] = [
   {
     slug: "insulin-lispro",
     name: "Insulin lispro",
@@ -696,7 +697,7 @@ export const catalogStubs: Compound[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Insulin glargine is listed under the Lantus SoloStar product record. A separate identity citation and citations for other products are absent.",
+      "Insulin glargine · Structure and indication in the Lantus SoloStar label.",
     claims: [
       {
         id: "glargine-lantus-indication",
@@ -1005,13 +1006,14 @@ export const catalogStubs: Compound[] = [
     claims: [
       {
         id: "tirzepatide-mounjaro",
+        checkedOn: "2026-12-12",
         summary: "The Mounjaro label lists glycemic control alongside diet and exercise in adults and children aged 10 years and older with type 2 diabetes. The same label identifies tirzepatide as a GIP and GLP-1 receptor agonist.",
         tier: "clinical",
         text: "Mounjaro is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients 10 years of age and older with type 2 diabetes mellitus. The label describes it as a glucose-dependent insulinotropic polypeptide receptor and glucagon-like peptide-1 receptor agonist.",
         source:
           "DailyMed, Mounjaro (tirzepatide), indications and usage. Label effective 29 July 2026.",
         date: "2026-07-29",
-        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0818426a-53eb-4db7-9609-bbae1e7a3964&version=1",
       },
     ],
   },
@@ -1243,6 +1245,7 @@ export const catalogStubs: Compound[] = [
   research({
     slug: "cjc-1295",
     name: "CJC-1295",
+    aliases: ["CJC-1295 with DAC", "CJC1295"],
     kind: "peptide",
     molecularClass: "growth_hormone_family",
     part: "research_peptides",
@@ -1259,6 +1262,7 @@ export const catalogStubs: Compound[] = [
   research({
     slug: "ghrp-2",
     name: "GHRP-2",
+    aliases: ["Pralmorelin", "KP-102", "GHRP2"],
     kind: "peptide",
     molecularClass: "growth_hormone_family",
     part: "research_peptides",
@@ -1267,6 +1271,7 @@ export const catalogStubs: Compound[] = [
   research({
     slug: "ghrp-6",
     name: "GHRP-6",
+    aliases: ["GHRP6"],
     kind: "peptide",
     molecularClass: "growth_hormone_family",
     part: "research_peptides",
@@ -1299,6 +1304,7 @@ export const catalogStubs: Compound[] = [
   research({
     slug: "igf-1-lr3",
     name: "IGF-1 LR3",
+    aliases: ["Long R3 IGF-I", "Long-[Arg3]IGF-I"],
     kind: "peptide",
     molecularClass: "growth_hormone_family",
     part: "research_peptides",
@@ -1323,6 +1329,7 @@ export const catalogStubs: Compound[] = [
   research({
     slug: "melanotan-ii",
     name: "Melanotan II",
+    aliases: ["MT-II", "Melanotan 2"],
     kind: "peptide",
     molecularClass: "melanocortin",
     part: "research_peptides",
@@ -1331,6 +1338,7 @@ export const catalogStubs: Compound[] = [
   research({
     slug: "bpc-157",
     name: "BPC-157",
+    aliases: ["BPC 157", "BPC157"],
     kind: "peptide",
     molecularClass: "named",
     part: "research_peptides",
