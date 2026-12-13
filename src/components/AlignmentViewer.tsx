@@ -87,7 +87,7 @@ export function AlignmentViewer({ nameA, nameB, chainsA, chainsB }: {
     <section aria-labelledby={`${id}-title`} className="mt-8 rounded-xl border border-rule bg-paper-raised p-4">
       <h2 id={`${id}-title`} className="font-serif text-2xl text-ink">Residue alignment</h2>
       <p className="mt-1 font-sans text-sm text-muted">
-        Global alignment (match +2, mismatch −1, gap −2), chain by chain in recorded order. Chains are never aligned across a boundary.
+        Global alignment (match +2, mismatch −1, gap −2), chain by chain in recorded order. Each chain starts a new alignment. Sequence identity excludes chemical attachments and cannot establish equivalent biological effects.
       </p>
       <dl className="mt-3 flex flex-wrap gap-x-5 gap-y-1 font-sans text-sm">
         <div><dt className="inline text-muted">Identity </dt><dd className="inline font-semibold">{summary.identity}%</dd></div>

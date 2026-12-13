@@ -78,6 +78,8 @@ export type Claim = {
   date: string;
   /** Three-letter residue notation, with termini and modified residues retained. */
   sequence?: string;
+  /** Reference chains in one-letter notation, in the order reported by the source. */
+  chains?: { name: string; sequence: string }[];
   /** Editorial boundary for the finding highlighted in the evidence summary. */
   limitation?: string;
   url?: string;

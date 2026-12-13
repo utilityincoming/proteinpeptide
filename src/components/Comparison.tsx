@@ -8,7 +8,7 @@ import { ClaimSource } from "./ClaimSource";
 import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
 import { SourceNote } from "./SourceNote";
-import { alignSequences } from "@/lib/sequence-alignment";
+import { alignSequences, canAlignChains } from "@/lib/sequence-alignment";
 import { AlignmentViewer } from "./AlignmentViewer";
 
 export type ComparisonRecord = {
@@ -80,7 +80,7 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
         <Link href="/#record" className="text-sm text-nitrogen underline">Browse catalog</Link>
       </div>
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
-      {chosen.length === 2 && chosen.every(({ molecular }) => molecular.chains.length > 0) && (
+      {chosen.length === 2 && canAlignChains(chosen[0].molecular.chains, chosen[1].molecular.chains) && (
         <div className="mb-6">
           <AlignmentViewer nameA={chosen[0].name} nameB={chosen[1].name} chainsA={chosen[0].molecular.chains} chainsB={chosen[1].molecular.chains} />
         </div>

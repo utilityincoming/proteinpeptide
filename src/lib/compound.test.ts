@@ -9,7 +9,7 @@ import test from "node:test";
 import { catalogByPart, compounds, getCompound } from "./catalog";
 import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
-import { alignChains, alignSequences, classifyPair, summarizeAlignment } from "./sequence-alignment";
+import { alignChains, alignSequences, canAlignChains, classifyPair, summarizeAlignment } from "./sequence-alignment";
 import { compoundDescription } from "./compound-description";
 import { INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
@@ -126,7 +126,7 @@ test("HGH and Long R3 counts resolve to the verified structural references", () 
     assert.deepEqual(tiersPresent(record), slug === "hgh" ? ["reference", "clinical"] : ["reference", "preclinical"]);
     assert.equal(record.claims[0].placeholder, undefined);
     assert.equal(molecularData(record).count, count);
-    assert.equal(molecularData(record).countSource?.url, record.claims.find(c => c.sequence)?.url ?? record.claims[0].locator?.url);
+    assert.equal(molecularData(record).countSource?.url, record.claims.find(c => c.sequence || c.chains)?.url ?? record.claims[0].locator?.url);
   }
 });
 
@@ -204,7 +204,7 @@ test("research-use-only peptides are reference monographs with a registry identi
   assert.match(bpc?.claims[0].text ?? "", /sequence recorded there is Gly-Glu-Pro/);
 
   const des = getCompound("igf-1-des")!;
-  assert.deepEqual(tiersPresent(des), ["preclinical"]);
+  assert.deepEqual(tiersPresent(des), ["reference", "preclinical"]);
   assert.equal(des.claims[0].placeholder, undefined);
   assert.match(des.claims[0].text, /bovine colostrum/);
   assert.equal(des.claims[0].url, "https://pubmed.ncbi.nlm.nih.gov/3390164/");
@@ -452,4 +452,64 @@ test("comparison excerpts use separate named sources unless a pair has a cited a
       assert.ok(comparisonDescription(first, second).includes(b.topic));
     }
   }
+});
+
+test("every catalog backbone has a dated REF source and an interpretable residue count", () => {
+  for (const record of compounds) {
+    const data = molecularData(record);
+    assert.ok(data.tokens?.length || data.chains.length, record.slug);
+    assert.ok(data.sequenceSource?.url && data.sequenceSource.date, record.slug);
+    assert.equal(data.sequenceSource.tier, "reference");
+    assert.equal(data.count, data.tokens?.length ?? data.chains.reduce((n, c) => n + c.sequence.length, 0), record.slug);
+    for (const chain of data.chains) assert.match(chain.sequence, /^[ACDEFGHIKLMNPQRSTVWY]+$/);
+    for (const claim of record.claims.filter(c => c.chains || c.sequence)) {
+      assert.equal(claim.tier, "reference", record.slug);
+      assert.ok(!claim.placeholder && claim.checkedOn, record.slug);
+    }
+  }
+});
+
+test("terminal groups, modified monomers and cyclic order survive parsing", () => {
+  const tokens = (slug: string) => molecularData(getCompound(slug)!).tokens!;
+  assert.deepEqual(tokens("cetrorelix"), ["D-2-Nal", "D-4-ClPhe", "D-3-Pal", "S", "Y", "D-Cit", "L", "R", "P", "D-Ala"]);
+  assert.deepEqual(tokens("ganirelix").slice(5, 8), ["D-hArg(Et2)", "L", "hArg(Et2)"]);
+  assert.deepEqual(tokens("pasireotide"), ["Pro(4-Aec)", "Phg", "D-Trp", "K", "Tyr(Bzl)", "F"]);
+  assert.equal(tokens("leuprolide").length, 9);
+  assert.equal(tokens("octreotide").at(-1), "Thr-ol");
+  assert.equal(tokens("etelcalcetide").length, 7);
+  assert.equal(tokens("lixisenatide").slice(-6).join(""), "KKKKKK");
+});
+
+test("comparison views align corresponding chains and retain conjugate distinctions", () => {
+  const chains = (slug: string) => molecularData(getCompound(slug)!).chains;
+  const aspart = chains("insulin-aspart"), glulisine = chains("insulin-glulisine");
+  assert.equal(canAlignChains(aspart, glulisine), true);
+  assert.deepEqual(alignChains(aspart, glulisine).filter(c => c.kind === "substitution")
+    .map(c => [c.chainA, c.posA, c.a, c.b]), [["Chain B", 3, "N", "K"], ["Chain B", 28, "D", "P"], ["Chain B", 29, "K", "E"]]);
+  assert.equal(canAlignChains(aspart, chains("dulaglutide")), false);
+  assert.equal(canAlignChains(aspart, chains("glucagon")), false);
+  assert.equal(canAlignChains(chains("egf"), chains("follistatin")), false);
+  assert.equal(canAlignChains([], []), false);
+  assert.deepEqual(chains("insulin-detemir"), chains("insulin-degludec"));
+  assert.deepEqual(chains("filgrastim"), chains("pegfilgrastim"));
+  assert.equal(chains("igf-1")[0].sequence.slice(3), chains("igf-1-des")[0].sequence);
+  assert.deepEqual(chains("dulaglutide").map(c => c.sequence.length), [275, 275]);
+  assert.equal(chains("interferon-alfa")[0].sequence.length, 165);
+  assert.equal(chains("interferon-beta")[0].sequence.length, 166);
+});
+
+test("all twenty previously overlapping pages answer distinct questions with structural references", () => {
+  const questions = new Set<string>();
+  for (const [alternates, partners] of [
+    [["cetrorelix", "ganirelix"], ["oxytocin", "goserelin", "histrelin", "leuprolide", "nafarelin", "triptorelin"]],
+    [["insulin-aspart", "insulin-glulisine"], ["dulaglutide", "glucagon", "liraglutide", "lixisenatide"]],
+  ]) {
+    for (const a of alternates) for (const b of partners) {
+      const slugs = [a, b].sort();
+      const pair = featuredPairs[slugs.join("-vs-")];
+      assert.deepEqual(pair.citations, slugs.map(slug => slug + "-backbone"));
+      questions.add(pair.question);
+    }
+  }
+  assert.equal(questions.size, 20);
 });

@@ -93,6 +93,16 @@ export function classifyPair(first: string, second: string, chainA = "Sequence",
   });
 }
 
+// A paired view is meaningful only with corresponding chains. A global alignment
+// across very different lengths would mostly show gaps, even for a shared fragment.
+export function canAlignChains(first: Chain[], second: Chain[]) {
+  return first.length > 0 && first.length === second.length && first.every(({ name, sequence }, i) => {
+    const other = second[i];
+    const lengths = [sequence.length, other.sequence.length];
+    return name === other.name && Math.min(...lengths) > 0 && Math.max(...lengths) <= 2 * Math.min(...lengths);
+  });
+}
+
 /**
  * Aligns chains pairwise by order (chain A with chain A, …). A chain with no
  * partner aligns entirely as an insertion or deletion. Boundary columns

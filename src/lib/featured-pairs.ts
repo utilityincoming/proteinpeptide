@@ -5,6 +5,146 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "cetrorelix-vs-oxytocin": {
+    question: "Which sequence contains a disulfide ring?",
+    answer: "Oxytocin folds back on itself through a bond between cysteines 1 and 6. Proline, leucine and glycinamide form its three-residue tail. Cetrorelix has no cysteines. Its sixth position contains D-citrulline, and its ten-residue chain ends in D-alaninamide.",
+    citations: ["cetrorelix-backbone", "oxytocin-backbone"],
+  },
+  "ganirelix-vs-oxytocin": {
+    question: "Why do positions 6 and 8 look different in these two peptides?",
+    answer: "Ganirelix uses the same modified amino acid twice. Diethylhomoarginine has the D configuration at position 6 and the L configuration at 8. Oxytocin has a cysteine at 6 that closes a disulfide ring and a leucine at 8 outside the ring.",
+    citations: ["ganirelix-backbone", "oxytocin-backbone"],
+  },
+  "cetrorelix-vs-goserelin": {
+    question: "Which residues flank the shared Leu–Arg–Pro segment?",
+    answer: "The sequences agree at positions 7 through 9. In cetrorelix, D-citrulline precedes that segment and D-alaninamide follows it. Goserelin places O-tert-butyl-D-serine before the segment and azaglycinamide at the end.",
+    citations: ["cetrorelix-backbone", "goserelin-backbone"],
+  },
+  "ganirelix-vs-goserelin": {
+    question: "Do the two ten-residue sequences share an arginine at position 8?",
+    answer: "Goserelin has arginine between leucine and proline. In ganirelix that position holds L-diethylhomoarginine, a modified residue. Its D counterpart also appears two positions earlier, where goserelin carries a modified serine.",
+    citations: ["ganirelix-backbone", "goserelin-backbone"],
+  },
+  "cetrorelix-vs-leuprolide": {
+    question: "Why is leuprolide one residue shorter?",
+    answer: "Both chains reach proline at position 9. Leuprolide ends there with an N-ethylamide group on proline. Cetrorelix continues to a tenth residue, D-alaninamide. The ethyl group on leuprolide contributes no additional amino acid.",
+    citations: ["cetrorelix-backbone", "leuprolide-backbone"],
+  },
+  "ganirelix-vs-leuprolide": {
+    question: "Which peptide has consecutive leucines of opposite configuration?",
+    answer: "Leuprolide has D-leucine followed by L-leucine at positions 6 and 7. Ganirelix keeps leucine at 7, between the D and L forms of diethylhomoarginine. Reading just the seventh position misses both differences.",
+    citations: ["ganirelix-backbone", "leuprolide-backbone"],
+  },
+  "cetrorelix-vs-histrelin": {
+    question: "Where does histrelin contain histidine?",
+    answer: "Histrelin has histidine at position 2 and N-benzyl-D-histidine at 6. The corresponding positions in cetrorelix are 4-chloro-D-phenylalanine and D-citrulline. The intervening Ser–Tyr pair at positions 4 and 5 is shared.",
+    citations: ["cetrorelix-backbone", "histrelin-backbone"],
+  },
+  "ganirelix-vs-histrelin": {
+    question: "How do the first three residues differ?",
+    answer: "Histrelin opens with pyroglutamate, histidine and tryptophan. Ganirelix begins with three D residues, an acetylated naphthylalanine followed by chlorophenylalanine and pyridylalanine. The first identical residue in the two sequences is serine at position 4.",
+    citations: ["ganirelix-backbone", "histrelin-backbone"],
+  },
+  "cetrorelix-vs-triptorelin": {
+    question: "Does triptorelin use the same form of tryptophan twice?",
+    answer: "Triptorelin contains L-tryptophan at position 3 and D-tryptophan at 6. Cetrorelix has a pyridylalanine derivative at 3 and D-citrulline at 6. Neither of those residues is tryptophan.",
+    citations: ["cetrorelix-backbone", "triptorelin-backbone"],
+  },
+  "ganirelix-vs-triptorelin": {
+    question: "Which positions match in the second half of the chains?",
+    answer: "Only leucine at 7 and proline at 9 match between positions 6 and 10. Triptorelin has D-tryptophan, arginine and glycinamide at 6, 8 and 10. Ganirelix has two forms of diethylhomoarginine and a terminal D-alaninamide at those positions.",
+    citations: ["ganirelix-backbone", "triptorelin-backbone"],
+  },
+  "cetrorelix-vs-nafarelin": {
+    question: "Is D-2-naphthylalanine in the same position?",
+    answer: "Cetrorelix starts with acetylated D-2-naphthylalanine. Nafarelin places D-2-naphthylalanine at position 6, just after tyrosine. The matching abbreviation D-2-Nal therefore identifies a residue at different locations in the two chains.",
+    citations: ["cetrorelix-backbone", "nafarelin-backbone"],
+  },
+  "ganirelix-vs-nafarelin": {
+    question: "What follows the shared Ser–Tyr pair?",
+    answer: "In nafarelin, D-2-naphthylalanine follows Tyr5 and leads into Leu–Arg–Pro. Ganirelix places D-diethylhomoarginine directly after Tyr5. Its naphthylalanine is instead at the acetylated start of the chain.",
+    citations: ["ganirelix-backbone", "nafarelin-backbone"],
+  },
+  "insulin-aspart-vs-lixisenatide": {
+    question: "Where are the lysines near the ends of the chains?",
+    answer: "The final three residues of insulin aspart’s B chain are aspartic acid, lysine and threonine. That puts LysB29 one position before the end. Lixisenatide ends with six consecutive lysines at positions 39 through 44, with the last one amidated.",
+    citations: ["insulin-aspart-backbone", "lixisenatide-backbone"],
+  },
+  "insulin-glulisine-vs-lixisenatide": {
+    question: "How does the placement of lysine distinguish the two sequences?",
+    answer: "Insulin glulisine has a lysine near the start of its B chain at B3. Glutamic acid occupies B29, just before the terminal threonine. In lixisenatide a stretch of six lysines forms the end of a single 44-residue chain.",
+    citations: ["insulin-glulisine-backbone", "lixisenatide-backbone"],
+  },
+  "glucagon-vs-insulin-aspart": {
+    question: "Does position 28 refer to the same residue?",
+    answer: "Position 28 in glucagon is asparagine, the penultimate residue of its single chain. B28 in insulin aspart is aspartic acid, followed by lysine and threonine. The B prefix identifies which of insulin’s two chains supplies the numbering.",
+    citations: ["glucagon-backbone", "insulin-aspart-backbone"],
+  },
+  "glucagon-vs-insulin-glulisine": {
+    question: "Why does threonine have two different terminal numbers?",
+    answer: "Glucagon begins with histidine and ends at Thr29. The B chain of insulin glulisine begins with phenylalanine and ends at ThrB30, immediately after GluB29. The separate 21-residue A chain has its own numbering.",
+    citations: ["glucagon-backbone", "insulin-glulisine-backbone"],
+  },
+  "insulin-aspart-vs-liraglutide": {
+    question: "How does the chemistry at lysine differ?",
+    answer: "Liraglutide carries a palmitoyl group through a glutamyl spacer on the twentieth residue of its 31-residue backbone. In insulin aspart, the lysine at B29 follows the aspartic acid that distinguishes position B28. The B-chain sequence ends one residue later.",
+    citations: ["insulin-aspart-backbone", "liraglutide-backbone"],
+  },
+  "insulin-glulisine-vs-liraglutide": {
+    question: "Does a lysine symbol capture the full molecule?",
+    answer: "In glulisine, the letter K at B3 identifies lysine between valine and glutamine. In liraglutide, K at chain position 20 also marks the attachment site for a glutamyl spacer and palmitoyl group. A one-letter sequence alone leaves out that attachment.",
+    citations: ["insulin-glulisine-backbone", "liraglutide-backbone"],
+  },
+  "dulaglutide-vs-insulin-aspart": {
+    question: "What does a two-chain structure mean for each record?",
+    answer: "Dulaglutide repeats the same 275-residue sequence twice, with corresponding cysteines linking the subunits at positions 55 and 58. Insulin aspart has two distinct sequences of 21 and 30 residues. Only the longer one contains the AspB28 site.",
+    citations: ["dulaglutide-backbone", "insulin-aspart-backbone"],
+  },
+  "dulaglutide-vs-insulin-glulisine": {
+    question: "Can the two subunits be compared by the same position numbers?",
+    answer: "In dulaglutide, both subunits have glutamic acid at residue 3 and repeat the same sequence throughout. In glulisine, A3 is valine and B3 is lysine. Counting two chains in each record conceals the difference between repeated and distinct chains.",
+    citations: ["dulaglutide-backbone", "insulin-glulisine-backbone"],
+  },
+  "insulin-degludec-vs-insulin-detemir": {
+    question: "Why does the alignment show identical sequences?",
+    answer: "The two analogs share a 21-residue A chain and a 29-residue B chain. They differ at the attachment to the final lysine. Degludec carries a C16 diacid through a glutamyl linker, while detemir carries a myristoyl group. The alignment counts amino acids only.",
+    citations: ["insulin-degludec-backbone", "insulin-detemir-backbone"],
+  },
+  "filgrastim-vs-pegfilgrastim": {
+    question: "Does pegylation add amino acids?",
+    answer: "Both registered chains have 175 residues and begin with methionine. In pegfilgrastim that methionine carries polyethylene glycol. The polymer changes the molecular structure while leaving every position in the protein sequence unchanged.",
+    citations: ["filgrastim-backbone", "pegfilgrastim-backbone"],
+  },
+  "calcitonin-vs-teriparatide": {
+    question: "Can the vertebral fracture results be compared directly?",
+    answer: "PROOF reported 51 new vertebral fracture cases among 287 women in one nasal salmon calcitonin arm and 70 among 270 with placebo. The separate parathyroid hormone (1–34) trial reported 5% and 4% in its two active groups and 14% with placebo. Each trial had its own control group. Neither compared these peptides directly.",
+    citations: ["pmid-10996576", "pmid-11346808"],
+  },
+  "lanreotide-vs-octreotide": {
+    question: "What differs outside the disulfide bridge?",
+    answer: "Both octapeptides have a bridge between cysteines 2 and 7. Lanreotide begins with D-2-naphthylalanine and ends with threoninamide. Octreotide has D-phenylalanine at the first position and threoninol, an amino alcohol, at the last.",
+    citations: ["lanreotide-backbone", "octreotide-backbone"],
+  },
+  "darbepoetin-vs-epo": {
+    question: "Why does the reference show 166 positions for erythropoietin?",
+    answer: "The human UniProt annotation includes the arginine at precursor position 193. The registered darbepoetin alfa sequence ends in aspartic acid at position 165. The extra position in this alignment reflects the choice of reference chain. It cannot establish the length of every processed erythropoietin product.",
+    citations: ["darbepoetin-backbone", "epo-backbone"],
+  },
+  "igf-1-vs-igf-1-des": {
+    question: "Where do the three missing residues fall?",
+    answer: "The human IGF-I sequence begins Gly–Pro–Glu–Thr. The bovine reference segment used here for DES starts with the threonine at precursor position 53. Its 67 residues match positions 4 through 70 of the displayed human chain.",
+    citations: ["igf-1-backbone", "igf-1-des-backbone"],
+  },
+  "histrelin-vs-leuprolide": {
+    question: "How many backbone positions differ?",
+    answer: "Eight of the nine positions match, including the terminal proline N-ethylamide. Position 6 contains N-benzyl-D-histidine in histrelin and D-leucine in leuprolide. The D prefix describes the configuration shared by two different residues.",
+    citations: ["histrelin-backbone", "leuprolide-backbone"],
+  },
+  "nafarelin-vs-triptorelin": {
+    question: "Which substitution separates these decapeptides?",
+    answer: "Nafarelin has D-2-naphthylalanine between Tyr5 and Leu7. Triptorelin has D-tryptophan there. The other nine positions match, from the initial pyroglutamate through the glycinamide terminus.",
+    citations: ["nafarelin-backbone", "triptorelin-backbone"],
+  },
   "abaloparatide-vs-teriparatide": {
     question: "Was ACTIVE designed to establish superiority over teriparatide?",
     answer: "ACTIVE included an open-label teriparatide arm, but its primary fracture comparison was abaloparatide versus placebo. Both active groups had fewer new vertebral fractures than placebo. Those findings alone cannot rank the two peptides.",

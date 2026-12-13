@@ -1,3 +1,5 @@
+import { canAlignChains } from "@/lib/sequence-alignment";
+import { featuredPairs } from "@/lib/featured-pairs";
 import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
 import { PairSummary } from "@/components/FeaturedComparisons";
@@ -114,6 +116,8 @@ export default async function ComparePairPage({
 
   const molA = molecularData(compoundA);
   const molB = molecularData(compoundB);
+  const alignment = canAlignChains(molA.chains, molB.chains);
+  const coverage = [molA, molB].filter(m => m.tokens?.length || m.chains.length).length;
   const tiersA = tiersPresent(compoundA);
   const tiersB = tiersPresent(compoundB);
   const claimsA = citedClaims(compoundA);
@@ -189,7 +193,9 @@ export default async function ComparePairPage({
   const placeholders = (claims: Claim[]) => claims.filter((claim) => claim.placeholder).length;
 
   return (
-    <article data-research-pair={slugs} className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
+    <article data-research-pair={slugs} data-sequence-coverage={coverage}
+      data-editorial-answer={Boolean(featuredPairs[slugs])} data-alignment={alignment}
+      className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
       <ComparisonOpen pair={slugs} />
       <CompoundJsonLd compound={compoundA} comparison={compoundB} />
       <h1 className="font-serif text-4xl leading-tight text-ink">
@@ -285,13 +291,15 @@ export default async function ComparePairPage({
         </dl>
       </section>
 
-      {molA.chains.length > 0 && molB.chains.length > 0 ? (
+      {alignment ? (
         <AlignmentViewer nameA={compoundA.name} nameB={compoundB.name} chainsA={molA.chains} chainsB={molB.chains} />
       ) : (
         <p className="mt-8 font-sans text-sm text-muted">
-          Residue alignment needs a cited standard-residue sequence on both records.
-          {molA.chains.length === 0 && ` ${compoundA.name} has none.`}
-          {molB.chains.length === 0 && ` ${compoundB.name} has none.`}
+          {coverage < 2
+            ? "A sequence for each record is required for alignment."
+            : !molA.chains.length || !molB.chains.length
+              ? "Modified residues retain their original notation. The standard one-letter alignment omits these pairs."
+              : "Alignment requires matching chain labels and lengths within a factor of two. Compare the chain counts and source records above."}
         </p>
       )}
 

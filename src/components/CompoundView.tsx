@@ -202,6 +202,22 @@ function TrustFooter({ showPlaceholders }: { showPlaceholders: boolean }) {
   );
 }
 
+const notationKey: Record<string, string> = {
+  "D-2-Nal": "D-2-naphthylalanine",
+  "D-4-ClPhe": "4-chloro-D-phenylalanine",
+  "D-3-Pal": "3-(3-pyridyl)-D-alanine",
+  "D-Cit": "D-citrulline",
+  "hArg(Et2)": "N⁹,N¹⁰-diethylhomoarginine",
+  "pGlu": "pyroglutamate",
+  "Mpa": "3-mercaptopropionic acid",
+  "Pro(4-Aec)": "(4R)-4-(2-aminoethylcarbamoyloxy)proline",
+  "Phg": "phenylglycine",
+  "Thr-ol": "threoninol",
+  "Tyr(Bzl)": "O-benzyltyrosine",
+  "Aib": "α-aminoisobutyric acid",
+  "αMeLeu": "α-methylleucine",
+};
+
 function StructuralIdentityBlock({ compound }: { compound: Compound }) {
   const molecular = molecularData(compound);
   const classLabel = CLASS_META[compound.molecularClass].label;
@@ -228,16 +244,25 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           <p><InsulinLessonLink /></p>
         </div>
       )}
-      {molecular.notation && (
+      {(molecular.notation || molecular.chains.length > 0) && (
         <div className="mt-4 space-y-2 text-sm">
-          <p className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Sequence · N to C</p>
-          <p className="break-words font-mono text-ink">{molecular.notation}</p>
-          {molecular.notation.includes("Aib") && <p>Aib · α-aminoisobutyric acid</p>}
-          {molecular.notation.includes("αMeLeu") && <p>αMeLeu · α-methylleucine</p>}
+          <p className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
+            {molecular.notation?.startsWith("Cyclo[") ? "Cyclic sequence · registry order" : "Sequence · N to C"}
+          </p>
+          {molecular.notation ? (
+            <p className="break-words font-mono text-ink">{molecular.notation}</p>
+          ) : molecular.chains.map(chain => (
+            <div key={chain.name}>
+              <p>{chain.name} · {chain.sequence.length} residues</p>
+              <p className="break-all font-mono text-ink">{chain.sequence}</p>
+            </div>
+          ))}
+          {Object.entries(notationKey).filter(([token]) => molecular.tokens?.includes(token))
+            .map(([token, name]) => <p key={token}>{token} · {name}</p>)}
           {compound.slug === "igf-1-lr3" && (
             <a href="#claim-lr3-variant" className="block text-nitrogen underline">PDB 3LRI chain A · See the deposited substitutions</a>
           )}
-          {identitySources.filter(c => c.sequence).map(c => (
+          {identitySources.filter(c => c.sequence || c.chains).map(c => (
             <p key={c.id} className="text-ink-soft">{c.text}{" "}
               <a className="text-nitrogen underline" href={`#claim-${c.id}`}>REF · {c.source.replace(/\. Registry lookup\.$/, "")}</a>
             </p>
@@ -464,6 +489,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                           {claim.summary ?? claim.text}
                         </p>
                         {claim.sequence && <p className="break-words font-mono text-sm">{claim.sequence}</p>}
+                        {claim.chains && <a className="text-sm text-nitrogen underline" href="#architecture">View reference sequence</a>}
                         <ClaimSource claim={claim} />
                         <div className="flex min-w-0 flex-wrap items-start gap-x-4">
                           <a
@@ -480,6 +506,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                               `Protein Peptide · ${compound.name}`,
                               claim.summary ?? claim.text,
                               claim.sequence,
+                              claim.chains?.map(c => c.name + " · " + c.sequence).join("\n"),
                               `Evidence tier: ${TIER_META[claim.tier].label}`,
                               evidenceDate(claim),
                               `Source: ${claim.source}`,

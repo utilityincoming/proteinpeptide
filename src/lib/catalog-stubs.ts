@@ -905,7 +905,7 @@ export const catalogStubs: CatalogEntry[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Liraglutide is cataloged with a Clinical citation for Victoza. A molecular identity citation and a Saxenda citation are absent.",
+      "Liraglutide · Peptide backbone, lysine modification and the Victoza label.",
     claims: [
       {
         id: "liraglutide-victoza",
@@ -1034,7 +1034,7 @@ export const catalogStubs: CatalogEntry[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Leuprolide is filed in the reproductive-axis group. The Clinical citation covers Lupron Depot 3.75 mg. A separate identity citation and citations for other products are absent.",
+      "Leuprolide · Nine-residue sequence and the Lupron Depot product record.",
     claims: [
       {
         id: "leuprolide-lupron-375",

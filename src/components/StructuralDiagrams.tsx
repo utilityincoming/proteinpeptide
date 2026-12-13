@@ -6,6 +6,7 @@ import {
   type Compound,
 } from "@/lib/compound";
 import { getCompound } from "@/lib/catalog";
+import { evidenceDate } from "@/lib/evidence-copy";
 import { molecularData } from "@/lib/molecular-data";
 import { Diagram, Figure } from "./Diagram";
 import { SourceNote } from "./SourceNote";
@@ -51,10 +52,9 @@ function notedFeatures(compound: Compound) {
     features.push("N-terminal acetyl group");
   if (record.notation?.includes("Cyclo[") || citedClaims(compound).some(c =>
     c.tier === "reference" && !c.placeholder && /\bcyclic (?:peptide|octapeptide)\b/i.test(c.text))) features.push("Cyclic peptide");
-  for (const match of record.notation?.matchAll(
-    /D-(?:2-methyl-Trp|2-Nal|Trp|Phe|Ala)/g,
-  ) ?? [])
-    features.push(match[0]);
+  for (const token of record.tokens ?? []) {
+    if (token.startsWith("D-")) features.push(token);
+  }
   if (
     citedClaims(compound).some(
       (c) => !c.placeholder && c.id === "pegfilgrastim-identity",
@@ -162,26 +162,27 @@ export function CompoundSequenceDiagram({ compound }: { compound: Compound }) {
   const benchmarks = ["oxytocin", "insulin", "hgh"]
     .map(getCompound)
     .filter((c): c is Compound => !!c && c.slug !== compound.slug);
+  const ring = notation?.startsWith("Cyclo[") && notation.endsWith("]");
   const short = tokens && tokens.length < 60;
   return (
     <Figure title={compound.name + " · molecular structure"}>
       <p>{CLASS_META[compound.molecularClass].label}</p>
       {short ? (
         <>
-          <p>
+          {ring ? <p>Cyclic backbone · positions follow registry order.</p> : <p>
             {notation?.startsWith("H-") ? "H₂N–" : "N-terminus"} →{" "}
             {notation?.endsWith("-OH")
               ? "–COOH"
               : notation?.endsWith("-NH2")
                 ? "–NH₂"
                 : "C-terminus"}
-          </p>
+          </p>}
           <ResidueTrack
             label={compound.name}
             sequence={tokens}
             bridge={compound.slug === "oxytocin" ? [1, 6] : undefined}
           />
-          {notation?.includes("Cyclo[") && (
+          {!ring && notation?.includes("Cyclo[") && (
             <Diagram
               title="Filed cyclic segment"
               description={notation}
@@ -203,7 +204,7 @@ export function CompoundSequenceDiagram({ compound }: { compound: Compound }) {
         </>
       ) : chains.length ? (
         <Diagram
-          title="Mature chain lengths"
+          title="Reference chain lengths"
           description={chains
             .map((c) => c.name + ", " + c.sequence.length + " residues")
             .join(". ")}
@@ -277,9 +278,20 @@ export function ComparisonVisualDiff({
       {a.count !== undefined && b.count !== undefined && (
         <p>Length difference · {Math.abs(a.count - b.count)} residues.</p>
       )}
+      {[first, second].map(record => {
+        const claim = citedClaims(record).find(c => c.id === record.slug + "-backbone" && !c.placeholder);
+        return claim && (
+          <p key={record.slug}>
+            {claim.text}{" "}
+            <a href={`/compounds/${record.slug}#claim-${claim.id}`} className="text-nitrogen underline">
+              REF · {claim.source} {evidenceDate(claim)}
+            </a>
+          </p>
+        );
+      })}
       {tracks(a).map((chain) => {
         const partner = partners.find((c) => c.name === chain.name);
-        if (!partner) return null;
+        if (!partner || Math.max(chain.sequence.length, partner.sequence.length) > 60) return null;
         return (
           <div key={chain.name} className="space-y-2">
             <label className="flex min-h-11 items-center gap-2 font-sans text-sm text-ink-soft">
@@ -288,7 +300,8 @@ export function ComparisonVisualDiff({
             </label>
             <p>
               {chain.name} · double outlines mark identical residues at the same
-              position, counted from the N-terminus. The comparison covers backbone residues. Terminal groups, side-chain attachments and bridges are described separately.
+              position in the displayed order. Matching symbols describe the backbone only.
+              Terminal groups, attachments and disulfide bridges can differ.
             </p>
             {[
               { record: first, track: chain, other: partner, source: a.sequenceSource },

@@ -1,0 +1,431 @@
+path,class,previous_review,previous_similarity,similarity,nearest,words,both_claim_links,sequences,alignment,dedicated_answer,review
+/compare/abaloparatide-vs-calcitonin,endocrine,Review relevance and missing structures,0.6119,0.5121,/compare/abaloparatide-vs-plecanatide,704,True,2,False,False,structure and separate studies · check search intent
+/compare/abaloparatide-vs-cosyntropin,endocrine,Review relevance and missing structures,0.6204,0.5196,/compare/abaloparatide-vs-plecanatide,681,True,2,False,False,structure and separate studies · check search intent
+/compare/abaloparatide-vs-desmopressin,endocrine,Review relevance and missing structures,0.6178,0.4929,/compare/abaloparatide-vs-plecanatide,662,True,2,False,False,structure and separate studies · check search intent
+/compare/abaloparatide-vs-etelcalcetide,endocrine,Review relevance and missing structures,0.6233,0.4917,/compare/abaloparatide-vs-desmopressin,663,True,2,False,False,structure and separate studies · check search intent
+/compare/abaloparatide-vs-linaclotide,endocrine,Review relevance and missing structures,0.6171,0.5251,/compare/abaloparatide-vs-plecanatide,674,True,2,False,False,structure and separate studies · check search intent
+/compare/abaloparatide-vs-plecanatide,endocrine,Review relevance and missing structures,0.6183,0.5251,/compare/abaloparatide-vs-linaclotide,673,True,2,False,False,structure and separate studies · check search intent
+/compare/abaloparatide-vs-teduglutide,endocrine,Review relevance and missing structures,0.6233,0.5129,/compare/abaloparatide-vs-plecanatide,692,True,2,False,False,structure and separate studies · check search intent
+/compare/abaloparatide-vs-teriparatide,endocrine,Editorial answer,0.4169,0.4003,/compare/abaloparatide-vs-linaclotide,625,True,2,False,True,cited answer
+/compare/afamelanotide-vs-bremelanotide,melanocortin,Editorial answer,0.5009,0.4963,/compare/afamelanotide-vs-setmelanotide,473,True,2,False,True,cited answer
+/compare/afamelanotide-vs-melanotan-ii,melanocortin,Check structural coverage,0.4602,0.4557,/compare/afamelanotide-vs-bremelanotide,534,True,2,False,False,separate source excerpts
+/compare/afamelanotide-vs-setmelanotide,melanocortin,Editorial answer,0.5009,0.4963,/compare/afamelanotide-vs-bremelanotide,463,True,2,False,True,cited answer
+/compare/aod-9604-vs-cjc-1295,growth_hormone_family,Check structural coverage,0.5038,0.533,/compare/cjc-1295-vs-hgh-fragment-176-191,598,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-ghrp-2,growth_hormone_family,Check structural coverage,0.6077,0.6064,/compare/aod-9604-vs-hexarelin,549,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-ghrp-6,growth_hormone_family,Check structural coverage,0.598,0.5967,/compare/aod-9604-vs-hexarelin,567,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-hexarelin,growth_hormone_family,Check structural coverage,0.6077,0.6064,/compare/aod-9604-vs-ghrp-2,542,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-hgh,growth_hormone_family,Check structural coverage,0.5245,0.5018,/compare/cjc-1295-vs-hgh,455,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-hgh-fragment-176-191,growth_hormone_family,Check structural coverage,0.5534,0.4411,/compare/hexarelin-vs-hgh-fragment-176-191,702,True,2,True,False,separate source excerpts
+/compare/aod-9604-vs-igf-1,growth_hormone_family,Check structural coverage,0.5461,0.5761,/compare/hgh-fragment-176-191-vs-igf-1,482,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-igf-1-des,growth_hormone_family,Check structural coverage,0.5601,0.5651,/compare/hgh-fragment-176-191-vs-igf-1-des,482,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-igf-1-lr3,growth_hormone_family,Alignment available,0.4877,0.5473,/compare/hgh-fragment-176-191-vs-igf-1-lr3,450,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-ipamorelin,growth_hormone_family,Check structural coverage,0.5647,0.5892,/compare/hgh-fragment-176-191-vs-ipamorelin,561,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-lanreotide,growth_hormone_family,Check structural coverage,0.5389,0.6101,/compare/hgh-fragment-176-191-vs-lanreotide,591,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-octreotide,growth_hormone_family,Check structural coverage,0.5534,0.5881,/compare/hgh-fragment-176-191-vs-octreotide,545,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-pasireotide,growth_hormone_family,Check structural coverage,0.5497,0.6193,/compare/hgh-fragment-176-191-vs-pasireotide,609,True,2,False,False,separate source excerpts
+/compare/aod-9604-vs-sermorelin,growth_hormone_family,Alignment available,0.4883,0.5597,/compare/hgh-fragment-176-191-vs-sermorelin,727,True,2,True,False,separate source excerpts
+/compare/aod-9604-vs-tesamorelin,growth_hormone_family,Alignment available,0.4883,0.6334,/compare/hgh-fragment-176-191-vs-tesamorelin,624,True,2,False,False,separate source excerpts
+/compare/becaplermin-vs-egf,growth_factors,Editorial answer,0.5234,0.4206,/compare/becaplermin-vs-palifermin,413,True,2,False,True,cited answer
+/compare/becaplermin-vs-follistatin,growth_factors,Review relevance and missing structures,0.5481,0.4348,/compare/follistatin-vs-palifermin,455,True,2,False,False,structure and separate studies · check search intent
+/compare/becaplermin-vs-palifermin,growth_factors,Editorial answer,0.5234,0.4206,/compare/becaplermin-vs-egf,400,True,2,False,True,cited answer
+/compare/bpc-157-vs-dsip,named,Alignment available,0.5223,0.472,/compare/bpc-157-vs-mots-c,630,True,2,True,False,separate source excerpts
+/compare/bpc-157-vs-epitalon,named,Alignment available,0.5223,0.5446,/compare/bpc-157-vs-semax,562,True,2,False,False,separate source excerpts
+/compare/bpc-157-vs-ghk-cu,named,Editorial answer,0.4096,0.4266,/compare/bpc-157-vs-epitalon,493,True,2,False,True,cited answer
+/compare/bpc-157-vs-humanin,named,Alignment available,0.5182,0.5036,/compare/bpc-157-vs-shlp2,686,True,2,True,False,separate source excerpts
+/compare/bpc-157-vs-ll-37,named,Alignment available,0.5207,0.5601,/compare/epitalon-vs-ll-37,612,True,2,False,False,separate source excerpts
+/compare/bpc-157-vs-mots-c,named,Alignment available,0.5106,0.5157,/compare/dsip-vs-mots-c,672,True,2,True,False,separate source excerpts
+/compare/bpc-157-vs-selank,named,Alignment available,0.6291,0.6213,/compare/bpc-157-vs-semax,574,True,2,False,False,separate source excerpts
+/compare/bpc-157-vs-semax,named,Alignment available,0.6291,0.6213,/compare/bpc-157-vs-selank,558,True,2,False,False,separate source excerpts
+/compare/bpc-157-vs-shlp2,named,Alignment available,0.5251,0.5036,/compare/bpc-157-vs-humanin,703,True,2,True,False,separate source excerpts
+/compare/bpc-157-vs-tb-500,named,Editorial answer,0.4475,0.4456,/compare/ghk-cu-vs-tb-500,489,True,2,False,True,cited answer
+/compare/bpc-157-vs-thymosin-alpha-1,named,Check structural coverage,0.5836,0.5824,/compare/semax-vs-thymosin-alpha-1,619,True,2,False,False,separate source excerpts
+/compare/bremelanotide-vs-melanotan-ii,melanocortin,Editorial answer,0.4596,0.4551,/compare/afamelanotide-vs-melanotan-ii,468,True,2,False,True,cited answer
+/compare/bremelanotide-vs-setmelanotide,melanocortin,Editorial answer,0.4899,0.4852,/compare/afamelanotide-vs-setmelanotide,479,True,2,False,True,cited answer
+/compare/cagrilintide-vs-dulaglutide,metabolic,Check structural coverage,0.6311,0.5535,/compare/cagrilintide-vs-insulin-lispro,427,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-exenatide,metabolic,Check structural coverage,0.4813,0.5302,/compare/cagrilintide-vs-lixisenatide,840,True,2,True,False,separate source excerpts
+/compare/cagrilintide-vs-glucagon,metabolic,Check structural coverage,0.6311,0.4664,/compare/cagrilintide-vs-liraglutide,807,True,2,True,False,separate source excerpts
+/compare/cagrilintide-vs-insulin,metabolic,Alignment available,0.7526,0.6897,/compare/cagrilintide-vs-insulin-lispro,379,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-insulin-aspart,metabolic,Alignment available,0.6546,0.7705,/compare/cagrilintide-vs-insulin-glulisine,475,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-insulin-degludec,metabolic,Check structural coverage,0.6017,0.6595,/compare/cagrilintide-vs-insulin-glargine,483,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-insulin-detemir,metabolic,Check structural coverage,0.6165,0.5598,/compare/cagrilintide-vs-insulin-degludec,461,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-insulin-glargine,metabolic,Alignment available,0.567,0.6595,/compare/cagrilintide-vs-insulin-degludec,430,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-insulin-glulisine,metabolic,Check structural coverage,0.6165,0.7705,/compare/cagrilintide-vs-insulin-aspart,475,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-insulin-lispro,metabolic,Alignment available,0.7526,0.6897,/compare/cagrilintide-vs-insulin,375,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-liraglutide,metabolic,Check structural coverage,0.5996,0.4664,/compare/cagrilintide-vs-glucagon,793,True,2,True,False,separate source excerpts
+/compare/cagrilintide-vs-lixisenatide,metabolic,Check structural coverage,0.6256,0.5302,/compare/cagrilintide-vs-exenatide,859,True,2,True,False,separate source excerpts
+/compare/cagrilintide-vs-mazdutide,metabolic,Check structural coverage,0.5714,0.5703,/compare/cagrilintide-vs-retatrutide,640,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-retatrutide,metabolic,Check structural coverage,0.5714,0.5703,/compare/cagrilintide-vs-mazdutide,641,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-semaglutide,metabolic,Editorial answer,0.4613,0.4618,/compare/mazdutide-vs-semaglutide,559,True,2,False,True,cited answer
+/compare/cagrilintide-vs-survodutide,metabolic,Check structural coverage,0.564,0.5628,/compare/cagrilintide-vs-mazdutide,637,True,2,False,False,separate source excerpts
+/compare/cagrilintide-vs-tirzepatide,metabolic,Check structural coverage,0.5485,0.5473,/compare/cagrilintide-vs-retatrutide,656,True,2,False,False,separate source excerpts
+/compare/calcitonin-vs-cosyntropin,endocrine,Review relevance and missing structures,0.6221,0.477,/compare/calcitonin-vs-plecanatide,817,True,2,True,False,structure and separate studies · check search intent
+/compare/calcitonin-vs-desmopressin,endocrine,Review relevance and missing structures,0.6178,0.4954,/compare/cosyntropin-vs-desmopressin,664,True,2,False,False,structure and separate studies · check search intent
+/compare/calcitonin-vs-etelcalcetide,endocrine,Review relevance and missing structures,0.625,0.498,/compare/cosyntropin-vs-etelcalcetide,665,True,2,False,False,structure and separate studies · check search intent
+/compare/calcitonin-vs-linaclotide,endocrine,Review relevance and missing structures,0.6169,0.4603,/compare/calcitonin-vs-desmopressin,682,True,2,False,False,structure and separate studies · check search intent
+/compare/calcitonin-vs-plecanatide,endocrine,Review relevance and missing structures,0.6183,0.477,/compare/calcitonin-vs-cosyntropin,801,True,2,True,False,structure and separate studies · check search intent
+/compare/calcitonin-vs-teduglutide,endocrine,Review relevance and missing structures,0.625,0.4456,/compare/cosyntropin-vs-teduglutide,834,True,2,True,False,structure and separate studies · check search intent
+/compare/calcitonin-vs-teriparatide,endocrine,Review relevance and missing structures,0.6239,0.3764,/compare/cosyntropin-vs-teriparatide,802,True,2,True,True,cited answer
+/compare/cetrorelix-vs-ganirelix,reproductive,Editorial answer,0.4473,0.4661,/compare/cetrorelix-vs-nafarelin,576,True,2,False,True,cited answer
+/compare/cetrorelix-vs-goserelin,reproductive,Review overlap,0.9231,0.5398,/compare/ganirelix-vs-goserelin,561,True,2,False,True,cited answer
+/compare/cetrorelix-vs-histrelin,reproductive,Review overlap,0.9212,0.5416,/compare/ganirelix-vs-histrelin,559,True,2,False,True,cited answer
+/compare/cetrorelix-vs-kisspeptin-10,reproductive,Check structural coverage,0.6383,0.4958,/compare/goserelin-vs-kisspeptin-10,598,True,2,False,False,separate source excerpts
+/compare/cetrorelix-vs-leuprolide,reproductive,Review overlap,0.9216,0.5395,/compare/ganirelix-vs-leuprolide,539,True,2,False,True,cited answer
+/compare/cetrorelix-vs-nafarelin,reproductive,Review overlap,0.9203,0.5461,/compare/ganirelix-vs-nafarelin,560,True,2,False,True,cited answer
+/compare/cetrorelix-vs-oxytocin,reproductive,Review overlap,0.9251,0.5177,/compare/ganirelix-vs-oxytocin,528,True,2,False,True,cited answer
+/compare/cetrorelix-vs-triptorelin,reproductive,Review overlap,0.9208,0.5423,/compare/cetrorelix-vs-nafarelin,552,True,2,False,True,cited answer
+/compare/cjc-1295-vs-ghrp-2,growth_hormone_family,Check structural coverage,0.6313,0.6284,/compare/cjc-1295-vs-hexarelin,575,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-ghrp-6,growth_hormone_family,Editorial answer,0.5008,0.497,/compare/cjc-1295-vs-hexarelin,539,True,2,False,True,cited answer
+/compare/cjc-1295-vs-hexarelin,growth_hormone_family,Check structural coverage,0.6313,0.6284,/compare/cjc-1295-vs-ghrp-2,568,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-hgh,growth_hormone_family,Check structural coverage,0.5245,0.5302,/compare/hexarelin-vs-hgh,446,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-hgh-fragment-176-191,growth_hormone_family,Check structural coverage,0.5595,0.533,/compare/aod-9604-vs-cjc-1295,622,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-igf-1,growth_hormone_family,Check structural coverage,0.5461,0.5569,/compare/hexarelin-vs-igf-1,475,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-igf-1-des,growth_hormone_family,Check structural coverage,0.5601,0.5478,/compare/hexarelin-vs-igf-1-des,473,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-igf-1-lr3,growth_hormone_family,Check structural coverage,0.5937,0.5287,/compare/hexarelin-vs-igf-1-lr3,441,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-ipamorelin,growth_hormone_family,Editorial answer,0.4778,0.4738,/compare/cjc-1295-vs-hexarelin,508,True,2,False,True,cited answer
+/compare/cjc-1295-vs-lanreotide,growth_hormone_family,Check structural coverage,0.5389,0.5467,/compare/cjc-1295-vs-octreotide,617,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-octreotide,growth_hormone_family,Check structural coverage,0.5595,0.5467,/compare/cjc-1295-vs-lanreotide,571,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-pasireotide,growth_hormone_family,Check structural coverage,0.5497,0.5366,/compare/aod-9604-vs-pasireotide,635,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5616,0.5603,/compare/hexarelin-vs-sermorelin,633,True,2,False,False,separate source excerpts
+/compare/cjc-1295-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5751,0.5739,/compare/hexarelin-vs-tesamorelin,644,True,2,False,False,separate source excerpts
+/compare/cosyntropin-vs-desmopressin,endocrine,Review relevance and missing structures,0.6161,0.4954,/compare/calcitonin-vs-desmopressin,641,True,2,False,False,structure and separate studies · check search intent
+/compare/cosyntropin-vs-etelcalcetide,endocrine,Review relevance and missing structures,0.6197,0.498,/compare/calcitonin-vs-etelcalcetide,642,True,2,False,False,structure and separate studies · check search intent
+/compare/cosyntropin-vs-linaclotide,endocrine,Review relevance and missing structures,0.6227,0.4851,/compare/cosyntropin-vs-plecanatide,769,True,2,True,False,structure and separate studies · check search intent
+/compare/cosyntropin-vs-plecanatide,endocrine,Review relevance and missing structures,0.6227,0.4851,/compare/cosyntropin-vs-linaclotide,770,True,2,True,False,structure and separate studies · check search intent
+/compare/cosyntropin-vs-teduglutide,endocrine,Review relevance and missing structures,0.6197,0.4456,/compare/calcitonin-vs-teduglutide,806,True,2,True,False,structure and separate studies · check search intent
+/compare/cosyntropin-vs-teriparatide,endocrine,Review relevance and missing structures,0.6323,0.447,/compare/teduglutide-vs-teriparatide,826,True,2,True,False,structure and separate studies · check search intent
+/compare/darbepoetin-vs-epo,hematopoietic,Review relevance and missing structures,0.6972,0.2,/compare/epo-vs-filgrastim,817,True,2,True,True,cited answer
+/compare/darbepoetin-vs-filgrastim,hematopoietic,Review relevance and missing structures,0.6972,0.7903,/compare/darbepoetin-vs-pegfilgrastim,816,True,2,True,False,structure and separate studies · check search intent
+/compare/darbepoetin-vs-pegfilgrastim,hematopoietic,Review relevance and missing structures,0.6792,0.7903,/compare/darbepoetin-vs-filgrastim,806,True,2,True,False,structure and separate studies · check search intent
+/compare/desmopressin-vs-etelcalcetide,endocrine,Review relevance and missing structures,0.6293,0.4651,/compare/cosyntropin-vs-etelcalcetide,623,True,2,False,False,structure and separate studies · check search intent
+/compare/desmopressin-vs-linaclotide,endocrine,Review relevance and missing structures,0.6125,0.5075,/compare/desmopressin-vs-plecanatide,634,True,2,False,False,structure and separate studies · check search intent
+/compare/desmopressin-vs-plecanatide,endocrine,Review relevance and missing structures,0.6125,0.5075,/compare/desmopressin-vs-linaclotide,633,True,2,False,False,structure and separate studies · check search intent
+/compare/desmopressin-vs-teduglutide,endocrine,Review relevance and missing structures,0.6293,0.4953,/compare/desmopressin-vs-plecanatide,652,True,2,False,False,structure and separate studies · check search intent
+/compare/desmopressin-vs-teriparatide,endocrine,Review relevance and missing structures,0.6171,0.5044,/compare/etelcalcetide-vs-teriparatide,674,True,2,False,False,structure and separate studies · check search intent
+/compare/dsip-vs-epitalon,named,Alignment available,0.5035,0.5201,/compare/bpc-157-vs-epitalon,523,True,2,False,False,separate source excerpts
+/compare/dsip-vs-ghk-cu,named,Alignment available,0.5112,0.5008,/compare/dsip-vs-epitalon,510,True,2,False,False,separate source excerpts
+/compare/dsip-vs-humanin,named,Alignment available,0.5213,0.5469,/compare/epitalon-vs-humanin,536,True,2,False,False,separate source excerpts
+/compare/dsip-vs-ll-37,named,Alignment available,0.5294,0.5626,/compare/epitalon-vs-ll-37,573,True,2,False,False,separate source excerpts
+/compare/dsip-vs-mots-c,named,Alignment available,0.5106,0.5157,/compare/bpc-157-vs-mots-c,627,True,2,True,False,separate source excerpts
+/compare/dsip-vs-selank,named,Alignment available,0.6171,0.6217,/compare/dsip-vs-semax,623,True,2,True,False,separate source excerpts
+/compare/dsip-vs-semax,named,Alignment available,0.6171,0.6217,/compare/dsip-vs-selank,607,True,2,True,False,separate source excerpts
+/compare/dsip-vs-shlp2,named,Alignment available,0.5548,0.5641,/compare/semax-vs-shlp2,551,True,2,False,False,separate source excerpts
+/compare/dsip-vs-tb-500,named,Check structural coverage,0.5277,0.5261,/compare/semax-vs-tb-500,513,True,2,False,False,separate source excerpts
+/compare/dsip-vs-thymosin-alpha-1,named,Check structural coverage,0.5769,0.5757,/compare/semax-vs-thymosin-alpha-1,580,True,2,False,False,separate source excerpts
+/compare/dulaglutide-vs-exenatide,metabolic,Review relevance and missing structures,0.5443,0.4925,/compare/exenatide-vs-insulin-lispro,473,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-glucagon,metabolic,Review relevance and missing structures,0.5927,0.4972,/compare/glucagon-vs-insulin-lispro,470,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-insulin,metabolic,Review relevance and missing structures,0.6462,0.691,/compare/dulaglutide-vs-insulin-lispro,381,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-insulin-aspart,metabolic,Review overlap,0.8053,0.5398,/compare/dulaglutide-vs-insulin-glulisine,421,True,2,False,True,cited answer
+/compare/dulaglutide-vs-insulin-degludec,metabolic,Review relevance and missing structures,0.7279,0.6465,/compare/dulaglutide-vs-insulin-glargine,485,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-insulin-detemir,metabolic,Review relevance and missing structures,0.6291,0.5566,/compare/dulaglutide-vs-insulin-degludec,463,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-insulin-glargine,metabolic,Review relevance and missing structures,0.7279,0.6465,/compare/dulaglutide-vs-insulin-degludec,432,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-insulin-glulisine,metabolic,Review overlap,0.8053,0.5398,/compare/dulaglutide-vs-insulin-aspart,424,True,2,False,True,cited answer
+/compare/dulaglutide-vs-insulin-lispro,metabolic,Review relevance and missing structures,0.6462,0.691,/compare/dulaglutide-vs-insulin,377,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-liraglutide,metabolic,Review relevance and missing structures,0.6179,0.572,/compare/insulin-lispro-vs-liraglutide,450,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-lixisenatide,metabolic,Review relevance and missing structures,0.643,0.5929,/compare/insulin-lispro-vs-lixisenatide,477,True,2,False,False,structure and separate studies · check search intent
+/compare/dulaglutide-vs-mazdutide,metabolic,Check structural coverage,0.6415,0.5551,/compare/insulin-lispro-vs-mazdutide,431,True,2,False,False,separate source excerpts
+/compare/dulaglutide-vs-retatrutide,metabolic,Check structural coverage,0.6352,0.5529,/compare/dulaglutide-vs-mazdutide,422,True,2,False,False,separate source excerpts
+/compare/dulaglutide-vs-semaglutide,metabolic,Check structural coverage,0.6541,0.5714,/compare/insulin-lispro-vs-semaglutide,457,True,2,False,False,separate source excerpts
+/compare/dulaglutide-vs-survodutide,metabolic,Check structural coverage,0.6445,0.5588,/compare/insulin-lispro-vs-survodutide,438,True,2,False,False,separate source excerpts
+/compare/dulaglutide-vs-tirzepatide,metabolic,Check structural coverage,0.6481,0.5619,/compare/insulin-lispro-vs-tirzepatide,440,True,2,False,False,separate source excerpts
+/compare/egf-vs-follistatin,growth_factors,Editorial answer,0.5054,0.3858,/compare/becaplermin-vs-egf,406,True,2,False,True,cited answer
+/compare/egf-vs-palifermin,growth_factors,Review relevance and missing structures,0.6305,0.5295,/compare/follistatin-vs-palifermin,463,True,2,False,False,structure and separate studies · check search intent
+/compare/epitalon-vs-ghk-cu,named,Alignment available,0.5112,0.4853,/compare/epitalon-vs-semax,615,True,2,True,False,separate source excerpts
+/compare/epitalon-vs-humanin,named,Alignment available,0.5213,0.5483,/compare/epitalon-vs-shlp2,563,True,2,False,False,separate source excerpts
+/compare/epitalon-vs-ll-37,named,Alignment available,0.5598,0.5626,/compare/dsip-vs-ll-37,600,True,2,False,False,separate source excerpts
+/compare/epitalon-vs-mots-c,named,Editorial answer,0.4526,0.432,/compare/ghk-cu-vs-mots-c,484,True,2,False,True,cited answer
+/compare/epitalon-vs-selank,named,Alignment available,0.5814,0.5862,/compare/epitalon-vs-semax,645,True,2,True,False,separate source excerpts
+/compare/epitalon-vs-semax,named,Alignment available,0.5814,0.5862,/compare/epitalon-vs-selank,626,True,2,True,False,separate source excerpts
+/compare/epitalon-vs-shlp2,named,Alignment available,0.5548,0.5649,/compare/semax-vs-shlp2,578,True,2,False,False,separate source excerpts
+/compare/epitalon-vs-tb-500,named,Check structural coverage,0.5311,0.5296,/compare/semax-vs-tb-500,540,True,2,False,False,separate source excerpts
+/compare/epitalon-vs-thymosin-alpha-1,named,Check structural coverage,0.5796,0.5784,/compare/selank-vs-thymosin-alpha-1,607,True,2,False,False,separate source excerpts
+/compare/epo-vs-filgrastim,hematopoietic,Review relevance and missing structures,0.681,0.7924,/compare/epo-vs-pegfilgrastim,830,True,2,True,False,structure and separate studies · check search intent
+/compare/epo-vs-pegfilgrastim,hematopoietic,Review relevance and missing structures,0.6887,0.7924,/compare/epo-vs-filgrastim,820,True,2,True,False,structure and separate studies · check search intent
+/compare/etelcalcetide-vs-linaclotide,endocrine,Review relevance and missing structures,0.6227,0.5102,/compare/etelcalcetide-vs-plecanatide,635,True,2,False,False,structure and separate studies · check search intent
+/compare/etelcalcetide-vs-plecanatide,endocrine,Review relevance and missing structures,0.6227,0.5102,/compare/etelcalcetide-vs-linaclotide,634,True,2,False,False,structure and separate studies · check search intent
+/compare/etelcalcetide-vs-teduglutide,endocrine,Review relevance and missing structures,0.6103,0.498,/compare/etelcalcetide-vs-plecanatide,653,True,2,False,False,structure and separate studies · check search intent
+/compare/etelcalcetide-vs-teriparatide,endocrine,Review relevance and missing structures,0.6351,0.5044,/compare/desmopressin-vs-teriparatide,675,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-glucagon,metabolic,Review relevance and missing structures,0.572,0.4917,/compare/glucagon-vs-lixisenatide,856,True,2,True,False,structure and separate studies · check search intent
+/compare/exenatide-vs-insulin,metabolic,Review relevance and missing structures,0.6964,0.7171,/compare/exenatide-vs-insulin-lispro,425,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-insulin-aspart,metabolic,Review relevance and missing structures,0.7225,0.7829,/compare/exenatide-vs-insulin-glulisine,521,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-insulin-degludec,metabolic,Review relevance and missing structures,0.6715,0.6783,/compare/exenatide-vs-insulin-glargine,529,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-insulin-detemir,metabolic,Review relevance and missing structures,0.6189,0.5825,/compare/exenatide-vs-insulin-degludec,507,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-insulin-glargine,metabolic,Review relevance and missing structures,0.6715,0.6783,/compare/exenatide-vs-insulin-degludec,476,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-insulin-glulisine,metabolic,Review relevance and missing structures,0.7225,0.7829,/compare/exenatide-vs-insulin-aspart,521,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-insulin-lispro,metabolic,Review relevance and missing structures,0.6964,0.7171,/compare/exenatide-vs-insulin,421,True,2,False,False,structure and separate studies · check search intent
+/compare/exenatide-vs-liraglutide,metabolic,Review relevance and missing structures,0.5388,0.4902,/compare/exenatide-vs-semaglutide,842,True,2,True,False,structure and separate studies · check search intent
+/compare/exenatide-vs-lixisenatide,metabolic,Editorial answer,0.4684,0.4314,/compare/glucagon-vs-lixisenatide,835,True,2,True,True,cited answer
+/compare/exenatide-vs-mazdutide,metabolic,Check structural coverage,0.5701,0.6032,/compare/exenatide-vs-retatrutide,690,True,2,False,False,separate source excerpts
+/compare/exenatide-vs-retatrutide,metabolic,Check structural coverage,0.5701,0.6032,/compare/exenatide-vs-mazdutide,691,True,2,False,False,separate source excerpts
+/compare/exenatide-vs-semaglutide,metabolic,Check structural coverage,0.516,0.5847,/compare/lixisenatide-vs-semaglutide,707,True,2,False,False,separate source excerpts
+/compare/exenatide-vs-survodutide,metabolic,Check structural coverage,0.5598,0.5918,/compare/exenatide-vs-mazdutide,687,True,2,False,False,separate source excerpts
+/compare/exenatide-vs-tirzepatide,metabolic,Check structural coverage,0.5058,0.5852,/compare/lixisenatide-vs-tirzepatide,706,True,2,False,False,separate source excerpts
+/compare/filgrastim-vs-pegfilgrastim,hematopoietic,Review relevance and missing structures,0.6887,0.2079,/compare/darbepoetin-vs-pegfilgrastim,812,True,2,True,True,cited answer
+/compare/follistatin-vs-palifermin,growth_factors,Review relevance and missing structures,0.6305,0.5295,/compare/egf-vs-palifermin,452,True,2,False,False,structure and separate studies · check search intent
+/compare/ganirelix-vs-goserelin,reproductive,Review overlap,0.9231,0.5398,/compare/cetrorelix-vs-goserelin,564,True,2,False,True,cited answer
+/compare/ganirelix-vs-histrelin,reproductive,Review overlap,0.9212,0.5416,/compare/cetrorelix-vs-histrelin,561,True,2,False,True,cited answer
+/compare/ganirelix-vs-kisspeptin-10,reproductive,Editorial answer,0.5297,0.4738,/compare/cetrorelix-vs-kisspeptin-10,551,True,2,False,True,cited answer
+/compare/ganirelix-vs-leuprolide,reproductive,Review overlap,0.9216,0.5395,/compare/cetrorelix-vs-leuprolide,544,True,2,False,True,cited answer
+/compare/ganirelix-vs-nafarelin,reproductive,Review overlap,0.9203,0.5461,/compare/cetrorelix-vs-nafarelin,559,True,2,False,True,cited answer
+/compare/ganirelix-vs-oxytocin,reproductive,Review overlap,0.9251,0.5177,/compare/cetrorelix-vs-oxytocin,538,True,2,False,True,cited answer
+/compare/ganirelix-vs-triptorelin,reproductive,Review overlap,0.9208,0.5405,/compare/ganirelix-vs-nafarelin,567,True,2,False,True,cited answer
+/compare/ghk-cu-vs-humanin,named,Alignment available,0.5133,0.5421,/compare/ghk-cu-vs-shlp2,550,True,2,False,False,separate source excerpts
+/compare/ghk-cu-vs-ll-37,named,Alignment available,0.5598,0.5552,/compare/epitalon-vs-ll-37,587,True,2,False,False,separate source excerpts
+/compare/ghk-cu-vs-mots-c,named,Alignment available,0.5258,0.5431,/compare/ghk-cu-vs-semax,544,True,2,False,False,separate source excerpts
+/compare/ghk-cu-vs-selank,named,Alignment available,0.5974,0.6162,/compare/ghk-cu-vs-semax,549,True,2,False,False,separate source excerpts
+/compare/ghk-cu-vs-semax,named,Alignment available,0.5974,0.6162,/compare/ghk-cu-vs-selank,533,True,2,False,False,separate source excerpts
+/compare/ghk-cu-vs-shlp2,named,Alignment available,0.5251,0.5421,/compare/ghk-cu-vs-humanin,565,True,2,False,False,separate source excerpts
+/compare/ghk-cu-vs-tb-500,named,Editorial answer,0.4475,0.4456,/compare/bpc-157-vs-tb-500,473,True,2,False,True,cited answer
+/compare/ghk-cu-vs-thymosin-alpha-1,named,Check structural coverage,0.562,0.5607,/compare/epitalon-vs-thymosin-alpha-1,594,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-ghrp-6,growth_hormone_family,Editorial answer,0.4909,0.4862,/compare/ghrp-6-vs-hexarelin,484,True,2,False,True,cited answer
+/compare/ghrp-2-vs-hexarelin,growth_hormone_family,Check structural coverage,0.5122,0.5131,/compare/aod-9604-vs-hexarelin,519,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-hgh,growth_hormone_family,Check structural coverage,0.5726,0.587,/compare/hexarelin-vs-hgh,442,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-hgh-fragment-176-191,growth_hormone_family,Check structural coverage,0.5887,0.6193,/compare/hexarelin-vs-hgh-fragment-176-191,573,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-igf-1,growth_hormone_family,Check structural coverage,0.5914,0.613,/compare/hexarelin-vs-igf-1,471,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-igf-1-des,growth_hormone_family,Check structural coverage,0.5895,0.5981,/compare/hexarelin-vs-igf-1-des,469,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-igf-1-lr3,growth_hormone_family,Check structural coverage,0.6809,0.5845,/compare/hexarelin-vs-igf-1-lr3,437,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-ipamorelin,growth_hormone_family,Editorial answer,0.4886,0.484,/compare/ghrp-6-vs-ipamorelin,466,True,2,False,True,cited answer
+/compare/ghrp-2-vs-lanreotide,growth_hormone_family,Check structural coverage,0.5865,0.6216,/compare/hexarelin-vs-lanreotide,568,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-octreotide,growth_hormone_family,Check structural coverage,0.5628,0.5946,/compare/hexarelin-vs-octreotide,522,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-pasireotide,growth_hormone_family,Check structural coverage,0.593,0.6262,/compare/hexarelin-vs-pasireotide,586,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-sermorelin,growth_hormone_family,Check structural coverage,0.6366,0.6355,/compare/hexarelin-vs-sermorelin,584,True,2,False,False,separate source excerpts
+/compare/ghrp-2-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.6477,0.6466,/compare/hexarelin-vs-tesamorelin,595,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-hexarelin,growth_hormone_family,Editorial answer,0.5179,0.5136,/compare/ghrp-6-vs-ipamorelin,479,True,2,False,True,cited answer
+/compare/ghrp-6-vs-hgh,growth_hormone_family,Check structural coverage,0.5545,0.5728,/compare/hexarelin-vs-hgh,458,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-hgh-fragment-176-191,growth_hormone_family,Check structural coverage,0.5694,0.6127,/compare/hexarelin-vs-hgh-fragment-176-191,591,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-igf-1,growth_hormone_family,Check structural coverage,0.5752,0.5975,/compare/hexarelin-vs-igf-1,487,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-igf-1-des,growth_hormone_family,Check structural coverage,0.568,0.5896,/compare/hexarelin-vs-igf-1-des,485,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-igf-1-lr3,growth_hormone_family,Check structural coverage,0.6772,0.572,/compare/hexarelin-vs-igf-1-lr3,453,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-ipamorelin,growth_hormone_family,Editorial answer,0.5179,0.5136,/compare/ghrp-6-vs-hexarelin,506,True,2,False,True,cited answer
+/compare/ghrp-6-vs-lanreotide,growth_hormone_family,Check structural coverage,0.5703,0.6125,/compare/hexarelin-vs-lanreotide,586,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-octreotide,growth_hormone_family,Check structural coverage,0.5694,0.5884,/compare/hexarelin-vs-octreotide,540,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-pasireotide,growth_hormone_family,Check structural coverage,0.5769,0.6277,/compare/hexarelin-vs-pasireotide,604,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-sermorelin,growth_hormone_family,Check structural coverage,0.6258,0.6246,/compare/hexarelin-vs-sermorelin,602,True,2,False,False,separate source excerpts
+/compare/ghrp-6-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.6365,0.6354,/compare/hexarelin-vs-tesamorelin,613,True,2,False,False,separate source excerpts
+/compare/glucagon-vs-insulin,metabolic,Review relevance and missing structures,0.68,0.7149,/compare/glucagon-vs-insulin-lispro,422,True,2,False,False,structure and separate studies · check search intent
+/compare/glucagon-vs-insulin-aspart,metabolic,Review overlap,0.8204,0.5632,/compare/glucagon-vs-insulin-glulisine,440,True,2,False,True,cited answer
+/compare/glucagon-vs-insulin-degludec,metabolic,Review relevance and missing structures,0.7642,0.679,/compare/glucagon-vs-insulin-glargine,526,True,2,False,False,structure and separate studies · check search intent
+/compare/glucagon-vs-insulin-detemir,metabolic,Review relevance and missing structures,0.6291,0.5789,/compare/glucagon-vs-insulin-degludec,504,True,2,False,False,structure and separate studies · check search intent
+/compare/glucagon-vs-insulin-glargine,metabolic,Review relevance and missing structures,0.7642,0.679,/compare/glucagon-vs-insulin-degludec,473,True,2,False,False,structure and separate studies · check search intent
+/compare/glucagon-vs-insulin-glulisine,metabolic,Review overlap,0.8204,0.5632,/compare/glucagon-vs-insulin-aspart,436,True,2,False,True,cited answer
+/compare/glucagon-vs-insulin-lispro,metabolic,Review relevance and missing structures,0.68,0.7149,/compare/glucagon-vs-insulin,418,True,2,False,False,structure and separate studies · check search intent
+/compare/glucagon-vs-liraglutide,metabolic,Review relevance and missing structures,0.6053,0.4816,/compare/glucagon-vs-semaglutide,809,True,2,True,False,structure and separate studies · check search intent
+/compare/glucagon-vs-lixisenatide,metabolic,Review relevance and missing structures,0.6317,0.4917,/compare/exenatide-vs-glucagon,875,True,2,True,False,structure and separate studies · check search intent
+/compare/glucagon-vs-mazdutide,metabolic,Check structural coverage,0.6415,0.5839,/compare/glucagon-vs-retatrutide,667,True,2,False,False,separate source excerpts
+/compare/glucagon-vs-retatrutide,metabolic,Check structural coverage,0.6352,0.5839,/compare/glucagon-vs-mazdutide,668,True,2,False,False,separate source excerpts
+/compare/glucagon-vs-semaglutide,metabolic,Check structural coverage,0.6541,0.5317,/compare/liraglutide-vs-semaglutide,684,True,2,False,False,separate source excerpts
+/compare/glucagon-vs-survodutide,metabolic,Check structural coverage,0.6445,0.5652,/compare/glucagon-vs-mazdutide,664,True,2,False,False,separate source excerpts
+/compare/glucagon-vs-tirzepatide,metabolic,Check structural coverage,0.6481,0.5554,/compare/glucagon-vs-retatrutide,683,True,2,False,False,separate source excerpts
+/compare/goserelin-vs-histrelin,reproductive,Review relevance and missing structures,0.631,0.533,/compare/goserelin-vs-leuprolide,611,True,2,False,False,structure and separate studies · check search intent
+/compare/goserelin-vs-kisspeptin-10,reproductive,Check structural coverage,0.6303,0.5022,/compare/histrelin-vs-kisspeptin-10,583,True,2,False,False,separate source excerpts
+/compare/goserelin-vs-leuprolide,reproductive,Review relevance and missing structures,0.6031,0.5378,/compare/goserelin-vs-oxytocin,601,True,2,False,False,structure and separate studies · check search intent
+/compare/goserelin-vs-nafarelin,reproductive,Review relevance and missing structures,0.631,0.5176,/compare/goserelin-vs-histrelin,608,True,2,False,False,structure and separate studies · check search intent
+/compare/goserelin-vs-oxytocin,reproductive,Check structural coverage,0.6231,0.5461,/compare/nafarelin-vs-oxytocin,596,True,2,False,False,separate source excerpts
+/compare/goserelin-vs-triptorelin,reproductive,Editorial answer,0.4596,0.4745,/compare/nafarelin-vs-triptorelin,535,True,2,False,True,cited answer
+/compare/hexarelin-vs-hgh,growth_hormone_family,Check structural coverage,0.5726,0.587,/compare/ghrp-2-vs-hgh,435,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-hgh-fragment-176-191,growth_hormone_family,Check structural coverage,0.5887,0.6193,/compare/ghrp-2-vs-hgh-fragment-176-191,566,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-igf-1,growth_hormone_family,Check structural coverage,0.5914,0.613,/compare/ghrp-2-vs-igf-1,464,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-igf-1-des,growth_hormone_family,Check structural coverage,0.5895,0.5981,/compare/ghrp-2-vs-igf-1-des,462,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-igf-1-lr3,growth_hormone_family,Check structural coverage,0.6809,0.5845,/compare/ghrp-2-vs-igf-1-lr3,430,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-ipamorelin,growth_hormone_family,Check structural coverage,0.5175,0.5185,/compare/aod-9604-vs-ipamorelin,531,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-lanreotide,growth_hormone_family,Check structural coverage,0.5865,0.6216,/compare/ghrp-2-vs-lanreotide,561,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-octreotide,growth_hormone_family,Check structural coverage,0.5628,0.5946,/compare/ghrp-2-vs-octreotide,515,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-pasireotide,growth_hormone_family,Check structural coverage,0.593,0.6277,/compare/ghrp-6-vs-pasireotide,579,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-sermorelin,growth_hormone_family,Check structural coverage,0.6366,0.6355,/compare/ghrp-2-vs-sermorelin,577,True,2,False,False,separate source excerpts
+/compare/hexarelin-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.6477,0.6466,/compare/ghrp-2-vs-tesamorelin,588,True,2,False,False,separate source excerpts
+/compare/hgh-vs-hgh-fragment-176-191,growth_hormone_family,Editorial answer,0.3737,0.3396,/compare/hgh-vs-igf-1-lr3,407,True,2,False,True,cited answer
+/compare/hgh-vs-igf-1,growth_hormone_family,Review relevance and missing structures,0.4524,0.466,/compare/aod-9604-vs-igf-1,488,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-vs-igf-1-des,growth_hormone_family,Review relevance and missing structures,0.5248,0.4957,/compare/hgh-vs-igf-1-lr3,486,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-vs-igf-1-lr3,growth_hormone_family,Check structural coverage,0.4189,0.4957,/compare/hgh-vs-igf-1-des,454,True,2,False,False,separate source excerpts
+/compare/hgh-vs-ipamorelin,growth_hormone_family,Check structural coverage,0.5204,0.4905,/compare/igf-1-vs-ipamorelin,457,True,2,False,False,separate source excerpts
+/compare/hgh-vs-lanreotide,growth_hormone_family,Review relevance and missing structures,0.5123,0.5075,/compare/igf-1-vs-lanreotide,479,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-vs-octreotide,growth_hormone_family,Review relevance and missing structures,0.5,0.5036,/compare/hgh-vs-lanreotide,433,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-vs-pasireotide,growth_hormone_family,Review relevance and missing structures,0.5196,0.5195,/compare/igf-1-vs-pasireotide,499,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5213,0.5008,/compare/igf-1-vs-sermorelin,464,True,2,False,False,separate source excerpts
+/compare/hgh-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5057,0.478,/compare/hgh-vs-sermorelin,445,True,2,False,False,separate source excerpts
+/compare/hgh-fragment-176-191-vs-igf-1,growth_hormone_family,Review relevance and missing structures,0.5265,0.5761,/compare/aod-9604-vs-igf-1,508,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-fragment-176-191-vs-igf-1-des,growth_hormone_family,Review relevance and missing structures,0.5214,0.5651,/compare/aod-9604-vs-igf-1-des,506,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-fragment-176-191-vs-igf-1-lr3,growth_hormone_family,Check structural coverage,0.4835,0.5473,/compare/aod-9604-vs-igf-1-lr3,474,True,2,False,False,separate source excerpts
+/compare/hgh-fragment-176-191-vs-ipamorelin,growth_hormone_family,Check structural coverage,0.5564,0.5892,/compare/aod-9604-vs-ipamorelin,585,True,2,False,False,separate source excerpts
+/compare/hgh-fragment-176-191-vs-lanreotide,growth_hormone_family,Review relevance and missing structures,0.5633,0.6101,/compare/aod-9604-vs-lanreotide,615,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-fragment-176-191-vs-octreotide,growth_hormone_family,Review relevance and missing structures,0.5768,0.5881,/compare/aod-9604-vs-octreotide,569,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-fragment-176-191-vs-pasireotide,growth_hormone_family,Review relevance and missing structures,0.5768,0.6193,/compare/aod-9604-vs-pasireotide,633,True,2,False,False,structure and separate studies · check search intent
+/compare/hgh-fragment-176-191-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5631,0.5597,/compare/aod-9604-vs-sermorelin,754,True,2,True,False,separate source excerpts
+/compare/hgh-fragment-176-191-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5462,0.6334,/compare/aod-9604-vs-tesamorelin,648,True,2,False,False,separate source excerpts
+/compare/histrelin-vs-kisspeptin-10,reproductive,Check structural coverage,0.6383,0.5022,/compare/goserelin-vs-kisspeptin-10,572,True,2,False,False,separate source excerpts
+/compare/histrelin-vs-leuprolide,reproductive,Review relevance and missing structures,0.6128,0.4299,/compare/cetrorelix-vs-leuprolide,517,True,2,False,True,cited answer
+/compare/histrelin-vs-nafarelin,reproductive,Review relevance and missing structures,0.6238,0.5567,/compare/histrelin-vs-triptorelin,597,True,2,False,False,structure and separate studies · check search intent
+/compare/histrelin-vs-oxytocin,reproductive,Check structural coverage,0.6392,0.524,/compare/nafarelin-vs-oxytocin,585,True,2,False,False,separate source excerpts
+/compare/histrelin-vs-triptorelin,reproductive,Review relevance and missing structures,0.6238,0.5567,/compare/histrelin-vs-nafarelin,595,True,2,False,False,structure and separate studies · check search intent
+/compare/humanin-vs-ll-37,named,Alignment available,0.4757,0.425,/compare/ghk-cu-vs-ll-37,743,True,2,True,False,separate source excerpts
+/compare/humanin-vs-mots-c,named,Editorial answer,0.4303,0.4002,/compare/humanin-vs-shlp2,632,True,2,True,True,cited answer
+/compare/humanin-vs-selank,named,Alignment available,0.6209,0.6353,/compare/humanin-vs-semax,575,True,2,False,False,separate source excerpts
+/compare/humanin-vs-semax,named,Alignment available,0.6209,0.6353,/compare/humanin-vs-selank,559,True,2,False,False,separate source excerpts
+/compare/humanin-vs-shlp2,named,Editorial answer,0.3943,0.4002,/compare/humanin-vs-mots-c,650,True,2,True,True,cited answer
+/compare/humanin-vs-tb-500,named,Check structural coverage,0.5362,0.5348,/compare/shlp2-vs-tb-500,553,True,2,False,False,separate source excerpts
+/compare/humanin-vs-thymosin-alpha-1,named,Check structural coverage,0.5848,0.5837,/compare/shlp2-vs-thymosin-alpha-1,620,True,2,False,False,separate source excerpts
+/compare/igf-1-vs-igf-1-des,growth_hormone_family,Review relevance and missing structures,0.5262,0.4724,/compare/igf-1-vs-igf-1-lr3,649,True,2,True,True,cited answer
+/compare/igf-1-vs-igf-1-lr3,growth_hormone_family,Editorial answer,0.3825,0.5076,/compare/igf-1-des-vs-igf-1-lr3,639,True,2,True,True,cited answer
+/compare/igf-1-vs-ipamorelin,growth_hormone_family,Check structural coverage,0.5204,0.4905,/compare/hgh-vs-ipamorelin,486,True,2,False,False,separate source excerpts
+/compare/igf-1-vs-lanreotide,growth_hormone_family,Review relevance and missing structures,0.5221,0.5307,/compare/igf-1-vs-octreotide,508,True,2,False,False,structure and separate studies · check search intent
+/compare/igf-1-vs-octreotide,growth_hormone_family,Review relevance and missing structures,0.5262,0.5307,/compare/igf-1-vs-lanreotide,462,True,2,False,False,structure and separate studies · check search intent
+/compare/igf-1-vs-pasireotide,growth_hormone_family,Review relevance and missing structures,0.5221,0.5195,/compare/hgh-vs-pasireotide,528,True,2,False,False,structure and separate studies · check search intent
+/compare/igf-1-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5213,0.5008,/compare/hgh-vs-sermorelin,493,True,2,False,False,separate source excerpts
+/compare/igf-1-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5057,0.5139,/compare/igf-1-des-vs-tesamorelin,660,True,2,True,False,separate source excerpts
+/compare/igf-1-des-vs-igf-1-lr3,growth_hormone_family,Editorial answer,0.4047,0.5076,/compare/igf-1-vs-igf-1-lr3,638,True,2,True,True,cited answer
+/compare/igf-1-des-vs-ipamorelin,growth_hormone_family,Check structural coverage,0.5564,0.4842,/compare/igf-1-lr3-vs-ipamorelin,484,True,2,False,False,separate source excerpts
+/compare/igf-1-des-vs-lanreotide,growth_hormone_family,Review relevance and missing structures,0.554,0.5267,/compare/igf-1-des-vs-octreotide,506,True,2,False,False,structure and separate studies · check search intent
+/compare/igf-1-des-vs-octreotide,growth_hormone_family,Review relevance and missing structures,0.5636,0.5267,/compare/igf-1-des-vs-lanreotide,460,True,2,False,False,structure and separate studies · check search intent
+/compare/igf-1-des-vs-pasireotide,growth_hormone_family,Review relevance and missing structures,0.5636,0.5195,/compare/igf-1-lr3-vs-pasireotide,526,True,2,False,False,structure and separate studies · check search intent
+/compare/igf-1-des-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5631,0.4975,/compare/igf-1-lr3-vs-sermorelin,491,True,2,False,False,separate source excerpts
+/compare/igf-1-des-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5462,0.5139,/compare/igf-1-vs-tesamorelin,655,True,2,True,False,separate source excerpts
+/compare/igf-1-lr3-vs-ipamorelin,growth_hormone_family,Check structural coverage,0.55,0.4842,/compare/igf-1-des-vs-ipamorelin,452,True,2,False,False,separate source excerpts
+/compare/igf-1-lr3-vs-lanreotide,growth_hormone_family,Check structural coverage,0.5255,0.5081,/compare/igf-1-lr3-vs-octreotide,474,True,2,False,False,separate source excerpts
+/compare/igf-1-lr3-vs-octreotide,growth_hormone_family,Check structural coverage,0.4933,0.5081,/compare/igf-1-lr3-vs-lanreotide,428,True,2,False,False,separate source excerpts
+/compare/igf-1-lr3-vs-pasireotide,growth_hormone_family,Check structural coverage,0.5255,0.5195,/compare/igf-1-des-vs-pasireotide,494,True,2,False,False,separate source excerpts
+/compare/igf-1-lr3-vs-sermorelin,growth_hormone_family,Alignment available,0.5034,0.4975,/compare/igf-1-des-vs-sermorelin,459,True,2,False,False,separate source excerpts
+/compare/igf-1-lr3-vs-tesamorelin,growth_hormone_family,Alignment available,0.5034,0.4011,/compare/igf-1-des-vs-tesamorelin,639,True,2,True,False,separate source excerpts
+/compare/insulin-vs-insulin-aspart,metabolic,Editorial answer,0.6402,0.6605,/compare/insulin-aspart-vs-insulin-lispro,879,True,2,True,True,cited answer
+/compare/insulin-vs-insulin-degludec,metabolic,Review relevance and missing structures,0.5972,0.7138,/compare/insulin-vs-insulin-detemir,948,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-vs-insulin-detemir,metabolic,Review relevance and missing structures,0.5797,0.7138,/compare/insulin-vs-insulin-degludec,926,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-vs-insulin-glargine,metabolic,Editorial answer,0.5768,0.5686,/compare/insulin-degludec-vs-insulin-glargine,832,True,2,True,True,cited answer
+/compare/insulin-vs-insulin-glulisine,metabolic,Review relevance and missing structures,0.5887,0.6861,/compare/insulin-glulisine-vs-insulin-lispro,944,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-vs-insulin-lispro,metabolic,Editorial answer,0.5559,0.531,/compare/insulin-aspart-vs-insulin-lispro,993,True,2,True,True,cited answer
+/compare/insulin-vs-liraglutide,metabolic,Review relevance and missing structures,0.6641,0.7014,/compare/insulin-lispro-vs-liraglutide,402,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-vs-lixisenatide,metabolic,Review relevance and missing structures,0.6832,0.7181,/compare/insulin-lispro-vs-lixisenatide,429,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-vs-mazdutide,metabolic,Check structural coverage,0.6927,0.6927,/compare/insulin-lispro-vs-mazdutide,383,True,2,False,False,separate source excerpts
+/compare/insulin-vs-retatrutide,metabolic,Check structural coverage,0.6867,0.6867,/compare/insulin-lispro-vs-retatrutide,374,True,2,False,False,separate source excerpts
+/compare/insulin-vs-semaglutide,metabolic,Check structural coverage,0.7088,0.7088,/compare/insulin-lispro-vs-semaglutide,409,True,2,False,False,separate source excerpts
+/compare/insulin-vs-survodutide,metabolic,Check structural coverage,0.6956,0.6956,/compare/insulin-lispro-vs-survodutide,390,True,2,False,False,separate source excerpts
+/compare/insulin-vs-tirzepatide,metabolic,Check structural coverage,0.7037,0.7037,/compare/insulin-lispro-vs-tirzepatide,392,True,2,False,False,separate source excerpts
+/compare/insulin-aspart-vs-insulin-degludec,metabolic,Review relevance and missing structures,0.7362,0.7333,/compare/insulin-aspart-vs-insulin-detemir,1053,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-aspart-vs-insulin-detemir,metabolic,Review relevance and missing structures,0.729,0.7333,/compare/insulin-aspart-vs-insulin-degludec,1031,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-aspart-vs-insulin-glargine,metabolic,Alignment available,0.5895,0.7289,/compare/insulin-aspart-vs-insulin-degludec,1005,True,2,True,False,separate source excerpts
+/compare/insulin-aspart-vs-insulin-glulisine,metabolic,Editorial answer,0.4409,0.6061,/compare/insulin-vs-insulin-glulisine,949,True,2,True,True,cited answer
+/compare/insulin-aspart-vs-insulin-lispro,metabolic,Editorial answer,0.6402,0.6605,/compare/insulin-vs-insulin-aspart,889,True,2,True,True,cited answer
+/compare/insulin-aspart-vs-liraglutide,metabolic,Review overlap,0.8114,0.5343,/compare/insulin-glulisine-vs-liraglutide,422,True,2,False,True,cited answer
+/compare/insulin-aspart-vs-lixisenatide,metabolic,Review overlap,0.8221,0.5426,/compare/insulin-glulisine-vs-lixisenatide,446,True,2,False,True,cited answer
+/compare/insulin-aspart-vs-mazdutide,metabolic,Check structural coverage,0.721,0.7728,/compare/insulin-glulisine-vs-mazdutide,479,True,2,False,False,separate source excerpts
+/compare/insulin-aspart-vs-retatrutide,metabolic,Check structural coverage,0.7162,0.7691,/compare/insulin-glulisine-vs-retatrutide,470,True,2,False,False,separate source excerpts
+/compare/insulin-aspart-vs-semaglutide,metabolic,Check structural coverage,0.7355,0.7838,/compare/insulin-glulisine-vs-semaglutide,505,True,2,False,False,separate source excerpts
+/compare/insulin-aspart-vs-survodutide,metabolic,Check structural coverage,0.7234,0.7746,/compare/insulin-glulisine-vs-survodutide,486,True,2,False,False,separate source excerpts
+/compare/insulin-aspart-vs-tirzepatide,metabolic,Check structural coverage,0.73,0.7795,/compare/insulin-glulisine-vs-tirzepatide,488,True,2,False,False,separate source excerpts
+/compare/insulin-degludec-vs-insulin-detemir,metabolic,Review relevance and missing structures,0.6057,0.5781,/compare/insulin-vs-insulin-detemir,958,True,2,True,True,cited answer
+/compare/insulin-degludec-vs-insulin-glargine,metabolic,Editorial answer,0.4745,0.683,/compare/insulin-detemir-vs-insulin-glargine,911,True,2,True,True,cited answer
+/compare/insulin-degludec-vs-insulin-glulisine,metabolic,Review relevance and missing structures,0.7714,0.7341,/compare/insulin-detemir-vs-insulin-glulisine,1053,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-degludec-vs-insulin-lispro,metabolic,Review relevance and missing structures,0.586,0.7138,/compare/insulin-detemir-vs-insulin-lispro,951,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-degludec-vs-liraglutide,metabolic,Review relevance and missing structures,0.7366,0.6629,/compare/insulin-glargine-vs-liraglutide,506,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-degludec-vs-lixisenatide,metabolic,Review relevance and missing structures,0.7663,0.6893,/compare/insulin-glargine-vs-lixisenatide,533,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-degludec-vs-mazdutide,metabolic,Check structural coverage,0.6579,0.6577,/compare/insulin-glargine-vs-mazdutide,487,True,2,False,False,separate source excerpts
+/compare/insulin-degludec-vs-retatrutide,metabolic,Check structural coverage,0.6524,0.6523,/compare/insulin-glargine-vs-retatrutide,478,True,2,False,False,separate source excerpts
+/compare/insulin-degludec-vs-semaglutide,metabolic,Check structural coverage,0.6757,0.6661,/compare/insulin-glargine-vs-semaglutide,513,True,2,False,False,separate source excerpts
+/compare/insulin-degludec-vs-survodutide,metabolic,Check structural coverage,0.6607,0.6603,/compare/insulin-glargine-vs-survodutide,494,True,2,False,False,separate source excerpts
+/compare/insulin-degludec-vs-tirzepatide,metabolic,Check structural coverage,0.6693,0.6598,/compare/insulin-glargine-vs-tirzepatide,496,True,2,False,False,separate source excerpts
+/compare/insulin-detemir-vs-insulin-glargine,metabolic,Editorial answer,0.4745,0.683,/compare/insulin-degludec-vs-insulin-glargine,892,True,2,True,True,cited answer
+/compare/insulin-detemir-vs-insulin-glulisine,metabolic,Review relevance and missing structures,0.729,0.7341,/compare/insulin-degludec-vs-insulin-glulisine,1031,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-detemir-vs-insulin-lispro,metabolic,Review relevance and missing structures,0.5628,0.7138,/compare/insulin-degludec-vs-insulin-lispro,929,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-detemir-vs-liraglutide,metabolic,Review relevance and missing structures,0.5969,0.5764,/compare/insulin-degludec-vs-liraglutide,484,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-detemir-vs-lixisenatide,metabolic,Review relevance and missing structures,0.6082,0.5818,/compare/insulin-degludec-vs-lixisenatide,511,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-detemir-vs-mazdutide,metabolic,Check structural coverage,0.6268,0.5797,/compare/insulin-detemir-vs-retatrutide,465,True,2,False,False,separate source excerpts
+/compare/insulin-detemir-vs-retatrutide,metabolic,Check structural coverage,0.6205,0.5797,/compare/insulin-detemir-vs-mazdutide,456,True,2,False,False,separate source excerpts
+/compare/insulin-detemir-vs-semaglutide,metabolic,Check structural coverage,0.6416,0.5839,/compare/insulin-degludec-vs-semaglutide,491,True,2,False,False,separate source excerpts
+/compare/insulin-detemir-vs-survodutide,metabolic,Check structural coverage,0.6299,0.5696,/compare/insulin-detemir-vs-retatrutide,472,True,2,False,False,separate source excerpts
+/compare/insulin-detemir-vs-tirzepatide,metabolic,Check structural coverage,0.6356,0.5797,/compare/insulin-degludec-vs-tirzepatide,474,True,2,False,False,separate source excerpts
+/compare/insulin-glargine-vs-insulin-glulisine,metabolic,Review relevance and missing structures,0.7714,0.7203,/compare/insulin-degludec-vs-insulin-glulisine,1005,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-glargine-vs-insulin-lispro,metabolic,Alignment available,0.5895,0.6701,/compare/insulin-degludec-vs-insulin-lispro,903,True,2,True,False,separate source excerpts
+/compare/insulin-glargine-vs-liraglutide,metabolic,Review relevance and missing structures,0.7366,0.6629,/compare/insulin-degludec-vs-liraglutide,453,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-glargine-vs-lixisenatide,metabolic,Review relevance and missing structures,0.7663,0.6893,/compare/insulin-degludec-vs-lixisenatide,480,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-glargine-vs-mazdutide,metabolic,Check structural coverage,0.6579,0.6577,/compare/insulin-degludec-vs-mazdutide,434,True,2,False,False,separate source excerpts
+/compare/insulin-glargine-vs-retatrutide,metabolic,Check structural coverage,0.6524,0.6523,/compare/insulin-degludec-vs-retatrutide,425,True,2,False,False,separate source excerpts
+/compare/insulin-glargine-vs-semaglutide,metabolic,Check structural coverage,0.6757,0.6661,/compare/insulin-degludec-vs-semaglutide,460,True,2,False,False,separate source excerpts
+/compare/insulin-glargine-vs-survodutide,metabolic,Check structural coverage,0.6607,0.6603,/compare/insulin-degludec-vs-survodutide,441,True,2,False,False,separate source excerpts
+/compare/insulin-glargine-vs-tirzepatide,metabolic,Check structural coverage,0.6693,0.6598,/compare/insulin-degludec-vs-tirzepatide,443,True,2,False,False,separate source excerpts
+/compare/insulin-glulisine-vs-insulin-lispro,metabolic,Review relevance and missing structures,0.5628,0.6861,/compare/insulin-vs-insulin-glulisine,946,True,2,True,False,structure and separate studies · check search intent
+/compare/insulin-glulisine-vs-liraglutide,metabolic,Review overlap,0.8114,0.5343,/compare/insulin-aspart-vs-liraglutide,423,True,2,False,True,cited answer
+/compare/insulin-glulisine-vs-lixisenatide,metabolic,Review overlap,0.8221,0.5426,/compare/insulin-aspart-vs-lixisenatide,444,True,2,False,True,cited answer
+/compare/insulin-glulisine-vs-mazdutide,metabolic,Check structural coverage,0.721,0.7728,/compare/insulin-aspart-vs-mazdutide,479,True,2,False,False,separate source excerpts
+/compare/insulin-glulisine-vs-retatrutide,metabolic,Check structural coverage,0.7162,0.7691,/compare/insulin-aspart-vs-retatrutide,470,True,2,False,False,separate source excerpts
+/compare/insulin-glulisine-vs-semaglutide,metabolic,Check structural coverage,0.7355,0.7838,/compare/insulin-aspart-vs-semaglutide,505,True,2,False,False,separate source excerpts
+/compare/insulin-glulisine-vs-survodutide,metabolic,Check structural coverage,0.7234,0.7746,/compare/insulin-aspart-vs-survodutide,486,True,2,False,False,separate source excerpts
+/compare/insulin-glulisine-vs-tirzepatide,metabolic,Check structural coverage,0.73,0.7795,/compare/insulin-aspart-vs-tirzepatide,488,True,2,False,False,separate source excerpts
+/compare/insulin-lispro-vs-liraglutide,metabolic,Review relevance and missing structures,0.6641,0.7014,/compare/insulin-vs-liraglutide,398,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-lispro-vs-lixisenatide,metabolic,Review relevance and missing structures,0.6832,0.7181,/compare/insulin-vs-lixisenatide,425,True,2,False,False,structure and separate studies · check search intent
+/compare/insulin-lispro-vs-mazdutide,metabolic,Check structural coverage,0.6927,0.6927,/compare/insulin-vs-mazdutide,379,True,2,False,False,separate source excerpts
+/compare/insulin-lispro-vs-retatrutide,metabolic,Check structural coverage,0.6867,0.6867,/compare/insulin-vs-retatrutide,370,True,2,False,False,separate source excerpts
+/compare/insulin-lispro-vs-semaglutide,metabolic,Check structural coverage,0.7088,0.7088,/compare/insulin-vs-semaglutide,405,True,2,False,False,separate source excerpts
+/compare/insulin-lispro-vs-survodutide,metabolic,Check structural coverage,0.6956,0.6956,/compare/insulin-vs-survodutide,386,True,2,False,False,separate source excerpts
+/compare/insulin-lispro-vs-tirzepatide,metabolic,Check structural coverage,0.7037,0.7037,/compare/insulin-vs-tirzepatide,388,True,2,False,False,separate source excerpts
+/compare/interferon-alfa-vs-interferon-beta,immunomodulators,Editorial answer,0.3722,0.1482,/compare/darbepoetin-vs-epo,820,True,2,True,True,cited answer
+/compare/ipamorelin-vs-lanreotide,growth_hormone_family,Check structural coverage,0.5538,0.5858,/compare/hexarelin-vs-lanreotide,580,True,2,False,False,separate source excerpts
+/compare/ipamorelin-vs-octreotide,growth_hormone_family,Check structural coverage,0.547,0.5597,/compare/hexarelin-vs-octreotide,534,True,2,False,False,separate source excerpts
+/compare/ipamorelin-vs-pasireotide,growth_hormone_family,Check structural coverage,0.5606,0.5939,/compare/hexarelin-vs-pasireotide,598,True,2,False,False,separate source excerpts
+/compare/ipamorelin-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5982,0.597,/compare/hexarelin-vs-sermorelin,596,True,2,False,False,separate source excerpts
+/compare/ipamorelin-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.6107,0.6096,/compare/hexarelin-vs-tesamorelin,607,True,2,False,False,separate source excerpts
+/compare/kisspeptin-10-vs-leuprolide,reproductive,Check structural coverage,0.5574,0.4877,/compare/kisspeptin-10-vs-triptorelin,562,True,2,False,False,separate source excerpts
+/compare/kisspeptin-10-vs-nafarelin,reproductive,Check structural coverage,0.6508,0.5593,/compare/kisspeptin-10-vs-triptorelin,569,True,2,False,False,separate source excerpts
+/compare/kisspeptin-10-vs-oxytocin,reproductive,Editorial answer,0.2458,0.3419,/compare/kisspeptin-10-vs-leuprolide,580,True,2,True,True,cited answer
+/compare/kisspeptin-10-vs-triptorelin,reproductive,Check structural coverage,0.6508,0.5593,/compare/kisspeptin-10-vs-nafarelin,567,True,2,False,False,separate source excerpts
+/compare/lanreotide-vs-octreotide,growth_hormone_family,Review relevance and missing structures,0.459,0.4241,/compare/lanreotide-vs-pasireotide,522,True,2,False,True,cited answer
+/compare/lanreotide-vs-pasireotide,growth_hormone_family,Editorial answer,0.371,0.442,/compare/octreotide-vs-pasireotide,564,True,2,False,True,cited answer
+/compare/lanreotide-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5219,0.5584,/compare/lanreotide-vs-tesamorelin,626,True,2,False,False,separate source excerpts
+/compare/lanreotide-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5094,0.5584,/compare/lanreotide-vs-sermorelin,637,True,2,False,False,separate source excerpts
+/compare/leuprolide-vs-nafarelin,reproductive,Review relevance and missing structures,0.6241,0.5564,/compare/leuprolide-vs-triptorelin,587,True,2,False,False,structure and separate studies · check search intent
+/compare/leuprolide-vs-oxytocin,reproductive,Check structural coverage,0.5339,0.522,/compare/histrelin-vs-oxytocin,575,True,2,False,False,separate source excerpts
+/compare/leuprolide-vs-triptorelin,reproductive,Review relevance and missing structures,0.6241,0.5564,/compare/leuprolide-vs-nafarelin,585,True,2,False,False,structure and separate studies · check search intent
+/compare/linaclotide-vs-plecanatide,endocrine,Editorial answer,0.4525,0.3744,/compare/cosyntropin-vs-plecanatide,673,True,2,True,True,cited answer
+/compare/linaclotide-vs-teduglutide,endocrine,Review relevance and missing structures,0.6049,0.5286,/compare/plecanatide-vs-teduglutide,670,True,2,False,False,structure and separate studies · check search intent
+/compare/linaclotide-vs-teriparatide,endocrine,Review relevance and missing structures,0.6225,0.5453,/compare/plecanatide-vs-teriparatide,692,True,2,False,False,structure and separate studies · check search intent
+/compare/liraglutide-vs-lixisenatide,metabolic,Review relevance and missing structures,0.5991,0.4894,/compare/glucagon-vs-lixisenatide,861,True,2,True,False,structure and separate studies · check search intent
+/compare/liraglutide-vs-mazdutide,metabolic,Check structural coverage,0.6109,0.5814,/compare/liraglutide-vs-retatrutide,651,True,2,False,False,separate source excerpts
+/compare/liraglutide-vs-retatrutide,metabolic,Check structural coverage,0.604,0.5814,/compare/liraglutide-vs-mazdutide,652,True,2,False,False,separate source excerpts
+/compare/liraglutide-vs-semaglutide,metabolic,Check structural coverage,0.6232,0.5326,/compare/liraglutide-vs-tirzepatide,668,True,2,False,False,separate source excerpts
+/compare/liraglutide-vs-survodutide,metabolic,Check structural coverage,0.6142,0.5695,/compare/liraglutide-vs-mazdutide,648,True,2,False,False,separate source excerpts
+/compare/liraglutide-vs-tirzepatide,metabolic,Check structural coverage,0.6169,0.5477,/compare/liraglutide-vs-retatrutide,667,True,2,False,False,separate source excerpts
+/compare/lixisenatide-vs-mazdutide,metabolic,Check structural coverage,0.636,0.6089,/compare/lixisenatide-vs-retatrutide,704,True,2,False,False,separate source excerpts
+/compare/lixisenatide-vs-retatrutide,metabolic,Check structural coverage,0.6296,0.6089,/compare/lixisenatide-vs-mazdutide,705,True,2,False,False,separate source excerpts
+/compare/lixisenatide-vs-semaglutide,metabolic,Check structural coverage,0.6486,0.5847,/compare/exenatide-vs-semaglutide,721,True,2,False,False,separate source excerpts
+/compare/lixisenatide-vs-survodutide,metabolic,Check structural coverage,0.6391,0.6008,/compare/lixisenatide-vs-mazdutide,701,True,2,False,False,separate source excerpts
+/compare/lixisenatide-vs-tirzepatide,metabolic,Check structural coverage,0.6426,0.5852,/compare/exenatide-vs-tirzepatide,720,True,2,False,False,separate source excerpts
+/compare/ll-37-vs-mots-c,named,Alignment available,0.519,0.5731,/compare/ll-37-vs-semax,607,True,2,False,False,separate source excerpts
+/compare/ll-37-vs-selank,named,Alignment available,0.6545,0.6454,/compare/ll-37-vs-semax,612,True,2,False,False,separate source excerpts
+/compare/ll-37-vs-semax,named,Alignment available,0.6545,0.6454,/compare/ll-37-vs-selank,596,True,2,False,False,separate source excerpts
+/compare/ll-37-vs-shlp2,named,Alignment available,0.4615,0.4662,/compare/bpc-157-vs-shlp2,759,True,2,True,False,separate source excerpts
+/compare/ll-37-vs-tb-500,named,Check structural coverage,0.4969,0.5487,/compare/ll-37-vs-semax,590,True,2,False,False,separate source excerpts
+/compare/ll-37-vs-thymosin-alpha-1,named,Editorial answer,0.4276,0.4261,/compare/semax-vs-thymosin-alpha-1,593,True,2,False,True,cited answer
+/compare/mazdutide-vs-retatrutide,metabolic,Check structural coverage,0.5535,0.5504,/compare/mazdutide-vs-tirzepatide,645,True,2,False,False,separate source excerpts
+/compare/mazdutide-vs-semaglutide,metabolic,Editorial answer,0.5569,0.5536,/compare/retatrutide-vs-semaglutide,587,True,2,False,True,cited answer
+/compare/mazdutide-vs-survodutide,metabolic,Editorial answer,0.452,0.4479,/compare/mazdutide-vs-retatrutide,546,True,2,False,True,cited answer
+/compare/mazdutide-vs-tirzepatide,metabolic,Check structural coverage,0.5903,0.5875,/compare/survodutide-vs-tirzepatide,660,True,2,False,False,separate source excerpts
+/compare/melanotan-ii-vs-setmelanotide,melanocortin,Check structural coverage,0.4434,0.439,/compare/bremelanotide-vs-setmelanotide,554,True,2,False,False,separate source excerpts
+/compare/mots-c-vs-selank,named,Alignment available,0.5736,0.6233,/compare/mots-c-vs-semax,569,True,2,False,False,separate source excerpts
+/compare/mots-c-vs-semax,named,Alignment available,0.5736,0.6233,/compare/mots-c-vs-selank,553,True,2,False,False,separate source excerpts
+/compare/mots-c-vs-shlp2,named,Editorial answer,0.4235,0.4009,/compare/bpc-157-vs-shlp2,635,True,2,True,True,cited answer
+/compare/mots-c-vs-tb-500,named,Check structural coverage,0.5336,0.532,/compare/semax-vs-tb-500,547,True,2,False,False,separate source excerpts
+/compare/mots-c-vs-thymosin-alpha-1,named,Check structural coverage,0.5867,0.5855,/compare/semax-vs-thymosin-alpha-1,614,True,2,False,False,separate source excerpts
+/compare/nafarelin-vs-oxytocin,reproductive,Check structural coverage,0.6473,0.5461,/compare/goserelin-vs-oxytocin,582,True,2,False,False,separate source excerpts
+/compare/nafarelin-vs-triptorelin,reproductive,Review relevance and missing structures,0.63,0.475,/compare/cetrorelix-vs-triptorelin,523,True,2,False,True,cited answer
+/compare/octreotide-vs-pasireotide,growth_hormone_family,Review relevance and missing structures,0.5562,0.4814,/compare/hexarelin-vs-pasireotide,582,True,2,False,False,structure and separate studies · check search intent
+/compare/octreotide-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5569,0.5524,/compare/lanreotide-vs-sermorelin,580,True,2,False,False,separate source excerpts
+/compare/octreotide-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5458,0.5516,/compare/lanreotide-vs-tesamorelin,591,True,2,False,False,separate source excerpts
+/compare/oxytocin-vs-triptorelin,reproductive,Check structural coverage,0.5268,0.5341,/compare/leuprolide-vs-triptorelin,580,True,2,False,False,separate source excerpts
+/compare/pasireotide-vs-sermorelin,growth_hormone_family,Check structural coverage,0.5219,0.5655,/compare/pasireotide-vs-tesamorelin,644,True,2,False,False,separate source excerpts
+/compare/pasireotide-vs-tesamorelin,growth_hormone_family,Check structural coverage,0.5094,0.5655,/compare/pasireotide-vs-sermorelin,655,True,2,False,False,separate source excerpts
+/compare/plecanatide-vs-teduglutide,endocrine,Review relevance and missing structures,0.6009,0.5286,/compare/linaclotide-vs-teduglutide,669,True,2,False,False,structure and separate studies · check search intent
+/compare/plecanatide-vs-teriparatide,endocrine,Review relevance and missing structures,0.6184,0.5453,/compare/linaclotide-vs-teriparatide,691,True,2,False,False,structure and separate studies · check search intent
+/compare/retatrutide-vs-semaglutide,metabolic,Editorial answer,0.5569,0.5536,/compare/mazdutide-vs-semaglutide,580,True,2,False,True,cited answer
+/compare/retatrutide-vs-survodutide,metabolic,Check structural coverage,0.5333,0.5301,/compare/mazdutide-vs-retatrutide,642,True,2,False,False,separate source excerpts
+/compare/retatrutide-vs-tirzepatide,metabolic,Editorial answer,0.4851,0.4815,/compare/mazdutide-vs-tirzepatide,576,True,2,False,True,cited answer
+/compare/selank-vs-semax,named,Editorial answer,0.3874,0.394,/compare/epitalon-vs-semax,541,True,2,True,True,cited answer
+/compare/selank-vs-shlp2,named,Alignment available,0.6156,0.6407,/compare/semax-vs-shlp2,590,True,2,False,False,separate source excerpts
+/compare/selank-vs-tb-500,named,Check structural coverage,0.6096,0.6082,/compare/semax-vs-tb-500,552,True,2,False,False,separate source excerpts
+/compare/selank-vs-thymosin-alpha-1,named,Check structural coverage,0.6496,0.6486,/compare/semax-vs-thymosin-alpha-1,619,True,2,False,False,separate source excerpts
+/compare/semaglutide-vs-survodutide,metabolic,Editorial answer,0.4711,0.4707,/compare/liraglutide-vs-survodutide,580,True,2,False,True,cited answer
+/compare/semaglutide-vs-tirzepatide,metabolic,Editorial answer,0.4553,0.4906,/compare/liraglutide-vs-tirzepatide,584,True,2,False,True,cited answer
+/compare/semax-vs-shlp2,named,Alignment available,0.6156,0.6407,/compare/selank-vs-shlp2,574,True,2,False,False,separate source excerpts
+/compare/semax-vs-tb-500,named,Check structural coverage,0.6096,0.6082,/compare/selank-vs-tb-500,536,True,2,False,False,separate source excerpts
+/compare/semax-vs-thymosin-alpha-1,named,Check structural coverage,0.6496,0.6486,/compare/selank-vs-thymosin-alpha-1,603,True,2,False,False,separate source excerpts
+/compare/sermorelin-vs-tesamorelin,growth_hormone_family,Editorial answer,0.3993,0.3492,/compare/aod-9604-vs-sermorelin,694,True,2,True,True,cited answer
+/compare/shlp2-vs-tb-500,named,Check structural coverage,0.5362,0.5348,/compare/humanin-vs-tb-500,568,True,2,False,False,separate source excerpts
+/compare/shlp2-vs-thymosin-alpha-1,named,Check structural coverage,0.5848,0.5837,/compare/humanin-vs-thymosin-alpha-1,635,True,2,False,False,separate source excerpts
+/compare/survodutide-vs-tirzepatide,metabolic,Check structural coverage,0.5903,0.5875,/compare/mazdutide-vs-tirzepatide,657,True,2,False,False,separate source excerpts
+/compare/tb-500-vs-thymosin-alpha-1,named,Check structural coverage,0.6104,0.6119,/compare/semax-vs-thymosin-alpha-1,603,True,2,False,False,separate source excerpts
+/compare/teduglutide-vs-teriparatide,endocrine,Review relevance and missing structures,0.6351,0.447,/compare/cosyntropin-vs-teriparatide,849,True,2,True,False,structure and separate studies · check search intent

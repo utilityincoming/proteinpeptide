@@ -10,11 +10,11 @@ Every factual claim on a compound page carries a provenance tier and a named sou
 
 Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`, following [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
 
-The catalog tracks **78** entries across proteins, U.S. peptide product records and research-use-only peptides. All 78 have at least one named, dated citation. The [catalog audit](CATALOG-AUDIT.md) documents the review scope and counts.
+The catalog tracks **78** entries across proteins, U.S. peptide product records and research-use-only peptides. All 78 have cited residue counts and sequences. The catalog contains 253 claims. The [catalog audit](CATALOG-AUDIT.md) documents the review scope and counts.
 
 ### Editing records
 
-The base entries in `src/lib/catalog.ts` and `src/lib/catalog-stubs.ts` retain their slugs and claim IDs. The additional studies, sequence sources and seven new records are in `src/lib/research.ts`. Use the exported `compounds` or `getCompound` to read the assembled records. A new sequence belongs on its REF claim. Use three-letter notation with explicit termini and D-residues. Check the token count and modified positions in `src/lib/compound.test.ts`. The display and comparisons use `molecularData`.
+The base entries in `src/lib/catalog.ts` and `src/lib/catalog-stubs.ts` retain their slugs and claim IDs. The additional studies and seven new records are in `src/lib/research.ts`. The structural review adds 43 REF entries from `src/lib/structural-references.ts` through the same assembly step. Use the exported `compounds` or `getCompound` to read the assembled records. A new sequence belongs on its REF claim. Use `sequence` for three-letter notation with explicit termini and D-residues. Use `chains` for one-letter protein sequences and label each chain. Document any attachment or processed segment separately in the claim. Check the token count and modified positions in `src/lib/compound.test.ts`. The display and comparisons use `molecularData`.
 
 Record the date at the precision the source supplies. Registry lookups are labeled separately. Set `checkedOn` only for a passage you checked. The fixed catalog audit date is the baseline review date. Set `lastReviewed` on individual entries for subsequent reviews. Keep the original publication, lookup and passage dates intact. A study with a `limitation` supplies the visible evidence summary. For a featured comparison, put its canonical slug pair and the two supporting claim IDs in `src/lib/featured-pairs.ts`.
 

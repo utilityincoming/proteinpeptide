@@ -1,3 +1,4 @@
+import { structuralReferences } from "./structural-references";
 import type { CatalogEntry, Claim, Compound } from "./compound";
 
 // Fixed date of the catalog metadata audit. A review does not mark every
@@ -594,6 +595,7 @@ export const additions: CatalogEntry[] = [
 
 export function reviewEntry(entry: CatalogEntry): Compound {
   const extra = studies[entry.slug] ?? [];
-  const claims = [...entry.claims, ...extra];
+  const structural = structuralReferences[entry.slug];
+  const claims = [...entry.claims, ...extra, ...(structural ? [structural] : [])];
   return { ...entry, claims, lastReviewed: entry.lastReviewed ?? catalogReview };
 }
