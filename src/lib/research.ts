@@ -162,6 +162,17 @@ const studies: Record<string, Claim[]> = {
       "These percentages depend on the trial definition of durable response. They cannot establish superiority to another peptide."),
   ],
   "hgh-fragment-176-191": [
+    {
+      id: "hgh-fragment-176-191-sequence",
+      tier: "reference",
+      sequence: "Phe-Leu-Arg-Ile-Val-Gln-Cys-Arg-Ser-Val-Glu-Gly-Ser-Cys-Gly-Phe",
+      text:
+        "Residues 176–191 of mature human somatotropin (UniProtKB P01241, 191-residue mature chain) are Phe-Leu-Arg-Ile-Val-Gln-Cys-Arg-Ser-Val-Glu-Gly-Ser-Cys-Gly-Phe. PubChem records this fragment as CID 16131230, titled Somatotropin (176-191); its formula C78H123N23O22S2 corresponds to the oxidized form carrying the intramolecular disulfide between the two cysteines, which pair as Cys182–Cys189 in the native protein.",
+      source: "UniProtKB P01241 (SOMA_HUMAN). Registry lookup.",
+      url: "https://www.uniprot.org/uniprotkb/P01241/entry",
+      checkedOn: catalogReview,
+      date: catalogReview,
+    },
     paper("preclinical", 645904, "Ng et al., Am J Physiol", "1978-05",
       "In normal rats, the synthetic peptide corresponding to residues 176–191 of human growth hormone produced a brief rise in blood glucose.",
       "The authors studied a sequence-defined fragment in rats. This result cannot establish a human weight outcome or be assigned to the modified analog AOD-9604."),
