@@ -5,6 +5,41 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "insulin-degludec-vs-insulin-glargine": {
+    question: "Did DEVOTE show cardiovascular superiority?",
+    answer: "DEVOTE met its noninferiority criterion for degludec versus glargine. The hazard ratio for a first major cardiovascular event was 0.91, with a 95% confidence interval of 0.78–1.06. The interval includes 1, so the trial did not demonstrate superiority.",
+    citations: ["pmid-28605603", "pmid-28605603"],
+  },
+  "insulin-aspart-vs-insulin-lispro": {
+    question: "What occupies B28 in each analog?",
+    answer: "Aspart has aspartic acid at position 28 of the B chain. Lispro has lysine at B28 and proline at B29, reversing the order of those two residues in human insulin.",
+    citations: ["aspart-b28", "insulin-lispro-identity"],
+  },
+  "afamelanotide-vs-bremelanotide": {
+    question: "What did participants report in the clinical trials?",
+    answer: "The afamelanotide trials measured time in sunlight without pain in erythropoietic protoporphyria. The bremelanotide trials assessed sexual desire in premenopausal women with hypoactive sexual desire disorder. These studies answer different clinical questions.",
+    citations: ["pmid-26132941", "pmid-31599840"],
+  },
+  "bremelanotide-vs-setmelanotide": {
+    question: "How did the trial designs differ?",
+    answer: "The bremelanotide trials compared desire scores against placebo. The primary setmelanotide analysis counted participants who reached a weight change threshold relative to their own baseline in two genetic obesity cohorts. A baseline comparison alone cannot isolate a placebo-adjusted effect.",
+    citations: ["pmid-31599840", "pmid-33137293"],
+  },
+  "humanin-vs-shlp2": {
+    question: "Did the two peptides change together after exercise?",
+    answer: "In the same ten men, plasma Humanin rose after high-intensity interval exercise. The investigators did not observe a corresponding increase in plasma SHLP2. This comparison concerns a short-term response to exercise.",
+    citations: ["pmid-32271093", "pmid-32271093"],
+  },
+  "humanin-vs-mots-c": {
+    question: "What did the two exercise studies have in common?",
+    answer: "Separate studies reported rises in Humanin and MOTS-c in skeletal muscle and circulation after exercise. Both measured peptides produced by the body. Neither study compared the effects of administering the two peptides to people.",
+    citations: ["pmid-32271093", "pmid-33473109"],
+  },
+  "mots-c-vs-shlp2": {
+    question: "Which models supplied the metabolic findings?",
+    answer: "The MOTS-c study examined insulin resistance in mice fed a high-fat diet. The SHLP2 experiment measured differentiation of cultured preadipocytes. These endpoints cannot establish a relative effect on human metabolism.",
+    citations: ["pmid-25738459", "pmid-27070352"],
+  },
   "semaglutide-vs-survodutide": {
     question: "Does the same 14.9% figure mean the same result?",
     answer: "STEP 1 reported a mean 14.9% weight decrease at 68 weeks with semaglutide. The largest mean decrease among survodutide groups was 14.9% at 46 weeks in a separate phase 2 analysis. Matching numbers do not establish equivalent effects.",

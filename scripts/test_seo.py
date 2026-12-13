@@ -43,7 +43,8 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
         for slug, count in (("glp-1-agonists", 4), ("growth-hormone-secretagogues", 4),
-                            ("research-peptides", 3)):
+                            ("research-peptides", 3), ("insulin-analogs", 5),
+                            ("melanocortin-agonists", 4), ("mitochondrial-peptides", 3)):
             with self.subTest(topic=slug):
                 path = "/topics/" + slug
                 self.assertIn(ORIGIN + path, urls)

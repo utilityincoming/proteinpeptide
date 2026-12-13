@@ -13,6 +13,30 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    slug: "insulin-analogs",
+    title: "Human insulin and insulin analogs",
+    description: "Compare insulin lispro, aspart and glargine with human insulin, then examine the direct comparison of degludec and glargine in DEVOTE.",
+    question: "Where does a sequence comparison end?",
+    reading: "Use human insulin as the reference for chain numbering. Follow B28 and B29 through the first three comparisons, then look at the end of the B chain in glargine. For cardiovascular outcomes, turn to the trial comparison and check the confidence interval.",
+    pairs: ["insulin-vs-insulin-lispro", "insulin-vs-insulin-aspart", "insulin-aspart-vs-insulin-lispro", "insulin-vs-insulin-glargine", "insulin-degludec-vs-insulin-glargine"],
+  },
+  {
+    slug: "melanocortin-agonists",
+    title: "Melanocortin agonists",
+    description: "Compare Melanotan II, bremelanotide, afamelanotide and setmelanotide by terminal chemistry, ring structure and clinical endpoints.",
+    question: "How much can a shared sequence tell us?",
+    reading: "Check the terminal group as well as the order of residues. Then look at the bonds that close each ring. To interpret the clinical papers, identify the study population and ask whether investigators compared the endpoint with placebo or with baseline.",
+    pairs: ["bremelanotide-vs-melanotan-ii", "afamelanotide-vs-setmelanotide", "afamelanotide-vs-bremelanotide", "bremelanotide-vs-setmelanotide"],
+  },
+  {
+    slug: "mitochondrial-peptides",
+    title: "Mitochondrial peptides",
+    description: "Compare Humanin, MOTS-c and SHLP2 in human exercise studies, mouse research and cell experiments.",
+    question: "What can a change after exercise establish?",
+    reading: "Start with two peptides measured in the same participants. Next compare findings across separate exercise studies. Keep the measured tissue and timing in view. A change in circulating peptide concentration alone cannot establish an effect on performance or lifespan.",
+    pairs: ["humanin-vs-shlp2", "humanin-vs-mots-c", "mots-c-vs-shlp2"],
+  },
+  {
     slug: "glp-1-agonists",
     title: "GLP-1 agonists and related peptides",
     description: "Compare semaglutide, tirzepatide, retatrutide, mazdutide and survodutide by trial comparator, endpoint and follow-up.",

@@ -39,7 +39,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "insulin-degludec": {
     overview:
-      "Insulin degludec · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Insulin degludec · Registry identity and cardiovascular events in DEVOTE.",
     claim: {
       id: "insulin-degludec-pubchem",
       tier: "reference",
@@ -267,7 +267,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "setmelanotide": {
     overview:
-      "Setmelanotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Setmelanotide · Disulfide-linked structure and trials in genetic forms of severe obesity.",
     claim: {
       id: "setmelanotide-pubchem",
       tier: "reference",
@@ -279,7 +279,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "bremelanotide": {
     overview:
-      "Bremelanotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Bremelanotide · Cyclic structure and patient-reported outcomes in two phase 3 trials.",
     claim: {
       id: "bremelanotide-pubchem",
       tier: "reference",
@@ -291,7 +291,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "afamelanotide": {
     overview:
-      "Afamelanotide · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Afamelanotide · Sequence and pain-free sunlight exposure in erythropoietic protoporphyria.",
     claim: {
       id: "afamelanotide-pubchem",
       tier: "reference",

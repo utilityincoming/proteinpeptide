@@ -37,10 +37,16 @@ const surpass = paper("clinical", 34170647, "Frías et al., NEJM, SURPASS-2", "2
   "In the open-label SURPASS-2 trial in adults with type 2 diabetes, mean HbA1c declined more in each tirzepatide arm than in the semaglutide arm at 40 weeks.",
   "The comparison covers the regimens and glycemic endpoint studied in SURPASS-2. It cannot rank the compounds for other populations or outcomes.");
 
+const devote = paper("clinical", 28605603, "Marso et al., NEJM, DEVOTE", "2017-06-12",
+  "In DEVOTE, a first major cardiovascular event occurred in 8.5% of participants assigned to insulin degludec and 9.3% assigned to insulin glargine (hazard ratio 0.91, 95% CI 0.78–1.06).",
+  "The trial met its prespecified noninferiority criterion in adults with type 2 diabetes at high cardiovascular risk. The confidence interval includes 1, so these results do not establish superiority.");
+
 const connectivityStudy = paper("clinical", 32342318, "Panikratova et al., Doklady Biological Sciences", "2020-04-27",
   "A resting-state MRI study of 52 healthy participants reported differences in connectivity between the right amygdala and right temporal cortex across Selank, Semax and placebo conditions.");
 
 const studies: Record<string, Claim[]> = {
+  "insulin-degludec": [devote],
+
   "mots-c": [
     paper("preclinical", 25738459, "Lee et al., Cell Metabolism", "2015-03",
       "In mice fed a high-fat diet, Lee and colleagues reported that MOTS-c prevented the development of insulin resistance."),
@@ -237,6 +243,7 @@ const studies: Record<string, Claim[]> = {
     },
   ],
   "insulin-glargine": [
+    devote,
     {
       id: "glargine-chain", tier: "reference", date: "2023-07-22", checkedOn: catalogReview,
       source: "DailyMed, Lantus SoloStar, description. SPL version 6.",
@@ -245,20 +252,67 @@ const studies: Record<string, Claim[]> = {
     },
   ],
   bremelanotide: [
+    paper("clinical", 31599840, "Kingsberg et al., Obstetrics & Gynecology", "2019-11",
+      "In two randomized phase 3 trials in premenopausal women with hypoactive sexual desire disorder, bremelanotide improved sexual desire scores compared with placebo.",
+      "These results concern a defined population and patient-reported outcome. They cannot be transferred to Melanotan II."),
     structure("bremelanotide-sequence", 9941379, "Ac-Nle-Cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-OH",
       "Bremelanotide contains an Asp2–Lys7 lactam ring and ends in a free carboxyl group."),
   ],
   setmelanotide: [
+    paper("clinical", 33137293, "Clément et al., The Lancet Diabetes & Endocrinology", "2020-10-30",
+      "At about one year, eight participants in the POMC trial and five in the LEPR trial reached the prespecified threshold of at least 10% weight loss from baseline.",
+      "The primary analysis in these small, single-arm trials concerned specific genetic forms of severe obesity. It cannot estimate an effect in the general population."),
     structure("setmelanotide-sequence", 11993702, "Ac-Arg-Cys-D-Ala-His-D-Phe-Arg-Trp-Cys-NH2",
       "A disulfide bridge links Cys2 and Cys8 in setmelanotide."),
   ],
   afamelanotide: [
+    paper("clinical", 26132941, "Langendonk et al., NEJM", "2015-07",
+      "Participants with erythropoietic protoporphyria assigned to afamelanotide spent more time in sunlight without pain than those assigned to placebo.",
+      "The outcome concerns light tolerance in erythropoietic protoporphyria. It cannot establish protection against ultraviolet damage."),
     structure("afamelanotide-sequence", 16197727, "Ac-Ser-Tyr-Ser-Nle-Glu-His-D-Phe-Arg-Trp-Gly-Lys-Pro-Val-NH2",
       "The afamelanotide chain contains norleucine at position 4 and D-phenylalanine at position 7."),
   ],
 };
 
 export const additions: CatalogEntry[] = [
+  {
+    slug: "humanin", name: "Humanin", aliases: ["HN"],
+    kind: "peptide", molecularClass: "named", part: "research_peptides", market: "research_use_only",
+    overview: "Humanin · The 24-residue sequence, neuronal cell models and endogenous levels after exercise.",
+    claims: [
+      {
+        id: "humanin-sequence", tier: "reference", date: "2001-05-22", checkedOn: catalogReview,
+        source: "Hashimoto et al., PNAS, PMID 11371646. Results.",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/",
+        sequence: "Met-Ala-Pro-Arg-Gly-Phe-Ser-Cys-Leu-Leu-Leu-Leu-Thr-Ser-Glu-Ile-Asp-Leu-Pro-Val-Lys-Arg-Arg-Ala",
+        text: "Hashimoto and colleagues identified a 24-residue peptide beginning Met–Ala–Pro–Arg and named it Humanin.",
+      },
+      paper("preclinical", 11371646, "Hashimoto et al., PNAS", "2001-05-22",
+        "In cultured neuronal cells, expression of Humanin protected against cell death induced by amyloid beta."),
+      paper("clinical", 32271093, "Woodhead et al., Journal of Applied Physiology", "2020-04-09",
+        "In ten healthy young men, muscle and plasma Humanin increased after an acute bout of high-intensity interval exercise.",
+        "The investigators measured endogenous Humanin. This study cannot establish whether administering Humanin affects cognition or exercise performance."),
+    ],
+  },
+  {
+    slug: "shlp2", name: "SHLP2", aliases: ["Small humanin-like peptide 2", "SHLP-2"],
+    kind: "peptide", molecularClass: "named", part: "research_peptides", market: "research_use_only",
+    overview: "SHLP2 · Predicted sequence, cell differentiation and plasma measurements after exercise.",
+    claims: [
+      {
+        id: "shlp2-sequence", tier: "reference", date: "2016-04-10", checkedOn: catalogReview,
+        source: "Cobb et al., Aging, PMID 27070352. Figure 1A–B.",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4925829/",
+        sequence: "Met-Gly-Val-Lys-Phe-Phe-Thr-Leu-Ser-Thr-Arg-Phe-Phe-Pro-Ser-Val-Gln-Arg-Ala-Val-Pro-Leu-Trp-Thr-Asn-Ser",
+        text: "Cobb and colleagues mapped the predicted 26-residue sequence of small humanin-like peptide 2 to the mitochondrial 16S ribosomal RNA region.",
+      },
+      paper("preclinical", 27070352, "Cobb et al., Aging", "2016-04-10",
+        "SHLP2 enhanced differentiation of 3T3-L1 preadipocytes in cell culture."),
+      paper("clinical", 32271093, "Woodhead et al., Journal of Applied Physiology", "2020-04-09",
+        "Plasma SHLP2 did not show the acute post-exercise increase reported for Humanin in the same study of ten men.",
+        "This small exercise study measured circulating peptide levels. It cannot rule out responses in other tissues or after different exercise protocols."),
+    ],
+  },
   {
     slug: "cagrilintide", name: "Cagrilintide", aliases: [],
     kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",

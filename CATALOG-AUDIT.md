@@ -2,6 +2,16 @@
 
 The live catalog search index and sitemap were compared with the source tree before editing. All 71 slugs, their tier sets and the available residue counts agreed. The deployed site and source use Next.js 16, React and TypeScript. The requested priority list guided the review. No traffic or Search Console export was available to rank pages by observed visits.
 
+## Insulin analogs, melanocortin agonists and mitochondrial peptides
+
+This review adds 11 cited claims across seven records. The catalog now has 78 entries, 171 cited claims and 430 indexable pairs. Three new guides cover 12 comparisons, including seven new cited answers. A shared paper appears once on each relevant record. Counts represent claims, not independent studies.
+
+| Records | Source and scope |
+| --- | --- |
+| Insulin degludec and insulin glargine | CLIN · [DEVOTE](https://pubmed.ncbi.nlm.nih.gov/28605603/) compares first major cardiovascular events. The noninferiority analysis does not establish superiority. |
+| Afamelanotide, bremelanotide and setmelanotide | CLIN · Separate trials of [pain-free sunlight exposure](https://pubmed.ncbi.nlm.nih.gov/26132941/), [desire scores](https://pubmed.ncbi.nlm.nih.gov/31599840/) and [weight change in specific genetic cohorts](https://pubmed.ncbi.nlm.nih.gov/33137293/). |
+| Humanin and SHLP2 | REF and PRE · [Hashimoto](https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/) and [Cobb](https://pmc.ncbi.nlm.nih.gov/articles/PMC4925829/) supply molecular and experimental evidence. The SHLP2 sequence is the prediction in Figure 1A. CLIN · [Woodhead](https://pubmed.ncbi.nlm.nih.gov/32271093/) measured endogenous peptides after exercise. |
+
 ## Second cluster
 
 The second review raised catalog coverage from 73 to 76 entries and from 131 to 160 cited claims. Each entry below has REF, CLIN and PRE sources. The eight existing records had one REF claim apiece before this review.

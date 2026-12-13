@@ -424,3 +424,16 @@ test("second cluster separates human outcomes from laboratory observations", () 
   const chain = molecularData(getCompound("cagrilintide")!).tokens!;
   assert.deepEqual([chain[1], chain[6]], ["C", "C"]);
 });
+
+test("mitochondrial sequences and clinical comparisons retain their study context", () => {
+  for (const [slug, sequence] of [["humanin", "MAPRGFSCLLLLTSEIDLPVKRRA"], ["shlp2", "MGVKFFTLSTRFFPSVQRAVPLWTNS"]]) {
+    const record = getCompound(slug)!;
+    assert.equal(molecularData(record).tokens?.join(""), sequence);
+    assert.ok(record.claims.some(c => c.tier === "preclinical"));
+    assert.ok(record.claims.some(c => c.id === "pmid-32271093" && c.tier === "clinical" && c.limitation));
+  }
+  for (const slug of ["insulin-glargine", "insulin-degludec"]) {
+    const study = getCompound(slug)!.claims.find(c => c.id === "pmid-28605603");
+    assert.match(study!.limitation!, /noninferiority/);
+  }
+});
