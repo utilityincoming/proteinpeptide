@@ -385,6 +385,12 @@ test("priority sequences and study boundaries survive search and rendering", asy
     assert.deepEqual(tiersPresent(record), ["tb-500", "igf-1-lr3"].includes(slug)
       ? ["reference", "preclinical"] : ["reference", "clinical", "preclinical"]);
   }
+  // hGH fragment 176-191 carries a UniProt-derived sequence but no clinical claim.
+  const fragment = molecularData(getCompound("hgh-fragment-176-191")!);
+  assert.equal(fragment.tokens?.join(""), "FLRIVQCRSVEGSCGF");
+  assert.equal(fragment.count, 16);
+  assert.match(fragment.sequenceSource?.source ?? "", /UniProtKB P01241/);
+  assert.deepEqual(tiersPresent(getCompound("hgh-fragment-176-191")!), ["reference", "preclinical"]);
   assert.deepEqual(molecularData(getCompound("ghrp-2")!).tokens, ["D-Ala", "D-2-Nal", "A", "W", "D-Phe", "K"]);
   assert.equal(molecularData(getCompound("retatrutide")!).tokens?.[12], "αMeLeu");
   assert.equal(molecularData(getCompound("igf-1-lr3")!).tokens?.[51], "C");

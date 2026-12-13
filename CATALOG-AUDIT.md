@@ -1,3 +1,7 @@
+# Catalog review · December 13, 2026
+
+The hGH fragment 176–191 record (`hgh-fragment-176-191`) carried a PubChem formula and a rat preclinical study but no residue sequence, leaving it the only first-cluster priority record without a structural identity line. Residues 176–191 of the 191-residue mature somatotropin chain were derived from [UniProtKB P01241](https://www.uniprot.org/uniprotkb/P01241/entry) as Phe-Leu-Arg-Ile-Val-Gln-Cys-Arg-Ser-Val-Glu-Gly-Ser-Cys-Gly-Phe (16 residues). The identity matches [PubChem CID 16131230](https://pubchem.ncbi.nlm.nih.gov/compound/16131230), titled Somatotropin (176-191); its formula C78H123N23O22S2 is the oxidized form (two fewer hydrogens than the free-thiol peptide), carrying the native Cys182–Cys189 disulfide. A REF claim records the sequence sourced to UniProt. The record's tier set stays REF + PRE — the Phe176 fragment is distinct from the Tyr-variant analog AOD-9604 (CID 71300630, +O, 1815.1 g/mol), and no human claim is filed for it. Cited claims rose from 210 to 211 across the same 78 records.
+
 # Catalog review · December 12, 2026
 
 The live catalog search index and sitemap were compared with the source tree before editing. All 71 slugs, their tier sets and the available residue counts agreed. The deployed site and source use Next.js 16, React and TypeScript. The requested priority list guided the review. No traffic or Search Console export was available to rank pages by observed visits.
