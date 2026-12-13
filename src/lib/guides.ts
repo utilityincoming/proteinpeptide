@@ -13,6 +13,30 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    slug: "growth-factors",
+    title: "Growth factors and follistatin",
+    description: "Compare IGF-1 and Long R3 IGF-I, then examine the evidence for EGF, follistatin, becaplermin and palifermin.",
+    question: "Which molecule and tissue did the study examine?",
+    reading: "Start with the exact protein or analog. Check whether investigators measured a protein produced by the body or studied an administered formulation. For wound studies, compare each result with its own control before interpreting percentages from different trials.",
+    pairs: ["igf-1-vs-igf-1-lr3", "egf-vs-follistatin", "becaplermin-vs-egf", "becaplermin-vs-palifermin"],
+  },
+  {
+    slug: "reproductive-peptides",
+    title: "Reproductive peptides",
+    description: "Compare cetrorelix, ganirelix, kisspeptin-10 and oxytocin by study design, hormone measurements and obstetric outcomes.",
+    question: "What counts as a reproductive outcome?",
+    reading: "Trace the endpoint from a hormone measurement to a clinical event. Check whether a study counted hormone surges, measured a short-term response or recorded blood loss after birth. Each question requires a different observation period.",
+    pairs: ["cetrorelix-vs-ganirelix", "ganirelix-vs-kisspeptin-10", "kisspeptin-10-vs-oxytocin"],
+  },
+  {
+    slug: "immune-signaling",
+    title: "Interferons and immune signaling peptides",
+    description: "Compare interferon alfa-2b and beta-1a trial endpoints, then review human evidence for LL-37 and thymosin alpha-1.",
+    question: "How does the definition of an event change the comparison?",
+    reading: "Distinguish the time to a first event from the number of events over a fixed period. For the sepsis studies in the thymosin alpha-1 record, check the interval around each estimate and whether it includes 1, the value for equal relative risk or hazard.",
+    pairs: ["interferon-alfa-vs-interferon-beta", "ll-37-vs-thymosin-alpha-1"],
+  },
+  {
     slug: "insulin-analogs",
     title: "Human insulin and insulin analogs",
     description: "Compare insulin lispro, aspart and glargine with human insulin, then examine the direct comparison of degludec and glargine in DEVOTE.",

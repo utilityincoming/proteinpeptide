@@ -8,6 +8,9 @@ export function compoundDescription(compound: Compound): string {
   const claims = citedClaims(compound);
   if (claims.some(c => c.limitation)) {
     const count = molecularData(compound).count;
+    if (!count || !claims.some(c => c.tier === "preclinical" && !c.placeholder)) {
+      return compound.overview;
+    }
     const subjects = claims.some(c => c.tier === "clinical")
       ? "human and preclinical studies" : "preclinical studies";
     return `${compound.name} · ${filing}. Review the ${count}-residue sequence, structural features and findings from ${subjects}, with sources and study limits.`;

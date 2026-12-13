@@ -135,7 +135,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "ganirelix": {
     overview:
-      "Ganirelix · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Ganirelix · Registry identity and premature LH surges in an ovarian stimulation trial.",
     claim: {
       id: "ganirelix-pubchem",
       tier: "reference",
@@ -147,7 +147,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "cetrorelix": {
     overview:
-      "Cetrorelix · Registry identity recorded in PubChem. Clinical and label claims are not yet entered.",
+      "Cetrorelix · Registry identity and premature LH surges in an ovarian stimulation trial.",
     claim: {
       id: "cetrorelix-pubchem",
       tier: "reference",
@@ -303,7 +303,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "palifermin": {
     overview:
-      "Palifermin · Registry identity recorded in UniProtKB. Clinical and label claims are not yet entered.",
+      "Palifermin · FGF7 precursor and severe oral mucositis in a randomized trial.",
     claim: {
       id: "palifermin-uniprot",
       tier: "reference",
@@ -315,7 +315,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "becaplermin": {
     overview:
-      "Becaplermin · Registry identity recorded in UniProtKB. Clinical and label claims are not yet entered.",
+      "Becaplermin · PDGF-B precursor and diabetic ulcer closure in a phase 3 trial.",
     claim: {
       id: "becaplermin-uniprot",
       tier: "reference",
@@ -327,7 +327,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
   },
   "interferon-beta": {
     overview:
-      "Interferon beta · Registry identity recorded in UniProtKB. Clinical and label claims are not yet entered.",
+      "Interferon beta · IFNB1 precursor and relapse counts in the PRISMS beta-1a trial.",
     claim: {
       id: "interferon-beta-uniprot",
       tier: "reference",
@@ -471,7 +471,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "kisspeptin-10": {
     overview:
-      "Kisspeptin-10 · Amidated sequence, cell studies and luteinizing hormone responses in men.",
+      "Kisspeptin-10 · Amidated sequence, cell studies and luteinizing hormone responses in men and women.",
     claim: {
       id: "kisspeptin-10-pubchem",
       tier: "reference",
@@ -519,7 +519,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "thymosin-alpha-1": {
     overview:
-      "Thymosin alpha-1 · Acetylated sequence, dendritic cell markers and the TESTS sepsis trial.",
+      "Thymosin alpha-1 · Acetylated sequence, dendritic cell markers and the ETASS and TESTS sepsis trials.",
     claim: {
       id: "thymosin-alpha-1-pubchem",
       tier: "reference",
@@ -1110,7 +1110,7 @@ export const catalogStubs: CatalogEntry[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "Oxytocin is a nine-residue peptide. The Pitocin label describes its synthetic form. The obstetric indication is a separate Clinical entry.",
+      "Oxytocin is a nine-residue peptide. The Pitocin label describes its synthetic form. The CHAMPION trial measured postpartum blood loss and additional uterotonic use.",
     claims: [
       {
         id: "oxytocin-identity",

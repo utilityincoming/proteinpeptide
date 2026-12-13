@@ -52,7 +52,7 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Insulin-like growth factor 1 (IGF1) is a secreted member of the insulin family. The Clinical citation concerns the Increlex approval letter.",
+      "Insulin-like growth factor 1 (IGF1) is a secreted member of the insulin family. The record includes an approval letter and a pediatric study of height velocity.",
     claims: [
       {
         id: "igf1-uniprot",
@@ -279,7 +279,7 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "reference",
     overview:
-      "Epidermal growth factor is the secreted protein product of EGF. The record cites Reference evidence only.",
+      "Epidermal growth factor is the secreted protein product of EGF. The clinical study concerns recombinant EGF in chronic diabetic foot ulcers.",
     claims: [
       {
         id: "egf-uniprot",
@@ -300,7 +300,7 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "reference",
     overview:
-      "Follistatin is the secreted FST protein. UniProtKB records activin binding.",
+      "Follistatin is the secreted FST protein. The record covers activin binding and endogenous secretion during exercise.",
     claims: [
       {
         id: "fst-uniprot",
@@ -321,7 +321,7 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Interferon alpha-2 is the IFNA2 gene product and a secreted type I interferon. A product-specific Clinical citation is absent.",
+      "Interferon alpha-2 is the IFNA2 gene product and a secreted type I interferon. The clinical study concerns alfa-2b after melanoma surgery.",
     claims: [
       {
         id: "ifna2-uniprot",

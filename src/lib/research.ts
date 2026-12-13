@@ -44,7 +44,53 @@ const devote = paper("clinical", 28605603, "Marso et al., NEJM, DEVOTE", "2017-0
 const connectivityStudy = paper("clinical", 32342318, "Panikratova et al., Doklady Biological Sciences", "2020-04-27",
   "A resting-state MRI study of 52 healthy participants reported differences in connectivity between the right amygdala and right temporal cortex across Selank, Semax and placebo conditions.");
 
+const antagonistTrial = paper("clinical", 16009165, "Wilcox et al., Fertility and Sterility", "2005-07",
+  "In an open-label randomized trial of 185 participants undergoing ovarian stimulation, investigators observed no premature luteinizing hormone surges in either the cetrorelix or ganirelix group.",
+  "The result applies to the stimulation protocols studied. Zero observed surges in both groups cannot establish equivalent pregnancy rates.");
+
 const studies: Record<string, Claim[]> = {
+  cetrorelix: [antagonistTrial],
+  ganirelix: [antagonistTrial],
+  "igf-1": [
+    paper("clinical", 17192294, "Chernausek et al., JCEM", "2006-12-27",
+      "In children with severe IGF-I deficiency due to growth hormone insensitivity, mean height velocity rose from 2.8 cm per year at baseline to 8.0 cm per year during the first year of recombinant human IGF-I exposure.",
+      "This predominantly open-label study compared growth with baseline. It did not evaluate Long R3 IGF-I or other IGF-I variants."),
+  ],
+  follistatin: [
+    paper("clinical", 26652766, "Hansen et al., JCEM", "2015-12-10",
+      "In human participants, investigators identified the liver as a source of circulating follistatin at rest and during exercise.",
+      "This study measured endogenous secretion. It cannot establish the effect of administering follistatin on muscle growth."),
+  ],
+  egf: [
+    paper("clinical", 29902542, "Park et al., Diabetes Research and Clinical Practice", "2018-06-11",
+      "In a trial of chronic diabetic foot ulcers, 73.2% of participants in the topical recombinant human EGF group achieved complete healing compared with 50.6% in the placebo group.",
+      "The outcome applies to the formulation and wounds studied. The trial did not compare EGF with becaplermin."),
+  ],
+  becaplermin: [
+    paper("clinical", 9589248, "Wieman et al., Diabetes Care", "1998-05",
+      "In a phase 3 trial of chronic diabetic neuropathic lower-extremity ulcers, complete closure occurred in 50% of participants in one becaplermin gel arm and 35% in the placebo gel arm.",
+      "The comparison concerns one trial arm alongside wound care. The percentages cannot rank different growth factors across trials."),
+  ],
+  palifermin: [
+    paper("clinical", 15602019, "Spielberger et al., NEJM", "2004-12",
+      "In a trial involving intensive therapy for hematologic cancers, WHO grade 3 or 4 oral mucositis occurred in 63% of the palifermin group and 98% of the placebo group.",
+      "The study measured severe oral mucositis in a specific cancer treatment setting. It cannot establish an effect on skin ulcer closure."),
+  ],
+  "interferon-alfa": [
+    paper("clinical", 8558223, "Kirkwood et al., Journal of Clinical Oncology, ECOG E1684", "1996-01",
+      "In ECOG E1684, participants with resected high-risk melanoma assigned to interferon alfa-2b had longer relapse-free survival than those assigned to observation.",
+      "This historical trial evaluated alfa-2b after surgery. It cannot establish an effect for all IFNA2 preparations or compare current therapies."),
+  ],
+  "interferon-beta": [
+    paper("clinical", 9820297, "PRISMS Study Group, The Lancet", "1998-11",
+      "In relapsing-remitting multiple sclerosis, PRISMS reported mean two-year relapse counts of 1.82 and 1.73 in the two interferon beta-1a arms and 2.56 with placebo.",
+      "These results apply to beta-1a in the population studied. They do not compare beta-1a with beta-1b."),
+  ],
+  oxytocin: [
+    paper("clinical", 29949473, "Widmer et al., NEJM, CHAMPION", "2018-06-27",
+      "After vaginal birth, blood loss of at least 500 mL or use of additional uterotonic agents occurred in 14.4% of the oxytocin group and 14.5% of the heat-stable carbetocin group.",
+      "Carbetocin met the noninferiority criterion for this composite outcome. The trial did not establish noninferiority for blood loss of at least 1,000 mL alone."),
+  ],
   "insulin-degludec": [devote],
 
   "mots-c": [
@@ -63,6 +109,9 @@ const studies: Record<string, Claim[]> = {
     paper("clinical", 39814420, "Wu et al., BMJ, TESTS", "2025-01-15",
       "In the TESTS phase 3 sepsis trial, 28-day mortality was 23.4% with thymosin alpha-1 and 24.1% with placebo among 1,089 adults in the analysis (hazard ratio 0.99, 95% CI 0.77–1.27).",
       "The trial did not detect a survival benefit. Changes in immune markers in isolated cells cannot predict survival in sepsis."),
+    paper("clinical", 23327199, "Wu et al., Critical Care, ETASS", "2013-01-17",
+      "In the earlier ETASS sepsis trial, 28-day mortality was 26.0% with thymosin alpha-1 and 35.0% in the control group (relative risk 0.74, 95% CI 0.54–1.02).",
+      "The confidence interval for the relative risk includes 1. The numerical difference alone cannot establish a survival benefit."),
   ],
   "ll-37": [
     paper("preclinical", 12603850, "Heilborn et al., Journal of Investigative Dermatology", "2003-03",
@@ -95,6 +144,9 @@ const studies: Record<string, Claim[]> = {
       "The abstract gives no patient count, comparator or definition of improvement. The human report did not measure lifespan. The telomere finding comes from cell culture."),
   ],
   "kisspeptin-10": [
+    paper("clinical", 22956346, "George et al., Human Reproduction", "2012-09-05",
+      "The investigators observed an acute increase in luteinizing hormone secretion after kisspeptin-10 in women studied during the follicular phase and in postmenopausal women.",
+      "Responses varied across hormonal contexts. The short observation period cannot establish effects on ovulation or pregnancy."),
     structure("kisspeptin-10-sequence", 25240297, "H-Tyr-Asn-Trp-Asn-Ser-Phe-Gly-Leu-Arg-Phe-NH2",
       "The ten-residue sequence in PubChem ends in phenylalaninamide."),
     paper("preclinical", 42159865, "Radwańska et al., Pharmacological Reports", "2026-05-20",

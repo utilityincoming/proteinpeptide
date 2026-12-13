@@ -44,7 +44,8 @@ class ProductionSEO(unittest.TestCase):
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
         for slug, count in (("glp-1-agonists", 4), ("growth-hormone-secretagogues", 4),
                             ("research-peptides", 3), ("insulin-analogs", 5),
-                            ("melanocortin-agonists", 4), ("mitochondrial-peptides", 3)):
+                            ("melanocortin-agonists", 4), ("mitochondrial-peptides", 3),
+                            ("growth-factors", 4), ("reproductive-peptides", 3), ("immune-signaling", 2)):
             with self.subTest(topic=slug):
                 path = "/topics/" + slug
                 self.assertIn(ORIGIN + path, urls)

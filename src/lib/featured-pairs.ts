@@ -5,6 +5,46 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "igf-1-vs-igf-1-lr3": {
+    question: "Does the pediatric growth study apply to Long R3 IGF-I?",
+    answer: "The pediatric study measured height velocity during recombinant human IGF-I exposure. The Long R3 IGF-I experiment measured relative kidney weight in guinea pigs. Neither study establishes a height outcome for Long R3 IGF-I in children.",
+    citations: ["pmid-17192294", "pmid-7561636"],
+  },
+  "becaplermin-vs-egf": {
+    question: "Can the wound closure percentages be compared directly?",
+    answer: "Each study used its own placebo group. Complete closure in the becaplermin study’s placebo arm was 35%, while complete healing in the EGF study’s placebo arm was 50.6%. Comparing the active arms across these trials would ignore differences in their controls.",
+    citations: ["pmid-9589248", "pmid-29902542"],
+  },
+  "egf-vs-follistatin": {
+    question: "Which study evaluated an administered growth factor?",
+    answer: "The EGF trial compared topical recombinant EGF with placebo in people with diabetic foot ulcers. The follistatin study examined secretion by the liver at rest and during exercise. It cannot estimate an effect of administering follistatin.",
+    citations: ["pmid-29902542", "pmid-26652766"],
+  },
+  "becaplermin-vs-palifermin": {
+    question: "Which tissue did each study assess?",
+    answer: "The becaplermin study assessed closure of existing lower-extremity ulcers. The palifermin study counted cases of severe oral mucositis during intensive cancer treatment. A higher percentage of closure and a lower incidence of mucositis describe different outcomes.",
+    citations: ["pmid-9589248", "pmid-15602019"],
+  },
+  "cetrorelix-vs-ganirelix": {
+    question: "How often did premature LH surges occur?",
+    answer: "In the same randomized study of 185 participants, neither group had an observed premature luteinizing hormone surge. That finding alone cannot establish equal pregnancy rates.",
+    citations: ["pmid-16009165", "pmid-16009165"],
+  },
+  "ganirelix-vs-kisspeptin-10": {
+    question: "Did both studies measure the same LH response?",
+    answer: "The ganirelix trial counted premature luteinizing hormone surges during ovarian stimulation. The kisspeptin-10 investigators measured acute hormone secretion in women across different hormonal contexts. A change in secretion need not meet a protocol’s definition of a surge.",
+    citations: ["pmid-16009165", "pmid-22956346"],
+  },
+  "kisspeptin-10-vs-oxytocin": {
+    question: "What did the human studies measure?",
+    answer: "The kisspeptin-10 study measured an acute luteinizing hormone response. The oxytocin trial assessed postpartum blood loss and additional uterotonic use after vaginal birth. Neither endpoint measures the chance of conception.",
+    citations: ["pmid-22956346", "pmid-29949473"],
+  },
+  "interferon-alfa-vs-interferon-beta": {
+    question: "Does relapse mean the same thing in both trials?",
+    answer: "ECOG E1684 measured time without melanoma recurrence after surgery with interferon alfa-2b or observation. PRISMS counted multiple sclerosis relapses over two years with interferon beta-1a or placebo. The trials cannot rank the two interferons.",
+    citations: ["pmid-8558223", "pmid-9820297"],
+  },
   "insulin-degludec-vs-insulin-glargine": {
     question: "Did DEVOTE show cardiovascular superiority?",
     answer: "DEVOTE met its noninferiority criterion for degludec versus glargine. The hazard ratio for a first major cardiovascular event was 0.91, with a 95% confidence interval of 0.78–1.06. The interval includes 1, so the trial did not demonstrate superiority.",

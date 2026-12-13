@@ -46,12 +46,14 @@ test("insulin balances a registry identity with the Humulin R indication", () =>
   assert.match(humulin.text, /glycemic control/);
 });
 
-test("growth factor and interferon pages are reference monographs, not stubs", () => {
-  for (const slug of ["egf", "follistatin", "interferon-alfa"]) {
+test("growth factor and interferon records link clinical findings to named sources", () => {
+  for (const slug of ["egf", "follistatin", "interferon-alfa", "interferon-beta", "palifermin", "becaplermin", "cetrorelix", "ganirelix"]) {
     const compound = getCompound(slug);
     assert.ok(compound);
     assert.equal(isStub(compound), false);
-    assert.deepEqual(tiersPresent(compound), ["reference"]);
+    assert.deepEqual(tiersPresent(compound), ["reference", "clinical"]);
+    assert.ok(compound.claims.some(c => c.tier === "clinical" && c.limitation && c.checkedOn));
+    assert.doesNotMatch(compoundDescription(compound), /undefined|preclinical studies|not yet entered/);
   }
 });
 

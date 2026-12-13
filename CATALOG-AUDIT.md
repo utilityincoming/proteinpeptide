@@ -2,6 +2,14 @@
 
 The live catalog search index and sitemap were compared with the source tree before editing. All 71 slugs, their tier sets and the available residue counts agreed. The deployed site and source use Next.js 16, React and TypeScript. The requested priority list guided the review. No traffic or Search Console export was available to rank pages by observed visits.
 
+## Growth factors, reproductive peptides and immune signaling
+
+This review adds 12 CLIN claims to 12 records from 11 primary studies. The Wilcox trial appears on both antagonist records. Eight records previously had REF evidence alone. The catalog now contains 183 cited claims across 78 records. Three new guides connect nine comparisons.
+
+- Growth factors · [IGF-I](https://pubmed.ncbi.nlm.nih.gov/17192294/) was studied in children with severe deficiency. [Follistatin](https://pubmed.ncbi.nlm.nih.gov/26652766/) was measured as an endogenous protein. The [EGF](https://pubmed.ncbi.nlm.nih.gov/29902542/), [becaplermin](https://pubmed.ncbi.nlm.nih.gov/9589248/) and [palifermin](https://pubmed.ncbi.nlm.nih.gov/15602019/) trials evaluated specific formulations and tissues.
+- Reproductive peptides · [Cetrorelix and ganirelix](https://pubmed.ncbi.nlm.nih.gov/16009165/) share a direct comparison. The [kisspeptin-10](https://pubmed.ncbi.nlm.nih.gov/22956346/) study measured acute hormone responses. The [oxytocin](https://pubmed.ncbi.nlm.nih.gov/29949473/) trial separated its composite outcome from the higher blood loss threshold.
+- Immune signaling · The [alfa-2b](https://pubmed.ncbi.nlm.nih.gov/8558223/) and [beta-1a](https://pubmed.ncbi.nlm.nih.gov/9820297/) papers cover different diseases. The thymosin alpha-1 record now includes [ETASS](https://pubmed.ncbi.nlm.nih.gov/23327199/) alongside [TESTS](https://pubmed.ncbi.nlm.nih.gov/39814420/).
+
 ## Insulin analogs, melanocortin agonists and mitochondrial peptides
 
 This review adds 11 cited claims across seven records. The catalog now has 78 entries, 171 cited claims and 430 indexable pairs. Three new guides cover 12 comparisons, including seven new cited answers. A shared paper appears once on each relevant record. Counts represent claims, not independent studies.

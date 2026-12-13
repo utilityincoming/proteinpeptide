@@ -47,14 +47,10 @@ const identities: Record<string, string> = {
 
 const boundaries: Record<string, string> = {
   hgh: "Reference evidence covers the annotated chain in UniProtKB P01241",
-  "igf-1": "Clinical evidence is limited to the Increlex approval letter, with separate Reference evidence for protein identity",
   octreotide: "Clinical evidence is limited to the Sandostatin label, with separate Reference identity evidence",
   insulin: "Clinical evidence is limited to the Humulin R label, with separate Reference evidence for protein identity",
   epo: "Clinical evidence is limited to the Epogen label, with separate Reference evidence for protein identity",
   filgrastim: "Clinical evidence is limited to FDA licensure, with separate Reference evidence for the CSF3 protein",
-  egf: "Reference evidence covers the EGF protein’s identity and recorded role in cell growth",
-  follistatin: "Reference evidence is limited to the UniProtKB record for identity and activin binding",
-  "interferon-alfa": "Reference evidence identifies the protein. A product-specific Clinical citation is absent",
   "insulin-lispro": "Clinical evidence is limited to the Humalog indication, with separate Reference identity evidence",
   "insulin-glargine": "The Lantus SoloStar label provides separate Reference and Clinical claims",
   darbepoetin: "Clinical evidence is limited to the Aranesp indication, with separate Reference identity evidence",
@@ -62,7 +58,6 @@ const boundaries: Record<string, string> = {
   liraglutide: "Clinical evidence is limited to the Victoza label. A molecular identity citation and a Saxenda citation are absent",
   dulaglutide: "Clinical evidence is limited to the Trulicity indication, with separate Reference identity evidence",
   leuprolide: "Clinical evidence is limited to the Lupron Depot 3.75 mg label. A separate identity citation and citations for other products are absent",
-  oxytocin: "Clinical evidence is limited to the Pitocin obstetric indication, with separate Reference identity evidence",
   dsip: "Reference evidence is limited to registry identity and sequence. An animal study is absent from the cited record",
 };
 
