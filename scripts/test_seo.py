@@ -39,6 +39,50 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_history_and_crawler_routes(self):
+        connection = HTTPConnection("127.0.0.1", 3951, timeout=15)
+        try:
+            connection.request("GET", "/history")
+            response = connection.getresponse()
+            self.assertEqual(response.status, 308)
+            self.assertEqual(urljoin(LOCAL, response.getheader("Location")), LOCAL + "/story")
+        finally:
+            connection.close()
+        with urlopen(LOCAL + "/robots.txt") as response:
+            robots = response.read().decode()
+            self.assertIn("Allow: /", robots)
+            self.assertIn("Sitemap: " + ORIGIN + "/sitemap.xml", robots)
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            urls = [n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")]
+        self.assertEqual(len(urls), len(set(urls)))
+        self.assertNotIn(ORIGIN + "/history", urls)
+        self.assertIn(ORIGIN + "/story", urls)
+        with urlopen(LOCAL + "/catalog-search") as response:
+            catalog = json.load(response)
+        self.assertEqual({u for u in urls if "/compounds/" in u},
+                         {ORIGIN + "/compounds/" + c["slug"] for c in catalog if c["verified"]})
+
+    def test_review_and_empty_tiers(self):
+        for slug in ("tb-500", "bpc-157", "semaglutide", "ghk-cu", "retatrutide"):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
+                self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
+                self.assertIn("Evidence summary", page.html)
+                ids = {attrs.get("id") for tag, attrs in page.tags}
+                self.assertEqual("tier-clinical" in ids, slug != "tb-500")
+                self.assertIn("tier-preclinical", ids)
+                self.assertIn("tier-reference", ids)
+                for tier in ["REF", "CLIN", "PRE", "3P", "VEN", "COMM"]:
+                    self.assertIn(">" + tier + "<", page.html)
+                self.assertNotIn("Placeholder citation", page.html)
+
+    def test_residue_titles_render_on_server(self):
+        for path in ("/compounds/bpc-157", "/compare/ghrp-2-vs-ghrp-6"):
+            html = Page(path).html
+            self.assertNotIn("<title></title>", html)
+            self.assertIn(" · 1 · ", html)
+
     def test_closed_search(self):
         for path in ("/story", "/trust", "/compare/insulin-vs-liraglutide"):
             with self.subTest(path=path):

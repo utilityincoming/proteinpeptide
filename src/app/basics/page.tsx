@@ -22,6 +22,7 @@ const concepts = [
     question: "What is a peptide bond?",
     answer: "A peptide bond is a covalent link between the carbonyl carbon of one amino acid and the amino nitrogen of another. Repeated peptide bonds form the backbone of a chain. Each amino acid incorporated into the chain is called a residue, so a tripeptide contains three residues and two peptide bonds.",
     figure: <PeptideBackbone />,
+    detail: <>Read the sequence in the <MonographLink slug="ghk-cu">GHK-Cu record</MonographLink> or inspect the <MonographLink slug="bpc-157">BPC-157 sequence</MonographLink>.</>,
   },
   {
     question: "What is the difference between an oligopeptide, a polypeptide, and a protein?",
@@ -37,6 +38,7 @@ const concepts = [
     question: "What is a disulfide bridge?",
     answer: "A disulfide bridge is a covalent bond between the sulfur atoms of two cysteine side chains. It can connect different parts of one chain or join separate chains. Mature human insulin has three disulfide bridges. Two connect the A and B chains, and one connects two residues within the A chain.",
     figure: <InsulinFigure />,
+    detail: <>See the bridge positions for <MonographLink slug="aod-9604">AOD-9604</MonographLink> and <MonographLink slug="igf-1-lr3">IGF-1 LR3</MonographLink>.</>,
   },
   {
     question: "What is a post-translational modification?",

@@ -1,0 +1,60 @@
+import Link from "next/link";
+import { getCompound } from "@/lib/catalog";
+import type { Compound, MolecularClass } from "@/lib/compound";
+import { featuredPairs } from "@/lib/featured-pairs";
+import { evidenceDate } from "@/lib/evidence-copy";
+import { TierBadge } from "./TierBadge";
+
+export function FeaturedComparisons({ category }: { category?: MolecularClass }) {
+  const pairs = Object.keys(featuredPairs).flatMap(pair => {
+    const [a, b] = pair.split("-vs-").map(getCompound);
+    if (!a || !b || (category && category !== a.molecularClass)) return [];
+    return [{ pair, a, b }];
+  });
+  if (!pairs.length) return null;
+  return (
+    <section className="mt-8 border-t border-rule pt-5">
+      <h2 className="font-serif text-2xl">Selected comparisons</h2>
+      <ul className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2">
+        {pairs.map(({ pair, a, b }) => (
+          <li key={pair} className="font-sans text-sm">
+            <Link className="text-nitrogen underline" href={`/compare/${pair}`} prefetch={false}>
+              {a.name} vs {b.name}
+            </Link>
+            {category && (
+              <p className="mt-1 text-muted">
+                Records · <Link className="underline" href={`/compounds/${a.slug}`}>{a.name}</Link>
+                {" · "}<Link className="underline" href={`/compounds/${b.slug}`}>{b.name}</Link>
+              </p>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export function PairSummary({ first, second }: { first: Compound; second: Compound }) {
+  const pair = featuredPairs[`${first.slug}-vs-${second.slug}`];
+  if (!pair) return null;
+  return (
+    <section className="mt-6 border-l-2 border-reference pl-4">
+      <h2 className="font-serif text-2xl">{pair.question}</h2>
+      <p className="mt-2 leading-relaxed text-ink-soft">{pair.answer}</p>
+      <ul className="mt-3 space-y-2 font-sans text-sm text-muted">
+        {[first, second].map((record, index) => {
+          const claim = record.claims.find(c => c.id === pair.citations[index] && !c.placeholder);
+          if (!claim) throw new Error(`Missing comparison citation for ${record.slug}`);
+          return (
+            <li key={record.slug}>
+              <TierBadge tier={claim.tier} />{" "}
+              <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${claim.id}`}>
+                {record.name} · {claim.source.replace(/\. Registry lookup\.$/, "")}
+              </Link>{" "}{evidenceDate(claim)}
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+}

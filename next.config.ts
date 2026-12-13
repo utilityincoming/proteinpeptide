@@ -5,6 +5,9 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: process.cwd(),
   },
+  async redirects() {
+    return [{ source: "/history", destination: "/story", permanent: true }];
+  },
   async headers() {
     return [
       {

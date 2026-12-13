@@ -1,3 +1,4 @@
+import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClassTable } from "@/components/ClassTable";
@@ -74,6 +75,7 @@ export default async function ClassPage(props: Props) {
       <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
         {h.overview}
       </p>
+      <FeaturedComparisons category={h.meta.id} />
       <ClassTable rows={rows} />
       {pairs.length > 0 && (
         <section className="mt-10">

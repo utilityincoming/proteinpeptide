@@ -1,5 +1,6 @@
 import {
   CLASS_META,
+  PART_META,
   SUBSTANCE_KIND_LABEL,
   citedClaims,
   type Compound,
@@ -62,18 +63,10 @@ function compoundNodes(compound: Compound) {
   const sameAs = Array.from(
     new Set(
       verifiedCited
-        .filter((claim) => claim.tier === "reference" && claim.url)
+        .filter((claim) => claim.tier === "reference" && claim.url && /pubchem\.|uniprot\.|rcsb\.|gsrs\./.test(new URL(claim.url).hostname))
         .map((claim) => claim.url as string),
     ),
   );
-
-  const dates = verifiedCited
-    .map((claim) => claim.date)
-    .filter((date): date is string => Boolean(date));
-  const lastReviewed =
-    dates.length > 0
-      ? dates.reduce((latest, date) => (date > latest ? date : latest))
-      : undefined;
 
   const sources = verifiedCited.map(provenance);
   const citation = [...new Map(sources.map(s => [s.key, s.schema])).values()];
@@ -113,7 +106,7 @@ function compoundNodes(compound: Compound) {
     isPartOf: { "@id": absoluteUrl("/#website") },
     publisher: { "@id": absoluteUrl("/#organization") },
     publishingPrinciples: absoluteUrl("/trust"),
-    ...(lastReviewed ? { lastReviewed } : {}),
+    lastReviewed: compound.lastReviewed,
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     ethicsPolicy: absoluteUrl("/trust"),
     mainEntity: { "@id": entityId },
@@ -126,8 +119,8 @@ function compoundNodes(compound: Compound) {
     "@type": "BreadcrumbList",
     "@id": `${pageUrl}#breadcrumb`,
     itemListElement: [
-      { name: "Home", item: absoluteUrl("/") },
       { name: "Catalog", item: absoluteUrl("/#record") },
+      { name: PART_META[compound.part].label, item: absoluteUrl(`/#${compound.part}`) },
       {
         name: classLabel,
         item: absoluteUrl(`/classes/${compound.molecularClass.replaceAll("_", "-")}`),

@@ -74,8 +74,12 @@ export type Claim = {
   tier: EvidenceTier;
   /** Named source. A claim with an empty source does not count as cited. */
   source: string;
-  /** ISO 8601 date of the cited record (YYYY-MM-DD). Orthogonal to tier. */
+  /** ISO date at published precision (year, month or day). Never infer a day. */
   date: string;
+  /** Three-letter residue notation, with termini and modified residues retained. */
+  sequence?: string;
+  /** Editorial boundary for the finding highlighted in the evidence summary. */
+  limitation?: string;
   url?: string;
   locator?: { label: string; url: string };
   /** Date an editor checked the cited passage, independent of the source date. */
@@ -101,7 +105,11 @@ export type Compound = {
   /** Editorial overview. On a stub this must not assert unsourced biology. */
   overview: string;
   claims: Claim[];
+  /** Editorial record review, independent of publication and passage checks. */
+  lastReviewed: string;
 };
+
+export type CatalogEntry = Omit<Compound, "lastReviewed"> & { lastReviewed?: string };
 
 export type ClassMeta = {
   id: MolecularClass;

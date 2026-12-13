@@ -11,6 +11,23 @@ export const LISPRO_CHAINS = [
   { name: "Chain B", sequence: INSULIN_CHAINS[1].sequence.slice(0, 27) + "KPT" },
 ];
 
+// Analog positions are numbered on the mature chains. Keep both the
+// parent sequence and the cited substitution available in comparisons.
+const analogs: Record<string, { id: string; chains: typeof INSULIN_CHAINS }> = {
+  "insulin-lispro": { id: "insulin-lispro-identity", chains: LISPRO_CHAINS },
+  "insulin-aspart": {
+    id: "aspart-b28",
+    chains: [INSULIN_CHAINS[0], { name: "Chain B", sequence: INSULIN_CHAINS[1].sequence.slice(0, 27) + "DKT" }],
+  },
+  "insulin-glargine": {
+    id: "glargine-chain",
+    chains: [
+      { name: "Chain A", sequence: INSULIN_CHAINS[0].sequence.slice(0, 20) + "G" },
+      { name: "Chain B", sequence: INSULIN_CHAINS[1].sequence + "RR" },
+    ],
+  },
+};
+
 export const OXYTOCIN_RESIDUES = [
   ["Cys", "Cysteine"], ["Tyr", "Tyrosine"], ["Ile", "Isoleucine"],
   ["Gln", "Glutamine"], ["Asn", "Asparagine"], ["Cys", "Cysteine"],
@@ -42,9 +59,9 @@ function parseNotation(notation?: string) {
   if (!notation) return;
   const backbone = notation.replace(/^(?:H|Ac)-/, "").replace(/-(?:OH|NH2)$/, "");
   const linear = backbone.replace(/Cyclo\[([^\[\]]+)\]/, "$1");
-  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|β-Nal|[A-Z][a-z]{2}/g);
+  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|D-Ala|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
   if (!parts || parts.join("-") !== linear) return;
-  const modified = ["Aib", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe"];
+  const modified = ["Aib", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe"];
   if (!parts.every(part => Object.hasOwn(aminoAcids, part) || modified.includes(part))) return;
   return parts.map(part => aminoAcids[part] ?? part);
 }
@@ -61,20 +78,22 @@ export function molecularData(compound: Compound) {
   const text = registry?.text ?? "";
   const formula = text.match(/molecular formula ([A-Za-z0-9]+),/)?.[1];
   const mass = text.match(/molecular weight ([\d.]+) g\/mol/)?.[1];
-  const notation = compound.slug === "oxytocin"
+  const sequenceClaim = claims.find((claim) => claim.sequence);
+  const notation = sequenceClaim?.sequence ?? (compound.slug === "oxytocin"
     ? OXYTOCIN_RESIDUES.map(([symbol]) => symbol).join("-")
-    : text.match(/The sequence recorded there is ([^.]+)\./)?.[1];
+    : text.match(/The sequence recorded there is ([^.]+)\./)?.[1]);
   const residues = notation?.replace(/^H-|-(?:OH|NH2)$/g, "").split("-") ?? [];
   // A modified residue or bond notation stays in its original form.
   const standard = residues.length > 0 && residues.every((residue) => Object.hasOwn(aminoAcids, residue));
+  const analog = analogs[compound.slug];
   const chains = compound.slug === "insulin" ? INSULIN_CHAINS
-    : compound.slug === "insulin-lispro" ? LISPRO_CHAINS
+    : analog ? analog.chains
     : standard ? [{ name: "Sequence", sequence: residues.map((residue) => aminoAcids[residue]).join("") }]
     : [];
   const sequenceSource = compound.slug === "insulin" ? claims.find((claim) => claim.id === "insulin-uniprot")
-    : compound.slug === "insulin-lispro" ? claims.find((claim) => claim.id === "insulin-lispro-identity")
+    : analog ? claims.find((claim) => claim.id === analog.id)
     : compound.slug === "oxytocin" ? oxytocinSequenceSource
-    : notation ? registry : undefined;
+    : notation ? sequenceClaim ?? registry : undefined;
   const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein)| residues\.)/;
   const tokens = parseNotation(notation);
   const countSource = chains.length || tokens?.length

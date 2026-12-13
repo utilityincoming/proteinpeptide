@@ -7,6 +7,7 @@ import { evidenceDate } from "@/lib/evidence-copy";
 export function ClaimSource({ claim }: { claim: Claim }) {
   const { href, title, id } = provenance(claim);
   const label = claim.locator?.label ?? title;
+  const pmid = claim.url?.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/)?.[1];
 
   return (
     <div className="space-y-1 font-sans text-sm leading-relaxed text-muted">
@@ -27,6 +28,10 @@ export function ClaimSource({ claim }: { claim: Claim }) {
           </a>
         ) : (
           label
+        )}
+        {pmid && (
+          <> · <a data-primary-source="" className="text-nitrogen underline underline-offset-2"
+            href={`https://europepmc.org/article/MED/${pmid}`}>Europe PMC abstract</a></>
         )}
       </p>
       <p className="text-xs">

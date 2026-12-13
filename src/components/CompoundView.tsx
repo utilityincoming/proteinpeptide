@@ -123,6 +123,11 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
       <p className="mt-1 font-sans text-sm text-muted">
         Other entries filed under {classLabel.toLowerCase()} and nearby in the catalog.
       </p>
+      {compound.molecularClass === "melanocortin" && (
+        <a className="mt-3 inline-block text-nitrogen underline" href="https://melanocortin.com/system">
+          The melanocortin system · Melanocortin Science
+        </a>
+      )}
       {related.length === 0 ? (
         <p className="mt-4 font-sans text-sm text-muted">No nearby record is filed for this entry.</p>
       ) : (
@@ -185,6 +190,9 @@ function TrustFooter({ showPlaceholders }: { showPlaceholders: boolean }) {
         <Link href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
           How we cite claims
         </Link>
+        <a href="https://americanpeptide.org/standards/evidence-tier/0.1.1" className="font-semibold text-nitrogen underline underline-offset-4">
+          Evidence Tier Schema 0.1.1
+        </a>
         <Link href="/trust" className="font-semibold text-nitrogen underline underline-offset-4">
           Editorial standards
         </Link>
@@ -219,6 +227,22 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           <p><InsulinLessonLink /></p>
         </div>
       )}
+      {molecular.notation && (
+        <div className="mt-4 space-y-2 text-sm">
+          <p className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Sequence · N to C</p>
+          <p className="break-words font-mono text-ink">{molecular.notation}</p>
+          {molecular.notation.includes("Aib") && <p>Aib · α-aminoisobutyric acid</p>}
+          {molecular.notation.includes("αMeLeu") && <p>αMeLeu · α-methylleucine</p>}
+          {compound.slug === "igf-1-lr3" && (
+            <a href="#claim-lr3-variant" className="block text-nitrogen underline">PDB 3LRI chain A · See the deposited substitutions</a>
+          )}
+          {identitySources.filter(c => c.sequence).map(c => (
+            <p key={c.id} className="text-ink-soft">{c.text}{" "}
+              <a className="text-nitrogen underline" href={`#claim-${c.id}`}>REF · {c.source.replace(/\. Registry lookup\.$/, "")}</a>
+            </p>
+          ))}
+        </div>
+      )}
       <dl className="mt-4 grid gap-4 sm:grid-cols-2">
         <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
@@ -236,7 +260,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
         </div>
         <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Regulatory status
+            Catalog status
           </dt>
           <dd className="mt-1 font-sans text-sm text-ink">
             {MARKET_META[compound.market].label}
@@ -252,6 +276,14 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
             <li key={entry.slug}><Link href={`/compounds/${entry.slug}`} className="text-nitrogen underline">{entry.name}</Link></li>
           ))}</ul></dd>
         </div>}
+        {compound.slug.startsWith("insulin-") && molecular.chains.length > 0 && (
+          <div className="text-sm">
+            <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Parent sequence</dt>
+            <dd><Link className="text-nitrogen underline" href="/compounds/insulin#claim-insulin-uniprot">
+              REF · UniProtKB P01308 · Mature insulin chains
+            </Link></dd>
+          </div>
+        )}
         {!isStub(compound) && !insulinIdentity && <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
             Identity sources
@@ -279,6 +311,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const groups = groupClaimsByTier(visibleClaims);
   const classLabel = CLASS_META[compound.molecularClass].label;
   const opening = compoundOpening(compound);
+  const finding = visibleClaims.find(claim => claim.limitation);
 
   return (
     <article data-research-compound={compound.slug} className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
@@ -302,6 +335,9 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
       <div className="mt-3 flex flex-wrap items-center gap-3">
         <CompareButton slug={compound.slug} name={compound.name} />
+        <p className="font-sans text-sm text-muted">
+          Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time>
+        </p>
       </div>
 
       <nav
@@ -335,6 +371,19 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       >
         {opening}
       </p>
+
+      {finding && (
+        <section aria-labelledby="summary-title" className="mt-6 border-l-2 border-reference pl-4">
+          <h2 id="summary-title" className="font-serif text-2xl text-ink">Evidence summary</h2>
+          <p className="mt-2 leading-relaxed text-ink">{finding.summary ?? finding.text}</p>
+          <p className="mt-2 leading-relaxed text-ink-soft">{finding.limitation}</p>
+          <p className="mt-2 font-sans text-sm text-muted">
+            <TierBadge tier={finding.tier} />{" "}
+            <a className="text-nitrogen underline" href={`#claim-${finding.id}`}>{finding.source}</a>{" "}
+            {evidenceDate(finding)}
+          </p>
+        </section>
+      )}
 
       <StructuralIdentityBlock compound={compound} />
 
@@ -413,6 +462,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                         <p id={`claim-text-${claim.id}`} className="text-[1.05rem] leading-relaxed text-ink">
                           {claim.summary ?? claim.text}
                         </p>
+                        {claim.sequence && <p className="break-words font-mono text-sm">{claim.sequence}</p>}
                         <ClaimSource claim={claim} />
                         <div className="flex min-w-0 flex-wrap items-start gap-x-4">
                           <a
@@ -428,6 +478,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                             citation={[
                               `Protein Peptide · ${compound.name}`,
                               claim.summary ?? claim.text,
+                              claim.sequence,
                               `Evidence tier: ${TIER_META[claim.tier].label}`,
                               evidenceDate(claim),
                               `Source: ${claim.source}`,
