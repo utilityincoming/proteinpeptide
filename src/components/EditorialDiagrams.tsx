@@ -51,36 +51,12 @@ export function EvidenceTierSpectrum() {
 
 const terms = [
   [
-    "termini",
-    "N-terminus and C-terminus",
-    "Sequence notation runs from the amino end to the carboxyl end.",
-    "M38 24 H225 m-10 -6 10 6 -10 6",
-    "N",
-    "C",
-  ],
-  [
     "disulfide",
     "Disulfide bridge",
     "A covalent sulfur–sulfur bond connects two cysteine side chains.",
     "M55 24 H94 M94 24 Q100 4 115 4 H151 Q166 4 173 24 H215",
     "Cys",
     "Cys",
-  ],
-  [
-    "secondary-structure",
-    "Alpha-helix and beta-sheet",
-    "A helix coils around an axis. In a sheet, extended strands lie alongside one another.",
-    "M10 30 Q20 0 30 21 T50 21 T70 21 T90 21 M150 13 H235 l-9 -6 M235 13 l-9 6 M235 32 H150 l9 -6 M150 32 l9 6",
-    "",
-    "",
-  ],
-  [
-    "cyclization",
-    "Cyclization",
-    "A covalent link closes a ring within the molecule.",
-    "M85 26 H145 M137 20 l8 6 -8 6 M207 26 a18 16 0 1 1 -36 0 a18 16 0 1 1 36 0",
-    "Chain",
-    "Ring",
   ],
   [
     "acylation",
