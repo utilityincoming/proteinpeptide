@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/GuideLinks";
 import { CompoundSequenceDiagram } from "@/components/StructuralDiagrams";
 import { InsulinLessonLink } from "./InsulinLesson";
 import { insulinIdentities } from "@/lib/insulin-identities";
@@ -508,6 +509,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       )}
 
       <TrustFooter showPlaceholders={showPlaceholders} />
+      <GuideLinks slug={compound.slug} />
       <RelatedCompounds compound={compound} />
     </article>
   );

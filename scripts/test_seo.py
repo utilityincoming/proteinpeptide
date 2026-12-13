@@ -39,6 +39,26 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_evidence_guides(self):
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
+        for slug, count in (("glp-1-agonists", 4), ("growth-hormone-secretagogues", 4),
+                            ("research-peptides", 3)):
+            with self.subTest(topic=slug):
+                path = "/topics/" + slug
+                self.assertIn(ORIGIN + path, urls)
+                page = Page(path)
+                collection, = [n for n in page.graph if n["@type"] == "CollectionPage"]
+                self.assertEqual(collection["url"], ORIGIN + path)
+                self.assertEqual(len(collection["hasPart"]), count)
+                self.assertTrue(any(n["@type"] == "BreadcrumbList" for n in page.graph))
+                links = [a.get("href", "") for tag, a in page.tags if tag == "a"]
+                self.assertEqual(sum("#claim-" in link for link in links), count * 2)
+                for pair in collection["hasPart"]:
+                    route = pair["@id"].removeprefix(ORIGIN)
+                    self.assertIn(route, links)
+                    self.assertIn(path, [a.get("href") for tag, a in Page(route).tags if tag == "a"])
+
     def test_history_and_crawler_routes(self):
         connection = HTTPConnection("127.0.0.1", 3951, timeout=15)
         try:

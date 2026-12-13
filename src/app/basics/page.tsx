@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/GuideLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { EditorialFaq } from "@/components/EditorialFaq";
@@ -65,5 +66,6 @@ export default function BasicsPage() {
       </section>
     ))}
     <Link href="/glossary" className="mt-5 inline-flex min-h-11 items-center text-nitrogen underline">Explore the illustrated glossary</Link>
+    <GuideLinks />
   </article>;
 }

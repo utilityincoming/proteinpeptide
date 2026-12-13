@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/GuideLinks";
 import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import { ComparisonDirectory } from "@/components/ComparisonDirectory";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
@@ -38,6 +39,7 @@ export default function ComparePage() {
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <h1 className="font-serif text-4xl text-ink">Compare compounds</h1>
       <Comparison records={records} />
+      <GuideLinks />
       <FeaturedComparisons />
       <ComparisonDirectory groups={groups} />
     </div>

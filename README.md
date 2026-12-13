@@ -26,6 +26,7 @@ The public build omits placeholder citations. Keep `NEXT_PUBLIC_SHOW_PLACEHOLDER
 - `/compounds/[slug]` — Individual compound monographs and stubs (SSG)
 - `/history` — Permanent redirect to the canonical history at `/story`
 - `/compare` — Side-by-side compound and sequence alignment comparison
+- `/topics/[topic]` — Evidence guides assembled from canonical comparisons in `src/lib/guides.ts`. Each pair uses the same cited answer on the guide and comparison page.
 - `/compare/[a]-vs-[b]` — Pair view with residue delta, highest tiers, tier/source divergence, and a keyboard-navigable residue alignment (matches, substitutions, insertions, deletions, chain boundaries; ←/→, Home/End, N/Shift+N)
 - `/method`, `/trust`, `/glossary`, `/story` — Evidence methodology, disclosures, terminology, and historical background
 - `/catalog-search` — Static JSON index consumed by catalog search

@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/GuideLinks";
 import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -75,6 +76,7 @@ export default async function ClassPage(props: Props) {
       <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
         {h.overview}
       </p>
+      <GuideLinks category={h.meta.id} />
       <FeaturedComparisons category={h.meta.id} />
       <ClassTable rows={rows} />
       {pairs.length > 0 && (

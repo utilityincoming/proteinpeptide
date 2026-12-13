@@ -1,3 +1,4 @@
+import { guides } from "@/lib/guides";
 import type { MetadataRoute } from "next";
 import { hasVerifiedClaims } from "@/lib/compound";
 import { compounds } from "@/lib/catalog";
@@ -7,7 +8,7 @@ import { absoluteUrl } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["/", "/basics", "/method", "/trust", "/glossary", "/story",
-    "/compare", "/sources", "/classes", ...hubs.map(h => classPath(h.meta.id))];
+    "/compare", ...guides.map(g => g.path), "/sources", "/classes", ...hubs.map(h => classPath(h.meta.id))];
 
   // Omit lastmod when no editorial revision date is available for a page.
   return [

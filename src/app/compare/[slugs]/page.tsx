@@ -1,3 +1,4 @@
+import { GuideLinks } from "@/components/GuideLinks";
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
 import { ComparisonOpen } from "@/components/ResearchAnalytics";
@@ -194,6 +195,7 @@ export default async function ComparePairPage({
         {compoundA.name} vs {compoundB.name}
       </h1>
       <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
+      <GuideLinks pair={`${compoundA.slug}-vs-${compoundB.slug}`} />
       <PairSummary first={compoundA} second={compoundB} />
       <ComparisonVisualDiff first={compoundA} second={compoundB} />
       <nav aria-label="Breadcrumb" className="mb-3">

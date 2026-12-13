@@ -5,6 +5,36 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "semaglutide-vs-survodutide": {
+    question: "Does the same 14.9% figure mean the same result?",
+    answer: "STEP 1 reported a mean 14.9% weight decrease at 68 weeks with semaglutide. The largest mean decrease among survodutide groups was 14.9% at 46 weeks in a separate phase 2 analysis. Matching numbers do not establish equivalent effects.",
+    citations: ["semaglutide-step1", "pmid-38330987"],
+  },
+  "mazdutide-vs-semaglutide": {
+    question: "How did weight change in the placebo groups?",
+    answer: "Mean weight rose 1.0% by week 24 in the mazdutide study’s placebo group and fell 2.4% by week 68 in the STEP 1 placebo group. Comparing the active groups alone would ignore both the different follow-up times and the changes in their respective controls.",
+    citations: ["pmid-38092790", "semaglutide-step1"],
+  },
+  "cjc-1295-vs-ghrp-6": {
+    question: "Can the hormone responses be ranked?",
+    answer: "The CJC-1295 studies followed the duration of a rise in mean growth hormone in healthy adults. The GHRP-6 paper reported a peak response in people with macroprolactinomas. Duration and peak concentration cannot be ranked on a single scale.",
+    citations: ["pmid-16352683", "pmid-9509075"],
+  },
+  "ghrp-6-vs-ipamorelin": {
+    question: "Did both human studies measure growth hormone release as the outcome?",
+    answer: "The GHRP-6 study reported peak growth hormone in a pituitary disorder. The ipamorelin trial assessed time to the first tolerated solid meal after bowel surgery. The latter endpoint cannot establish relative growth hormone release.",
+    citations: ["pmid-9509075", "pmid-25331030"],
+  },
+  "ghk-cu-vs-tb-500": {
+    question: "Which molecule produced the fibroblast finding?",
+    answer: "The GHK-Cu study reported increased collagen synthesis in culture. In the TB-500 wound assay, only the shorter metabolite Ac-LKKTE showed significant activity against control. Assigning that finding to intact TB-500 would change the identity of the tested molecule.",
+    citations: ["pmid-3169264", "pmid-38382158"],
+  },
+  "bpc-157-vs-ghk-cu": {
+    question: "Did both studies measure wound closure?",
+    answer: "The BPC-157 telephone survey asked about knee pain and had no placebo group. The randomized GHK-Cu study measured plantar ulcer closure against a vehicle control. A report of pain improvement cannot establish tissue closure.",
+    citations: ["pmid-34324435", "pmid-17147644"],
+  },
   "selank-vs-semax": {
     question: "Which residues do Selank and Semax share?",
     answer: "Both seven-residue chains end in Pro–Gly–Pro. The first four residues are Thr–Lys–Pro–Arg in Selank and Met–Glu–His–Phe in Semax.",
