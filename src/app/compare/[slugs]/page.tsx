@@ -286,7 +286,7 @@ export default async function ComparePairPage({
       </section>
 
       {molA.chains.length > 0 && molB.chains.length > 0 ? (
-        <AlignmentViewer nameA={compoundA.name} nameB={compoundB.name} chainsA={molA.chains} chainsB={molB.chains} />
+        <AlignmentViewer tracks={[{ name: compoundA.name, chains: molA.chains }, { name: compoundB.name, chains: molB.chains }]} />
       ) : (
         <p className="mt-8 font-sans text-sm text-muted">
           Residue alignment needs a cited standard-residue sequence on both records.

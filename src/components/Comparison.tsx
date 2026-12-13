@@ -8,7 +8,6 @@ import { ClaimSource } from "./ClaimSource";
 import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
 import { SourceNote } from "./SourceNote";
-import { alignSequences } from "@/lib/sequence-alignment";
 import { AlignmentViewer } from "./AlignmentViewer";
 
 export type ComparisonRecord = {
@@ -30,19 +29,8 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
   const chosen = selected.map((slug) => records.find((record) => record.slug === slug)!);
   const insulinSource = chosen.find(({ slug }) => slug === "insulin")?.claims.find(({ id }) => id === "insulin-uniprot");
   const lisproSource = chosen.find(({ slug }) => slug === "insulin-lispro")?.claims.find(({ id }) => id === "insulin-lispro-identity");
-  const singleChains = chosen.filter(({ molecular }) => molecular.chains.length === 1 && molecular.chains[0].sequence.length <= 30);
-  const similarGroups = singleChains.map(({ molecular }) => {
-    const minimum = molecular.chains[0].sequence.length;
-    return singleChains.filter((record) => {
-      const length = record.molecular.chains[0].sequence.length;
-      return length >= minimum && minimum >= length * 0.75;
-    });
-  });
-  const comparable = similarGroups.reduce((best, group) => group.length > best.length ? group : best, []);
-  const alignment = comparable.length > 1
-    ? alignSequences(comparable.map(({ molecular }) => molecular.chains[0].sequence))
-    : [];
-  const differing = [...(alignment[0] ?? "")].map((residue, index) => alignment.some((row) => row[index] !== residue));
+  const withSequence = chosen.filter(({ molecular }) => molecular.chains.length > 0);
+  const withoutSequence = chosen.filter(({ molecular }) => molecular.chains.length === 0);
 
   return (
     <>
@@ -80,21 +68,20 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
         <Link href="/#record" className="text-sm text-nitrogen underline">Browse catalog</Link>
       </div>
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
-      {chosen.length === 2 && chosen.every(({ molecular }) => molecular.chains.length > 0) && (
+      {withSequence.length >= 2 && (
         <div className="mb-6">
-          <AlignmentViewer nameA={chosen[0].name} nameB={chosen[1].name} chainsA={chosen[0].molecular.chains} chainsB={chosen[1].molecular.chains} />
+          <AlignmentViewer tracks={withSequence.map(({ name, molecular }) => ({ name, chains: molecular.chains }))} />
+          {withoutSequence.length > 0 && (
+            <p className="mt-2 font-sans text-sm text-muted">
+              Not aligned (no cited standard-residue sequence): {withoutSequence.map(({ name }) => name).join(", ")}.
+            </p>
+          )}
         </div>
       )}
       {chosen.length < 2 && <p className="mb-6 font-sans text-muted">Choose at least two compounds to compare.</p>}
-      {alignment.length > 0 && (
-        <p className="mb-4 font-sans text-sm text-muted">
-          Underlined residues differ across the aligned sequences. A dash marks an alignment gap.
-        </p>
-      )}
       <div className="comparison-grid grid gap-3" style={{ "--comparison-columns": Math.max(2, chosen.length) } as React.CSSProperties}>
         {chosen.map((record) => {
           const { slug, name, market, status, category, molecular, claims, related } = record;
-          const aligned = alignment[comparable.indexOf(record)];
           return (
             <article data-research-compound={slug} key={slug} className="comparison-card min-w-0 rounded-xl border border-rule bg-paper-raised">
               <header className="comparison-heading sticky z-10 flex flex-wrap items-center justify-between gap-x-2 rounded-t-xl border-b border-rule bg-paper-raised px-4 py-2 lg:static">
@@ -115,13 +102,7 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
                 </div>
                 <div>
                   <h3 className={heading}>Sequence</h3>
-                  {aligned ? (
-                    <p className="mt-2 break-all font-mono text-xs" role="img" aria-label={`Aligned sequence, with differences at columns ${differing.flatMap((diff, index) => diff ? [index + 1] : []).join(", ") || "none"}. ${[...aligned].map((residue) => residue === "-" ? "gap" : residue).join(", ")}`}>
-                      {[...aligned].map((residue, index) => (
-                        <span key={index} className={differing[index] ? "bg-nitrogen-wash font-bold text-nitrogen underline" : undefined}>{residue}</span>
-                      ))}
-                    </p>
-                  ) : molecular.chains.length ? (
+                  {molecular.chains.length ? (
                     molecular.chains.map(({ name, sequence }) => (
                       <p key={name} className="mt-2 break-all font-mono text-xs">{name === "Sequence" ? "" : name + " · "}{sequence}</p>
                     ))

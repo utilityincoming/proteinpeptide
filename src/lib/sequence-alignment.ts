@@ -117,3 +117,71 @@ export function summarizeAlignment(columns: AlignmentColumn[]): AlignmentSummary
   summary.identity = aligned ? Math.round((summary.match / aligned) * 1000) / 10 : 0;
   return summary;
 }
+
+/** A row's relation to the reference row at one column; "none" when both are gaps. */
+export type RowKind = Exclude<ColumnKind, "boundary"> | "none";
+
+export type MultiColumn =
+  | { kind: "boundary"; chains: string[] }
+  | {
+      kind: "aligned";
+      /** One residue or "-" per track, reference first. */
+      residues: string[];
+      /** 1-based position within each track's chain; undefined at a gap. */
+      positions: (number | undefined)[];
+      chains: string[];
+      /** Each track against the reference (track 0 is always "match" or "none"). */
+      kinds: RowKind[];
+      /** Every track has the same residue and none has a gap. */
+      conserved: boolean;
+    };
+
+export type Track = { name: string; chains: Chain[] };
+
+function rowKind(reference: string, residue: string): RowKind {
+  if (reference === "-") return residue === "-" ? "none" : "insertion";
+  if (residue === "-") return "deletion";
+  return reference === residue ? "match" : "substitution";
+}
+
+/**
+ * Star alignment of up to four tracks against the first, chain by chain in
+ * recorded order. Insertions relative to the reference share columns across
+ * tracks, so every track reads left to right with its residues intact.
+ */
+export function alignTracks(tracks: Track[]): MultiColumn[] {
+  const chainCount = Math.max(0, ...tracks.map(({ chains }) => chains.length));
+  const columns: MultiColumn[] = [];
+  for (let index = 0; index < chainCount; index++) {
+    const chains = tracks.map(({ chains }) => chains[index] ?? { name: "—", sequence: "" });
+    const names = chains.map(({ name }) => name);
+    if (index > 0) columns.push({ kind: "boundary", chains: names });
+    const rows = alignSequences(chains.map(({ sequence }) => sequence));
+    const width = Math.max(0, ...rows.map((row) => row.length));
+    const padded = rows.map((row) => row.padEnd(width, "-"));
+    const counters = tracks.map(() => 0);
+    for (let column = 0; column < width; column++) {
+      const residues = padded.map((row) => row[column]);
+      const positions = residues.map((residue, track) => residue === "-" ? undefined : ++counters[track]);
+      const kinds = residues.map((residue) => rowKind(residues[0], residue));
+      const conserved = residues.every((residue) => residue !== "-" && residue === residues[0]);
+      columns.push({ kind: "aligned", residues, positions, chains: names, kinds, conserved });
+    }
+  }
+  return columns;
+}
+
+/** Per-track counts against the reference; identity is matches over columns where either has a residue. */
+export function summarizeTracks(columns: MultiColumn[], trackCount: number): AlignmentSummary[] {
+  return Array.from({ length: trackCount }, (_, track) => {
+    const summary = { match: 0, substitution: 0, insertion: 0, deletion: 0, identity: 0 };
+    for (const column of columns) {
+      if (column.kind !== "aligned") continue;
+      const kind = column.kinds[track];
+      if (kind !== "none") summary[kind]++;
+    }
+    const total = summary.match + summary.substitution + summary.insertion + summary.deletion;
+    summary.identity = total ? Math.round((summary.match / total) * 1000) / 10 : 0;
+    return summary;
+  });
+}

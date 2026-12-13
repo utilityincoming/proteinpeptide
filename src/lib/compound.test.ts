@@ -9,7 +9,7 @@ import test from "node:test";
 import { catalogByPart, compounds, getCompound } from "./catalog";
 import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
-import { alignChains, alignSequences, classifyPair, summarizeAlignment } from "./sequence-alignment";
+import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
 import { compoundDescription } from "./compound-description";
 import { INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
@@ -458,4 +458,33 @@ test("comparison excerpts use separate named sources unless a pair has a cited a
       assert.ok(comparisonDescription(first, second).includes(b.topic));
     }
   }
+});
+
+test("multi-track alignment shares insertion columns and classifies each track against the reference", () => {
+  const tracks = [
+    { name: "ref", chains: [{ name: "A", sequence: "ACDE" }] },
+    { name: "ins", chains: [{ name: "A", sequence: "ACGDE" }] },
+    { name: "del", chains: [{ name: "A", sequence: "ADE" }] },
+    { name: "sub", chains: [{ name: "A", sequence: "AKDE" }] },
+  ];
+  const columns = alignTracks(tracks);
+  const rows = tracks.map((_, track) => columns.map((column) => column.kind === "aligned" ? column.residues[track] : "|").join(""));
+  assert.deepEqual(rows, ["AC-DE", "ACGDE", "A--DE", "AK-DE"]);
+  const [, ins, del, sub] = summarizeTracks(columns, tracks.length);
+  assert.equal(ins.insertion, 1);
+  assert.equal(del.deletion, 1);
+  assert.equal(sub.substitution, 1);
+  assert.equal(columns.filter((column) => column.kind === "aligned" && column.conserved).length, 3);
+});
+
+test("multi-track alignment keeps chain boundaries and residue positions per chain", () => {
+  const insulin = { name: "Insulin", chains: INSULIN_CHAINS };
+  const lispro = { name: "Lispro", chains: LISPRO_CHAINS };
+  const columns = alignTracks([insulin, lispro, insulin]);
+  assert.equal(columns.filter(({ kind }) => kind === "boundary").length, 1);
+  const differing = columns.filter((column) => column.kind === "aligned" && !column.conserved);
+  assert.deepEqual(differing.map((column) => column.kind === "aligned" && column.positions[1]), [28, 29]);
+  const [, lisproSummary, self] = summarizeTracks(columns, 3);
+  assert.equal(lisproSummary.substitution, 2);
+  assert.equal(self.identity, 100);
 });
