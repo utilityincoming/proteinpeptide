@@ -409,7 +409,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "hexarelin": {
     overview:
-      "Hexarelin (examorelin) · Research-use-only growth hormone family entry. Reference identity only.",
+      "Hexarelin · Modified tryptophan, rat receptor expression and overnight hormone measurements.",
     claim: {
       id: "hexarelin-pubchem",
       tier: "reference",
@@ -471,7 +471,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "kisspeptin-10": {
     overview:
-      "Kisspeptin-10 · Research-use-only reproductive-axis entry. Reference identity only.",
+      "Kisspeptin-10 · Amidated sequence, cell studies and luteinizing hormone responses in men.",
     claim: {
       id: "kisspeptin-10-pubchem",
       tier: "reference",
@@ -519,7 +519,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "thymosin-alpha-1": {
     overview:
-      "Thymosin alpha-1 (thymalfasin) · Research-use-only catalog entry. Reference identity only. Foreign regulatory and U.S. Clinical citations are absent.",
+      "Thymosin alpha-1 · Acetylated sequence, dendritic cell markers and the TESTS sepsis trial.",
     claim: {
       id: "thymosin-alpha-1-pubchem",
       tier: "reference",
@@ -531,7 +531,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "ll-37": {
     overview:
-      "LL-37 · Research-use-only peptide. Reference identity and sequence.",
+      "LL-37 · Skin cultures and randomized venous leg ulcer evidence.",
     claim: {
       id: "ll-37-pubchem",
       tier: "reference",
@@ -543,7 +543,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "selank": {
     overview:
-      "Selank · Research-use-only peptide. Reference identity and sequence.",
+      "Selank · Rat gene expression, anxiety symptom scales and functional MRI in healthy participants.",
     claim: {
       id: "selank-pubchem",
       tier: "reference",
@@ -555,7 +555,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "semax": {
     overview:
-      "Semax · Research-use-only peptide. Reference identity and sequence.",
+      "Semax · Rat hippocampal BDNF and functional MRI in healthy participants.",
     claim: {
       id: "semax-pubchem",
       tier: "reference",
@@ -567,7 +567,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "epitalon": {
     overview:
-      "Epitalon · Research-use-only four-residue peptide. Reference sequence. No aging study is cited.",
+      "Epitalon · Telomeres in cell culture, fruit fly lifespan and a human retinal study.",
     claim: {
       id: "epitalon-pubchem",
       tier: "reference",
@@ -591,7 +591,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "mots-c": {
     overview:
-      "MOTS-c · Research-use-only peptide. Reference identity and sequence. No preclinical study is cited.",
+      "MOTS-c · Mouse insulin sensitivity and endogenous peptide levels after human exercise.",
     claim: {
       id: "mots-c-pubchem",
       tier: "reference",
@@ -1279,6 +1279,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "hexarelin",
+    aliases: ["Examorelin"],
     name: "Hexarelin",
     kind: "peptide",
     molecularClass: "growth_hormone_family",
@@ -1320,6 +1321,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "kisspeptin-10",
+    aliases: ["KP-10", "Kisspeptin 10"],
     name: "Kisspeptin-10",
     kind: "peptide",
     molecularClass: "reproductive",
@@ -1364,6 +1366,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "ll-37",
+    aliases: ["LL37", "Cathelicidin LL-37"],
     name: "LL-37",
     kind: "peptide",
     molecularClass: "named",
@@ -1388,6 +1391,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "epitalon",
+    aliases: ["Epithalon", "AEDG"],
     name: "Epitalon",
     kind: "peptide",
     molecularClass: "named",
@@ -1405,6 +1409,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "mots-c",
+    aliases: ["MOTS C", "MOTSc"],
     name: "MOTS-c",
     kind: "peptide",
     molecularClass: "named",

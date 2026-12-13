@@ -5,6 +5,36 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "selank-vs-semax": {
+    question: "Which residues do Selank and Semax share?",
+    answer: "Both seven-residue chains end in Pro–Gly–Pro. The first four residues are Thr–Lys–Pro–Arg in Selank and Met–Glu–His–Phe in Semax.",
+    citations: ["selank-pubchem", "semax-pubchem"],
+  },
+  "ghrp-6-vs-hexarelin": {
+    question: "What changes at position 2?",
+    answer: "GHRP-6 contains D-tryptophan at position 2. Hexarelin has a methyl group on that residue. Both six-residue sequences end in lysinamide.",
+    citations: ["ghrp-6-sequence", "hexarelin-pubchem"],
+  },
+  "epitalon-vs-mots-c": {
+    question: "What did the human studies measure?",
+    answer: "The Epitalon report concerned retinal disease. The MOTS-c study measured the body’s own peptide after exercise. Neither study tested whether the peptide extends human lifespan.",
+    citations: ["pmid-12195242", "pmid-33473109"],
+  },
+  "ll-37-vs-thymosin-alpha-1": {
+    question: "Which clinical endpoints did the trials assess?",
+    answer: "The LL-37 trial evaluated venous leg ulcer healing. The thymosin alpha-1 trial measured 28-day mortality in adults with sepsis. These endpoints cannot support a direct comparison of efficacy.",
+    citations: ["pmid-34687253", "pmid-39814420"],
+  },
+  "mazdutide-vs-survodutide": {
+    question: "Where do the two modified chains differ?",
+    answer: "Mazdutide has 34 backbone residues and a lipid linker at Lys20. Survodutide has 29 backbone residues and a linker at Lys24. Their second residues also differ, with Aib in mazdutide and Ac4c in survodutide.",
+    citations: ["mazdutide-identity", "survodutide-identity"],
+  },
+  "cagrilintide-vs-semaglutide": {
+    question: "What can the separate trials tell us?",
+    answer: "The cagrilintide trial estimated weight change under an assumption of adherence. STEP 1 reported a treatment-policy estimate for semaglutide. The two estimates cannot establish how the combination performs.",
+    citations: ["pmid-34798060", "semaglutide-step1"],
+  },
   "insulin-vs-insulin-lispro": {
     question: "Which residues change in insulin lispro?",
     answer: "Positions B28 and B29 switch from Pro–Lys in human insulin to Lys–Pro in lispro. Both mature molecules contain 51 residues.",

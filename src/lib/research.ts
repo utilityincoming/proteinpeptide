@@ -37,7 +37,73 @@ const surpass = paper("clinical", 34170647, "Frías et al., NEJM, SURPASS-2", "2
   "In the open-label SURPASS-2 trial in adults with type 2 diabetes, mean HbA1c declined more in each tirzepatide arm than in the semaglutide arm at 40 weeks.",
   "The comparison covers the regimens and glycemic endpoint studied in SURPASS-2. It cannot rank the compounds for other populations or outcomes.");
 
+const connectivityStudy = paper("clinical", 32342318, "Panikratova et al., Doklady Biological Sciences", "2020-04-27",
+  "A resting-state MRI study of 52 healthy participants reported differences in connectivity between the right amygdala and right temporal cortex across Selank, Semax and placebo conditions.");
+
 const studies: Record<string, Claim[]> = {
+  "mots-c": [
+    paper("preclinical", 25738459, "Lee et al., Cell Metabolism", "2015-03",
+      "In mice fed a high-fat diet, Lee and colleagues reported that MOTS-c prevented the development of insulin resistance."),
+    paper("clinical", 33473109, "Reynolds et al., Nature Communications", "2021-01-20",
+      "In the human exercise study, levels of naturally produced MOTS-c rose in skeletal muscle and circulation after exercise.",
+      "The human study measured a response to exercise. It cannot establish what administering MOTS-c would do to exercise performance or lifespan."),
+  ],
+  "thymosin-alpha-1": [
+    structure("thymosin-alpha-1-sequence", 16130571,
+      "Ac-Ser-Asp-Ala-Ala-Val-Asp-Thr-Ser-Ser-Glu-Ile-Thr-Thr-Lys-Asp-Leu-Lys-Glu-Lys-Lys-Glu-Val-Val-Glu-Glu-Ala-Glu-Asn-OH",
+      "The 28-residue thymosin alpha-1 chain has an acetyl group on its N-terminal serine."),
+    paper("preclinical", 38149577, "Espinar-Buitrago et al., International Immunopharmacology", "2023-10-31",
+      "In a dendritic cell experiment, thymosin alpha-1 reduced expression of the immune checkpoint protein PD-L1, particularly in plasmacytoid dendritic cells."),
+    paper("clinical", 39814420, "Wu et al., BMJ, TESTS", "2025-01-15",
+      "In the TESTS phase 3 sepsis trial, 28-day mortality was 23.4% with thymosin alpha-1 and 24.1% with placebo among 1,089 adults in the analysis (hazard ratio 0.99, 95% CI 0.77–1.27).",
+      "The trial did not detect a survival benefit. Changes in immune markers in isolated cells cannot predict survival in sepsis."),
+  ],
+  "ll-37": [
+    paper("preclinical", 12603850, "Heilborn et al., Journal of Investigative Dermatology", "2003-03",
+      "Antibodies against LL-37 inhibited the formation of new surface epithelium in a human skin culture model."),
+    paper("clinical", 34687253, "Mahlapuu et al., Wound Repair and Regeneration", "2021-10-23",
+      "Across the full randomized trial population, investigators found no significant difference in venous leg ulcer healing between LL-37 and placebo.",
+      "A subgroup finding in larger ulcers requires confirmation in a trial designed to test that question."),
+  ],
+  selank: [
+    paper("preclinical", 26924987, "Volkova et al., Frontiers in Pharmacology", "2016-02-18",
+      "In rat frontal cortex, changes in gene expression one hour after Selank exposure correlated with those after GABA exposure."),
+    paper("clinical", 18454096, "Zozulia et al., Zhurnal Nevrologii i Psikhiatrii imeni S.S. Korsakova", "2008",
+      "A study of 62 patients with generalized anxiety disorder or neurasthenia reported similar changes in anxiety symptoms in the Selank and medazepam groups.",
+      "The abstract describes an active comparator. Similar reported changes establish neither equivalence nor the size of any effect relative to placebo."),
+    connectivityStudy,
+  ],
+  semax: [
+    paper("preclinical", 16996037, "Dolotov et al., Brain Research", "2006-09-22",
+      "In rat hippocampus, investigators measured an increase in brain-derived neurotrophic factor (BDNF) protein after Semax exposure."),
+    { ...connectivityStudy,
+      limitation: "The scans measured short-term changes in brain activity. They cannot establish an improvement in memory or everyday function." },
+  ],
+  epitalon: [
+    paper("preclinical", 12937682, "Khavinson et al., Bulletin of Experimental Biology and Medicine", "2003-06",
+      "The researchers observed telomere elongation in cultured human fetal fibroblasts exposed to Epithalon."),
+    paper("preclinical", 11087911, "Khavinson et al., Mechanisms of Ageing and Development", "2000-12",
+      "In a fruit fly experiment, the researchers reported an 11–16% increase in adult lifespan with Epitalon."),
+    paper("clinical", 12195242, "Khavinson et al., Neuro Endocrinology Letters", "2002-08",
+      "A report on the tetrapeptide Ala–Glu–Asp–Gly described clinical improvement in patients with degenerative retinal lesions.",
+      "The abstract gives no patient count, comparator or definition of improvement. The human report did not measure lifespan. The telomere finding comes from cell culture."),
+  ],
+  "kisspeptin-10": [
+    structure("kisspeptin-10-sequence", 25240297, "H-Tyr-Asn-Trp-Asn-Ser-Phe-Gly-Leu-Arg-Phe-NH2",
+      "The ten-residue sequence in PubChem ends in phenylalaninamide."),
+    paper("preclinical", 42159865, "Radwańska et al., Pharmacological Reports", "2026-05-20",
+      "Kisspeptin-10 increased secretion of decorin in cultured human cardiac fibroblasts."),
+    paper("clinical", 21632807, "George et al., JCEM", "2011-06-01",
+      "In men, investigators observed a rapid rise in serum luteinizing hormone after exposure to kisspeptin-10.",
+      "A short-term hormone measurement cannot establish a change in fertility or pregnancy outcomes."),
+  ],
+  hexarelin: [
+    paper("preclinical", 15361691, "Bresciani et al., Neuroendocrinology", "2004-09-10",
+      "In the rat study, hexarelin increased pituitary GHS-R1a messenger RNA in normal infant rats. The investigators saw no increase in normal young adult rats."),
+    paper("clinical", 15177700, "Frieboes et al., Psychoneuroendocrinology", "2004-08",
+      "In a placebo comparison involving seven healthy young volunteers, growth hormone concentrations rose overnight after hexarelin exposure.",
+      "The study measured overnight hormone secretion. It cannot establish long-term changes in body composition."),
+  ],
   "bpc-157": [
     paper("preclinical", 21030672, "Chang et al., Journal of Applied Physiology", "2010-10-28",
       "BPC-157 increased migration of cultured fibroblasts from rat Achilles tendon."),
@@ -193,6 +259,66 @@ const studies: Record<string, Claim[]> = {
 };
 
 export const additions: CatalogEntry[] = [
+  {
+    slug: "cagrilintide", name: "Cagrilintide", aliases: [],
+    kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
+    overview: "Cagrilintide · Amylin receptor experiments and a single-agent phase 2 trial.",
+    claims: [
+      {
+        id: "cagrilintide-identity", tier: "reference", date: "2026-08-10", checkedOn: catalogReview,
+        source: "NCATS GSRS, cagrilintide, UNII AO43BIF1U8. Record last edited.",
+        url: "https://gsrs.ncats.nih.gov/api/v1/substances/524748b5-2a42-4b81-822e-35062e471925?view=full",
+        scope: "Protein subunit 1 numbering excludes the N-terminal lipid and glutamyl linker.",
+        sequence: "Lys-Cys-Asn-Thr-Ala-Thr-Cys-Ala-Thr-Gln-Arg-Leu-Ala-Glu-Phe-Leu-Arg-His-Ser-Ser-Asn-Asn-Phe-Gly-Pro-Ile-Leu-Pro-Pro-Thr-Asn-Val-Gly-Ser-Asn-Thr-Pro-NH2",
+        text: "GSRS records a disulfide bridge between Cys2 and Cys7 of the 37-residue peptide chain.",
+      },
+      paper("preclinical", 40609154, "Carvas et al., EBioMedicine", "2025-07-03",
+        "In mice, the researchers linked cagrilintide-associated weight changes to amylin receptors 1 and 3."),
+      paper("clinical", 34798060, "Lau et al., The Lancet", "2021-11-16",
+        "In a phase 2 trial in adults without diabetes, the analysis assuming treatment adherence estimated mean weight reductions of 6.0–10.8% across cagrilintide groups and 3.0% with placebo.",
+        "These estimates concern cagrilintide alone. They cannot establish the effect of combining it with semaglutide."),
+    ],
+  },
+  {
+    slug: "survodutide", name: "Survodutide", aliases: ["BI 456906", "BI456906"],
+    kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
+    overview: "Survodutide · Modified peptide structure, mouse studies and a 46-week phase 2 trial.",
+    claims: [
+      {
+        id: "survodutide-identity", tier: "reference", date: "2026-08-11", checkedOn: catalogReview,
+        source: "NCATS GSRS, survodutide, UNII 2ALA66NS64. Record last edited.",
+        url: "https://gsrs.ncats.nih.gov/api/v1/substances/16a3738b-e63b-ea92-8d33-77fab5605eda?view=full",
+        scope: "Ac4c denotes 1-aminocyclobutane-1-carboxylic acid. The backbone count excludes the linker.",
+        sequence: "His-Ac4c-Gln-Gly-Thr-Phe-Thr-Ser-Asp-Tyr-Ser-Lys-Tyr-Leu-Asp-Glu-Arg-Ala-Ala-Lys-Asp-Phe-Ile-Lys-Trp-Leu-Glu-Ser-Ala-NH2",
+        text: "The systematic name places the lipid linker on Lys24 of the amidated 29-residue chain.",
+      },
+      paper("preclinical", 38560764, "Thomas et al., Diabetes, Obesity and Metabolism", "2024-04-01",
+        "Survodutide lowered glycated hemoglobin in the diabetic mouse model studied."),
+      paper("clinical", 38330987, "Le Roux et al., The Lancet Diabetes & Endocrinology", "2024-02-05",
+        "In the phase 2 analysis by planned treatment, mean weight changes at 46 weeks ranged from −6.2% to −14.9% across survodutide groups and were −2.8% with placebo.",
+        "Only 233 of 386 treated participants completed the treatment period. The planned-treatment estimates differ in scope from a summary of completers alone."),
+    ],
+  },
+  {
+    slug: "mazdutide", name: "Mazdutide", aliases: ["IBI362", "LY3305677"],
+    kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
+    overview: "Mazdutide · Modified peptide structure, mouse data and a phase 2 study in China.",
+    claims: [
+      {
+        id: "mazdutide-identity", tier: "reference", date: "2026-08-11", checkedOn: catalogReview,
+        source: "NCATS GSRS, mazdutide, UNII MB76Z4IBZ5. Record last edited.",
+        url: "https://gsrs.ncats.nih.gov/api/v1/substances/f7c54d54-5dd2-4052-90a6-61e7c9842bab?view=full",
+        scope: "The systematic name specifies 2-methylalanine (Aib) at position 2.",
+        sequence: "His-Aib-Gln-Gly-Thr-Phe-Thr-Ser-Asp-Tyr-Ser-Lys-Tyr-Leu-Asp-Glu-Lys-Lys-Ala-Lys-Glu-Phe-Val-Glu-Trp-Leu-Leu-Glu-Gly-Gly-Pro-Ser-Ser-Gly-NH2",
+        text: "The systematic name places the lipid linker on Lys20 of the amidated 34-residue chain.",
+      },
+      paper("preclinical", 40479843, "Dong et al., EBioMedicine", "2025-06-06",
+        "In male diabetic mice, the mazdutide group performed better on the study’s behavioral tests of cognition than the dulaglutide group."),
+      paper("clinical", 38092790, "Ji et al., Nature Communications", "2023-12-14",
+        "In a randomized phase 2 study of 248 adults in China, mean weight changes at week 24 ranged from −6.7% to −11.3% across mazdutide groups, compared with +1.0% with placebo.",
+        "This trial compared weight change against placebo. It cannot establish a cognitive effect in humans or a ranking against other peptides."),
+    ],
+  },
   {
     slug: "retatrutide", name: "Retatrutide", aliases: ["LY3437943", "LY-3437943"],
     kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",

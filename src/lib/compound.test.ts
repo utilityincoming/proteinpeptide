@@ -189,7 +189,7 @@ test("research-use-only peptides are reference monographs with a registry identi
   const mots = getCompound("mots-c");
   assert.ok(mots);
   assert.equal(isStub(mots), false);
-  assert.deepEqual(tiersPresent(mots), ["reference"]);
+  assert.deepEqual(tiersPresent(mots), ["reference", "clinical", "preclinical"]);
   const identity = mots.claims.find((claim) => claim.id === "mots-c-pubchem");
   assert.ok(identity);
   assert.equal(identity.placeholder, undefined);
@@ -398,4 +398,29 @@ test("each featured answer cites both canonical records", () => {
       assert.ok(record.claims.some(c => c.id === citations[i] && !c.placeholder), key);
     });
   }
+});
+
+test("second cluster separates human outcomes from laboratory observations", () => {
+  const lengths = {
+    "mots-c": 16, "thymosin-alpha-1": 28, "ll-37": 37, epitalon: 4,
+    selank: 7, semax: 7, "kisspeptin-10": 10, hexarelin: 6,
+    cagrilintide: 37, survodutide: 29, mazdutide: 34,
+  };
+  for (const [slug, count] of Object.entries(lengths)) {
+    const c = getCompound(slug)!;
+    assert.deepEqual(tiersPresent(c), ["reference", "clinical", "preclinical"], slug);
+    assert.equal(molecularData(c).count, count, slug);
+    assert.ok(c.claims.some(a => a.tier === "clinical" && a.limitation), slug);
+    assert.doesNotMatch(c.overview + compoundOpening(c), /identity only|absent|no .*study is cited/i);
+    for (const claim of c.claims.filter(a => a.tier !== "reference")) {
+      assert.ok(claim.checkedOn && claim.url?.startsWith("https://pubmed.ncbi.nlm.nih.gov/"), slug);
+    }
+  }
+  const epitalon = getCompound("epitalon")!;
+  assert.equal(epitalon.claims.find(a => a.text.includes("fibroblast"))?.tier, "preclinical");
+  assert.match(getCompound("mots-c")!.claims.find(a => a.tier === "clinical")!.text, /naturally produced/);
+  assert.equal(molecularData(getCompound("survodutide")!).tokens?.[1], "Ac4c");
+  assert.equal(molecularData(getCompound("mazdutide")!).tokens?.[1], "Aib");
+  const chain = molecularData(getCompound("cagrilintide")!).tokens!;
+  assert.deepEqual([chain[1], chain[6]], ["C", "C"]);
 });

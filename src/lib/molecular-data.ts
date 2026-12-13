@@ -59,9 +59,9 @@ function parseNotation(notation?: string) {
   if (!notation) return;
   const backbone = notation.replace(/^(?:H|Ac)-/, "").replace(/-(?:OH|NH2)$/, "");
   const linear = backbone.replace(/Cyclo\[([^\[\]]+)\]/, "$1");
-  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|D-Ala|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
+  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|D-Ala|Ac4c|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
   if (!parts || parts.join("-") !== linear) return;
-  const modified = ["Aib", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe"];
+  const modified = ["Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe"];
   if (!parts.every(part => Object.hasOwn(aminoAcids, part) || modified.includes(part))) return;
   return parts.map(part => aminoAcids[part] ?? part);
 }

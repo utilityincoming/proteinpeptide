@@ -2,7 +2,27 @@
 
 The live catalog search index and sitemap were compared with the source tree before editing. All 71 slugs, their tier sets and the available residue counts agreed. The deployed site and source use Next.js 16, React and TypeScript. The requested priority list guided the review. No traffic or Search Console export was available to rank pages by observed visits.
 
-## Coverage
+## Second cluster
+
+The second review raised catalog coverage from 73 to 76 entries and from 131 to 160 cited claims. Each entry below has REF, CLIN and PRE sources. The eight existing records had one REF claim apiece before this review.
+
+| Record | Claims after | Backbone residues | Human evidence in scope |
+| --- | ---: | ---: | --- |
+| MOTS-c | 3 | 16 | Endogenous levels after exercise |
+| Thymosin alpha-1 | 4 | 28 | Sepsis mortality |
+| LL-37 | 3 | 37 | Venous leg ulcer healing |
+| Epitalon | 4 | 4 | Retinal disease report |
+| Selank | 4 | 7 | Symptom scales and functional MRI |
+| Semax | 3 | 7 | Functional MRI |
+| Kisspeptin-10 | 4 | 10 | Luteinizing hormone response |
+| Hexarelin | 3 | 6 | Overnight hormone concentrations |
+| Cagrilintide (new) | 3 | 37 | Phase 2 weight endpoint |
+| Survodutide (new) | 3 | 29 | Phase 2 weight endpoint |
+| Mazdutide (new) | 3 | 34 | Phase 2 weight endpoint |
+
+The research filing reflects this catalog’s U.S. scope. The three additions have NCATS GSRS structural references. The existing class rules yield 409 comparisons, including 19 with dedicated cited answers. The sitemap contains 503 canonical URLs.
+
+## First cluster coverage
 
 The baseline excludes the hidden semaglutide placeholder. A citation count here means a claim with a named source, so a paper supporting two different records counts once on each. Counts measure coverage and do not grade study quality.
 

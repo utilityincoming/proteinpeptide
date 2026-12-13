@@ -10,7 +10,7 @@ import { evidenceSummary } from "./evidence-copy";
 const filing: Record<MarketLabel, string> = {
   approved: "The catalog lists it under U.S. approval.",
   discontinued: "The catalog files it under discontinued products.",
-  research_use_only: "The catalog lists it as research use only.",
+  research_use_only: "This U.S.-focused catalog files it under research use only. This label does not describe regulatory status in other countries.",
   reference: "The catalog lists it as a reference entry.",
 };
 
@@ -63,10 +63,7 @@ const boundaries: Record<string, string> = {
   dulaglutide: "Clinical evidence is limited to the Trulicity indication, with separate Reference identity evidence",
   leuprolide: "Clinical evidence is limited to the Lupron Depot 3.75 mg label. A separate identity citation and citations for other products are absent",
   oxytocin: "Clinical evidence is limited to the Pitocin obstetric indication, with separate Reference identity evidence",
-  "thymosin-alpha-1": "Reference evidence is limited to registry identity. Foreign regulatory and U.S. Clinical citations are absent",
-  epitalon: "Reference evidence covers the registry sequence. An aging study is absent from the cited record",
   dsip: "Reference evidence is limited to registry identity and sequence. An animal study is absent from the cited record",
-  "mots-c": "Reference evidence is limited to registry identity and sequence. A preclinical study is absent from the cited record",
 };
 
 export function compoundOpening(compound: Compound): string {
