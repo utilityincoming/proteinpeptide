@@ -6,6 +6,108 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "bdnf-vs-follistatin": {
+    edited: "2026-12-14",
+    question: "What does each record tell us about the next step after binding?",
+    answer: "The BDNF entry follows signaling through NTRK2 to a role in the survival of selected developing neurons. The follistatin entry identifies activin as its binding partner. It leaves open how a particular group of neurons would respond.",
+    citations: ["bdnf-uniprot", "fst-uniprot"],
+  },
+  "bdnf-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "Did the palifermin trial track the survival of neurons?",
+    answer: "Survival in the BDNF entry refers to individual neurons during development. The palifermin investigators counted patients who developed severe oral mucositis during intensive therapy for blood cancers. Those patient counts give no estimate of how many neurons survived.",
+    citations: ["bdnf-uniprot", "pmid-15602019"],
+  },
+  "fgf1-vs-follistatin": {
+    edited: "2026-12-14",
+    question: "What did researchers learn about follistatin during exercise?",
+    answer: "Researchers traced circulating follistatin to the liver both at rest and during exercise. That finding establishes a source even at rest. FGF1 participates in blood vessel formation, but the follistatin measurements cannot tell us whether exercise led to new vessels.",
+    citations: ["fgf1-uniprot", "pmid-26652766"],
+  },
+  "fgf1-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "Can the palifermin trial explain how quickly oral tissue repaired itself?",
+    answer: "The trial reports the proportion of patients who developed grade 3 or 4 oral mucositis. It gives no time to recovery in that figure. FGF1 participates in cell migration and division, and neither role supplies the missing recovery times.",
+    citations: ["fgf1-uniprot", "pmid-15602019"],
+  },
+  "fgf2-vs-follistatin": {
+    edited: "2026-12-14",
+    question: "Do the binding partners listed for FGF2 and follistatin play the same role?",
+    answer: "FGFR1 through FGFR4 are receptors that bind FGF2. The follistatin entry describes a secreted protein that binds activin. Calling activin a follistatin receptor would go beyond what that binding description establishes.",
+    citations: ["fgf2-uniprot", "fst-uniprot"],
+  },
+  "fgf2-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "Does the difference between trial groups measure cell division?",
+    answer: "Severe oral mucositis occurred in 63% of the palifermin group and 98% of the placebo group. The 35 percentage point difference concerns patients who developed a complication. Cell division, one of the processes involving FGF2, would require a count of dividing cells.",
+    citations: ["fgf2-uniprot", "pmid-15602019"],
+  },
+  "follistatin-vs-ngf": {
+    edited: "2026-12-14",
+    question: "Which entry identifies receptors on the receiving side of a signal?",
+    answer: "The NGF entry names NTRK1 and NGFR and describes support for sensory and sympathetic neurons. The human follistatin study traced the circulating protein back to the liver. Knowing which organ releases a protein leaves its receiving cells and receptors open.",
+    citations: ["pmid-26652766", "ngf-uniprot"],
+  },
+  "follistatin-vs-nt-3": {
+    edited: "2026-12-14",
+    question: "Can an exercise study tell us whether neurons involved in position sense survived?",
+    answer: "The follistatin investigators used exercise and rest as conditions for studying liver secretion. They traced a circulating protein. The possible role of neurotrophin-3 in the survival of neurons that sense body position would require evidence about those neurons themselves.",
+    citations: ["pmid-26652766", "nt-3-uniprot"],
+  },
+  "follistatin-vs-nt-4": {
+    edited: "2026-12-14",
+    question: "How precisely can we identify the source of each protein signal?",
+    answer: "For circulating follistatin, a human study identified one organ, the liver, as a source at rest and during exercise. For neurotrophin-4, UniProt describes the source by its relationship to peripheral neurons. The tissues those neurons reach send back a survival signal.",
+    citations: ["pmid-26652766", "nt-4-uniprot"],
+  },
+  "follistatin-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "Why does only one study have a placebo group for a protein treatment?",
+    answer: "The palifermin trial compared treatment with placebo and tracked severe oral mucositis during intensive cancer therapy. The follistatin investigators studied protein that participants produced themselves. Rest gave them a setting to study secretion outside exercise, with no follistatin treatment to compare against placebo.",
+    citations: ["pmid-26652766", "pmid-15602019"],
+  },
+  "follistatin-vs-plgf": {
+    edited: "2026-12-14",
+    question: "Does finding a protein in circulation identify its effect on blood vessels?",
+    answer: "The follistatin study identified the liver as a source of protein in the blood. Evidence about the cells lining vessels comes from a different record. PlGF promotes endothelial cell movement and proliferation. The source of circulating follistatin alone cannot establish either response.",
+    citations: ["pmid-26652766", "plgf-uniprot"],
+  },
+  "follistatin-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Why does the form of VEGF-B matter when comparing binding partners?",
+    answer: "The follistatin entry names activin as a binding partner. For VEGF-B, the description of neuropilin-1 binding depends on how VEGF-B186 undergoes processing. UniProt describes VEGF-B167 separately, so a reader needs the form as well as the partner to interpret that result.",
+    citations: ["fst-uniprot", "vegf-b-uniprot"],
+  },
+  "ngf-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "Does a lower incidence of severe oral mucositis show that sensory nerves recovered?",
+    answer: "NGF supports the development and maintenance of sensory neurons. The palifermin investigators counted cases of grade 3 or 4 oral mucositis during intensive cancer therapy. A patient could fall below that threshold without the study result telling us anything about sensory nerve function.",
+    citations: ["ngf-uniprot", "pmid-15602019"],
+  },
+  "nt-3-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "What does the word severe refer to in the palifermin result?",
+    answer: "The threshold was WHO grade 3 or 4 oral mucositis. It describes a complication of intensive cancer treatment. The neurotrophin-3 entry concerns possible survival support for sensory neurons involved in sensing internal organs and body position. The mucositis grade cannot measure loss of those neurons.",
+    citations: ["nt-3-uniprot", "pmid-15602019"],
+  },
+  "nt-4-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "Does the palifermin result identify a signal from oral tissue to peripheral neurons?",
+    answer: "Neurotrophin-4 supports peripheral neurons through signals from their target tissues. Identifying oral tissue as a source would require evidence about the signal itself. The palifermin trial identified the mouth as the site of a complication and counted severe cases.",
+    citations: ["nt-4-uniprot", "pmid-15602019"],
+  },
+  "palifermin-vs-plgf": {
+    edited: "2026-12-14",
+    question: "Can the 63% figure tell us how endothelial cells responded?",
+    answer: "The denominator was the palifermin group receiving intensive therapy for blood cancers. Of those patients, 63% developed severe oral mucositis. The PlGF entry describes migration and proliferation of endothelial cells. Neither cellular response has a percentage in that trial result.",
+    citations: ["pmid-15602019", "plgf-uniprot"],
+  },
+  "palifermin-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Which comparison supports the reported reduction in severe oral mucositis?",
+    answer: "The trial compared palifermin with placebo during intensive therapy for blood cancers. The 98% incidence belongs to the placebo group. The VEGF-B entry describes endothelial cell growth and provides no clinical comparison with palifermin in that setting.",
+    citations: ["pmid-15602019", "vegf-b-uniprot"],
+  },
   "bdnf-vs-becaplermin": {
     edited: "2026-12-14",
     question: "Does closure of a neuropathic ulcer show that neurons survived?",
