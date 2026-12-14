@@ -39,10 +39,10 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/sources": "2026-12-13", // f702ab7
   "/classes/transferrins": "2026-12-13",
   "/classes/albumin-family": "2026-12-13",
-  "/classes/globins": "2026-12-13",
-  "/classes/antioxidant-enzymes": "2026-12-13",
+  "/classes/globins": "2026-12-14",
+  "/classes/antioxidant-enzymes": "2026-12-14",
   "/classes/cardiac-troponins": "2026-12-13",
-  "/classes/ferritins": "2026-12-13",
+  "/classes/ferritins": "2026-12-14",
   "/classes": "2026-12-13",
 
   // Class pages and the first nine guides, f13173d through 0b8befe.

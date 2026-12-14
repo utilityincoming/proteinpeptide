@@ -78,3 +78,9 @@ Starting from merge db82b0a, twelve metabolic comparisons gained dedicated answe
 The answers distinguish glucose uptake in cells, glucose tolerance in mice and glucose recovery in adults with type 1 diabetes. They also explain how precursor coordinates and separate chains affect residue counts.
 
 The audit counts 168 dedicated answers and 624 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 218 of 276 metabolic comparison pages.
+
+## Batch 9, December 14, 2026
+
+Starting from merge 3476457, twelve comparisons gained dedicated answers. All 15 pairs across ferritins, globins and antioxidant enzymes now have dedicated answers. Four additional comparisons cover lipid transport alongside metabolic signaling.
+
+Nine of the twelve pages previously reused every evidence paragraph. The other three already had at least one unique excerpt but lacked an answer connecting the two records. The audit counts 180 dedicated answers and 615 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
