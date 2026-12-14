@@ -1,10 +1,71 @@
 // The two citations follow the canonical slug order. Reuse claim IDs so a
 // comparison cannot silently drift away from the underlying monographs.
 export const featuredPairs: Record<string, {
+  edited?: string;
   question: string;
   answer: string;
   citations: [string, string];
 }> = {
+  "dulaglutide-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Did REWIND and LEADER count the same cardiovascular events?",
+    answer: "Both trials combined cardiovascular death, nonfatal heart attack and nonfatal stroke. REWIND followed participants for a median of 5.4 years and LEADER for 3.8 years. Each trial compared its own treatment group with placebo, so the event percentages cannot rank the two medicines.",
+    citations: ["pmid-31189511", "pmid-27295427"],
+  },
+  "dulaglutide-vs-exenatide": {
+    edited: "2026-12-14",
+    question: "Why are the event percentages in REWIND and EXSCEL hard to compare?",
+    answer: "REWIND reported cardiovascular events in 12.0% of the dulaglutide group and 13.4% of its placebo group. EXSCEL reported 11.4% with extended-release exenatide and 12.2% with its own placebo. Comparing 12.0% with 11.4% would leave out the different event rates in the two control groups.",
+    citations: ["pmid-31189511", "pmid-28910237"],
+  },
+  "dulaglutide-vs-lixisenatide": {
+    edited: "2026-12-14",
+    question: "How did cardiovascular history affect who entered each trial?",
+    answer: "ELIXA enrolled people with type 2 diabetes after a recent acute coronary event. REWIND enrolled adults aged 50 or older with type 2 diabetes who had a prior cardiovascular event or cardiovascular risk factors. The REWIND criteria allowed people to enter on the basis of risk factors alone.",
+    citations: ["pmid-31189511", "pmid-26630143"],
+  },
+  "exenatide-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "What do EXSCEL and LEADER establish about cardiovascular risk?",
+    answer: "EXSCEL recorded fewer primary events with extended-release exenatide than with placebo, but the difference fell short of statistical significance for superiority. In LEADER, the hazard ratio for liraglutide versus placebo was 0.87, with a 95% confidence interval of 0.78 to 0.97. Neither trial tested the two drugs against each other.",
+    citations: ["pmid-28910237", "pmid-27295427"],
+  },
+  "liraglutide-vs-lixisenatide": {
+    edited: "2026-12-14",
+    question: "Which patients do the LEADER and ELIXA hazard ratios describe?",
+    answer: "LEADER reported a hazard ratio of 0.87 for liraglutide versus placebo in people with type 2 diabetes at high cardiovascular risk. ELIXA reported 1.02 for lixisenatide versus placebo after a recent acute coronary event. The estimates use different patient groups and separate placebo arms.",
+    citations: ["pmid-27295427", "pmid-26630143"],
+  },
+  "cagrilintide-vs-mazdutide": {
+    edited: "2026-12-14",
+    question: "Did the placebo groups lose weight in both trials?",
+    answer: "The cagrilintide analysis assumed treatment adherence and estimated a mean weight reduction of 3.0% with placebo. In the mazdutide study in China, mean weight rose by 1.0% with placebo at week 24. Even the direction of change in the control groups differed.",
+    citations: ["pmid-34798060", "pmid-38092790"],
+  },
+  "cagrilintide-vs-retatrutide": {
+    edited: "2026-12-14",
+    question: "What does each range of weight changes represent?",
+    answer: "The cagrilintide study estimated mean reductions of 6.0% to 10.8% across groups assuming treatment adherence. The retatrutide study reported mean reductions of 7.2% to 17.5% across groups at week 24. These ranges describe group averages. They cannot predict the range of responses among individual participants.",
+    citations: ["pmid-34798060", "pmid-37366315"],
+  },
+  "cagrilintide-vs-survodutide": {
+    edited: "2026-12-14",
+    question: "How did the studies account for treatment completion?",
+    answer: "The cagrilintide estimates assume participants adhered to treatment. The survodutide estimates group participants by planned treatment at 46 weeks. Only 233 of 386 treated participants completed that period, so reading those estimates as averages for completers would change their meaning.",
+    citations: ["pmid-34798060", "pmid-38330987"],
+  },
+  "mazdutide-vs-retatrutide": {
+    edited: "2026-12-14",
+    question: "Does a shared week 24 endpoint make the trials directly comparable?",
+    answer: "Both trials reported weight change at week 24. The mazdutide trial enrolled 248 adults in China and recorded a mean gain of 1.0% with placebo. The retatrutide trial enrolled 338 adults and estimated a mean loss of 1.6% with placebo. Matching the week leaves two different control groups.",
+    citations: ["pmid-38092790", "pmid-37366315"],
+  },
+  "retatrutide-vs-survodutide": {
+    edited: "2026-12-14",
+    question: "How far apart were the reported weight assessments?",
+    answer: "The retatrutide trial reported estimated weight change at week 24. The survodutide analysis by planned treatment reported it at week 46, another 22 weeks of follow-up. Comparing the largest mean reduction in each study would mix different observation periods and separate placebo comparisons.",
+    citations: ["pmid-37366315", "pmid-38330987"],
+  },
   "ferritin-heavy-vs-ferritin-light": {
     question: "Does a shell always contain equal numbers of both chains?",
     answer: "The shell contains 24 subunits. Their proportions vary by tissue, so dividing that total in half would assume a composition the records do not establish. FTH1 identifies the heavy chain and FTL the light chain.",

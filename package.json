@@ -15,7 +15,8 @@
     "start": "next start --hostname 0.0.0.0 --port 3847",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/compound.test.ts && node --test scripts/check-voice.test.mjs"
+    "test": "tsx --test src/lib/compound.test.ts && node --test scripts/check-voice.test.mjs",
+    "audit:comparisons": "NODE_ENV=production tsx scripts/audit-comparisons.ts"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",

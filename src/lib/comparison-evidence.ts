@@ -135,9 +135,26 @@ const topics: Record<string, string> = {
   "pmid-16847171": "redness after laser resurfacing",
 };
 
+// A shared trial can describe multiple compounds. Give each its own identity source.
+const identityIds: Record<string, string> = {
+  "insulin-aspart": "aspart-b28",
+  "insulin-glulisine": "insulin-glulisine-pubchem",
+  "insulin-glargine": "glargine-chain",
+  "insulin-degludec": "insulin-degludec-pubchem",
+  ganirelix: "ganirelix-pubchem",
+  cetrorelix: "cetrorelix-pubchem",
+};
+
+export function comparisonEdit(a: Compound, b: Compound) {
+  const pair = featuredPairs[[a.slug, b.slug].sort().join("-vs-")];
+  if (pair) return pair.edited;
+  return identityIds[a.slug] || identityIds[b.slug] ? "2026-12-14" : undefined;
+}
+
 export function comparisonFinding(record: Compound) {
   const claim = record.claims.find(c => !c.placeholder && c.source.trim() && topics[c.id]);
-  return claim && { claim, topic: topics[claim.id] };
+  const identity = record.claims.find(c => c.id === identityIds[record.slug] && c.tier === "reference" && !c.placeholder);
+  return claim && { claim, topic: topics[claim.id], identity };
 }
 
 export function comparisonDescription(a: Compound, b: Compound) {
