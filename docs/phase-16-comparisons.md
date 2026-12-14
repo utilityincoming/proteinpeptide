@@ -62,3 +62,11 @@ Starting from merge 2ccf214, twelve comparisons in the named peptide class gaine
 The answers distinguish sleep and anxiety measures from imaging findings, cell survival from organism lifespan, and fibroblast observations from clinical wound outcomes. The TB-500 and thymosin alpha-1 comparison identifies which molecule the sepsis trial evaluated.
 
 The audit counts 144 dedicated answers and 648 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 45 of the 66 named peptide pages in the comparison directory.
+
+## Batch 7, December 14, 2026
+
+Starting from merge 4bc9d92, twelve growth hormone family comparisons gained dedicated answers. All twelve appeared in the previous audit's list of pages with entirely reused evidence paragraphs.
+
+The answers distinguish hormone concentrations from height velocity, food intake, visceral fat area and postoperative recovery. The IGF-1 DES identity comparison uses the preclinical sequencing claim for the missing N-terminal segment and leaves the total residue count unknown.
+
+The audit counts 156 dedicated answers and 636 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 123 of 153 growth hormone family comparison pages.
