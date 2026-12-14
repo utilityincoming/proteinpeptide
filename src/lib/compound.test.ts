@@ -731,3 +731,22 @@ test("clinical trials remain separate from product indications", () => {
     assert.ok(rows.some(r => r.slug === slug && r.source === "DailyMed"));
   }
 });
+
+test("trial reports retain their populations and limitations apart from the label", () => {
+  const rows = clinicalClaims(compounds);
+  for (const [slug, pmid, result, boundary] of [
+    ["darbepoetin", "19880844", /stroke occurred in 101/, /rescue darbepoetin/],
+    ["dulaglutide", "31189511", /12.0% with dulaglutide and 13.4%/, /All-cause mortality/],
+    ["octreotide", "19704057", /14.3 months with long-acting octreotide/, /overall survival/],
+    ["pegfilgrastim", "15718314", /docetaxel for breast cancer/, /open-label/],
+  ] as const) {
+    const record = getCompound(slug)!;
+    const trial = rows.find(r => r.slug === slug && r.id === "pmid-" + pmid)!;
+    assert.equal(trial.source, "PubMed");
+    assert.match(trial.text, result);
+    assert.match(trial.limitation ?? "", boundary);
+    assert.ok(rows.some(r => r.slug === slug && r.source === "DailyMed"));
+    assert.ok(record.claims.some(c => c.tier === "reference" && c.scope === "Label description"));
+    assert.ok(record.claims.every(c => c.checkedOn && c.scope));
+  }
+});

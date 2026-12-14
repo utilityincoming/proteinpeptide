@@ -740,13 +740,16 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "hematopoietic",
     part: "proteins",
     market: "approved",
+    lastReviewed: "2026-12-13",
     overview:
-      "Darbepoetin alfa is an erythropoietin-family protein. The Aranesp indication is a separate Clinical entry.",
+      "Darbepoetin alfa is an erythropoietin-family protein. The Aranesp label covers anemia in chronic kidney disease. TREAT studied patients with type 2 diabetes, anemia and chronic kidney disease who were off dialysis.",
     claims: [
       {
         id: "darbepoetin-identity",
         highlight: "Darbepoetin alfa carries five N-linked carbohydrate chains, compared with three on recombinant human erythropoietin.",
         limitation: "The number of carbohydrate chains alone cannot establish the plasma half-life of either protein.",
+        checkedOn: "2026-12-13",
+        scope: "Label description",
         tier: "reference",
         text:
           "Darbepoetin alfa is a 165-amino-acid erythropoiesis-stimulating protein. It has five N-linked carbohydrate chains, compared with three on recombinant human erythropoietin.",
@@ -756,13 +759,26 @@ export const catalogStubs: CatalogEntry[] = [
       },
       {
         id: "darbepoetin-indication",
-        summary: "The Aranesp label lists anemia due to chronic kidney disease in patients on or off dialysis as its indication.",
+        summary: "The Aranesp label lists anemia due to chronic kidney disease in patients on or off dialysis as one indication.",
+        checkedOn: "2026-12-13",
+        scope: "Label indications and usage",
         tier: "clinical",
         text:
           "Aranesp is indicated for anemia due to chronic kidney disease in patients on dialysis and in patients who are not on dialysis.",
         source: "DailyMed, Aranesp prescribing information, Indications and Usage, section 1.1. SPL version 161.",
         date: "2026-07-07",
         url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0fd36cb9-c4f6-4167-93c9-8530865db3f9&version=161",
+      },
+      {
+        id: "pmid-19880844",
+        tier: "clinical",
+        text: "In TREAT, 4,038 patients with type 2 diabetes, chronic kidney disease and anemia participated. The groups did not differ significantly on either primary outcome (death or a cardiovascular event, and death or end-stage kidney disease). Fatal or nonfatal stroke occurred in 101 of 2,012 patients assigned to darbepoetin alfa and 53 of 2,026 assigned to placebo (hazard ratio 1.92, 95% confidence interval 1.38 to 2.68).",
+        limitation: "Participants were off dialysis. The placebo group could receive rescue darbepoetin alfa, so the trial compared two anemia management strategies.",
+        source: "Pfeffer et al., New England Journal of Medicine, TREAT. PMID 19880844.",
+        date: "2009-10-30",
+        url: "https://pubmed.ncbi.nlm.nih.gov/19880844/",
+        scope: "Study abstract",
+        checkedOn: "2026-12-13",
       },
     ],
   },
@@ -774,13 +790,16 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "hematopoietic",
     part: "proteins",
     market: "approved",
+    lastReviewed: "2026-12-13",
     overview:
-      "Pegfilgrastim is a conjugate of filgrastim and monomethoxy polyethylene glycol. The Neulasta indication is a separate Clinical entry.",
+      "Pegfilgrastim is a conjugate of filgrastim and monomethoxy polyethylene glycol. A breast cancer trial measured febrile neutropenia during docetaxel chemotherapy.",
     claims: [
       {
         id: "pegfilgrastim-identity",
         highlight: "Pegfilgrastim links filgrastim to monomethoxy polyethylene glycol.",
         limitation: "The identity of the conjugate cannot establish its effect on febrile neutropenia rates relative to filgrastim.",
+        checkedOn: "2026-12-13",
+        scope: "Label description",
         tier: "reference",
         text:
           "Pegfilgrastim is a conjugate of filgrastim and monomethoxy polyethylene glycol.",
@@ -791,12 +810,25 @@ export const catalogStubs: CatalogEntry[] = [
       {
         id: "pegfilgrastim-indication",
         summary: "The Neulasta label lists reduction of infections manifesting as febrile neutropenia in adults and children with non-myeloid cancers receiving myelosuppressive anticancer drugs associated with a clinically significant risk of febrile neutropenia.",
+        checkedOn: "2026-12-13",
+        scope: "Label indications and usage",
         tier: "clinical",
         text:
           "Neulasta is indicated to reduce infections manifested by febrile neutropenia in adults and children with non-myeloid cancers receiving myelosuppressive anticancer drugs associated with a clinically significant risk of febrile neutropenia.",
         source: "DailyMed, Neulasta prescribing information, Indications and Usage, section 1.1. SPL version 161.",
         date: "2026-08-05",
         url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fdfe5d72-6b80-435a-afa4-c5d74dd852ce&version=161",
+      },
+      {
+        id: "pmid-15718314",
+        tier: "clinical",
+        text: "In a randomized trial of 928 patients receiving docetaxel for breast cancer, febrile neutropenia occurred in 1% of the pegfilgrastim group and 17% of the placebo group. Hospitalization for febrile neutropenia occurred in 1% and 14%, respectively.",
+        limitation: "Patients who developed febrile neutropenia switched to open-label pegfilgrastim in subsequent cycles. The percentages describe this docetaxel trial.",
+        source: "Vogel et al., Journal of Clinical Oncology. PMID 15718314.",
+        date: "2005-02-01",
+        url: "https://pubmed.ncbi.nlm.nih.gov/15718314/",
+        scope: "Study abstract",
+        checkedOn: "2026-12-13",
       },
     ],
   },
@@ -948,13 +980,16 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
+    lastReviewed: "2026-12-13",
     overview:
-      "Dulaglutide is a fusion protein containing a GLP-1 analog. The Trulicity indication is a separate Clinical entry.",
+      "Dulaglutide is a fusion protein containing a GLP-1 analog. The Trulicity label describes glycemic control. REWIND examined cardiovascular outcomes in adults with type 2 diabetes.",
     claims: [
       {
         id: "dulaglutide-identity",
         highlight: "The Trulicity label describes two identical chains, each linking a GLP-1 analog to a modified human IgG4 Fc portion.",
         limitation: "The fusion structure alone cannot establish how quickly dulaglutide leaves the circulation.",
+        checkedOn: "2026-12-13",
+        scope: "Label description",
         tier: "reference",
         text:
           "The Trulicity label describes dulaglutide as a fusion protein with two identical chains. Each contains a GLP-1 analog linked to a modified human IgG4 Fc portion.",
@@ -965,12 +1000,25 @@ export const catalogStubs: CatalogEntry[] = [
       {
         id: "dulaglutide-indication",
         summary: "The Trulicity label lists glycemic control alongside diet and exercise in adults and children aged 10 years and older with type 2 diabetes.",
+        checkedOn: "2026-12-13",
+        scope: "Label indications and usage",
         tier: "clinical",
         text:
           "Trulicity is indicated alongside diet and exercise to improve glycemic control in adults and children aged 10 years and older with type 2 diabetes.",
         source: "DailyMed, Trulicity prescribing information, Indications and Usage, section 1. SPL version 62.",
         date: "2026-06-16",
         url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309&version=62",
+      },
+      {
+        id: "pmid-31189511",
+        tier: "clinical",
+        text: "REWIND enrolled 9,901 adults aged 50 or older with type 2 diabetes and a prior cardiovascular event or cardiovascular risk factors. Over a median of 5.4 years, the composite outcome of nonfatal heart attack, nonfatal stroke or cardiovascular death occurred in 12.0% with dulaglutide and 13.4% with placebo (hazard ratio 0.88, 95% confidence interval 0.79 to 0.99).",
+        limitation: "The estimate combines three outcomes. All-cause mortality did not differ significantly between groups.",
+        source: "Gerstein et al., Lancet, REWIND. PMID 31189511.",
+        date: "2019-06-09",
+        url: "https://pubmed.ncbi.nlm.nih.gov/31189511/",
+        scope: "Study abstract",
+        checkedOn: "2026-12-13",
       },
     ],
   },

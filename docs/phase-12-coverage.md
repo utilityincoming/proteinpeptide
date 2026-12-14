@@ -11,8 +11,21 @@ At `eef59a0`, seven records cited only one document. Two of those had only one c
 
 The passage checks cover the abstracts indexed in Europe PMC. The existing label passages retain their prior review status.
 
-## Remaining gaps
+## Gaps after the first review
 
 - Darbepoetin, dulaglutide, octreotide and pegfilgrastim each cite one document and have no recorded passage checks. Prioritize these for label verification and additional sources.
 - Insulin lispro also cites one document. Erythropoietin and filgrastim have multiple sources but no recorded passage checks.
 - Liraglutide and leuprolide still have only clinical citations. IGF-1 DES has only preclinical citations. Keep the residue count unknown until a source explicitly establishes it.
+
+## Second review
+
+Checked the description and indication passages in each linked DailyMed label and the corresponding trial abstract indexed by Europe PMC. The trial results describe the studied populations. They do not expand the indications listed in the catalog.
+
+| Record | Trial abstract | Interpretation |
+| --- | --- | --- |
+| Darbepoetin alfa | [TREAT](https://pubmed.ncbi.nlm.nih.gov/19880844/) | Both primary composites showed no significant difference. Stroke was more frequent with darbepoetin. The placebo group could receive rescue therapy. |
+| Dulaglutide | [REWIND](https://pubmed.ncbi.nlm.nih.gov/31189511/) | The cardiovascular composite and all-cause mortality gave different results. |
+| Octreotide | [PROMID](https://pubmed.ncbi.nlm.nih.gov/19704057/) | The interim report concerns tumor progression with long-acting octreotide. The acromegaly label refers to a separate use and formulation. |
+| Pegfilgrastim | [Vogel et al.](https://pubmed.ncbi.nlm.nih.gov/15718314/) | The trial studied docetaxel for breast cancer. Participants who developed febrile neutropenia switched to open-label pegfilgrastim. |
+
+Among 125 records, insulin lispro remains the only single-source entry. Erythropoietin and filgrastim remain the only entries without a recorded passage check. The three single-tier records are unchanged.
