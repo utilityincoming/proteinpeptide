@@ -799,3 +799,20 @@ test("UniProt precursor lengths remain separate from mature chain annotations", 
   assert.equal(molecularData(getCompound("igf-1")!).count, 70);
   assert.equal(molecularData(getCompound("igf-1-des")!).count, undefined);
 });
+
+test("PubChem property claims agree with linked IDs and displayed molecular values", () => {
+  for (const record of compounds) {
+    const claim = record.claims.find(c => c.id === record.slug + "-pubchem");
+    if (!claim) continue;
+    const cid = claim.url?.match(/\/compound\/(\d+)$/)?.[1];
+    assert.ok(cid && claim.checkedOn, record.slug);
+    assert.ok(claim.source.includes("CID " + cid + "."));
+    assert.ok(claim.text.includes("CID " + cid + ","));
+    const data = molecularData(record);
+    assert.ok(data.weight && data.formula, record.slug);
+    assert.equal(data.weightSource?.url, claim.url);
+    assert.equal(data.formulaSource?.url, claim.url);
+  }
+  const salmon = getCompound("calcitonin")!;
+  assert.match(salmon.claims.find(c => c.id === "calcitonin-pubchem")!.text, /salmon calcitonin/i);
+});

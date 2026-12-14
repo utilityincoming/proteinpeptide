@@ -6,6 +6,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Insulin aspart · HbA1c in an insulin pump crossover trial.",
     claim: {
       id: "insulin-aspart-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16132418, molecular formula C256H387N65O79S6, molecular weight 5832 g/mol.",
       source: "PubChem CID 16132418. Registry lookup.",
@@ -18,6 +20,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Insulin glulisine · HbA1c in an insulin pump crossover trial.",
     claim: {
       id: "insulin-glulisine-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 168324398, molecular formula C258H384N64O78S6, molecular weight 5823 g/mol.",
       source: "PubChem CID 168324398. Registry lookup.",
@@ -30,6 +34,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Insulin detemir · HbA1c in a comparison with insulin glargine.",
     claim: {
       id: "insulin-detemir-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16137271, molecular formula C267H402N64O76S6, molecular weight 5917 g/mol.",
       source: "PubChem CID 16137271. Registry lookup.",
@@ -42,6 +48,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Insulin degludec · Registry identity and cardiovascular events in DEVOTE.",
     claim: {
       id: "insulin-degludec-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 118984462, molecular formula C274H411N65O81S6, molecular weight 6104 g/mol.",
       source: "PubChem CID 118984462. Registry lookup.",
@@ -54,6 +62,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Sermorelin · Amidated GRF fragment, pituitary cell experiments and a pediatric growth study.",
     claim: {
       id: "sermorelin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16132413, molecular formula C149H246N44O42S, molecular weight 3357.9 g/mol.",
       source: "PubChem CID 16132413. Registry lookup.",
@@ -66,6 +76,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Lixisenatide · Cardiovascular outcomes after acute coronary syndrome.",
     claim: {
       id: "lixisenatide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 90472060, molecular formula C215H347N61O65S, molecular weight 4858 g/mol.",
       source: "PubChem CID 90472060. Registry lookup.",
@@ -78,6 +90,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Glucagon · Plasma glucose recovery in a crossover study.",
     claim: {
       id: "glucagon-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16132283, molecular formula C153H225N43O49S, molecular weight 3482.7 g/mol.",
       source: "PubChem CID 16132283. Registry lookup.",
@@ -90,6 +104,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Goserelin · Ovarian failure in a breast cancer chemotherapy trial.",
     claim: {
       id: "goserelin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 5311128, molecular formula C59H84N18O14, molecular weight 1269.4 g/mol.",
       source: "PubChem CID 5311128. Registry lookup.",
@@ -102,6 +118,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Triptorelin · Menstrual recovery after breast cancer chemotherapy.",
     claim: {
       id: "triptorelin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 25074470, molecular formula C64H82N18O13, molecular weight 1311.4 g/mol.",
       source: "PubChem CID 25074470. Registry lookup.",
@@ -114,6 +132,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Histrelin · Pubertal development after implant removal.",
     claim: {
       id: "histrelin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 25077993, molecular formula C66H86N18O12, molecular weight 1323.5 g/mol.",
       source: "PubChem CID 25077993. Registry lookup.",
@@ -126,6 +146,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Nafarelin · Endometriosis symptom scores in a randomized study.",
     claim: {
       id: "nafarelin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 25077405, molecular formula C66H83N17O13, molecular weight 1322.5 g/mol.",
       source: "PubChem CID 25077405. Registry lookup.",
@@ -138,6 +160,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Ganirelix · Registry identity and premature LH surges in an ovarian stimulation trial.",
     claim: {
       id: "ganirelix-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16130957, molecular formula C80H113ClN18O13, molecular weight 1570.3 g/mol.",
       source: "PubChem CID 16130957. Registry lookup.",
@@ -150,6 +174,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Cetrorelix · Registry identity and premature LH surges in an ovarian stimulation trial.",
     claim: {
       id: "cetrorelix-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 25074887, molecular formula C70H92ClN17O14, molecular weight 1431.0 g/mol.",
       source: "PubChem CID 25074887. Registry lookup.",
@@ -162,6 +188,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Cosyntropin · Stimulated cortisol in a pneumonia trial.",
     claim: {
       id: "cosyntropin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16129617, molecular formula C136H210N40O31S, molecular weight 2933.4 g/mol.",
       source: "PubChem CID 16129617. Registry lookup.",
@@ -174,6 +202,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Desmopressin · Nocturnal void counts in a placebo-controlled study.",
     claim: {
       id: "desmopressin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 5311065, molecular formula C46H64N14O12S2, molecular weight 1069.2 g/mol.",
       source: "PubChem CID 5311065. Registry lookup.",
@@ -186,6 +216,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Teriparatide · Vertebral fractures in postmenopausal osteoporosis.",
     claim: {
       id: "teriparatide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16133850, molecular formula C181H291N55O51S2, molecular weight 4118 g/mol.",
       source: "PubChem CID 16133850. Registry lookup.",
@@ -198,6 +230,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Abaloparatide · Vertebral fractures in the ACTIVE trial.",
     claim: {
       id: "abaloparatide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 76943386, molecular formula C174H300N56O49, molecular weight 3961 g/mol.",
       source: "PubChem CID 76943386. Registry lookup.",
@@ -210,8 +244,10 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Calcitonin salmon · Vertebral fractures in the PROOF trial.",
     claim: {
       id: "calcitonin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "Salmon calcitonin only. PubChem CID, molecular formula and molecular weight",
       tier: "reference",
-      text: "Recorded in PubChem as CID 16220016, molecular formula C145H240N44O48S2, molecular weight 3431.9 g/mol.",
+      text: "PubChem lists salmon calcitonin as CID 16220016, molecular formula C145H240N44O48S2, molecular weight 3431.9 g/mol.",
       source: "PubChem CID 16220016. Registry lookup.",
       date: "2026-11-24",
       url: "https://pubchem.ncbi.nlm.nih.gov/compound/16220016",
@@ -222,6 +258,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Etelcalcetide · Parathyroid hormone concentrations during hemodialysis.",
     claim: {
       id: "etelcalcetide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 71511839, molecular formula C38H73N21O10S2, molecular weight 1048.3 g/mol.",
       source: "PubChem CID 71511839. Registry lookup.",
@@ -234,6 +272,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Teduglutide · Parenteral support volume in short bowel syndrome.",
     claim: {
       id: "teduglutide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16139605, molecular formula C164H252N44O55S, molecular weight 3752.1 g/mol.",
       source: "PubChem CID 16139605. Registry lookup.",
@@ -246,6 +286,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Linaclotide · Complete spontaneous bowel movements in chronic constipation.",
     claim: {
       id: "linaclotide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16158208, molecular formula C59H79N15O21S6, molecular weight 1526.8 g/mol.",
       source: "PubChem CID 16158208. Registry lookup.",
@@ -258,6 +300,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Plecanatide · Durable response in chronic idiopathic constipation.",
     claim: {
       id: "plecanatide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 70693500, molecular formula C65H104N18O26S4, molecular weight 1681.9 g/mol.",
       source: "PubChem CID 70693500. Registry lookup.",
@@ -270,6 +314,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Setmelanotide · Disulfide-linked structure and trials in genetic forms of severe obesity.",
     claim: {
       id: "setmelanotide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 11993702, molecular formula C49H68N18O9S2, molecular weight 1117.3 g/mol.",
       source: "PubChem CID 11993702. Registry lookup.",
@@ -282,6 +328,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Bremelanotide · Cyclic structure and patient-reported outcomes in two phase 3 trials.",
     claim: {
       id: "bremelanotide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 9941379, molecular formula C50H68N14O10, molecular weight 1025.2 g/mol.",
       source: "PubChem CID 9941379. Registry lookup.",
@@ -294,6 +342,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Afamelanotide · Sequence and pain-free sunlight exposure in erythropoietic protoporphyria.",
     claim: {
       id: "afamelanotide-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16197727, molecular formula C78H111N21O19, molecular weight 1646.8 g/mol.",
       source: "PubChem CID 16197727. Registry lookup.",
@@ -370,6 +420,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "CJC-1295 · Long-acting analog, rat hormone measurements and placebo-controlled studies in adults.",
     claim: {
       id: "cjc-1295-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 91971820, molecular formula C165H269N47O46, molecular weight 3647.2 g/mol.",
       source: "PubChem CID 91971820. Registry lookup.",
@@ -382,6 +434,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Ipamorelin · Pentapeptide identity, pituitary cell experiments and a postoperative trial.",
     claim: {
       id: "ipamorelin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 9831659, molecular formula C38H49N9O5, molecular weight 711.9 g/mol. The sequence recorded there is Aib-His-D-2-Nal-D-Phe-Lys-NH2.",
       source: "PubChem CID 9831659. Registry lookup.",
@@ -407,6 +461,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "GHRP-6 · Hexapeptide identity, pituitary cell experiments and a study of growth hormone responses.",
     claim: {
       id: "ghrp-6-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 4345065, molecular formula C46H56N12O6, molecular weight 873.0 g/mol.",
       source: "PubChem CID 4345065. Registry lookup.",
@@ -419,6 +475,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Hexarelin · Modified tryptophan, rat receptor expression and overnight hormone measurements.",
     claim: {
       id: "hexarelin-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 6918297, molecular formula C47H58N12O6, molecular weight 887.0 g/mol. The sequence recorded there is His-D-2-methyl-Trp-Ala-Trp-D-Phe-Lys-NH2.",
       source: "PubChem CID 6918297. Registry lookup.",
@@ -431,6 +489,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "AOD-9604 · Disulfide bridge, mouse study and human IGF-1 measurements.",
     claim: {
       id: "aod-9604-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 71300630, molecular formula C78H123N23O23S2, molecular weight 1815.1 g/mol.",
       source: "PubChem CID 71300630. Registry lookup.",
@@ -443,6 +503,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Human growth hormone fragment 176–191 · Blood glucose in a rat study of synthetic growth hormone fragments.",
     claim: {
       id: "hgh-fragment-176-191-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "Somatotropin (176–191). PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16131230, molecular formula C78H123N23O22S2, molecular weight 1799.1 g/mol.",
       source: "PubChem CID 16131230. Registry lookup.",
@@ -482,6 +544,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Kisspeptin-10 · Amidated sequence, cell studies and luteinizing hormone responses in men and women.",
     claim: {
       id: "kisspeptin-10-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 25240297, molecular formula C63H83N17O14, molecular weight 1302.4 g/mol.",
       source: "PubChem CID 25240297. Registry lookup.",
@@ -494,6 +558,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Melanotan II · Cyclic peptide structure, mouse studies and a phase 1 pilot.",
     claim: {
       id: "melanotan-ii-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 92432, molecular formula C50H69N15O9, molecular weight 1024.2 g/mol. The sequence recorded there is Ac-Nle-Cyclo[Asp-His-D-Phe-Arg-Trp-Lys]-NH2.",
       source: "PubChem CID 92432. Registry lookup.",
@@ -506,6 +572,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "BPC-157 · Registry sequence, rat tendon cell study and retrospective knee pain follow-up.",
     claim: {
       id: "bpc-157-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 9941957, molecular formula C62H98N16O22, molecular weight 1419.5 g/mol. The sequence recorded there is Gly-Glu-Pro-Pro-Pro-Gly-Lys-Pro-Ala-Asp-Asp-Ala-Gly-Leu-Val.",
       source: "PubChem CID 9941957. Registry lookup.",
@@ -518,6 +586,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "TB-500 · Acetylated fragment, analytical identification and a fibroblast assay.",
     claim: {
       id: "tb-500-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 62707662, molecular formula C38H68N10O14, molecular weight 889.0 g/mol. The sequence recorded there is Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH.",
       source: "PubChem CID 62707662. Registry lookup.",
@@ -530,6 +600,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Thymosin alpha-1 · Acetylated sequence, dendritic cell markers and the ETASS and TESTS sepsis trials.",
     claim: {
       id: "thymosin-alpha-1-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight",
       tier: "reference",
       text: "Recorded in PubChem as CID 16130571, molecular formula C129H215N33O55, molecular weight 3108.3 g/mol.",
       source: "PubChem CID 16130571. Registry lookup.",
@@ -542,6 +614,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "LL-37 · Skin cultures and randomized venous leg ulcer evidence.",
     claim: {
       id: "ll-37-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 16198951, molecular formula C205H340N60O53, molecular weight 4493 g/mol. The sequence recorded there is Leu-Leu-Gly-Asp-Phe-Phe-Arg-Lys-Ser-Lys-Glu-Lys-Ile-Gly-Lys-Glu-Phe-Lys-Arg-Ile-Val-Gln-Arg-Ile-Lys-Asp-Phe-Leu-Arg-Asn-Leu-Val-Pro-Arg-Thr-Glu-Ser.",
       source: "PubChem CID 16198951. Registry lookup.",
@@ -554,6 +628,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Selank · Rat gene expression, anxiety symptom scales and functional MRI in healthy participants.",
     claim: {
       id: "selank-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 11765600, molecular formula C33H57N11O9, molecular weight 751.9 g/mol. The sequence recorded there is Thr-Lys-Pro-Arg-Pro-Gly-Pro.",
       source: "PubChem CID 11765600. Registry lookup.",
@@ -566,6 +642,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Semax · Rat hippocampal BDNF and functional MRI in healthy participants.",
     claim: {
       id: "semax-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 9811102, molecular formula C37H51N9O10S, molecular weight 813.9 g/mol. The sequence recorded there is Met-Glu-His-Phe-Pro-Gly-Pro.",
       source: "PubChem CID 9811102. Registry lookup.",
@@ -578,6 +656,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Epitalon · Telomeres in cell culture, fruit fly lifespan and a human retinal study.",
     claim: {
       id: "epitalon-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 219042, molecular formula C14H22N4O9, molecular weight 390.35 g/mol. The sequence recorded there is Ala-Glu-Asp-Gly.",
       source: "PubChem CID 219042. Registry lookup.",
@@ -590,6 +670,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "Delta sleep-inducing peptide (DSIP) · Sleep measurements in a small insomnia study.",
     claim: {
       id: "dsip-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 68816, molecular formula C35H48N10O15, molecular weight 848.8 g/mol. The sequence recorded there is H-Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu-OH.",
       source: "PubChem CID 68816. Registry lookup.",
@@ -602,6 +684,8 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
       "MOTS-c · Mouse insulin sensitivity and endogenous peptide levels after human exercise.",
     claim: {
       id: "mots-c-pubchem",
+      checkedOn: "2026-12-14",
+      scope: "PubChem CID, molecular formula and molecular weight. Residue notation from a listed synonym",
       tier: "reference",
       text: "Recorded in PubChem as CID 146675088, molecular formula C101H152N28O22S2, molecular weight 2174.6 g/mol. The sequence recorded there is Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg.",
       source: "PubChem CID 146675088. Registry lookup.",
@@ -612,6 +696,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
 };
 
 function research(entry: {
+  lastReviewed?: string;
   slug: string;
   name: string;
   aliases?: string[];
@@ -695,6 +780,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "insulin-aspart",
+    lastReviewed: "2026-12-14",
     name: "Insulin aspart",
     aliases: ["NovoLog"],
     kind: "protein",
@@ -704,6 +790,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "insulin-glulisine",
+    lastReviewed: "2026-12-14",
     name: "Insulin glulisine",
     aliases: ["Apidra"],
     kind: "protein",
@@ -739,6 +826,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "insulin-detemir",
+    lastReviewed: "2026-12-14",
     name: "Insulin detemir",
     aliases: ["Levemir"],
     kind: "protein",
@@ -748,6 +836,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "insulin-degludec",
+    lastReviewed: "2026-12-14",
     name: "Insulin degludec",
     aliases: ["Tresiba"],
     kind: "protein",
@@ -888,6 +977,7 @@ export const catalogStubs: CatalogEntry[] = [
 
   {
     slug: "lanreotide",
+    lastReviewed: "2026-12-14",
     name: "Lanreotide",
     aliases: ["Somatuline"],
     kind: "peptide",
@@ -911,6 +1001,8 @@ export const catalogStubs: CatalogEntry[] = [
       },
       {
         id: "lanreotide-pubchem",
+        checkedOn: "2026-12-14",
+        scope: "PubChem CID, molecular formula and molecular weight",
         tier: "reference",
         text: "Recorded in PubChem as CID 6918011, molecular formula C54H69N11O10S2, molecular weight 1096.3 g/mol.",
         source: "PubChem CID 6918011. Registry lookup.",
@@ -921,6 +1013,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   {
     slug: "pasireotide",
+    lastReviewed: "2026-12-14",
     name: "Pasireotide",
     aliases: ["Signifor"],
     kind: "peptide",
@@ -944,6 +1037,8 @@ export const catalogStubs: CatalogEntry[] = [
       },
       {
         id: "pasireotide-pubchem",
+        checkedOn: "2026-12-14",
+        scope: "PubChem CID, molecular formula and molecular weight",
         tier: "reference",
         text: "Recorded in PubChem as CID 9941444, molecular formula C58H66N10O9, molecular weight 1047.2 g/mol.",
         source: "PubChem CID 9941444. Registry lookup.",
@@ -954,6 +1049,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "sermorelin",
+    lastReviewed: "2026-12-14",
     name: "Sermorelin",
     aliases: ["Geref"],
     kind: "peptide",
@@ -1052,6 +1148,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   {
     slug: "exenatide",
+    lastReviewed: "2026-12-14",
     name: "Exenatide",
     aliases: ["Byetta", "Bydureon"],
     kind: "peptide",
@@ -1075,6 +1172,8 @@ export const catalogStubs: CatalogEntry[] = [
       },
       {
         id: "exenatide-pubchem",
+        checkedOn: "2026-12-14",
+        scope: "PubChem CID, molecular formula and molecular weight",
         tier: "reference",
         text: "Recorded in PubChem as CID 45588096, molecular formula C184H282N50O60S, molecular weight 4187 g/mol.",
         source: "PubChem CID 45588096. Registry lookup.",
@@ -1085,6 +1184,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "lixisenatide",
+    lastReviewed: "2026-12-14",
     name: "Lixisenatide",
     aliases: ["Adlyxin"],
     kind: "peptide",
@@ -1118,6 +1218,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "glucagon",
+    lastReviewed: "2026-12-14",
     name: "Glucagon",
     kind: "peptide",
     molecularClass: "metabolic",
@@ -1165,6 +1266,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "goserelin",
+    lastReviewed: "2026-12-14",
     name: "Goserelin",
     aliases: ["Zoladex"],
     kind: "peptide",
@@ -1174,6 +1276,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "triptorelin",
+    lastReviewed: "2026-12-14",
     name: "Triptorelin",
     aliases: ["Trelstar"],
     kind: "peptide",
@@ -1183,6 +1286,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "histrelin",
+    lastReviewed: "2026-12-14",
     name: "Histrelin",
     aliases: ["Supprelin", "Vantas"],
     kind: "peptide",
@@ -1192,6 +1296,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "nafarelin",
+    lastReviewed: "2026-12-14",
     name: "Nafarelin",
     aliases: ["Synarel"],
     kind: "peptide",
@@ -1201,6 +1306,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "ganirelix",
+    lastReviewed: "2026-12-14",
     name: "Ganirelix",
     kind: "peptide",
     molecularClass: "reproductive",
@@ -1209,6 +1315,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "cetrorelix",
+    lastReviewed: "2026-12-14",
     name: "Cetrorelix",
     aliases: ["Cetrotide"],
     kind: "peptide",
@@ -1255,6 +1362,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "cosyntropin",
+    lastReviewed: "2026-12-14",
     name: "Cosyntropin",
     aliases: ["Cortrosyn"],
     kind: "peptide",
@@ -1264,6 +1372,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "desmopressin",
+    lastReviewed: "2026-12-14",
     name: "Desmopressin",
     aliases: ["DDAVP"],
     kind: "peptide",
@@ -1273,6 +1382,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "teriparatide",
+    lastReviewed: "2026-12-14",
     name: "Teriparatide",
     aliases: ["Forteo"],
     kind: "peptide",
@@ -1282,6 +1392,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "abaloparatide",
+    lastReviewed: "2026-12-14",
     name: "Abaloparatide",
     aliases: ["Tymlos"],
     kind: "peptide",
@@ -1291,8 +1402,9 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "calcitonin",
+    lastReviewed: "2026-12-14",
     name: "Calcitonin",
-    aliases: ["Miacalcin"],
+    aliases: ["Miacalcin", "Salmon calcitonin"],
     kind: "peptide",
     molecularClass: "endocrine",
     part: "prescribed_peptides",
@@ -1300,6 +1412,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "etelcalcetide",
+    lastReviewed: "2026-12-14",
     name: "Etelcalcetide",
     aliases: ["Parsabiv"],
     kind: "peptide",
@@ -1309,6 +1422,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "teduglutide",
+    lastReviewed: "2026-12-14",
     name: "Teduglutide",
     aliases: ["Gattex"],
     kind: "peptide",
@@ -1318,6 +1432,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "linaclotide",
+    lastReviewed: "2026-12-14",
     name: "Linaclotide",
     aliases: ["Linzess"],
     kind: "peptide",
@@ -1327,6 +1442,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "plecanatide",
+    lastReviewed: "2026-12-14",
     name: "Plecanatide",
     aliases: ["Trulance"],
     kind: "peptide",
@@ -1336,6 +1452,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "setmelanotide",
+    lastReviewed: "2026-12-14",
     name: "Setmelanotide",
     aliases: ["Imcivree"],
     kind: "peptide",
@@ -1345,6 +1462,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "bremelanotide",
+    lastReviewed: "2026-12-14",
     name: "Bremelanotide",
     aliases: ["Vyleesi"],
     kind: "peptide",
@@ -1354,6 +1472,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "afamelanotide",
+    lastReviewed: "2026-12-14",
     name: "Afamelanotide",
     aliases: ["Scenesse"],
     kind: "peptide",
@@ -1364,6 +1483,7 @@ export const catalogStubs: CatalogEntry[] = [
 
   research({
     slug: "cjc-1295",
+    lastReviewed: "2026-12-14",
     name: "CJC-1295",
     aliases: ["CJC-1295 with DAC", "CJC1295"],
     kind: "peptide",
@@ -1373,6 +1493,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "ipamorelin",
+    lastReviewed: "2026-12-14",
     name: "Ipamorelin",
     kind: "peptide",
     molecularClass: "growth_hormone_family",
@@ -1390,6 +1511,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "ghrp-6",
+    lastReviewed: "2026-12-14",
     name: "GHRP-6",
     aliases: ["GHRP6"],
     kind: "peptide",
@@ -1399,6 +1521,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "hexarelin",
+    lastReviewed: "2026-12-14",
     aliases: ["Examorelin"],
     name: "Hexarelin",
     kind: "peptide",
@@ -1408,6 +1531,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "aod-9604",
+    lastReviewed: "2026-12-14",
     name: "AOD-9604",
     kind: "peptide",
     molecularClass: "growth_hormone_family",
@@ -1416,6 +1540,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "hgh-fragment-176-191",
+    lastReviewed: "2026-12-14",
     name: "hGH fragment 176–191",
     kind: "peptide",
     molecularClass: "growth_hormone_family",
@@ -1441,6 +1566,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "kisspeptin-10",
+    lastReviewed: "2026-12-14",
     aliases: ["KP-10", "Kisspeptin 10"],
     name: "Kisspeptin-10",
     kind: "peptide",
@@ -1450,6 +1576,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "melanotan-ii",
+    lastReviewed: "2026-12-14",
     name: "Melanotan II",
     aliases: ["MT-II", "Melanotan 2"],
     kind: "peptide",
@@ -1459,6 +1586,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "bpc-157",
+    lastReviewed: "2026-12-14",
     name: "BPC-157",
     aliases: ["BPC 157", "BPC157"],
     kind: "peptide",
@@ -1468,6 +1596,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "tb-500",
+    lastReviewed: "2026-12-14",
     name: "TB-500",
     aliases: ["thymosin beta-4 fragment"],
     kind: "peptide",
@@ -1477,6 +1606,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "thymosin-alpha-1",
+    lastReviewed: "2026-12-14",
     name: "Thymosin alpha-1",
     aliases: ["thymalfasin"],
     kind: "peptide",
@@ -1486,6 +1616,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "ll-37",
+    lastReviewed: "2026-12-14",
     aliases: ["LL37", "Cathelicidin LL-37"],
     name: "LL-37",
     kind: "peptide",
@@ -1495,6 +1626,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "selank",
+    lastReviewed: "2026-12-14",
     name: "Selank",
     kind: "peptide",
     molecularClass: "named",
@@ -1503,6 +1635,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "semax",
+    lastReviewed: "2026-12-14",
     name: "Semax",
     kind: "peptide",
     molecularClass: "named",
@@ -1511,6 +1644,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "epitalon",
+    lastReviewed: "2026-12-14",
     aliases: ["Epithalon", "AEDG"],
     name: "Epitalon",
     kind: "peptide",
@@ -1520,6 +1654,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "dsip",
+    lastReviewed: "2026-12-14",
     name: "DSIP",
     aliases: ["delta sleep-inducing peptide"],
     kind: "peptide",
@@ -1529,6 +1664,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "mots-c",
+    lastReviewed: "2026-12-14",
     aliases: ["MOTS C", "MOTSc"],
     name: "MOTS-c",
     kind: "peptide",

@@ -55,3 +55,13 @@ Checked 13 claims across 11 records on December 13, 2026.
 | DailyMed Pitocin | Checked the description and postpartum indication. The [structured label XML](https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/969d5b35-0add-4c23-9605-6a5b6ab65c95.xml) identified version 16 effective May 6, 2026, although the history table listed version 15 as current. |
 
 The audit now counts 269 checked claims out of 314. All claims have checks in 80 of 125 records. The 45 remaining claims each cite PubChem.
+
+## Fifth review, December 14, 2026
+
+Checked the final 45 claims against the [PubChem PUG REST service](https://pubchem.ncbi.nlm.nih.gov/docs/pug-rest). All 45 linked CIDs, molecular formulas and numeric molecular weights matched. The name comparison uses the PubChem title or a listed synonym. CID 16220016 describes salmon calcitonin specifically. The hGH fragment is listed as somatotropin (176–191).
+
+Eleven of these claims include residue notation. Each matched a PubChem synonym with case ignored and punctuation preserved. LL-37 differs in capitalization. A listed synonym documents the notation and cannot establish the composition of a commercial product. No formulas, masses or sequences changed.
+
+Run `NODE_ENV=production npx tsx scripts/check-pubchem.mjs` with curl and network access. This read-only check covers the 45 claims plus the previously checked GHRP-2 entry, for 46 property claims and 12 residue notations. It excludes other types of PubChem references. A mismatch requires review before changing the catalog.
+
+The coverage report now shows check dates for all 314 cited claims across 125 records. This measures passage checks. It does not grade the quality of a study or establish clinical efficacy. IGF-1 DES, leuprolide and liraglutide still have one evidence tier each.
