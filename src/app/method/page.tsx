@@ -18,6 +18,9 @@ export default function MethodPage() {
       <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
         Each cited claim identifies its source and evidence tier. Dates distinguish documents, registry lookups, and unverified dates. A stub is a record awaiting its first cited claim.
       </p>
+      <a href="/catalog.json" download className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline">
+        Download the compound catalog (JSON, schema version 1)
+      </a>
 
       <section className="mt-10">
         <h2 className="font-serif text-2xl text-ink">What appears with each claim</h2>

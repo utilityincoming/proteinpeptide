@@ -1,3 +1,4 @@
+import { GET as exportCatalog } from "../app/catalog.json/route";
 import { comparisonDescription, comparisonFinding } from "./comparison-evidence";
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
@@ -259,6 +260,17 @@ test("sequence comparison preserves residues and aligns insertions to the same c
   assert.deepEqual(aligned.map((row) => row.replaceAll("-", "")), sequences);
 });
 
+test("catalog search can restore every homepage row in filing order", async () => {
+  const entries: SearchEntry[] = await catalogSearch().json();
+  for (const part of catalogByPart()) {
+    for (const section of part.classes) {
+      const rows = entries.filter(e => e.part === part.meta.id && e.category === section.meta.id);
+      assert.deepEqual(rows.map(e => [e.slug, e.kind, e.market, e.tiers]),
+        section.compounds.map(c => [c.slug, c.kind, c.market, tiersPresent(c)]));
+    }
+  }
+});
+
 test("catalog search combines sequence, claims, and shareable molecular filters", async () => {
   const entries: SearchEntry[] = await catalogSearch().json();
   assert.equal(entries.length, compounds.length);
@@ -339,6 +351,8 @@ test("claim date status separates checked, unchecked, undated and placeholder ci
 
 test("catalog search filters residue ranges and verified-citation records", async () => {
   const entries: SearchEntry[] = await catalogSearch().json();
+  assert.equal(readFilters(new URLSearchParams("cited=0")).cited, "");
+  assert.equal(readFilters(new URLSearchParams("cited=1")).cited, "1");
   const cited = searchCatalog(entries, { ...emptyFilters, cited: "1" });
   assert.equal(cited.length, compounds.filter(hasVerifiedClaims).length);
   assert.ok(cited.every((entry) => entry.verified));
@@ -487,4 +501,24 @@ test("multi-track alignment keeps chain boundaries and residue positions per cha
   const [, lisproSummary, self] = summarizeTracks(columns, 3);
   assert.equal(lisproSummary.substitution, 2);
   assert.equal(self.identity, 100);
+});
+
+test("catalog export preserves claim fields, tier order and published sequences", async () => {
+  const data = await exportCatalog().json();
+  assert.equal(data.schemaVersion, 1);
+  assert.deepEqual(data.tiers.map((tier: { id: string }) => tier.id), EVIDENCE_TIERS);
+  assert.equal(data.compounds.length, compounds.length);
+  for (const [index, record] of compounds.entries()) {
+    const row = data.compounds[index];
+    assert.equal(row.slug, record.slug);
+    assert.equal(row.lastReviewed, record.lastReviewed);
+    assert.deepEqual(row.chains, molecularData(record).chains);
+    assert.equal(row.notation, molecularData(record).notation);
+    assert.equal(row.claims.length, record.claims.length);
+    for (const [i, claim] of record.claims.entries()) {
+      const { dateLabel, ...fields } = row.claims[i];
+      assert.ok(dateLabel);
+      assert.deepEqual(fields, JSON.parse(JSON.stringify(claim)));
+    }
+  }
 });

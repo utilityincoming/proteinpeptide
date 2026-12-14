@@ -1,3 +1,5 @@
+import { latestReview } from "./compare-pairs";
+import { editorial } from "./editorial";
 import {
   CLASS_META,
   PART_META,
@@ -36,6 +38,11 @@ export function siteJsonLd() {
       organization(),
       {
         "@type": "WebSite",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: absoluteUrl("/") + "?q={search_term_string}" },
+          "query-input": "required name=search_term_string",
+        },
         "@id": absoluteUrl("/#website"),
         name: SITE_NAME,
         url: absoluteUrl("/"),
@@ -107,6 +114,8 @@ function compoundNodes(compound: Compound) {
     publisher: { "@id": absoluteUrl("/#organization") },
     publishingPrinciples: absoluteUrl("/trust"),
     lastReviewed: compound.lastReviewed,
+    dateModified: compound.lastReviewed,
+    ...editorial,
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     ethicsPolicy: absoluteUrl("/trust"),
     mainEntity: { "@id": entityId },
@@ -147,19 +156,24 @@ export function compoundJsonLd(compound: Compound, comparison?: Compound) {
   const second = compoundNodes(comparison);
   const url = absoluteUrl(`/compare/${[compound.slug, comparison.slug].sort().join("-vs-")}`);
   const name = `${compound.name} vs ${comparison.name}`;
-  const dates = [first.medicalWebPage.lastReviewed, second.medicalWebPage.lastReviewed].filter((date): date is string => Boolean(date));
+  const lastReviewed = latestReview(compound, comparison);
+  const about = [first.medicalWebPage.about, second.medicalWebPage.about];
   return {
     "@context": "https://schema.org",
     "@graph": [
       first.substance, second.substance,
+      {
+        "@type": "Article", "@id": `${url}#article`, headline: name,
+        mainEntityOfPage: { "@id": url }, about, dateModified: lastReviewed,
+      },
       {
         "@type": "MedicalWebPage", "@id": url, url, name,
         publishingPrinciples: absoluteUrl("/trust"),
         publisher: { "@id": absoluteUrl("/#organization") },
         ethicsPolicy: absoluteUrl("/trust"),
         mainEntity: [first.medicalWebPage.mainEntity, second.medicalWebPage.mainEntity],
-        lastReviewed: dates.sort().at(-1),
-        about: [first.medicalWebPage.about, second.medicalWebPage.about],
+        lastReviewed,
+        about,
         citation: [...new Map([...(first.medicalWebPage.citation ?? []), ...(second.medicalWebPage.citation ?? [])].map(c => [c.url ?? c.name, c])).values()],
         breadcrumb: { "@id": `${url}#breadcrumb` },
       },

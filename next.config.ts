@@ -1,6 +1,9 @@
 import type { NextConfig } from "next";
+import { compounds } from "./src/lib/catalog";
 
 const nextConfig: NextConfig = {
+  // Inline the public manifest once in the cacheable comparison client bundle.
+  env: { COMPARISON_SLUGS: compounds.map(({ slug }) => slug).join(",") },
   poweredByHeader: false,
   turbopack: {
     root: process.cwd(),

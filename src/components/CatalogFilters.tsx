@@ -8,7 +8,7 @@ export function CatalogFilters({ filters, update }: {
   update: (key: keyof Filters, value: string) => void;
 }) {
   return (
-    <details open={Object.entries(filters).some(([key, value]) => key !== "q" && value !== "") || undefined}>
+    <details open={Object.entries(filters).some(([key, value]) => key !== "q" && key !== "cited" && value !== "") || undefined}>
       <summary className="cursor-pointer py-2 font-sans text-sm font-semibold text-nitrogen">Advanced filters</summary>
       <div className="mt-2 grid gap-3 font-sans text-sm font-semibold sm:grid-cols-2">
         <label>
@@ -43,10 +43,6 @@ export function CatalogFilters({ filters, update }: {
         <label>
           Exact residue count
           <input className={field} type="number" min="1" step="1" value={filters.residues} onChange={(event) => update("residues", event.target.value)} />
-        </label>
-        <label className="flex min-h-11 items-center gap-2 self-end">
-          <input type="checkbox" className="size-5 accent-nitrogen" checked={filters.cited === "1"} onChange={(event) => update("cited", event.target.checked ? "1" : "")} />
-          Cited only (verified, non-placeholder sources)
         </label>
         <label>
           Minimum molar mass (g/mol)

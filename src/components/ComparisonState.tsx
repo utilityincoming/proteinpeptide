@@ -6,6 +6,7 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from "
 
 const storageKey = "proteinpeptide.comparison";
 const limit = 4;
+const slugs = new Set(process.env.COMPARISON_SLUGS!.split(","));
 
 export function comparisonHref(selected: string[]) {
   if (selected.length === 2) return `/compare/${[...selected].sort().join("-vs-")}`;
@@ -22,7 +23,7 @@ const Context = createContext<{
   toggle: () => {},
 });
 
-export function ComparisonProvider({ children, slugs }: { children: ReactNode; slugs: string[] }) {
+export function ComparisonProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const [selected, setSelected] = useState<string[]>([]);
   const [ready, setReady] = useState(false);
@@ -35,7 +36,7 @@ export function ComparisonProvider({ children, slugs }: { children: ReactNode; s
       const url = new URL(window.location.href);
       const explicit = url.pathname === "/compare" ? url.searchParams.get("compounds") : null;
       const source = explicit ?? saved;
-      const valid = [...new Set(source.split(",").filter((slug) => slugs.includes(slug)))].slice(0, limit);
+      const valid = [...new Set(source.split(",").filter((slug) => slugs.has(slug)))].slice(0, limit);
       setSelected(valid);
       setReady(true);
       if (url.pathname === "/compare") {
@@ -51,7 +52,7 @@ export function ComparisonProvider({ children, slugs }: { children: ReactNode; s
       window.removeEventListener("popstate", sync);
       window.removeEventListener("storage", sync);
     };
-  }, [pathname, slugs]);
+  }, [pathname]);
 
   function toggle(slug: string) {
     const included = selected.includes(slug);

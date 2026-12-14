@@ -39,6 +39,12 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_catalog_search_metadata(self):
+        page = Page("/")
+        self.assertIn("<title>Protein and peptide catalog — sequences and evidence tiers</title>", page.html)
+        site, = [n for n in page.graph if n["@type"] == "WebSite"]
+        self.assertEqual(site["potentialAction"]["target"]["urlTemplate"], ORIGIN + "/?q={search_term_string}")
+
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
@@ -75,7 +81,10 @@ class ProductionSEO(unittest.TestCase):
             self.assertIn("Allow: /", robots)
             self.assertIn("Sitemap: " + ORIGIN + "/sitemap.xml", robots)
         with urlopen(LOCAL + "/sitemap.xml") as response:
-            urls = [n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")]
+            root = ElementTree.parse(response).getroot()
+            urls = [n.text for n in root.iterfind(".//{*}loc")]
+            for entry in root:
+                self.assertTrue(entry.findtext("{*}lastmod"), entry.findtext("{*}loc"))
         self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn(ORIGIN + "/history", urls)
         self.assertIn(ORIGIN + "/story", urls)
@@ -90,6 +99,7 @@ class ProductionSEO(unittest.TestCase):
                 page = Page("/compounds/" + slug)
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
+                self.assertEqual(medical["dateModified"], medical["lastReviewed"])
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
                 self.assertEqual("tier-clinical" in ids, slug != "tb-500")
@@ -157,6 +167,10 @@ class ProductionSEO(unittest.TestCase):
                 expected = {urljoin(ORIGIN, "/compounds/" + slug + "#entity") for slug in slugs}
                 self.assertEqual({ref["@id"] for ref in refs}, expected)
                 self.assertTrue(expected <= {n.get("@id") for n in nodes})
+                if len(slugs) == 2:
+                    article, = [n for n in nodes if n["@type"] == "Article"]
+                    self.assertEqual(article["about"], medical["about"])
+                    self.assertEqual(article["dateModified"], medical["lastReviewed"])
 
 
 if __name__ == "__main__":
