@@ -32,3 +32,40 @@ Live GET response bodies measured by curl without requesting compression were 23
 
 1. **Open — versioned export.** src/app/catalog-search/route.ts:9–20 and src/app/quick-jump/route.ts:13–28 are search projections. Neither exports the dataset. Use the public records from src/lib/catalog.ts:340–348, claim tiers and original fields from src/lib/compound.ts:12–19,68–110 and molecular data from src/lib/molecular-data.ts:75 onward. Add a separate versioned JSON response and link from src/app/method/page.tsx:12–23. Preserve missing fields and original date precision.
 2. **Proposal only.** src/lib/guides.ts:14–97 defines nine hubs and resolves pairs. src/app/topics/[topic]/page.tsx:8–40,57–68 generates their pages and comparison links. Evaluate six additional groups against src/lib/compare-pairs.ts:4–22 and existing coverage. Pair counts alone do not establish search demand.
+
+## Follow-on audit · content and integrity
+
+Source lines below refer to topics/six-guides at ccb1e54. Production branch origin/main at c3a8643 contains PR #72 and nine guides. The two additional local commits add six other guides and tests. No local or remote Git tags exist. Use fbab45c (first audit baseline) for the commit inventory, c3a8643^1 (6309238) for the merged optimization diff and c3a8643 for the two local commits. The history report separates those diffs. The optimization diff does not change the comparison page, header measurement or shortcut component. Avoid attributing those behaviors to that merge.
+
+### Phase 1 · repairs
+
+1. src/app/compare/[slugs]/page.tsx:76–100 sets title, description and canonical without social overrides. src/app/layout.tsx:41–52 supplies website defaults. Share the actual lede at compare/[slugs]/page.tsx:130–134,198 with metadata. Match src/app/compounds/[slug]/page.tsx:39–47 for article metadata and check the rendered Twitter title. See scripts/test_seo.py:138–165.
+2. src/app/compare/[slugs]/page.tsx:193–220 puts H1, lede, guides, summary and visual before the breadcrumb. The brief gives conflicting placements. Prefer its explicit final order of breadcrumb, H1, lede, guides, body, consistent with src/components/CompoundView.tsx:319–326. Guides already follow the lede.
+3. src/app/page.tsx:15–36 retains part totals but slices class rows. src/components/RecordIndex.tsx:19–34,146–168,173–188 uses the displayed length for the class badge. Carry totals independently of preview and filter counts. src/lib/catalog.ts:356–368,396–411 distinguishes global classes from part subsets. src/components/ClassTable.tsx:34–36 already separates matches and total.
+4. src/app/sitemap.ts:9–22 assigns a build timestamp to static pages. src/lib/content-dates.ts is absent. Require traceable copy dates by path, including guides and classes. Preserve record and comparison review dates. No fallback to the current clock.
+5. src/proxy.ts:3–13 already returns 308. The previous local sweep covered all 430 reversed indexable pairs. src/app/layout.tsx:74–85 and src/components/SiteNav.tsx:20–28 measure the rendered header with ResizeObserver. Consumers are src/app/globals.css:116 and src/components/CompoundView.tsx:346. Prior resize checks matched actual heights. Reproduce before changing. src/components/CatalogPalette.tsx:53 already space-separates shortcuts. src/components/ComparisonState.tsx:83–94 lacks route-based styling and aria-current, unlike src/components/SiteNav.tsx:33–51. Cover /compare and /compare/* independently of saved selection.
+
+### Phase 2 · integrity
+
+1. scripts/check-integrity.mjs is absent. Check public data from src/lib/catalog.ts:340–348 against these consumers.
+   - Identity links come from src/components/CompoundView.tsx:211–213,293–300 and src/lib/structured-data.ts:69–76. The REF-only filters differ in URL criteria.
+   - The residue field is molecularData().count in src/lib/molecular-data.ts:75–112 and src/components/CompoundView.tsx:250–253. src/app/catalog.json/route.ts:7–20 exports claims and sequences without a dedicated residueCount or identitySources field.
+   - Compare src/lib/structured-data.ts:159–175 and src/app/sitemap.ts:20–22 independently against both record reviews. Both use src/lib/compare-pairs.ts:25–27.
+   - Check registry provenance against src/lib/compound.ts:12–21,68–93 and src/lib/structured-data.ts:69–76. Distinguish a registry entry from a paper mentioning an identifier.
+   - Compare rendered cited tiers at src/components/CompoundView.tsx:41–56 against src/lib/compound.ts:263–286. Ignore placeholders and empty tier headings.
+2. IGF-1 DES is blocked for a numeric count. src/lib/catalog-stubs.ts:459–469 (PMID 3390164) reports missing Gly-Pro-Glu. src/lib/research.ts:369–373 (PMID 2005410) reports rat tracer clearance. Neither gives a total or full sequence. Do not subtract three from another record. Both claims are PRE. src/lib/compound.test.ts:207–211 explicitly protects this. The 1988 paper supports a PRE identity observation. A REF-only identity field requires separate evidence. Keep tier unchanged.
+3. package.json:8–15 and .github/workflows/ci.yml:17–29 own build, scripts and CI. Neither new check exists. The previous browser suite runs outside the repository. A rendered voice check needs built output or a separate rendering step. Avoid recursive build calls.
+4. src/app/compare/[slugs]/page.tsx:57–70,176–179,252–264 searches for generic phrases and always includes the row. Require a cited named target and a claim link. Hide a doubly empty row.
+5. src/app/page.tsx:65 counts definitions. src/lib/compound.ts:12–21,285–286 separates definitions from usage. The production-mode export contains only REF, CLIN and PRE claims.
+
+### Phase 3 · coverage
+
+1. src/components/CompoundView.tsx:315,376–387 selects the first claim with a limitation. See src/lib/compound.ts:68–86,274–286 and src/lib/research.ts:7–30. Ten of 78 built records lack the block. They are octreotide, insulin, epo, filgrastim, insulin-lispro, darbepoetin, pegfilgrastim, liraglutide, dulaglutide and leuprolide. This list follows catalog order. No traffic ranking was established. Check each strongest claim, limitation and tier separately.
+2. src/lib/guides.ts:14–85 contains nine merged guides, including growth-hormone-secretagogues at 72–77. Lines 87–134 contain six local guides on different questions. Lines 137–147 require indexable pairs and featured summaries. src/app/topics/[topic]/page.tsx:8–40,57–74 renders description before question. Preserve existing URLs. Distinguish the GHRH/GHRP split, insulin time-action and fragment versus analog from existing coverage. Verify support for jurisdiction, registry and half-life topics before drafting. Do not assume missing measurements or jurisdictional rules.
+3. src/app/llms.txt/route.ts:14–26 has no Topics section. Generate links from guides, as src/app/sitemap.ts:12–13 does. Six additional distinct guides produce 21 locally versus 15 from main alone. Avoid duplicate slugs.
+4. src/components/GuideLinks.tsx:4–11 matches exact pairs and src/app/compare/[slugs]/page.tsx:199 renders them. Only 46 of 430 local indexable pages have guide navigation. Use src/lib/compare-pairs.ts:4–23 for same-class candidates and scripts/test_seo.py:48–79 for backlinks. The two-record interferon class has one pair and zero same-class siblings. Do not manufacture links. Distinguish the 430 indexable pairs from arbitrary cross-class comparisons.
+
+### Phase 4 · voice
+
+1. scripts/check-voice.mjs is absent. Register at package.json:8–15 and .github/workflows/ci.yml:17–29. No tracked MDX files. Include rendered text from TSX and imported data, including src/lib/guides.ts:14–134, src/components/CompoundView.tsx:376–387 and src/app/compare/[slugs]/page.tsx:130–135,193–220. Skip markup, scripts and code punctuation.
+2. Preserve source locations through rendering. Report each banned phrase, exclamation and body sentence over 40 words with file and line. Distinguish verbatim source titles at src/lib/compound.ts:75–78 and src/components/CompoundView.tsx:382–384. Stop for quoted hits before edits. No voice or integrity gate was implemented or run during orientation.
