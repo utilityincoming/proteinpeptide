@@ -140,3 +140,9 @@ The selected list on /compare now shows one example per represented molecular cl
 Starting from merge 3e9ffbb, twenty comparisons gained dedicated answers. All 28 hematopoietic comparisons now have dedicated answers. The new answers explain the different control groups in anemia and chemotherapy trials, distinguish febrile neutropenia from hospitalization for it and identify which blood cell populations each protein record describes.
 
 The audit counts 315 dedicated answers and 480 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+## Batch 19, December 14, 2026
+
+Starting from merge 772df8a, twenty-seven comparisons gained dedicated answers. All 36 pairs among cetrorelix, ganirelix, goserelin, histrelin, kisspeptin-10, leuprolide, nafarelin, oxytocin and triptorelin now have dedicated answers. The new answers distinguish hormone responses from menstrual recovery and pregnancy, and explain how the postpartum trial counted bleeding and additional medication use.
+
+The audit counts 342 dedicated answers and 453 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 33 of 78 reproductive comparison pages.
