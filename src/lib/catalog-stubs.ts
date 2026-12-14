@@ -1065,7 +1065,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-14",
     overview:
       "The Victoza label describes approved uses. The LEADER trial measured cardiovascular events in patients with type 2 diabetes at high cardiovascular risk.",
     claims: [
@@ -1104,7 +1104,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-14",
     overview:
       "Dulaglutide is a fusion protein containing a GLP-1 analog. The Trulicity label describes glycemic control. REWIND examined cardiovascular outcomes in adults with type 2 diabetes.",
     claims: [
