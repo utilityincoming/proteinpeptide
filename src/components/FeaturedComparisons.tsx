@@ -46,7 +46,7 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
         <p className="mt-1 text-sm text-muted">These entries summarize separate sources. They cannot establish a head-to-head result.</p>
         {findings.map(({ record, finding }) => {
           if (!finding) return null;
-          const { claim, topic } = finding;
+          const { claim, topic, identity } = finding;
           return (
             <div key={record.slug} className="mt-4">
               <h3 className="font-semibold">{record.name} · {topic}</h3>
@@ -58,6 +58,14 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
                   {claim.source}
                 </Link>{" "}{evidenceDate(claim)}
               </p>
+              {identity && (
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
+                  <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${identity.id}`}>
+                    {record.name} identity
+                  </Link>
+                  {" · "}{identity.summary ?? identity.text}
+                </p>
+              )}
             </div>
           );
         })}

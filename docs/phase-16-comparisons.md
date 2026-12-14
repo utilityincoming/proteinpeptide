@@ -1,0 +1,24 @@
+# Phase 16 comparison audit
+
+Run `npm run --silent audit:comparisons` to produce a JSON inventory from the indexable pairs. The baseline is merge 2a291af. The audit counts exact matches in the evidence prose, excluding headings, claim labels, links, tables and standard disclaimers. A block contains either the dedicated answer or the ordered source excerpts and any accompanying identity details.
+
+| Measure | Before | After |
+| --- | ---: | ---: |
+| Indexable pairs | 797 | 797 |
+| Distinct search descriptions | 797 | 797 |
+| Dedicated answers | 74 | 84 |
+| Distinct evidence blocks | 750 | 797 |
+| Pages where every evidence paragraph occurs elsewhere | 718 | 708 |
+| Metabolic pairs with separate excerpts | 258 | 248 |
+
+## What changed
+
+Two insulin pump records shared one crossover study. Two basal insulin records shared DEVOTE. Ganirelix and cetrorelix shared an ovarian stimulation trial. The shared results belong on both records. The comparison pages that use these excerpts now link to a separate identity claim for each of the six compounds. This adds context to 101 pages without changing the clinical findings.
+
+Ten metabolic comparisons now address a question about the specific pair. Five cover cardiovascular trial populations and outcomes across REWIND, LEADER, EXSCEL and ELIXA. Five cover weight studies of cagrilintide, mazdutide, retatrutide and survodutide. Each answer links to both existing claims. No passage checks or scientific review dates changed.
+
+## How to use the inventory
+
+The allParagraphsReused list flags candidates for editorial review. A unique combination can still repeat familiar material. Conversely, reusing a precise trial finding can be appropriate. Check for a question the two sources can jointly answer before adding prose. The largest remaining groups with separate excerpts are metabolic (248), growth hormone family (141) and endocrine (100).
+
+The audit measures text reuse and says nothing about Google's chosen canonical or indexing status. Before removing a page from the sitemap, inspect the URL in Search Console and examine its queries alongside those of the nearest comparison. This pass leaves all routes, canonicals and indexing directives intact.

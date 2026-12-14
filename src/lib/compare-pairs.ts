@@ -1,3 +1,4 @@
+import { comparisonEdit } from "./comparison-evidence";
 import { compounds } from "./catalog";
 import { hasVerifiedClaims, type Compound } from "./compound";
 
@@ -47,5 +48,5 @@ const comparisonContentDate = "2026-12-13";
 
 export function comparisonModified(first: Compound, second: Compound) {
   const reviewed = latestReview(first, second);
-  return reviewed && reviewed > comparisonContentDate ? reviewed : comparisonContentDate;
+  return [reviewed, comparisonContentDate, comparisonEdit(first, second)].filter(Boolean).sort().at(-1)!;
 }
