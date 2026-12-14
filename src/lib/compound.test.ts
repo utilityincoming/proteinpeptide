@@ -869,3 +869,20 @@ test("a vs query matches distinct sides of a comparison in either order", async 
     assert.ok(!results.some(e => e.href === "/compare/adiponectin-vs-insulin-lispro"));
   }
 });
+
+test("direct insulin comparisons cite the same 52-week trial on both records", () => {
+  for (const [pair, pmid] of [
+    ["insulin-aspart-vs-semaglutide", "35546450"],
+    ["insulin-degludec-vs-tirzepatide", "34370970"],
+    ["insulin-lispro-vs-tirzepatide", "37786396"],
+  ]) {
+    const id = "pmid-" + pmid;
+    assert.deepEqual(featuredPairs[pair].citations, [id, id]);
+    for (const slug of pair.split("-vs-")) {
+      const claim = getCompound(slug)!.claims.find(c => c.id === id)!;
+      assert.equal(claim.locator?.url, "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/#abstract");
+      assert.match(claim.text, /52/);
+      assert.ok(claim.limitation);
+    }
+  }
+});

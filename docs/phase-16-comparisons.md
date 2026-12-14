@@ -152,3 +152,15 @@ The audit counts 342 dedicated answers and 453 pages with entirely reused eviden
 Starting from merge 6f45827, thirty-three comparisons involving AMH, prolactin, relaxin-1 or SHBG gained dedicated answers. All 78 reproductive comparisons now have dedicated answers. The new answers explain how to count separate chains, distinguish protein binding capacity from measurements in blood and identify the outcomes researchers used to assess ovarian function.
 
 The audit counts 375 dedicated answers and 420 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+## Batch 21, December 14, 2026
+
+Starting from merge b66415a, twenty-six comparisons gained dedicated answers. All 45 indexable pairs involving semaglutide or tirzepatide now have dedicated answers. The audit counts 401 dedicated answers and 394 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 162 of 276 metabolic pages.
+
+Three comparisons now cite the same randomized trial on both compound records. The December 14 checks covered the study abstracts and the reported 52-week HbA1c outcomes.
+
+| Trial | Direct comparison | Interpretation |
+| --- | --- | --- |
+| [SUSTAIN 11](https://pubmed.ncbi.nlm.nih.gov/35546450/#abstract) | Semaglutide and insulin aspart | Both groups continued glargine and metformin. |
+| [SURPASS-3](https://pubmed.ncbi.nlm.nih.gov/34370970/#abstract) | Tirzepatide and insulin degludec | The range covers three tirzepatide group means. |
+| [SURPASS-6](https://pubmed.ncbi.nlm.nih.gov/37786396/#abstract) | Tirzepatide and insulin lispro | The primary comparison pooled tirzepatide groups. Participants continued glargine. |

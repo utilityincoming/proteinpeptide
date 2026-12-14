@@ -37,6 +37,27 @@ const surpass = paper("clinical", 34170647, "Frías et al., NEJM, SURPASS-2", "2
   "In the open-label SURPASS-2 trial in adults with type 2 diabetes, mean HbA1c declined more in each tirzepatide arm than in the semaglutide arm at 40 weeks.",
   "The comparison covers the regimens and glycemic endpoint studied in SURPASS-2. It cannot rank the compounds for other populations or outcomes.");
 
+function insulinTrial(pmid: number, source: string, date: string, text: string, limitation: string): Claim {
+  const claim = paper("clinical", pmid, source, date, text, limitation);
+  return {
+    ...claim,
+    checkedOn: "2026-12-14",
+    locator: { label: "Study abstract", url: claim.url + "#abstract" },
+  };
+}
+
+const sustain11 = insulinTrial(35546450, "Kellerer et al., Diabetes Obesity and Metabolism, SUSTAIN 11", "2022-06-29",
+  "In SUSTAIN 11, 1,748 adults with type 2 diabetes continued optimized insulin glargine and metformin. At 52 weeks, mean HbA1c fell by 1.5 percentage points with added semaglutide and 1.2 points with added insulin aspart.",
+  "Both groups continued basal insulin. The trial compared add-on treatments.");
+
+const surpass3 = insulinTrial(34370970, "Ludvik et al., Lancet, SURPASS-3", "2021-08-06",
+  "In SURPASS-3, mean HbA1c fell by 1.93 to 2.37 percentage points across three tirzepatide groups and by 1.34 points with insulin degludec at week 52 in adults with type 2 diabetes.",
+  "Participants took metformin with or without an SGLT2 inhibitor. The range describes the three group means.");
+
+const surpass6 = insulinTrial(37786396, "Rosenstock et al., JAMA, SURPASS-6", "2023-11-01",
+  "In SURPASS-6, adults with type 2 diabetes added tirzepatide or insulin lispro to insulin glargine. At 52 weeks, estimated mean HbA1c fell by 2.1 percentage points across the pooled tirzepatide groups and 1.1 points with lispro.",
+  "The pooled estimate combines the tirzepatide groups. Both groups received basal insulin.");
+
 const devote = paper("clinical", 28605603, "Marso et al., NEJM, DEVOTE", "2017-06-12",
   "In DEVOTE, a first major cardiovascular event occurred in 8.5% of participants assigned to insulin degludec and 9.3% assigned to insulin glargine (hazard ratio 0.91, 95% CI 0.78–1.06).",
   "The trial met its prespecified noninferiority criterion in adults with type 2 diabetes at high cardiovascular risk. The confidence interval includes 1, so these results do not establish superiority.");
@@ -224,7 +245,7 @@ const studies: Record<string, Claim[]> = {
       "After vaginal birth, blood loss of at least 500 mL or use of additional uterotonic agents occurred in 14.4% of the oxytocin group and 14.5% of the heat-stable carbetocin group.",
       "Carbetocin met the noninferiority criterion for this composite outcome. The trial did not establish noninferiority for blood loss of at least 1,000 mL alone."),
   ],
-  "insulin-degludec": [devote],
+  "insulin-degludec": [devote, surpass3],
 
   "mots-c": [
     paper("preclinical", 25738459, "Lee et al., Cell Metabolism", "2015-03",
@@ -416,6 +437,7 @@ const studies: Record<string, Claim[]> = {
     paper("preclinical", 26308095, "Lau et al., Journal of Medicinal Chemistry", "2015-09-11",
       "In the binding experiments, semaglutide had higher albumin affinity than liraglutide."),
     surpass,
+    sustain11,
   ],
   tirzepatide: [
     structure("tirzepatide-identity", 156588324,
@@ -424,9 +446,13 @@ const studies: Record<string, Claim[]> = {
     paper("preclinical", 30473097, "Coskun et al., Molecular Metabolism", "2018-10-03",
       "LY3298176 (tirzepatide) activated both GIP and GLP-1 receptor signaling in cell assays."),
     surpass,
+    surpass3,
+    surpass6,
   ],
+  "insulin-lispro": [surpass6],
   "insulin-aspart": [
     pumpTrial,
+    sustain11,
     {
       id: "aspart-b28", tier: "reference", date: catalogReview, checkedOn: catalogReview,
       source: "PubChem CID 16132418. Registry lookup.", url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
