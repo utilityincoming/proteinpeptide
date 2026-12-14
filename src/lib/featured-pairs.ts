@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "bpc-157-vs-humanin": {
+    edited: "2026-12-14",
+    question: "Did the two experiments measure how cells survived injury?",
+    answer: "The BPC-157 investigators tracked movement of fibroblasts from rat Achilles tendon in culture. The Humanin investigators examined cell death after exposure to amyloid beta in cultured neuronal cells. Increased movement in the tendon experiment leaves the survival of those cells an open question.",
+    citations: ["pmid-21030672", "pmid-11371646"],
+  },
+  "bpc-157-vs-mots-c": {
+    edited: "2026-12-14",
+    question: "Can the exercise study explain the reports of knee pain relief?",
+    answer: "The MOTS-c investigators measured a rise in naturally produced peptide in muscle and circulation after exercise. The BPC-157 investigators obtained reports of improved knee pain by telephone from 11 of 12 people who received BPC-157 alone. Neither finding links the change in MOTS-c to those pain reports.",
+    citations: ["pmid-34324435", "pmid-33473109"],
+  },
+  "bpc-157-vs-shlp2": {
+    edited: "2026-12-14",
+    question: "What changed in the tendon and fat cell experiments?",
+    answer: "BPC-157 increased the migration of cultured fibroblasts from rat Achilles tendon. SHLP2 enhanced differentiation of 3T3-L1 preadipocytes. Migration describes cells moving, while differentiation describes cells acquiring specialized characteristics. Neither measure tells us how quickly a tendon healed in a patient.",
+    citations: ["pmid-21030672", "pmid-27070352"],
+  },
+  "epitalon-vs-shlp2": {
+    edited: "2026-12-14",
+    question: "Which experiment measured telomere length?",
+    answer: "Researchers observed telomere elongation in cultured human fetal fibroblasts exposed to Epitalon. The SHLP2 study examined differentiation of preadipocytes in culture. The differentiation finding gives no estimate of telomere length, and neither study measured human lifespan.",
+    citations: ["pmid-12937682", "pmid-27070352"],
+  },
+  "epitalon-vs-ll-37": {
+    edited: "2026-12-14",
+    question: "What does human tissue mean in these two laboratory reports?",
+    answer: "The Epitalon researchers studied human fetal fibroblasts in culture and observed telomere elongation. The LL-37 researchers used a human skin culture model in which antibodies against LL-37 inhibited formation of new surface epithelium. Human describes the origin of the samples in both experiments. Neither measured wound closure in patients.",
+    citations: ["pmid-12937682", "pmid-12603850"],
+  },
+  "epitalon-vs-tb-500": {
+    edited: "2026-12-14",
+    question: "Does the fibroblast wound assay tell us anything about telomeres?",
+    answer: "The wound assay cited for TB-500 found significant activity relative to control only for the metabolite Ac-LKKTE. The Epitalon study measured telomere elongation in cultured fibroblasts. Using fibroblasts in both studies does not establish that telomere changes explain the wound assay result.",
+    citations: ["pmid-12937682", "pmid-38382158"],
+  },
+  "epitalon-vs-thymosin-alpha-1": {
+    edited: "2026-12-14",
+    question: "How does adult lifespan differ from mortality at 28 days?",
+    answer: "The Epitalon investigators reported an 11–16% increase in adult lifespan in fruit flies. The TESTS trial counted deaths within 28 days among adults with sepsis who received thymosin alpha-1 or placebo. The trial percentages describe deaths by a fixed date and cannot establish a change in human lifespan.",
+    citations: ["pmid-11087911", "pmid-39814420"],
+  },
+  "ghk-cu-vs-humanin": {
+    edited: "2026-12-14",
+    question: "Does increased collagen synthesis establish a survival benefit for cells?",
+    answer: "The GHK-Cu study reported increased collagen synthesis in fibroblast cultures. The Humanin experiment tracked whether cultured neuronal cells survived exposure to amyloid beta. Measuring the amount of collagen a culture produces leaves the number of surviving cells undetermined.",
+    citations: ["pmid-3169264", "pmid-11371646"],
+  },
+  "ghk-cu-vs-mots-c": {
+    edited: "2026-12-14",
+    question: "Which evidence concerns people with diabetic ulcers?",
+    answer: "The GHK-Cu study compared gel with vehicle under standardized wound care and reported greater median plantar ulcer area closure with the gel. The MOTS-c study examined the development of insulin resistance in mice fed a high-fat diet. That metabolic finding provides no measure of ulcer healing in people.",
+    citations: ["pmid-17147644", "pmid-25738459"],
+  },
+  "ghk-cu-vs-shlp2": {
+    edited: "2026-12-14",
+    question: "Which cell type did each laboratory study examine?",
+    answer: "The GHK-Cu investigators measured collagen synthesis in fibroblasts. The SHLP2 investigators studied 3T3-L1 preadipocytes and reported increased differentiation. The two experiments differ in both the cells under observation and the biological process that researchers tracked.",
+    citations: ["pmid-3169264", "pmid-27070352"],
+  },
+  "humanin-vs-ll-37": {
+    edited: "2026-12-14",
+    question: "How did the researchers investigate the role of each peptide in cell culture?",
+    answer: "The Humanin study examined protection against amyloid beta–induced cell death in neuronal cells expressing Humanin. The LL-37 investigators used antibodies against the peptide and observed less formation of new surface epithelium in skin culture. The antibody experiment addresses what happens when researchers interfere with LL-37 activity.",
+    citations: ["pmid-11371646", "pmid-12603850"],
+  },
+  "ll-37-vs-mots-c": {
+    edited: "2026-12-14",
+    question: "Which study compared a peptide with placebo in patients?",
+    answer: "The LL-37 trial assessed venous leg ulcer healing and found no significant difference from placebo across the full randomized population. The MOTS-c exercise study measured changes in naturally produced peptide in muscle and circulation. A rise after exercise cannot establish a treatment effect on ulcers.",
+    citations: ["pmid-34687253", "pmid-33473109"],
+  },
   "linaclotide-vs-teduglutide": {
     edited: "2026-12-14",
     question: "What does a week represent in each gastrointestinal study?",

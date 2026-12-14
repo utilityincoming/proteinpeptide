@@ -102,3 +102,9 @@ The audit counts 204 dedicated answers and 591 pages with entirely reused eviden
 Starting from merge d889e07, twelve endocrine comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The answers explain how the gastrointestinal and endocrine studies counted responders, measured changes in weekly support volume and distinguished hormone measurements from clinical outcomes.
 
 The audit counts 216 dedicated answers and 579 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 76 of 105 endocrine pages.
+
+## Batch 13, December 14, 2026
+
+Starting from merge 792e4e4, twelve named peptide comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The answers distinguish exercise observations from treatment effects, telomere changes from lifespan and cell culture findings from patient wound outcomes.
+
+The audit counts 228 dedicated answers and 567 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 33 of 66 named peptide comparison pages.
