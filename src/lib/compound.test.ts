@@ -1,3 +1,4 @@
+import { GET as exportCatalog } from "../app/catalog.json/route";
 import { comparisonDescription, comparisonFinding } from "./comparison-evidence";
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
@@ -500,4 +501,24 @@ test("multi-track alignment keeps chain boundaries and residue positions per cha
   const [, lisproSummary, self] = summarizeTracks(columns, 3);
   assert.equal(lisproSummary.substitution, 2);
   assert.equal(self.identity, 100);
+});
+
+test("catalog export preserves claim fields, tier order and published sequences", async () => {
+  const data = await exportCatalog().json();
+  assert.equal(data.schemaVersion, 1);
+  assert.deepEqual(data.tiers.map((tier: { id: string }) => tier.id), EVIDENCE_TIERS);
+  assert.equal(data.compounds.length, compounds.length);
+  for (const [index, record] of compounds.entries()) {
+    const row = data.compounds[index];
+    assert.equal(row.slug, record.slug);
+    assert.equal(row.lastReviewed, record.lastReviewed);
+    assert.deepEqual(row.chains, molecularData(record).chains);
+    assert.equal(row.notation, molecularData(record).notation);
+    assert.equal(row.claims.length, record.claims.length);
+    for (const [i, claim] of record.claims.entries()) {
+      const { dateLabel, ...fields } = row.claims[i];
+      assert.ok(dateLabel);
+      assert.deepEqual(fields, JSON.parse(JSON.stringify(claim)));
+    }
+  }
 });
