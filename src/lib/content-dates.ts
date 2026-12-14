@@ -1,17 +1,22 @@
 // Git author dates of copy changes, including embedded guides and listings.
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
+  "/topics/adipokines": "2026-12-13",
+  "/topics/blood-cell-development": "2026-12-13",
+  "/topics/neurotrophins": "2026-12-13",
+  "/topics/reproductive-hormone-precursors": "2026-12-13",
+  "/topics/phosphate-hormones": "2026-12-13",
   "/": "2026-12-13", // c785197
   "/method": "2026-12-13", // 4a28c3c
   "/trust": "2026-12-13",
   "/glossary": "2026-12-13", // dbaac4c
   "/story": "2026-12-01", // 50fe117
   "/sources": "2026-12-13", // f702ab7
-  "/classes": "2026-12-12", // 77c63e1
+  "/classes": "2026-12-13",
 
   // Class pages and the first nine guides, f13173d through 0b8befe.
-  "/classes/hematopoietic": "2026-12-12",
-  "/classes/growth-factors": "2026-12-12",
+  "/classes/hematopoietic": "2026-12-13",
+  "/classes/growth-factors": "2026-12-13",
   "/classes/immunomodulators": "2026-12-12",
   "/classes/melanocortin": "2026-12-12",
   "/classes/named": "2026-12-12",

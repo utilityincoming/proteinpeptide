@@ -3,6 +3,16 @@ import { featuredPairs } from "./featured-pairs";
 
 // Keep each short topic attached to its supporting claim even when records are reordered.
 const topics: Record<string, string> = {
+  "adiponectin-uniprot": "insulin sensitivity",
+  "leptin-uniprot": "energy balance",
+  "kit-ligand-uniprot": "stem cell maintenance",
+  "thrombopoietin-uniprot": "megakaryocyte development",
+  "bdnf-uniprot": "NTRK2 signaling",
+  "ngf-uniprot": "sensory neuron development",
+  "prolactin-uniprot": "lactation",
+  "relaxin-1-uniprot": "relaxin chains",
+  "fgf23-uniprot": "phosphate regulation",
+  "parathyroid-hormone-uniprot": "calcium balance",
   "pmid-15292323": "serum IGF-I in adolescents",
   "pmid-17192294": "height velocity in children",
   "pmid-20554713": "visceral fat area on CT",

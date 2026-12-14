@@ -5,6 +5,31 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "adiponectin-vs-leptin": {
+    question: "Why does GBP28 appear in a search for adiponectin?",
+    answer: "GBP28 is an earlier name for adiponectin. ADIPOQ identifies its gene. Leptin has a separate gene, LEP, and a different receptor. The names help distinguish which signaling pathway a paper examined.",
+    citations: ["adiponectin-uniprot", "leptin-uniprot"],
+  },
+  "kit-ligand-vs-thrombopoietin": {
+    question: "Does a single KIT ligand entry describe just one chain length?",
+    answer: "UniProt gives KIT ligand two endpoints. The longer chain extends to position 273 and the soluble form ends at 190. Thrombopoietin has a separate entry with a chain spanning positions 22–353. Specify the form before comparing lengths.",
+    citations: ["kit-ligand-uniprot", "thrombopoietin-uniprot"],
+  },
+  "bdnf-vs-ngf": {
+    question: "Which forms have nearly equal chain lengths?",
+    answer: "The mature human BDNF chain spans 119 residues and human beta-NGF spans 120. Their receptor annotations differ. BDNF signals through NTRK2, while the NGF entry describes binding to NTRK1 and NGFR.",
+    citations: ["bdnf-uniprot", "ngf-uniprot"],
+  },
+  "prolactin-vs-relaxin-1": {
+    question: "Why would counting from the first to the last position give the wrong answer for relaxin-1?",
+    answer: "The B chain occupies positions 23–53 and the A chain occupies 163–185. A continuous count would include the intervening segment. Prolactin has a continuous mature span from 29 through 227.",
+    citations: ["prolactin-uniprot", "relaxin-1-uniprot"],
+  },
+  "fgf23-vs-parathyroid-hormone": {
+    question: "Where does the precursor end and the intact hormone begin?",
+    answer: "The FGF23 precursor has 251 positions. Its intact hormone spans 25–251, with the two fragment annotations meeting between 179 and 180. The mature PTH chain spans positions 32–115 of its own precursor.",
+    citations: ["fgf23-uniprot", "parathyroid-hormone-uniprot"],
+  },
   "abaloparatide-vs-teriparatide": {
     question: "Was ACTIVE designed to establish superiority over teriparatide?",
     answer: "ACTIVE included an open-label teriparatide arm, but its primary fracture comparison was abaloparatide versus placebo. Both active groups had fewer new vertebral fractures than placebo. Those findings alone cannot rank the two peptides.",

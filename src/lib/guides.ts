@@ -14,6 +14,66 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    slug: "adipokines",
+    title: "Leptin and adiponectin",
+    description: "Leptin connects energy balance to signaling through LEPR. Adiponectin acts through ADIPOR1 and ADIPOR2 and helps regulate insulin sensitivity.",
+    question: "How do leptin and adiponectin relate to metabolism?",
+    reading: "The early studies asked different questions. One mapped a human gene called GBP28. The other examined the effect of a mutation in mice. To interpret a paper about weight change, look for measured body weight, a stated follow-up period and a comparison group. Neither gene location nor receptor identity supplies those results.",
+    pairs: ["adiponectin-vs-leptin"],
+    sources: [
+      { label: "Saito et al., Gene · PMID 10095105", href: "https://pubmed.ncbi.nlm.nih.gov/10095105/" },
+      { label: "Zhang et al., Nature · PMID 7984236", href: "https://pubmed.ncbi.nlm.nih.gov/7984236/" },
+    ],
+  },
+  {
+    slug: "blood-cell-development",
+    title: "KIT ligand and thrombopoietin",
+    description: "KIT ligand supports stem cell maintenance. Thrombopoietin acts on cells committed to the megakaryocyte lineage, which produces platelets.",
+    question: "Which stage of blood cell development does each protein affect?",
+    reading: "Start with the cell population in the methods. A study of stem cell maintenance can track survival, while a study of later development can count mature megakaryocytes or circulating platelets. A change in one count cannot establish a change in the others. Check the species as well. The early Mpl ligand paper described material isolated from pig plasma.",
+    pairs: ["kit-ligand-vs-thrombopoietin"],
+    sources: [
+      { label: "Anderson et al., Cell Growth Differ · PMID 1724381", href: "https://pubmed.ncbi.nlm.nih.gov/1724381/" },
+      { label: "de Sauvage et al., Nature · PMID 8202154", href: "https://pubmed.ncbi.nlm.nih.gov/8202154/" },
+    ],
+  },
+  {
+    slug: "neurotrophins",
+    title: "BDNF and nerve growth factor",
+    description: "A precursor includes regions that the mature protein lacks. The choice of form changes the length even when two papers cite the same gene.",
+    question: "Why do papers report different lengths for BDNF and NGF?",
+    reading: "For BDNF, the precursor form starting at position 19 and the mature chain starting at 129 share the same endpoint, 247. Check whether a study measured RNA, precursor protein or mature protein. Detecting BDNF messenger RNA in adult brain tissue leaves the amount of mature protein unresolved.",
+    pairs: ["bdnf-vs-ngf"],
+    sources: [
+      { label: "Jones et al., Proc Natl Acad Sci U S A · PMID 2236018", href: "https://pubmed.ncbi.nlm.nih.gov/2236018/" },
+      { label: "Ullrich et al., Nature · PMID 6688123", href: "https://pubmed.ncbi.nlm.nih.gov/6688123/" },
+    ],
+  },
+  {
+    slug: "reproductive-hormone-precursors",
+    title: "Prolactin and relaxin-1",
+    description: "Human prolactin has one annotated mature chain. The human relaxin-1 record identifies two chains separated by a stretch of precursor sequence.",
+    question: "How do prolactin and relaxin-1 differ after processing?",
+    reading: "Look for the gene symbol before using a study about relaxin. The original human gene study distinguished H1 from H2 and described ovarian expression of H2 during pregnancy. That observation cannot establish the same expression pattern for H1. The prolactin study instead examined genetic material from pituitary adenomas.",
+    pairs: ["prolactin-vs-relaxin-1"],
+    sources: [
+      { label: "Cooke et al., J Biol Chem · PMID 6260780", href: "https://pubmed.ncbi.nlm.nih.gov/6260780/" },
+      { label: "Hudson et al., EMBO J · PMID 6548702", href: "https://pubmed.ncbi.nlm.nih.gov/6548702/" },
+    ],
+  },
+  {
+    slug: "phosphate-hormones",
+    title: "FGF23 and parathyroid hormone",
+    description: "FGF23 reduces phosphate transport in kidney tubules. Parathyroid hormone acts on bone and kidney and helps regulate both calcium and phosphate.",
+    question: "How do FGF23 and parathyroid hormone regulate mineral balance?",
+    reading: "When a paper reports a hormone concentration, identify the molecule recognized by the assay. The FGF23 record lists an intact chain and two fragments. A result that includes fragments can answer a different question from a measurement restricted to intact hormone. For PTH, distinguish the endogenous hormone from any analog used in a study.",
+    pairs: ["fgf23-vs-parathyroid-hormone"],
+    sources: [
+      { label: "Yamashita et al., Biochem Biophys Res Commun · PMID 11032749", href: "https://pubmed.ncbi.nlm.nih.gov/11032749/" },
+      { label: "Hendy et al., Proc Natl Acad Sci U S A · PMID 6950381", href: "https://pubmed.ncbi.nlm.nih.gov/6950381/" },
+    ],
+  },
+  {
     slug: "growth-factors",
     title: "Growth factors and follistatin",
     description: "Compare IGF-1 and Long R3 IGF-I, then examine the evidence for EGF, follistatin, becaplermin and palifermin.",

@@ -1,0 +1,236 @@
+import type { Compound } from "./compound";
+
+const reviewed = "2026-12-13";
+
+export const referenceProteins: Compound[] = [
+  {
+    slug: "adiponectin", name: "Adiponectin", aliases: ["ADIPOQ", "GBP28"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
+    overview: "Adiponectin binds ADIPOR1 or ADIPOR2 and helps regulate fat metabolism and insulin sensitivity.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "adiponectin-uniprot", tier: "reference",
+        text: "Adiponectin binds ADIPOR1 or ADIPOR2 and helps regulate fat metabolism and insulin sensitivity. UniProt maps adiponectin to positions 19–244 of the human precursor, a span of 226 residues.",
+        limitation: "The chain annotation alone cannot predict an individual’s insulin response.",
+        source: "UniProtKB Q15848 (ADIPOQ). Entry version 234. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/Q15848/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-10095105", tier: "preclinical",
+        text: "Saito and colleagues mapped the human GBP28 gene to chromosome 3q27.",
+        source: "Saito et al., Gene. PMID 10095105.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/10095105/",
+        date: "1999", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "leptin", name: "Leptin", aliases: ["LEP", "ob protein"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
+    overview: "Leptin binds the leptin receptor LEPR and helps regulate energy balance and body weight.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "leptin-uniprot", tier: "reference",
+        text: "Leptin binds the leptin receptor LEPR and helps regulate energy balance and body weight. UniProt maps leptin to positions 22–167 of the human precursor, a span of 146 residues.",
+        limitation: "A receptor annotation gives no estimate of weight change in a clinical population.",
+        source: "UniProtKB P41159 (LEP). Entry version 222. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P41159/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-7984236", tier: "preclinical",
+        text: "Zhang and colleagues described profound obesity in mice with mutations in the ob gene and proposed a signaling role for its product in adipose tissue.",
+        source: "Zhang et al., Nature. PMID 7984236.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/7984236/",
+        date: "1994", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "kit-ligand", name: "KIT ligand", aliases: ["KITLG", "Stem cell factor", "SCF"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "hematopoietic",
+    overview: "KIT ligand binds KIT and participates in stem cell maintenance and blood cell formation.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "kit-ligand-uniprot", tier: "reference",
+        text: "KIT ligand binds KIT and participates in stem cell maintenance and blood cell formation. UniProt maps KIT ligand to positions 26–273 of the human precursor, a span of 248 residues.",
+        limitation: "UniProt also maps soluble KIT ligand to positions 26–190. The longer chain count applies only to the full KIT ligand entry.",
+        source: "UniProtKB P21583 (KITLG). Entry version 216. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P21583/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-1724381", tier: "preclinical",
+        text: "Anderson and colleagues identified two human mast cell growth factor transcripts. One lacked the sixth exon.",
+        source: "Anderson et al., Cell Growth Differ. PMID 1724381.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/1724381/",
+        date: "1991", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "thrombopoietin", name: "Thrombopoietin", aliases: ["THPO", "TPO"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "hematopoietic",
+    overview: "Thrombopoietin helps committed progenitors develop into mature megakaryocytes.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "thrombopoietin-uniprot", tier: "reference",
+        text: "Thrombopoietin helps committed progenitors develop into mature megakaryocytes. UniProt maps thrombopoietin to positions 22–353 of the human precursor, a span of 332 residues.",
+        limitation: "The developmental stage matters when interpreting a study that measures platelet production.",
+        source: "UniProtKB P40225 (THPO). Entry version 214. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P40225/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-8202154", tier: "preclinical",
+        text: "The Mpl ligand isolated from pig plasma activated the c-Mpl receptor and stimulated megakaryocyte and platelet production.",
+        source: "de Sauvage et al., Nature. PMID 8202154.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/8202154/",
+        date: "1994", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "bdnf", name: "Brain-derived neurotrophic factor", aliases: ["BDNF"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "growth_factors",
+    overview: "Brain-derived neurotrophic factor · BDNF activates signaling through NTRK2 and supports the survival of selected developing neurons.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "bdnf-uniprot", tier: "reference",
+        text: "BDNF activates signaling through NTRK2 and supports the survival of selected developing neurons. UniProt maps mature BDNF to positions 129–247 of the human precursor, a span of 119 residues.",
+        limitation: "UniProt also lists a precursor form spanning positions 19–247. A paper must identify the form before a reader can assign a chain length.",
+        source: "UniProtKB P23560 (BDNF). Entry version 236. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P23560/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-2236018", tier: "preclinical",
+        text: "Jones and colleagues detected messenger RNA for BDNF and neurotrophin-3 in adult human brain tissue.",
+        source: "Jones et al., Proc Natl Acad Sci U S A. PMID 2236018.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/2236018/",
+        date: "1990", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "ngf", name: "Nerve growth factor", aliases: ["NGF", "Beta-NGF"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "growth_factors",
+    overview: "Nerve growth factor supports the development and maintenance of sympathetic and sensory neurons and binds NTRK1 and NGFR.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "ngf-uniprot", tier: "reference",
+        text: "Nerve growth factor supports the development and maintenance of sympathetic and sensory neurons and binds NTRK1 and NGFR. UniProt maps beta-NGF to positions 122–241 of the human precursor, a span of 120 residues.",
+        limitation: "The human beta chain and a protein complex isolated from mouse tissue have different structural descriptions.",
+        source: "UniProtKB P01138 (NGF). Entry version 243. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P01138/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-6688123", tier: "preclinical",
+        text: "Ullrich and colleagues reported extensive similarity between the human and mouse coding regions for the nerve growth factor precursor.",
+        source: "Ullrich et al., Nature. PMID 6688123.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/6688123/",
+        date: "1983", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "prolactin", name: "Prolactin", aliases: ["PRL", "Lactogenic hormone"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "reproductive",
+    overview: "Prolactin acts primarily on the mammary gland to promote lactation.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "prolactin-uniprot", tier: "reference",
+        text: "Prolactin acts primarily on the mammary gland to promote lactation. UniProt maps prolactin to positions 29–227 of the human precursor, a span of 199 residues.",
+        limitation: "The reference entry provides no diagnostic threshold for a blood prolactin result.",
+        source: "UniProtKB P01236 (PRL). Entry version 222. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P01236/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-6260780", tier: "preclinical",
+        text: "Cooke and colleagues reported a DNA copy of human prolactin messenger RNA from pituitary adenomas that included the entire precursor coding sequence.",
+        source: "Cooke et al., J Biol Chem. PMID 6260780.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/6260780/",
+        date: "1981", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "relaxin-1", name: "Relaxin-1", aliases: ["RLN1", "H1 relaxin"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "reproductive",
+    overview: "Relaxin-1 · The human RLN1 entry identifies a B chain at positions 23–53 and an A chain at positions 163–185.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "relaxin-1-uniprot", tier: "reference",
+        text: "The human RLN1 entry identifies a B chain at positions 23–53 and an A chain at positions 163–185.",
+        limitation: "The two spans exclude the intervening segment. Findings about the related H2 gene require separate attribution.",
+        source: "UniProtKB P04808 (RLN1). Entry version 210. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P04808/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-6548702", tier: "preclinical",
+        text: "Hudson and colleagues distinguished human relaxin genes H1 and H2 and reported differences in their predicted protein structures.",
+        source: "Hudson et al., EMBO J. PMID 6548702.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/6548702/",
+        date: "1984", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "fgf23", name: "Fibroblast growth factor 23", aliases: ["FGF23", "FGF-23"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "endocrine",
+    overview: "Fibroblast growth factor 23 · FGF23 helps regulate phosphate balance by reducing phosphate transport in kidney tubules.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "fgf23-uniprot", tier: "reference",
+        text: "FGF23 helps regulate phosphate balance by reducing phosphate transport in kidney tubules. UniProt lists human FGF23 (precursor length 251 amino acids) and maps the intact hormone to positions 25–251 of the human precursor, a span of 227 residues.",
+        limitation: "The entry also describes fragments at positions 25–179 and 180–251. An assay may distinguish these from intact FGF23.",
+        source: "UniProtKB Q9GZV9 (FGF23). Entry version 226. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/Q9GZV9/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-11032749", tier: "preclinical",
+        text: "Yamashita and colleagues reported that the human FGF23 coding sequence encodes a precursor with 251 positions.",
+        source: "Yamashita et al., Biochem Biophys Res Commun. PMID 11032749.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/11032749/",
+        date: "2000", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+  {
+    slug: "parathyroid-hormone", name: "Parathyroid hormone", aliases: ["PTH", "Parathormone"],
+    kind: "protein", part: "proteins", market: "reference", molecularClass: "endocrine",
+    overview: "Parathyroid hormone acts primarily on bone and kidney to regulate extracellular calcium and phosphate.",
+    lastReviewed: reviewed,
+    claims: [
+      {
+        id: "parathyroid-hormone-uniprot", tier: "reference",
+        text: "Parathyroid hormone acts primarily on bone and kidney to regulate extracellular calcium and phosphate. UniProt maps parathyroid hormone to positions 32–115 of the human precursor, a span of 84 residues.",
+        limitation: "The mature hormone and an analog containing only part of its chain have different identities.",
+        source: "UniProtKB P01270 (PTH). Entry version 228. Registry lookup.",
+        url: "https://www.uniprot.org/uniprotkb/P01270/entry",
+        date: reviewed, checkedOn: reviewed,
+      },
+      {
+        id: "pmid-6950381", tier: "preclinical",
+        text: "Hendy and colleagues identified the full coding region of human preproparathyroid hormone and used it to predict the precursor’s initial segment.",
+        source: "Hendy et al., Proc Natl Acad Sci U S A. PMID 6950381.",
+        url: "https://pubmed.ncbi.nlm.nih.gov/6950381/",
+        date: "1981", checkedOn: reviewed, scope: "Study abstract",
+      },
+    ],
+  },
+];
