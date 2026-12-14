@@ -39,3 +39,19 @@ Checked three study abstracts indexed by Europe PMC and kept their results separ
 - [Filgrastim](https://pubmed.ncbi.nlm.nih.gov/1711156/) gained the small-cell lung cancer trial of recombinant methionyl G-CSF. The [CSF3 reference](https://www.uniprot.org/uniprotkb/P09919/entry) describes granulocyte production. The [FDA memorandum, PDF page 2](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/125553Orig1s000AdminCorres.pdf#page=2) dates from June 26, 2014 and describes the first license on February 20, 1991.
 
 Every record now cites at least two distinct documents and has at least one recorded passage check. The audit counts 256 of 314 claims with a check date. All cited claims have check dates in 69 of 125 records. The remaining 58 claims span 56 records. These figures measure documentation coverage, not study quality.
+
+## Fourth review
+
+Checked 13 claims across 11 records on December 13, 2026.
+
+| Source | Passage and scope |
+| --- | --- |
+| UniProt P05019 | The mature IGF-1 chain spans positions 49–118 inclusive. Its 70 residues do not establish a count for IGF-1 DES. |
+| UniProt P01133 | The membrane precursor contains the EGF chain at positions 971–1023. The record now distinguishes the precursor location from the growth factor's function. |
+| UniProt P19883 and P01563 | Checked follistatin binding to activin, interferon alpha-2 family membership, gene names and secretion. |
+| UniProt P21781, P01127 and P01574 | Checked names, accessions and precursor lengths for FGF7, PDGF-B and interferon beta. These lengths describe the registry precursors. |
+| FDA NDA 021839 | The first page of the August 30, 2005 approval letter gives the two qualifying populations for Increlex. |
+| DailyMed | Checked Lantus SoloStar version 6, Victoza version 9 and Lupron Depot version 1478 against their indication sections. The unversioned Victoza page had advanced to version 11. The citation now links to the February 2023 text. |
+| DailyMed Pitocin | Checked the description and postpartum indication. The [structured label XML](https://dailymed.nlm.nih.gov/dailymed/services/v2/spls/969d5b35-0add-4c23-9605-6a5b6ab65c95.xml) identified version 16 effective May 6, 2026, although the history table listed version 15 as current. |
+
+The audit now counts 269 checked claims out of 314. All claims have checks in 80 of 125 records. The 45 remaining claims each cite PubChem.

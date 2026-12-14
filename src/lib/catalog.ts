@@ -46,6 +46,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "igf-1",
+    lastReviewed: "2026-12-13",
     name: "IGF-1",
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
     kind: "protein",
@@ -57,6 +58,8 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "igf1-uniprot",
+        checkedOn: "2026-12-13",
+        scope: "UniProt gene, family, secretion and mature chain at positions 49–118",
         tier: "reference",
         text: "IGF-1 is the product of IGF1, a secreted member of the insulin family. The mature chain is 70 residues.",
         source: "UniProtKB P05019 (IGF1). Registry lookup.",
@@ -65,6 +68,8 @@ const entries: CatalogEntry[] = [
       },
       {
         id: "igf1-mecasermin",
+        checkedOn: "2026-12-13",
+        scope: "Original FDA approval letter, page 1",
         summary: "The FDA letter records the original Increlex indication for long-term treatment of growth failure in children with severe primary IGF-1 deficiency or growth hormone gene deletion with neutralizing antibodies to growth hormone.",
         tier: "clinical",
         text: "Increlex (mecasermin) was approved for the long-term treatment of growth failure in children with severe primary IGF-1 deficiency, or with growth hormone gene deletion who have developed neutralizing antibodies to growth hormone.",
@@ -331,6 +336,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "egf",
+    lastReviewed: "2026-12-13",
     name: "Epidermal growth factor",
     aliases: ["EGF"],
     kind: "protein",
@@ -338,12 +344,14 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "reference",
     overview:
-      "Epidermal growth factor is the secreted protein product of EGF. The clinical study concerns recombinant EGF in chronic diabetic foot ulcers.",
+      "The EGF gene encodes a membrane precursor that contains epidermal growth factor. The clinical study concerns recombinant EGF in chronic diabetic foot ulcers.",
     claims: [
       {
         id: "egf-uniprot",
+        checkedOn: "2026-12-13",
+        scope: "UniProt function, precursor location and EGF chain at positions 971–1023",
         tier: "reference",
-        text: "Epidermal growth factor is the product of EGF, a secreted protein that stimulates cell growth.",
+        text: "UniProt identifies epidermal growth factor at positions 971–1023 of the membrane precursor encoded by EGF. The growth factor stimulates growth in several epidermal and epithelial tissues.",
         source: "UniProtKB P01133 (EGF). Registry lookup.",
         date: "2026-11-20",
         url: "https://www.uniprot.org/uniprotkb/P01133/entry",
@@ -352,6 +360,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "follistatin",
+    lastReviewed: "2026-12-13",
     name: "Follistatin",
     aliases: ["FST"],
     kind: "protein",
@@ -363,6 +372,8 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "fst-uniprot",
+        checkedOn: "2026-12-13",
+        scope: "UniProt gene, function and subcellular location",
         tier: "reference",
         text: "Follistatin is the product of FST, a secreted protein that binds activin.",
         source: "UniProtKB P19883 (FST). Registry lookup.",
@@ -373,6 +384,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "interferon-alfa",
+    lastReviewed: "2026-12-13",
     name: "Interferon alfa",
     aliases: ["IFN-α", "interferon alpha", "IFNA2"],
     kind: "protein",
@@ -384,6 +396,8 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "ifna2-uniprot",
+        checkedOn: "2026-12-13",
+        scope: "UniProt gene, family and subcellular location",
         tier: "reference",
         text: "Interferon alpha-2 is the product of IFNA2, a secreted type I interferon.",
         source: "UniProtKB P01563 (IFNA2). Registry lookup.",
