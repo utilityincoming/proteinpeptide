@@ -73,6 +73,15 @@ export function generateStaticParams() {
   return indexableComparisonPairs().map(({ slugs }) => ({ slugs }));
 }
 
+function comparisonLede(compoundA: Compound, compoundB: Compound,
+  molA = molecularData(compoundA), molB = molecularData(compoundB)) {
+  const classA = CLASS_META[compoundA.molecularClass].label;
+  const classB = CLASS_META[compoundB.molecularClass].label;
+  return molA.count !== undefined && molB.count !== undefined
+      ? `${compoundA.name} spans ${molA.count} residues (${molA.weight !== undefined ? `${molA.weight} g/mol` : "weight not recorded"}), whereas ${compoundB.name} spans ${molB.count} residues (${molB.weight !== undefined ? `${molB.weight} g/mol` : "weight not recorded"}).`
+      : `${compoundA.name} (${SUBSTANCE_KIND_LABEL[compoundA.kind].toLowerCase()}, ${molA.count !== undefined ? `${molA.count} residues` : "residue count not recorded"}) and ${compoundB.name} (${SUBSTANCE_KIND_LABEL[compoundB.kind].toLowerCase()}, ${molB.count !== undefined ? `${molB.count} residues` : "residue count not recorded"}) are filed under ${classA === classB ? classA : `${classA} and ${classB}`}.`;
+}
+
 export async function generateMetadata({
   params,
 }: {
@@ -88,6 +97,9 @@ export async function generateMetadata({
   if (!compoundA || !compoundB) return { title: "Not found" };
 
   const indexable = pair.slugA < pair.slugB && isIndexablePair(compoundA, compoundB);
+  const title = `${compoundA.name} vs ${compoundB.name} · Protein Peptide`;
+  const description = comparisonLede(compoundA, compoundB);
+  const url = `/compare/${first}-vs-${second}`;
   const classLabel = CLASS_META[compoundA.molecularClass].label;
   return {
     title: {
@@ -95,7 +107,9 @@ export async function generateMetadata({
     },
     description: comparisonDescription(compoundA, compoundB),
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
-    alternates: { canonical: `/compare/${first}-vs-${second}` },
+    alternates: { canonical: url },
+    openGraph: { type: "article", title, description, url },
+    twitter: { title, description },
   };
 }
 
@@ -127,10 +141,7 @@ export default async function ComparePairPage({
   const classA = CLASS_META[compoundA.molecularClass].label;
   const classB = CLASS_META[compoundB.molecularClass].label;
 
-  const residueSummary =
-    molA.count !== undefined && molB.count !== undefined
-      ? `${compoundA.name} spans ${molA.count} residues (${molA.weight !== undefined ? `${molA.weight} g/mol` : "weight not recorded"}), whereas ${compoundB.name} spans ${molB.count} residues (${molB.weight !== undefined ? `${molB.weight} g/mol` : "weight not recorded"}).`
-      : `${compoundA.name} (${SUBSTANCE_KIND_LABEL[compoundA.kind].toLowerCase()}, ${molA.count !== undefined ? `${molA.count} residues` : "residue count not recorded"}) and ${compoundB.name} (${SUBSTANCE_KIND_LABEL[compoundB.kind].toLowerCase()}, ${molB.count !== undefined ? `${molB.count} residues` : "residue count not recorded"}) are filed under ${classA === classB ? classA : `${classA} and ${classB}`}.`;
+  const residueSummary = comparisonLede(compoundA, compoundB, molA, molB);
 
   const evidenceSummary = `${compoundA.name} is cataloged as ${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label}) with ${claimsA.length} cited ${claimsA.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierA}), while ${compoundB.name} is cataloged as ${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label}) with ${claimsB.length} cited ${claimsB.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierB}).`;
 

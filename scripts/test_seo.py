@@ -135,6 +135,15 @@ class ProductionSEO(unittest.TestCase):
                 for text in ("Loading catalog…", "Open catalog filters"):
                     self.assertNotIn(text, page.html)
 
+    def test_comparison_cards(self):
+        page = Page("/compare/insulin-vs-liraglutide")
+        meta = {a.get("property") or a.get("name"): a.get("content")
+                for tag, a in page.tags if tag == "meta"}
+        self.assertEqual(meta["og:type"], "article")
+        for key in ("og:title", "twitter:title"):
+            self.assertEqual(meta[key], "Insulin vs Liraglutide · Protein Peptide")
+        self.assertIn(">" + meta["og:description"] + "</p>", page.html)
+
     def test_comparison_indexation(self):
         with urlopen(LOCAL + "/sitemap.xml", timeout=15) as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
