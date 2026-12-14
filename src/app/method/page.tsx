@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import type { Metadata } from "next";
@@ -67,6 +68,7 @@ export default function MethodPage() {
 
       <section id="regulatory" className="mt-10 scroll-mt-24">
         <h2 className="font-serif text-2xl text-ink">Reading U.S. regulatory status</h2>
+        <Link className="text-nitrogen underline" href="/regulatory">Browse catalog labels and citations</Link>
         <p className="mt-3 leading-relaxed">
           Approval applies to a particular product and indication. Check the application number,
           formulation and decision date in <a className="underline" href="https://www.accessdata.fda.gov/scripts/cder/daf/">Drugs@FDA</a>.
