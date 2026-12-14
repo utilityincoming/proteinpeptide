@@ -1,3 +1,4 @@
+import { clinicalClaims, findClinical } from "./clinical-research";
 import { filterRegulatory, regulatoryRecord } from "./regulatory";
 import { molecularRecord, molarMass } from "./molecular-reference";
 import { explore, explorerCsv } from "./explorer";
@@ -669,5 +670,31 @@ test("regulatory filters distinguish catalog labels from linked documents", () =
     assert.deepEqual(regulatoryRecord({
       ...record, claims: record.claims.map(c => ({ ...c, placeholder: true })),
     }).documents, []);
+  }
+});
+
+test("clinical directory keeps claims distinct for shared publications", () => {
+  const rows = clinicalClaims(compounds);
+  const filters = { q: "34170647", compound: "", year: "2021", source: "PubMed" };
+  const shared = findClinical(rows, filters);
+  assert.deepEqual(shared.map(r => r.slug), ["semaglutide", "tirzepatide"]);
+  assert.equal(new Set(shared.map(r => r.key)).size, 1);
+  assert.equal(findClinical(rows, { ...filters, compound: "tirzepatide" }).length, 1);
+  assert.equal(findClinical(rows, { ...filters, source: "FDA" }).length, 0);
+  assert.equal(findClinical(rows, { ...filters, year: "2020" }).length, 0);
+  assert.equal(findClinical(rows, { ...filters, q: " WILDING  33567185 " }).length, 1);
+});
+
+test("clinical directory preserves cited wording and excludes placeholders and other tiers", () => {
+  for (const record of compounds) {
+    const expected = record.claims.filter(c => c.tier === "clinical" && c.source.trim() && !c.placeholder);
+    const rows = clinicalClaims([record]);
+    assert.equal(rows.length, expected.length);
+    for (const row of rows) {
+      const claim = expected.find(c => c.id === row.id)!;
+      assert.equal(row.text, claim.summary ?? claim.text);
+      assert.equal(row.href, claim.locator?.url ?? claim.url);
+    }
+    assert.deepEqual(clinicalClaims([{ ...record, claims: expected.map(c => ({ ...c, placeholder: true })) }]), []);
   }
 });

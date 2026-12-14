@@ -19,6 +19,7 @@ export default function ExplorePage() {
         {" "}<Link className="text-nitrogen underline" href="/method#evidence-tiers">Evidence key</Link>
         {" · "}<Link className="text-nitrogen underline" href="/molecular-reference">Molecular reference</Link>
         {" · "}<Link className="text-nitrogen underline" href="/regulatory">U.S. regulatory status</Link>
+        {" · "}<Link className="text-nitrogen underline" href="/clinical-research">Clinical research</Link>
       </p>
       <Suspense fallback={<p className="mt-6">Loading explorer…</p>}><Explorer /></Suspense>
     </div>
