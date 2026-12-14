@@ -10,7 +10,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCompound } from "@/lib/catalog";
-import { indexableComparisonPairs, isIndexablePair } from "@/lib/compare-pairs";
+import { indexableComparisonPairs, isIndexablePair, siblingPairs } from "@/lib/compare-pairs";
 import {
   CLASS_META,
   MARKET_META,
@@ -152,6 +152,7 @@ export default async function ComparePairPage({
 
   const evidenceSummary = `${compoundA.name} is cataloged as ${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label}) with ${claimsA.length} cited ${claimsA.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierA}), while ${compoundB.name} is cataloged as ${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label}) with ${claimsB.length} cited ${claimsB.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierB}).`;
 
+  const siblings = siblingPairs(compoundA, compoundB);
   const targetA = primaryTarget(compoundA);
   const targetB = primaryTarget(compoundB);
   const rows = [
@@ -316,6 +317,18 @@ export default async function ComparePairPage({
       )}
 
 
+      {siblings.length > 0 && (
+        <nav className="mt-8 border-t border-rule pt-4" aria-label="Related comparisons">
+          <h2 className="font-serif text-2xl">Related comparisons</h2>
+          <ul>{siblings.map(({ slugs, label }) => (
+            <li key={slugs}>
+              <Link href={`/compare/${slugs}`} prefetch={false} className="inline-flex min-h-11 items-center text-nitrogen underline">
+                {label}
+              </Link>
+            </li>
+          ))}</ul>
+        </nav>
+      )}
     </article>
   );
 }

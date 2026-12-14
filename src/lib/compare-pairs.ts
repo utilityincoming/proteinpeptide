@@ -25,3 +25,18 @@ export function indexableComparisonPairs() {
 export function latestReview(first: Compound, second: Compound) {
   return [first.lastReviewed, second.lastReviewed].filter(Boolean).sort().at(-1);
 }
+
+// Keep one endpoint and rotate the other through eligible classmates.
+// Each pair can be reached from its neighbors without a fixed popular shortlist.
+export function siblingPairs(first: Compound, second: Compound) {
+  return [first, second].flatMap((anchor, i) => {
+    const other = i ? first : second;
+    const peers = compounds.filter(c => isIndexablePair(anchor, c));
+    if (!peers.length) return [];
+    const index = peers.findIndex(c => c.slug === other.slug);
+    const next = peers[(index + 1) % peers.length];
+    if (!next || next.slug === other.slug) return [];
+    const [a, b] = anchor.slug < next.slug ? [anchor, next] : [next, anchor];
+    return [{ slugs: `${a.slug}-vs-${b.slug}`, label: `${a.name} vs ${b.name}` }];
+  });
+}

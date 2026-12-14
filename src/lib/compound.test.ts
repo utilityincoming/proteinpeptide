@@ -3,7 +3,7 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
-import { indexableComparisonPairs } from "./compare-pairs";
+import { indexableComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -547,5 +547,24 @@ test("each sourced record has a summary and new highlights cite its strongest ti
       assert.equal(finding.tier, EVIDENCE_TIERS.find(t => claims.some(c => c.tier === t)), record.slug);
       assert.ok(finding.highlight.endsWith(".") && finding.limitation?.endsWith("."));
     }
+  }
+});
+
+test("comparison neighbors stay in class and reach every eligible pair", () => {
+  const pairs = indexableComparisonPairs();
+  const byKey = new Map(pairs.map(pair => [pair.slugs, pair]));
+  const incoming = new Set<string>();
+  for (const { first, second, slugs } of pairs) {
+    const neighbors = siblingPairs(first, second);
+    const alone = !pairs.some(p => p.slugs !== slugs && p.first.molecularClass === first.molecularClass);
+    assert.equal(new Set(neighbors.map(n => n.slugs)).size, alone ? 0 : 2);
+    for (const neighbor of neighbors) {
+      assert.notEqual(neighbor.slugs, slugs);
+      assert.equal(byKey.get(neighbor.slugs)?.first.molecularClass, first.molecularClass);
+      incoming.add(neighbor.slugs);
+    }
+  }
+  for (const { first, second, slugs } of pairs) {
+    if (siblingPairs(first, second).length) assert.ok(incoming.has(slugs), slugs);
   }
 });
