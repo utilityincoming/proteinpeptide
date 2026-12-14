@@ -196,6 +196,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertEqual(len(collection["hasPart"]), count)
                 self.assertTrue(any(n["@type"] == "BreadcrumbList" for n in page.graph))
                 links = [a.get("href", "") for tag, a in page.tags if tag == "a"]
+                self.assertNotIn(path, links)
                 self.assertEqual(sum("#claim-" in link for link in links), count * 2)
                 for link in links:
                     if "#claim-" in link:
@@ -289,6 +290,7 @@ class ProductionSEO(unittest.TestCase):
         edges = {}
         targets = {}
         fragments = set()
+        titles = set()
         descriptions = set()
         for entry in entries:
             url = entry.findtext("{*}loc")
@@ -326,6 +328,10 @@ class ProductionSEO(unittest.TestCase):
                         edges[path].add(destination)
                 self.assertEqual(meta["og:url"].rstrip("/"), url.rstrip("/"))
                 self.assertNotEqual(meta["og:title"], "Protein Peptide")
+                title, = re.findall(r"<title>(.*?)</title>", page.html.partition("</head>")[0])
+                self.assertTrue(title.strip())
+                self.assertNotIn(title, titles)
+                titles.add(title)
                 self.assertTrue(meta["description"])
                 self.assertNotIn(meta["description"], descriptions)
                 descriptions.add(meta["description"])
@@ -361,6 +367,14 @@ class ProductionSEO(unittest.TestCase):
             self.assertIn(anchor, targets.get(destination, set()), (source, destination, anchor))
         for path in ("/clinical-research", "/explore", "/regulatory", "/molecular-reference"):
             self.assertTrue(any(link.startswith("/compounds/") for link in edges[path]), path)
+
+        topics = {path for path in edges if path.startswith("/topics/")}
+        for path in topics:
+            # Fragment links such as the skip link also resolve to this path.
+            related = (edges[path] & topics) - {path}
+            self.assertTrue(related, path)
+            for other in related:
+                self.assertIn(path, edges[other], (other, path))
 
         # Verify discovery from the homepage without relying on JS or query URLs.
         reached = {"/"}

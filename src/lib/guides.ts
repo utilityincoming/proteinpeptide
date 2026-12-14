@@ -5,6 +5,7 @@ import { isIndexablePair } from "./compare-pairs";
 type Guide = {
   slug: string;
   title: string;
+  searchDescription?: string;
   description: string;
   question: string;
   reading: string;
@@ -339,7 +340,7 @@ const topics: Guide[] = [
   },
   {
     slug: "insulin-analogs",
-    title: "Human insulin and insulin analogs",
+    title: "Human insulin and insulin analog sequences",
     description: "Compare insulin lispro, aspart and glargine with human insulin, then examine the direct comparison of degludec and glargine in DEVOTE.",
     question: "Where does a sequence comparison end?",
     reading: "Use human insulin as the reference for chain numbering. Follow B28 and B29 through the first three comparisons, then look at the end of the B chain in glargine. For cardiovascular outcomes, turn to the trial comparison and check the confidence interval.",
@@ -363,7 +364,8 @@ const topics: Guide[] = [
   },
   {
     slug: "glp-1-agonists",
-    title: "GLP-1 agonists and related peptides",
+    title: "GLP-1 agonists and related peptides in trials",
+    searchDescription: "Which trials directly compared semaglutide and tirzepatide? See how the comparator, endpoint and follow-up differ across five metabolic peptides.",
     description: "Compare semaglutide, tirzepatide, retatrutide, mazdutide and survodutide by trial comparator, endpoint and follow-up.",
     question: "Which trials allow a direct comparison?",
     reading: "Start with the comparator. In the first example both records point to the same trial. For the weight studies, check who received placebo and when investigators measured weight. A matching percentage across trials can conceal different follow-up periods and analysis methods.",
@@ -371,7 +373,8 @@ const topics: Guide[] = [
   },
   {
     slug: "growth-hormone-secretagogues",
-    title: "Growth hormone secretagogues",
+    title: "Growth hormone secretagogues in clinical studies",
+    searchDescription: "What did studies of GHRP-2, GHRP-6, hexarelin, ipamorelin and CJC-1295 measure? Compare study populations, peak hormone levels and response duration.",
     description: "Compare GHRP-2, GHRP-6, hexarelin, ipamorelin and CJC-1295 by sequence, study population and measured outcome.",
     question: "What did the investigators measure?",
     reading: "Follow the sequence comparisons first, then check the population in each clinical paper. A peak hormone concentration and the duration of a hormone response answer different questions. Neither measure alone tells us whether symptoms changed.",
@@ -403,7 +406,7 @@ const topics: Guide[] = [
   },
   {
     slug: "metabolic-trial-design",
-    title: "Reading separate metabolic trials",
+    title: "Comparing placebo groups across metabolic trials",
     description: "Two cardiovascular trials and two weight studies illustrate how the choice of comparator and the handling of treatment interruptions shape a result.",
     question: "What does a shared placebo comparator establish?",
     reading: "Each placebo group describes outcomes in its own trial population. ELIXA enrolled people after a recent coronary event. In the weight studies, the researchers also made different assumptions about whether participants continued treatment. These differences limit comparisons across trials.",
@@ -411,7 +414,7 @@ const topics: Guide[] = [
   },
   {
     slug: "growth-hormone-sequences",
-    title: "Growth hormone signaling sequences",
+    title: "GHRH and GHRP peptide sequences",
     description: "Compare the shared backbone of sermorelin and tesamorelin, the spacing of residues in GHRP-2 and ipamorelin, and the terminal modification in CJC-1295.",
     question: "Where does the shared sequence end?",
     reading: "Sermorelin and tesamorelin share a continuous stretch that ends at the last residue of sermorelin. GHRP-2 and ipamorelin illustrate a different pattern. They share several residues, but the spacing between them changes. The cited sequences preserve those distinctions.",
@@ -435,7 +438,8 @@ const topics: Guide[] = [
   },
   {
     slug: "insulin-time-action",
-    title: "Insulin analog time-action profiles",
+    title: "Insulin onset, peak and duration",
+    searchDescription: "Compare the Humalog and Lantus labels to see why peak insulin concentration and peak glucose lowering can occur at different times.",
     question: "Why can two insulin curves peak at different times?",
     description: "One curve tracks insulin in serum. Another tracks how much glucose lowering occurs over time. The peak on one curve need not coincide with the peak on the other.",
     reading: "The Humalog label reports earlier onset and shorter activity for lispro than for regular human insulin. The Lantus label compares glargine with NPH insulin and describes a serum concentration profile without a pronounced peak. Those studies used different comparators. Neither comparison gives a direct lispro–glargine time difference.",
@@ -447,7 +451,8 @@ const topics: Guide[] = [
   },
   {
     slug: "ghrh-vs-ghrp",
-    title: "Growth hormone secretagogues · GHRH and GHRP",
+    title: "GHRH analogs vs GHRPs",
+    searchDescription: "Why are GHRH analogs and GHRPs both called growth hormone secretagogues? Compare the terminology and the evidence from laboratory studies.",
     question: "Why do GHRH analogs and GHRPs appear in the same class?",
     description: "Growth hormone release is the shared outcome. The names describe different relationships to growth hormone–releasing hormone (GHRH). Sermorelin corresponds to its first 29 residues. Tesamorelin modifies the 44-residue backbone.",
     reading: "GHRP stands for growth hormone–releasing peptide. In rat pituitary cells, investigators studied GHRP-2 and GHRP-6 alongside growth hormone–releasing factor and reported synergy. That preclinical observation cannot establish the size of a response in people.",
@@ -515,3 +520,33 @@ export const guides = topics.map(topic => ({
     return { key, first, second };
   }),
 }));
+
+// Guides can share a research question even when they cover different compounds.
+const readingGroups = [
+  ["ferritin-subunits", "mitochondrial-iron-storage", "iron-binding-capacity"],
+  ["adult-hemoglobin", "hemoglobin-and-myoglobin", "muscle-and-brain-globins"],
+  ["superoxide-dismutase-locations", "superoxide-and-peroxide"],
+  ["albumin-and-vitamin-d", "thyroid-hormone-carriers", "apolipoproteins"],
+  ["cardiac-troponin-subunits", "muscle-and-brain-globins"],
+  ["blood-cell-colonies", "blood-cell-development", "immune-signaling"],
+  ["nt3-and-nt4", "neurotrophins"],
+  ["vascular-growth-factor-isoforms", "acidic-and-basic-fgf", "growth-factors"],
+  ["igf-binding-proteins", "fragments-and-variants", "growth-factors"],
+  ["glucose-uptake-and-tolerance", "adipokines"],
+  ["amh-and-shbg", "reproductive-hormone-precursors", "reproductive-peptides"],
+  ["renin-and-angiotensinogen", "reproductive-hormone-precursors"],
+  ["phosphate-hormones", "acidic-and-basic-fgf"],
+  ["insulin-analogs", "insulin-time-action", "insulin-trial-endpoints"],
+  ["melanocortin-agonists", "fragment-vs-analog", "reading-registry-records"],
+  ["mitochondrial-peptides", "mitochondrial-iron-storage"],
+  ["glp-1-agonists", "incretin-sequences", "metabolic-trial-design"],
+  ["growth-hormone-secretagogues", "ghrh-vs-ghrp", "growth-hormone-sequences", "peptide-half-life"],
+  ["research-peptides", "research-use-only", "reading-registry-records"],
+  ["endocrine-trial-definitions", "metabolic-trial-design", "insulin-trial-endpoints"],
+  ["fragment-vs-analog", "fragments-and-variants"],
+];
+
+export function relatedGuides(slug: string) {
+  const related = new Set(readingGroups.filter(group => group.includes(slug)).flat());
+  return guides.filter(guide => guide.slug !== slug && related.has(guide.slug));
+}
