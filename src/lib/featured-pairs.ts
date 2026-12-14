@@ -5,6 +5,31 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "apoa1-vs-apoe": {
+    question: "Which forms do the residue counts describe?",
+    answer: "The ApoA-I count begins at position 25, after the extra segment present in the proprotein. The truncated form ends one position earlier. The ApoE chain begins at position 19. A substitution in ApoE can change its sequence while leaving the count unchanged.",
+    citations: ["apoa1-uniprot", "apoe-uniprot"],
+  },
+  "tbg-vs-transthyretin": {
+    question: "Does the same starting position imply the same mature chain?",
+    answer: "Both annotations begin at position 21 of their respective precursors. TBG continues through position 415 and transthyretin through 147. Each position belongs to its own protein record. Matching numbers alone tell us nothing about binding affinity.",
+    citations: ["tbg-uniprot", "transthyretin-uniprot"],
+  },
+  "gm-csf-vs-il-3": {
+    question: "Can colony formation predict a change in blood counts?",
+    answer: "GM-CSF and IL-3 both influence blood cell development. A laboratory colony assay captures one stage in that process. A claim about circulating cell counts requires measurements in blood over a defined observation period.",
+    citations: ["gm-csf-uniprot", "il-3-uniprot"],
+  },
+  "nt-3-vs-nt-4": {
+    question: "How do the mature chain annotations differ?",
+    answer: "NT-3 begins at position 139 of its precursor and extends through 257. NT-4 begins at 81 and extends through 210. The later starting position for NT-3 leaves a shorter mature chain, even though its precursor numbering reaches a higher endpoint.",
+    citations: ["nt-3-uniprot", "nt-4-uniprot"],
+  },
+  "plgf-vs-vegf-b": {
+    question: "Can a binding observation transfer between forms?",
+    answer: "The VEGF-B record describes processing that regulates neuropilin-1 binding for VEGF-B186. A separate annotation covers VEGF-B167. The PlGF record identifies VEGFR-1 as a receptor. These observations concern specific proteins and binding partners. They cannot rank the factors by their effects on vessel growth.",
+    citations: ["plgf-uniprot", "vegf-b-uniprot"],
+  },
   "igfbp-1-vs-igfbp-3": {
     question: "Can a change in cell growth identify the role of IGF binding?",
     answer: "Several pathways can lead to the same observation. IGFBP-3 can affect proliferation independently of IGF. IGFBP-1 also participates in cell migration. To attribute an effect to binding, look for a separate measurement of the interaction with IGF.",

@@ -1,6 +1,11 @@
 // Git author dates of copy changes, including embedded guides and listings.
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
+  "/topics/apolipoproteins": "2026-12-13",
+  "/topics/thyroid-hormone-carriers": "2026-12-13",
+  "/topics/blood-cell-colonies": "2026-12-13",
+  "/topics/nt3-and-nt4": "2026-12-13",
+  "/topics/vascular-growth-factor-isoforms": "2026-12-13",
   "/topics/igf-binding-proteins": "2026-12-13",
   "/topics/acidic-and-basic-fgf": "2026-12-13",
   "/topics/glucose-uptake-and-tolerance": "2026-12-13",
