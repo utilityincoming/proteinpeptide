@@ -6,6 +6,138 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "aod-9604-vs-ghrp-2": {
+    edited: "2026-12-14",
+    question: "Did both studies measure body fat?",
+    answer: "The AOD-9604 study found reduced body fat in obese mice. The GHRP-2 study measured how much seven healthy men ate at one meal. That meal gives no estimate of changes in body fat.",
+    citations: ["pmid-11713213", "pmid-15699539"],
+  },
+  "aod-9604-vs-ghrp-6": {
+    edited: "2026-12-14",
+    question: "Which hormone did each study track?",
+    answer: "A report covering six placebo-controlled AOD-9604 trials found no effect on serum IGF-1. The GHRP-6 study recorded peak growth hormone in people with macroprolactinomas. A peak growth hormone measurement cannot establish a change in IGF-1.",
+    citations: ["aod-9604-igf", "pmid-9509075"],
+  },
+  "ghrp-2-vs-hgh": {
+    edited: "2026-12-14",
+    question: "What did the pituitary cells release in the GHRP-2 experiment?",
+    answer: "GHRP-2 and growth hormone-releasing factor acted together to stimulate growth hormone release in rat pituitary cells. The human hormone has a mature chain of 191 residues.",
+    citations: ["pmid-9096259", "hgh-uniprot-identity"],
+  },
+  "ghrp-2-vs-hgh-fragment-176-191": {
+    edited: "2026-12-14",
+    question: "Does GHRP-2 match residues 176–191 of human growth hormone?",
+    answer: "No. The PubChem sequence for GHRP-2 begins with D-alanine. The 16-residue segment of human growth hormone starts with phenylalanine followed by leucine.",
+    citations: ["ghrp-2-pubchem", "hgh-fragment-176-191-sequence"],
+  },
+  "ghrp-2-vs-igf-1": {
+    edited: "2026-12-14",
+    question: "Does the GHRP-2 meal study address childhood growth failure?",
+    answer: "Seven healthy men ate an average of 35.9% more during GHRP-2 exposure than during saline exposure at a test meal. Mecasermin’s approved uses include long-term treatment of growth failure in children with severe primary IGF-1 deficiency.",
+    citations: ["pmid-15699539", "igf1-mecasermin"],
+  },
+  "ghrp-2-vs-igf-1-des": {
+    edited: "2026-12-14",
+    question: "How do the two records describe the start of each peptide?",
+    answer: "GHRP-2 starts with D-alanine according to PubChem. Researchers identified the DES variant in bovine colostrum by sequencing it and finding that the first three residues of IGF-1, Gly-Pro-Glu, were absent.",
+    citations: ["ghrp-2-pubchem", "igf-1-des-identity"],
+  },
+  "ghrp-2-vs-igf-1-lr3": {
+    edited: "2026-12-14",
+    question: "Can the meal and organ weight studies establish overall weight gain?",
+    answer: "The GHRP-2 study measured intake at one meal in seven men. Guinea pigs exposed to Long R3 IGF-I had greater kidney weight relative to body weight, with no significant increase in overall weight gain.",
+    citations: ["pmid-15699539", "pmid-7561636"],
+  },
+  "ghrp-2-vs-igfbp-1": {
+    edited: "2026-12-14",
+    question: "What did the cell experiments show about release and binding?",
+    answer: "Rat pituitary cells released growth hormone in response to GHRP-2 and growth hormone-releasing factor acting together. In a separate cell study, researchers proposed the name IBP-1 for a protein that bound IGF-I.",
+    citations: ["pmid-9096259", "pmid-2461294"],
+  },
+  "ghrp-2-vs-igfbp-3": {
+    edited: "2026-12-14",
+    question: "Where does IGFBP-3 act in relation to the GHRP-2 experiment?",
+    answer: "The GHRP-2 experiment measured growth hormone release from rat pituitary cells. IGFBP-3 regulates the availability of insulin-like growth factors and can also affect cell proliferation independently of those factors.",
+    citations: ["pmid-9096259", "igfbp-3-uniprot"],
+  },
+  "ghrp-2-vs-lanreotide": {
+    edited: "2026-12-14",
+    question: "Which study tracked progression-free survival?",
+    answer: "CLARINET found longer progression-free survival with lanreotide than with placebo in advanced enteropancreatic neuroendocrine tumors. The GHRP-2 study followed food intake at a single test meal in healthy men and provides no evidence on tumor progression.",
+    citations: ["pmid-15699539", "pmid-25014687"],
+  },
+  "ghrp-2-vs-octreotide": {
+    edited: "2026-12-14",
+    question: "How does growth hormone figure in each record?",
+    answer: "GHRP-2 and growth hormone-releasing factor stimulated growth hormone release together in rat pituitary cells. The Sandostatin label describes reducing growth hormone and IGF-1 in acromegaly when specified prior treatments have failed or are unsuitable.",
+    citations: ["pmid-9096259", "octreotide-acromegaly"],
+  },
+  "ghrp-2-vs-pasireotide": {
+    edited: "2026-12-14",
+    question: "Did the GHRP-2 meal study measure the same outcome as the Cushing’s disease trial?",
+    answer: "The meal study compared food intake during GHRP-2 and saline exposure. In the Cushing’s disease trial, median urinary free cortisol fell by about half by month two in both pasireotide groups.",
+    citations: ["pmid-15699539", "pmid-22397653"],
+  },
+  "ghrp-6-vs-hgh": {
+    edited: "2026-12-14",
+    question: "Which study measured a growth hormone peak and which followed IGF-1?",
+    answer: "Researchers measured peak growth hormone after GHRP-6 in people with macroprolactinomas. In 24 adolescents with growth hormone deficiency, mean IGF-I Z scores fell after growth hormone replacement stopped and stayed stable with continued replacement.",
+    citations: ["pmid-9509075", "pmid-15292323"],
+  },
+  "ghrp-6-vs-hgh-fragment-176-191": {
+    edited: "2026-12-14",
+    question: "What distinguishes the second residue in each sequence?",
+    answer: "The GSRS record places D-tryptophan second in GHRP-6. The growth hormone fragment starts with phenylalanine and leucine, so its second residue is leucine at position 177 of the mature hormone.",
+    citations: ["ghrp-6-sequence", "hgh-fragment-176-191-sequence"],
+  },
+  "ghrp-6-vs-igf-1": {
+    edited: "2026-12-14",
+    question: "Does the GHRP-6 peak describe a response to mecasermin?",
+    answer: "No. The reported mean peak of 8 mU/L refers to growth hormone after GHRP-6 in people with untreated macroprolactinomas. Mecasermin has a separate indication for childhood growth failure due to severe primary IGF-1 deficiency.",
+    citations: ["pmid-9509075", "igf1-mecasermin"],
+  },
+  "ghrp-6-vs-igf-1-des": {
+    edited: "2026-12-14",
+    question: "Can a growth hormone peak tell us how quickly DES leaves plasma?",
+    answer: "The GHRP-6 study measured peak growth hormone in people with macroprolactinomas. Clearance data come from a rat study in which labeled des(1–3)IGF-I left plasma faster than labeled IGF-I or IGF-II.",
+    citations: ["pmid-9509075", "pmid-2005410"],
+  },
+  "ghrp-6-vs-igf-1-lr3": {
+    edited: "2026-12-14",
+    question: "Which record maps disulfide bonds?",
+    answer: "PDB entry 3LRI maps three disulfide bonds in chain A of Long R3 IGF-I. The GHRP-6 sequence contains no cysteine residues to form such bonds.",
+    citations: ["ghrp-6-sequence", "lr3-chain-a"],
+  },
+  "ghrp-6-vs-igfbp-1": {
+    edited: "2026-12-14",
+    question: "Does the GHRP-6 peak quantify IGF access to receptors?",
+    answer: "The peak describes growth hormone in people with macroprolactinomas. IGFBP-1 regulates how much IGF-1 and IGF-2 reach their receptors. The growth hormone value alone cannot quantify that access.",
+    citations: ["pmid-9509075", "igfbp-1-uniprot"],
+  },
+  "ghrp-6-vs-igfbp-3": {
+    edited: "2026-12-14",
+    question: "What does BP-53 refer to in the IGFBP-3 study?",
+    answer: "Researchers used human plasma BP-53 to identify a predicted signal sequence followed by the mature binding protein. The GHRP-6 study measured the peak concentration of growth hormone in participants with macroprolactinomas.",
+    citations: ["pmid-9509075", "pmid-2464130"],
+  },
+  "ghrp-6-vs-lanreotide": {
+    edited: "2026-12-14",
+    question: "Did both studies follow tumor progression?",
+    answer: "The GHRP-6 study measured a short-term growth hormone response in participants with macroprolactinomas. CLARINET followed patients with advanced enteropancreatic neuroendocrine tumors and found longer progression-free survival with lanreotide than with placebo.",
+    citations: ["pmid-9509075", "pmid-25014687"],
+  },
+  "ghrp-6-vs-octreotide": {
+    edited: "2026-12-14",
+    question: "What did researchers measure in the two tumor populations?",
+    answer: "Researchers recorded peak growth hormone after GHRP-6 in people with macroprolactinomas. The PROMID interim analysis tracked time to tumor progression in 85 patients with metastatic midgut neuroendocrine tumors who received long-acting octreotide or placebo.",
+    citations: ["pmid-9509075", "pmid-19704057"],
+  },
+  "ghrp-6-vs-pasireotide": {
+    edited: "2026-12-14",
+    question: "How do the pituitary studies differ in timing and hormone measured?",
+    answer: "Investigators recorded a short-term growth hormone peak after GHRP-6 in participants with macroprolactinomas. In Cushing’s disease, researchers reported a roughly 50% fall in median urinary free cortisol by month two in both pasireotide groups.",
+    citations: ["pmid-9509075", "pmid-22397653"],
+  },
   "aod-9604-vs-sermorelin": {
     edited: "2026-12-14",
     question: "Does an unchanged IGF-1 level tell us how quickly children grew?",
