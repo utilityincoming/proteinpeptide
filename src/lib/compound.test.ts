@@ -1,3 +1,4 @@
+import { passageReport } from "./passage-review";
 import { GET as comparisonData } from "../app/comparison-data/[slug]/route";
 import { clinicalClaims, findClinical } from "./clinical-research";
 import { filterRegulatory, regulatoryRecord } from "./regulatory";
@@ -815,4 +816,28 @@ test("PubChem property claims agree with linked IDs and displayed molecular valu
   }
   const salmon = getCompound("calcitonin")!;
   assert.match(salmon.claims.find(c => c.id === "calcitonin-pubchem")!.text, /salmon calcitonin/i);
+});
+
+test("passage reminders use elapsed UTC days and preserve the original dates", () => {
+  const record = getCompound("insulin")!;
+  const claim = { ...record.claims[0], date: "1990", checkedOn: "2026-01-01" };
+  const rows = [{ ...record, claims: [claim] }];
+  assert.equal(passageReport(rows, "2026-06-29").queue.length, 0);
+  const due = passageReport(rows, "2026-06-30");
+  assert.equal(due.queue[0].status, "due");
+  assert.equal(due.checked, 1);
+  assert.equal(claim.checkedOn, "2026-01-01");
+  assert.throws(() => passageReport(rows, "2026-02-29"));
+});
+
+test("passage reports flag date problems and exclude placeholders", () => {
+  const record = getCompound("insulin")!;
+  const base = { ...record.claims[0], date: "2025-05" };
+  const claims = [undefined, "2026-02-30", "2027-01-01", "2025-04-30", "2026-07-01"].map(
+    (checkedOn, i) => ({ ...base, id: String(i), checkedOn }));
+  const report = passageReport([{ ...record, lastReviewed: "2026-06-30",
+    claims: [...claims, { ...base, placeholder: true }] }], "2026-08-01");
+  assert.equal(report.total, 5);
+  assert.equal(report.checked, 0);
+  assert.deepEqual(report.queue.map(row => row.status), ["missing", "invalid", "invalid", "invalid", "invalid"]);
 });

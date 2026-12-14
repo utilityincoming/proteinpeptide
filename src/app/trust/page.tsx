@@ -1,3 +1,5 @@
+import { compounds } from "@/lib/catalog";
+import { passageReport, reminderDays } from "@/lib/passage-review";
 import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import type { Metadata } from "next";
@@ -46,6 +48,7 @@ const principles = [
 ] as const;
 
 export default function TrustPage() {
+  const report = passageReport(compounds, new Date().toISOString().slice(0, 10));
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
       <h1 className="mt-2 font-serif text-4xl leading-tight text-ink">
@@ -54,6 +57,27 @@ export default function TrustPage() {
       <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
         These standards explain how the catalog labels cited evidence, placeholders, and records without cited claims.
       </p>
+
+      <section id="passage-checks" className="mt-8 scroll-mt-24 rounded-xl border border-rule bg-paper-raised p-5">
+        <h2 className="font-serif text-2xl">What a passage check means</h2>
+        <p className="mt-3">
+          <strong>{report.checked} of {report.total} cited claims</strong> have a recorded passage check in this edition.
+          {report.checked > 0 && <> Check dates range from {report.oldest} to {report.latest}.</>}
+        </p>
+        <p className="mt-3">
+          A check compares the wording of a claim with the cited passage. It can cover a study abstract,
+          a registry entry or one section of a product label. Open the claim to see its source and scope.
+        </p>
+        <p className="mt-3">
+          Protein Peptide publishes this educational catalog. No individual medical reviewer is credited.
+          A check date does not establish clinical consensus, safety or suitability for an individual.
+        </p>
+        <p className="mt-3">
+          The weekly maintenance report flags passages after {reminderDays} days for another look.
+          A reminder leaves the original check date intact. For current product information,
+          <Link className={linkStyle} href="/regulatory"> consult the regulatory sources</Link>.
+        </p>
+      </section>
 
       <EvidenceTierSpectrum />
       <ol className="mt-10 space-y-8">
@@ -71,6 +95,9 @@ export default function TrustPage() {
         <h2 className="font-serif text-2xl">Publication history</h2>
         <p className="mt-2 text-sm text-muted">Selected catalog changes by merge date. Individual records list their own review dates.</p>
         <ul className="mt-4 space-y-3">
+          <li>2026-12-14 · The catalog completed passage checks for the remaining PubChem claims and clarified that
+            the <Link className={linkStyle} href="/compounds/calcitonin#claim-calcitonin-pubchem">calcitonin record</Link> cites
+            <a className={linkStyle} href="https://pubchem.ncbi.nlm.nih.gov/compound/16220016"> salmon calcitonin</a>.</li>
           <li>2026-12-13 · Comparison pages began tracking article edits separately from scientific reviews.</li>
           <li>2026-12-13 · The catalog added evidence guides, completed ten evidence summaries and introduced automated citation integrity checks.</li>
         </ul>

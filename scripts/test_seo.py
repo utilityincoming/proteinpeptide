@@ -1,5 +1,6 @@
 """Check the HTTP output of a local production build on port 3951."""
 import json
+import re
 import unittest
 from html.parser import HTMLParser
 from http.client import HTTPConnection
@@ -91,6 +92,14 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(listing["numberOfItems"], len(routes) - 1)
                     self.assertEqual([i["item"] for i in listing["itemListElement"]],
                                      [ORIGIN + route for route in routes[1:]])
+
+    def test_passage_disclosure(self):
+        trust = Page("/trust")
+        self.assertIn("passage-checks", [a.get("id") for _, a in trust.tags])
+        self.assertIn("No individual medical reviewer is credited", trust.html)
+        self.assertRegex(re.sub(r"<!--.*?-->", "", trust.html), r"\b[0-9]+ of [1-9][0-9]* cited claims")
+        record = Page("/compounds/insulin")
+        self.assertIn("/trust#passage-checks", [a.get("href") for tag, a in record.tags if tag == "a"])
 
     def test_editorial_history(self):
         sources = Page("/sources")
