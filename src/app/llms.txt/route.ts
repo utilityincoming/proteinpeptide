@@ -1,3 +1,4 @@
+import { guides } from "@/lib/guides";
 import { compounds } from "@/lib/catalog";
 import { absoluteUrl, SITE_URL } from "@/lib/site";
 
@@ -18,6 +19,9 @@ export function GET() {
     `- [Glossary](${absoluteUrl("/glossary")}): Peptide, protein, and pharmacology terminology`,
     `- [History](${absoluteUrl("/story")}): From insulin discovery to peptide synthesis`,
     `- [Compare](${absoluteUrl("/compare")}): Side-by-side compound comparison`,
+    "",
+    "## Topics",
+    ...guides.map(guide => `- [${guide.title}](${absoluteUrl(guide.path)}) — ${guide.question}`),
     "",
     "## Compounds",
     ...compounds.map(

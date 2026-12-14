@@ -9,6 +9,7 @@ type Guide = {
   question: string;
   reading: string;
   pairs: string[];
+  sources?: { label: string; href: string }[];
 };
 
 const topics: Guide[] = [
@@ -83,6 +84,123 @@ const topics: Guide[] = [
     question: "What counts as evidence of tissue repair?",
     reading: "Check the molecule tested, the model and the endpoint in that order. Cell migration, collagen synthesis and self-reported pain are distinct observations. To evaluate a claim about healing in people, look for a human study that measured healing in the tissue of interest.",
     pairs: ["bpc-157-vs-tb-500", "ghk-cu-vs-tb-500", "bpc-157-vs-ghk-cu"],
+  },
+  {
+    slug: "insulin-trial-endpoints",
+    title: "Insulin analog trial endpoints",
+    description: "The pump study tracked episodes of unexplained hyperglycemia and suspected infusion set blockages. The detemir and glargine trial followed HbA1c over 52 weeks.",
+    question: "What can HbA1c tell us about pump performance?",
+    reading: "HbA1c summarizes blood glucose over time. Similar averages can leave a separate question unanswered. How often did participants report a possible blockage or an unexplained rise in glucose during each pump period?",
+    pairs: ["insulin-aspart-vs-insulin-glulisine", "insulin-detemir-vs-insulin-glargine"],
+  },
+  {
+    slug: "incretin-sequences",
+    title: "Modified incretin peptide sequences",
+    description: "Compare the backbone residues and lipid attachment sites of retatrutide, tirzepatide, mazdutide and survodutide.",
+    question: "Can equal residue counts hide structural differences?",
+    reading: "Retatrutide and tirzepatide have the same chain length. Their lipid linkers attach to different lysines. Mazdutide and survodutide differ in both chain length and attachment site. The sequence notation below identifies each modification by position.",
+    pairs: ["retatrutide-vs-tirzepatide", "mazdutide-vs-survodutide"],
+  },
+  {
+    slug: "metabolic-trial-design",
+    title: "Reading separate metabolic trials",
+    description: "Two cardiovascular trials and two weight studies illustrate how the choice of comparator and the handling of treatment interruptions shape a result.",
+    question: "What does a shared placebo comparator establish?",
+    reading: "Each placebo group describes outcomes in its own trial population. ELIXA enrolled people after a recent coronary event. In the weight studies, the researchers also made different assumptions about whether participants continued treatment. These differences limit comparisons across trials.",
+    pairs: ["exenatide-vs-lixisenatide", "cagrilintide-vs-semaglutide"],
+  },
+  {
+    slug: "growth-hormone-sequences",
+    title: "Growth hormone signaling sequences",
+    description: "Compare the shared backbone of sermorelin and tesamorelin, the spacing of residues in GHRP-2 and ipamorelin, and the terminal modification in CJC-1295.",
+    question: "Where does the shared sequence end?",
+    reading: "Sermorelin and tesamorelin share a continuous stretch that ends at the last residue of sermorelin. GHRP-2 and ipamorelin illustrate a different pattern. They share several residues, but the spacing between them changes. The cited sequences preserve those distinctions.",
+    pairs: ["sermorelin-vs-tesamorelin", "ghrp-2-vs-ipamorelin", "cjc-1295-vs-ipamorelin"],
+  },
+  {
+    slug: "fragments-and-variants",
+    title: "Growth hormone fragments and IGF variants",
+    description: "Trace the findings for human growth hormone, fragment 176–191 and two IGF-I variants to the molecule and species each study examined.",
+    question: "Which findings can be compared across variants?",
+    reading: "The growth hormone and fragment studies measured different blood markers in different species. Even the two animal studies of IGF-I variants asked separate questions. One measured how quickly a tracer left plasma. The other measured relative kidney weight.",
+    pairs: ["hgh-vs-hgh-fragment-176-191", "igf-1-des-vs-igf-1-lr3"],
+  },
+  {
+    slug: "endocrine-trial-definitions",
+    title: "Endocrine trial definitions",
+    description: "Three comparisons examine how investigators defined ovarian outcomes, selected tumor or hormone measurements and chose a fracture comparator.",
+    question: "How does the trial design change the meaning of an outcome?",
+    reading: "The ovarian studies used different criteria and follow-up periods. The lanreotide and pasireotide studies tracked outcomes in different diseases. In ACTIVE, the key distinction is which groups the investigators selected for the primary fracture comparison.",
+    pairs: ["goserelin-vs-triptorelin", "lanreotide-vs-pasireotide", "abaloparatide-vs-teriparatide"],
+  },
+  {
+    slug: "insulin-time-action",
+    title: "Insulin analog time-action profiles",
+    question: "Why can two insulin curves peak at different times?",
+    description: "One curve tracks insulin in serum. Another tracks how much glucose lowering occurs over time. The peak on one curve need not coincide with the peak on the other.",
+    reading: "The Humalog label reports earlier onset and shorter activity for lispro than for regular human insulin. The Lantus label compares glargine with NPH insulin and describes a serum concentration profile without a pronounced peak. Those studies used different comparators. Neither comparison gives a direct lispro–glargine time difference.",
+    pairs: ["insulin-vs-insulin-lispro", "insulin-vs-insulin-glargine"],
+    sources: [
+      { label: "Humalog · Clinical Pharmacology", href: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87" },
+      { label: "Lantus · Pharmacokinetics", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a97c40f-0c83-42d7-a8ee-484b208db4e3" },
+    ],
+  },
+  {
+    slug: "ghrh-vs-ghrp",
+    title: "Growth hormone secretagogues · GHRH and GHRP",
+    question: "Why do GHRH analogs and GHRPs appear in the same class?",
+    description: "Growth hormone release is the shared outcome. The names describe different relationships to growth hormone–releasing hormone (GHRH). Sermorelin corresponds to its first 29 residues. Tesamorelin modifies the 44-residue backbone.",
+    reading: "GHRP stands for growth hormone–releasing peptide. In rat pituitary cells, investigators studied GHRP-2 and GHRP-6 alongside growth hormone–releasing factor and reported synergy. That preclinical observation cannot establish the size of a response in people.",
+    pairs: ["sermorelin-vs-tesamorelin", "ghrp-2-vs-ghrp-6"],
+    sources: [
+      { label: "Cheng et al. · rat pituitary cell study", href: "https://pubmed.ncbi.nlm.nih.gov/9096259/" },
+      { label: "Sermorelin · identity record", href: "https://pubchem.ncbi.nlm.nih.gov/compound/16132413" },
+    ],
+  },
+  {
+    slug: "peptide-half-life",
+    title: "Peptide half-life and duration of effect",
+    question: "Does a prolonged hormone response reveal a peptide’s half-life?",
+    description: "Plasma half-life describes the time for the measured concentration to fall by half during a specified phase. A downstream hormone can follow a different time course.",
+    reading: "The CJC-1295 study in healthy adults reported an estimated half-life of 5.8 to 8.1 days and separately tracked growth hormone and IGF-I. A peak hormone measurement alone supplies no concentration decline for the peptide. A registry sequence supplies no time measurements at all. An empty catalog field cannot establish that nobody measured the value.",
+    pairs: ["cjc-1295-vs-ghrp-6", "igf-1-des-vs-igf-1-lr3"],
+    sources: [
+      { label: "CJC-1295 · study abstract and pharmacokinetic estimate", href: "https://pubmed.ncbi.nlm.nih.gov/16352683/" },
+    ],
+  },
+  {
+    slug: "fragment-vs-analog",
+    title: "Fragments and analogs",
+    question: "Can a peptide be both a fragment and an analog?",
+    description: "A fragment identifies a stretch of a parent chain. An analog describes a structural change relative to a reference molecule. A modified stretch can fit both descriptions.",
+    reading: "The numbers in growth hormone fragment 176–191 identify positions in the mature hormone. Insulin lispro illustrates a different change. Two neighboring amino acids exchange positions while the chain length stays the same. Neither relationship transfers a clinical finding from one molecule to another.",
+    pairs: ["hgh-vs-hgh-fragment-176-191", "insulin-vs-insulin-lispro"],
+    sources: [
+      { label: "Somatotropin fragment · PubChem record", href: "https://pubchem.ncbi.nlm.nih.gov/compound/16131230" },
+    ],
+  },
+  {
+    slug: "research-use-only",
+    title: "Research use only across jurisdictions",
+    question: "Does “research use only” have the same meaning in every country?",
+    description: "In this catalog, the phrase is a filing label. Two diagnostic regulations illustrate why the product category and the manufacturer’s intended use matter. Neither provision determines whether a particular peptide has authorization as a medicine.",
+    reading: "The U.S. rule specifies research labeling for certain laboratory-stage diagnostic products without claims of diagnostic effectiveness. The EU regulation excludes research-use products from its scope unless their characteristics and the manufacturer’s intended use specifically point to in vitro diagnostic examination. A clinical paper alone settles neither classification.",
+    pairs: ["selank-vs-semax", "bpc-157-vs-tb-500"],
+    sources: [
+      { label: "United States · 21 CFR 809.10(c)(2)(i)", href: "https://www.law.cornell.edu/cfr/text/21/809.10#c_2_i" },
+      { label: "European Union · Regulation 2017/746, Article 1(3)(a)", href: "https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32017R0746#001.003" },
+    ],
+  },
+  {
+    slug: "reading-registry-records",
+    title: "Reading a peptide registry record",
+    question: "What does a registry identifier actually identify?",
+    description: "A PubChem CID points to a compound record. A UniProt accession points to a protein entry that can include a precursor and its processed chains. The identifier alone does not say which chain a paper studied.",
+    reading: "Selank and Semax share a three-residue ending but have different PubChem records. For insulin, the mature hormone contains two chains. The registry lookup date records when the catalog consulted the entry. The date of a paper and the date a reviewer checked a passage answer separate questions.",
+    pairs: ["selank-vs-semax", "insulin-vs-insulin-lispro"],
+    sources: [
+      { label: "UniProt · human insulin entry", href: "https://www.uniprot.org/uniprotkb/P01308/entry" },
+    ],
   },
 ];
 

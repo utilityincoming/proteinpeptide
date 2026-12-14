@@ -81,12 +81,15 @@ export function useComparison() {
 }
 
 export function CompareNav() {
+  const pathname = usePathname();
+  const current = pathname === "/compare" || pathname.startsWith("/compare/");
   const { selected } = useComparison();
   return (
     <Link
       href={comparisonHref(selected)}
+      aria-current={current ? "page" : undefined}
       prefetch={false}
-      className="inline-flex min-h-11 items-center rounded-md px-1.5 font-sans text-sm font-semibold whitespace-nowrap text-nitrogen hover:bg-nitrogen-wash sm:px-2.5 sm:text-base"
+      className="inline-flex min-h-11 items-center rounded-md px-1.5 font-sans text-sm font-semibold whitespace-nowrap text-nitrogen hover:bg-nitrogen-wash aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4 sm:px-2.5 sm:text-base"
     >
       Compare{selected.length > 0 && ` (${selected.length})`}
     </Link>

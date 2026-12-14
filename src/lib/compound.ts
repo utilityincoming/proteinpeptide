@@ -71,6 +71,8 @@ export type Claim = {
   text: string;
   /** Source-attributed display wording when the record text needs editorial framing. */
   summary?: string;
+  /** Single-sentence finding when the full claim contains several statements. */
+  highlight?: string;
   tier: EvidenceTier;
   /** Named source. A claim with an empty source does not count as cited. */
   source: string;
@@ -78,6 +80,8 @@ export type Claim = {
   date: string;
   /** Three-letter residue notation, with termini and modified residues retained. */
   sequence?: string;
+  /** Explicit identity observation outside a reference record. Preserves the filed tier. */
+  identityObservation?: boolean;
   /** Editorial boundary for the finding highlighted in the evidence summary. */
   limitation?: string;
   url?: string;

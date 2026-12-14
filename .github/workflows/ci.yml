@@ -19,7 +19,9 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
+      - run: npm run check:integrity
       - run: npm run build
+      - run: npm run check:voice
       - name: Check production SEO responses
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3951 &

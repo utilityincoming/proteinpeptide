@@ -41,6 +41,7 @@ class Page(HTMLParser):
 class ProductionSEO(unittest.TestCase):
     def test_catalog_search_metadata(self):
         page = Page("/")
+        self.assertIn("</span> evidence tiers defined", page.html)
         self.assertIn("<title>Protein and peptide catalog — sequences and evidence tiers</title>", page.html)
         site, = [n for n in page.graph if n["@type"] == "WebSite"]
         self.assertEqual(site["potentialAction"]["target"]["urlTemplate"], ORIGIN + "/?q={search_term_string}")
@@ -48,13 +49,31 @@ class ProductionSEO(unittest.TestCase):
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
+        with urlopen(LOCAL + "/llms.txt") as response:
+            topics = response.read().decode().split("## Topics", 1)[1].split("## Compounds", 1)[0]
+        self.assertCountEqual(
+            [line.split("](", 1)[1].split(")", 1)[0] for line in topics.splitlines() if line.startswith("- [")],
+            [url for url in urls if url.startswith(ORIGIN + "/topics/")],
+        )
+        claim_ids = {}
+        directory = {a.get("href") for tag, a in Page("/compare").tags if tag == "a"}
         for slug, count in (("glp-1-agonists", 4), ("growth-hormone-secretagogues", 4),
                             ("research-peptides", 3), ("insulin-analogs", 5),
                             ("melanocortin-agonists", 4), ("mitochondrial-peptides", 3),
-                            ("growth-factors", 4), ("reproductive-peptides", 3), ("immune-signaling", 2)):
+                            ("growth-factors", 4), ("reproductive-peptides", 3), ("immune-signaling", 2),
+                            ("insulin-trial-endpoints", 2), ("incretin-sequences", 2),
+                            ("metabolic-trial-design", 2), ("growth-hormone-sequences", 3),
+                            ("fragments-and-variants", 2), ("endocrine-trial-definitions", 3),
+                            ("insulin-time-action", 2),
+                            ("ghrh-vs-ghrp", 2),
+                            ("peptide-half-life", 2),
+                            ("fragment-vs-analog", 2),
+                            ("research-use-only", 2),
+                            ("reading-registry-records", 2)):
             with self.subTest(topic=slug):
                 path = "/topics/" + slug
                 self.assertIn(ORIGIN + path, urls)
+                self.assertIn(path, directory)
                 page = Page(path)
                 collection, = [n for n in page.graph if n["@type"] == "CollectionPage"]
                 self.assertEqual(collection["url"], ORIGIN + path)
@@ -62,6 +81,12 @@ class ProductionSEO(unittest.TestCase):
                 self.assertTrue(any(n["@type"] == "BreadcrumbList" for n in page.graph))
                 links = [a.get("href", "") for tag, a in page.tags if tag == "a"]
                 self.assertEqual(sum("#claim-" in link for link in links), count * 2)
+                for link in links:
+                    if "#claim-" in link:
+                        record, anchor = link.split("#")
+                        if record not in claim_ids:
+                            claim_ids[record] = {a.get("id") for _, a in Page(record).tags}
+                        self.assertIn(anchor, claim_ids[record], link)
                 for pair in collection["hasPart"]:
                     route = pair["@id"].removeprefix(ORIGIN)
                     self.assertIn(route, links)
@@ -85,6 +110,9 @@ class ProductionSEO(unittest.TestCase):
             urls = [n.text for n in root.iterfind(".//{*}loc")]
             for entry in root:
                 self.assertTrue(entry.findtext("{*}lastmod"), entry.findtext("{*}loc"))
+                path = entry.findtext("{*}loc").removeprefix(ORIGIN)
+                if not path.startswith(("/compare/", "/compounds/")):
+                    self.assertRegex(entry.findtext("{*}lastmod"), r"^\d{4}-\d{2}-\d{2}$")
         self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn(ORIGIN + "/history", urls)
         self.assertIn(ORIGIN + "/story", urls)
@@ -122,6 +150,29 @@ class ProductionSEO(unittest.TestCase):
                 self.assertFalse(any(attrs.get("id") == "palette-title" for _, attrs in page.tags))
                 for text in ("Loading catalog…", "Open catalog filters"):
                     self.assertNotIn(text, page.html)
+
+    def test_cited_targets(self):
+        label = "Primary mechanism / target"
+        self.assertNotIn(label, Page("/compare/insulin-vs-liraglutide").html)
+        for pair, sources in (
+            ("egf-vs-follistatin", ["follistatin#claim-fst-uniprot"]),
+            ("cagrilintide-vs-semaglutide", ["cagrilintide#claim-pmid-40609154"]),
+            ("retatrutide-vs-tirzepatide", ["retatrutide#claim-pmid-35985340",
+                                           "tirzepatide#claim-tirzepatide-mounjaro"]),
+        ):
+            row = Page("/compare/" + pair).html.split(label, 1)[1].split("</tr>", 1)[0]
+            self.assertEqual(row.count("Not recorded"), 2 - len(sources))
+            for source in sources:
+                self.assertIn('href="/compounds/' + source + '"', row)
+
+    def test_comparison_cards(self):
+        page = Page("/compare/insulin-vs-liraglutide")
+        meta = {a.get("property") or a.get("name"): a.get("content")
+                for tag, a in page.tags if tag == "meta"}
+        self.assertEqual(meta["og:type"], "article")
+        for key in ("og:title", "twitter:title"):
+            self.assertEqual(meta[key], "Insulin vs Liraglutide · Protein Peptide")
+        self.assertIn(">" + meta["og:description"] + "</p>", page.html)
 
     def test_comparison_indexation(self):
         with urlopen(LOCAL + "/sitemap.xml", timeout=15) as response:

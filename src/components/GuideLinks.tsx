@@ -7,6 +7,13 @@ export function GuideLinks({ slug, category, pair }: { slug?: string; category?:
     (!category || first.molecularClass === category) &&
     (!pair || key === pair)
   ));
+  if (pair && !matches.length) {
+    const slugs = pair.split("-vs-");
+    const related = guides.find(g => g.comparisons.some(({ first, second }) =>
+      slugs.includes(first.slug) || slugs.includes(second.slug)
+    )) ?? guides.find(g => g.slug === "reading-registry-records");
+    if (related) matches.push(related);
+  }
   if (!matches.length) return null;
   return (
     <nav aria-label="Evidence guides" className="my-6 border-t border-rule pt-4">

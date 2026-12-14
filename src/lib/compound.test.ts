@@ -3,7 +3,7 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
-import { indexableComparisonPairs } from "./compare-pairs";
+import { indexableComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -12,7 +12,7 @@ import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
 import { compoundDescription } from "./compound-description";
-import { INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
+import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
@@ -520,5 +520,51 @@ test("catalog export preserves claim fields, tier order and published sequences"
       assert.ok(dateLabel);
       assert.deepEqual(fields, JSON.parse(JSON.stringify(claim)));
     }
+  }
+});
+
+test("identity observations preserve tier and distinguish precursors from record counts", async () => {
+  const des = getCompound("igf-1-des")!;
+  assert.deepEqual(identitySources(des).map(c => [c.id, c.tier]), [["igf-1-des-identity", "preclinical"]]);
+  const data = await exportCatalog().json();
+  const row = (slug: string) => data.compounds.find((c: { slug: string }) => c.slug === slug);
+  assert.equal(row(des.slug).residueCount, null);
+  assert.deepEqual(row(des.slug).identitySources, ["igf-1-des-identity"]);
+  assert.equal(row("darbepoetin").residueCount, 165);
+  for (const [slug, count] of Object.entries({ palifermin: 194, becaplermin: 241, "interferon-beta": 187 })) {
+    assert.equal(row(slug).precursorCount, count);
+    assert.equal(row(slug).residueCount, null);
+  }
+});
+
+test("each sourced record has a summary and new highlights cite its strongest tier", () => {
+  for (const record of compounds) {
+    const claims = record.claims.filter(c => !c.placeholder && c.source.trim());
+    if (!claims.length) continue;
+    const finding = claims.find(c => c.limitation);
+    assert.ok(finding, record.slug);
+    if (finding.highlight) {
+      assert.equal(finding.tier, EVIDENCE_TIERS.find(t => claims.some(c => c.tier === t)), record.slug);
+      assert.ok(finding.highlight.endsWith(".") && finding.limitation?.endsWith("."));
+    }
+  }
+});
+
+test("comparison neighbors stay in class and reach every eligible pair", () => {
+  const pairs = indexableComparisonPairs();
+  const byKey = new Map(pairs.map(pair => [pair.slugs, pair]));
+  const incoming = new Set<string>();
+  for (const { first, second, slugs } of pairs) {
+    const neighbors = siblingPairs(first, second);
+    const alone = !pairs.some(p => p.slugs !== slugs && p.first.molecularClass === first.molecularClass);
+    assert.equal(new Set(neighbors.map(n => n.slugs)).size, alone ? 0 : 2);
+    for (const neighbor of neighbors) {
+      assert.notEqual(neighbor.slugs, slugs);
+      assert.equal(byKey.get(neighbor.slugs)?.first.molecularClass, first.molecularClass);
+      incoming.add(neighbor.slugs);
+    }
+  }
+  for (const { first, second, slugs } of pairs) {
+    if (siblingPairs(first, second).length) assert.ok(incoming.has(slugs), slugs);
   }
 });
