@@ -89,9 +89,17 @@ const retatrutideDiabetesTrial = directTrial(37385280, "Rosenstock et al., The L
   "The phase 2 trial enrolled 281 adults with type 2 diabetes. Estimated mean HbA1c declines at week 24 ranged from 0.43 to 2.02 percentage points across six retatrutide groups, compared with 1.41 points for dulaglutide and 0.01 for placebo.",
   "The efficacy analysis included 275 participants. The range describes group means and the comparison with dulaglutide varied across groups.");
 
+const mazdutideDiabetesTrial = directTrial(37943529, "Zhang et al., Diabetes Care", "2024-01-01",
+  "In a randomized phase 2 trial in Chinese adults with type 2 diabetes, mean HbA1c fell by 1.41 to 1.67 percentage points across three mazdutide groups at week 20. It fell by 1.35 points with dulaglutide and rose by 0.03 points with placebo.",
+  "The dulaglutide arm was open-label. The reported significance tests for HbA1c compared mazdutide with placebo.");
+
+const survodutideDiabetesTrial = directTrial(38095657, "Blüher et al., Diabetologia", "2023-12-14",
+  "A phase 2 trial randomized 413 adults with type 2 diabetes taking metformin. At week 16, adjusted mean HbA1c declines ranged from 0.91 to 1.71 percentage points across six survodutide groups. The semaglutide group averaged a 1.47 point decline.",
+  "The semaglutide arm was open-label. Similar group means alone cannot establish equivalence.");
+
 const studies: Record<string, Claim[]> = {
   liraglutide: [cagrilintideTrial],
-  dulaglutide: [retatrutideDiabetesTrial],
+  dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial],
   "hgh": [
     paper("clinical", 15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
       "In 24 adolescents with growth hormone deficiency, mean serum IGF-I Z scores fell after growth hormone cessation and remained stable in those continuing replacement.",
@@ -448,6 +456,7 @@ const studies: Record<string, Claim[]> = {
       "In the binding experiments, semaglutide had higher albumin affinity than liraglutide."),
     surpass,
     sustain11,
+    survodutideDiabetesTrial,
   ],
   tirzepatide: [
     structure("tirzepatide-identity", 156588324,
@@ -561,9 +570,10 @@ export const additions: CatalogEntry[] = [
     ],
   },
   {
+    lastReviewed: "2026-12-14",
     slug: "survodutide", name: "Survodutide", aliases: ["BI 456906", "BI456906"],
     kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
-    overview: "Survodutide · Modified peptide structure, mouse studies and a 46-week phase 2 trial.",
+    overview: "Survodutide · Modified peptide structure, mouse studies and phase 2 trials of weight and glucose control.",
     claims: [
       {
         id: "survodutide-identity", tier: "reference", date: "2026-08-11", checkedOn: catalogReview,
@@ -578,12 +588,14 @@ export const additions: CatalogEntry[] = [
       paper("clinical", 38330987, "Le Roux et al., The Lancet Diabetes & Endocrinology", "2024-02-05",
         "In the phase 2 analysis by planned treatment, mean weight changes at 46 weeks ranged from −6.2% to −14.9% across survodutide groups and were −2.8% with placebo.",
         "Only 233 of 386 treated participants completed the treatment period. The planned-treatment estimates differ in scope from a summary of completers alone."),
+      survodutideDiabetesTrial,
     ],
   },
   {
+    lastReviewed: "2026-12-14",
     slug: "mazdutide", name: "Mazdutide", aliases: ["IBI362", "LY3305677"],
     kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
-    overview: "Mazdutide · Modified peptide structure, mouse data and a phase 2 study in China.",
+    overview: "Mazdutide · Modified peptide structure, mouse data and phase 2 studies of weight and glucose control.",
     claims: [
       {
         id: "mazdutide-identity", tier: "reference", date: "2026-08-11", checkedOn: catalogReview,
@@ -598,6 +610,7 @@ export const additions: CatalogEntry[] = [
       paper("clinical", 38092790, "Ji et al., Nature Communications", "2023-12-14",
         "In a randomized phase 2 study of 248 adults in China, mean weight changes at week 24 ranged from −6.7% to −11.3% across mazdutide groups, compared with +1.0% with placebo.",
         "This trial compared weight change against placebo. It cannot establish a cognitive effect in humans or a ranking against other peptides."),
+      mazdutideDiabetesTrial,
     ],
   },
   {
