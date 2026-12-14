@@ -34,6 +34,7 @@ export const MOLECULAR_CLASSES = [
   "globins",
   "antioxidant_enzymes",
   "cardiac_troponins",
+  "ferritins",
   "named",
 ] as const;
 
@@ -188,7 +189,7 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
   globins: {
     id: "globins",
     label: "Globins",
-    description: "Heme proteins that bind oxygen in tissues.",
+    description: "Heme proteins that bind oxygen in blood and tissues.",
   },
   antioxidant_enzymes: {
     id: "antioxidant_enzymes",
@@ -199,6 +200,11 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
     id: "cardiac_troponins",
     label: "Cardiac troponins",
     description: "Regulatory proteins of the cardiac thin filament.",
+  },
+  ferritins: {
+    id: "ferritins",
+    label: "Ferritins",
+    description: "Iron storage proteins and their subunits.",
   },
   named: {
     id: "named",

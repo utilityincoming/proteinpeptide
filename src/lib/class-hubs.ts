@@ -31,11 +31,13 @@ const overview: Record<MolecularClass, string> = {
   albumin_family:
     "Serum albumin and vitamin D-binding protein share sequence features. The entries cover mature chain boundaries, the regulation of colloid osmotic pressure and the transport of vitamin D.",
   globins:
-    "Myoglobin and neuroglobin both contain heme. The records distinguish oxygen storage in muscle from observations about gene expression in the brain and gas binding by neuroglobin.",
+    "The alpha and beta chains of hemoglobin A carry oxygen together. Myoglobin and neuroglobin also contain heme. The records distinguish oxygen storage in muscle from observations about gene expression in the brain and gas binding by neuroglobin.",
   antioxidant_enzymes:
-    "Superoxide dismutase 1 and catalase act on different molecules. The records link each enzyme to its reaction and distinguish the length of a protein chain from the number of subunits in an enzyme.",
+    "The three superoxide dismutases act on superoxide. Catalase breaks down hydrogen peroxide. The records link each enzyme to its reaction and distinguish the length of a protein chain from the number of subunits in an enzyme.",
   cardiac_troponins:
     "The cardiac troponin complex helps heart muscle respond to calcium. These records cover the inhibitory subunit and the subunit that binds tropomyosin. Each entry identifies the corresponding human gene and canonical chain.",
+  ferritins:
+    "Ferritins store iron inside a protein shell. The heavy and light chain records describe two components of a shared assembly. Mitochondrial ferritin has a separate gene and assembles from identical subunits after processing.",
   named:
     "These entries are filed under their recorded names. The catalog assigns no common receptor, sequence motif, or biological role to this group. A registry record may establish a molecular formula or sequence for an individual entry. Those observations apply to the identified molecule and cannot be generalized to its neighbors in the table.",
 };

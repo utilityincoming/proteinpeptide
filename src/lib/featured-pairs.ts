@@ -5,6 +5,31 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "ferritin-heavy-vs-ferritin-light": {
+    question: "Does a shell always contain equal numbers of both chains?",
+    answer: "The shell contains 24 subunits. Their proportions vary by tissue, so dividing that total in half would assume a composition the records do not establish. FTH1 identifies the heavy chain and FTL the light chain.",
+    citations: ["ferritin-heavy-uniprot", "ferritin-light-uniprot"],
+  },
+  "ferritin-heavy-vs-mitochondrial-ferritin": {
+    question: "Which positions describe the processed proteins?",
+    answer: "The mitochondrial chain spans positions 50 through 242. The full heavy chain spans positions 1 through 183 and has a second annotation beginning at 2. A comparison should specify which heavy chain form it uses.",
+    citations: ["ferritin-heavy-uniprot", "mitochondrial-ferritin-uniprot"],
+  },
+  "hemoglobin-alpha-vs-hemoglobin-beta": {
+    question: "Why are there three gene symbols for two chain types?",
+    answer: "HBA1 and HBA2 share the human alpha chain entry. HBB identifies the beta chain. Counting gene symbols would give the wrong number of subunits because the assembled molecule contains two copies of each chain type.",
+    citations: ["hemoglobin-alpha-uniprot", "hemoglobin-beta-uniprot"],
+  },
+  "hemoglobin-beta-vs-myoglobin": {
+    question: "Why does a comparison of chain lengths leave out part of hemoglobin?",
+    answer: "A myoglobin molecule contains one protein chain. Adult hemoglobin A includes a pair of beta chains and a pair of alpha chains. A single beta chain therefore accounts for only one of its four subunits.",
+    citations: ["hemoglobin-beta-uniprot", "myoglobin-uniprot"],
+  },
+  "sod2-vs-sod3": {
+    question: "Can a change in extracellular activity identify a change in mitochondrial protection?",
+    answer: "The SOD3 record describes superoxide conversion outside cells. SOD2 acts in a separate compartment. To attribute a result to the mitochondrial enzyme, look for an observation specific to SOD2 or its activity in mitochondria.",
+    citations: ["sod2-uniprot", "sod3-uniprot"],
+  },
   "lactoferrin-vs-transferrin": {
     question: "Can the same binding capacity identify the protein?",
     answer: "Both proteins bind ferric iron with an accompanying anion such as bicarbonate. To distinguish them, look for LTF for lactoferrin or TF for serum transferrin. The two human chains begin at position 20 in their respective precursors but end at different positions.",
