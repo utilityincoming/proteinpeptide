@@ -597,7 +597,7 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     const record = getCompound(slug)!;
     assert.equal(record.market, "reference");
     assert.equal(new Set(record.aliases).size, record.aliases.length);
-    const measuredInTrial = ["adiponectin", "leptin", "resistin"].includes(slug);
+    const measuredInTrial = ["adiponectin", "leptin", "resistin", "fgf21"].includes(slug);
     assert.deepEqual(tiersPresent(record), measuredInTrial
       ? ["reference", "clinical", "preclinical"] : ["reference", "preclinical"], slug);
     const data = molecularData(record);
@@ -908,6 +908,10 @@ test("phase 2 active comparators share the trial and retain the correct endpoint
 
 test("comparisons preserve shared trial citations and study limits", () => {
   for (const [pair, pmid, context] of [
+    ["fgf21-vs-insulin-glargine", "27212224", /single case/],
+    ["fgf21-vs-liraglutide", "27212224", /single case/],
+    ["fgf21-vs-glucagon", "38631460", /controlled insulin/],
+    ["exenatide-vs-fgf21", "35723225", /cannot isolate/],
     ["adiponectin-vs-insulin-aspart", "23512415", /measured marker/],
     ["adiponectin-vs-insulin-glargine", "27150701", /ratio alone/],
     ["insulin-detemir-vs-leptin", "21593292", /aspart in both periods/],

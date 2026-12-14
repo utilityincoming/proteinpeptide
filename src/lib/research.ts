@@ -37,7 +37,7 @@ const surpass = paper("clinical", 34170647, "Frías et al., NEJM, SURPASS-2", "2
   "In the open-label SURPASS-2 trial in adults with type 2 diabetes, mean HbA1c declined more in each tirzepatide arm than in the semaglutide arm at 40 weeks.",
   "The comparison covers the regimens and glycemic endpoint studied in SURPASS-2. It cannot rank the compounds for other populations or outcomes.");
 
-function directTrial(pmid: number, source: string, date: string, text: string, limitation: string): Claim {
+function checkedStudy(pmid: number, source: string, date: string, text: string, limitation: string): Claim {
   const claim = paper("clinical", pmid, source, date, text, limitation);
   return {
     ...claim,
@@ -46,15 +46,15 @@ function directTrial(pmid: number, source: string, date: string, text: string, l
   };
 }
 
-const sustain11 = directTrial(35546450, "Kellerer et al., Diabetes Obesity and Metabolism, SUSTAIN 11", "2022-06-29",
+const sustain11 = checkedStudy(35546450, "Kellerer et al., Diabetes Obesity and Metabolism, SUSTAIN 11", "2022-06-29",
   "In SUSTAIN 11, 1,748 adults with type 2 diabetes continued optimized insulin glargine and metformin. At 52 weeks, mean HbA1c fell by 1.5 percentage points with added semaglutide and 1.2 points with added insulin aspart.",
   "Both groups continued basal insulin. The trial compared add-on treatments.");
 
-const surpass3 = directTrial(34370970, "Ludvik et al., Lancet, SURPASS-3", "2021-08-06",
+const surpass3 = checkedStudy(34370970, "Ludvik et al., Lancet, SURPASS-3", "2021-08-06",
   "In SURPASS-3, mean HbA1c fell by 1.93 to 2.37 percentage points across three tirzepatide groups and by 1.34 points with insulin degludec at week 52 in adults with type 2 diabetes.",
   "Participants took metformin with or without an SGLT2 inhibitor. The range describes the three group means.");
 
-const surpass6 = directTrial(37786396, "Rosenstock et al., JAMA, SURPASS-6", "2023-11-01",
+const surpass6 = checkedStudy(37786396, "Rosenstock et al., JAMA, SURPASS-6", "2023-11-01",
   "In SURPASS-6, adults with type 2 diabetes added tirzepatide or insulin lispro to insulin glargine. At 52 weeks, estimated mean HbA1c fell by 2.1 percentage points across the pooled tirzepatide groups and 1.1 points with lispro.",
   "The pooled estimate combines the tirzepatide groups. Both groups received basal insulin.");
 
@@ -81,79 +81,92 @@ const pumpTrial = paper("clinical", 21457066, "van Bon et al., Diabetes Technol 
   "In a crossover study of people with type 1 diabetes using pumps, investigators found no difference in endpoint HbA1c across the insulin aspart, glulisine and lispro periods.",
   "HbA1c was a separate outcome from the primary endpoint of unexplained hyperglycemia or perceived infusion set occlusion. A nonsignificant difference does not prove equivalence.");
 
-const cagrilintideTrial = directTrial(34798060, "Lau et al., The Lancet", "2021-11-16",
+const cagrilintideTrial = checkedStudy(34798060, "Lau et al., The Lancet", "2021-11-16",
   "In a phase 2 trial of 706 adults without diabetes, the analysis assuming adherence estimated mean weight reductions of 6.0–10.8% across cagrilintide groups and 3.0% with placebo at week 26. The highest cagrilintide group averaged 10.8% versus 9.0% with liraglutide.",
   "Participants and investigators could distinguish the active treatments. These results concern cagrilintide alone and cannot establish the effect of combining it with semaglutide.");
 
-const retatrutideDiabetesTrial = directTrial(37385280, "Rosenstock et al., The Lancet", "2023-06-26",
+const retatrutideDiabetesTrial = checkedStudy(37385280, "Rosenstock et al., The Lancet", "2023-06-26",
   "The phase 2 trial enrolled 281 adults with type 2 diabetes. Estimated mean HbA1c declines at week 24 ranged from 0.43 to 2.02 percentage points across six retatrutide groups, compared with 1.41 points for dulaglutide and 0.01 for placebo.",
   "The efficacy analysis included 275 participants. The range describes group means and the comparison with dulaglutide varied across groups.");
 
-const mazdutideDiabetesTrial = directTrial(37943529, "Zhang et al., Diabetes Care", "2024-01-01",
+const mazdutideDiabetesTrial = checkedStudy(37943529, "Zhang et al., Diabetes Care", "2024-01-01",
   "In a randomized phase 2 trial in Chinese adults with type 2 diabetes, mean HbA1c fell by 1.41 to 1.67 percentage points across three mazdutide groups at week 20. It fell by 1.35 points with dulaglutide and rose by 0.03 points with placebo.",
   "The dulaglutide arm was open-label. The reported significance tests for HbA1c compared mazdutide with placebo.");
 
-const survodutideDiabetesTrial = directTrial(38095657, "Blüher et al., Diabetologia", "2023-12-14",
+const survodutideDiabetesTrial = checkedStudy(38095657, "Blüher et al., Diabetologia", "2023-12-14",
   "A phase 2 trial randomized 413 adults with type 2 diabetes taking metformin. At week 16, adjusted mean HbA1c declines ranged from 0.91 to 1.71 percentage points across six survodutide groups. The semaglutide group averaged a 1.47 point decline.",
   "The semaglutide arm was open-label. Similar group means alone cannot establish equivalence.");
 
-const award4 = directTrial(26009229, "Blonde et al., The Lancet, AWARD-4", "2015-05",
+const award4 = checkedStudy(26009229, "Blonde et al., The Lancet, AWARD-4", "2015-05",
   "AWARD-4 randomized 884 people with type 2 diabetes. At week 26, adjusted mean HbA1c fell by 1.64 and 1.59 percentage points in the two dulaglutide groups and by 1.41 points with insulin glargine.",
   "All groups received mealtime insulin lispro. The study compared dulaglutide with glargine on that shared background.");
 
-const award6 = directTrial(25018121, "Dungan et al., The Lancet, AWARD-6", "2014-07-10",
+const award6 = checkedStudy(25018121, "Dungan et al., The Lancet, AWARD-6", "2014-07-10",
   "In AWARD-6, 599 participants with type 2 diabetes taking metformin entered an open-label randomized trial. At week 26, estimated mean HbA1c declined by 1.42 percentage points with dulaglutide and 1.36 with liraglutide.",
   "Dulaglutide met the noninferiority criterion for HbA1c. The confidence interval for the difference included zero, so the trial did not establish superiority.");
 
-const lead5 = directTrial(19688338, "Russell-Jones et al., Diabetologia, LEAD-5", "2009-08-14",
+const lead5 = checkedStudy(19688338, "Russell-Jones et al., Diabetologia, LEAD-5", "2009-08-14",
   "In LEAD-5, mean HbA1c fell by 1.33 percentage points with liraglutide and 1.09 points with insulin glargine over 26 weeks in people with type 2 diabetes.",
   "Participants also received metformin and glimepiride. The result applies to those combinations.");
 
-const beginAddOn = directTrial(24443830, "Mathieu et al., Diabetes, Obesity and Metabolism", "2014-02-11",
+const beginAddOn = checkedStudy(24443830, "Mathieu et al., Diabetes, Obesity and Metabolism", "2014-02-11",
   "After 104 weeks on insulin degludec and metformin, 177 participants with HbA1c of at least 7% entered a randomized comparison. Over 26 weeks, HbA1c fell by 0.74 percentage points with added liraglutide and 0.39 with added insulin aspart.",
   "Both randomized groups continued degludec and metformin. Participants already below 7% entered a separate observational group.");
 
-const detemirAddOn = directTrial(23746555, "Rosenstock et al., Journal of Diabetes and Its Complications", "2013-06-06",
+const detemirAddOn = checkedStudy(23746555, "Rosenstock et al., Journal of Diabetes and Its Complications", "2013-06-06",
   "After 12 weeks of liraglutide with metformin, 323 participants with HbA1c of at least 7% entered a randomized comparison. Over the next 52 weeks, HbA1c fell by 0.50 percentage points with added detemir and rose by 0.01 points without it.",
   "Both groups continued liraglutide and metformin. Participants already below the threshold continued in an observational group.");
 
-const getGoalX = directTrial(23698396, "Rosenstock et al., Diabetes Care, GetGoal-X", "2013-05-22",
+const getGoalX = checkedStudy(23698396, "Rosenstock et al., Diabetes Care, GetGoal-X", "2013-05-22",
   "In GetGoal-X, adults with type 2 diabetes taking metformin had estimated mean HbA1c declines of 0.79 percentage points with lixisenatide and 0.96 with exenatide at week 24. The difference was 0.17 points (95% CI 0.033 to 0.297).",
   "The upper confidence limit fell below the noninferiority margin of 0.4 percentage points. The open-label trial assessed glucose control.");
 
-const getGoalDuo2 = directTrial(27222510, "Rosenstock et al., Diabetes Care, GetGoal Duo-2", "2016-05-23",
+const getGoalDuo2 = checkedStudy(27222510, "Rosenstock et al., Diabetes Care, GetGoal Duo-2", "2016-05-23",
   "In GetGoal Duo-2, mean HbA1c fell from 8.5% to 7.9% during 12 weeks of glargine optimization. After another 26 weeks, it reached 7.2% with added lixisenatide and 7.2% and 7.0% in the two glulisine groups.",
   "All groups continued insulin glargine. The initial decline preceded randomization to the additional treatments.");
 
-const exenatideDetemir = directTrial(23275363, "Davies et al., Diabetes Care", "2012-12-28",
+const exenatideDetemir = checkedStudy(23275363, "Davies et al., Diabetes Care", "2012-12-28",
   "The 26-week trial in type 2 diabetes required HbA1c of 7.0% or less and weight loss of at least 1 kg. Both targets were met by 44.1% of the exenatide group and 11.4% of the detemir group.",
   "The primary outcome required both targets. The percentages cannot establish how many participants met either target alone.");
 
-const exenatideGlargine = directTrial(16230722, "Heine et al., Annals of Internal Medicine", "2005-10",
+const exenatideGlargine = checkedStudy(16230722, "Heine et al., Annals of Internal Medicine", "2005-10",
   "In a randomized trial in type 2 diabetes, mean HbA1c fell by 1.11 percentage points with both exenatide and glargine over 26 weeks. Exenatide reduced postmeal glucose excursions more, while glargine reduced fasting glucose more.",
   "Participants took metformin and a sulfonylurea. Matching rounded HbA1c changes can conceal differences across the day.");
 
-const exenatideLispro = directTrial(25011946, "Diamant et al., Diabetes Care", "2014-07-10",
+const exenatideLispro = checkedStudy(25011946, "Diamant et al., Diabetes Care", "2014-07-10",
   "In a randomized trial of 627 people with type 2 diabetes, mean HbA1c fell by 1.13 percentage points with added exenatide and 1.10 with added lispro after 30 weeks. Exenatide met the noninferiority criterion.",
   "Both groups continued glargine and metformin after a 12-week insulin optimization period.");
 
-const aspartAdiponectin = directTrial(23512415, "Herrmann et al., Exp Clin Endocrinol Diabetes", "2013-03-19",
+const aspartAdiponectin = checkedStudy(23512415, "Herrmann et al., Exp Clin Endocrinol Diabetes", "2013-03-19",
   "In a 24-month randomized study of 29 people with type 2 diabetes, serum adiponectin declined over time. Researchers found no difference in that decline between the insulin aspart and regular human insulin groups.",
   "Adiponectin was a measured marker. Participants in both groups could also receive detemir.");
 
-const basalInsulinRatio = directTrial(27150701, "Makino et al., Diabetic Medicine", "2016-05-30",
+const basalInsulinRatio = checkedStudy(27150701, "Makino et al., Diabetic Medicine", "2016-05-30",
   "In a crossover study of 32 people with type 2 diabetes, the leptin-to-adiponectin ratio rose significantly during glargine treatment. Researchers found no significant rise during detemir treatment.",
   "Participants switched treatments without a washout period. A ratio alone cannot identify how each protein concentration changed.");
 
-const detemirMarkers = directTrial(21593292, "Zachariah et al., Diabetes Care", "2011-05-18",
+const detemirMarkers = checkedStudy(21593292, "Zachariah et al., Diabetes Care", "2011-05-18",
   "In a crossover trial of 23 people with type 1 diabetes, leptin was lower and resistin higher after 16 weeks with detemir than after 16 weeks with NPH insulin. Energy intake was also lower with detemir.",
   "Participants used insulin aspart in both periods. The biomarker differences cannot establish what caused the change in energy intake.");
 
+const fgf21GlargineCase = checkedStudy(27212224, "Murakami et al., Tohoku J Exp Med", "2016-06",
+  "A case report described a 24-year-old woman with mitochondrial diabetes. Her elevated serum FGF21 level fell as glucose control improved during 14 weeks of observation after liraglutide was added to insulin glargine.",
+  "A single case cannot separate the effects of the two treatments or establish a typical FGF21 response.");
+
+const fgf21Combination = checkedStudy(35723225, "Samms et al., Am J Physiol Endocrinol Metab", "2022-06-20",
+  "Researchers randomized 46 people with type 2 diabetes to two treatment combinations. After three years, fasting total and bioactive FGF21 fell in the group receiving metformin, pioglitazone and exenatide.",
+  "The other group received metformin, insulin and glipizide. The comparison cannot isolate the contribution of exenatide.");
+
+const fgf21Glucagon = checkedStudy(38631460, "Richter et al., Metabolism", "2024-04-16",
+  "In participants with overweight, plasma FGF21 did not increase after glucagon stimulation when insulin levels stayed constant. The finding applied both with and without metabolic dysfunction-associated steatotic liver disease.",
+  "The result concerns FGF21 under controlled insulin conditions. It cannot establish how quickly blood glucose recovers after hypoglycemia.");
+
 const studies: Record<string, Claim[]> = {
+  fgf21: [fgf21GlargineCase, fgf21Combination, fgf21Glucagon],
   adiponectin: [aspartAdiponectin, basalInsulinRatio],
   leptin: [basalInsulinRatio, detemirMarkers],
   resistin: [detemirMarkers],
-  liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn],
+  liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn, fgf21GlargineCase],
   dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial, award4, award6],
   "hgh": [
     paper("clinical", 15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
@@ -184,7 +197,7 @@ const studies: Record<string, Claim[]> = {
     paper("clinical", 28910237, "Holman et al., N Engl J Med", "2017-09-14",
       "In EXSCEL, the primary cardiovascular composite occurred in 11.4% of participants assigned to extended-release exenatide and 12.2% assigned to placebo.",
       "The difference did not reach statistical significance for superiority. The study concerned a specific formulation in type 2 diabetes."),
-    getGoalX, exenatideDetemir, exenatideGlargine, exenatideLispro,
+    getGoalX, exenatideDetemir, exenatideGlargine, exenatideLispro, fgf21Combination,
   ],
   "lixisenatide": [
     paper("clinical", 26630143, "Pfeffer et al., N Engl J Med", "2015-12",
@@ -196,6 +209,7 @@ const studies: Record<string, Claim[]> = {
     paper("clinical", 26681725, "Rickels et al., Diabetes Care", "2015-12-17",
       "In 75 adults with type 1 diabetes and experimentally induced hypoglycemia, 98.7% of intranasal glucagon visits and 100% of intramuscular glucagon visits met the study’s glucose recovery criterion within 30 minutes.",
       "This crossover study measured glucose recovery under controlled conditions. It did not assess outcomes in community emergencies."),
+    fgf21Glucagon,
   ],
   "goserelin": [
     paper("clinical", 25738668, "Moore et al., N Engl J Med", "2015-03",
@@ -550,6 +564,7 @@ const studies: Record<string, Claim[]> = {
     getGoalDuo2,
     exenatideLispro,
     basalInsulinRatio,
+    fgf21GlargineCase,
     {
       id: "glargine-chain", tier: "reference", date: "2023-07-22", checkedOn: catalogReview,
       source: "DailyMed, Lantus SoloStar, description. SPL version 6.",
