@@ -170,3 +170,9 @@ Three comparisons now cite the same randomized trial on both compound records. T
 Starting from merge 25d5d63, thirty-four comparisons gained dedicated answers. All 45 indexable pairs involving retatrutide or cagrilintide now have dedicated answers. The audit counts 435 dedicated answers and 360 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 128 of 276 metabolic pages.
 
 Two phase 2 abstract checks supplied direct comparisons. The [cagrilintide study](https://pubmed.ncbi.nlm.nih.gov/34798060/#abstract) reported weight change at 26 weeks against liraglutide under an adherence assumption. The revised dulaglutide comparison uses the [retatrutide diabetes study](https://pubmed.ncbi.nlm.nih.gov/37385280/#abstract) for HbA1c at 24 weeks. The separate retatrutide weight study remains available on the compound page.
+
+## Batch 23, December 14, 2026
+
+Starting from merge 100ae3c, thirty-one comparisons gained dedicated answers. All 45 indexable pairs involving mazdutide or survodutide now have dedicated answers. The audit counts 466 dedicated answers and 329 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 97 of 276 metabolic pages.
+
+Two revised comparisons cite phase 2 abstracts on both compound records. The [mazdutide trial](https://pubmed.ncbi.nlm.nih.gov/37943529/#abstract) included open-label dulaglutide at 20 weeks. The reported HbA1c significance tests used placebo as the comparator. The [survodutide trial](https://pubmed.ncbi.nlm.nih.gov/38095657/#abstract) included open-label semaglutide and measured HbA1c at 16 weeks. Similar mean changes alone cannot establish equivalence.

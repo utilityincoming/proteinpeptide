@@ -889,6 +889,8 @@ test("direct insulin comparisons cite the same 52-week trial on both records", (
 
 test("phase 2 active comparators share the trial and retain the correct endpoint", () => {
   for (const [pair, pmid, endpoint] of [
+    ["dulaglutide-vs-mazdutide", "37943529", /HbA1c.*week 20.*1\.35 points with dulaglutide/],
+    ["semaglutide-vs-survodutide", "38095657", /week 16.*HbA1c.*semaglutide group averaged a 1\.47/],
     ["cagrilintide-vs-liraglutide", "34798060", /weight reductions.*week 26.*9\.0% with liraglutide/],
     ["dulaglutide-vs-retatrutide", "37385280", /HbA1c declines at week 24.*1\.41 points for dulaglutide/],
   ] as const) {
