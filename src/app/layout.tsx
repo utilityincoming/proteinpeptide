@@ -4,7 +4,6 @@ import Link from "next/link";
 import { ResearchAnalytics } from "@/components/ResearchAnalytics";
 import { Analytics } from "@vercel/analytics/next";
 import { ComparisonProvider } from "@/components/ComparisonState";
-import { compounds } from "@/lib/catalog";
 import { Mark } from "@/components/Mark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -53,8 +52,6 @@ export const metadata: Metadata = {
   },
 };
 
-const compoundSlugs = compounds.map(({ slug }) => slug);
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -67,7 +64,7 @@ export default function RootLayout({
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}
         />
-        <ComparisonProvider slugs={compoundSlugs}>
+        <ComparisonProvider>
           <a
             href="#content"
             className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-ink focus:px-3 focus:py-2 focus:text-sm focus:text-paper"
