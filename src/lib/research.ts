@@ -97,9 +97,29 @@ const survodutideDiabetesTrial = directTrial(38095657, "Blüher et al., Diabetol
   "A phase 2 trial randomized 413 adults with type 2 diabetes taking metformin. At week 16, adjusted mean HbA1c declines ranged from 0.91 to 1.71 percentage points across six survodutide groups. The semaglutide group averaged a 1.47 point decline.",
   "The semaglutide arm was open-label. Similar group means alone cannot establish equivalence.");
 
+const award4 = directTrial(26009229, "Blonde et al., The Lancet, AWARD-4", "2015-05",
+  "AWARD-4 randomized 884 people with type 2 diabetes. At week 26, adjusted mean HbA1c fell by 1.64 and 1.59 percentage points in the two dulaglutide groups and by 1.41 points with insulin glargine.",
+  "All groups received mealtime insulin lispro. The study compared dulaglutide with glargine on that shared background.");
+
+const award6 = directTrial(25018121, "Dungan et al., The Lancet, AWARD-6", "2014-07-10",
+  "In AWARD-6, 599 participants with type 2 diabetes taking metformin entered an open-label randomized trial. At week 26, estimated mean HbA1c declined by 1.42 percentage points with dulaglutide and 1.36 with liraglutide.",
+  "Dulaglutide met the noninferiority criterion for HbA1c. The confidence interval for the difference included zero, so the trial did not establish superiority.");
+
+const lead5 = directTrial(19688338, "Russell-Jones et al., Diabetologia, LEAD-5", "2009-08-14",
+  "In LEAD-5, mean HbA1c fell by 1.33 percentage points with liraglutide and 1.09 points with insulin glargine over 26 weeks in people with type 2 diabetes.",
+  "Participants also received metformin and glimepiride. The result applies to those combinations.");
+
+const beginAddOn = directTrial(24443830, "Mathieu et al., Diabetes, Obesity and Metabolism", "2014-02-11",
+  "After 104 weeks on insulin degludec and metformin, 177 participants with HbA1c of at least 7% entered a randomized comparison. Over 26 weeks, HbA1c fell by 0.74 percentage points with added liraglutide and 0.39 with added insulin aspart.",
+  "Both randomized groups continued degludec and metformin. Participants already below 7% entered a separate observational group.");
+
+const detemirAddOn = directTrial(23746555, "Rosenstock et al., Journal of Diabetes and Its Complications", "2013-06-06",
+  "After 12 weeks of liraglutide with metformin, 323 participants with HbA1c of at least 7% entered a randomized comparison. Over the next 52 weeks, HbA1c fell by 0.50 percentage points with added detemir and rose by 0.01 points without it.",
+  "Both groups continued liraglutide and metformin. Participants already below the threshold continued in an observational group.");
+
 const studies: Record<string, Claim[]> = {
-  liraglutide: [cagrilintideTrial],
-  dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial],
+  liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn],
+  dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial, award4, award6],
   "hgh": [
     paper("clinical", 15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
       "In 24 adolescents with growth hormone deficiency, mean serum IGF-I Z scores fell after growth hormone cessation and remained stable in those continuing replacement.",
@@ -110,6 +130,7 @@ const studies: Record<string, Claim[]> = {
   ],
   "insulin-detemir": [
     detemirTrial,
+    detemirAddOn,
   ],
   "lanreotide": [
     paper("clinical", 25014687, "Caplin et al., N Engl J Med", "2014-07",
@@ -263,7 +284,7 @@ const studies: Record<string, Claim[]> = {
       "After vaginal birth, blood loss of at least 500 mL or use of additional uterotonic agents occurred in 14.4% of the oxytocin group and 14.5% of the heat-stable carbetocin group.",
       "Carbetocin met the noninferiority criterion for this composite outcome. The trial did not establish noninferiority for blood loss of at least 1,000 mL alone."),
   ],
-  "insulin-degludec": [devote, surpass3],
+  "insulin-degludec": [devote, surpass3, beginAddOn],
 
   "mots-c": [
     paper("preclinical", 25738459, "Lee et al., Cell Metabolism", "2015-03",
@@ -468,10 +489,11 @@ const studies: Record<string, Claim[]> = {
     surpass3,
     surpass6,
   ],
-  "insulin-lispro": [surpass6],
+  "insulin-lispro": [surpass6, award4],
   "insulin-aspart": [
     pumpTrial,
     sustain11,
+    beginAddOn,
     {
       id: "aspart-b28", tier: "reference", date: catalogReview, checkedOn: catalogReview,
       source: "PubChem CID 16132418. Registry lookup.", url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
@@ -481,6 +503,8 @@ const studies: Record<string, Claim[]> = {
   "insulin-glargine": [
     devote,
     detemirTrial,
+    award4,
+    lead5,
     {
       id: "glargine-chain", tier: "reference", date: "2023-07-22", checkedOn: catalogReview,
       source: "DailyMed, Lantus SoloStar, description. SPL version 6.",

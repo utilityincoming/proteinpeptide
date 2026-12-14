@@ -176,3 +176,17 @@ Two phase 2 abstract checks supplied direct comparisons. The [cagrilintide study
 Starting from merge 100ae3c, thirty-one comparisons gained dedicated answers. All 45 indexable pairs involving mazdutide or survodutide now have dedicated answers. The audit counts 466 dedicated answers and 329 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 97 of 276 metabolic pages.
 
 Two revised comparisons cite phase 2 abstracts on both compound records. The [mazdutide trial](https://pubmed.ncbi.nlm.nih.gov/37943529/#abstract) included open-label dulaglutide at 20 weeks. The reported HbA1c significance tests used placebo as the comparator. The [survodutide trial](https://pubmed.ncbi.nlm.nih.gov/38095657/#abstract) included open-label semaglutide and measured HbA1c at 16 weeks. Similar mean changes alone cannot establish equivalence.
+
+## Batch 24, December 14, 2026
+
+Starting from merge 2fd5b71, twenty-six comparisons gained dedicated answers. All 45 indexable pairs involving dulaglutide or liraglutide now have dedicated answers. The audit counts 492 dedicated answers and 303 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 71 of 276 metabolic pages.
+
+Five abstract checks informed seven comparisons, including revisions to dulaglutide versus liraglutide and degludec versus liraglutide.
+
+| Study | What differed between groups |
+| --- | --- |
+| [AWARD-4](https://pubmed.ncbi.nlm.nih.gov/26009229/#abstract) | Dulaglutide or glargine alongside mealtime lispro |
+| [AWARD-6](https://pubmed.ncbi.nlm.nih.gov/25018121/#abstract) | Dulaglutide or liraglutide alongside metformin |
+| [LEAD-5](https://pubmed.ncbi.nlm.nih.gov/19688338/#abstract) | Liraglutide, glargine or placebo alongside metformin and glimepiride |
+| [Mathieu et al.](https://pubmed.ncbi.nlm.nih.gov/24443830/#abstract) | Added liraglutide or aspart while continuing degludec and metformin |
+| [Rosenstock et al.](https://pubmed.ncbi.nlm.nih.gov/23746555/#abstract) | Added detemir or continued liraglutide and metformin alone |
