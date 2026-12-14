@@ -356,6 +356,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           <p>{visibleClaims.length - checks.length} citations without a recorded passage check.</p>
           <p className="mt-3">
             <Link className="underline" href="/method#regulatory">How to read regulatory status</Link>
+            {" · "}<Link className="underline" href="/trust#passage-checks">What a passage check means</Link>
             {" · "}<Link className="underline" href="/trust#corrections">Corrections policy</Link>
           </p>
         </details>
