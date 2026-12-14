@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "linaclotide-vs-teduglutide": {
+    edited: "2026-12-14",
+    question: "What does a week represent in each gastrointestinal study?",
+    answer: "The linaclotide trials counted how many weeks each participant met a bowel movement goal. Response required meeting it in at least nine of twelve weeks. In the teduglutide trial, investigators assessed weekly parenteral support volume at week 24. Here the week defines the period over which they counted liters.",
+    citations: ["pmid-21830967", "pmid-22982184"],
+  },
+  "plecanatide-vs-teduglutide": {
+    edited: "2026-12-14",
+    question: "Which trial reported the proportion of participants who met a response criterion?",
+    answer: "In the constipation trial, 21.0% and 19.5% of participants in the two plecanatide groups met the durable response criterion, compared with 10.2% on placebo. The short bowel syndrome trial reported an average reduction in weekly parenteral support volume. That average cannot tell us how many participants stopped needing support.",
+    citations: ["pmid-28169285", "pmid-22982184"],
+  },
+  "desmopressin-vs-linaclotide": {
+    edited: "2026-12-14",
+    question: "How did each trial turn a count into an outcome?",
+    answer: "The desmopressin study in women tracked the change in the number of nighttime voids. The linaclotide trials required both a minimum weekly number of complete spontaneous bowel movements and an increase from baseline. A participant could improve on baseline yet still fall short of the weekly minimum.",
+    citations: ["pmid-31397969", "pmid-21830967"],
+  },
+  "desmopressin-vs-plecanatide": {
+    edited: "2026-12-14",
+    question: "Does the plecanatide percentage describe the size of a symptom change?",
+    answer: "In the plecanatide trial, 21.0% was the share of one treatment group meeting the durable bowel movement response criterion. The desmopressin trial assessed a change in nocturnal void count in women. Calculating a response percentage from a count would require a threshold and individual participant results.",
+    citations: ["pmid-31397969", "pmid-28169285"],
+  },
+  "desmopressin-vs-teduglutide": {
+    edited: "2026-12-14",
+    question: "Can a change in fluid volume tell us how often participants woke at night?",
+    answer: "The teduglutide study measured liters of parenteral support per week in short bowel syndrome. The desmopressin study separately measured nighttime void count and time to first awakening to void. A weekly support volume gives neither the number nor the timing of those awakenings.",
+    citations: ["pmid-31397969", "pmid-22982184"],
+  },
+  "cosyntropin-vs-desmopressin": {
+    edited: "2026-12-14",
+    question: "What question did each study leave unanswered?",
+    answer: "The cosyntropin analysis examined whether a cortisol response predicted the effect of prednisone in pneumonia. It left diagnostic accuracy for adrenal insufficiency untested. In the desmopressin study of women, the nonsignificant result for nighttime void count leaves the separate question of time to first awakening open.",
+    citations: ["pmid-30485501", "pmid-31397969"],
+  },
+  "cosyntropin-vs-etelcalcetide": {
+    edited: "2026-12-14",
+    question: "How did the investigators use hormone measurements differently?",
+    answer: "In the pneumonia analysis, investigators asked whether cortisol response to cosyntropin could predict how prednisone affected time to clinical stability. In the hemodialysis trial, parathyroid hormone concentration was itself the outcome. Investigators compared mean concentrations in the etelcalcetide and placebo groups during weeks 20–27.",
+    citations: ["pmid-30485501", "pmid-28097355"],
+  },
+  "abaloparatide-vs-etelcalcetide": {
+    edited: "2026-12-14",
+    question: "Which trial counted new vertebral fractures directly?",
+    answer: "ACTIVE tracked new morphometric vertebral fractures over 18 months in postmenopausal women with osteoporosis. The etelcalcetide trial measured parathyroid hormone in people with secondary hyperparathyroidism receiving hemodialysis. The hormone concentrations alone cannot establish a difference in fracture risk.",
+    citations: ["pmid-27533157", "pmid-28097355"],
+  },
+  "calcitonin-vs-etelcalcetide": {
+    edited: "2026-12-14",
+    question: "Why do the PROOF results include participant counts alongside fracture cases?",
+    answer: "In one nasal salmon calcitonin arm, 51 of 287 participants had new vertebral fractures, compared with 70 of 270 on placebo. Those denominators give the group sizes behind the case counts. The etelcalcetide figures of 384 and 897 pg/mL describe mean hormone concentrations and contain no fracture counts.",
+    citations: ["pmid-10996576", "pmid-28097355"],
+  },
+  "calcitonin-vs-teduglutide": {
+    edited: "2026-12-14",
+    question: "Which source gives a count of people who completed follow-up?",
+    answer: "In PROOF, 511 of the 1,108 participants with follow-up radiographs completed five years. The teduglutide finding describes a reduction in mean weekly support volume at week 24. That group average gives no count of participants who completed follow-up or became independent of support.",
+    citations: ["pmid-10996576", "pmid-22982184"],
+  },
+  "etelcalcetide-vs-teduglutide": {
+    edited: "2026-12-14",
+    question: "Do the reported means describe levels or changes from baseline?",
+    answer: "The etelcalcetide trial reported mean parathyroid hormone levels of 384 pg/mL with treatment and 897 pg/mL with placebo during weeks 20–27. The teduglutide trial reported how much weekly support volume fell by week 24. The decreases of 4.4 and 2.3 liters describe changes, leaving the final volumes unspecified.",
+    citations: ["pmid-28097355", "pmid-22982184"],
+  },
+  "cosyntropin-vs-linaclotide": {
+    edited: "2026-12-14",
+    question: "What did the word response mean in the two studies?",
+    answer: "Investigators used the cortisol response to cosyntropin to explore whether they could predict a treatment effect in patients hospitalized with pneumonia. In the constipation trials, investigators classified participants as responders based on repeated weekly bowel movement outcomes. The first study tested a predictor and the second counted people meeting a clinical goal.",
+    citations: ["pmid-30485501", "pmid-21830967"],
+  },
   "dulaglutide-vs-insulin-degludec": {
     edited: "2026-12-14",
     question: "What was the reference group for each cardiovascular hazard ratio?",
