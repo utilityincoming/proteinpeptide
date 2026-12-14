@@ -9,7 +9,7 @@ import { contentDates } from "@/lib/content-dates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["/", "/basics", "/method", "/trust", "/glossary", "/story",
-    "/compare", ...guides.map(g => g.path), "/sources", "/classes", ...hubs.map(h => classPath(h.meta.id))];
+    "/compare", "/explore", ...guides.map(g => g.path), "/sources", "/classes", ...hubs.map(h => classPath(h.meta.id))];
 
   return [
     ...pages.map(path => {

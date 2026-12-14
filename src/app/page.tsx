@@ -59,6 +59,7 @@ export default function HomePage() {
               >
                 Browse compounds
               </a>
+              <Link href="/explore" className="text-sm font-semibold text-nitrogen underline underline-offset-4">Explore compounds</Link>
               <Link href="/basics" className="text-sm font-semibold text-nitrogen underline underline-offset-4">
                 Learn the basics
               </Link>

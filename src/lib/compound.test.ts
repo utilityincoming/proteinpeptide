@@ -1,3 +1,4 @@
+import { explore, explorerCsv } from "./explorer";
 import { GET as exportCatalog } from "../app/catalog.json/route";
 import { comparisonDescription, comparisonFinding } from "./comparison-evidence";
 import { featuredPairs } from "./featured-pairs";
@@ -598,4 +599,36 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     }
   }
   assert.equal(molecularData(getCompound("fgf23")!).precursorCount, 251);
+});
+
+test("explorer intersects cited tiers and supports an explicit union", async () => {
+  const entries: SearchEntry[] = await catalogSearch().json();
+  const query = "tier=clinical&tier=preclinical&kind=peptide";
+  for (const mode of ["all", "any"]) {
+    const { rows } = explore(entries, new URLSearchParams(query + "&match=" + mode));
+    const expected = entries.filter(e => e.kind === "peptide" && (mode === "all"
+      ? e.tiers.includes("clinical") && e.tiers.includes("preclinical")
+      : e.tiers.includes("clinical") || e.tiers.includes("preclinical")));
+    assert.ok(expected.length);
+    assert.deepEqual(new Set(rows), new Set(expected));
+  }
+});
+
+test("explorer sorts unknowns last and exports only filtered records", async () => {
+  const entries: SearchEntry[] = await catalogSearch().json();
+  const run = (q: string) => explore(entries, new URLSearchParams(q));
+  for (const q of ["minWeight=30&maxWeight=10", "minResidues=1.2", "maxWeight=-1"]) {
+    assert.ok(run(q).issue);
+    assert.equal(run(q).rows.length, 0);
+  }
+  for (const sort of ["mass", "mass-desc"]) {
+    const { rows } = run("sort=" + sort);
+    assert.ok(rows[0].weight);
+    assert.equal(rows.at(-1)?.weight, undefined);
+  }
+  const { rows } = run("category=ferritins&minResidues=174&maxResidues=174");
+  assert.deepEqual(rows.map(r => r.slug), ["ferritin-light"]);
+  assert.equal(explorerCsv(rows).split("\r\n").length, 2);
+  assert.match(explorerCsv(rows), /compounds\/ferritin-light/);
+  assert.ok(run("sequence=1").rows.every(r => r.sequences.length));
 });

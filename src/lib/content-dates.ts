@@ -27,6 +27,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/reproductive-hormone-precursors": "2026-12-13",
   "/topics/phosphate-hormones": "2026-12-13",
   "/": "2026-12-13", // c785197
+  "/explore": "2026-12-13",
   "/method": "2026-12-13", // 4a28c3c
   "/trust": "2026-12-13",
   "/glossary": "2026-12-13", // dbaac4c
