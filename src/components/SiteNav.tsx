@@ -8,6 +8,7 @@ import { usePathname } from "next/navigation";
 
 const links = [
   { href: "/#record", label: "Catalog" },
+  { href: "/tools", label: "Tools" },
   { href: "/basics", label: "Basics" },
   { href: "/story", label: "History" },
   { href: "/method", label: "Evidence method" },

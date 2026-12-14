@@ -1,3 +1,4 @@
+import { ToolNav } from "@/components/ResearchTools";
 import Link from "next/link";
 import { Suspense } from "react";
 import { compounds } from "@/lib/catalog";
@@ -15,7 +16,7 @@ export default function RegulatoryPage() {
   const records = compounds.map(regulatoryRecord).sort((a, b) => a.name.localeCompare(b.name, "en"));
   return (
     <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
-      <Link href="/explore" className="text-sm text-nitrogen underline">Compound explorer</Link>
+      <ToolNav current="/regulatory" />
       <h1 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">U.S. regulatory status explorer</h1>
       <p className="mt-4 max-w-3xl text-ink-soft">
         Catalog labels group compounds by U.S. status. Approval applies to a specific product and indication.

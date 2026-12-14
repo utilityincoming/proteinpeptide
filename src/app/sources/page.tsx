@@ -1,3 +1,4 @@
+import { ToolNav } from "@/components/ResearchTools";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { compounds } from "@/lib/catalog";
@@ -46,8 +47,8 @@ export default function Sources() {
   }
   return (
     <article className="mx-auto max-w-3xl px-5 py-12">
+      <ToolNav current="/sources" />
       <h1 className="font-serif text-4xl">Citation sources</h1>
-      <Link className="text-nitrogen underline" href="/clinical-research">Search clinical research</Link>
       {[...groups]
         .sort((a, b) => a[1].title.localeCompare(b[1].title, "en"))
         .map(([id, g]) => (

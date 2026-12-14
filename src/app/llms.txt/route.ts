@@ -14,6 +14,7 @@ export function GET() {
     "",
     "## Reference Pages",
     `- [Catalog Home](${absoluteUrl("/")}): Browse peptides and bioactive proteins by family and evidence tier`,
+    `- [Research tools](${absoluteUrl("/tools")}): Browse all six tools and open examples`,
     `- [Compound explorer](${absoluteUrl("/explore")}): Filter and compare records by evidence and molecular data`,
     `- [Molecular reference](${absoluteUrl("/molecular-reference")}): Look up cited molar masses and inspect sequence positions`,
     `- [U.S. regulatory status explorer](${absoluteUrl("/regulatory")}): Browse catalog labels and linked FDA and DailyMed citations`,
