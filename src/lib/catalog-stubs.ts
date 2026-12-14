@@ -911,8 +911,9 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
+    lastReviewed: "2026-12-13",
     overview:
-      "Liraglutide is cataloged with a Clinical citation for Victoza. A molecular identity citation and a Saxenda citation are absent.",
+      "The Victoza label describes approved uses. The LEADER trial measured cardiovascular events in patients with type 2 diabetes at high cardiovascular risk.",
     claims: [
       {
         id: "liraglutide-victoza",
@@ -925,6 +926,17 @@ export const catalogStubs: CatalogEntry[] = [
           "DailyMed, Victoza (liraglutide), indications and usage. Label effective 6 February 2023.",
         date: "2023-02-06",
         url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d18f106-0584-4fee-97ab-32771a64b809",
+      },
+      {
+        id: "pmid-27295427",
+        tier: "clinical",
+        text: "In LEADER, 9,340 patients with type 2 diabetes at high cardiovascular risk received liraglutide or placebo alongside standard care. Over a median follow-up of 3.8 years, cardiovascular death, nonfatal heart attack or nonfatal stroke occurred in 13.0% of the liraglutide group and 14.9% of the placebo group (hazard ratio 0.87, 95% confidence interval 0.78 to 0.97).",
+        limitation: "The estimate covers the first event in a composite outcome. It cannot establish the effect on each component separately.",
+        source: "Marso et al., New England Journal of Medicine, LEADER. PMID 27295427.",
+        date: "2016-06-13",
+        url: "https://pubmed.ncbi.nlm.nih.gov/27295427/",
+        scope: "Study abstract",
+        checkedOn: "2026-12-13",
       },
     ],
   },
@@ -1044,8 +1056,9 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "reproductive",
     part: "prescribed_peptides",
     market: "approved",
+    lastReviewed: "2026-12-13",
     overview:
-      "Leuprolide is filed in the reproductive-axis group. The Clinical citation covers Lupron Depot 3.75 mg. A separate identity citation and citations for other products are absent.",
+      "The Lupron Depot 3.75 mg label lists indications. A separate trial studied pelvic pain with a different depot formulation and hormonal add-back.",
     claims: [
       {
         id: "leuprolide-lupron-375",
@@ -1058,6 +1071,17 @@ export const catalogStubs: CatalogEntry[] = [
           "DailyMed, Lupron Depot 3.75 mg (leuprolide acetate), indications and usage. Label effective 18 September 2025.",
         date: "2025-09-18",
         url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb",
+      },
+      {
+        id: "pmid-21300339",
+        tier: "clinical",
+        text: "In a randomized trial of 47 women with endometriosis-associated pelvic pain, pain scores fell in both groups over 48 weeks. The researchers found no statistically significant difference in pain score reductions between depot leuprolide with norethindrone acetate add-back and continuous oral contraceptives.",
+        limitation: "The trial compared regimens and cannot isolate the effect of leuprolide alone. A nonsignificant difference does not establish equivalence.",
+        source: "Guzick et al., Fertility and Sterility. PMID 21300339.",
+        date: "2011",
+        url: "https://pubmed.ncbi.nlm.nih.gov/21300339/",
+        scope: "Study abstract",
+        checkedOn: "2026-12-13",
       },
     ],
   },

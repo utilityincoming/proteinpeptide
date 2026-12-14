@@ -74,6 +74,8 @@ const topics: Record<string, string> = {
   "pmid-22397653": "urinary cortisol",
   "pmid-8772599": "childhood growth velocity",
   "liraglutide-victoza": "label indications",
+  "pmid-27295427": "major cardiovascular events in LEADER",
+  "pmid-21300339": "endometriosis-associated pelvic pain",
   "dulaglutide-identity": "fusion protein structure",
   "pmid-28910237": "cardiovascular events in EXSCEL",
   "pmid-26630143": "cardiovascular events in ELIXA",
