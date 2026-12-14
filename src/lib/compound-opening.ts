@@ -54,9 +54,7 @@ const boundaries: Record<string, string> = {
   "insulin-glargine": "The Lantus SoloStar label provides separate Reference and Clinical claims",
   darbepoetin: "Clinical evidence is limited to the Aranesp indication, with separate Reference identity evidence",
   pegfilgrastim: "Clinical evidence is limited to the Neulasta indication, with separate Reference identity evidence",
-  liraglutide: "Clinical evidence is limited to the Victoza label. A molecular identity citation and a Saxenda citation are absent",
   dulaglutide: "Clinical evidence is limited to the Trulicity indication, with separate Reference identity evidence",
-  leuprolide: "Clinical evidence is limited to the Lupron Depot 3.75 mg label. A separate identity citation and citations for other products are absent",
 };
 
 export function compoundOpening(compound: Compound): string {

@@ -1,0 +1,18 @@
+# Evidence coverage across 125 records
+
+Run `NODE_ENV=production npx tsx scripts/audit-coverage.ts` to list records by distinct source count, then claim count. The report excludes placeholders and groups citations by the same document key as the citation index. Two passages from a single label count as one source. Counts describe coverage and cannot establish study quality or independence.
+
+## First review
+
+At `eef59a0`, seven records cited only one document. Two of those had only one claim. Both now include a trial abstract alongside the existing label.
+
+- [Liraglutide](https://pubmed.ncbi.nlm.nih.gov/27295427/) gained the LEADER cardiovascular composite result. The estimate applies to the combined endpoint in a high-risk population.
+- [Leuprolide](https://pubmed.ncbi.nlm.nih.gov/21300339/) gained a randomized comparison of pelvic pain outcomes. The leuprolide arm included hormonal add-back. The trial used a different depot formulation from the existing label. The between-group result does not establish equivalence.
+
+The passage checks cover the abstracts indexed in Europe PMC. The existing label passages retain their prior review status.
+
+## Remaining gaps
+
+- Darbepoetin, dulaglutide, octreotide and pegfilgrastim each cite one document and have no recorded passage checks. Prioritize these for label verification and additional sources.
+- Insulin lispro also cites one document. Erythropoietin and filgrastim have multiple sources but no recorded passage checks.
+- Liraglutide and leuprolide still have only clinical citations. IGF-1 DES has only preclinical citations. Keep the residue count unknown until a source explicitly establishes it.

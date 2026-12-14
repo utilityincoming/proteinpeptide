@@ -718,3 +718,16 @@ test("comparison data serves one matching public record per slug", async () => {
   }
   assert.equal((await load("unknown-record")).status, 404);
 });
+
+test("clinical trials remain separate from product indications", () => {
+  const rows = clinicalClaims(compounds);
+  for (const [slug, pmid, boundary] of [
+    ["liraglutide", "27295427", /composite outcome/],
+    ["leuprolide", "21300339", /does not establish equivalence/],
+  ] as const) {
+    const trial = rows.find(r => r.slug === slug && r.id === "pmid-" + pmid)!;
+    assert.equal(trial.source, "PubMed");
+    assert.match(trial.limitation ?? "", boundary);
+    assert.ok(rows.some(r => r.slug === slug && r.source === "DailyMed"));
+  }
+});
