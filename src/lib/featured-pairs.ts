@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "bdnf-vs-nt-3": {
+    edited: "2026-12-14",
+    question: "Why do two 119-residue chains have different starting positions?",
+    answer: "UniProt counts each chain from the start of its own precursor. Mature BDNF spans positions 129–247 and neurotrophin-3 spans 139–257. Both boundaries move by ten positions, leaving the same chain length. Length alone cannot establish whether the amino acid sequences match.",
+    citations: ["bdnf-uniprot", "nt-3-uniprot"],
+  },
+  "bdnf-vs-nt-4": {
+    edited: "2026-12-14",
+    question: "Which record identifies a receptor and which describes the source of survival signals?",
+    answer: "The BDNF entry names NTRK2 as a receptor through which BDNF signals to support selected developing neurons. The neurotrophin-4 entry describes signals from target tissues that support peripheral neurons. Knowing where a signal originates leaves the receptor question open.",
+    citations: ["bdnf-uniprot", "nt-4-uniprot"],
+  },
+  "ngf-vs-nt-3": {
+    edited: "2026-12-14",
+    question: "How specific are the references to sensory neurons?",
+    answer: "The NGF entry describes development and maintenance of sympathetic and sensory neurons. The neurotrophin-3 entry singles out sensory neurons involved in sensing internal organs and body position, and qualifies its role in their survival as a possibility. The two descriptions do not establish identical effects across sensory neurons.",
+    citations: ["ngf-uniprot", "nt-3-uniprot"],
+  },
+  "egf-vs-fgf1": {
+    edited: "2026-12-14",
+    question: "Does a higher final position mean a longer growth factor?",
+    answer: "EGF ends at position 1023 of its membrane precursor, but the growth factor begins at 971. Counting both endpoints gives 53 residues. The FGF1 chain ends much earlier in its own numbering, at 155, yet spans 140 residues because it starts at 16.",
+    citations: ["egf-uniprot", "fgf1-uniprot"],
+  },
+  "fgf1-vs-plgf": {
+    edited: "2026-12-14",
+    question: "How do the records connect cell migration with blood vessels?",
+    answer: "The FGF1 entry lists cell migration and blood vessel formation among its functions. The placenta growth factor entry identifies the migrating cells as endothelial cells and also describes their proliferation. That extra detail tells us which cells the second entry discusses, without establishing which factor has a larger effect.",
+    citations: ["fgf1-uniprot", "plgf-uniprot"],
+  },
+  "fgf2-vs-plgf": {
+    edited: "2026-12-14",
+    question: "Which receptors do the two growth factor entries name?",
+    answer: "The FGF2 entry lists FGFR1 through FGFR4 and describes roles in cell survival and division. The placenta growth factor entry names VEGFR-1 and describes endothelial cell migration and proliferation. The numeral 1 in FGFR1 and VEGFR-1 belongs to two different receptor names.",
+    citations: ["fgf2-uniprot", "plgf-uniprot"],
+  },
+  "darbepoetin-vs-epo": {
+    edited: "2026-12-14",
+    question: "What does the five-versus-three comparison count?",
+    answer: "Darbepoetin alfa carries five N-linked carbohydrate chains, compared with three on recombinant human erythropoietin. The 165 amino acids reported for darbepoetin describe its protein chain. Erythropoietin regulates red blood cell production, but the carbohydrate counts alone cannot predict the size of that response.",
+    citations: ["darbepoetin-identity", "epo-uniprot"],
+  },
+  "epo-vs-filgrastim": {
+    edited: "2026-12-14",
+    question: "Which blood cells does each gene product help produce?",
+    answer: "The EPO gene encodes erythropoietin, which regulates production of erythrocytes, or red blood cells. The filgrastim record points to the CSF3 gene product, granulocyte colony-stimulating factor. Its entry describes granulocyte production. A comparison of blood cell counts needs to specify which population investigators counted.",
+    citations: ["epo-uniprot", "gcsf-uniprot"],
+  },
+  "filgrastim-vs-pegfilgrastim": {
+    edited: "2026-12-14",
+    question: "What does the pegfilgrastim name add to the filgrastim record?",
+    answer: "The filgrastim entry identifies the underlying granulocyte colony-stimulating factor through CSF3. Pegfilgrastim combines filgrastim with monomethoxy polyethylene glycol. Looking up the gene product alone would leave the attached polymer out of the molecular description.",
+    citations: ["gcsf-uniprot", "pegfilgrastim-identity"],
+  },
+  "filgrastim-vs-gm-csf": {
+    edited: "2026-12-14",
+    question: "Why does the GM-CSF description include macrophages?",
+    answer: "Granulocyte production appears in the filgrastim record through the CSF3 gene product. The GM-CSF entry describes growth and differentiation of precursors across several blood cell lineages, including both granulocytes and macrophages. Counting granulocytes alone would capture only part of that description.",
+    citations: ["gcsf-uniprot", "gm-csf-uniprot"],
+  },
+  "gm-csf-vs-kit-ligand": {
+    edited: "2026-12-14",
+    question: "Where does stem cell maintenance enter the comparison?",
+    answer: "KIT ligand binds KIT and participates in maintaining stem cells. The GM-CSF record focuses on the growth and differentiation of blood cell precursors, including those that give rise to granulocytes and macrophages. An observation about precursor differentiation alone cannot establish how well stem cells persist.",
+    citations: ["gm-csf-uniprot", "kit-ligand-uniprot"],
+  },
+  "il-3-vs-thrombopoietin": {
+    edited: "2026-12-14",
+    question: "Are activated T cells and megakaryocytes playing the same role in these descriptions?",
+    answer: "Activated T cells are a major source of interleukin-3, which helps regulate blood cell production and differentiation. Mature megakaryocytes are the cells that committed progenitors develop into with support from thrombopoietin. One entry identifies cells producing a signal, while the other describes the outcome of development.",
+    citations: ["il-3-uniprot", "thrombopoietin-uniprot"],
+  },
   "abaloparatide-vs-calcitonin": {
     edited: "2026-12-14",
     question: "Was salmon calcitonin a comparator in ACTIVE?",
