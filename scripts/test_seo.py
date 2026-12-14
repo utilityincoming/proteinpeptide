@@ -49,6 +49,12 @@ class ProductionSEO(unittest.TestCase):
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
+        with urlopen(LOCAL + "/llms.txt") as response:
+            topics = response.read().decode().split("## Topics", 1)[1].split("## Compounds", 1)[0]
+        self.assertCountEqual(
+            [line.split("](", 1)[1].split(")", 1)[0] for line in topics.splitlines() if line.startswith("- [")],
+            [url for url in urls if url.startswith(ORIGIN + "/topics/")],
+        )
         claim_ids = {}
         directory = {a.get("href") for tag, a in Page("/compare").tags if tag == "a"}
         for slug, count in (("glp-1-agonists", 4), ("growth-hormone-secretagogues", 4),
