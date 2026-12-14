@@ -460,6 +460,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
     overview: "IGF-1 DES · N-terminal truncation in a bovine isolate and tracer clearance in rats.",
     claim: {
       id: "igf-1-des-identity",
+      identityObservation: true,
       tier: "preclinical",
       text: "Sequencing of an IGF-I variant isolated from bovine colostrum identified the absence of the N-terminal tripeptide Gly-Pro-Glu.",
       source: "Francis et al. Insulin-like growth factors 1 and 2 in bovine colostrum. Biochemical Journal. PMID 3390164. DOI 10.1042/bj2510095.",

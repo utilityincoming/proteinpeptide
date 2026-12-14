@@ -78,6 +78,8 @@ export type Claim = {
   date: string;
   /** Three-letter residue notation, with termini and modified residues retained. */
   sequence?: string;
+  /** Explicit identity observation outside a reference record. Preserves the filed tier. */
+  identityObservation?: boolean;
   /** Editorial boundary for the finding highlighted in the evidence summary. */
   limitation?: string;
   url?: string;

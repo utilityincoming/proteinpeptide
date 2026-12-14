@@ -72,6 +72,12 @@ function sourceDetails(source?: EvidenceSource & { locator?: { url: string } }):
   return { tier, source: name, date, url: source.locator?.url ?? url, placeholder };
 }
 
+export function identitySources(compound: Compound) {
+  return citedClaims(compound).filter(claim =>
+    !claim.placeholder && claim.url && (claim.tier === "reference" || claim.identityObservation)
+  );
+}
+
 export function molecularData(compound: Compound) {
   const claims = citedClaims(compound).filter((claim) => claim.tier === "reference" && !claim.placeholder);
   const registry = claims.find((claim) => /molecular weight|sequence recorded there/i.test(claim.text));
@@ -94,7 +100,9 @@ export function molecularData(compound: Compound) {
     : analog ? claims.find((claim) => claim.id === analog.id)
     : compound.slug === "oxytocin" ? oxytocinSequenceSource
     : notation ? sequenceClaim ?? registry : undefined;
-  const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein)| residues\.)/;
+  // A registry precursor can differ from the molecule named on the page.
+  const precursorCount = claims.map(c => c.text.match(/precursor length (\d+) amino acids/i)?.[1]).find(Boolean);
+  const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein|erythropoiesis-stimulating protein)| residues\.)/;
   const tokens = parseNotation(notation);
   const countSource = chains.length || tokens?.length
     ? sequenceSource
@@ -103,6 +111,7 @@ export function molecularData(compound: Compound) {
   const count = chains.length ? chains.reduce((sum, chain) => sum + chain.sequence.length, 0)
     : tokens?.length ?? (explicitCount ? Number(explicitCount) : undefined);
   return {
+    precursorCount: precursorCount ? Number(precursorCount) : undefined,
     formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count, tokens,
     formulaSource: formula ? sourceDetails(registry) : undefined,
     weightSource: mass ? sourceDetails(registry) : undefined,

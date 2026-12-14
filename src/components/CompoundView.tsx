@@ -29,7 +29,7 @@ import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { isIndexablePair } from "@/lib/compare-pairs";
 import { classPath } from "@/lib/class-hubs";
 import { compoundOpening } from "@/lib/compound-opening";
-import { molecularData } from "@/lib/molecular-data";
+import { identitySources, molecularData } from "@/lib/molecular-data";
 
 function provenanceName(present: EvidenceTier[]): string {
   if (present.length === 0) return "No evidence tiers cited";
@@ -209,9 +209,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
     ? insulinIdentities[compound.slug]
     : undefined;
   const identityClaim = citedClaims(compound).find((claim) => claim.id === insulinIdentity?.claimId);
-  const identitySources = citedClaims(compound)
-    .filter((claim) => claim.tier === "reference" && !claim.placeholder && claim.url);
-
+  const sources = identitySources(compound);
 
   return (
     <section id="architecture" aria-labelledby="structural-identity" className="mt-8 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5">
@@ -237,9 +235,9 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           {compound.slug === "igf-1-lr3" && (
             <a href="#claim-lr3-variant" className="block text-nitrogen underline">PDB 3LRI chain A · See the deposited substitutions</a>
           )}
-          {identitySources.filter(c => c.sequence).map(c => (
+          {sources.filter(c => c.sequence).map(c => (
             <p key={c.id} className="text-ink-soft">{c.text}{" "}
-              <a className="text-nitrogen underline" href={`#claim-${c.id}`}>REF · {c.source.replace(/\. Registry lookup\.$/, "")}</a>
+              <a className="text-nitrogen underline" href={`#claim-${c.id}`}>{TIER_META[c.tier].short} · {c.source.replace(/\. Registry lookup\.$/, "")}</a>
             </p>
           ))}
         </div>
@@ -251,6 +249,9 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           </dt>
           <dd className="mt-1 font-sans text-sm text-ink">
             {molecular.count !== undefined ? `${molecular.count} residues` : "Not yet recorded"}
+            {molecular.precursorCount !== undefined && (
+              <span className="block">Registry precursor · {molecular.precursorCount} residues</span>
+            )}
           </dd>
         </div>
         <div>
@@ -290,7 +291,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
             Identity sources
           </dt>
           <dd className="mt-1 space-y-2 font-sans text-sm text-ink">
-            {identitySources.length ? identitySources.map((claim) => (
+            {sources.length ? sources.map((claim) => (
               <ClaimSource key={claim.id} claim={claim} />
             )) : "No cited identity source"}
           </dd>

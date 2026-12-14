@@ -12,7 +12,7 @@ import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
 import { compoundDescription } from "./compound-description";
-import { INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
+import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
@@ -520,5 +520,19 @@ test("catalog export preserves claim fields, tier order and published sequences"
       assert.ok(dateLabel);
       assert.deepEqual(fields, JSON.parse(JSON.stringify(claim)));
     }
+  }
+});
+
+test("identity observations preserve tier and distinguish precursors from record counts", async () => {
+  const des = getCompound("igf-1-des")!;
+  assert.deepEqual(identitySources(des).map(c => [c.id, c.tier]), [["igf-1-des-identity", "preclinical"]]);
+  const data = await exportCatalog().json();
+  const row = (slug: string) => data.compounds.find((c: { slug: string }) => c.slug === slug);
+  assert.equal(row(des.slug).residueCount, null);
+  assert.deepEqual(row(des.slug).identitySources, ["igf-1-des-identity"]);
+  assert.equal(row("darbepoetin").residueCount, 165);
+  for (const [slug, count] of Object.entries({ palifermin: 194, becaplermin: 241, "interferon-beta": 187 })) {
+    assert.equal(row(slug).precursorCount, count);
+    assert.equal(row(slug).residueCount, null);
   }
 });
