@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { jumpResults } from "@/lib/quick-jump";
 import { useQuickJump } from "./useCatalogSearch";
 
 export function CatalogPalette() {
@@ -14,14 +15,11 @@ export function CatalogPalette() {
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
   const { entries, error, retry } = useQuickJump(open);
-  const normalized = query.trim().toLowerCase();
-  const terms = normalized.split(/\s+/);
-  const results = (entries ?? []).filter(e => {
-    const text = [e.name, e.terms, e.label].join(" ").toLowerCase();
-    return terms.every(term => text.includes(term));
-  });
-  const rank = (e: (typeof results)[number]) => e.name.toLowerCase() === normalized ? 0 : e.name.toLowerCase().startsWith(normalized) ? 1 : 2;
-  const visible = results.sort((a,b) => rank(a)-rank(b)).slice(0,8);
+  const [guidesOnly, setGuidesOnly] = useState(false);
+  const results = jumpResults(entries ?? [], query, guidesOnly);
+  const visible = guidesOnly ? results : results.slice(0, 8);
+  const count = results.length === 1 ? "1 result" : `${results.length} results`;
+  const status = visible.length < results.length ? `Showing ${visible.length} of ${count}` : count;
   const fullSearch = query.trim() ? `/?q=${encodeURIComponent(query.trim())}#record` : "/#record";
 
   useEffect(() => {
@@ -73,7 +71,7 @@ export function CatalogPalette() {
           <h2 id="palette-title" className="font-serif text-2xl">Search the catalog</h2>
           <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 px-2 font-sans text-sm text-nitrogen">Close</button>
         </div>
-        <label htmlFor="palette-search" className="sr-only">Search compounds, classes, and comparisons</label>
+        <label htmlFor="palette-search" className="sr-only">Search compounds, classes, comparisons, and guides</label>
         <input
           id="palette-search"
           ref={search}
@@ -91,6 +89,7 @@ export function CatalogPalette() {
             }
             if (event.key === "Enter") {
               event.preventDefault();
+              if (guidesOnly && !visible.length) return;
               dialog.current?.close();
               router.push(visible[Math.max(active, 0)]?.href ?? fullSearch);
             }
@@ -100,15 +99,22 @@ export function CatalogPalette() {
           aria-controls="palette-options"
           aria-expanded={visible.length > 0}
           aria-activedescendant={visible[active] ? `palette-option-${active}` : undefined}
-          placeholder="Compound, class, or comparison"
+          placeholder={guidesOnly ? "Guide title, question, or compound" : "Compound, class, comparison, or guide"}
           className="min-h-12 w-full rounded-md border border-muted bg-paper px-3 font-sans"
         />
+        <label className="flex min-h-11 items-center gap-2 font-sans text-sm">
+          <input type="checkbox" checked={guidesOnly} onChange={event => {
+            setGuidesOnly(event.target.checked);
+            setActive(-1);
+          }} />
+          Evidence guides only
+        </label>
         <p role="status" className="mt-2 font-sans text-sm text-muted">
-          {error ? "Search could not load." : entries ? `${results.length} ${results.length === 1 ? "result" : "results"}` : open ? "Loading search…" : null}
+          {error ? "Search could not load." : entries ? status : "Loading search…"}
         </p>
         {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
-        <ul id="palette-options" role="listbox" aria-label="Compound results" className="mt-2">
-          {visible.map(({ href, name, label }, index) => (
+        <ul id="palette-options" role="listbox" aria-label="Catalog results" className="mt-2 max-h-[36dvh] overflow-y-auto overscroll-contain">
+          {visible.map(({ href, name, label, question }, index) => (
             <li
               id={`palette-option-${index}`}
               key={href}
@@ -116,13 +122,13 @@ export function CatalogPalette() {
               aria-selected={active === index}
               className={active === index ? "rounded-md bg-nitrogen-wash" : undefined}
             >
-              <Link tabIndex={-1} prefetch={false} href={href} onClick={() => dialog.current?.close()} className="flex min-h-11 items-center px-2 hover:text-nitrogen"><span>{name}<span className="block text-xs text-muted">{label}</span></span></Link>
+              <Link tabIndex={-1} prefetch={false} href={href} onClick={() => dialog.current?.close()} className="flex min-h-11 items-center px-2 hover:text-nitrogen"><span>{name}<span className="block text-xs text-muted">{label}{question && ` · ${question}`}</span></span></Link>
             </li>
           ))}
         </ul>
-        <Link href={fullSearch} onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
+        {!guidesOnly && <Link href={fullSearch} onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
           Open catalog filters
-        </Link>
+        </Link>}
       </dialog>}
     </>
   );
