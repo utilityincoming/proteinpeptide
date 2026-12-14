@@ -904,8 +904,14 @@ test("phase 2 active comparators share the trial and retain the correct endpoint
   }
 });
 
-test("liraglutide and dulaglutide comparisons preserve shared background treatments", () => {
+test("comparisons preserve shared trial citations and study limits", () => {
   for (const [pair, pmid, context] of [
+    ["exenatide-vs-lixisenatide", "23698396", /noninferiority margin/],
+    ["exenatide-vs-insulin-detemir", "23275363", /both targets/],
+    ["exenatide-vs-insulin-glargine", "16230722", /metformin and a sulfonylurea/],
+    ["exenatide-vs-insulin-lispro", "25011946", /continued glargine and metformin/],
+    ["insulin-glargine-vs-lixisenatide", "27222510", /preceded randomization/],
+    ["insulin-glulisine-vs-lixisenatide", "27222510", /continued insulin glargine/],
     ["dulaglutide-vs-insulin-glargine", "26009229", /mealtime insulin lispro/],
     ["dulaglutide-vs-insulin-lispro", "26009229", /mealtime insulin lispro/],
     ["dulaglutide-vs-liraglutide", "25018121", /noninferiority/],

@@ -117,6 +117,26 @@ const detemirAddOn = directTrial(23746555, "Rosenstock et al., Journal of Diabet
   "After 12 weeks of liraglutide with metformin, 323 participants with HbA1c of at least 7% entered a randomized comparison. Over the next 52 weeks, HbA1c fell by 0.50 percentage points with added detemir and rose by 0.01 points without it.",
   "Both groups continued liraglutide and metformin. Participants already below the threshold continued in an observational group.");
 
+const getGoalX = directTrial(23698396, "Rosenstock et al., Diabetes Care, GetGoal-X", "2013-05-22",
+  "In GetGoal-X, adults with type 2 diabetes taking metformin had estimated mean HbA1c declines of 0.79 percentage points with lixisenatide and 0.96 with exenatide at week 24. The difference was 0.17 points (95% CI 0.033 to 0.297).",
+  "The upper confidence limit fell below the noninferiority margin of 0.4 percentage points. The open-label trial assessed glucose control.");
+
+const getGoalDuo2 = directTrial(27222510, "Rosenstock et al., Diabetes Care, GetGoal Duo-2", "2016-05-23",
+  "In GetGoal Duo-2, mean HbA1c fell from 8.5% to 7.9% during 12 weeks of glargine optimization. After another 26 weeks, it reached 7.2% with added lixisenatide and 7.2% and 7.0% in the two glulisine groups.",
+  "All groups continued insulin glargine. The initial decline preceded randomization to the additional treatments.");
+
+const exenatideDetemir = directTrial(23275363, "Davies et al., Diabetes Care", "2012-12-28",
+  "The 26-week trial in type 2 diabetes required HbA1c of 7.0% or less and weight loss of at least 1 kg. Both targets were met by 44.1% of the exenatide group and 11.4% of the detemir group.",
+  "The primary outcome required both targets. The percentages cannot establish how many participants met either target alone.");
+
+const exenatideGlargine = directTrial(16230722, "Heine et al., Annals of Internal Medicine", "2005-10",
+  "In a randomized trial in type 2 diabetes, mean HbA1c fell by 1.11 percentage points with both exenatide and glargine over 26 weeks. Exenatide reduced postmeal glucose excursions more, while glargine reduced fasting glucose more.",
+  "Participants took metformin and a sulfonylurea. Matching rounded HbA1c changes can conceal differences across the day.");
+
+const exenatideLispro = directTrial(25011946, "Diamant et al., Diabetes Care", "2014-07-10",
+  "In a randomized trial of 627 people with type 2 diabetes, mean HbA1c fell by 1.13 percentage points with added exenatide and 1.10 with added lispro after 30 weeks. Exenatide met the noninferiority criterion.",
+  "Both groups continued glargine and metformin after a 12-week insulin optimization period.");
+
 const studies: Record<string, Claim[]> = {
   liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn],
   dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial, award4, award6],
@@ -127,10 +147,12 @@ const studies: Record<string, Claim[]> = {
   ],
   "insulin-glulisine": [
     pumpTrial,
+    getGoalDuo2,
   ],
   "insulin-detemir": [
     detemirTrial,
     detemirAddOn,
+    exenatideDetemir,
   ],
   "lanreotide": [
     paper("clinical", 25014687, "Caplin et al., N Engl J Med", "2014-07",
@@ -146,11 +168,13 @@ const studies: Record<string, Claim[]> = {
     paper("clinical", 28910237, "Holman et al., N Engl J Med", "2017-09-14",
       "In EXSCEL, the primary cardiovascular composite occurred in 11.4% of participants assigned to extended-release exenatide and 12.2% assigned to placebo.",
       "The difference did not reach statistical significance for superiority. The study concerned a specific formulation in type 2 diabetes."),
+    getGoalX, exenatideDetemir, exenatideGlargine, exenatideLispro,
   ],
   "lixisenatide": [
     paper("clinical", 26630143, "Pfeffer et al., N Engl J Med", "2015-12",
       "In ELIXA, the cardiovascular composite occurred in 13.4% of participants assigned to lixisenatide and 13.2% assigned to placebo (hazard ratio 1.02, 95% CI 0.89–1.17).",
       "The trial enrolled people with type 2 diabetes after a recent acute coronary event. It met the noninferiority criterion without demonstrating superiority."),
+    getGoalX, getGoalDuo2,
   ],
   "glucagon": [
     paper("clinical", 26681725, "Rickels et al., Diabetes Care", "2015-12-17",
@@ -489,7 +513,7 @@ const studies: Record<string, Claim[]> = {
     surpass3,
     surpass6,
   ],
-  "insulin-lispro": [surpass6, award4],
+  "insulin-lispro": [surpass6, award4, exenatideLispro],
   "insulin-aspart": [
     pumpTrial,
     sustain11,
@@ -505,6 +529,9 @@ const studies: Record<string, Claim[]> = {
     detemirTrial,
     award4,
     lead5,
+    exenatideGlargine,
+    getGoalDuo2,
+    exenatideLispro,
     {
       id: "glargine-chain", tier: "reference", date: "2023-07-22", checkedOn: catalogReview,
       source: "DailyMed, Lantus SoloStar, description. SPL version 6.",

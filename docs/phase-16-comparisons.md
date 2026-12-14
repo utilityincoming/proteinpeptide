@@ -190,3 +190,17 @@ Five abstract checks informed seven comparisons, including revisions to dulaglut
 | [LEAD-5](https://pubmed.ncbi.nlm.nih.gov/19688338/#abstract) | Liraglutide, glargine or placebo alongside metformin and glimepiride |
 | [Mathieu et al.](https://pubmed.ncbi.nlm.nih.gov/24443830/#abstract) | Added liraglutide or aspart while continuing degludec and metformin |
 | [Rosenstock et al.](https://pubmed.ncbi.nlm.nih.gov/23746555/#abstract) | Added detemir or continued liraglutide and metformin alone |
+
+## Batch 25, December 14, 2026
+
+Starting from merge b300f18, twenty-six comparisons gained dedicated answers. All 45 indexable pairs involving exenatide or lixisenatide now have dedicated answers. The audit counts 518 dedicated answers and 277 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 45 of 276 metabolic pages.
+
+Five abstract checks informed six comparisons. The revised exenatide versus lixisenatide page explains the noninferiority margin in GetGoal-X. The cardiovascular results from ELIXA and EXSCEL remain on their respective compound pages.
+
+| Study | Interpretation |
+| --- | --- |
+| [GetGoal-X](https://pubmed.ncbi.nlm.nih.gov/23698396/#abstract) | The 24-week HbA1c comparison used a margin of 0.4 percentage points. |
+| [GetGoal Duo-2](https://pubmed.ncbi.nlm.nih.gov/27222510/#abstract) | All groups continued glargine when researchers compared added lixisenatide with glulisine. |
+| [Davies et al.](https://pubmed.ncbi.nlm.nih.gov/23275363/#abstract) | The exenatide and detemir groups had to meet both glucose and weight targets. |
+| [Heine et al.](https://pubmed.ncbi.nlm.nih.gov/16230722/#abstract) | Exenatide and glargine showed different fasting and postmeal effects despite matching rounded HbA1c declines. |
+| [Diamant et al.](https://pubmed.ncbi.nlm.nih.gov/25011946/#abstract) | Both groups continued glargine and metformin while adding exenatide or lispro. |
