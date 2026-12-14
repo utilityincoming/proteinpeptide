@@ -1,10 +1,12 @@
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { classPath, hubs } from "@/lib/class-hubs";
 
-export const metadata = {
-  title: "Molecular classes",
-  alternates: { canonical: "/classes" },
-};
+export const metadata = pageMetadata(
+  "Molecular classes",
+  "Browse molecular classes and see which proteins and peptides belong to each group.",
+  "/classes",
+);
 export default function Classes() {
   return (
     <article className="mx-auto max-w-4xl px-5 py-12">

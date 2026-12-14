@@ -1,15 +1,15 @@
+import { pageMetadata } from "@/lib/site";
 import type { Metadata } from "next";
 import { EditorialFaq } from "@/components/EditorialFaq";
 import { MonographLink } from "@/components/MonographLink";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "From insulin discovery to peptide synthesis",
-  description:
-    "Four milestones in insulin discovery, protein sequencing, and peptide synthesis.",
-  alternates: { canonical: "/story" },
-};
+export const metadata: Metadata = pageMetadata(
+  "From insulin discovery to peptide synthesis",
+  "Four milestones in insulin discovery, protein sequencing, and peptide synthesis.",
+  "/story",
+);
 
 const beats = [
   {

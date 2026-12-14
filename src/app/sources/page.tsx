@@ -1,12 +1,14 @@
+import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { compounds } from "@/lib/catalog";
 import { citedClaims, TIER_META } from "@/lib/compound";
 import { provenance } from "@/lib/provenance";
 
-export const metadata = {
-  title: "Citation sources",
-  alternates: { canonical: "/sources" },
-};
+export const metadata = pageMetadata(
+  "Citation sources",
+  "Find the sources cited in the catalog and follow each citation to the compound records it supports.",
+  "/sources",
+);
 export default function Sources() {
   const groups = new Map<
     string,

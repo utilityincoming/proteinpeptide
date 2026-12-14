@@ -2,7 +2,7 @@ import { guides } from "@/lib/guides";
 import type { MetadataRoute } from "next";
 import { hasVerifiedClaims } from "@/lib/compound";
 import { compounds } from "@/lib/catalog";
-import { indexableComparisonPairs, latestReview } from "@/lib/compare-pairs";
+import { indexableComparisonPairs, comparisonModified } from "@/lib/compare-pairs";
 import { classPath, hubs } from "@/lib/class-hubs";
 import { absoluteUrl } from "@/lib/site";
 import { contentDates } from "@/lib/content-dates";
@@ -21,7 +21,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: absoluteUrl(`/compounds/${c.slug}`), lastModified: c.lastReviewed,
     })),
     ...indexableComparisonPairs().map(pair => ({
-      url: absoluteUrl(`/compare/${pair.slugs}`), lastModified: latestReview(pair.first, pair.second),
+      url: absoluteUrl(`/compare/${pair.slugs}`), lastModified: comparisonModified(pair.first, pair.second),
     })),
   ];
 }

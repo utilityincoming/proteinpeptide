@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import { GuideLinks } from "@/components/GuideLinks";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -7,11 +8,11 @@ import { InsulinFigure } from "@/components/InsulinFigure";
 import { ResidueComparison } from "@/components/ProteinPeptideGuide";
 import { MonographLink } from "@/components/MonographLink";
 
-export const metadata: Metadata = {
-  title: "Protein and peptide basics",
-  description: "Amino acids, peptide bonds, chain direction, folding, and chemical modifications illustrated with insulin and oxytocin.",
-  alternates: { canonical: "/basics" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Protein and peptide basics",
+  "Amino acids, peptide bonds, chain direction, folding, and chemical modifications illustrated with insulin and oxytocin.",
+  "/basics",
+);
 
 const concepts = [
   {

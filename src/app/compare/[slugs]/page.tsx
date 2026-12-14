@@ -107,11 +107,8 @@ export async function generateMetadata({
   const title = `${compoundA.name} vs ${compoundB.name} · Protein Peptide`;
   const description = comparisonLede(compoundA, compoundB);
   const url = `/compare/${first}-vs-${second}`;
-  const classLabel = CLASS_META[compoundA.molecularClass].label;
   return {
-    title: {
-      absolute: `${compoundA.name} vs ${compoundB.name} (${classLabel}) — Structure & Evidence Comparison | Protein Peptide`,
-    },
+    title: { absolute: title },
     description: comparisonDescription(compoundA, compoundB),
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: url },

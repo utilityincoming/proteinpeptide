@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { guides } from "@/lib/guides";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ topic: string }> };
 export const dynamicParams = false;
@@ -18,11 +18,7 @@ async function load({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const guide = await load(props);
-  return {
-    title: guide.title + " | Evidence comparison",
-    description: guide.description,
-    alternates: { canonical: guide.path },
-  };
+  return pageMetadata(guide.title + " | Evidence comparison", guide.description, guide.path);
 }
 
 export default async function TopicPage(props: Props) {

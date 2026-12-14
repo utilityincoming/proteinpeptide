@@ -1,3 +1,4 @@
+import { comparisonModified } from "../src/lib/compare-pairs.ts";
 // Run with tsx against the same production projection used by Next.
 import { GET as catalog } from "../src/app/catalog.json/route.ts";
 import { GET as search } from "../src/app/catalog-search/route.ts";
@@ -55,8 +56,13 @@ const pairs = sorted.flatMap((first, i) => sorted.slice(i + 1).map(second => ({
   first, second, slugs: `${first.slug}-vs-${second.slug}`,
 })));
 for (const { first, second, slugs } of pairs) {
-  const article = compoundJsonLd(first, second)["@graph"].find(n => n["@type"] === "Article");
-  if (!article?.dateModified || article.dateModified !== [first.lastReviewed, second.lastReviewed].sort().at(-1)) {
+  const graph = compoundJsonLd(first, second)["@graph"];
+  const medical = graph.find(n => n["@type"] === "MedicalWebPage");
+  if (medical?.lastReviewed !== [first.lastReviewed, second.lastReviewed].sort().at(-1)) {
+    fail(slugs, "inconsistent medical review date");
+  }
+  const article = graph.find(n => n["@type"] === "Article");
+  if (!article?.dateModified || article.dateModified !== comparisonModified(first, second)) {
     fail(slugs, "missing or inconsistent Article.dateModified");
   }
 }

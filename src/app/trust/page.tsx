@@ -1,13 +1,13 @@
+import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = {
-  title: "Editorial standards and trust",
-  description:
-    "How Protein Peptide decides what goes on a page: reference and education only, provenance kept separate from freshness, and placeholders labeled until checked.",
-  alternates: { canonical: "/trust" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Editorial standards and trust",
+  "How Protein Peptide decides what goes on a page: reference and education only, provenance kept separate from freshness, and placeholders labeled until checked.",
+  "/trust",
+);
 
 const linkStyle =
   "text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen";

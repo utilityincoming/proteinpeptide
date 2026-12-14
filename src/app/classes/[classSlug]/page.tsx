@@ -5,7 +5,7 @@ import { notFound } from "next/navigation";
 import { ClassTable } from "@/components/ClassTable";
 import { classPath, classRow, hubs } from "@/lib/class-hubs";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
-import { absoluteUrl } from "@/lib/site";
+import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ classSlug: string }> };
 export const dynamicParams = false;
@@ -18,11 +18,7 @@ async function load({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const h = await load(props);
-  return {
-    title: h.meta.label,
-    description: h.overview,
-    alternates: { canonical: classPath(h.meta.id) },
-  };
+  return pageMetadata(h.meta.label, h.overview, classPath(h.meta.id));
 }
 export default async function ClassPage(props: Props) {
   const h = await load(props);

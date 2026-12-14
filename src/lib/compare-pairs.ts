@@ -40,3 +40,12 @@ export function siblingPairs(first: Compound, second: Compound) {
     return [{ slugs: `${a.slug}-vs-${b.slug}`, label: `${a.name} vs ${b.name}` }];
   });
 }
+
+// Advance only for substantive changes shared by comparison pages.
+// 050d95c and 0d85aaa added guide links and revised target attribution.
+const comparisonContentDate = "2026-12-13";
+
+export function comparisonModified(first: Compound, second: Compound) {
+  const reviewed = latestReview(first, second);
+  return reviewed && reviewed > comparisonContentDate ? reviewed : comparisonContentDate;
+}

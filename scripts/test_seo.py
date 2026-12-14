@@ -165,6 +165,32 @@ class ProductionSEO(unittest.TestCase):
             for source in sources:
                 self.assertIn('href="/compounds/' + source + '"', row)
 
+    def test_sitemap_metadata(self):
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            entries = ElementTree.parse(response).getroot()
+        descriptions = set()
+        for entry in entries:
+            url = entry.findtext("{*}loc")
+            path = url.removeprefix(ORIGIN) or "/"
+            with self.subTest(path=path):
+                page = Page(path)
+                meta = {a.get("property") or a.get("name"): a.get("content")
+                        for tag, a in page.tags if tag == "meta"}
+                self.assertEqual(meta["og:url"].rstrip("/"), url.rstrip("/"))
+                self.assertNotEqual(meta["og:title"], "Protein Peptide")
+                self.assertTrue(meta["description"])
+                self.assertNotIn(meta["description"], descriptions)
+                descriptions.add(meta["description"])
+                if path.startswith("/compare/"):
+                    article, = [n for n in page.graph if n["@type"] == "Article"]
+                    self.assertEqual(article["dateModified"], entry.findtext("{*}lastmod"))
+                    self.assertIn("<title>" + meta["og:title"] + "</title>", page.html)
+                elif not path.startswith("/compounds/"):
+                    self.assertEqual(meta["og:description"], meta["description"])
+                    self.assertEqual(meta["twitter:title"], meta["og:title"])
+                    self.assertTrue(meta["og:image"])
+                    self.assertTrue(meta["twitter:image"])
+
     def test_comparison_cards(self):
         page = Page("/compare/insulin-vs-liraglutide")
         meta = {a.get("property") or a.get("name"): a.get("content")
@@ -221,7 +247,7 @@ class ProductionSEO(unittest.TestCase):
                 if len(slugs) == 2:
                     article, = [n for n in nodes if n["@type"] == "Article"]
                     self.assertEqual(article["about"], medical["about"])
-                    self.assertEqual(article["dateModified"], medical["lastReviewed"])
+                    self.assertEqual(article["dateModified"], max("2026-12-13", medical["lastReviewed"]))
 
 
 if __name__ == "__main__":
