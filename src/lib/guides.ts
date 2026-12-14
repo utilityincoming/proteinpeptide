@@ -14,6 +14,66 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    slug: "ferritin-subunits",
+    title: "Ferritin heavy and light chains",
+    description: "A ferritin shell can contain both heavy and light chains. The heavy chain has a site that oxidizes iron. The proportion of each chain varies across tissues.",
+    question: "How do ferritin heavy and light chains share the work of iron storage?",
+    reading: "Start by checking whether the paper measured a subunit, an assembled shell or the iron inside it. The two early studies below describe sequences assigned to individual subunits. Even an exact count of the chains in one shell would leave its iron content unknown.",
+    pairs: ["ferritin-heavy-vs-ferritin-light"],
+    sources: [
+      { label: "Costanzo et al., EMBO J · PMID 6323167", href: "https://pubmed.ncbi.nlm.nih.gov/6323167/" },
+      { label: "Dörner et al., Proc Natl Acad Sci U S A · PMID 3858810", href: "https://pubmed.ncbi.nlm.nih.gov/3858810/" },
+    ],
+  },
+  {
+    slug: "mitochondrial-iron-storage",
+    title: "Mitochondrial ferritin and the heavy chain",
+    description: "Both proteins can oxidize iron. Mitochondrial ferritin forms a shell of identical subunits, while ferritin heavy chains can assemble with light chains.",
+    question: "How does mitochondrial ferritin differ from ferritin heavy chain?",
+    reading: "Look at the gene symbol before comparing lengths. FTMT identifies the mitochondrial precursor. The Levi paper describes processing after entry into mitochondria. FTH1 identifies the heavy chain and has its own numbering. An apparent difference in size can reflect the segment removed during processing as well as the choice of gene.",
+    pairs: ["ferritin-heavy-vs-mitochondrial-ferritin"],
+    sources: [
+      { label: "Costanzo et al., EMBO J · PMID 6323167", href: "https://pubmed.ncbi.nlm.nih.gov/6323167/" },
+      { label: "Levi et al., J Biol Chem · PMID 11323407", href: "https://pubmed.ncbi.nlm.nih.gov/11323407/" },
+    ],
+  },
+  {
+    slug: "adult-hemoglobin",
+    title: "Alpha and beta chains of hemoglobin A",
+    description: "Hemoglobin A contains two alpha chains and two beta chains. Each profile gives the length of one chain in the assembled protein.",
+    question: "How many alpha and beta chains make up adult hemoglobin A?",
+    reading: "The gene studies below use nucleotide sequences. The protein records use amino acid positions. To follow a reported variant, identify the gene, then check whether the numbering starts at the beginning of the translated sequence or at the first residue of the mature chain. Both mature chains here start at position 2.",
+    pairs: ["hemoglobin-alpha-vs-hemoglobin-beta"],
+    sources: [
+      { label: "Liebhaber et al., Proc Natl Acad Sci U S A · PMID 6452630", href: "https://pubmed.ncbi.nlm.nih.gov/6452630/" },
+      { label: "Lawn et al., Cell · PMID 6254664", href: "https://pubmed.ncbi.nlm.nih.gov/6254664/" },
+    ],
+  },
+  {
+    slug: "hemoglobin-and-myoglobin",
+    title: "Hemoglobin and myoglobin",
+    description: "Hemoglobin A carries oxygen from the lungs to peripheral tissues. Myoglobin stores oxygen and helps it move within muscle. The comparison below uses the beta chain to represent one part of hemoglobin A.",
+    question: "How do hemoglobin and myoglobin handle oxygen in different tissues?",
+    reading: "A reader looking up a length will find one value for a beta chain and another for myoglobin. Before using those numbers, check what each record represents. The early gene papers identify the individual proteins. A study of oxygen delivery would also need evidence about the assembled proteins and their behavior in tissue.",
+    pairs: ["hemoglobin-beta-vs-myoglobin"],
+    sources: [
+      { label: "Lawn et al., Cell · PMID 6254664", href: "https://pubmed.ncbi.nlm.nih.gov/6254664/" },
+      { label: "Weller et al., EMBO J · PMID 6571704", href: "https://pubmed.ncbi.nlm.nih.gov/6571704/" },
+    ],
+  },
+  {
+    slug: "superoxide-dismutase-locations",
+    title: "Mitochondrial and extracellular superoxide dismutase",
+    description: "SOD2 acts in mitochondria. Cells release SOD3 into the extracellular space. The location of a sample matters when interpreting an activity measurement.",
+    question: "Where do SOD2 and SOD3 remove superoxide?",
+    reading: "The SOD2 paper describes movement from the cytosol into the mitochondrial matrix. The SOD3 paper identifies a signal peptide before the mature extracellular enzyme. When reading a report of total superoxide dismutase activity, check the sampled compartment and whether the assay distinguishes individual enzymes.",
+    pairs: ["sod2-vs-sod3"],
+    sources: [
+      { label: "Wispé et al., Biochim Biophys Acta · PMID 2462451", href: "https://pubmed.ncbi.nlm.nih.gov/2462451/" },
+      { label: "Hjalmarsson et al., Proc Natl Acad Sci U S A · PMID 3476950", href: "https://pubmed.ncbi.nlm.nih.gov/3476950/" },
+    ],
+  },
+  {
     slug: "iron-binding-capacity",
     title: "Lactoferrin and serum transferrin",
     description: "Each protein can bind two ferric ions. That figure describes the capacity of one protein molecule. A sample can contain molecules with empty sites.",

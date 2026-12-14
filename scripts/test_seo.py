@@ -61,6 +61,7 @@ class ProductionSEO(unittest.TestCase):
     def test_protein_class_navigation(self):
         directory = {a.get("href") for tag, a in Page("/classes").tags if tag == "a"}
         for category, guide, pair in (
+            ("ferritins", "ferritin-subunits", "ferritin-heavy-vs-ferritin-light"),
             ("transferrins", "iron-binding-capacity", "lactoferrin-vs-transferrin"),
             ("albumin-family", "albumin-and-vitamin-d", "albumin-vs-vitamin-d-binding-protein"),
             ("globins", "muscle-and-brain-globins", "myoglobin-vs-neuroglobin"),
@@ -102,6 +103,11 @@ class ProductionSEO(unittest.TestCase):
                             ("insulin-time-action", 2),
                             ("ghrh-vs-ghrp", 2),
                             ("peptide-half-life", 2),
+                            ("ferritin-subunits", 1),
+                            ("mitochondrial-iron-storage", 1),
+                            ("adult-hemoglobin", 1),
+                            ("hemoglobin-and-myoglobin", 1),
+                            ("superoxide-dismutase-locations", 1),
                             ("iron-binding-capacity", 1),
                             ("albumin-and-vitamin-d", 1),
                             ("muscle-and-brain-globins", 1),

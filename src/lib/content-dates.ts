@@ -1,6 +1,11 @@
 // Git author dates of copy changes, including embedded guides and listings.
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
+  "/topics/ferritin-subunits": "2026-12-13",
+  "/topics/mitochondrial-iron-storage": "2026-12-13",
+  "/topics/adult-hemoglobin": "2026-12-13",
+  "/topics/hemoglobin-and-myoglobin": "2026-12-13",
+  "/topics/superoxide-dismutase-locations": "2026-12-13",
   "/topics/iron-binding-capacity": "2026-12-13",
   "/topics/albumin-and-vitamin-d": "2026-12-13",
   "/topics/muscle-and-brain-globins": "2026-12-13",
@@ -32,6 +37,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/classes/globins": "2026-12-13",
   "/classes/antioxidant-enzymes": "2026-12-13",
   "/classes/cardiac-troponins": "2026-12-13",
+  "/classes/ferritins": "2026-12-13",
   "/classes": "2026-12-13",
 
   // Class pages and the first nine guides, f13173d through 0b8befe.

@@ -580,6 +580,8 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     lactoferrin: 691, transferrin: 679, albumin: 585, "vitamin-d-binding-protein": 458,
     myoglobin: 153, neuroglobin: 151, catalase: 526, sod1: 153,
     "cardiac-troponin-i": 209, "cardiac-troponin-t": 297,
+    "ferritin-heavy": 183, "ferritin-light": 174, "mitochondrial-ferritin": 193,
+    "hemoglobin-alpha": 141, "hemoglobin-beta": 146, sod2: 198, sod3: 222,
     fgf23: 227, "parathyroid-hormone": 84,
   };
   for (const [slug, length] of Object.entries(lengths)) {
