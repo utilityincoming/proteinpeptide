@@ -14,6 +14,9 @@ const rows = compounds.map(record => {
 }).sort((a, b) => a.sources - b.sources || a.claims - b.claims || a.slug.localeCompare(b.slug));
 console.log(JSON.stringify({
   records: rows.length,
+  claims: rows.reduce((sum, r) => sum + r.claims, 0),
+  uncheckedClaims: rows.reduce((sum, r) => sum + r.claims - r.checked, 0),
+  fullyCheckedRecords: rows.filter(r => r.claims > 0 && r.checked === r.claims).length,
   singleSource: rows.filter(r => r.sources === 1).length,
   singleTier: rows.filter(r => r.tiers === 1).length,
   noPassageChecks: rows.filter(r => !r.checked).length,

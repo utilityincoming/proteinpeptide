@@ -750,3 +750,22 @@ test("trial reports retain their populations and limitations apart from the labe
     assert.ok(record.claims.every(c => c.checkedOn && c.scope));
   }
 });
+
+test("lispro, epoetin and G-CSF trials retain their comparators and source scope", () => {
+  for (const [slug, pmid, outcome, boundary] of [
+    ["insulin-lispro", "9000704", /6\.4 hypoglycemic episodes.*7\.2/, /timing relative to meals/],
+    ["epo", "17108343", /125 events versus 97/, /Both groups received epoetin alfa/],
+    ["filgrastim", "1711156", /40%.*77%/, /fever with neutropenia/],
+  ] as const) {
+    const record = getCompound(slug)!;
+    const trial = record.claims.find(c => c.id === "pmid-" + pmid)!;
+    assert.equal(trial.tier, "clinical");
+    assert.match(trial.text, outcome);
+    assert.match(trial.limitation ?? "", boundary);
+    assert.equal(trial.locator?.url, "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/#abstract");
+    assert.ok(record.claims.every(c => c.checkedOn && c.scope));
+  }
+  const memo = getCompound("filgrastim")!.claims.find(c => c.id === "filgrastim-neutropenia")!;
+  assert.equal(memo.date, "2014-06-26");
+  assert.match(memo.source, /20 February 1991/);
+});
