@@ -90,3 +90,9 @@ Nine of the twelve pages previously reused every evidence paragraph. The other t
 Starting from merge 5f93493, six endocrine and six reproductive comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The new answers distinguish hormone secretion from transport, explain receptor signaling and show how to count separate chains within a precursor.
 
 The audit counts 192 dedicated answers and 603 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 88 endocrine and 60 reproductive pages.
+
+## Batch 11, December 14, 2026
+
+Starting from merge 7bb9c46, twelve metabolic comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The new answers explain how to read cardiovascular hazard ratios, percentage-point differences, HbA1c levels and relative weight changes across trials with different comparators.
+
+The audit counts 204 dedicated answers and 591 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 202 of 276 metabolic pages.

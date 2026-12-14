@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "dulaglutide-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "What was the reference group for each cardiovascular hazard ratio?",
+    answer: "REWIND estimated a hazard ratio of 0.88 for dulaglutide relative to placebo. DEVOTE estimated 0.91 for insulin degludec relative to insulin glargine. Each estimate depends on its own reference group, so ordering the two numbers cannot tell us which drug carries lower risk.",
+    citations: ["pmid-31189511", "pmid-28605603"],
+  },
+  "exenatide-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Why do the same percentage-point gaps have different meanings?",
+    answer: "In EXSCEL, the cardiovascular event percentages were 11.4% with extended-release exenatide and 12.2% with placebo. In DEVOTE they were 8.5% with degludec and 9.3% with glargine. Both gaps equal 0.8 percentage points after rounding. Only DEVOTE used another insulin as the comparator.",
+    citations: ["pmid-28910237", "pmid-28605603"],
+  },
+  "insulin-degludec-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Which cardiovascular confidence interval includes 1?",
+    answer: "The 95% confidence interval for the hazard ratio in DEVOTE ran from 0.78 to 1.06, including 1. In LEADER it ran from 0.78 to 0.97. The matching lower bounds can obscure a key difference. DEVOTE compared two insulins, while LEADER compared liraglutide with placebo alongside standard care.",
+    citations: ["pmid-28605603", "pmid-27295427"],
+  },
+  "insulin-degludec-vs-lixisenatide": {
+    edited: "2026-12-14",
+    question: "Did meeting the noninferiority criterion establish superiority in either trial?",
+    answer: "No. DEVOTE assessed degludec against glargine in adults with type 2 diabetes at high cardiovascular risk. ELIXA assessed lixisenatide against placebo after a recent acute coronary event. Each trial met its own noninferiority criterion without establishing superiority over its comparator.",
+    citations: ["pmid-28605603", "pmid-26630143"],
+  },
+  "insulin-glargine-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "Did the two HbA1c trials include a common treatment group?",
+    answer: "The 52-week insulin trial compared glargine with detemir. SURPASS-2 compared tirzepatide with semaglutide at 40 weeks. Both studies measured HbA1c in type 2 diabetes, but neither included a group receiving the other study’s comparator.",
+    citations: ["pmid-18204830", "pmid-34170647"],
+  },
+  "insulin-glargine-vs-semaglutide": {
+    edited: "2026-12-14",
+    question: "What does a percentage measure in the glargine trial and in STEP 1?",
+    answer: "Mean HbA1c in the glargine group fell from 8.6% to 7.1% over 52 weeks. In STEP 1, the semaglutide group had a mean body weight change of −14.9% at 68 weeks. The first pair of numbers gives levels of a blood marker. The second result expresses change relative to starting weight.",
+    citations: ["pmid-18204830", "semaglutide-step1"],
+  },
+  "dulaglutide-vs-retatrutide": {
+    edited: "2026-12-14",
+    question: "Can the week 24 weight result predict the REWIND cardiovascular outcome?",
+    answer: "The retatrutide trial estimated mean weight change at week 24 in a study of 338 adults. REWIND followed 9,901 adults for a median of 5.4 years and counted nonfatal heart attack, nonfatal stroke or cardiovascular death. The weight estimates alone cannot establish how often those events would occur.",
+    citations: ["pmid-31189511", "pmid-37366315"],
+  },
+  "dulaglutide-vs-survodutide": {
+    edited: "2026-12-14",
+    question: "Who contributed to the reported weight and cardiovascular results?",
+    answer: "The survodutide analysis grouped participants by planned treatment. Only 233 of 386 treated participants completed the treatment period, so the week 46 estimates cannot be read as averages for completers alone. REWIND reported the proportion with a cardiovascular event in each dulaglutide or placebo group.",
+    citations: ["pmid-31189511", "pmid-38330987"],
+  },
+  "exenatide-vs-mazdutide": {
+    edited: "2026-12-14",
+    question: "What do the placebo percentages mean in EXSCEL and the mazdutide trial?",
+    answer: "In the mazdutide study, +1.0% means the placebo group gained weight on average by week 24. In EXSCEL, 12.2% means that proportion of the placebo group experienced the primary cardiovascular outcome. The plus sign describes the direction of a change in weight.",
+    citations: ["pmid-28910237", "pmid-38092790"],
+  },
+  "exenatide-vs-survodutide": {
+    edited: "2026-12-14",
+    question: "Did the range of survodutide results describe cardiovascular events?",
+    answer: "The range from −6.2% to −14.9% describes mean weight changes across survodutide groups at week 46. EXSCEL counted participants with a cardiovascular event and reported 11.4% for extended-release exenatide. The weight range gives no estimate of how many participants experienced an event.",
+    citations: ["pmid-28910237", "pmid-38330987"],
+  },
+  "liraglutide-vs-retatrutide": {
+    edited: "2026-12-14",
+    question: "Does LEADER provide a weight benchmark for the retatrutide trial?",
+    answer: "The 13.0% reported for liraglutide in LEADER counts participants who experienced cardiovascular death, nonfatal heart attack or nonfatal stroke. The retatrutide trial reports mean weight changes across groups at week 24. A cardiovascular event percentage cannot serve as a weight change benchmark.",
+    citations: ["pmid-27295427", "pmid-37366315"],
+  },
+  "lixisenatide-vs-mazdutide": {
+    edited: "2026-12-14",
+    question: "Do 1.02 in ELIXA and +1.0% in the mazdutide study express similar changes?",
+    answer: "ELIXA reported a hazard ratio of 1.02 for cardiovascular events with lixisenatide relative to placebo. The mazdutide study reported a mean weight gain of 1.0% in the placebo group at week 24. The hazard ratio compares two groups. The weight change describes one group over time.",
+    citations: ["pmid-26630143", "pmid-38092790"],
+  },
   "amh-vs-prolactin": {
     edited: "2026-12-14",
     question: "Why does the shorter chain have the higher final position?",
