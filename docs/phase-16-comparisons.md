@@ -146,3 +146,9 @@ The audit counts 315 dedicated answers and 480 pages with entirely reused eviden
 Starting from merge 772df8a, twenty-seven comparisons gained dedicated answers. All 36 pairs among cetrorelix, ganirelix, goserelin, histrelin, kisspeptin-10, leuprolide, nafarelin, oxytocin and triptorelin now have dedicated answers. The new answers distinguish hormone responses from menstrual recovery and pregnancy, and explain how the postpartum trial counted bleeding and additional medication use.
 
 The audit counts 342 dedicated answers and 453 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 33 of 78 reproductive comparison pages.
+
+## Batch 20, December 14, 2026
+
+Starting from merge 6f45827, thirty-three comparisons involving AMH, prolactin, relaxin-1 or SHBG gained dedicated answers. All 78 reproductive comparisons now have dedicated answers. The new answers explain how to count separate chains, distinguish protein binding capacity from measurements in blood and identify the outcomes researchers used to assess ovarian function.
+
+The audit counts 375 dedicated answers and 420 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
