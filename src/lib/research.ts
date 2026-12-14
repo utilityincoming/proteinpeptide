@@ -161,6 +161,10 @@ const fgf21Glucagon = checkedStudy(38631460, "Richter et al., Metabolism", "2024
   "In participants with overweight, plasma FGF21 did not increase after glucagon stimulation when insulin levels stayed constant. The finding applied both with and without metabolic dysfunction-associated steatotic liver disease.",
   "The result concerns FGF21 under controlled insulin conditions. It cannot establish how quickly blood glucose recovers after hypoglycemia.");
 
+const tesamorelinPooled = checkedStudy(20554713, "Falutz et al., JCEM", "2010-06-16",
+  "Two phase 3 trials randomized 806 adults with HIV and excess abdominal fat. At 26 weeks, mean visceral fat area on CT changed by −24 cm² with tesamorelin and +2 cm² with placebo. Mean IGF-1 changed by +108 and −7 ng/mL, respectively.",
+  "The trials measured IGF-1 as a marker. The visceral fat result cannot establish general weight-loss efficacy.");
+
 const studies: Record<string, Claim[]> = {
   fgf21: [fgf21GlargineCase, fgf21Combination, fgf21Glucagon],
   adiponectin: [aspartAdiponectin, basalInsulinRatio],
@@ -302,6 +306,7 @@ const studies: Record<string, Claim[]> = {
     paper("clinical", 17192294, "Chernausek et al., JCEM", "2006-12-27",
       "In children with severe IGF-I deficiency due to growth hormone insensitivity, mean height velocity rose from 2.8 cm per year at baseline to 8.0 cm per year during the first year of recombinant human IGF-I exposure.",
       "This predominantly open-label study compared growth with baseline. It did not evaluate Long R3 IGF-I or other IGF-I variants."),
+    tesamorelinPooled,
   ],
   follistatin: [
     paper("clinical", 26652766, "Hansen et al., JCEM", "2015-12-10",
@@ -509,8 +514,8 @@ const studies: Record<string, Claim[]> = {
       "Sermorelin corresponds to the amidated 1–29 fragment of human growth hormone-releasing factor."),
     paper("preclinical", 8985668, "Soliman et al., Domestic Animal Endocrinology", "1997-01",
       "Human GRF(1–29)-NH₂ stimulated growth hormone release from cultured bovine anterior pituitary cells."),
-    paper("clinical", 8772599, "Thorner et al., Geref International Study Group, JCEM", "1996-03",
-      "In an open-label study of children with growth hormone deficiency, mean height velocity rose from 4.1 cm/year at baseline to 7.2 cm/year after 12 months of GHRH(1–29).",
+    checkedStudy(8772599, "Thorner et al., Geref International Study Group, JCEM", "1996-03",
+      "An open-label study treated 110 prepubertal children with growth hormone deficiency. Of these, 86 qualified for the efficacy analysis. Mean height velocity rose from 4.1 cm/year at baseline to 8.0 at six months and 7.2 at 12 months with GHRH(1–29).",
       "The study lacked a parallel control arm. It provides no adult outcome or evidence of current product availability."),
   ],
   tesamorelin: [
@@ -519,9 +524,7 @@ const studies: Record<string, Claim[]> = {
       "Tesamorelin carries an N-terminal (3E)-hexenoyl group and ends in leucinamide."),
     paper("preclinical", 38416754, "Chege et al., PLOS ONE", "2024-02-28",
       "A rat study compared antiretroviral therapy with and without tesamorelin across three diets and assessed adiposity at week 24."),
-    paper("clinical", 20554713, "Falutz et al., JCEM", "2010-06-16",
-      "In two pooled phase 3 trials in adults with HIV and excess abdominal fat, mean visceral fat area at 26 weeks changed by −24 cm² with tesamorelin and +2 cm² with placebo.",
-      "The endpoint was visceral fat area on CT in this population. It does not measure general weight-loss efficacy."),
+    tesamorelinPooled,
   ],
   semaglutide: [
     structure("semaglutide-identity", 56843331,
