@@ -635,8 +635,9 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "proteins",
     market: "approved",
+    lastReviewed: "2026-12-13",
     overview:
-      "Insulin lispro is a rapid-acting human insulin analog with residues B28 and B29 reversed. The Humalog indication is a separate Clinical entry.",
+      "Insulin lispro is a rapid-acting human insulin analog with residues B28 and B29 reversed. A crossover trial compared hypoglycemia rates with regular human insulin.",
     claims: [
       {
         id: "insulin-lispro-identity",
@@ -670,6 +671,18 @@ export const catalogStubs: CatalogEntry[] = [
         source: "DailyMed, Humalog prescribing information, Indications and Usage, section 1. SPL version 87.",
         date: "2026-06-16",
         url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87",
+      },
+      {
+        id: "pmid-9000704",
+        tier: "clinical",
+        text: "In a six-month randomized crossover trial of 1,008 people with insulin-dependent diabetes, participants averaged 6.4 hypoglycemic episodes per 30 days with insulin lispro and 7.2 with regular human insulin.",
+        limitation: "The trial was open-label and the timing relative to meals differed between groups. The rates include episodes with and without symptoms.",
+        source: "Anderson et al., Diabetes. PMID 9000704.",
+        date: "1997-02",
+        url: "https://pubmed.ncbi.nlm.nih.gov/9000704/",
+        locator: { label: "Study abstract", url: "https://pubmed.ncbi.nlm.nih.gov/9000704/#abstract" },
+        scope: "Study abstract",
+        checkedOn: "2026-12-13",
       },
     ],
   },

@@ -47,9 +47,6 @@ const identities: Record<string, string> = {
 
 const boundaries: Record<string, string> = {
   insulin: "Clinical evidence is limited to the Humulin R label, with separate Reference evidence for protein identity",
-  epo: "Clinical evidence is limited to the Epogen label, with separate Reference evidence for protein identity",
-  filgrastim: "Clinical evidence is limited to FDA licensure, with separate Reference evidence for the CSF3 protein",
-  "insulin-lispro": "Clinical evidence is limited to the Humalog indication, with separate Reference identity evidence",
   "insulin-glargine": "The Lantus SoloStar label provides separate Reference and Clinical claims",
 };
 

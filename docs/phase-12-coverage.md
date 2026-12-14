@@ -29,3 +29,13 @@ Checked the description and indication passages in each linked DailyMed label an
 | Pegfilgrastim | [Vogel et al.](https://pubmed.ncbi.nlm.nih.gov/15718314/) | The trial studied docetaxel for breast cancer. Participants who developed febrile neutropenia switched to open-label pegfilgrastim. |
 
 Among 125 records, insulin lispro remains the only single-source entry. Erythropoietin and filgrastim remain the only entries without a recorded passage check. The three single-tier records are unchanged.
+
+## Third review
+
+Checked three study abstracts indexed by Europe PMC and kept their results separate from product indications.
+
+- [Insulin lispro](https://pubmed.ncbi.nlm.nih.gov/9000704/) gained a six-month crossover trial. The episode rates include symptomatic and asymptomatic hypoglycemia. Timing relative to meals differed between treatments.
+- [Erythropoietin](https://pubmed.ncbi.nlm.nih.gov/17108343/) gained the CHOIR comparison of two hemoglobin targets. Both arms received epoetin alfa. The protein description follows [UniProt P01588](https://www.uniprot.org/uniprotkb/P01588/entry). The regulatory claim follows [Epogen section 1.1, PDF page 3](https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/103234s5378lbl.pdf#page=3).
+- [Filgrastim](https://pubmed.ncbi.nlm.nih.gov/1711156/) gained the small-cell lung cancer trial of recombinant methionyl G-CSF. The [CSF3 reference](https://www.uniprot.org/uniprotkb/P09919/entry) describes granulocyte production. The [FDA memorandum, PDF page 2](https://www.accessdata.fda.gov/drugsatfda_docs/nda/2015/125553Orig1s000AdminCorres.pdf#page=2) dates from June 26, 2014 and describes the first license on February 20, 1991.
+
+Every record now cites at least two distinct documents and has at least one recorded passage check. The audit counts 256 of 314 claims with a check date. All cited claims have check dates in 69 of 125 records. The remaining 58 claims span 56 records. These figures measure documentation coverage, not study quality.
