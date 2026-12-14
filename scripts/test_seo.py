@@ -48,13 +48,19 @@ class ProductionSEO(unittest.TestCase):
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
+        claim_ids = {}
+        directory = {a.get("href") for tag, a in Page("/compare").tags if tag == "a"}
         for slug, count in (("glp-1-agonists", 4), ("growth-hormone-secretagogues", 4),
                             ("research-peptides", 3), ("insulin-analogs", 5),
                             ("melanocortin-agonists", 4), ("mitochondrial-peptides", 3),
-                            ("growth-factors", 4), ("reproductive-peptides", 3), ("immune-signaling", 2)):
+                            ("growth-factors", 4), ("reproductive-peptides", 3), ("immune-signaling", 2),
+                            ("insulin-trial-endpoints", 2), ("incretin-sequences", 2),
+                            ("metabolic-trial-design", 2), ("growth-hormone-sequences", 3),
+                            ("fragments-and-variants", 2), ("endocrine-trial-definitions", 3)):
             with self.subTest(topic=slug):
                 path = "/topics/" + slug
                 self.assertIn(ORIGIN + path, urls)
+                self.assertIn(path, directory)
                 page = Page(path)
                 collection, = [n for n in page.graph if n["@type"] == "CollectionPage"]
                 self.assertEqual(collection["url"], ORIGIN + path)
@@ -62,6 +68,12 @@ class ProductionSEO(unittest.TestCase):
                 self.assertTrue(any(n["@type"] == "BreadcrumbList" for n in page.graph))
                 links = [a.get("href", "") for tag, a in page.tags if tag == "a"]
                 self.assertEqual(sum("#claim-" in link for link in links), count * 2)
+                for link in links:
+                    if "#claim-" in link:
+                        record, anchor = link.split("#")
+                        if record not in claim_ids:
+                            claim_ids[record] = {a.get("id") for _, a in Page(record).tags}
+                        self.assertIn(anchor, claim_ids[record], link)
                 for pair in collection["hasPart"]:
                     route = pair["@id"].removeprefix(ORIGIN)
                     self.assertIn(route, links)
