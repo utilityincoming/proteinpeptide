@@ -23,7 +23,7 @@ const identities: Record<string, string> = {
   semaglutide: "Semaglutide is cataloged as a metabolic peptide",
   epo: "Erythropoietin is the secreted glycoprotein product of EPO",
   filgrastim: "Filgrastim is cataloged as recombinant granulocyte colony-stimulating factor",
-  egf: "Epidermal growth factor is the secreted protein product of EGF",
+  egf: "The EGF gene encodes a membrane precursor that contains epidermal growth factor",
   follistatin: "Follistatin is the secreted protein product of FST",
   "interferon-alfa": "Interferon alpha-2 is the IFNA2 gene product and a secreted type I interferon",
   "insulin-lispro": "Insulin lispro is a rapid-acting human insulin analog with residues B28 and B29 reversed",

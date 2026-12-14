@@ -306,6 +306,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Palifermin · FGF7 precursor and severe oral mucositis in a randomized trial.",
     claim: {
       id: "palifermin-uniprot",
+      checkedOn: "2026-12-13",
+      scope: "UniProt accession, recommended name and full precursor length",
       tier: "reference",
       text: "Recorded in UniProtKB under accession P21781 (Fibroblast growth factor 7, precursor length 194 amino acids).",
       source: "UniProtKB P21781. Registry lookup.",
@@ -318,6 +320,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Becaplermin · PDGF-B precursor and diabetic ulcer closure in a phase 3 trial.",
     claim: {
       id: "becaplermin-uniprot",
+      checkedOn: "2026-12-13",
+      scope: "UniProt accession, recommended name and full precursor length",
       tier: "reference",
       text: "Recorded in UniProtKB under accession P01127 (Platelet-derived growth factor subunit B, precursor length 241 amino acids).",
       source: "UniProtKB P01127. Registry lookup.",
@@ -330,6 +334,8 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
       "Interferon beta · IFNB1 precursor and relapse counts in the PRISMS beta-1a trial.",
     claim: {
       id: "interferon-beta-uniprot",
+      checkedOn: "2026-12-13",
+      scope: "UniProt accession, recommended name and full precursor length",
       tier: "reference",
       text: "Recorded in UniProtKB under accession P01574 (Interferon beta, precursor length 187 amino acids).",
       source: "UniProtKB P01574. Registry lookup.",
@@ -340,6 +346,7 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
 };
 
 function stub(entry: {
+  lastReviewed?: string;
   slug: string;
   name: string;
   aliases?: string[];
@@ -706,6 +713,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   {
     slug: "insulin-glargine",
+    lastReviewed: "2026-12-13",
     name: "Insulin glargine",
     aliases: ["Lantus"],
     kind: "protein",
@@ -717,13 +725,15 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "glargine-lantus-indication",
+        checkedOn: "2026-12-13",
+        scope: "Lantus SoloStar section 1, including limitations of use",
         summary: "The Lantus label lists glycemic control in adult and pediatric patients with diabetes mellitus as its indication and excludes diabetic ketoacidosis from recommended uses.",
         tier: "clinical",
         text: "Lantus is indicated to improve glycemic control in adult and pediatric patients with diabetes mellitus. It is not recommended for the treatment of diabetic ketoacidosis.",
         source:
-          "DailyMed, Lantus SoloStar (insulin glargine), indications and usage. Label effective 22 July 2023.",
+          "DailyMed, Lantus SoloStar (insulin glargine), indications and usage. SPL version 6. Label effective 22 July 2023.",
         date: "2023-07-22",
-        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3a97c40f-0c83-42d7-a8ee-484b208db4e3",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3a97c40f-0c83-42d7-a8ee-484b208db4e3&version=6",
       },
     ],
   },
@@ -847,6 +857,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "palifermin",
+    lastReviewed: "2026-12-13",
     name: "Palifermin",
     aliases: ["Kepivance"],
     kind: "protein",
@@ -856,6 +867,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "becaplermin",
+    lastReviewed: "2026-12-13",
     name: "Becaplermin",
     aliases: ["Regranex"],
     kind: "protein",
@@ -865,6 +877,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "interferon-beta",
+    lastReviewed: "2026-12-13",
     name: "Interferon beta",
     aliases: ["IFN-β"],
     kind: "protein",
@@ -962,15 +975,17 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "liraglutide-victoza",
+        checkedOn: "2026-12-13",
+        scope: "Victoza section 1, including limitations of use",
         highlight: "The Victoza label lists glycemic control in people aged 10 years and older with type 2 diabetes alongside diet and exercise.",
         limitation: "The indication alone cannot quantify the change in HbA1c relative to another GLP-1 analog.",
         summary: "The Victoza label lists glycemic control alongside diet and exercise in people aged 10 years and older with type 2 diabetes. It also lists reduction of major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease. The label excludes type 1 diabetes.",
         tier: "clinical",
         text: "Victoza is indicated as an adjunct to diet and exercise to improve glycemic control in patients 10 years and older with type 2 diabetes mellitus, and to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. It should not be used in patients with type 1 diabetes mellitus.",
         source:
-          "DailyMed, Victoza (liraglutide), indications and usage. Label effective 6 February 2023.",
+          "DailyMed, Victoza (liraglutide), indications and usage. SPL version 9. Label effective 6 February 2023.",
         date: "2023-02-06",
-        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=1d18f106-0584-4fee-97ab-32771a64b809",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1d18f106-0584-4fee-97ab-32771a64b809&version=9",
       },
       {
         id: "pmid-27295427",
@@ -1123,15 +1138,17 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "leuprolide-lupron-375",
+        checkedOn: "2026-12-13",
+        scope: "Lupron Depot 3.75 mg sections 1.1 and 1.2",
         highlight: "The Lupron Depot label lists management of endometriosis, including pain and lesions.",
         limitation: "The indication alone cannot establish how often pain recurs after treatment ends.",
         summary: "The Lupron Depot 3.75 mg label lists management of endometriosis, including pain and lesions. A separate indication covers preoperative hematologic improvement with iron in women with anemia due to uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",
         tier: "clinical",
         text: "Lupron Depot 3.75 mg is indicated for management of endometriosis, including pain relief and reduction of endometriotic lesions, and, with iron, for preoperative hematologic improvement of women with anemia caused by uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",
         source:
-          "DailyMed, Lupron Depot 3.75 mg (leuprolide acetate), indications and usage. Label effective 18 September 2025.",
+          "DailyMed, Lupron Depot 3.75 mg (leuprolide acetate), indications and usage. SPL version 1478. Label effective 18 September 2025.",
         date: "2025-09-18",
-        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb&version=1478",
       },
       {
         id: "pmid-21300339",
@@ -1201,6 +1218,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   {
     slug: "oxytocin",
+    lastReviewed: "2026-12-13",
     name: "Oxytocin",
     aliases: ["Pitocin"],
     kind: "peptide",
@@ -1212,6 +1230,8 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "oxytocin-identity",
+        checkedOn: "2026-12-13",
+        scope: "Pitocin description, synthetic oxytocin and nonapeptide identity",
         tier: "reference",
         text:
           "Pitocin contains synthetic oxytocin, a peptide of nine amino acid residues.",
@@ -1221,6 +1241,8 @@ export const catalogStubs: CatalogEntry[] = [
       },
       {
         id: "oxytocin-indication",
+        checkedOn: "2026-12-13",
+        scope: "Pitocin indications and usage, postpartum bleeding",
         summary: "The Pitocin label records control of postpartum uterine bleeding or hemorrhage among its indications.",
         tier: "clinical",
         text:

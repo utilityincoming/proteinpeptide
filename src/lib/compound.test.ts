@@ -769,3 +769,33 @@ test("lispro, epoetin and G-CSF trials retain their comparators and source scope
   assert.equal(memo.date, "2014-06-26");
   assert.match(memo.source, /20 February 1991/);
 });
+
+test("reviewed DailyMed passages link to the cited label version", () => {
+  for (const [slug, id, version] of [
+    ["insulin-glargine", "glargine-lantus-indication", "6"],
+    ["liraglutide", "liraglutide-victoza", "9"],
+    ["leuprolide", "leuprolide-lupron-375", "1478"],
+    ["oxytocin", "oxytocin-identity", "16"],
+    ["oxytocin", "oxytocin-indication", "16"],
+  ]) {
+    const claim = getCompound(slug)!.claims.find(c => c.id === id)!;
+    assert.equal(new URL(claim.url!).searchParams.get("version"), version);
+    assert.ok(claim.source.includes("SPL version " + version + "."));
+    assert.ok(claim.checkedOn && claim.scope);
+  }
+});
+
+test("UniProt precursor lengths remain separate from mature chain annotations", () => {
+  for (const [slug, length] of [
+    ["palifermin", 194], ["becaplermin", 241], ["interferon-beta", 187],
+  ] as const) {
+    const data = molecularData(getCompound(slug)!);
+    assert.equal(data.precursorCount, length);
+    assert.notEqual(data.count, length);
+  }
+  const egf = getCompound("egf")!;
+  assert.match(compoundOpening(egf), /membrane precursor/);
+  assert.match(egf.claims.find(c => c.id === "egf-uniprot")!.text, /971–1023/);
+  assert.equal(molecularData(getCompound("igf-1")!).count, 70);
+  assert.equal(molecularData(getCompound("igf-1-des")!).count, undefined);
+});
