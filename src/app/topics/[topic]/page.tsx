@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PairSummary } from "@/components/FeaturedComparisons";
-import { guides } from "@/lib/guides";
+import { guides, relatedGuides } from "@/lib/guides";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ topic: string }> };
@@ -18,7 +18,7 @@ async function load({ params }: Props) {
 
 export async function generateMetadata(props: Props) {
   const guide = await load(props);
-  return pageMetadata(guide.title + " | Evidence comparison", guide.description, guide.path);
+  return pageMetadata(guide.title, guide.searchDescription ?? guide.description, guide.path);
 }
 
 export default async function TopicPage(props: Props) {
@@ -78,6 +78,17 @@ export default async function TopicPage(props: Props) {
           <PairSummary first={first} second={second} />
         </section>
       ))}
+      <nav aria-labelledby="related-guides" className="mt-10 border-t border-rule pt-5">
+        <h2 id="related-guides" className="font-serif text-2xl">Related guides</h2>
+        <ul className="mt-3 space-y-3">
+          {relatedGuides(guide.slug).map(({ path, title, question }) => (
+            <li key={path}>
+              <Link href={path} className="text-nitrogen underline">{title}</Link>
+              <p className="text-sm leading-relaxed text-ink-soft">{question}</p>
+            </li>
+          ))}
+        </ul>
+      </nav>
       <p className="mt-10 text-sm">
         <Link className="text-nitrogen underline" href="/method">How evidence tiers and source dates work</Link>
       </p>
