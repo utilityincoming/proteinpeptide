@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "amh-vs-prolactin": {
+    edited: "2026-12-14",
+    question: "Why does the shorter chain have the higher final position?",
+    answer: "The AMH chain starts at position 452 of its precursor and ends at 560, giving 109 residues. Prolactin starts at 29 and ends at 227, giving 199 residues. Each entry numbers positions from the beginning of its own precursor, so the final position alone cannot tell us which chain is longer.",
+    citations: ["amh-uniprot", "prolactin-uniprot"],
+  },
+  "amh-vs-relaxin-1": {
+    edited: "2026-12-14",
+    question: "Can the same counting method be used for AMH and relaxin-1?",
+    answer: "AMH occupies one continuous span from 452 through 560. For relaxin-1, count the B chain from 23 through 53 and the A chain from 163 through 185 separately. Counting straight through from 23 to 185 would include the intervening segment outside both chains.",
+    citations: ["amh-uniprot", "relaxin-1-uniprot"],
+  },
+  "amh-vs-kisspeptin-10": {
+    edited: "2026-12-14",
+    question: "Which source describes a receptor and which measures hormone secretion?",
+    answer: "The AMH entry identifies AMHR2 as its receptor and describes how SMAD signaling helps regulate gene expression. The kisspeptin-10 investigators observed an acute increase in luteinizing hormone secretion in women during the follicular phase and after menopause. That observation leaves the role of AMHR2 untested.",
+    citations: ["amh-uniprot", "pmid-22956346"],
+  },
+  "kisspeptin-10-vs-shbg": {
+    edited: "2026-12-14",
+    question: "How does hormone release differ from hormone transport in these records?",
+    answer: "The kisspeptin-10 study tracked changes in luteinizing hormone secretion. The SHBG entry describes androgen transport and specifies one steroid molecule per protein dimer. That ratio describes binding capacity and gives no measure of how quickly a hormone enters circulation.",
+    citations: ["pmid-22956346", "shbg-uniprot"],
+  },
+  "prolactin-vs-shbg": {
+    edited: "2026-12-14",
+    question: "What does each source tell us about where a hormone acts?",
+    answer: "The prolactin record identifies the mammary gland as a primary site of action and describes a role in lactation. The SHBG record explains how the protein binds and carries androgens. Knowing how a steroid travels leaves open which tissue responds to it.",
+    citations: ["prolactin-uniprot", "shbg-uniprot"],
+  },
+  "relaxin-1-vs-shbg": {
+    edited: "2026-12-14",
+    question: "What does the number two count in each protein description?",
+    answer: "The relaxin-1 entry maps two distinct segments of a precursor, the B and A chains. In the SHBG entry, two protein subunits form the dimer that binds one steroid molecule. Counting the mapped segments of relaxin-1 tells us nothing about steroid binding capacity.",
+    citations: ["relaxin-1-uniprot", "shbg-uniprot"],
+  },
+  "angiotensinogen-vs-fgf23": {
+    edited: "2026-12-14",
+    question: "Why does position 25 appear in both precursor maps?",
+    answer: "Both entries start their mapped chains at position 25. In angiotensinogen, positions 25–34 also mark the ten residues of angiotensin I. In FGF23, positions 25–251 describe the intact hormone. The shared starting number refers to a different precursor in each case.",
+    citations: ["angiotensinogen-uniprot", "fgf23-uniprot"],
+  },
+  "angiotensinogen-vs-parathyroid-hormone": {
+    edited: "2026-12-14",
+    question: "Which aspects of fluid and mineral balance do the records describe?",
+    answer: "Angiotensinogen participates in blood pressure and fluid regulation. Parathyroid hormone acts mainly on bone and kidney to regulate extracellular calcium and phosphate. The parathyroid hormone entry names two minerals, while the angiotensinogen entry describes the broader role of fluid balance in circulation.",
+    citations: ["angiotensinogen-uniprot", "parathyroid-hormone-uniprot"],
+  },
+  "fgf23-vs-renin": {
+    edited: "2026-12-14",
+    question: "What does transport mean in the FGF23 entry, and what does renin release?",
+    answer: "FGF23 reduces phosphate transport in kidney tubules, helping regulate phosphate balance. Renin acts on angiotensinogen in plasma to release angiotensin I. One process concerns movement of a mineral and the other concerns formation of a peptide from a larger protein.",
+    citations: ["fgf23-uniprot", "renin-uniprot"],
+  },
+  "parathyroid-hormone-vs-transthyretin": {
+    edited: "2026-12-14",
+    question: "How does parathyroid hormone regulation differ from thyroid hormone transport?",
+    answer: "Parathyroid hormone regulates extracellular calcium and phosphate through its actions on bone and kidney. Transthyretin binds thyroid hormone and may carry thyroxine from the bloodstream to the brain. The transport route is a possibility in the cited entry.",
+    citations: ["parathyroid-hormone-uniprot", "transthyretin-uniprot"],
+  },
+  "renin-vs-tbg": {
+    edited: "2026-12-14",
+    question: "Which protein releases a peptide and which carries a hormone?",
+    answer: "Renin acts as an enzyme in plasma, releasing angiotensin I from angiotensinogen. Thyroxine-binding globulin serves as a major carrier of thyroid hormones in serum. The distinction matters because binding a hormone for transport and releasing a peptide from its precursor describe different molecular events.",
+    citations: ["renin-uniprot", "tbg-uniprot"],
+  },
+  "fgf23-vs-tbg": {
+    edited: "2026-12-14",
+    question: "How many positions precede each mapped chain?",
+    answer: "The intact hormone spans positions 25–251 of the 251-residue FGF23 precursor. That leaves 24 positions before the hormone begins. The thyroxine-binding globulin chain begins at position 21, leaving 20 preceding positions. Each count depends on where the mapped chain starts.",
+    citations: ["fgf23-uniprot", "tbg-uniprot"],
+  },
   "ferritin-light-vs-mitochondrial-ferritin": {
     edited: "2026-12-14",
     question: "Can the shell contain different types of ferritin subunits?",
