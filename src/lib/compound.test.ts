@@ -1,3 +1,6 @@
+import { GET as quickJump, type JumpEntry } from "../app/quick-jump/route";
+import { jumpResults } from "./quick-jump";
+import { guides } from "./guides";
 import { passageReport } from "./passage-review";
 import { GET as comparisonData } from "../app/comparison-data/[slug]/route";
 import { clinicalClaims, findClinical } from "./clinical-research";
@@ -840,4 +843,29 @@ test("passage reports flag date problems and exclude placeholders", () => {
   assert.equal(report.total, 5);
   assert.equal(report.checked, 0);
   assert.deepEqual(report.queue.map(row => row.status), ["missing", "invalid", "invalid", "invalid", "invalid"]);
+});
+
+test("quick search covers every guide by question, title and compound alias", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const only = jumpResults(entries, "", true);
+  assert.deepEqual(only.map(e => e.href), guides.map(g => g.path));
+  for (const guide of guides) {
+    for (const query of [guide.title, guide.question]) {
+      assert.equal(jumpResults(only, query, true)[0]?.href, guide.path, query);
+    }
+  }
+  assert.equal(jumpResults(entries, "Wegovy", false)[0].href, "/compounds/semaglutide");
+  assert.ok(jumpResults(entries, "Wegovy", true).some(e => e.href === "/topics/glp-1-agonists"));
+  assert.equal(jumpResults(entries, "GLP1", true)[0].href, "/topics/glp-1-agonists");
+  assert.equal(jumpResults(entries, "how much iron", true)[0].href, "/topics/iron-binding-capacity");
+  assert.deepEqual(jumpResults(entries, "unknownquery", true), []);
+});
+
+test("a vs query matches distinct sides of a comparison in either order", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  for (const query of ["insulin vs lispro", "lispro vs insulin"]) {
+    const results = jumpResults(entries, query, false);
+    assert.equal(results[0].href, "/compare/insulin-vs-insulin-lispro");
+    assert.ok(!results.some(e => e.href === "/compare/adiponectin-vs-insulin-lispro"));
+  }
 });

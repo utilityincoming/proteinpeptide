@@ -1,3 +1,4 @@
+import { guides } from "@/lib/guides";
 import { compounds } from "@/lib/catalog";
 import { classPath, classRow, hubs } from "@/lib/class-hubs";
 import { CLASS_META } from "@/lib/compound";
@@ -9,6 +10,7 @@ export type JumpEntry = {
   href: string;
   label: string;
   terms: string;
+  question?: string;
 };
 export function GET() {
   const entries: JumpEntry[] = compounds.map((c) => {
@@ -39,5 +41,17 @@ export function GET() {
       label: "Comparison",
       terms: CLASS_META[p.first.molecularClass].label,
     });
+  for (const guide of guides) {
+    const names = new Set(guide.comparisons.flatMap(({ first, second }) =>
+      [first, second].flatMap(record => [record.name, ...record.aliases])
+    ));
+    entries.push({
+      name: guide.title,
+      label: "Evidence guide",
+      href: guide.path,
+      question: guide.question,
+      terms: [...names].join(" "),
+    });
+  }
   return Response.json(entries);
 }
