@@ -81,7 +81,10 @@ class ProductionSEO(unittest.TestCase):
             self.assertIn("Allow: /", robots)
             self.assertIn("Sitemap: " + ORIGIN + "/sitemap.xml", robots)
         with urlopen(LOCAL + "/sitemap.xml") as response:
-            urls = [n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")]
+            root = ElementTree.parse(response).getroot()
+            urls = [n.text for n in root.iterfind(".//{*}loc")]
+            for entry in root:
+                self.assertTrue(entry.findtext("{*}lastmod"), entry.findtext("{*}loc"))
         self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn(ORIGIN + "/history", urls)
         self.assertIn(ORIGIN + "/story", urls)
