@@ -339,6 +339,8 @@ test("claim date status separates checked, unchecked, undated and placeholder ci
 
 test("catalog search filters residue ranges and verified-citation records", async () => {
   const entries: SearchEntry[] = await catalogSearch().json();
+  assert.equal(readFilters(new URLSearchParams("cited=0")).cited, "");
+  assert.equal(readFilters(new URLSearchParams("cited=1")).cited, "1");
   const cited = searchCatalog(entries, { ...emptyFilters, cited: "1" });
   assert.equal(cited.length, compounds.filter(hasVerifiedClaims).length);
   assert.ok(cited.every((entry) => entry.verified));

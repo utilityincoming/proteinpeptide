@@ -21,7 +21,9 @@ export type Filters = typeof emptyFilters;
 export const filterKeys = Object.keys(emptyFilters) as (keyof Filters)[];
 
 export function readFilters(params: URLSearchParams): Filters {
-  return Object.fromEntries(filterKeys.map((key) => [key, params.get(key) ?? ""])) as Filters;
+  const filters = Object.fromEntries(filterKeys.map((key) => [key, params.get(key) ?? ""])) as Filters;
+  filters.cited = filters.cited === "1" ? "1" : "";
+  return filters;
 }
 
 export function searchCatalog(entries: SearchEntry[], filters: Filters): SearchEntry[] {

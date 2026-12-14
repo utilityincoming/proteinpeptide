@@ -21,16 +21,15 @@ export type CatalogParts = {
   classes: { href: string; meta: Part["classes"][number]["meta"]; compounds: CatalogEntry[] }[];
 }[];
 
-function visibleParts(parts: CatalogParts, hideStubs: boolean, matches?: Set<string>): CatalogParts {
-  if (!hideStubs && !matches) return parts;
+function visibleParts(parts: CatalogParts, matches?: Set<string>): CatalogParts {
+  if (!matches) return parts;
   const next: CatalogParts = [];
   for (const part of parts) {
     const classes = [];
     for (const section of part.classes) {
       const compounds = [];
       for (const compound of section.compounds) {
-        if (hideStubs && compound.tiers.length === 0) continue;
-        if (matches && !matches.has(compound.slug)) continue;
+        if (!matches.has(compound.slug)) continue;
         compounds.push(compound);
       }
       if (compounds.length === 0) continue;
@@ -49,33 +48,28 @@ function CatalogUrlState({ sync }: { sync: (params: URLSearchParams) => void }) 
 }
 
 export function RecordIndex({ parts }: { parts: CatalogParts }) {
-  const [hideStubs, setHideStubs] = useState(false);
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [interacted, setInteracted] = useState(false);
   const active = Object.values(filters).some((value) => value.trim() !== "");
   const { entries, error, retry } = useCatalogSearch(active || interacted);
   const waiting = active && !entries;
   const matches = active && entries ? new Set(searchCatalog(entries, filters).map(({ slug }) => slug)) : undefined;
-  const visible = waiting ? [] : visibleParts(parts, hideStubs, matches);
+  const visible = waiting ? [] : visibleParts(parts, matches);
 
   const sync = useCallback((params: URLSearchParams) => {
     setFilters((current) => {
       const next = readFilters(params);
       return filterKeys.every((key) => current[key].trim() === next[key]) ? current : next;
     });
-    setHideStubs(params.get("cited") === "1");
   }, []);
 
-  function update(next: Filters, cited = hideStubs) {
+  function update(next: Filters) {
     setFilters(next);
-    setHideStubs(cited);
     const url = new URL(window.location.href);
     for (const key of filterKeys) {
       if (next[key].trim()) url.searchParams.set(key, next[key].trim());
       else url.searchParams.delete(key);
     }
-    if (cited) url.searchParams.set("cited", "1");
-    else url.searchParams.delete("cited");
     window.history.replaceState(null, "", url);
   }
 
@@ -105,12 +99,12 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
           <label className="mt-2 inline-flex min-h-11 items-center gap-2 font-sans text-sm text-ink">
             <input
               type="checkbox"
-              checked={hideStubs}
-              onChange={(event) => update(filters, event.target.checked)}
+              checked={filters.cited === "1"}
+              onChange={(event) => update({ ...filters, cited: event.target.checked ? "1" : "" })}
               aria-controls="catalog-results"
               className="h-4 w-4 shrink-0 accent-nitrogen"
             />
-            <span>{process.env.NODE_ENV !== "production" || process.env.NEXT_PUBLIC_SHOW_PLACEHOLDERS === "true" ? "Only entries with a named citation, including placeholders" : "Only entries with verified citations"}</span>
+            <span>Only entries with verified citations</span>
           </label>
         </div>
         <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
@@ -118,8 +112,8 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
           <p role="status" className="text-muted">
             {waiting ? (error ? "Search could not load." : "Loading catalog search…") : count === 0 ? "No matching compounds" : `${count} ${count === 1 ? "compound" : "compounds"}`}
           </p>
-          {(active || hideStubs) && (
-            <button type="button" onClick={() => update(emptyFilters, false)} className="min-h-11 font-semibold text-nitrogen underline">Clear filters</button>
+          {active && (
+            <button type="button" onClick={() => update(emptyFilters)} className="min-h-11 font-semibold text-nitrogen underline">Clear filters</button>
           )}
         </div>
         {waiting && error && <button type="button" onClick={retry} className="min-h-11 self-start text-sm text-nitrogen underline">Retry</button>}
@@ -154,7 +148,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
         {waiting ? null : visible.length === 0 ? (
           <div className="rounded-xl border border-dashed border-rule px-4 py-5">
             <p className="font-sans text-base text-ink">No compounds match.</p>
-            <button type="button" onClick={() => update(emptyFilters, false)} className="mt-3 min-h-11 font-sans text-sm font-semibold text-nitrogen underline">
+            <button type="button" onClick={() => update(emptyFilters)} className="mt-3 min-h-11 font-sans text-sm font-semibold text-nitrogen underline">
               Reset filters
             </button>
           </div>
