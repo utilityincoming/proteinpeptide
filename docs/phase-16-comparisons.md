@@ -46,3 +46,11 @@ Starting from merge 57869a6, six growth factor and six hematopoietic comparisons
 The growth factor answers distinguish precursor coordinates from chain length and identify the receptors, tissues and cell populations named in each record. The hematopoietic answers distinguish protein modifications, blood cell lineages and developmental stages. These comparisons use existing source claims and make no clinical efficacy rankings.
 
 The audit counts 120 dedicated answers and 672 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 53 growth factor and 20 hematopoietic pages.
+
+## Batch 5, December 14, 2026
+
+Starting from merge 8d80343, six insulin analog comparisons and six other metabolic comparisons gained dedicated answers. All twelve appeared in the previous audit's list of pages with entirely reused evidence paragraphs.
+
+The insulin answers distinguish chain substitutions, study populations and event counts. The other metabolic answers explain how to interpret different percentage measures, trial comparators and the limits of animal evidence for human outcomes.
+
+The audit counts 132 dedicated answers and 660 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 230 of the 276 metabolic pages.

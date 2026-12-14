@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "insulin-aspart-vs-insulin-glargine": {
+    edited: "2026-12-14",
+    question: "Do the two analogs change the same part of human insulin?",
+    answer: "Insulin aspart has aspartic acid at position 28 of the B chain. Insulin glargine has glycine in place of asparagine at position 21 of the A chain and two extra arginines at the end of the B chain. The glargine changes therefore involve both chains.",
+    citations: ["aspart-b28", "glargine-chain"],
+  },
+  "insulin-glargine-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "Which analog extends the B chain?",
+    answer: "Glargine adds two arginines at the end of the B chain and changes residue A21. Lispro reverses the order of the existing residues at B28 and B29. Swapping those two positions leaves the length of the B chain unchanged.",
+    citations: ["glargine-chain", "insulin-lispro-identity"],
+  },
+  "insulin-degludec-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Can glargine serve as a common reference for these two trials?",
+    answer: "Both trials included glargine. DEVOTE compared degludec with glargine on first major cardiovascular events. The 52-week detemir trial reported changes in HbA1c. A shared comparator cannot turn those different outcomes into a direct estimate for degludec versus detemir.",
+    citations: ["pmid-28605603", "pmid-18204830"],
+  },
+  "insulin-aspart-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Did both HbA1c studies involve people with the same type of diabetes?",
+    answer: "The aspart study followed people with type 1 diabetes using pumps as they crossed over between three insulin analogs. The detemir study followed people with type 2 diabetes for 52 weeks and compared detemir with glargine. The shared HbA1c measure leaves differences in both population and study design.",
+    citations: ["pmid-21457066", "pmid-18204830"],
+  },
+  "insulin-glulisine-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "Which study directly included both glulisine and lispro?",
+    answer: "The pump study included glulisine, lispro and aspart periods. Investigators found no difference in endpoint HbA1c, which does not prove equivalence. The separate six-month trial counted hypoglycemic episodes with lispro and regular human insulin. Its episode rates cannot tell us how glulisine compared with lispro.",
+    citations: ["pmid-21457066", "pmid-9000704"],
+  },
+  "insulin-degludec-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "How do the studies count repeated events in one participant?",
+    answer: "DEVOTE reported the percentage of participants who experienced a first major cardiovascular event. The lispro trial reported the average number of hypoglycemic episodes per 30 days, including episodes with and without symptoms. One participant could contribute several episodes to that average but only one first event to the DEVOTE measure.",
+    citations: ["pmid-28605603", "pmid-9000704"],
+  },
+  "dulaglutide-vs-mazdutide": {
+    edited: "2026-12-14",
+    question: "Did investigators compare cognition in people taking these two drugs?",
+    answer: "The direct comparison of cognitive performance involved male diabetic mice. The mazdutide group performed better on the behavioral tests in that study. REWIND studied dulaglutide against placebo in adults and tracked cardiovascular events. Neither finding establishes a cognitive advantage in humans.",
+    citations: ["pmid-31189511", "pmid-40479843"],
+  },
+  "cagrilintide-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "Which study excluded diabetes and which required it?",
+    answer: "The phase 2 cagrilintide study enrolled adults without diabetes and estimated weight reductions assuming treatment adherence. SURPASS-2 enrolled adults with type 2 diabetes and compared changes in HbA1c with tirzepatide and semaglutide at 40 weeks. These findings cannot rank the two drugs for weight loss.",
+    citations: ["pmid-34798060", "pmid-34170647"],
+  },
+  "exenatide-vs-semaglutide": {
+    edited: "2026-12-14",
+    question: "What do the percentages in EXSCEL and STEP 1 represent?",
+    answer: "In EXSCEL, 11.4% of participants assigned to extended-release exenatide experienced the cardiovascular outcome. In STEP 1, the semaglutide group had a mean weight change of −14.9% at 68 weeks. The first percentage counts people with an event. The second describes the average change in body weight.",
+    citations: ["pmid-28910237", "semaglutide-step1"],
+  },
+  "lixisenatide-vs-semaglutide": {
+    edited: "2026-12-14",
+    question: "Would someone enrolled in ELIXA have met the diabetes criterion in STEP 1?",
+    answer: "ELIXA enrolled people with type 2 diabetes after a recent acute coronary event. STEP 1 enrolled adults with overweight or obesity without diabetes. The diabetes requirement in ELIXA would have ruled out those participants under the STEP 1 criterion.",
+    citations: ["pmid-26630143", "semaglutide-step1"],
+  },
+  "exenatide-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "Which comparator did each trial use to evaluate superiority?",
+    answer: "EXSCEL compared extended-release exenatide with placebo on a cardiovascular outcome and did not establish superiority. SURPASS-2 found larger mean declines in HbA1c with each tirzepatide arm than with semaglutide at 40 weeks. Exenatide was absent from that comparison.",
+    citations: ["pmid-28910237", "pmid-34170647"],
+  },
+  "lixisenatide-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "Does a larger HbA1c decline establish a cardiovascular advantage?",
+    answer: "SURPASS-2 reported a larger mean HbA1c decline with tirzepatide than with semaglutide at 40 weeks. ELIXA assessed cardiovascular events after a recent acute coronary event and found lixisenatide met its noninferiority criterion against placebo. Neither result establishes which drug carries lower cardiovascular risk.",
+    citations: ["pmid-26630143", "pmid-34170647"],
+  },
   "bdnf-vs-nt-3": {
     edited: "2026-12-14",
     question: "Why do two 119-residue chains have different starting positions?",
