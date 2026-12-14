@@ -30,3 +30,11 @@ Starting from merge 45fa77c, six metabolic and six growth hormone family compari
 The metabolic answers distinguish study populations, active comparators, weight change, HbA1c and cardiovascular events. The liraglutide and semaglutide comparison separates the albumin binding experiment from the clinical outcome in LEADER. The growth hormone family answers cover differences such as height velocity versus serum IGF-I and progression-free survival versus time to tumor progression.
 
 The audit now counts 96 dedicated answers and 696 pages with entirely reused evidence paragraphs. All 797 evidence blocks and descriptions remain distinct. Separate excerpts remain on 242 metabolic and 135 growth hormone family pages. These counts describe editorial coverage. No search ranking data entered the selection.
+
+## Batch 3, December 14, 2026
+
+Starting from merge c460ac9, six endocrine and six reproductive comparisons gained dedicated answers. All twelve appeared in the previous audit's list of pages with entirely reused evidence paragraphs.
+
+The endocrine comparisons distinguish hormone measurements from fracture outcomes and explain how precursor positions relate to mature hormone numbering. The reproductive comparisons distinguish symptom scores, premature hormone surges, menarche, menstrual resumption and ovarian failure.
+
+The audit counts 108 dedicated answers and 684 pages with entirely reused evidence paragraphs. All 797 evidence blocks and descriptions remain distinct. Separate excerpts remain on 94 endocrine and 66 reproductive pages.
