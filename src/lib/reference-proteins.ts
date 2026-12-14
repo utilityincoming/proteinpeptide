@@ -7,7 +7,7 @@ export const referenceProteins: Compound[] = [
     slug: "adiponectin", name: "Adiponectin", aliases: ["ADIPOQ", "GBP28"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "Adiponectin binds ADIPOR1 or ADIPOR2 and helps regulate fat metabolism and insulin sensitivity.",
-    lastReviewed: reviewed,
+    lastReviewed: "2026-12-14",
     claims: [
       {
         id: "adiponectin-uniprot", tier: "reference",
@@ -30,7 +30,7 @@ export const referenceProteins: Compound[] = [
     slug: "leptin", name: "Leptin", aliases: ["LEP", "ob protein"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "Leptin binds the leptin receptor LEPR and helps regulate energy balance and body weight.",
-    lastReviewed: reviewed,
+    lastReviewed: "2026-12-14",
     claims: [
       {
         id: "leptin-uniprot", tier: "reference",
@@ -352,7 +352,7 @@ export const referenceProteins: Compound[] = [
     slug: "resistin", name: "Resistin", aliases: ["RETN", "FIZZ3"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "UniProt suggests that resistin may reduce the ability of insulin to stimulate glucose uptake in fat cells.",
-    lastReviewed: reviewed,
+    lastReviewed: "2026-12-14",
     claims: [
       {
         id: "resistin-uniprot", tier: "reference",

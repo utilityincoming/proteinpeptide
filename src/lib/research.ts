@@ -137,7 +137,22 @@ const exenatideLispro = directTrial(25011946, "Diamant et al., Diabetes Care", "
   "In a randomized trial of 627 people with type 2 diabetes, mean HbA1c fell by 1.13 percentage points with added exenatide and 1.10 with added lispro after 30 weeks. Exenatide met the noninferiority criterion.",
   "Both groups continued glargine and metformin after a 12-week insulin optimization period.");
 
+const aspartAdiponectin = directTrial(23512415, "Herrmann et al., Exp Clin Endocrinol Diabetes", "2013-03-19",
+  "In a 24-month randomized study of 29 people with type 2 diabetes, serum adiponectin declined over time. Researchers found no difference in that decline between the insulin aspart and regular human insulin groups.",
+  "Adiponectin was a measured marker. Participants in both groups could also receive detemir.");
+
+const basalInsulinRatio = directTrial(27150701, "Makino et al., Diabetic Medicine", "2016-05-30",
+  "In a crossover study of 32 people with type 2 diabetes, the leptin-to-adiponectin ratio rose significantly during glargine treatment. Researchers found no significant rise during detemir treatment.",
+  "Participants switched treatments without a washout period. A ratio alone cannot identify how each protein concentration changed.");
+
+const detemirMarkers = directTrial(21593292, "Zachariah et al., Diabetes Care", "2011-05-18",
+  "In a crossover trial of 23 people with type 1 diabetes, leptin was lower and resistin higher after 16 weeks with detemir than after 16 weeks with NPH insulin. Energy intake was also lower with detemir.",
+  "Participants used insulin aspart in both periods. The biomarker differences cannot establish what caused the change in energy intake.");
+
 const studies: Record<string, Claim[]> = {
+  adiponectin: [aspartAdiponectin, basalInsulinRatio],
+  leptin: [basalInsulinRatio, detemirMarkers],
+  resistin: [detemirMarkers],
   liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn],
   dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial, award4, award6],
   "hgh": [
@@ -153,6 +168,7 @@ const studies: Record<string, Claim[]> = {
     detemirTrial,
     detemirAddOn,
     exenatideDetemir,
+    basalInsulinRatio, detemirMarkers, aspartAdiponectin,
   ],
   "lanreotide": [
     paper("clinical", 25014687, "Caplin et al., N Engl J Med", "2014-07",
@@ -518,6 +534,7 @@ const studies: Record<string, Claim[]> = {
     pumpTrial,
     sustain11,
     beginAddOn,
+    aspartAdiponectin, detemirMarkers,
     {
       id: "aspart-b28", tier: "reference", date: catalogReview, checkedOn: catalogReview,
       source: "PubChem CID 16132418. Registry lookup.", url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
@@ -532,6 +549,7 @@ const studies: Record<string, Claim[]> = {
     exenatideGlargine,
     getGoalDuo2,
     exenatideLispro,
+    basalInsulinRatio,
     {
       id: "glargine-chain", tier: "reference", date: "2023-07-22", checkedOn: catalogReview,
       source: "DailyMed, Lantus SoloStar, description. SPL version 6.",

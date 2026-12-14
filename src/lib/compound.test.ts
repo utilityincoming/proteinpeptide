@@ -597,7 +597,9 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     const record = getCompound(slug)!;
     assert.equal(record.market, "reference");
     assert.equal(new Set(record.aliases).size, record.aliases.length);
-    assert.deepEqual(tiersPresent(record), ["reference", "preclinical"]);
+    const measuredInTrial = ["adiponectin", "leptin", "resistin"].includes(slug);
+    assert.deepEqual(tiersPresent(record), measuredInTrial
+      ? ["reference", "clinical", "preclinical"] : ["reference", "preclinical"], slug);
     const data = molecularData(record);
     assert.equal(data.count, length, slug);
     if (length) {
@@ -906,6 +908,10 @@ test("phase 2 active comparators share the trial and retain the correct endpoint
 
 test("comparisons preserve shared trial citations and study limits", () => {
   for (const [pair, pmid, context] of [
+    ["adiponectin-vs-insulin-aspart", "23512415", /measured marker/],
+    ["adiponectin-vs-insulin-glargine", "27150701", /ratio alone/],
+    ["insulin-detemir-vs-leptin", "21593292", /aspart in both periods/],
+    ["insulin-detemir-vs-resistin", "21593292", /biomarker differences/],
     ["exenatide-vs-lixisenatide", "23698396", /noninferiority margin/],
     ["exenatide-vs-insulin-detemir", "23275363", /both targets/],
     ["exenatide-vs-insulin-glargine", "16230722", /metformin and a sulfonylurea/],
