@@ -234,3 +234,9 @@ Three abstract checks informed four FGF21 comparisons, including revisions to th
 Starting from merge 6c27cdc, twenty-three comparisons gained dedicated answers. All 33 indexable pairs involving sermorelin or tesamorelin now have dedicated answers. The audit counts 586 dedicated answers and 209 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 100 of 153 growth hormone family pages.
 
 The [sermorelin study](https://pubmed.ncbi.nlm.nih.gov/8772599/#abstract) treated 110 children and included 86 in the efficacy analysis. The [pooled tesamorelin trials](https://pubmed.ncbi.nlm.nih.gov/20554713/#abstract) measured visceral fat area and IGF-1 in adults with HIV. The IGF-1 and tesamorelin records share that citation because the trials measured IGF-1 as a marker.
+
+## Batch 29, December 14, 2026
+
+Starting from merge f2dd44a, twenty-two comparisons gained dedicated answers. All 33 indexable pairs involving GHRP-2 or GHRP-6 now have dedicated answers. The audit counts 608 dedicated answers and 187 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 78 of 153 growth hormone family pages.
+
+The [GHRP-2 meal study](https://pubmed.ncbi.nlm.nih.gov/15699539/#abstract) measured intake at one meal in seven healthy men. The [GHRP-6 study](https://pubmed.ncbi.nlm.nih.gov/9509075/#abstract) measured peak growth hormone in people with macroprolactinomas. The comparisons distinguish those outcomes from long-term weight change and tumor progression.
