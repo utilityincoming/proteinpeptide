@@ -434,9 +434,23 @@ class ProductionSEO(unittest.TestCase):
     def test_comparison_evidence_depth(self):
         for pair, anchors, phrase in [
             ("mazdutide-vs-retatrutide", ["pmid-38092790", "pmid-37366315"], "week 24 endpoint"),
-            ("dulaglutide-vs-liraglutide", ["pmid-31189511", "pmid-27295427"], "REWIND and LEADER"),
-            ("insulin-aspart-vs-liraglutide", ["pmid-21457066", "aspart-b28"], "B28-Asp"),
-            ("insulin-glulisine-vs-liraglutide", ["pmid-21457066", "insulin-glulisine-pubchem"], "168324398"),
+            ("dulaglutide-vs-liraglutide", ["pmid-25018121", "pmid-25018121"], "AWARD-6"),
+            ("insulin-aspart-vs-liraglutide", ["pmid-24443830", "pmid-24443830"], "177 participants"),
+            ("insulin-glulisine-vs-liraglutide", ["pmid-21457066", "pmid-24443830"], "crossover design"),
+        ]:
+            with self.subTest(pair=pair):
+                page = Page("/compare/" + pair)
+                links = [a.get("href", "") for tag, a in page.tags if tag == "a"]
+                for slug, anchor in zip(pair.split("-vs-"), anchors, strict=True):
+                    self.assertIn(f"/compounds/{slug}#claim-{anchor}", links)
+                self.assertIn(phrase, page.html)
+                article, = [n for n in page.graph if n["@type"] == "Article"]
+                self.assertGreaterEqual(article["dateModified"], "2026-12-14")
+
+    def test_comparison_identity_fallback(self):
+        for pair, anchors, phrase in [
+            ("insulin-aspart-vs-leptin", ["pmid-21457066", "aspart-b28"], "B28-Asp"),
+            ("insulin-glulisine-vs-leptin", ["pmid-21457066", "insulin-glulisine-pubchem"], "168324398"),
         ]:
             with self.subTest(pair=pair):
                 page = Page("/compare/" + pair)

@@ -6,6 +6,162 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "adiponectin-vs-dulaglutide": {
+    edited: "2026-12-14",
+    question: "Can the HbA1c change in AWARD-6 tell us how much insulin sensitivity improved?",
+    answer: "Adiponectin helps regulate insulin sensitivity through ADIPOR1 and ADIPOR2. AWARD-6 measured HbA1c over 26 weeks in people taking metformin. The 1.42 percentage point decline with dulaglutide describes glucose control and leaves the contribution of adiponectin signaling unknown.",
+    citations: ["adiponectin-uniprot", "pmid-25018121"],
+  },
+  "adiponectin-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Does a 9% weight reduction imply a 9% change in adiponectin?",
+    answer: "The 9.0% figure describes average weight loss with liraglutide in the analysis assuming adherence. Adiponectin participates in fat metabolism, but estimating a change in circulating adiponectin would require measurements of the protein before and after treatment.",
+    citations: ["adiponectin-uniprot", "pmid-34798060"],
+  },
+  "apoa1-vs-dulaglutide": {
+    edited: "2026-12-14",
+    question: "Did REWIND measure the movement of cholesterol back to the liver?",
+    answer: "REWIND counted cardiovascular death, nonfatal heart attack and nonfatal stroke. Apolipoprotein A-I helps release cholesterol from tissues for transport to the liver. The event rates in REWIND cannot establish how much cholesterol moved or whether that process explained the difference between groups.",
+    citations: ["apoa1-uniprot", "pmid-31189511"],
+  },
+  "apoa1-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Which source could tell us how often cardiovascular events occurred?",
+    answer: "The apolipoprotein A-I study located two introns in the human gene for a major HDL protein. LEADER followed 9,340 people with type 2 diabetes at high cardiovascular risk. Its 13.0% figure counts liraglutide recipients who experienced a qualifying event during follow-up.",
+    citations: ["pmid-6406984", "pmid-27295427"],
+  },
+  "apoe-vs-dulaglutide": {
+    edited: "2026-12-14",
+    question: "Why do the records describe more than one protein segment?",
+    answer: "The apolipoprotein E researchers distinguished a signal peptide from the mature protein region. In dulaglutide, each of two identical chains contains a GLP-1 analog linked to a modified IgG4 Fc portion. Both portions belong to the fusion protein described on the label.",
+    citations: ["pmid-6327682", "dulaglutide-identity"],
+  },
+  "apoe-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Can the LEADER hazard ratio quantify a change in lipid transport?",
+    answer: "The hazard ratio of 0.87 compares the cardiovascular outcome with liraglutide versus placebo alongside standard care. Apolipoprotein E helps transport lipid particles between organs. The hazard ratio describes the occurrence of events over time and gives no rate for that transport process.",
+    citations: ["apoe-uniprot", "pmid-27295427"],
+  },
+  "dulaglutide-vs-fgf21": {
+    edited: "2026-12-14",
+    question: "Would a change in HbA1c identify the glucose transporter involved?",
+    answer: "FGF21 promotes glucose uptake in fat cells through increased expression of GLUT1. AWARD-6 compared changes in HbA1c with dulaglutide and liraglutide. Those changes alone cannot identify which transporters contributed or how much glucose entered fat cells.",
+    citations: ["pmid-25018121", "fgf21-uniprot"],
+  },
+  "dulaglutide-vs-glucagon": {
+    edited: "2026-12-14",
+    question: "How do 26 weeks and 30 minutes fit the questions each trial asked?",
+    answer: "AWARD-4 compared HbA1c changes over 26 weeks in people with type 2 diabetes receiving mealtime lispro. The glucagon study assessed recovery within 30 minutes after induced hypoglycemia in adults with type 1 diabetes. The first interval tracks longer-term control and the second tracks a single episode.",
+    citations: ["pmid-26009229", "pmid-26681725"],
+  },
+  "dulaglutide-vs-insulin": {
+    edited: "2026-12-14",
+    question: "Does having two chains mean the chains match in both molecules?",
+    answer: "Dulaglutide has two identical chains, each combining a GLP-1 analog with a modified IgG4 Fc portion. Human insulin has two different chains joined by disulfide bonds. Its A chain contains 21 residues and its B chain contains 30.",
+    citations: ["dulaglutide-identity", "insulin-uniprot"],
+  },
+  "dulaglutide-vs-insulin-aspart": {
+    edited: "2026-12-14",
+    question: "What role did insulin glargine play in the two studies?",
+    answer: "AWARD-4 compared dulaglutide with glargine while all groups received lispro. In SUSTAIN 11, everyone continued glargine and metformin while researchers compared added aspart with semaglutide. Glargine changed from a randomized alternative in one trial to shared treatment in the other.",
+    citations: ["pmid-26009229", "pmid-35546450"],
+  },
+  "dulaglutide-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Why does a shared glargine group name fall short of a direct comparison?",
+    answer: "AWARD-4 assessed dulaglutide versus glargine at 26 weeks with lispro in every group. The detemir trial compared detemir and glargine over 52 weeks. The glargine results come from separate participants at different time points, so subtracting them would give no direct dulaglutide versus detemir estimate.",
+    citations: ["pmid-26009229", "pmid-18204830"],
+  },
+  "dulaglutide-vs-insulin-glargine": {
+    edited: "2026-12-14",
+    question: "How much did HbA1c fall in each AWARD-4 group?",
+    answer: "At week 26, adjusted mean HbA1c fell by 1.64 and 1.59 percentage points in the two dulaglutide groups and by 1.41 points with glargine. All three groups also received mealtime lispro. The figures describe the combined regimens.",
+    citations: ["pmid-26009229", "pmid-26009229"],
+  },
+  "dulaglutide-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Can the glulisine pump study tell us what would happen if AWARD-4 used a different mealtime insulin?",
+    answer: "AWARD-4 used lispro in all groups with type 2 diabetes. The pump study found no difference in endpoint HbA1c across glulisine, lispro and aspart periods in type 1 diabetes. That finding leaves the effect of substituting glulisine in AWARD-4 unresolved.",
+    citations: ["pmid-26009229", "pmid-21457066"],
+  },
+  "dulaglutide-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "Did participants in AWARD-4 receive dulaglutide instead of lispro?",
+    answer: "All 884 randomized participants entered groups that included mealtime lispro. Researchers varied the treatment alongside it, comparing two dulaglutide groups with a glargine group. The HbA1c differences therefore cannot isolate the effect of lispro.",
+    citations: ["pmid-26009229", "pmid-26009229"],
+  },
+  "dulaglutide-vs-leptin": {
+    edited: "2026-12-14",
+    question: "What can the mouse obesity finding explain about the REWIND population?",
+    answer: "The leptin researchers described profound obesity in mice carrying mutations in the ob gene. REWIND enrolled adults aged 50 or older with type 2 diabetes and cardiovascular disease or risk factors. The trial’s event rates give no separate estimate for people carrying a particular leptin mutation.",
+    citations: ["pmid-31189511", "pmid-7984236"],
+  },
+  "dulaglutide-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Do the two studies measure the same response to glucose?",
+    answer: "The resistin investigators observed impaired glucose tolerance in mice exposed to recombinant resistin. AWARD-4 assessed changes in HbA1c in people receiving dulaglutide or glargine alongside lispro. The human trial averages cannot tell us how those participants would respond to a glucose challenge after resistin exposure.",
+    citations: ["pmid-26009229", "pmid-11201732"],
+  },
+  "fgf21-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Which result identifies a tissue and which describes a treatment response?",
+    answer: "Among the adult mouse tissues examined, liver had the highest FGF21 messenger RNA expression. LEAD-5 reported a mean HbA1c decline of 1.33 percentage points with liraglutide alongside metformin and glimepiride. The tissue survey cannot locate the source of the clinical response.",
+    citations: ["pmid-10858549", "pmid-19688338"],
+  },
+  "glucagon-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Why are the denominators different for glucagon recovery and LEADER events?",
+    answer: "The glucagon study counted visits that met a recovery criterion after induced hypoglycemia. LEADER counted people who experienced a cardiovascular event during a median follow-up of 3.8 years. A percentage of visits cannot be read as the proportion of patients who experienced an event over several years.",
+    citations: ["pmid-26681725", "pmid-27295427"],
+  },
+  "insulin-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Which label specifies established cardiovascular disease?",
+    answer: "The Victoza label includes cardiovascular risk reduction in adults with type 2 diabetes and established cardiovascular disease. The Humulin R indication cited here concerns glucose control in adults and children with diabetes. The cardiovascular indication has a narrower population and a different outcome.",
+    citations: ["insulin-humulin", "liraglutide-victoza"],
+  },
+  "insulin-aspart-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "What did researchers add to degludec and metformin in the randomized comparison?",
+    answer: "After 104 weeks of degludec and metformin, 177 participants with HbA1c of at least 7% entered the comparison. Over the next 26 weeks, HbA1c fell by 0.74 percentage points with added liraglutide and 0.39 with added aspart. Both groups continued the original treatments.",
+    citations: ["pmid-24443830", "pmid-24443830"],
+  },
+  "insulin-detemir-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Did the detemir group stop liraglutide after the first 12 weeks?",
+    answer: "Both randomized groups continued liraglutide and metformin. Among participants whose HbA1c remained at least 7%, researchers compared adding detemir with continuing the existing combination. Over 52 weeks, HbA1c fell by 0.50 percentage points with detemir and rose by 0.01 points without it.",
+    citations: ["pmid-23746555", "pmid-23746555"],
+  },
+  "insulin-glargine-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "How large was the difference between the active groups in LEAD-5?",
+    answer: "Over 26 weeks, mean HbA1c fell by 1.33 percentage points with liraglutide and 1.09 points with glargine. The decline was 0.24 percentage points larger with liraglutide. Participants in both groups also received metformin and glimepiride.",
+    citations: ["pmid-19688338", "pmid-19688338"],
+  },
+  "insulin-glulisine-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Can the aspart result stand in for a glulisine comparison with liraglutide?",
+    answer: "The liraglutide trial compared add-on treatments in people already taking degludec and metformin. The study that included both glulisine and aspart used a crossover design in people with type 1 diabetes using pumps. It supplies no glulisine result for the add-on trial.",
+    citations: ["pmid-21457066", "pmid-24443830"],
+  },
+  "insulin-lispro-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Which insulin supplied the comparison for each study?",
+    answer: "The lispro crossover trial used regular human insulin as its comparator and counted episodes of hypoglycemia per 30 days. The liraglutide trial used aspart as its randomized alternative and measured HbA1c over 26 weeks. Neither study compared lispro with liraglutide.",
+    citations: ["pmid-9000704", "pmid-24443830"],
+  },
+  "leptin-vs-liraglutide": {
+    edited: "2026-12-14",
+    question: "Does the liraglutide weight result measure responsiveness to leptin?",
+    answer: "Leptin binds LEPR and helps regulate energy balance. The 26-week trial estimated mean weight loss of 9.0% with liraglutide under an adherence assumption. Measuring responsiveness to leptin would require evidence of how a leptin signal affected participants beyond the observed change in weight.",
+    citations: ["leptin-uniprot", "pmid-34798060"],
+  },
+  "liraglutide-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Can the detemir add-on study isolate a role for resistin?",
+    answer: "UniProt describes a possible effect of resistin on insulin-stimulated glucose uptake in fat cells. The randomized study varied whether participants added detemir while they continued liraglutide and metformin. The HbA1c difference estimates the effect of adding detemir and leaves the contribution of resistin unknown.",
+    citations: ["pmid-23746555", "resistin-uniprot"],
+  },
   "adiponectin-vs-mazdutide": {
     edited: "2026-12-14",
     question: "What does 3q27 tell us about the mazdutide weight results?",
@@ -1592,9 +1748,9 @@ export const featuredPairs: Record<string, {
   },
   "insulin-degludec-vs-liraglutide": {
     edited: "2026-12-14",
-    question: "Which cardiovascular confidence interval includes 1?",
-    answer: "The 95% confidence interval for the hazard ratio in DEVOTE ran from 0.78 to 1.06, including 1. In LEADER it ran from 0.78 to 0.97. The matching lower bounds can obscure a key difference. DEVOTE compared two insulins, while LEADER compared liraglutide with placebo alongside standard care.",
-    citations: ["pmid-28605603", "pmid-27295427"],
+    question: "Why did the degludec study have a separate group below 7% HbA1c?",
+    answer: "Participants already below 7% continued degludec and metformin under observation. Those at or above 7% entered the randomized comparison of added liraglutide versus added aspart. Comparing liraglutide recipients with the observational group would mix differences in starting HbA1c with differences in treatment.",
+    citations: ["pmid-24443830", "pmid-24443830"],
   },
   "insulin-degludec-vs-lixisenatide": {
     edited: "2026-12-14",
@@ -2300,9 +2456,9 @@ export const featuredPairs: Record<string, {
   },
   "dulaglutide-vs-liraglutide": {
     edited: "2026-12-14",
-    question: "Did REWIND and LEADER count the same cardiovascular events?",
-    answer: "Both trials combined cardiovascular death, nonfatal heart attack and nonfatal stroke. REWIND followed participants for a median of 5.4 years and LEADER for 3.8 years. Each trial compared its own treatment group with placebo, so the event percentages cannot rank the two medicines.",
-    citations: ["pmid-31189511", "pmid-27295427"],
+    question: "What did AWARD-6 establish about the difference in HbA1c reduction?",
+    answer: "At 26 weeks, estimated mean HbA1c fell by 1.42 percentage points with dulaglutide and 1.36 with liraglutide in participants taking metformin. Dulaglutide met the trial’s noninferiority criterion. The confidence interval for the difference included zero, so the small numerical advantage does not establish superiority.",
+    citations: ["pmid-25018121", "pmid-25018121"],
   },
   "dulaglutide-vs-exenatide": {
     edited: "2026-12-14",

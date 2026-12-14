@@ -903,3 +903,23 @@ test("phase 2 active comparators share the trial and retain the correct endpoint
     }
   }
 });
+
+test("liraglutide and dulaglutide comparisons preserve shared background treatments", () => {
+  for (const [pair, pmid, context] of [
+    ["dulaglutide-vs-insulin-glargine", "26009229", /mealtime insulin lispro/],
+    ["dulaglutide-vs-insulin-lispro", "26009229", /mealtime insulin lispro/],
+    ["dulaglutide-vs-liraglutide", "25018121", /noninferiority/],
+    ["insulin-glargine-vs-liraglutide", "19688338", /metformin and glimepiride/],
+    ["insulin-aspart-vs-liraglutide", "24443830", /continued degludec and metformin/],
+    ["insulin-degludec-vs-liraglutide", "24443830", /observational group/],
+    ["insulin-detemir-vs-liraglutide", "23746555", /continued liraglutide and metformin/],
+  ] as const) {
+    const id = "pmid-" + pmid;
+    assert.deepEqual(featuredPairs[pair].citations, [id, id]);
+    for (const slug of pair.split("-vs-")) {
+      const claim = getCompound(slug)!.claims.find(c => c.id === id)!;
+      assert.match(claim.limitation ?? "", context);
+      assert.equal(claim.locator?.url, "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/#abstract");
+    }
+  }
+});

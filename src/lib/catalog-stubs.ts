@@ -800,7 +800,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   {
     slug: "insulin-glargine",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-14",
     name: "Insulin glargine",
     aliases: ["Lantus"],
     kind: "protein",
