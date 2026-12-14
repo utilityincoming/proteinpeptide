@@ -38,4 +38,10 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/growth-hormone-sequences": "2026-12-13",
   "/topics/fragments-and-variants": "2026-12-13",
   "/topics/endocrine-trial-definitions": "2026-12-13",
+  "/topics/insulin-time-action": "2026-12-13",
+  "/topics/ghrh-vs-ghrp": "2026-12-13",
+  "/topics/peptide-half-life": "2026-12-13",
+  "/topics/fragment-vs-analog": "2026-12-13",
+  "/topics/research-use-only": "2026-12-13",
+  "/topics/reading-registry-records": "2026-12-13",
 };

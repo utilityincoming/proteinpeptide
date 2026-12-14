@@ -36,6 +36,7 @@ export default async function TopicPage(props: Props) {
         "@type": "CollectionPage", "@id": url, url,
         name: guide.title, description: guide.description,
         breadcrumb: { "@id": url + "#breadcrumb" },
+        citation: guide.sources?.map(source => source.href),
         hasPart: guide.comparisons.map(({ key }) => ({ "@id": absoluteUrl("/compare/" + key) })),
         about: records.map(({ slug }) => ({ "@id": absoluteUrl("/compounds/" + slug + "#entity") })),
       },
@@ -54,10 +55,18 @@ export default async function TopicPage(props: Props) {
         __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
       }} />
       <Link href="/compare" className="text-sm text-nitrogen underline">Compare compounds</Link>
-      <h1 className="mt-3 font-serif text-4xl">{guide.title}</h1>
+      <h1 className="mt-3 font-serif text-4xl">{guide.sources ? guide.question : guide.title}</h1>
       <p className="mt-4 leading-relaxed text-ink-soft">{guide.description}</p>
-      <h2 className="mt-8 font-serif text-2xl">{guide.question}</h2>
+      {!guide.sources && <h2 className="mt-8 font-serif text-2xl">{guide.question}</h2>}
       <p className="mt-2 leading-relaxed text-ink-soft">{guide.reading}</p>
+      {guide.sources && (
+        <section className="mt-5 border-l-2 border-rule pl-4">
+          <h2 className="font-serif text-xl">Sources for this question</h2>
+          <ul>{guide.sources.map(({ label, href }) => (
+            <li key={href}><a href={href} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline">{label}</a></li>
+          ))}</ul>
+        </section>
+      )}
       <nav aria-label="Compound records" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         {records.map(record => (
           <Link key={record.slug} href={`/compounds/${record.slug}`} className="text-nitrogen underline">

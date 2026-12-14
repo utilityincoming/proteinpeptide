@@ -57,7 +57,13 @@ class ProductionSEO(unittest.TestCase):
                             ("growth-factors", 4), ("reproductive-peptides", 3), ("immune-signaling", 2),
                             ("insulin-trial-endpoints", 2), ("incretin-sequences", 2),
                             ("metabolic-trial-design", 2), ("growth-hormone-sequences", 3),
-                            ("fragments-and-variants", 2), ("endocrine-trial-definitions", 3)):
+                            ("fragments-and-variants", 2), ("endocrine-trial-definitions", 3),
+                            ("insulin-time-action", 2),
+                            ("ghrh-vs-ghrp", 2),
+                            ("peptide-half-life", 2),
+                            ("fragment-vs-analog", 2),
+                            ("research-use-only", 2),
+                            ("reading-registry-records", 2)):
             with self.subTest(topic=slug):
                 path = "/topics/" + slug
                 self.assertIn(ORIGIN + path, urls)
