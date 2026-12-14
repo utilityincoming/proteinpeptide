@@ -96,3 +96,9 @@ The audit counts 192 dedicated answers and 603 pages with entirely reused eviden
 Starting from merge 7bb9c46, twelve metabolic comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The new answers explain how to read cardiovascular hazard ratios, percentage-point differences, HbA1c levels and relative weight changes across trials with different comparators.
 
 The audit counts 204 dedicated answers and 591 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 202 of 276 metabolic pages.
+
+## Batch 12, December 14, 2026
+
+Starting from merge d889e07, twelve endocrine comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The answers explain how the gastrointestinal and endocrine studies counted responders, measured changes in weekly support volume and distinguished hormone measurements from clinical outcomes.
+
+The audit counts 216 dedicated answers and 579 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 76 of 105 endocrine pages.
