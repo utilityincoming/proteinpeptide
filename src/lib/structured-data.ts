@@ -1,3 +1,4 @@
+import { editorial } from "./editorial";
 import {
   CLASS_META,
   PART_META,
@@ -112,6 +113,8 @@ function compoundNodes(compound: Compound) {
     publisher: { "@id": absoluteUrl("/#organization") },
     publishingPrinciples: absoluteUrl("/trust"),
     lastReviewed: compound.lastReviewed,
+    dateModified: compound.lastReviewed,
+    ...editorial,
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     ethicsPolicy: absoluteUrl("/trust"),
     mainEntity: { "@id": entityId },

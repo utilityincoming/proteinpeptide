@@ -96,6 +96,7 @@ class ProductionSEO(unittest.TestCase):
                 page = Page("/compounds/" + slug)
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
+                self.assertEqual(medical["dateModified"], medical["lastReviewed"])
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
                 self.assertEqual("tier-clinical" in ids, slug != "tb-500")
