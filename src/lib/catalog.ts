@@ -117,15 +117,18 @@ const entries: CatalogEntry[] = [
     molecularClass: "growth_hormone_family",
     part: "prescribed_peptides",
     market: "approved",
+    lastReviewed: "2026-12-13",
     overview:
-      "Octreotide acetate is a cyclic eight-residue somatostatin analog. The Clinical citation concerns the Sandostatin label.",
+      "Octreotide acetate is a cyclic eight-residue somatostatin analog. The Sandostatin injection label covers acromegaly. PROMID studied long-acting octreotide in a different population with metastatic midgut tumors.",
     claims: [
       {
         id: "octreotide-identity",
         highlight: "Octreotide acetate is a cyclic octapeptide that mimics somatostatin.",
         limitation: "The structural description cannot quantify changes in growth hormone levels in people with acromegaly.",
+        checkedOn: "2026-12-13",
+        scope: "Label description",
         tier: "reference",
-        text: "Octreotide acetate is a cyclic octapeptide whose actions mimic somatostatin. It is not a fragment of growth hormone.",
+        text: "Octreotide acetate is a cyclic octapeptide whose actions mimic somatostatin.",
         source:
           "DailyMed, Sandostatin (octreotide acetate) injection, description. Label revised July 2024.",
         date: "2024-07-01",
@@ -134,12 +137,25 @@ const entries: CatalogEntry[] = [
       {
         id: "octreotide-acromegaly",
         summary: "The Sandostatin label records reduction of growth hormone and IGF-1 in acromegaly when surgery, pituitary irradiation, and bromocriptine have failed or cannot be used. See the label for the bromocriptine qualification.",
+        checkedOn: "2026-12-13",
+        scope: "Label indications and usage",
         tier: "clinical",
         text: "Sandostatin is indicated to reduce growth hormone and IGF-1 in acromegaly when surgery, pituitary irradiation, and bromocriptine at maximally tolerated doses have failed or cannot be used.",
         source:
           "DailyMed, Sandostatin (octreotide acetate) injection, indications. Label revised July 2024. Initial U.S. approval 21 October 1988 (NDA 019667).",
         date: "2024-07-01",
         url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4e2c9856-1836-49f0-9472-4dbeeb408f39",
+      },
+      {
+        id: "pmid-19704057",
+        tier: "clinical",
+        text: "The PROMID interim analysis included 85 patients with well-differentiated metastatic midgut neuroendocrine tumors. Median time to tumor progression was 14.3 months with long-acting octreotide and 6 months with placebo (hazard ratio 0.34, 95% confidence interval 0.20 to 0.59).",
+        limitation: "Only 16 deaths had occurred at this analysis. The study could not establish an overall survival benefit.",
+        source: "Rinke et al., Journal of Clinical Oncology, PROMID. PMID 19704057.",
+        date: "2009-08-24",
+        url: "https://pubmed.ncbi.nlm.nih.gov/19704057/",
+        scope: "Study abstract",
+        checkedOn: "2026-12-13",
       },
     ],
   },
