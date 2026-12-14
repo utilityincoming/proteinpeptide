@@ -70,6 +70,28 @@ class ProductionSEO(unittest.TestCase):
         site, = [n for n in page.graph if n["@type"] == "WebSite"]
         self.assertEqual(site["potentialAction"]["target"]["urlTemplate"], ORIGIN + "/?q={search_term_string}")
 
+    def test_tool_graphs(self):
+        hub = ORIGIN + "/tools"
+        routes = ["/tools", "/explore", "/compare", "/molecular-reference",
+                  "/clinical-research", "/regulatory", "/sources"]
+        for path in routes:
+            with self.subTest(path=path):
+                page = Page(path)
+                url = ORIGIN + path
+                node, = [n for n in page.graph if n.get("@id") == url]
+                self.assertEqual(node["url"], url)
+                self.assertEqual(node["isPartOf"]["@id"], ORIGIN + "/#website" if url == hub else hub)
+                self.assertEqual(node["publisher"]["@id"], ORIGIN + "/#organization")
+                crumbs, = [n for n in page.graph if n.get("@id") == node["breadcrumb"]["@id"]]
+                trail = crumbs["itemListElement"]
+                self.assertEqual([c["item"] for c in trail], [ORIGIN + "/", hub] + ([] if url == hub else [url]))
+                self.assertEqual([c["position"] for c in trail], list(range(1, len(trail) + 1)))
+                if url == hub:
+                    listing = node["mainEntity"]
+                    self.assertEqual(listing["numberOfItems"], len(routes) - 1)
+                    self.assertEqual([i["item"] for i in listing["itemListElement"]],
+                                     [ORIGIN + route for route in routes[1:]])
+
     def test_editorial_history(self):
         sources = Page("/sources")
         links = {a.get("href") for tag, a in sources.tags if tag == "a"}
@@ -298,8 +320,15 @@ class ProductionSEO(unittest.TestCase):
                 self.assertTrue(meta["description"])
                 self.assertNotIn(meta["description"], descriptions)
                 descriptions.add(meta["description"])
+                if path.startswith(("/compare/", "/compounds/")):
+                    medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
+                    self.assertEqual(medical["description"], meta["description"])
+                    self.assertEqual(medical["image"], meta["og:image"].split("?")[0])
+                    self.assertEqual(medical["dateModified"], entry.findtext("{*}lastmod"))
                 if path.startswith("/compare/"):
                     article, = [n for n in page.graph if n["@type"] == "Article"]
+                    for key in ("publisher", "description", "image", "inLanguage"):
+                        self.assertEqual(article[key], medical[key])
                     self.assertEqual(article["dateModified"], entry.findtext("{*}lastmod"))
                     self.assertIn("<title>" + meta["og:title"] + "</title>", page.html)
                 elif not path.startswith("/compounds/"):
@@ -389,6 +418,8 @@ class ProductionSEO(unittest.TestCase):
                 if len(slugs) == 2:
                     article, = [n for n in nodes if n["@type"] == "Article"]
                     self.assertEqual(article["about"], medical["about"])
+                    for key in ("publisher", "description", "image", "inLanguage"):
+                        self.assertEqual(article[key], medical[key])
                     self.assertEqual(article["dateModified"], max("2026-12-13", medical["lastReviewed"]))
 
 

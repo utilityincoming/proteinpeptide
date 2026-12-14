@@ -1,3 +1,4 @@
+import { comparisonDescription } from "./comparison-evidence";
 import { comparisonModified, latestReview } from "./compare-pairs";
 import { editorial } from "./editorial";
 import {
@@ -109,6 +110,7 @@ function compoundNodes(compound: Compound) {
     url: pageUrl,
     name: `${compound.name} — ${SITE_NAME}`,
     description: compoundDescription(compound),
+    image: pageUrl + "/opengraph-image",
     inLanguage: "en",
     isPartOf: { "@id": absoluteUrl("/#website") },
     publisher: { "@id": absoluteUrl("/#organization") },
@@ -157,6 +159,13 @@ export function compoundJsonLd(compound: Compound, comparison?: Compound) {
   const url = absoluteUrl(`/compare/${[compound.slug, comparison.slug].sort().join("-vs-")}`);
   const name = `${compound.name} vs ${comparison.name}`;
   const lastReviewed = latestReview(compound, comparison);
+  const details = {
+    description: comparisonDescription(compound, comparison),
+    image: url + "/opengraph-image",
+    inLanguage: "en",
+    dateModified: comparisonModified(compound, comparison),
+    publisher: { "@id": absoluteUrl("/#organization") },
+  };
   const about = [first.medicalWebPage.about, second.medicalWebPage.about];
   return {
     "@context": "https://schema.org",
@@ -164,12 +173,13 @@ export function compoundJsonLd(compound: Compound, comparison?: Compound) {
       first.substance, second.substance,
       {
         "@type": "Article", "@id": `${url}#article`, headline: name,
-        mainEntityOfPage: { "@id": url }, about, dateModified: comparisonModified(compound, comparison),
+        mainEntityOfPage: { "@id": url }, about, ...details,
       },
       {
         "@type": "MedicalWebPage", "@id": url, url, name,
         publishingPrinciples: absoluteUrl("/trust"),
-        publisher: { "@id": absoluteUrl("/#organization") },
+        ...details,
+        isPartOf: { "@id": absoluteUrl("/#website") },
         ethicsPolicy: absoluteUrl("/trust"),
         mainEntity: [first.medicalWebPage.mainEntity, second.medicalWebPage.mainEntity],
         lastReviewed,
