@@ -1,3 +1,4 @@
+import { GET as comparisonData } from "../app/comparison-data/[slug]/route";
 import { clinicalClaims, findClinical } from "./clinical-research";
 import { filterRegulatory, regulatoryRecord } from "./regulatory";
 import { molecularRecord, molarMass } from "./molecular-reference";
@@ -697,4 +698,23 @@ test("clinical directory preserves cited wording and excludes placeholders and o
     }
     assert.deepEqual(clinicalClaims([{ ...record, claims: expected.map(c => ({ ...c, placeholder: true })) }]), []);
   }
+});
+
+test("comparison data serves one matching public record per slug", async () => {
+  const load = (slug: string) => comparisonData(new Request("https://proteinpeptide.com/comparison-data/" + slug),
+    { params: Promise.resolve({ slug }) });
+  for (const compound of compounds) {
+    const response = await load(compound.slug);
+    assert.equal(response.headers.get("X-Robots-Tag"), "noindex");
+    const row = await response.json();
+    assert.equal(row.slug, compound.slug);
+    assert.equal(row.name, compound.name);
+    assert.deepEqual(row.molecular, JSON.parse(JSON.stringify(molecularData(compound))));
+    assert.ok(row.claims.length <= 3);
+    for (const claim of row.claims) {
+      const original = compound.claims.find(c => c.id === claim.id)!;
+      assert.equal(claim.text, original.summary ?? original.text);
+    }
+  }
+  assert.equal((await load("unknown-record")).status, 404);
 });

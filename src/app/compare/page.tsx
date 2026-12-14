@@ -5,11 +5,9 @@ import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import { ComparisonDirectory } from "@/components/ComparisonDirectory";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import type { Metadata } from "next";
-import { Comparison, type ComparisonRecord } from "@/components/Comparison";
-import { compounds, relatedCompounds } from "@/lib/catalog";
-import { CLASS_META, MARKET_META, citedClaims, groupClaimsByTier } from "@/lib/compound";
-import { evidenceStatus } from "@/lib/evidence-copy";
-import { molecularData } from "@/lib/molecular-data";
+import { Comparison } from "@/components/Comparison";
+import { compounds } from "@/lib/catalog";
+import { CLASS_META } from "@/lib/compound";
 
 export const metadata: Metadata = pageMetadata(
   "Compare compounds",
@@ -24,19 +22,7 @@ export default function ComparePage() {
     entries: pairs.filter(({ first }) => first.molecularClass === id)
       .map(({ first, second, slugs }) => ({ first: first.name, second: second.name, slugs })),
   })).filter(({ entries }) => entries.length > 0);
-  const records = compounds.map((compound): ComparisonRecord => ({
-    slug: compound.slug,
-    name: compound.name,
-    market: MARKET_META[compound.market].label,
-    category: CLASS_META[compound.molecularClass].label,
-    status: evidenceStatus(compound),
-    molecular: molecularData(compound),
-    claims: groupClaimsByTier(citedClaims(compound)).slice(0, 3).map(({ claims }) => {
-      const { summary, text, ...claim } = claims[claims.length - 1];
-      return { ...claim, text: summary ?? text };
-    }),
-    related: relatedCompounds(compound, 3).map(({ name, slug, market }) => ({ name, slug, market: MARKET_META[market].label })),
-  }));
+  const records = compounds.map(({ slug, name }) => ({ slug, name }));
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <ToolNav current="/compare" />

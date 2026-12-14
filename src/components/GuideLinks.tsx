@@ -21,7 +21,7 @@ export function GuideLinks({ slug, category, pair }: { slug?: string; category?:
       <ul className="mt-2 space-y-2 text-sm">
         {matches.map(g => (
           <li key={g.slug}>
-            <Link href={g.path} className="text-nitrogen underline">{g.title}</Link>
+            <Link prefetch={false} href={g.path} className="text-nitrogen underline">{g.title}</Link>
             <span className="text-muted"> · {g.question}</span>
           </li>
         ))}
