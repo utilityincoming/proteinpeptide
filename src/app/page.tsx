@@ -63,7 +63,7 @@ export default function HomePage() {
               <p className="basis-full text-sm text-muted">
                 <span className="font-semibold text-ink">{compounds.length}</span>{" "}
                 compounds ·{" "}
-                <span className="font-semibold text-ink">{EVIDENCE_TIERS.length}</span> evidence tiers
+                <span className="font-semibold text-ink">{EVIDENCE_TIERS.length}</span> evidence tiers defined
               </p>
             </div>
           </div>
