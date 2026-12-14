@@ -1,7 +1,9 @@
-import type { EvidenceTier, MarketLabel, MolecularClass } from "./compound";
+import type { CatalogPart, SubstanceKind, EvidenceTier, MarketLabel, MolecularClass } from "./compound";
 
 export type SearchEntry = {
   slug: string;
+  kind: SubstanceKind;
+  part: CatalogPart;
   name: string;
   evidence: string;
   text: string;

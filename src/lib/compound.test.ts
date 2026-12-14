@@ -259,6 +259,17 @@ test("sequence comparison preserves residues and aligns insertions to the same c
   assert.deepEqual(aligned.map((row) => row.replaceAll("-", "")), sequences);
 });
 
+test("catalog search can restore every homepage row in filing order", async () => {
+  const entries: SearchEntry[] = await catalogSearch().json();
+  for (const part of catalogByPart()) {
+    for (const section of part.classes) {
+      const rows = entries.filter(e => e.part === part.meta.id && e.category === section.meta.id);
+      assert.deepEqual(rows.map(e => [e.slug, e.kind, e.market, e.tiers]),
+        section.compounds.map(c => [c.slug, c.kind, c.market, tiersPresent(c)]));
+    }
+  }
+});
+
 test("catalog search combines sequence, claims, and shareable molecular filters", async () => {
   const entries: SearchEntry[] = await catalogSearch().json();
   assert.equal(entries.length, compounds.length);

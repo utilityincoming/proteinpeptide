@@ -11,7 +11,7 @@ export function GET() {
     const { name, slug, aliases, market, molecularClass, part } = compound;
     const { chains, notation, weight, count, formula } = molecularData(compound);
     return {
-      name, slug, evidence: evidenceStatus(compound), market, category: molecularClass, weight, count, tiers: tiersPresent(compound), verified: hasVerifiedClaims(compound),
+      name, slug, kind: compound.kind, part, evidence: evidenceStatus(compound), market, category: molecularClass, weight, count, tiers: tiersPresent(compound), verified: hasVerifiedClaims(compound),
       names: [name, ...aliases].map((value) => value.toLowerCase()),
       text: [name, slug, ...aliases, CLASS_META[molecularClass].label, PART_META[part].label,
         MARKET_META[market].label, compound.overview, notation, formula,

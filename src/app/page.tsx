@@ -12,20 +12,29 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
-const catalogParts = catalogByPart().map(({ meta, classes }) => ({
-  meta,
-  classes: classes.map((section) => ({
-    meta: section.meta,
-    href: classPath(section.meta.id),
-    compounds: section.compounds.map((compound) => ({
-      slug: compound.slug,
-      name: compound.name,
-      kind: compound.kind,
-      market: compound.market,
-      tiers: tiersPresent(compound),
-    })),
-  })),
-}));
+const previewSize = 8;
+const catalogParts = catalogByPart().map(({ meta, classes }) => {
+  let remaining = previewSize;
+  return {
+    meta,
+    total: classes.reduce((sum, section) => sum + section.compounds.length, 0),
+    classes: classes.map((section) => {
+      const preview = section.compounds.slice(0, remaining);
+      remaining -= preview.length;
+      return {
+        meta: section.meta,
+        href: classPath(section.meta.id),
+        compounds: preview.map((compound) => ({
+          slug: compound.slug,
+          name: compound.name,
+          kind: compound.kind,
+          market: compound.market,
+          tiers: tiersPresent(compound),
+        })),
+      };
+    }),
+  };
+});
 
 export default function HomePage() {
   return (
