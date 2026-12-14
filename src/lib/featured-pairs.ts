@@ -5,6 +5,31 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "igfbp-1-vs-igfbp-3": {
+    question: "Can a change in cell growth identify the role of IGF binding?",
+    answer: "Several pathways can lead to the same observation. IGFBP-3 can affect proliferation independently of IGF. IGFBP-1 also participates in cell migration. To attribute an effect to binding, look for a separate measurement of the interaction with IGF.",
+    citations: ["igfbp-1-uniprot", "igfbp-3-uniprot"],
+  },
+  "fgf1-vs-fgf2": {
+    question: "Why might a paper report a different length for FGF2?",
+    answer: "UniProt describes alternative starting positions for FGF2. This catalog uses the chain from 143 through 288 in the human entry. FGF1 has its own numbering, with a chain from 16 through 155. A position in one record has no direct equivalent in the other without an alignment.",
+    citations: ["fgf1-uniprot", "fgf2-uniprot"],
+  },
+  "fgf21-vs-resistin": {
+    question: "Do these records establish opposing effects in humans?",
+    answer: "The FGF21 entry links glucose uptake in differentiated fat cells to GLUT1. The human resistin entry marks its proposed effect on insulin response as an inference by similarity. These sources leave the comparative effect in people unresolved.",
+    citations: ["fgf21-uniprot", "resistin-uniprot"],
+  },
+  "amh-vs-shbg": {
+    question: "What does each protein bind?",
+    answer: "AMH activates AMHR2, a receptor involved in signaling. SHBG binds a steroid molecule per dimer. Neither molecular description establishes a fertility cutoff or predicts an individual outcome.",
+    citations: ["amh-uniprot", "shbg-uniprot"],
+  },
+  "angiotensinogen-vs-renin": {
+    question: "Does measuring renin concentration measure its activity?",
+    answer: "A concentration tells you how much enzyme is present. An activity measurement asks how quickly a reaction proceeds. In this reaction the substrate is angiotensinogen and one product is angiotensin I. Look for a time interval and the measured product when reading an activity result.",
+    citations: ["angiotensinogen-uniprot", "renin-uniprot"],
+  },
   "adiponectin-vs-leptin": {
     question: "Why does GBP28 appear in a search for adiponectin?",
     answer: "GBP28 is an earlier name for adiponectin. ADIPOQ identifies its gene. Leptin has a separate gene, LEP, and a different receptor. The names help distinguish which signaling pathway a paper examined.",

@@ -14,6 +14,66 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    slug: "igf-binding-proteins",
+    title: "IGFBP-1 and IGFBP-3",
+    description: "IGFBP-1 and IGFBP-3 bind insulin-like growth factors. A paper measuring one of these binding proteins answers a different question from a paper measuring IGF-1 itself.",
+    question: "What do IGF binding proteins tell us about IGF activity?",
+    reading: "First identify the molecule in the assay. Older papers use IBP-1 for IGFBP-1 and BP-53 for IGFBP-3. Then check whether the authors measured binding, receptor activity or a change in cell behavior. The early IBP-1 paper documented binding in a cell study. The BP-53 paper used protein from human plasma to describe its structure.",
+    pairs: ["igfbp-1-vs-igfbp-3"],
+    sources: [
+      { label: "Brinkman et al., EMBO J · PMID 2461294", href: "https://pubmed.ncbi.nlm.nih.gov/2461294/" },
+      { label: "Wood et al., Mol Endocrinol · PMID 2464130", href: "https://pubmed.ncbi.nlm.nih.gov/2464130/" },
+    ],
+  },
+  {
+    slug: "acidic-and-basic-fgf",
+    title: "Acidic and basic fibroblast growth factors",
+    description: "Acidic FGF is FGF1. Basic FGF is FGF2. These older names appear in studies of different genes and their protein products.",
+    question: "Which proteins do acidic FGF and basic FGF refer to?",
+    reading: "The acidic FGF study located interruptions in the coding region of a gene. The basic FGF study compared the abundance of messenger RNA with the amount of protein in tissue. Those measurements cannot establish which factor has a stronger effect on cells. For that question, look for a common cell population and an outcome measured under comparable conditions.",
+    pairs: ["fgf1-vs-fgf2"],
+    sources: [
+      { label: "Mergia et al., Biochem Biophys Res Commun · PMID 2590193", href: "https://pubmed.ncbi.nlm.nih.gov/2590193/" },
+      { label: "Abraham et al., EMBO J · PMID 3780670", href: "https://pubmed.ncbi.nlm.nih.gov/3780670/" },
+    ],
+  },
+  {
+    slug: "glucose-uptake-and-tolerance",
+    title: "FGF21 and resistin",
+    description: "A cell study can measure how much glucose enters fat cells. A glucose tolerance study follows the response of a whole organism over time.",
+    question: "How does glucose uptake differ from glucose tolerance?",
+    reading: "Look at the species and tissue next to each result. The original FGF21 paper measured messenger RNA in mouse tissues. The resistin paper reported a change in glucose tolerance in mice. Even within the same species, the abundance of a transcript cannot tell us how much glucose an animal clears.",
+    pairs: ["fgf21-vs-resistin"],
+    sources: [
+      { label: "Nishimura et al., Biochim Biophys Acta · PMID 10858549", href: "https://pubmed.ncbi.nlm.nih.gov/10858549/" },
+      { label: "Steppan et al., Nature · PMID 11201732", href: "https://pubmed.ncbi.nlm.nih.gov/11201732/" },
+    ],
+  },
+  {
+    slug: "amh-and-shbg",
+    title: "Anti-Müllerian hormone and SHBG",
+    description: "Anti-Müllerian hormone signals through a receptor. Sex hormone-binding globulin carries steroid hormones in blood. Both appear in reproductive research, where their abbreviations can obscure the different roles.",
+    question: "What is the difference between AMH and SHBG?",
+    reading: "In older literature, Müllerian inhibiting substance refers to AMH. The original gene study discusses embryonic development. The SHBG study describes a protein that the liver releases into plasma. Before interpreting a laboratory value, identify the measured protein and check whether the study actually examined the outcome of interest.",
+    pairs: ["amh-vs-shbg"],
+    sources: [
+      { label: "Cate et al., Cell · PMID 3754790", href: "https://pubmed.ncbi.nlm.nih.gov/3754790/" },
+      { label: "Gershagen et al., Nucleic Acids Res · PMID 2587256", href: "https://pubmed.ncbi.nlm.nih.gov/2587256/" },
+    ],
+  },
+  {
+    slug: "renin-and-angiotensinogen",
+    title: "Renin and angiotensinogen",
+    description: "Renin is the enzyme. Angiotensinogen is the larger protein on which it acts. The released peptide comes from the beginning of the angiotensinogen chain.",
+    question: "How does renin release angiotensin I from angiotensinogen?",
+    reading: "The precursor numbering explains a common source of confusion. The mature angiotensinogen chain starts at position 25. Positions 25 through 34 therefore correspond to its first ten residues. In the early studies, one group examined material from human liver to characterize the substrate and another used kidney material to describe the enzyme.",
+    pairs: ["angiotensinogen-vs-renin"],
+    sources: [
+      { label: "Kageyama et al., Biochemistry · PMID 6089875", href: "https://pubmed.ncbi.nlm.nih.gov/6089875/" },
+      { label: "Imai et al., Proc Natl Acad Sci U S A · PMID 6324167", href: "https://pubmed.ncbi.nlm.nih.gov/6324167/" },
+    ],
+  },
+  {
     slug: "adipokines",
     title: "Leptin and adiponectin",
     description: "Leptin connects energy balance to signaling through LEPR. Adiponectin acts through ADIPOR1 and ADIPOR2 and helps regulate insulin sensitivity.",

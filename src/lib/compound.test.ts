@@ -573,6 +573,8 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
   const lengths = {
     adiponectin: 226, leptin: 146, "kit-ligand": 248, thrombopoietin: 332,
     bdnf: 119, ngf: 120, prolactin: 199, "relaxin-1": undefined,
+    "igfbp-1": 234, "igfbp-3": 264, fgf1: 140, fgf2: 146, fgf21: 181,
+    resistin: 90, amh: 109, shbg: 373, angiotensinogen: 452, renin: 340,
     fgf23: 227, "parathyroid-hormone": 84,
   };
   for (const [slug, length] of Object.entries(lengths)) {
@@ -583,7 +585,7 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     const data = molecularData(record);
     assert.equal(data.count, length, slug);
     if (length) {
-      const span = record.claims[0].text.match(/positions (\d+)–(\d+)/)!;
+      const span = record.claims[0].text.match(/positions (\d+)–(\d+)(?: of the human precursor)?, a span of/)!;
       assert.equal(Number(span[2]) - Number(span[1]) + 1, length);
       assert.equal(data.countBasis, "Calculated from chain positions");
     }
