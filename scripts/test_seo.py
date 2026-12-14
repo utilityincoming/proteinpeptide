@@ -331,6 +331,15 @@ class ProductionSEO(unittest.TestCase):
                 descriptions.add(meta["description"])
                 if path.startswith(("/compare/", "/compounds/")):
                     medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
+                    entities = [n for n in page.graph if n.get("@id", "").endswith("#entity")]
+                    self.assertEqual(len(entities), 2 if path.startswith("/compare/") else 1)
+                    for entity in entities:
+                        kind = entity["@type"]
+                        types = kind if isinstance(kind, list) else [kind]
+                        self.assertIn("MolecularEntity", types)
+                        self.assertFalse({"Drug", "Product"}.intersection(types), entity["@id"])
+                        for key in ("offers", "review", "aggregateRating"):
+                            self.assertNotIn(key, entity)
                     self.assertEqual(medical["description"], meta["description"])
                     self.assertEqual(medical["image"], meta["og:image"].split("?")[0])
                     self.assertEqual(medical["dateModified"], entry.findtext("{*}lastmod"))

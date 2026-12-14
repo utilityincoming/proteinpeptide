@@ -57,7 +57,7 @@ export function siteJsonLd() {
 }
 
 /**
- * Per-compound graph: a MolecularEntity / Drug / ChemicalSubstance node,
+ * Per-compound graph: a MolecularEntity / ChemicalSubstance node,
  * a MedicalWebPage describing the record with publishingPrinciples and
  * lastReviewed, plus the 4-step BreadcrumbList.
  */
@@ -79,16 +79,15 @@ function compoundNodes(compound: Compound) {
   const sources = verifiedCited.map(provenance);
   const citation = [...new Map(sources.map(s => [s.key, s.schema])).values()];
 
-  const entityType =
-    compound.market === "approved"
-      ? "Drug"
-      : compound.part === "proteins"
-        ? "MolecularEntity"
-        : "ChemicalSubstance";
+  // Schema.org classifies Drug as a Product. These pages describe molecules,
+  // including approved medicines, without offering products for sale.
+  const entityType = compound.part === "proteins" || compound.market === "approved"
+    ? "MolecularEntity"
+    : ["ChemicalSubstance", "MolecularEntity"];
 
   const entityId = `${pageUrl}#entity`;
   const substance = {
-    "@type": entityType === "MolecularEntity" ? entityType : [entityType, "MolecularEntity"],
+    "@type": entityType,
     "@id": entityId,
     name: compound.name,
     ...(compound.aliases.length > 0 ? { alternateName: compound.aliases } : {}),
