@@ -164,3 +164,9 @@ Three comparisons now cite the same randomized trial on both compound records. T
 | [SUSTAIN 11](https://pubmed.ncbi.nlm.nih.gov/35546450/#abstract) | Semaglutide and insulin aspart | Both groups continued glargine and metformin. |
 | [SURPASS-3](https://pubmed.ncbi.nlm.nih.gov/34370970/#abstract) | Tirzepatide and insulin degludec | The range covers three tirzepatide group means. |
 | [SURPASS-6](https://pubmed.ncbi.nlm.nih.gov/37786396/#abstract) | Tirzepatide and insulin lispro | The primary comparison pooled tirzepatide groups. Participants continued glargine. |
+
+## Batch 22, December 14, 2026
+
+Starting from merge 25d5d63, thirty-four comparisons gained dedicated answers. All 45 indexable pairs involving retatrutide or cagrilintide now have dedicated answers. The audit counts 435 dedicated answers and 360 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 128 of 276 metabolic pages.
+
+Two phase 2 abstract checks supplied direct comparisons. The [cagrilintide study](https://pubmed.ncbi.nlm.nih.gov/34798060/#abstract) reported weight change at 26 weeks against liraglutide under an adherence assumption. The revised dulaglutide comparison uses the [retatrutide diabetes study](https://pubmed.ncbi.nlm.nih.gov/37385280/#abstract) for HbA1c at 24 weeks. The separate retatrutide weight study remains available on the compound page.

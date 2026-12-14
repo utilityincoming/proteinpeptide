@@ -37,7 +37,7 @@ const surpass = paper("clinical", 34170647, "Frías et al., NEJM, SURPASS-2", "2
   "In the open-label SURPASS-2 trial in adults with type 2 diabetes, mean HbA1c declined more in each tirzepatide arm than in the semaglutide arm at 40 weeks.",
   "The comparison covers the regimens and glycemic endpoint studied in SURPASS-2. It cannot rank the compounds for other populations or outcomes.");
 
-function insulinTrial(pmid: number, source: string, date: string, text: string, limitation: string): Claim {
+function directTrial(pmid: number, source: string, date: string, text: string, limitation: string): Claim {
   const claim = paper("clinical", pmid, source, date, text, limitation);
   return {
     ...claim,
@@ -46,15 +46,15 @@ function insulinTrial(pmid: number, source: string, date: string, text: string, 
   };
 }
 
-const sustain11 = insulinTrial(35546450, "Kellerer et al., Diabetes Obesity and Metabolism, SUSTAIN 11", "2022-06-29",
+const sustain11 = directTrial(35546450, "Kellerer et al., Diabetes Obesity and Metabolism, SUSTAIN 11", "2022-06-29",
   "In SUSTAIN 11, 1,748 adults with type 2 diabetes continued optimized insulin glargine and metformin. At 52 weeks, mean HbA1c fell by 1.5 percentage points with added semaglutide and 1.2 points with added insulin aspart.",
   "Both groups continued basal insulin. The trial compared add-on treatments.");
 
-const surpass3 = insulinTrial(34370970, "Ludvik et al., Lancet, SURPASS-3", "2021-08-06",
+const surpass3 = directTrial(34370970, "Ludvik et al., Lancet, SURPASS-3", "2021-08-06",
   "In SURPASS-3, mean HbA1c fell by 1.93 to 2.37 percentage points across three tirzepatide groups and by 1.34 points with insulin degludec at week 52 in adults with type 2 diabetes.",
   "Participants took metformin with or without an SGLT2 inhibitor. The range describes the three group means.");
 
-const surpass6 = insulinTrial(37786396, "Rosenstock et al., JAMA, SURPASS-6", "2023-11-01",
+const surpass6 = directTrial(37786396, "Rosenstock et al., JAMA, SURPASS-6", "2023-11-01",
   "In SURPASS-6, adults with type 2 diabetes added tirzepatide or insulin lispro to insulin glargine. At 52 weeks, estimated mean HbA1c fell by 2.1 percentage points across the pooled tirzepatide groups and 1.1 points with lispro.",
   "The pooled estimate combines the tirzepatide groups. Both groups received basal insulin.");
 
@@ -81,7 +81,17 @@ const pumpTrial = paper("clinical", 21457066, "van Bon et al., Diabetes Technol 
   "In a crossover study of people with type 1 diabetes using pumps, investigators found no difference in endpoint HbA1c across the insulin aspart, glulisine and lispro periods.",
   "HbA1c was a separate outcome from the primary endpoint of unexplained hyperglycemia or perceived infusion set occlusion. A nonsignificant difference does not prove equivalence.");
 
+const cagrilintideTrial = directTrial(34798060, "Lau et al., The Lancet", "2021-11-16",
+  "In a phase 2 trial of 706 adults without diabetes, the analysis assuming adherence estimated mean weight reductions of 6.0–10.8% across cagrilintide groups and 3.0% with placebo at week 26. The highest cagrilintide group averaged 10.8% versus 9.0% with liraglutide.",
+  "Participants and investigators could distinguish the active treatments. These results concern cagrilintide alone and cannot establish the effect of combining it with semaglutide.");
+
+const retatrutideDiabetesTrial = directTrial(37385280, "Rosenstock et al., The Lancet", "2023-06-26",
+  "The phase 2 trial enrolled 281 adults with type 2 diabetes. Estimated mean HbA1c declines at week 24 ranged from 0.43 to 2.02 percentage points across six retatrutide groups, compared with 1.41 points for dulaglutide and 0.01 for placebo.",
+  "The efficacy analysis included 275 participants. The range describes group means and the comparison with dulaglutide varied across groups.");
+
 const studies: Record<string, Claim[]> = {
+  liraglutide: [cagrilintideTrial],
+  dulaglutide: [retatrutideDiabetesTrial],
   "hgh": [
     paper("clinical", 15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
       "In 24 adolescents with growth hormone deficiency, mean serum IGF-I Z scores fell after growth hormone cessation and remained stable in those continuing replacement.",
@@ -532,6 +542,7 @@ export const additions: CatalogEntry[] = [
     ],
   },
   {
+    lastReviewed: "2026-12-14",
     slug: "cagrilintide", name: "Cagrilintide", aliases: [],
     kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
     overview: "Cagrilintide · Amylin receptor experiments and a single-agent phase 2 trial.",
@@ -546,9 +557,7 @@ export const additions: CatalogEntry[] = [
       },
       paper("preclinical", 40609154, "Carvas et al., EBioMedicine", "2025-07-03",
         "In mice, the researchers linked cagrilintide-associated weight changes to amylin receptors 1 and 3."),
-      paper("clinical", 34798060, "Lau et al., The Lancet", "2021-11-16",
-        "In a phase 2 trial in adults without diabetes, the analysis assuming treatment adherence estimated mean weight reductions of 6.0–10.8% across cagrilintide groups and 3.0% with placebo.",
-        "These estimates concern cagrilintide alone. They cannot establish the effect of combining it with semaglutide."),
+      cagrilintideTrial,
     ],
   },
   {
@@ -592,9 +601,10 @@ export const additions: CatalogEntry[] = [
     ],
   },
   {
+    lastReviewed: "2026-12-14",
     slug: "retatrutide", name: "Retatrutide", aliases: ["LY3437943", "LY-3437943"],
     kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
-    overview: "Retatrutide · Registry structure, receptor assays and a phase 2 study.",
+    overview: "Retatrutide · Registry structure, receptor assays and phase 2 studies of weight and glucose control.",
     claims: [
       {
         id: "retatrutide-identity", tier: "reference", date: "2026-08-11", checkedOn: catalogReview,
@@ -609,6 +619,7 @@ export const additions: CatalogEntry[] = [
       paper("clinical", 37366315, "Jastreboff et al., NEJM", "2023-06-26",
         "In a phase 2 trial of 338 adults, estimated mean body weight changes at week 24 ranged from −7.2% to −17.5% across retatrutide groups, compared with −1.6% for placebo.",
         "The trial compared retatrutide with placebo. It does not establish superiority to semaglutide or tirzepatide."),
+      retatrutideDiabetesTrial,
     ],
   },
   {

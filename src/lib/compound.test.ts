@@ -886,3 +886,18 @@ test("direct insulin comparisons cite the same 52-week trial on both records", (
     }
   }
 });
+
+test("phase 2 active comparators share the trial and retain the correct endpoint", () => {
+  for (const [pair, pmid, endpoint] of [
+    ["cagrilintide-vs-liraglutide", "34798060", /weight reductions.*week 26.*9\.0% with liraglutide/],
+    ["dulaglutide-vs-retatrutide", "37385280", /HbA1c declines at week 24.*1\.41 points for dulaglutide/],
+  ] as const) {
+    const id = "pmid-" + pmid;
+    assert.deepEqual(featuredPairs[pair].citations, [id, id]);
+    for (const slug of pair.split("-vs-")) {
+      const claim = getCompound(slug)!.claims.find(c => c.id === id)!;
+      assert.match(claim.text, endpoint);
+      assert.equal(claim.locator?.url, "https://pubmed.ncbi.nlm.nih.gov/" + pmid + "/#abstract");
+    }
+  }
+});
