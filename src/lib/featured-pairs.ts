@@ -5,6 +5,31 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "lactoferrin-vs-transferrin": {
+    question: "Can the same binding capacity identify the protein?",
+    answer: "Both proteins bind ferric iron with an accompanying anion such as bicarbonate. To distinguish them, look for LTF for lactoferrin or TF for serum transferrin. The two human chains begin at position 20 in their respective precursors but end at different positions.",
+    citations: ["lactoferrin-uniprot", "transferrin-uniprot"],
+  },
+  "albumin-vs-vitamin-d-binding-protein": {
+    question: "What does the name of the carrier tell us?",
+    answer: "Vitamin D-binding protein transports vitamin D and also binds extracellular actin. Albumin contributes to the pressure that plasma proteins exert across a membrane. Neither protein concentration alone tells us how much vitamin D is bound.",
+    citations: ["albumin-uniprot", "vitamin-d-binding-protein-uniprot"],
+  },
+  "myoglobin-vs-neuroglobin": {
+    question: "Why does the name neuroglobin refer to the brain?",
+    answer: "The discovery study found predominant expression in the brain. The protein can bind several gases, including oxygen and nitric oxide. Its tissue distribution alone cannot determine which interaction matters most.",
+    citations: ["myoglobin-uniprot", "neuroglobin-uniprot"],
+  },
+  "catalase-vs-sod1": {
+    question: "Does higher SOD1 activity guarantee lower peroxide levels?",
+    answer: "SOD1 generates peroxide during superoxide conversion. Catalase consumes peroxide. A measurement of SOD1 alone leaves the rate of peroxide removal unknown.",
+    citations: ["catalase-uniprot", "sod1-uniprot"],
+  },
+  "cardiac-troponin-i-vs-cardiac-troponin-t": {
+    question: "Which gene symbols distinguish the cardiac subunits?",
+    answer: "TNNI3 identifies cardiac troponin I and TNNT2 identifies cardiac troponin T. The canonical chains have different lengths. A residue count describes the protein sequence and cannot convert a concentration reported for one subunit into a value for the other.",
+    citations: ["cardiac-troponin-i-uniprot", "cardiac-troponin-t-uniprot"],
+  },
   "apoa1-vs-apoe": {
     question: "Which forms do the residue counts describe?",
     answer: "The ApoA-I count begins at position 25, after the extra segment present in the proprotein. The truncated form ends one position earlier. The ApoE chain begins at position 19. A substitution in ApoE can change its sequence while leaving the count unchanged.",

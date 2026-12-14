@@ -73,7 +73,7 @@ export default async function ClassPage(props: Props) {
         {h.overview}
       </p>
       <GuideLinks category={h.meta.id} />
-      <FeaturedComparisons category={h.meta.id} />
+      {pairs.length > 1 && <FeaturedComparisons category={h.meta.id} />}
       <ClassTable rows={rows} />
       {pairs.length > 0 && (
         <section className="mt-10">

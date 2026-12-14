@@ -29,6 +29,11 @@ export const MOLECULAR_CLASSES = [
   "reproductive",
   "endocrine",
   "melanocortin",
+  "transferrins",
+  "albumin_family",
+  "globins",
+  "antioxidant_enzymes",
+  "cardiac_troponins",
   "named",
 ] as const;
 
@@ -169,6 +174,31 @@ export const CLASS_META: Record<MolecularClass, ClassMeta> = {
     label: "Melanocortin",
     description:
       "Melanocortin peptide records. Product records and research-use-only entries have separate listings.",
+  },
+  transferrins: {
+    id: "transferrins",
+    label: "Transferrins",
+    description: "Iron-binding proteins in blood and secretions.",
+  },
+  albumin_family: {
+    id: "albumin_family",
+    label: "Albumin family",
+    description: "Related plasma proteins with distinct transport roles.",
+  },
+  globins: {
+    id: "globins",
+    label: "Globins",
+    description: "Heme proteins that bind oxygen in tissues.",
+  },
+  antioxidant_enzymes: {
+    id: "antioxidant_enzymes",
+    label: "Antioxidant enzymes",
+    description: "Enzymes that act on superoxide and hydrogen peroxide.",
+  },
+  cardiac_troponins: {
+    id: "cardiac_troponins",
+    label: "Cardiac troponins",
+    description: "Regulatory proteins of the cardiac thin filament.",
   },
   named: {
     id: "named",

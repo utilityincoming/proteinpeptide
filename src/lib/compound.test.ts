@@ -577,6 +577,9 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     resistin: 90, amh: 109, shbg: 373, angiotensinogen: 452, renin: 340,
     apoa1: 243, apoe: 299, tbg: 395, transthyretin: 127, "gm-csf": 127,
     "il-3": 133, "nt-3": 119, "nt-4": 130, plgf: 203, "vegf-b": 186,
+    lactoferrin: 691, transferrin: 679, albumin: 585, "vitamin-d-binding-protein": 458,
+    myoglobin: 153, neuroglobin: 151, catalase: 526, sod1: 153,
+    "cardiac-troponin-i": 209, "cardiac-troponin-t": 297,
     fgf23: 227, "parathyroid-hormone": 84,
   };
   for (const [slug, length] of Object.entries(lengths)) {

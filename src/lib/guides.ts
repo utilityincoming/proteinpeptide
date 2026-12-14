@@ -14,6 +14,66 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    slug: "iron-binding-capacity",
+    title: "Lactoferrin and serum transferrin",
+    description: "Each protein can bind two ferric ions. That figure describes the capacity of one protein molecule. A sample can contain molecules with empty sites.",
+    question: "How much iron can lactoferrin and transferrin bind?",
+    reading: "Look for the denominator when a paper reports iron binding. A result per molecule describes site occupancy, while a result per volume also depends on how much protein the sample contains. The two early genetic studies below identify different genes and transcripts. Neither measures the saturation of a blood sample.",
+    pairs: ["lactoferrin-vs-transferrin"],
+    sources: [
+      { label: "Siebert and Huang, Proc Natl Acad Sci U S A · PMID 9122171", href: "https://pubmed.ncbi.nlm.nih.gov/9122171/" },
+      { label: "Schaeffer et al., Gene · PMID 3678832", href: "https://pubmed.ncbi.nlm.nih.gov/3678832/" },
+    ],
+  },
+  {
+    slug: "albumin-and-vitamin-d",
+    title: "Albumin and vitamin D-binding protein",
+    description: "The proteins belong to the same gene family. Researchers linked them by comparing sequences, while their best documented roles in blood differ.",
+    question: "How are albumin and vitamin D-binding protein related?",
+    reading: "The 1985 paper compared vitamin D-binding protein with albumin and alpha-fetoprotein. For a separate question about chain length, the albumin paper shows why the full translated sequence can be misleading. Two segments at the beginning of that sequence disappear during processing.",
+    pairs: ["albumin-vs-vitamin-d-binding-protein"],
+    sources: [
+      { label: "Dugaiczyk et al., Proc Natl Acad Sci U S A · PMID 6275391", href: "https://pubmed.ncbi.nlm.nih.gov/6275391/" },
+      { label: "Cooke and David, J Clin Invest · PMID 2416779", href: "https://pubmed.ncbi.nlm.nih.gov/2416779/" },
+    ],
+  },
+  {
+    slug: "muscle-and-brain-globins",
+    title: "Myoglobin and neuroglobin",
+    description: "Both proteins bind oxygen through heme. Myoglobin has a documented role in oxygen storage in muscle. The neuroglobin record leaves more room for uncertainty about its main role in tissue.",
+    question: "Do myoglobin and neuroglobin store oxygen in the same way?",
+    reading: "Separate three observations when reading a globin paper. Gene structure identifies the protein family. Tissue expression tells us where researchers detected it. A binding measurement tells us which molecules the protein can hold. Demonstrating oxygen storage in a particular tissue requires evidence that connects those observations to tissue function.",
+    pairs: ["myoglobin-vs-neuroglobin"],
+    sources: [
+      { label: "Weller et al., EMBO J · PMID 6571704", href: "https://pubmed.ncbi.nlm.nih.gov/6571704/" },
+      { label: "Burmester et al., Nature · PMID 11029004", href: "https://pubmed.ncbi.nlm.nih.gov/11029004/" },
+    ],
+  },
+  {
+    slug: "superoxide-and-peroxide",
+    title: "Superoxide dismutase and catalase",
+    description: "SOD1 converts superoxide into hydrogen peroxide and oxygen. Catalase can then break down hydrogen peroxide into water and oxygen.",
+    question: "How do SOD1 and catalase handle different reactive molecules?",
+    reading: "Write down the starting molecule and the product for each reaction. Peroxide appears on opposite sides of the two reactions. Before interpreting a change in peroxide concentration, check whether the experiment measured production, removal or the net result of both. The gene studies below describe the enzymes without measuring those rates together.",
+    pairs: ["catalase-vs-sod1"],
+    sources: [
+      { label: "Quan et al., Nucleic Acids Res · PMID 3755525", href: "https://pubmed.ncbi.nlm.nih.gov/3755525/" },
+      { label: "Levanon et al., EMBO J · PMID 3160582", href: "https://pubmed.ncbi.nlm.nih.gov/3160582/" },
+    ],
+  },
+  {
+    slug: "cardiac-troponin-subunits",
+    title: "Cardiac troponin I and T",
+    description: "Troponin I provides the inhibitory component of the muscle regulatory complex. Troponin T binds tropomyosin. The letters identify different proteins within the same complex.",
+    question: "What is the difference between cardiac troponin I and T?",
+    reading: "The two studies illustrate why the measured material matters. One describes the predicted sequence of cardiac troponin I. The other follows cardiac troponin T messenger RNA during development. Neither study supplies a reference interval for a blood assay. For laboratory results, check which subunit the assay detects, the units and the reporting laboratory’s reference range.",
+    pairs: ["cardiac-troponin-i-vs-cardiac-troponin-t"],
+    sources: [
+      { label: "Vallins et al., FEBS Lett · PMID 2226790", href: "https://pubmed.ncbi.nlm.nih.gov/2226790/" },
+      { label: "Mesnard et al., FEBS Lett · PMID 8344420", href: "https://pubmed.ncbi.nlm.nih.gov/8344420/" },
+    ],
+  },
+  {
     slug: "apolipoproteins",
     title: "ApoA-I and ApoE",
     description: "ApoA-I helps tissues release cholesterol for transport back to the liver. ApoE travels with lipid particles and helps move lipids between organs.",
