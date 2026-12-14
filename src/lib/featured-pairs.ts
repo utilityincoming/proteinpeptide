@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "abaloparatide-vs-calcitonin": {
+    edited: "2026-12-14",
+    question: "Was salmon calcitonin a comparator in ACTIVE?",
+    answer: "ACTIVE reported fewer new morphometric vertebral fractures over 18 months with abaloparatide and open-label teriparatide than with placebo. The nasal salmon calcitonin results come from PROOF, a separate placebo-controlled trial. The two studies give no direct estimate for abaloparatide versus calcitonin.",
+    citations: ["pmid-27533157", "pmid-10996576"],
+  },
+  "calcitonin-vs-teriparatide": {
+    edited: "2026-12-14",
+    question: "Why check the placebo groups before comparing vertebral fracture rates?",
+    answer: "In PROOF, one nasal salmon calcitonin arm recorded 51 cases among 287 participants and the placebo arm recorded 70 among 270. In the teriparatide trial, the two active groups recorded rates of 5% and 4%, compared with 14% for placebo. The control groups had different fracture rates, so the active groups alone cannot establish a treatment ranking.",
+    citations: ["pmid-10996576", "pmid-11346808"],
+  },
+  "parathyroid-hormone-vs-teriparatide": {
+    edited: "2026-12-14",
+    question: "Why do the records use both 32–115 and 1–34 for parathyroid hormone?",
+    answer: "UniProt counts from the start of the precursor and places the 84-residue hormone at positions 32–115. The teriparatide trial describes the first 34 residues of the hormone itself. The two numbering systems start at different points.",
+    citations: ["parathyroid-hormone-uniprot", "pmid-11346808"],
+  },
+  "etelcalcetide-vs-parathyroid-hormone": {
+    edited: "2026-12-14",
+    question: "What role did parathyroid hormone play in the etelcalcetide trial?",
+    answer: "Parathyroid hormone helps regulate calcium and phosphate through its actions on bone and kidney. Investigators measured its concentration in hemodialysis patients with secondary hyperparathyroidism. In trial A, mean concentrations over weeks 20–27 were 384 pg/mL with etelcalcetide and 897 pg/mL with placebo.",
+    citations: ["pmid-28097355", "parathyroid-hormone-uniprot"],
+  },
+  "etelcalcetide-vs-teriparatide": {
+    edited: "2026-12-14",
+    question: "Did both studies measure parathyroid hormone levels?",
+    answer: "The etelcalcetide study tracked concentrations of parathyroid hormone in people on hemodialysis. In the osteoporosis trial, parathyroid hormone (1–34) was the intervention and investigators counted new vertebral fractures. The concentration result alone cannot establish a fracture benefit.",
+    citations: ["pmid-28097355", "pmid-11346808"],
+  },
+  "etelcalcetide-vs-fgf23": {
+    edited: "2026-12-14",
+    question: "Do the etelcalcetide results describe a change in FGF23?",
+    answer: "FGF23 helps regulate phosphate balance by reducing phosphate transport in kidney tubules. The values reported for weeks 20–27 in etelcalcetide trial A describe parathyroid hormone concentrations. Those values tell us neither the FGF23 concentration nor how it changed.",
+    citations: ["pmid-28097355", "fgf23-uniprot"],
+  },
+  "leuprolide-vs-nafarelin": {
+    edited: "2026-12-14",
+    question: "Did the endometriosis trials use the same symptom measure?",
+    answer: "The leuprolide trial tracked pelvic pain over 48 weeks and compared leuprolide plus norethindrone acetate with continuous oral contraceptives. The nafarelin study compared total symptom and sign scores with danazol at 90 and 180 days. A total score can cover more than pelvic pain alone.",
+    citations: ["pmid-21300339", "pmid-16038370"],
+  },
+  "goserelin-vs-histrelin": {
+    edited: "2026-12-14",
+    question: "What does the two-year assessment in the goserelin study capture?",
+    answer: "The breast cancer trial assessed ovarian failure at two years among 135 participants with complete endpoint data. The histrelin follow-up tracked the first menstrual period after implant removal in girls with central precocious puberty. Time to a first period and the proportion with ovarian failure answer different questions.",
+    citations: ["pmid-25738668", "pmid-24433825"],
+  },
+  "histrelin-vs-triptorelin": {
+    edited: "2026-12-14",
+    question: "How does time to menarche differ from menstrual resumption?",
+    answer: "After histrelin implant removal, 26 of 30 girls reached their first menstrual period. The mean of 12.75 months applies to those 26 girls. The triptorelin study estimated the proportion of premenopausal women with breast cancer whose periods had resumed by five years.",
+    citations: ["pmid-24433825", "pmid-26720025"],
+  },
+  "cetrorelix-vs-kisspeptin-10": {
+    edited: "2026-12-14",
+    question: "Does an acute rise in luteinizing hormone count as a premature surge?",
+    answer: "The cetrorelix trial tracked premature surges during ovarian stimulation and recorded none in either study group. The kisspeptin-10 study observed an acute rise in luteinizing hormone secretion in women during the follicular phase and after menopause. That observation alone cannot establish a premature surge during stimulation.",
+    citations: ["pmid-16009165", "pmid-22956346"],
+  },
+  "oxytocin-vs-prolactin": {
+    edited: "2026-12-14",
+    question: "Which source addresses bleeding after delivery?",
+    answer: "The Pitocin label lists control of postpartum uterine bleeding among the indications for oxytocin. The prolactin entry describes its action on the mammary gland in support of lactation. That physiological role provides no evidence about controlling postpartum bleeding.",
+    citations: ["oxytocin-indication", "prolactin-uniprot"],
+  },
+  "histrelin-vs-kisspeptin-10": {
+    edited: "2026-12-14",
+    question: "Can a rapid hormone response predict time to menarche?",
+    answer: "The kisspeptin-10 study measured a rapid rise in serum luteinizing hormone in men. The histrelin study followed girls with central precocious puberty after implant removal. Only the latter tracked time to a first menstrual period, so the two findings cannot establish a predictive relationship.",
+    citations: ["pmid-24433825", "pmid-21632807"],
+  },
   "hgh-vs-igf-1": {
     edited: "2026-12-14",
     question: "Did both studies measure growth in height?",
