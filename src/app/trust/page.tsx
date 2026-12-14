@@ -38,6 +38,11 @@ const principles = [
     title: "Sources are named and linked",
     body: "Every cited claim names its source, with a link where one is available, so a reader can go to the original record rather than take the page's word for it. Registry entries cite sources such as UniProtKB and PubChem. Clinical entries cite and summarize regulatory labels or primary research.",
   },
+  {
+    id: "corrections",
+    title: "Corrections policy",
+    body: "A correction starts with the claim link, the disputed wording and the source passage or updated decision. Use Copy citation on a record to capture the link. Editors check the document version and scope, withhold unsupported wording and check related summaries and comparisons. Material corrections belong in the publication history with the date, affected record, change and supporting source. A link check alone never advances a scientific review date.",
+  },
 ] as const;
 
 export default function TrustPage() {
@@ -61,6 +66,15 @@ export default function TrustPage() {
           </li>
         ))}
       </ol>
+
+      <section id="publication-history" className="mt-10 scroll-mt-24 border-t border-rule pt-6">
+        <h2 className="font-serif text-2xl">Publication history</h2>
+        <p className="mt-2 text-sm text-muted">Selected catalog changes by merge date. Individual records list their own review dates.</p>
+        <ul className="mt-4 space-y-3">
+          <li>2026-12-13 · Comparison pages began tracking article edits separately from scientific reviews.</li>
+          <li>2026-12-13 · The catalog added evidence guides, completed ten evidence summaries and introduced automated citation integrity checks.</li>
+        </ul>
+      </section>
 
       <section className="mt-10 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
         <h2 className="font-serif text-2xl text-ink">The standard behind the tiers</h2>

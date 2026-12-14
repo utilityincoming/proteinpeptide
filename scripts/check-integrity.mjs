@@ -1,3 +1,4 @@
+import dois from "../src/lib/pubmed-dois.json" with { type: "json" };
 import { comparisonModified } from "../src/lib/compare-pairs.ts";
 // Run with tsx against the same production projection used by Next.
 import { GET as catalog } from "../src/app/catalog.json/route.ts";
@@ -31,6 +32,17 @@ for (const record of compounds) {
   }
   for (const claim of claims) {
     const key = `${record.slug}#${claim.id}`;
+    const pmid = claim.source.match(/\bPMID[: ]+(\d+)/)?.[1];
+    const pmc = claim.url?.match(/^https:\/\/pmc\.ncbi\.nlm\.nih\.gov\/articles\/(PMC\d+)\/$/)?.[1];
+    const fullTextPmids = { PMC33469: "11371646", PMC4925829: "27070352" };
+    const linked = pmc ? fullTextPmids[pmc] : claim.url?.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/)?.[1];
+    if (pmid || linked) {
+      if (pmid !== linked || !Object.hasOwn(dois, pmid)) fail(key, "unmatched PubMed record");
+      const doi = dois[pmid];
+      if (doi !== null && !/^10\.\d{4,9}\/\S+$/.test(doi)) fail(key, "invalid DOI");
+      const printed = claim.source.match(/\bDOI[: ]+(\S+)/i)?.[1].replace(/\.$/, "");
+      if (printed && printed.toLowerCase() !== doi?.toLowerCase()) fail(key, "DOI mismatch");
+    }
     const isRegistry = registry.test(claim.url ?? "") || registry.test(claim.source) || /registry lookup/i.test(claim.source);
     if (isRegistry && claim.tier !== "reference") fail(key, "registry record outside REF");
     const text = [claim.text, claim.summary].filter(Boolean).join(" ");
