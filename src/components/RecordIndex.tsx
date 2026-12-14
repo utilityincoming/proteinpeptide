@@ -19,7 +19,7 @@ type CatalogEntry = Pick<Compound, "slug" | "name" | "kind" | "market"> & {
 export type CatalogParts = {
   meta: Part["meta"];
   total: number;
-  classes: { href: string; meta: Part["classes"][number]["meta"]; compounds: CatalogEntry[] }[];
+  classes: { href: string; total: number; meta: Part["classes"][number]["meta"]; compounds: CatalogEntry[] }[];
 }[];
 
 function visibleParts(parts: CatalogParts, entries: SearchEntry[], expanded: string[], active: boolean): CatalogParts {
@@ -183,7 +183,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                         <Link href={section.href} className="underline decoration-rule underline-offset-4 hover:text-nitrogen">{section.meta.label}</Link>
                       </h4>
                       <p className="font-sans text-xs tracking-[0.12em] text-nitrogen uppercase">
-                        {section.compounds.length}
+                        {section.total}
                       </p>
                     </div>
                     <p className="mt-2 font-sans text-sm text-muted">
