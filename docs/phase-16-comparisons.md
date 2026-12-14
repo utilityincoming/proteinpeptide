@@ -22,3 +22,11 @@ Ten metabolic comparisons now address a question about the specific pair. Five c
 The allParagraphsReused list flags candidates for editorial review. A unique combination can still repeat familiar material. Conversely, reusing a precise trial finding can be appropriate. Check for a question the two sources can jointly answer before adding prose. The largest remaining groups with separate excerpts are metabolic (248), growth hormone family (141) and endocrine (100).
 
 The audit measures text reuse and says nothing about Google's chosen canonical or indexing status. Before removing a page from the sitemap, inspect the URL in Search Console and examine its queries alongside those of the nearest comparison. This pass leaves all routes, canonicals and indexing directives intact.
+
+## Batch 2, December 14, 2026
+
+Starting from merge 45fa77c, six metabolic and six growth hormone family comparisons gained dedicated answers. Each came from the previous audit's list of pages where every evidence paragraph occurred elsewhere.
+
+The metabolic answers distinguish study populations, active comparators, weight change, HbA1c and cardiovascular events. The liraglutide and semaglutide comparison separates the albumin binding experiment from the clinical outcome in LEADER. The growth hormone family answers cover differences such as height velocity versus serum IGF-I and progression-free survival versus time to tumor progression.
+
+The audit now counts 96 dedicated answers and 696 pages with entirely reused evidence paragraphs. All 797 evidence blocks and descriptions remain distinct. Separate excerpts remain on 242 metabolic and 135 growth hormone family pages. These counts describe editorial coverage. No search ranking data entered the selection.
