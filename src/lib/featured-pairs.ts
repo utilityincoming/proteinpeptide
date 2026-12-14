@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "adiponectin-vs-fgf21": {
+    edited: "2026-12-14",
+    question: "Which record connects glucose uptake to a specific transporter?",
+    answer: "The FGF21 entry links increased GLUT1 expression to glucose uptake in differentiated fat cells. The adiponectin entry names two receptors, ADIPOR1 and ADIPOR2, and describes a role in insulin sensitivity. Receptor binding alone leaves open which transporter contributes to that response.",
+    citations: ["adiponectin-uniprot", "fgf21-uniprot"],
+  },
+  "adiponectin-vs-glucagon": {
+    edited: "2026-12-14",
+    question: "Does the 30-minute glucose recovery measure describe insulin sensitivity?",
+    answer: "The glucagon investigators counted visits in which glucose recovered within 30 minutes after experimentally induced hypoglycemia. Adiponectin helps regulate insulin sensitivity, a different question about how the body responds to insulin. The recovery percentages give no estimate of adiponectin activity.",
+    citations: ["adiponectin-uniprot", "pmid-26681725"],
+  },
+  "adiponectin-vs-insulin": {
+    edited: "2026-12-14",
+    question: "Why does insulin appear in both protein descriptions?",
+    answer: "The insulin entry describes the hormone itself, including the disulfide bonds joining its A and B chains. In the adiponectin entry, insulin sensitivity describes a response that adiponectin helps regulate through its role in metabolism. The receptors listed for adiponectin are ADIPOR1 and ADIPOR2.",
+    citations: ["adiponectin-uniprot", "insulin-uniprot"],
+  },
+  "adiponectin-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Does the shared starting position of 19 imply equal chain lengths?",
+    answer: "UniProt numbers each chain within its own precursor. Adiponectin extends through position 244 and resistin through position 108. Counting both endpoints gives 226 and 90 residues, respectively. The different endpoints account for a gap of 136 residues.",
+    citations: ["adiponectin-uniprot", "resistin-uniprot"],
+  },
+  "fgf21-vs-glucagon": {
+    edited: "2026-12-14",
+    question: "How does glucose uptake in fat cells differ from recovery after hypoglycemia?",
+    answer: "The FGF21 entry describes glucose moving into differentiated fat cells through increased expression of GLUT1. The glucagon study followed 75 adults with type 1 diabetes and assessed glucose recovery after induced hypoglycemia. Its 30-minute endpoint gives no measurement of glucose entry into fat cells.",
+    citations: ["fgf21-uniprot", "pmid-26681725"],
+  },
+  "fgf21-vs-insulin": {
+    edited: "2026-12-14",
+    question: "Which source describes a clinical indication for glycemic control?",
+    answer: "The Humulin R label lists improved glycemic control in adults and children with diabetes as an indication. The FGF21 record describes how increased GLUT1 expression promotes glucose uptake in differentiated fat cells. That cellular finding alone cannot establish an indication for FGF21 in diabetes.",
+    citations: ["fgf21-uniprot", "insulin-humulin"],
+  },
+  "fgf21-vs-leptin": {
+    edited: "2026-12-14",
+    question: "What did the mouse studies measure about gene activity and body weight?",
+    answer: "The FGF21 investigators compared messenger RNA across adult mouse tissues and found the highest expression in liver among the tissues examined. The leptin investigators described profound obesity in mice with mutations in the ob gene. The tissue survey alone cannot explain the body weight finding in the other study.",
+    citations: ["pmid-10858549", "pmid-7984236"],
+  },
+  "glucagon-vs-insulin": {
+    edited: "2026-12-14",
+    question: "Did the glucose recovery trial compare glucagon with insulin?",
+    answer: "The trial compared intranasal and intramuscular glucagon after experimentally induced hypoglycemia. Investigators recorded recovery within 30 minutes at 98.7% and 100% of visits, respectively. The Humulin R label describes glycemic control in diabetes. Neither percentage belongs to an insulin comparison group.",
+    citations: ["pmid-26681725", "insulin-humulin"],
+  },
+  "glucagon-vs-resistin": {
+    edited: "2026-12-14",
+    question: "How do the studies use the terms glucose recovery and glucose tolerance?",
+    answer: "The glucagon study measured whether adults with type 1 diabetes met a recovery criterion within 30 minutes of induced hypoglycemia. The resistin study reported impaired glucose tolerance in mice exposed to recombinant resistin. The mouse finding gives no recovery time for people with low blood glucose.",
+    citations: ["pmid-26681725", "pmid-11201732"],
+  },
+  "insulin-vs-leptin": {
+    edited: "2026-12-14",
+    question: "How should the chain lengths of insulin and leptin be counted?",
+    answer: "Mature insulin has 21 residues in its A chain and 30 in its B chain, for 51 across the two linked chains. UniProt places leptin at positions 22–167 of its precursor. Including both endpoints gives 146 residues for the leptin chain.",
+    citations: ["insulin-uniprot", "leptin-uniprot"],
+  },
+  "insulin-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Does the resistin entry establish a change in response to Humulin R in patients?",
+    answer: "UniProt suggests that resistin may reduce the ability of insulin to stimulate glucose uptake in fat cells. The Humulin R label describes glycemic control in people with diabetes. These sources give no estimate of how patient responses vary with resistin levels.",
+    citations: ["insulin-humulin", "resistin-uniprot"],
+  },
+  "leptin-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Did both mouse studies report the same metabolic outcome?",
+    answer: "The leptin study linked mutations in the ob gene to profound obesity in mice. The resistin study reported impaired glucose tolerance after exposure to recombinant resistin. The studies differ in both the factor under investigation and the outcome, so the glucose tolerance finding alone cannot establish a change in body weight.",
+    citations: ["pmid-7984236", "pmid-11201732"],
+  },
   "igf-1-vs-igf-1-des": {
     edited: "2026-12-14",
     question: "Does the childhood growth study describe the DES variant?",
