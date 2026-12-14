@@ -1,3 +1,4 @@
+import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -15,6 +16,7 @@ export default function ExplorePage() {
     <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8">
       <Link href="/#record" className="text-sm text-nitrogen underline">Catalog</Link>
       <ToolNav current="/explore" />
+      <ToolJsonLd metadata={metadata} />
       <h1 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">Compound explorer</h1>
       <p className="mt-3 max-w-3xl text-ink-soft">
         Filter by the evidence each record cites. Open a tier to read its claims, or select up to four compounds to compare.

@@ -1,3 +1,4 @@
+import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
@@ -48,6 +49,7 @@ export default function Sources() {
   return (
     <article className="mx-auto max-w-3xl px-5 py-12">
       <ToolNav current="/sources" />
+      <ToolJsonLd metadata={metadata} />
       <h1 className="font-serif text-4xl">Citation sources</h1>
       {[...groups]
         .sort((a, b) => a[1].title.localeCompare(b[1].title, "en"))

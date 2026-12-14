@@ -1,15 +1,15 @@
+import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import { pageMetadata } from "@/lib/site";
 import { GuideLinks } from "@/components/GuideLinks";
 import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import { ComparisonDirectory } from "@/components/ComparisonDirectory";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
-import type { Metadata } from "next";
 import { Comparison } from "@/components/Comparison";
 import { compounds } from "@/lib/catalog";
 import { CLASS_META } from "@/lib/compound";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata = pageMetadata(
   "Compare compounds",
   "Compare sequences, molecular data, and cited evidence across up to four compound records.",
   "/compare",
@@ -26,6 +26,7 @@ export default function ComparePage() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <ToolNav current="/compare" />
+      <ToolJsonLd metadata={metadata} />
       <h1 className="font-serif text-4xl text-ink">Compare compounds</h1>
       <Comparison records={records} />
       <GuideLinks />

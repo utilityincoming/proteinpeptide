@@ -1,3 +1,4 @@
+import { ToolJsonLd } from "@/components/ToolJsonLd";
 import Link from "next/link";
 import { tools } from "@/components/ResearchTools";
 import { pageMetadata } from "@/lib/site";
@@ -12,6 +13,7 @@ export default function ToolsPage() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
       <Link href="/#record" className="text-sm text-nitrogen underline">Compound catalog</Link>
+      <ToolJsonLd metadata={metadata} />
       <h1 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">Research tools</h1>
       <p className="mt-3 max-w-2xl text-ink-soft">
         Choose a tool to explore proteins and peptides, or open an example with the records already selected.

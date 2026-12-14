@@ -1,3 +1,4 @@
+import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -17,6 +18,7 @@ export default function ClinicalResearch() {
   return (
     <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
       <ToolNav current="/clinical-research" />
+      <ToolJsonLd metadata={metadata} />
       <h1 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">Clinical research directory</h1>
       <p className="my-4 max-w-3xl text-ink-soft">
         Browse {rows.length} cited clinical claims across {new Set(rows.map(r => r.slug)).size} compounds.
