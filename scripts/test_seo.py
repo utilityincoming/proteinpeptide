@@ -58,6 +58,29 @@ class ProductionSEO(unittest.TestCase):
         self.assertIn("Review history and source checks", record.html)
         self.assertIn("2026-11-30", record.html)
 
+    def test_protein_class_navigation(self):
+        directory = {a.get("href") for tag, a in Page("/classes").tags if tag == "a"}
+        for category, guide, pair in (
+            ("transferrins", "iron-binding-capacity", "lactoferrin-vs-transferrin"),
+            ("albumin-family", "albumin-and-vitamin-d", "albumin-vs-vitamin-d-binding-protein"),
+            ("globins", "muscle-and-brain-globins", "myoglobin-vs-neuroglobin"),
+            ("antioxidant-enzymes", "superoxide-and-peroxide", "catalase-vs-sod1"),
+            ("cardiac-troponins", "cardiac-troponin-subunits", "cardiac-troponin-i-vs-cardiac-troponin-t"),
+        ):
+            with self.subTest(category=category):
+                path = "/classes/" + category
+                self.assertIn(path, directory)
+                page = Page(path)
+                links = [a.get("href") for tag, a in page.tags if tag == "a"]
+                self.assertIn("/topics/" + guide, links)
+                self.assertIn("/compare/" + pair, links)
+                collection, = [n for n in page.graph if n["@type"] == "CollectionPage"]
+                parts = {n["@id"] for n in collection["hasPart"]}
+                for slug in pair.split("-vs-"):
+                    self.assertIn(ORIGIN + "/compounds/" + slug, parts)
+                if len(parts) == 2:
+                    self.assertEqual(links.count("/compare/" + pair), 1)
+
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
@@ -79,6 +102,11 @@ class ProductionSEO(unittest.TestCase):
                             ("insulin-time-action", 2),
                             ("ghrh-vs-ghrp", 2),
                             ("peptide-half-life", 2),
+                            ("iron-binding-capacity", 1),
+                            ("albumin-and-vitamin-d", 1),
+                            ("muscle-and-brain-globins", 1),
+                            ("superoxide-and-peroxide", 1),
+                            ("cardiac-troponin-subunits", 1),
                             ("apolipoproteins", 1),
                             ("thyroid-hormone-carriers", 1),
                             ("blood-cell-colonies", 1),

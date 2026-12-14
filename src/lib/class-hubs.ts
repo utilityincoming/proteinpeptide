@@ -26,6 +26,16 @@ const overview: Record<MolecularClass, string> = {
     "This group includes peptide hormones and related molecules involved in signaling across tissues, including the gut, skeleton, and kidney. The compounds span several receptor families and chain architectures. The endocrine filing groups those records for comparison while each monograph identifies the structural or biological statements supported by its own sources.",
   melanocortin:
     "Melanocortin peptides interact with members of the melanocortin receptor family. This class includes analogs related to melanocyte-stimulating hormone, with differences in sequence and receptor selectivity. The records distinguish molecular identity from the filing status of a particular product. Residue counts and evidence tiers describe each compound separately within the class.",
+  transferrins:
+    "Lactoferrin and serum transferrin share a capacity for binding iron. The records distinguish their human chain lengths and trace the evidence for gene organization and alternative transcripts.",
+  albumin_family:
+    "Serum albumin and vitamin D-binding protein share sequence features. The entries cover mature chain boundaries, the regulation of colloid osmotic pressure and the transport of vitamin D.",
+  globins:
+    "Myoglobin and neuroglobin both contain heme. The records distinguish oxygen storage in muscle from observations about gene expression in the brain and gas binding by neuroglobin.",
+  antioxidant_enzymes:
+    "Superoxide dismutase 1 and catalase act on different molecules. The records link each enzyme to its reaction and distinguish the length of a protein chain from the number of subunits in an enzyme.",
+  cardiac_troponins:
+    "The cardiac troponin complex helps heart muscle respond to calcium. These records cover the inhibitory subunit and the subunit that binds tropomyosin. Each entry identifies the corresponding human gene and canonical chain.",
   named:
     "These entries are filed under their recorded names. The catalog assigns no common receptor, sequence motif, or biological role to this group. A registry record may establish a molecular formula or sequence for an individual entry. Those observations apply to the identified molecule and cannot be generalized to its neighbors in the table.",
 };
