@@ -6,6 +6,126 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "darbepoetin-vs-filgrastim": {
+    edited: "2026-12-14",
+    question: "Who could receive the study protein in the placebo group?",
+    answer: "In TREAT, patients assigned to placebo could receive rescue darbepoetin for anemia. The filgrastim study compared G-CSF with placebo during chemotherapy for small-cell lung cancer and counted patients with fever and neutropenia. The placebo label alone leaves out the rescue option in TREAT.",
+    citations: ["pmid-19880844", "pmid-1711156"],
+  },
+  "darbepoetin-vs-gm-csf": {
+    edited: "2026-12-14",
+    question: "Which cell populations explain the difference in these growth signals?",
+    answer: "Darbepoetin stimulates erythropoiesis, the production of red blood cells. GM-CSF supports several precursor populations, including those that give rise to granulocytes and macrophages. A total blood cell count would obscure which population changed.",
+    citations: ["darbepoetin-identity", "gm-csf-uniprot"],
+  },
+  "darbepoetin-vs-il-3": {
+    edited: "2026-12-14",
+    question: "Why do T cells appear in the IL-3 entry and red cells in the darbepoetin label?",
+    answer: "Activated T cells are a major source of IL-3. Red blood cells enter the darbepoetin description because the protein stimulates their production. The first description identifies cells that release a signal and the second identifies what the signal promotes.",
+    citations: ["darbepoetin-identity", "il-3-uniprot"],
+  },
+  "darbepoetin-vs-kit-ligand": {
+    edited: "2026-12-14",
+    question: "How can both records give a length of 165 amino acids?",
+    answer: "The darbepoetin label gives a length of 165 amino acids. Soluble KIT ligand spans positions 26 through 190, also 165 residues when both ends count. The longer KIT ligand chain extends to 273. The numerical match depends on which form of KIT ligand a paper describes.",
+    citations: ["darbepoetin-identity", "kit-ligand-uniprot"],
+  },
+  "darbepoetin-vs-pegfilgrastim": {
+    edited: "2026-12-14",
+    question: "What is attached to each protein?",
+    answer: "The darbepoetin label counts five N-linked carbohydrate chains on a protein of 165 amino acids. The pegfilgrastim label identifies monomethoxy polyethylene glycol as the polymer attached to filgrastim. The number five describes carbohydrate chains on darbepoetin and tells us nothing about the size of the polymer on pegfilgrastim.",
+    citations: ["darbepoetin-identity", "pegfilgrastim-identity"],
+  },
+  "darbepoetin-vs-thrombopoietin": {
+    edited: "2026-12-14",
+    question: "Can the stroke figures in TREAT explain a role for thrombopoietin?",
+    answer: "TREAT recorded fatal or nonfatal stroke in 101 patients assigned to darbepoetin and 53 assigned to placebo. Thrombopoietin supports the maturation of megakaryocytes. The stroke counts alone cannot establish whether that developmental process contributed to the difference.",
+    citations: ["pmid-19880844", "thrombopoietin-uniprot"],
+  },
+  "epo-vs-gm-csf": {
+    edited: "2026-12-14",
+    question: "Could a colony count tell us how often patients needed red cell transfusions?",
+    answer: "The Epogen label gives reduced need for red blood cell transfusion as a goal in anemia due to chronic kidney disease. GM-CSF supports the growth of precursors including those of granulocytes and macrophages. Counting their colonies in a laboratory leaves the number of transfusions patients received unknown.",
+    citations: ["epo-epoetin", "gm-csf-uniprot"],
+  },
+  "epo-vs-il-3": {
+    edited: "2026-12-14",
+    question: "Which record identifies a source of the signal and which specifies a blood cell product?",
+    answer: "The IL-3 record identifies activated T cells as a major source of a signal that regulates blood cell development. The EPO record identifies the gene for erythropoietin and specifies the population whose production it regulates, red blood cells.",
+    citations: ["epo-uniprot", "il-3-uniprot"],
+  },
+  "epo-vs-kit-ligand": {
+    edited: "2026-12-14",
+    question: "Would a red cell count show whether the stem cell population persisted?",
+    answer: "Erythropoietin regulates red blood cell production. KIT ligand binds KIT and participates in maintaining stem cells as well as forming blood cells. Counting circulating red cells gives no direct count of the stem cells that remain over time.",
+    citations: ["epo-uniprot", "kit-ligand-uniprot"],
+  },
+  "epo-vs-pegfilgrastim": {
+    edited: "2026-12-14",
+    question: "What did the comparison group receive in each trial?",
+    answer: "In CHOIR, both groups received epoetin alfa for chronic kidney disease and pursued different hemoglobin targets. The breast cancer trial compared pegfilgrastim with placebo during docetaxel treatment. Only the second design provides a placebo rate for febrile neutropenia.",
+    citations: ["pmid-17108343", "pmid-15718314"],
+  },
+  "epo-vs-thrombopoietin": {
+    edited: "2026-12-14",
+    question: "Where do the two descriptions of blood cell production diverge?",
+    answer: "Erythropoietin regulates the production of red blood cells. Thrombopoietin supports a specific step in a different lineage, the development of committed progenitors into mature megakaryocytes. A count of mature megakaryocytes would address that stage directly and leave red cell production open.",
+    citations: ["epo-uniprot", "thrombopoietin-uniprot"],
+  },
+  "filgrastim-vs-il-3": {
+    edited: "2026-12-14",
+    question: "Did the 40% figure count cells or patients?",
+    answer: "The G-CSF trial counted patients with at least one episode of fever with neutropenia during chemotherapy for small-cell lung cancer. That happened in 40% of the G-CSF group. Activated T cells appear in the IL-3 record as a source of the cytokine. Their abundance cannot be read from the patient percentage.",
+    citations: ["pmid-1711156", "il-3-uniprot"],
+  },
+  "filgrastim-vs-kit-ligand": {
+    edited: "2026-12-14",
+    question: "Which entry connects a named receptor to stem cell maintenance?",
+    answer: "KIT ligand binds the KIT receptor and participates in stem cell maintenance. The filgrastim entry describes CSF3 as the gene encoding a signal for granulocyte production. KIT names a binding partner here, while CSF3 identifies the gene for a signal.",
+    citations: ["gcsf-uniprot", "kit-ligand-uniprot"],
+  },
+  "filgrastim-vs-thrombopoietin": {
+    edited: "2026-12-14",
+    question: "Would the fever result reveal how many megakaryocytes matured?",
+    answer: "In the small-cell lung cancer trial, 40% of the G-CSF group and 77% of the placebo group had fever with neutropenia at least once. Thrombopoietin supports the development of mature megakaryocytes. The trial percentages count people who experienced an episode, leaving maturation in that separate lineage unmeasured by this result.",
+    citations: ["pmid-1711156", "thrombopoietin-uniprot"],
+  },
+  "gm-csf-vs-pegfilgrastim": {
+    edited: "2026-12-14",
+    question: "Was GM-CSF the comparator behind the 17% febrile neutropenia rate?",
+    answer: "The 17% rate came from the placebo group receiving docetaxel for breast cancer. The pegfilgrastim group had a rate of 1%. GM-CSF supports granulocyte and macrophage precursors, but that overlap with granulocyte biology provides no estimate of its performance against pegfilgrastim.",
+    citations: ["gm-csf-uniprot", "pmid-15718314"],
+  },
+  "gm-csf-vs-thrombopoietin": {
+    edited: "2026-12-14",
+    question: "How far along in development are the cells in each description?",
+    answer: "The GM-CSF entry covers growth and differentiation across several precursor populations, including those that produce granulocytes and macrophages. The thrombopoietin entry starts with progenitors already committed to a lineage and follows them to mature megakaryocytes.",
+    citations: ["gm-csf-uniprot", "thrombopoietin-uniprot"],
+  },
+  "il-3-vs-kit-ligand": {
+    edited: "2026-12-14",
+    question: "How does the soluble form change the difference in chain length?",
+    answer: "IL-3 spans 133 residues. The longer KIT ligand chain spans 248, a difference of 115 residues. Soluble KIT ligand runs from position 26 through 190, giving 165 residues and narrowing the difference to 32.",
+    citations: ["il-3-uniprot", "kit-ligand-uniprot"],
+  },
+  "il-3-vs-pegfilgrastim": {
+    edited: "2026-12-14",
+    question: "Why are there two placebo percentages in the pegfilgrastim study?",
+    answer: "During docetaxel treatment, 17% of the placebo group developed febrile neutropenia and 14% required hospitalization for it. The second figure counts a narrower outcome. The IL-3 record describes blood cell development and gives no corresponding hospitalization rate.",
+    citations: ["il-3-uniprot", "pmid-15718314"],
+  },
+  "kit-ligand-vs-pegfilgrastim": {
+    edited: "2026-12-14",
+    question: "Can an amino acid count capture both molecular differences?",
+    answer: "The longer and soluble forms of KIT ligand begin at position 26 and end at 273 and 190 respectively. Counting residues captures that difference. For pegfilgrastim, a count of amino acids in filgrastim would leave out the attached polyethylene glycol.",
+    citations: ["kit-ligand-uniprot", "pegfilgrastim-identity"],
+  },
+  "pegfilgrastim-vs-thrombopoietin": {
+    edited: "2026-12-14",
+    question: "What does the 13 percentage point difference measure?",
+    answer: "Hospitalization for febrile neutropenia occurred in 1% of the pegfilgrastim group and 14% of the placebo group during docetaxel treatment for breast cancer. The difference describes hospital admissions for that complication. It gives no measure of the megakaryocyte maturation that thrombopoietin supports.",
+    citations: ["pmid-15718314", "thrombopoietin-uniprot"],
+  },
   "bdnf-vs-follistatin": {
     edited: "2026-12-14",
     question: "What does each record tell us about the next step after binding?",

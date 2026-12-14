@@ -134,3 +134,9 @@ Starting from merge 02234d2, seventeen comparisons involving follistatin or pali
 The audit counts 295 dedicated answers and 500 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
 
 The selected list on /compare now shows one example per represented molecular class. The full directory retains all 797 links. This reduced the local production response from 451,532 to 318,214 bytes and kept it within the existing 450,000 byte limit. Class pages retain their full selections.
+
+## Batch 18, December 14, 2026
+
+Starting from merge 3e9ffbb, twenty comparisons gained dedicated answers. All 28 hematopoietic comparisons now have dedicated answers. The new answers explain the different control groups in anemia and chemotherapy trials, distinguish febrile neutropenia from hospitalization for it and identify which blood cell populations each protein record describes.
+
+The audit counts 315 dedicated answers and 480 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
