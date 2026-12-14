@@ -1,3 +1,4 @@
+import { ToolNav } from "@/components/ResearchTools";
 import { pageMetadata } from "@/lib/site";
 import { GuideLinks } from "@/components/GuideLinks";
 import { FeaturedComparisons } from "@/components/FeaturedComparisons";
@@ -38,6 +39,7 @@ export default function ComparePage() {
   }));
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+      <ToolNav current="/compare" />
       <h1 className="font-serif text-4xl text-ink">Compare compounds</h1>
       <Comparison records={records} />
       <GuideLinks />

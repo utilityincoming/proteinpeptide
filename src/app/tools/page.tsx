@@ -1,0 +1,37 @@
+import Link from "next/link";
+import { tools } from "@/components/ResearchTools";
+import { pageMetadata } from "@/lib/site";
+
+export const metadata = pageMetadata(
+  "Protein and peptide research tools",
+  "Explore compound records, compare sequences, review clinical evidence and U.S. regulatory citations, or trace a finding to its source.",
+  "/tools",
+);
+
+export default function ToolsPage() {
+  return (
+    <div className="mx-auto max-w-5xl px-5 py-10 sm:px-8">
+      <Link href="/#record" className="text-sm text-nitrogen underline">Compound catalog</Link>
+      <h1 className="mt-3 font-serif text-4xl text-ink sm:text-5xl">Research tools</h1>
+      <p className="mt-3 max-w-2xl text-ink-soft">
+        Choose a tool to explore proteins and peptides, or open an example with the records already selected.
+      </p>
+      <ul className="my-7 grid gap-4 sm:grid-cols-2">
+        {tools.map(tool => (
+          <li key={tool.path} className="flex flex-col rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
+            <h2 className="font-serif text-2xl text-ink">
+              <Link prefetch={false} href={tool.path} className="flex min-h-11 items-center justify-between gap-3 hover:underline">
+                {tool.title}<span className="text-nitrogen" aria-hidden="true">→</span>
+              </Link>
+            </h2>
+            <p className="mb-4 mt-1 flex-1 text-ink-soft">{tool.description}</p>
+            <Link prefetch={false} href={tool.href} className="border-t border-rule pt-3 text-sm font-semibold text-nitrogen underline underline-offset-4">
+              {tool.example}
+            </Link>
+          </li>
+        ))}
+      </ul>
+      <p>New to the catalog? <Link className="text-nitrogen underline" href="/method#evidence-tiers">Learn how to read evidence tiers</Link>.</p>
+    </div>
+  );
+}

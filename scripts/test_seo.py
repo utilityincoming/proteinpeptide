@@ -39,6 +39,28 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_research_tools_navigation(self):
+        routes = {"/compare", "/explore", "/clinical-research", "/regulatory",
+                  "/molecular-reference", "/sources"}
+
+        def links(page):
+            return {a.get("href") for tag, a in page.tags if tag == "a"}
+
+        self.assertIn("/tools", links(Page("/")))
+        hub = links(Page("/tools"))
+        self.assertTrue(routes <= hub)
+        for route in routes:
+            with self.subTest(route=route):
+                page = Page(route)
+                self.assertTrue((routes - {route}) | {"/tools"} <= links(page))
+                self.assertTrue(any(a.get("aria-label") == "Research tools"
+                                    for tag, a in page.tags if tag == "nav"))
+        self.assertIn("/compare/ferritin-heavy-vs-ferritin-light", hub)
+        Page("/compare/ferritin-heavy-vs-ferritin-light")
+        source = "source-https://pubmed.ncbi.nlm.nih.gov/33567185/"
+        self.assertIn("/sources#" + source, hub)
+        self.assertIn(source, [a.get("id") for _, a in Page("/sources").tags])
+
     def test_catalog_search_metadata(self):
         page = Page("/")
         self.assertIn("</span> evidence tiers defined", page.html)
