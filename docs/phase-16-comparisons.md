@@ -38,3 +38,11 @@ Starting from merge c460ac9, six endocrine and six reproductive comparisons gain
 The endocrine comparisons distinguish hormone measurements from fracture outcomes and explain how precursor positions relate to mature hormone numbering. The reproductive comparisons distinguish symptom scores, premature hormone surges, menarche, menstrual resumption and ovarian failure.
 
 The audit counts 108 dedicated answers and 684 pages with entirely reused evidence paragraphs. All 797 evidence blocks and descriptions remain distinct. Separate excerpts remain on 94 endocrine and 66 reproductive pages.
+
+## Batch 4, December 14, 2026
+
+Starting from merge 57869a6, six growth factor and six hematopoietic comparisons gained dedicated answers. All twelve appeared in the previous audit's list of pages with entirely reused evidence paragraphs.
+
+The growth factor answers distinguish precursor coordinates from chain length and identify the receptors, tissues and cell populations named in each record. The hematopoietic answers distinguish protein modifications, blood cell lineages and developmental stages. These comparisons use existing source claims and make no clinical efficacy rankings.
+
+The audit counts 120 dedicated answers and 672 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 53 growth factor and 20 hematopoietic pages.

@@ -46,8 +46,8 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/classes": "2026-12-13",
 
   // Class pages and the first nine guides, f13173d through 0b8befe.
-  "/classes/hematopoietic": "2026-12-13",
-  "/classes/growth-factors": "2026-12-13",
+  "/classes/hematopoietic": "2026-12-14",
+  "/classes/growth-factors": "2026-12-14",
   "/classes/immunomodulators": "2026-12-12",
   "/classes/melanocortin": "2026-12-12",
   "/classes/named": "2026-12-12",
