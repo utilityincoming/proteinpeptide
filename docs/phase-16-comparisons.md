@@ -70,3 +70,11 @@ Starting from merge 4bc9d92, twelve growth hormone family comparisons gained ded
 The answers distinguish hormone concentrations from height velocity, food intake, visceral fat area and postoperative recovery. The IGF-1 DES identity comparison uses the preclinical sequencing claim for the missing N-terminal segment and leaves the total residue count unknown.
 
 The audit counts 156 dedicated answers and 636 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 123 of 153 growth hormone family comparison pages.
+
+## Batch 8, December 14, 2026
+
+Starting from merge db82b0a, twelve metabolic comparisons gained dedicated answers. All twelve appeared in the previous audit's list of pages with entirely reused evidence paragraphs.
+
+The answers distinguish glucose uptake in cells, glucose tolerance in mice and glucose recovery in adults with type 1 diabetes. They also explain how precursor coordinates and separate chains affect residue counts.
+
+The audit counts 168 dedicated answers and 624 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 218 of 276 metabolic comparison pages.
