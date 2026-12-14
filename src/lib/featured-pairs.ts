@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "hgh-vs-igf-1": {
+    edited: "2026-12-14",
+    question: "Did both studies measure growth in height?",
+    answer: "The growth hormone study followed serum IGF-I scores in 24 adolescents who stopped or continued replacement. The IGF-I study tracked height velocity in children with growth hormone insensitivity. A change in a blood marker cannot tell us how many centimeters a child grew.",
+    citations: ["pmid-15292323", "pmid-17192294"],
+  },
+  "igf-1-vs-sermorelin": {
+    edited: "2026-12-14",
+    question: "Can the first-year growth rates be compared directly?",
+    answer: "The IGF-I study reported a rise from 2.8 to 8.0 cm per year in children with growth hormone insensitivity. The open-label sermorelin study reported a rise from 4.1 to 7.2 cm per year in children with growth hormone deficiency. The groups differed in both diagnosis and baseline growth rate.",
+    citations: ["pmid-17192294", "pmid-8772599"],
+  },
+  "hgh-vs-sermorelin": {
+    edited: "2026-12-14",
+    question: "What did investigators track after a change in growth hormone treatment?",
+    answer: "In adolescents with growth hormone deficiency, investigators followed serum IGF-I scores after growth hormone replacement stopped or continued. The sermorelin study followed children for 12 months and measured how quickly they grew. Only the second finding gives a growth rate in centimeters per year.",
+    citations: ["pmid-15292323", "pmid-8772599"],
+  },
+  "cjc-1295-vs-hexarelin": {
+    edited: "2026-12-14",
+    question: "Does an overnight observation establish how long a hormone response lasts?",
+    answer: "The hexarelin study recorded a rise in growth hormone overnight in seven healthy young volunteers. The CJC-1295 studies reported elevated mean plasma growth hormone for at least six days in healthy adults. The overnight observation leaves the later course of the hexarelin response open.",
+    citations: ["pmid-16352683", "pmid-15177700"],
+  },
+  "ghrp-2-vs-hexarelin": {
+    edited: "2026-12-14",
+    question: "What did the two studies of seven volunteers measure?",
+    answer: "The GHRP-2 investigators compared food intake at a test meal during GHRP-2 and saline exposure. The hexarelin investigators tracked overnight growth hormone concentrations against placebo. The identical sample sizes tell us nothing about whether the hormone response predicts food intake.",
+    citations: ["pmid-15699539", "pmid-15177700"],
+  },
+  "lanreotide-vs-octreotide": {
+    edited: "2026-12-14",
+    question: "Can the CLARINET hazard ratio be expressed as months gained in PROMID?",
+    answer: "CLARINET reported a hazard ratio of 0.47 for progression or death with lanreotide versus placebo. PROMID reported median times to tumor progression of 14.3 months with long-acting octreotide and 6 months with placebo. A hazard ratio alone cannot supply a difference in median times.",
+    citations: ["pmid-25014687", "pmid-19704057"],
+  },
+  "dulaglutide-vs-semaglutide": {
+    edited: "2026-12-14",
+    question: "How did diabetes status differ between REWIND and STEP 1?",
+    answer: "REWIND enrolled adults aged 50 or older with type 2 diabetes and cardiovascular risk factors or a previous cardiovascular event. STEP 1 studied adults with overweight or obesity who did not have diabetes. REWIND counted cardiovascular events, while STEP 1 tracked weight change over 68 weeks.",
+    citations: ["pmid-31189511", "semaglutide-step1"],
+  },
+  "liraglutide-vs-semaglutide": {
+    edited: "2026-12-14",
+    question: "Does the albumin binding experiment compare cardiovascular outcomes?",
+    answer: "Semaglutide showed higher albumin affinity than liraglutide in binding experiments. LEADER measured cardiovascular events in people with type 2 diabetes at high cardiovascular risk and used placebo as the comparator for liraglutide. The binding result cannot establish which medicine reduces cardiovascular risk more.",
+    citations: ["pmid-27295427", "pmid-26308095"],
+  },
+  "dulaglutide-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "Which drug served as the comparator in SURPASS-2?",
+    answer: "SURPASS-2 compared tirzepatide with semaglutide and assessed HbA1c at 40 weeks. REWIND compared dulaglutide with placebo and tracked cardiovascular events over a median of 5.4 years. Neither comparison gives a direct estimate for tirzepatide versus dulaglutide.",
+    citations: ["pmid-31189511", "pmid-34170647"],
+  },
+  "liraglutide-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "Do LEADER and SURPASS-2 answer the same question about type 2 diabetes?",
+    answer: "LEADER tracked cardiovascular death, nonfatal heart attack or nonfatal stroke in patients at high cardiovascular risk. SURPASS-2 tracked changes in HbA1c over 40 weeks. The HbA1c result cannot establish how tirzepatide would compare with liraglutide on the LEADER outcome.",
+    citations: ["pmid-27295427", "pmid-34170647"],
+  },
+  "mazdutide-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "Which trial compared two active treatments?",
+    answer: "SURPASS-2 compared tirzepatide with semaglutide in adults with type 2 diabetes. The phase 2 mazdutide study in China compared weight change with placebo at week 24. The active comparator in SURPASS-2 provides no direct evidence about mazdutide.",
+    citations: ["pmid-38092790", "pmid-34170647"],
+  },
+  "survodutide-vs-tirzepatide": {
+    edited: "2026-12-14",
+    question: "What do the 46-week and 40-week measurements describe?",
+    answer: "The survodutide analysis reported mean weight changes by planned treatment at week 46. SURPASS-2 compared changes in HbA1c with tirzepatide and semaglutide at week 40. The six-week difference in timing is only one distinction. The studies also measured different outcomes.",
+    citations: ["pmid-38330987", "pmid-34170647"],
+  },
   "dulaglutide-vs-liraglutide": {
     edited: "2026-12-14",
     question: "Did REWIND and LEADER count the same cardiovascular events?",
