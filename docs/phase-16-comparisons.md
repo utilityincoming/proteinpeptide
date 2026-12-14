@@ -108,3 +108,9 @@ The audit counts 216 dedicated answers and 579 pages with entirely reused eviden
 Starting from merge 792e4e4, twelve named peptide comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The answers distinguish exercise observations from treatment effects, telomere changes from lifespan and cell culture findings from patient wound outcomes.
 
 The audit counts 228 dedicated answers and 567 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 33 of 66 named peptide comparison pages.
+
+## Batch 14, December 14, 2026
+
+Starting from merge 1429781, fourteen comparisons gained dedicated answers. All 28 pairs among glucagon, human insulin and six insulin analogs now have dedicated answers. The new answers distinguish how often hypoglycemia occurred from how quickly glucose recovered and identify which studies measured longer-term outcomes.
+
+The audit counts 242 dedicated answers and 553 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 188 of 276 metabolic pages.
