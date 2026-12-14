@@ -1,3 +1,4 @@
+import { filterRegulatory, regulatoryRecord } from "./regulatory";
 import { molecularRecord, molarMass } from "./molecular-reference";
 import { explore, explorerCsv } from "./explorer";
 import { GET as exportCatalog } from "../app/catalog.json/route";
@@ -648,5 +649,25 @@ test("molecular reference retains cited counts, chain boundaries and modificatio
       assert.ok(record.sequenceSource?.url, record.slug);
       assert.equal(record.strands.flatMap(s => s.residues).length, record.count, record.slug);
     }
+  }
+});
+
+test("regulatory filters distinguish catalog labels from linked documents", () => {
+  const rows = compounds.map(regulatoryRecord);
+  assert.ok(filterRegulatory(rows, " SEMAGLUTIDE ", "approved", "none").length);
+  assert.deepEqual(filterRegulatory(rows, "021839", "approved", "FDA").map(r => r.slug), ["igf-1"]);
+  assert.equal(filterRegulatory(rows, "021839", "", "DailyMed").length, 0);
+  assert.ok(filterRegulatory(rows, "tesamorelin", "", "DailyMed").length);
+  for (const record of compounds) {
+    const row = regulatoryRecord(record);
+    assert.equal(row.market, record.market);
+    for (const doc of row.documents) {
+      const claim = record.claims.find(c => c.id === doc.id)!;
+      assert.ok(!claim.placeholder && doc.date);
+      assert.equal(doc.url, claim.locator?.url ?? claim.url);
+    }
+    assert.deepEqual(regulatoryRecord({
+      ...record, claims: record.claims.map(c => ({ ...c, placeholder: true })),
+    }).documents, []);
   }
 });

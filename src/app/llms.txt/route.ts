@@ -16,6 +16,7 @@ export function GET() {
     `- [Catalog Home](${absoluteUrl("/")}): Browse peptides and bioactive proteins by family and evidence tier`,
     `- [Compound explorer](${absoluteUrl("/explore")}): Filter and compare records by evidence and molecular data`,
     `- [Molecular reference](${absoluteUrl("/molecular-reference")}): Look up cited molar masses and inspect sequence positions`,
+    `- [U.S. regulatory status explorer](${absoluteUrl("/regulatory")}): Browse catalog labels and linked FDA and DailyMed citations`,
     `- [Method](${absoluteUrl("/method")}): Evidence tiers, primary-source criteria, and review methodology`,
     `- [Editorial standards and trust](${absoluteUrl("/trust")}): Evidence labels, citation standards, and medical disclaimer`,
     `- [Glossary](${absoluteUrl("/glossary")}): Peptide, protein, and pharmacology terminology`,
