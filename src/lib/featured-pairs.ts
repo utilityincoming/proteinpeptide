@@ -6,6 +6,90 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "glucagon-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "Why do the two hypoglycemia studies use different time windows?",
+    answer: "The lispro trial counted episodes over 30 days, including those without symptoms. The glucagon study asked whether glucose recovered within 30 minutes after investigators induced hypoglycemia. One measure describes how often episodes occurred. The other describes what happened after an episode began.",
+    citations: ["pmid-26681725", "pmid-9000704"],
+  },
+  "glucagon-vs-insulin-aspart": {
+    edited: "2026-12-14",
+    question: "What changed between visits or periods in these crossover studies?",
+    answer: "The glucagon investigators compared intranasal and intramuscular delivery in adults with type 1 diabetes. The pump study compared periods using aspart, glulisine and lispro. Only the glucagon result gives the proportion of visits meeting a glucose recovery criterion within 30 minutes.",
+    citations: ["pmid-26681725", "pmid-21457066"],
+  },
+  "glucagon-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Did both studies investigate low glucose levels?",
+    answer: "The glucagon study deliberately induced hypoglycemia and tracked recovery. The glulisine pump study used unexplained hyperglycemia or perceived infusion set occlusion as its primary endpoint. Hyperglycemia refers to high glucose, so the pump endpoint cannot tell us how quickly participants recovered from low glucose.",
+    citations: ["pmid-26681725", "pmid-21457066"],
+  },
+  "glucagon-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Can the 52-week HbA1c result tell us how quickly glucose recovered?",
+    answer: "Mean HbA1c fell from 8.6% to 7.2% with detemir in a type 2 diabetes trial. The glucagon investigators studied adults with type 1 diabetes and checked glucose recovery within 30 minutes. A change in group mean HbA1c gives no recovery time for individual episodes.",
+    citations: ["pmid-26681725", "pmid-18204830"],
+  },
+  "glucagon-vs-insulin-glargine": {
+    edited: "2026-12-14",
+    question: "What do the percentages for glucagon and glargine count?",
+    answer: "The glucagon percentages describe visits meeting a recovery criterion after induced hypoglycemia. The glargine figure of 7.1% is the mean HbA1c level at 52 weeks. Reading that figure as the share of participants meeting a glucose target would change its meaning.",
+    citations: ["pmid-26681725", "pmid-18204830"],
+  },
+  "glucagon-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Which trial counted visits and which counted people?",
+    answer: "The glucagon crossover study counted visits in which glucose recovered within 30 minutes. DEVOTE counted participants who had a first major cardiovascular event, including 8.5% of those assigned to degludec. A participant in a crossover study can contribute visits under different conditions.",
+    citations: ["pmid-26681725", "pmid-28605603"],
+  },
+  "insulin-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Was regular human insulin the comparator in DEVOTE?",
+    answer: "DEVOTE compared insulin degludec with insulin glargine. The 9.3% figure for first major cardiovascular events belongs to the glargine group. The Humulin R label describes glycemic control in adults and children with diabetes and supplies no corresponding DEVOTE event rate.",
+    citations: ["insulin-humulin", "pmid-28605603"],
+  },
+  "insulin-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Does the detemir trial cover the full age and disease range of the Humulin R indication?",
+    answer: "The Humulin R label covers adults and children with diabetes mellitus. The cited 52-week trial compared detemir with glargine in type 2 diabetes. Its HbA1c findings cannot establish a comparison with regular human insulin across the full labeled population.",
+    citations: ["insulin-humulin", "pmid-18204830"],
+  },
+  "insulin-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Where does human insulin enter the comparison of pump outcomes?",
+    answer: "The human insulin entry supplies a structural reference with a 21-residue A chain and a 30-residue B chain. The pump investigators compared glulisine, aspart and lispro. Their finding of similar endpoint HbA1c across periods leaves the comparison with regular human insulin unanswered.",
+    citations: ["insulin-uniprot", "pmid-21457066"],
+  },
+  "insulin-aspart-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Is finding no HbA1c difference the same as meeting a noninferiority criterion?",
+    answer: "The aspart pump study found no difference in endpoint HbA1c across three analogs. That observation alone cannot establish equivalence. DEVOTE tested a prespecified noninferiority criterion for cardiovascular events and found that degludec met it against glargine. The criterion applies to that particular comparison and outcome.",
+    citations: ["pmid-21457066", "pmid-28605603"],
+  },
+  "insulin-degludec-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Which participants contributed to the cardiovascular event estimate?",
+    answer: "DEVOTE enrolled adults with type 2 diabetes at high cardiovascular risk. Its hazard ratio of 0.91 compares degludec with glargine. The glulisine study followed people with type 1 diabetes using pumps, so the DEVOTE estimate cannot describe cardiovascular risk during the glulisine periods.",
+    citations: ["pmid-28605603", "pmid-21457066"],
+  },
+  "insulin-detemir-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "How did the two trials compare HbA1c across insulin analogs?",
+    answer: "The detemir trial reported mean HbA1c of 7.2% with detemir and 7.1% with glargine at 52 weeks. The difference was statistically nonsignificant. The pump trial compared HbA1c across glulisine, aspart and lispro periods. The two studies share a measurement but have no treatment group in common.",
+    citations: ["pmid-18204830", "pmid-21457066"],
+  },
+  "insulin-detemir-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "Does 7.2 mean the same thing in both trial reports?",
+    answer: "In the detemir trial, 7.2% was the group mean HbA1c at 52 weeks. In the lispro trial, 7.2 was the average number of hypoglycemic episodes per 30 days with regular human insulin. Participants averaged 6.4 episodes with lispro. The repeated number has different units and belongs to different groups.",
+    citations: ["pmid-18204830", "pmid-9000704"],
+  },
+  "insulin-glargine-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Does a glycemic control indication answer questions about pump performance?",
+    answer: "The Lantus label describes glycemic control in adults and children with diabetes. The glulisine study tracked unexplained hyperglycemia or perceived infusion set occlusion in pump users. The label alone gives no estimate of how often either event occurred during the pump study.",
+    citations: ["glargine-lantus-indication", "pmid-21457066"],
+  },
   "bpc-157-vs-humanin": {
     edited: "2026-12-14",
     question: "Did the two experiments measure how cells survived injury?",
