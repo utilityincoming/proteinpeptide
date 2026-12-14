@@ -121,6 +121,8 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "octreotide-identity",
+        highlight: "Octreotide acetate is a cyclic octapeptide that mimics somatostatin.",
+        limitation: "The structural description cannot quantify changes in growth hormone levels in people with acromegaly.",
         tier: "reference",
         text: "Octreotide acetate is a cyclic octapeptide whose actions mimic somatostatin. It is not a fragment of growth hormone.",
         source:
@@ -153,6 +155,8 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "insulin-uniprot",
+        highlight: "Disulfide bonds join the 21-residue A chain and 30-residue B chain of mature human insulin.",
+        limitation: "The chain lengths alone cannot predict when a particular insulin formulation reaches peak activity.",
         locator: {
           label: "Feature table · Insulin A and B chains and disulfide bonds",
           url: "https://rest.uniprot.org/uniprotkb/P01308.tsv?fields=accession,sequence,ft_peptide,ft_disulfid",
@@ -221,6 +225,8 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "epo-uniprot",
+        highlight: "The EPO gene encodes erythropoietin, a secreted glycoprotein that regulates red blood cell production.",
+        limitation: "The protein record cannot establish how often people receiving epoetin require transfusions.",
         tier: "reference",
         text: "Erythropoietin is the product of EPO, a secreted glycoprotein that regulates erythrocyte production.",
         source: "UniProtKB P01588 (EPO). Registry lookup.",
@@ -252,6 +258,8 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "gcsf-uniprot",
+        highlight: "The CSF3 gene encodes granulocyte colony-stimulating factor, a cytokine that drives neutrophil production.",
+        limitation: "This description of the endogenous cytokine cannot quantify infection rates during filgrastim treatment.",
         tier: "reference",
         text: "Granulocyte colony-stimulating factor is the product of CSF3, a secreted cytokine that drives neutrophil production.",
         source: "UniProtKB P09919 (CSF3). Registry lookup.",

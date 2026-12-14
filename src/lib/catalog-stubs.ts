@@ -640,6 +640,8 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "insulin-lispro-identity",
+        highlight: "Insulin lispro reverses the amino acids at B28 and B29 relative to human insulin.",
+        limitation: "The sequence comparison alone cannot establish how long glucose lowering lasts.",
         locator: {
           label: "SPL version 87 · §11 Description",
           url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87#section-10",
@@ -743,6 +745,8 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "darbepoetin-identity",
+        highlight: "Darbepoetin alfa carries five N-linked carbohydrate chains, compared with three on recombinant human erythropoietin.",
+        limitation: "The number of carbohydrate chains alone cannot establish the plasma half-life of either protein.",
         tier: "reference",
         text:
           "Darbepoetin alfa is a 165-amino-acid erythropoiesis-stimulating protein. It has five N-linked carbohydrate chains, compared with three on recombinant human erythropoietin.",
@@ -775,6 +779,8 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "pegfilgrastim-identity",
+        highlight: "Pegfilgrastim links filgrastim to monomethoxy polyethylene glycol.",
+        limitation: "The identity of the conjugate cannot establish its effect on febrile neutropenia rates relative to filgrastim.",
         tier: "reference",
         text:
           "Pegfilgrastim is a conjugate of filgrastim and monomethoxy polyethylene glycol.",
@@ -910,6 +916,8 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "liraglutide-victoza",
+        highlight: "The Victoza label lists glycemic control in people aged 10 years and older with type 2 diabetes alongside diet and exercise.",
+        limitation: "The indication alone cannot quantify the change in HbA1c relative to another GLP-1 analog.",
         summary: "The Victoza label lists glycemic control alongside diet and exercise in people aged 10 years and older with type 2 diabetes. It also lists reduction of major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease. The label excludes type 1 diabetes.",
         tier: "clinical",
         text: "Victoza is indicated as an adjunct to diet and exercise to improve glycemic control in patients 10 years and older with type 2 diabetes mellitus, and to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. It should not be used in patients with type 1 diabetes mellitus.",
@@ -933,6 +941,8 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "dulaglutide-identity",
+        highlight: "The Trulicity label describes two identical chains, each linking a GLP-1 analog to a modified human IgG4 Fc portion.",
+        limitation: "The fusion structure alone cannot establish how quickly dulaglutide leaves the circulation.",
         tier: "reference",
         text:
           "The Trulicity label describes dulaglutide as a fusion protein with two identical chains. Each contains a GLP-1 analog linked to a modified human IgG4 Fc portion.",
@@ -1039,6 +1049,8 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "leuprolide-lupron-375",
+        highlight: "The Lupron Depot label lists management of endometriosis, including pain and lesions.",
+        limitation: "The indication alone cannot establish how often pain recurs after treatment ends.",
         summary: "The Lupron Depot 3.75 mg label lists management of endometriosis, including pain and lesions. A separate indication covers preoperative hematologic improvement with iron in women with anemia due to uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",
         tier: "clinical",
         text: "Lupron Depot 3.75 mg is indicated for management of endometriosis, including pain relief and reduction of endometriotic lesions, and, with iron, for preoperative hematologic improvement of women with anemia caused by uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",

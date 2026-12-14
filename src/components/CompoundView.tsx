@@ -313,7 +313,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const groups = groupClaimsByTier(visibleClaims);
   const classLabel = CLASS_META[compound.molecularClass].label;
   const opening = compoundOpening(compound);
-  const finding = visibleClaims.find(claim => claim.limitation);
+  const finding = visibleClaims.find(claim => !claim.placeholder && claim.limitation);
 
   return (
     <article data-research-compound={compound.slug} className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
@@ -377,7 +377,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       {finding && (
         <section aria-labelledby="summary-title" className="mt-6 border-l-2 border-reference pl-4">
           <h2 id="summary-title" className="font-serif text-2xl text-ink">Evidence summary</h2>
-          <p className="mt-2 leading-relaxed text-ink">{finding.summary ?? finding.text}</p>
+          <p className="mt-2 leading-relaxed text-ink">{finding.highlight ?? finding.summary ?? finding.text}</p>
           <p className="mt-2 leading-relaxed text-ink-soft">{finding.limitation}</p>
           <p className="mt-2 font-sans text-sm text-muted">
             <TierBadge tier={finding.tier} />{" "}

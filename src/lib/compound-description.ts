@@ -6,7 +6,7 @@ export function compoundDescription(compound: Compound): string {
   const group = CLASS_META[compound.molecularClass].label;
   const filing = compound.market === "research_use_only" ? MARKET_META[compound.market].label : group;
   const claims = citedClaims(compound);
-  if (claims.some(c => c.limitation)) {
+  if (claims.some(c => c.limitation && !c.highlight)) {
     const count = molecularData(compound).count;
     if (!count || !claims.some(c => c.tier === "preclinical" && !c.placeholder)) {
       return compound.overview;

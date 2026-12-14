@@ -536,3 +536,16 @@ test("identity observations preserve tier and distinguish precursors from record
     assert.equal(row(slug).residueCount, null);
   }
 });
+
+test("each sourced record has a summary and new highlights cite its strongest tier", () => {
+  for (const record of compounds) {
+    const claims = record.claims.filter(c => !c.placeholder && c.source.trim());
+    if (!claims.length) continue;
+    const finding = claims.find(c => c.limitation);
+    assert.ok(finding, record.slug);
+    if (finding.highlight) {
+      assert.equal(finding.tier, EVIDENCE_TIERS.find(t => claims.some(c => c.tier === t)), record.slug);
+      assert.ok(finding.highlight.endsWith(".") && finding.limitation?.endsWith("."));
+    }
+  }
+});
