@@ -8,12 +8,13 @@
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0 --port 3847",
     "check:integrity": "NODE_ENV=production tsx scripts/check-integrity.mjs",
+    "check:voice": "node scripts/check-voice.mjs",
     "prebuild": "npm run check:integrity",
     "build": "next build",
     "start": "next start --hostname 0.0.0.0 --port 3847",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "tsx --test src/lib/compound.test.ts"
+    "test": "tsx --test src/lib/compound.test.ts && node --test scripts/check-voice.test.mjs"
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
@@ -32,6 +33,7 @@
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.5.1",
+    "node-html-parser": "^9.0.22",
     "tailwindcss": "^4",
     "tsx": "^4.23.16",
     "typescript": "^6.0.3"
