@@ -84,3 +84,9 @@ The audit counts 168 dedicated answers and 624 pages with entirely reused eviden
 Starting from merge 3476457, twelve comparisons gained dedicated answers. All 15 pairs across ferritins, globins and antioxidant enzymes now have dedicated answers. Four additional comparisons cover lipid transport alongside metabolic signaling.
 
 Nine of the twelve pages previously reused every evidence paragraph. The other three already had at least one unique excerpt but lacked an answer connecting the two records. The audit counts 180 dedicated answers and 615 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+## Batch 10, December 14, 2026
+
+Starting from merge 5f93493, six endocrine and six reproductive comparisons gained dedicated answers. All twelve previously reused every evidence paragraph. The new answers distinguish hormone secretion from transport, explain receptor signaling and show how to count separate chains within a precursor.
+
+The audit counts 192 dedicated answers and 603 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 88 endocrine and 60 reproductive pages.
