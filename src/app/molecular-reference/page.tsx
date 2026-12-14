@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { ToolNav } from "@/components/ResearchTools";
 import { Suspense } from "react";
 import { compounds } from "@/lib/catalog";
@@ -21,6 +22,11 @@ export default function MolecularReference() {
         The catalog lists molar mass for {records.filter(r => r.weight != null).length} of {records.length} compounds
         and sequence positions for {records.filter(r => r.strands.length).length}. Mass comes from the cited record.
         A sequence alone can omit chemical modifications that affect mass.
+      </p>
+      <p className="my-4 max-w-3xl text-sm text-ink-soft">
+        See how the catalog records two chains for{" "}
+        <Link href="/compounds/insulin" className="text-nitrogen underline">insulin</Link> and preserves modified residues for{" "}
+        <Link href="/compounds/ghrp-2" className="text-nitrogen underline">GHRP-2</Link>.
       </p>
       <Suspense fallback={<p>Loading records…</p>}><Inspector records={records} /></Suspense>
     </div>

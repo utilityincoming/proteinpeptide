@@ -31,6 +31,11 @@ export default function RegulatoryPage() {
           {" "}<Link className="text-nitrogen underline" href="/method#regulatory">How to read these labels</Link>
         </p>
       </aside>
+      <p className="my-4 max-w-3xl text-sm text-ink-soft">
+        Examples of FDA sources include the{" "}
+        <Link href="/compounds/igf-1#claim-igf1-mecasermin" className="text-nitrogen underline">Increlex approval letter</Link> and the{" "}
+        <Link href="/compounds/epo#claim-epo-epoetin" className="text-nitrogen underline">Epogen label</Link>.
+      </p>
       <Suspense fallback={<p>Loading {records.length} records…</p>}><Directory records={records} /></Suspense>
     </div>
   );

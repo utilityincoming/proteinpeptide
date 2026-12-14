@@ -3,7 +3,7 @@ import json
 import unittest
 from html.parser import HTMLParser
 from http.client import HTTPConnection
-from urllib.parse import urljoin
+from urllib.parse import unquote, urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
@@ -18,6 +18,8 @@ class Page(HTMLParser):
         self.graph = []
         self.json_text = None
         with urlopen(LOCAL + path, timeout=15) as response:
+            self.final_url = response.geturl()
+            self.robots_headers = response.headers.get_all("X-Robots-Tag", [])
             self.html = response.read().decode()
         self.feed(self.html)
         self.close()
@@ -251,6 +253,11 @@ class ProductionSEO(unittest.TestCase):
     def test_sitemap_metadata(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             entries = ElementTree.parse(response).getroot()
+        # Reuse the metadata requests to audit links in the initial HTML.
+        destinations = set()
+        edges = {}
+        targets = {}
+        fragments = set()
         descriptions = set()
         for entry in entries:
             url = entry.findtext("{*}loc")
@@ -259,6 +266,33 @@ class ProductionSEO(unittest.TestCase):
                 page = Page(path)
                 meta = {a.get("property") or a.get("name"): a.get("content")
                         for tag, a in page.tags if tag == "meta"}
+                self.assertEqual(url, ORIGIN + path)
+                self.assertEqual(page.final_url, LOCAL + path)
+                canonical = [a["href"] for tag, a in page.tags
+                             if tag == "link" and a.get("rel") == "canonical"]
+                self.assertEqual(canonical, [ORIGIN if path == "/" else url])
+                directives = page.robots_headers + [
+                    a.get("content", "") for tag, a in page.tags
+                    if tag == "meta" and a.get("name", "").lower() in ("robots", "googlebot")
+                ]
+                for directive in directives:
+                    self.assertNotRegex(directive.lower(), r"\b(noindex|nofollow|none)\b")
+                ids = [a["id"] for _, a in page.tags if a.get("id")]
+                targets[path] = set(ids)
+                self.assertEqual(len(ids), len(targets[path]), "Repeated HTML id")
+                edges[path] = set()
+                for tag, attrs in page.tags:
+                    if tag != "a" or not attrs.get("href") or "download" in attrs:
+                        continue
+                    link = urlsplit(urljoin(url, attrs["href"]))
+                    if link.netloc != urlsplit(ORIGIN).netloc:
+                        continue
+                    destination = link.path or "/"
+                    destinations.add((path, destination))
+                    if link.fragment:
+                        fragments.add((path, destination, unquote(link.fragment)))
+                    if not link.query and "nofollow" not in attrs.get("rel", "").lower().split():
+                        edges[path].add(destination)
                 self.assertEqual(meta["og:url"].rstrip("/"), url.rstrip("/"))
                 self.assertNotEqual(meta["og:title"], "Protein Peptide")
                 self.assertTrue(meta["description"])
@@ -273,6 +307,19 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(meta["twitter:title"], meta["og:title"])
                     self.assertTrue(meta["og:image"])
                     self.assertTrue(meta["twitter:image"])
+
+        for source, destination in sorted(destinations):
+            self.assertIn(destination, targets, (source, destination))
+        for source, destination, anchor in sorted(fragments):
+            self.assertIn(anchor, targets.get(destination, set()), (source, destination, anchor))
+        for path in ("/clinical-research", "/explore", "/regulatory", "/molecular-reference"):
+            self.assertTrue(any(link.startswith("/compounds/") for link in edges[path]), path)
+
+        # Verify discovery from the homepage without relying on JS or query URLs.
+        reached = {"/"}
+        for _ in range(2):
+            reached |= {link for path in reached for link in edges[path]}
+        self.assertEqual(reached, set(targets))
 
     def test_comparison_cards(self):
         page = Page("/compare/insulin-vs-liraglutide")

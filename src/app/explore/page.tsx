@@ -20,6 +20,12 @@ export default function ExplorePage() {
         Filter by the evidence each record cites. Open a tier to read its claims, or select up to four compounds to compare.
         {" "}<Link className="text-nitrogen underline" href="/method#evidence-tiers">Evidence key</Link>
       </p>
+      <p className="my-4 max-w-3xl text-sm text-ink-soft">
+        For a starting point, open the records for{" "}
+        <Link href="/compounds/ferritin-heavy" className="text-nitrogen underline">ferritin heavy chain</Link> and{" "}
+        <Link href="/compounds/ferritin-light" className="text-nitrogen underline">ferritin light chain</Link>, or{" "}
+        <Link href="/compare/ferritin-heavy-vs-ferritin-light" className="text-nitrogen underline">compare the two chains</Link>.
+      </p>
       <Suspense fallback={<p className="mt-6">Loading explorer…</p>}><Explorer /></Suspense>
     </div>
   );
