@@ -6,6 +6,108 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "bdnf-vs-becaplermin": {
+    edited: "2026-12-14",
+    question: "Does closure of a neuropathic ulcer show that neurons survived?",
+    answer: "The becaplermin trial counted complete ulcer closure in people with diabetic neuropathic ulcers. Here, neuropathic describes the ulcers at enrollment. The BDNF entry concerns survival of selected developing neurons. A closed wound gives no count of surviving neurons.",
+    citations: ["bdnf-uniprot", "pmid-9589248"],
+  },
+  "becaplermin-vs-fgf1": {
+    edited: "2026-12-14",
+    question: "Can the ulcer closure figures tell us how many new vessels formed?",
+    answer: "One becaplermin gel arm had 50% complete closure compared with 35% for placebo gel alongside wound care. Those percentages count participants whose ulcers closed. FGF1 participates in blood vessel formation, but the 15 percentage point difference gives no measure of vessel formation.",
+    citations: ["pmid-9589248", "fgf1-uniprot"],
+  },
+  "becaplermin-vs-fgf2": {
+    edited: "2026-12-14",
+    question: "Which comparison supports the 50% closure figure for becaplermin?",
+    answer: "The investigators compared one becaplermin gel arm with placebo gel alongside wound care. The FGF2 record describes binding to FGFR1 through FGFR4 and roles in cell survival and division. It supplies no ulcer closure rate for an FGF2 arm.",
+    citations: ["pmid-9589248", "fgf2-uniprot"],
+  },
+  "becaplermin-vs-follistatin": {
+    edited: "2026-12-14",
+    question: "Which study can separate the effect of a gel from background wound care?",
+    answer: "The becaplermin trial included a placebo gel group receiving wound care, giving researchers a comparison for complete closure. The follistatin study traced circulating protein to the liver at rest and during exercise. Neither condition tested a wound treatment.",
+    citations: ["pmid-9589248", "pmid-26652766"],
+  },
+  "becaplermin-vs-ngf": {
+    edited: "2026-12-14",
+    question: "Would the becaplermin result tell a patient whether feeling returned after closure?",
+    answer: "The trial recorded whether chronic diabetic neuropathic ulcers closed. NGF supports the maintenance of sensory neurons, which raises a separate question about sensation. Answering it would require a sensory assessment after closure.",
+    citations: ["pmid-9589248", "ngf-uniprot"],
+  },
+  "becaplermin-vs-nt-3": {
+    edited: "2026-12-14",
+    question: "Does the term neuropathic identify the sensory neurons involved in the ulcer trial?",
+    answer: "The trial description identifies people with diabetic neuropathic lower-extremity ulcers. It gives no breakdown by sensory neuron population. Neurotrophin-3 may support neurons involved in sensing internal organs and body position. The closure figures cannot isolate an effect on either population.",
+    citations: ["pmid-9589248", "nt-3-uniprot"],
+  },
+  "becaplermin-vs-nt-4": {
+    edited: "2026-12-14",
+    question: "Can ulcer closure reveal the source of a peripheral nerve signal?",
+    answer: "The neurotrophin-4 entry describes survival signals that travel from target tissues to peripheral neurons. The becaplermin investigators recorded whether ulcers closed. That outcome cannot identify which tissues sent a signal or whether neurotrophin-4 played a role.",
+    citations: ["pmid-9589248", "nt-4-uniprot"],
+  },
+  "becaplermin-vs-plgf": {
+    edited: "2026-12-14",
+    question: "Did the ulcer trial measure the movement of endothelial cells?",
+    answer: "PlGF promotes endothelial cell migration and proliferation. The becaplermin trial counted complete closure of lower-extremity ulcers. Tracking how far individual cells moved would require a different measurement, even in an ulcer that closed completely.",
+    citations: ["pmid-9589248", "plgf-uniprot"],
+  },
+  "becaplermin-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Can the becaplermin trial distinguish the two forms of VEGF-B?",
+    answer: "The distinction between VEGF-B186 and VEGF-B167 matters for interpreting binding data. UniProt describes how processing of VEGF-B186 regulates neuropilin-1 binding. The becaplermin trial compared gel groups by ulcer closure and provides no evidence about which form was present.",
+    citations: ["pmid-9589248", "vegf-b-uniprot"],
+  },
+  "bdnf-vs-egf": {
+    edited: "2026-12-14",
+    question: "Why does the protein with the later end position have the shorter chain?",
+    answer: "EGF occupies positions 971–1023 of its precursor, giving 53 residues when both ends count. Mature BDNF starts much earlier in its own precursor at 129 and runs through 247, giving 119 residues. The high position number for EGF reflects where the chain begins.",
+    citations: ["bdnf-uniprot", "egf-uniprot"],
+  },
+  "egf-vs-fgf2": {
+    edited: "2026-12-14",
+    question: "How does the EGF trial define success beyond cell division?",
+    answer: "The FGF2 entry describes cell division and survival. The EGF trial required complete healing of a chronic diabetic foot ulcer for a participant to count toward the reported healing rate. Evidence that cells divided would leave the extent of healing unresolved.",
+    citations: ["pmid-29902542", "fgf2-uniprot"],
+  },
+  "egf-vs-ngf": {
+    edited: "2026-12-14",
+    question: "Do the similar names EGF and NGF refer to growth in the same tissues?",
+    answer: "UniProt describes EGF as stimulating growth in several epidermal and epithelial tissues. The NGF entry focuses on development and maintenance of sensory and sympathetic neurons. A study of epithelial growth alone would miss the neuronal effects described for NGF.",
+    citations: ["egf-uniprot", "ngf-uniprot"],
+  },
+  "egf-vs-nt-3": {
+    edited: "2026-12-14",
+    question: "Can the EGF healing rate predict recovery of position sense?",
+    answer: "The 73.2% figure counts participants whose chronic diabetic foot ulcers healed completely with topical recombinant EGF. Neurotrophin-3 may support sensory neurons involved in body position sense. The healing percentage gives no estimate of how many participants regained that ability.",
+    citations: ["pmid-29902542", "nt-3-uniprot"],
+  },
+  "egf-vs-nt-4": {
+    edited: "2026-12-14",
+    question: "Does the EGF tissue description identify the source of neurotrophin-4 signals?",
+    answer: "The EGF entry names epithelial tissues that respond to a growth factor. The neurotrophin-4 entry describes target tissues that send survival signals to peripheral neurons. A tissue that responds to EGF would need separate evidence to qualify as a source of neurotrophin-4.",
+    citations: ["egf-uniprot", "nt-4-uniprot"],
+  },
+  "egf-vs-palifermin": {
+    edited: "2026-12-14",
+    question: "Why does a higher percentage favor EGF while a lower one favors palifermin?",
+    answer: "Complete healing of diabetic foot ulcers occurred in 73.2% of the topical EGF group and 50.6% of its placebo group. During intensive treatment for blood cancers, severe oral mucositis occurred in 63% with palifermin and 98% with placebo. The first trial counted recovery and the second counted a complication.",
+    citations: ["pmid-29902542", "pmid-15602019"],
+  },
+  "egf-vs-plgf": {
+    edited: "2026-12-14",
+    question: "Which cell types distinguish the growth responses to EGF and PlGF?",
+    answer: "The EGF record describes growth in epidermal and epithelial tissues. PlGF binds VEGFR-1 and promotes movement and proliferation of endothelial cells. The similar terms epithelial and endothelial refer to different targets in these two descriptions.",
+    citations: ["egf-uniprot", "plgf-uniprot"],
+  },
+  "egf-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Could endothelial cell growth explain the difference between the EGF trial groups?",
+    answer: "Complete healing was 22.6 percentage points more frequent with topical recombinant EGF than with placebo. VEGF-B supports endothelial cell growth, but the healing rates alone cannot establish whether VEGF-B contributed to that difference.",
+    citations: ["pmid-29902542", "vegf-b-uniprot"],
+  },
   "ngf-vs-nt-4": {
     edited: "2026-12-14",
     question: "What does each entry tell us about how neurons receive support?",

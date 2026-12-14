@@ -120,3 +120,9 @@ The audit counts 242 dedicated answers and 553 pages with entirely reused eviden
 Starting from merge dc64848, nineteen comparisons gained dedicated answers. All 28 pairs among BDNF, NGF, neurotrophin-3, neurotrophin-4, FGF1, FGF2, PlGF and VEGF-B now have dedicated answers. The answers distinguish receptor binding from cell responses and explain how protein forms and chain boundaries affect residue counts.
 
 The audit counts 261 dedicated answers and 534 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 34 of 66 growth factor pages.
+
+## Batch 16, December 14, 2026
+
+Starting from merge 966eddd, seventeen comparisons gained dedicated answers. All growth factor comparisons involving becaplermin or EGF now have dedicated answers. The new answers distinguish ulcer closure from recovery of sensation and explain why a lower incidence of severe oral mucositis and a higher rate of complete healing each favor the respective study treatment.
+
+The audit counts 278 dedicated answers and 517 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 17 of 66 growth factor pages.
