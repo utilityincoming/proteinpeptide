@@ -6,3 +6,19 @@ export const SITE_URL = "https://proteinpeptide.com";
 export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
 }
+
+export function pageMetadata(title: string, description: string, url: string) {
+  const images = [{
+    url: "/opengraph-image",
+    width: 1200,
+    height: 630,
+    alt: "Protein and peptide reference catalog. The human insulin backbone is shown in blue and green.",
+  }];
+  return {
+    title: url === "/" ? { absolute: title } : title,
+    description,
+    alternates: { canonical: url },
+    openGraph: { title, description, url, images, siteName: "Protein Peptide", type: "website" as const },
+    twitter: { title, description, images, card: "summary_large_image" as const },
+  };
+}

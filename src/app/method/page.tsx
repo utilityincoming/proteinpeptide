@@ -1,13 +1,13 @@
+import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import type { Metadata } from "next";
 import { EVIDENCE_TIERS, MARKET_META, TIER_META } from "@/lib/compound";
 
-export const metadata: Metadata = {
-  title: "How we cite claims",
-  description:
-    "How Protein Peptide cites claims, groups evidence, and labels compound records.",
-  alternates: { canonical: "/method" },
-};
+export const metadata: Metadata = pageMetadata(
+  "How we cite claims",
+  "How Protein Peptide cites claims, groups evidence, and labels compound records.",
+  "/method",
+);
 
 export default function MethodPage() {
   return (

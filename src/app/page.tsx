@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,10 +9,11 @@ import { classPath, hubs } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
 import { EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
-export const metadata: Metadata = {
-  title: { absolute: "Protein and peptide catalog — sequences and evidence tiers" },
-  alternates: { canonical: "/" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Protein and peptide catalog — sequences and evidence tiers",
+  "Protein and peptide identities, evidence tiers, and source dates. Research-use-only entries are listed separately.",
+  "/",
+);
 
 const previewSize = 8;
 const catalogParts = catalogByPart().map(({ meta, classes }) => {

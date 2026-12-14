@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import { GuideLinks } from "@/components/GuideLinks";
 import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import { ComparisonDirectory } from "@/components/ComparisonDirectory";
@@ -9,11 +10,11 @@ import { CLASS_META, MARKET_META, citedClaims, groupClaimsByTier } from "@/lib/c
 import { evidenceStatus } from "@/lib/evidence-copy";
 import { molecularData } from "@/lib/molecular-data";
 
-export const metadata: Metadata = {
-  title: "Compare compounds",
-  description: "Compare sequences, molecular data, and cited evidence across up to four compound records.",
-  alternates: { canonical: "/compare" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Compare compounds",
+  "Compare sequences, molecular data, and cited evidence across up to four compound records.",
+  "/compare",
+);
 
 export default function ComparePage() {
   const pairs = indexableComparisonPairs();

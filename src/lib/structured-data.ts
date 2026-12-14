@@ -1,4 +1,4 @@
-import { latestReview } from "./compare-pairs";
+import { comparisonModified, latestReview } from "./compare-pairs";
 import { editorial } from "./editorial";
 import {
   CLASS_META,
@@ -164,7 +164,7 @@ export function compoundJsonLd(compound: Compound, comparison?: Compound) {
       first.substance, second.substance,
       {
         "@type": "Article", "@id": `${url}#article`, headline: name,
-        mainEntityOfPage: { "@id": url }, about, dateModified: lastReviewed,
+        mainEntityOfPage: { "@id": url }, about, dateModified: comparisonModified(compound, comparison),
       },
       {
         "@type": "MedicalWebPage", "@id": url, url, name,

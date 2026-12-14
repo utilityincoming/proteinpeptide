@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/site";
 import { GlossaryDiagrams } from "@/components/EditorialDiagrams";
 import { GlossaryIllustrations } from "@/components/GlossaryIllustrations";
 import type { Metadata } from "next";
@@ -5,11 +6,11 @@ import Link from "next/link";
 import { PeptideBackbone } from "@/components/HomeFigures";
 import { TierBadge } from "@/components/TierBadge";
 
-export const metadata: Metadata = {
-  title: "Illustrated glossary",
-  description: "Illustrated definitions of residue, peptide bond, termini, helix, sheet, D-residues, cyclic peptides, alignment terms, and evidence tier in the Protein Peptide catalog.",
-  alternates: { canonical: "/glossary" },
-};
+export const metadata: Metadata = pageMetadata(
+  "Illustrated glossary",
+  "Illustrated definitions of residue, peptide bond, termini, helix, sheet, D-residues, cyclic peptides, alignment terms, and evidence tier in the Protein Peptide catalog.",
+  "/glossary",
+);
 
 const linkStyle = "text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen";
 const termStyle = "scroll-mt-24 py-4";
