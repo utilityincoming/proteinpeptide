@@ -434,6 +434,8 @@ class ProductionSEO(unittest.TestCase):
     def test_comparison_evidence_depth(self):
         for pair, anchors, phrase in [
             ("mazdutide-vs-retatrutide", ["pmid-38092790", "pmid-37366315"], "week 24 endpoint"),
+            ("insulin-aspart-vs-leptin", ["pmid-21593292", "pmid-21593292"], "aspart in both periods"),
+            ("insulin-glulisine-vs-leptin", ["pmid-21457066", "pmid-21593292"], "changed basal insulin"),
             ("dulaglutide-vs-liraglutide", ["pmid-25018121", "pmid-25018121"], "AWARD-6"),
             ("insulin-aspart-vs-liraglutide", ["pmid-24443830", "pmid-24443830"], "177 participants"),
             ("insulin-glulisine-vs-liraglutide", ["pmid-21457066", "pmid-24443830"], "crossover design"),
@@ -449,8 +451,8 @@ class ProductionSEO(unittest.TestCase):
 
     def test_comparison_identity_fallback(self):
         for pair, anchors, phrase in [
-            ("insulin-aspart-vs-leptin", ["pmid-21457066", "aspart-b28"], "B28-Asp"),
-            ("insulin-glulisine-vs-leptin", ["pmid-21457066", "insulin-glulisine-pubchem"], "168324398"),
+            ("apoa1-vs-insulin-aspart", ["pmid-21457066", "aspart-b28"], "B28-Asp"),
+            ("apoa1-vs-insulin-glulisine", ["pmid-21457066", "insulin-glulisine-pubchem"], "168324398"),
         ]:
             with self.subTest(pair=pair):
                 page = Page("/compare/" + pair)

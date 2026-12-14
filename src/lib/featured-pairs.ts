@@ -6,6 +6,138 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "adiponectin-vs-insulin-aspart": {
+    edited: "2026-12-14",
+    question: "Did the decline in adiponectin distinguish aspart from regular human insulin?",
+    answer: "Serum adiponectin declined over 24 months in a randomized study of 29 people with type 2 diabetes. Researchers found no difference in the decline between the two insulin groups. Participants in both groups could also receive detemir, so the overall decline cannot be attributed to aspart alone.",
+    citations: ["pmid-23512415", "pmid-23512415"],
+  },
+  "adiponectin-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Which basal insulin appeared in the study that measured adiponectin?",
+    answer: "Participants in the adiponectin study could receive detemir alongside aspart or regular human insulin. Degludec appears in DEVOTE, which compared first major cardiovascular events with degludec and glargine. The event rates leave the effect of degludec on adiponectin unknown.",
+    citations: ["pmid-23512415", "pmid-28605603"],
+  },
+  "adiponectin-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Did the detemir study show that adiponectin stayed constant?",
+    answer: "The researchers found no significant rise in the leptin-to-adiponectin ratio during detemir treatment. Both concentrations could change in the same proportion and leave the ratio unchanged. Assessing adiponectin alone requires its individual measurements.",
+    citations: ["pmid-27150701", "pmid-27150701"],
+  },
+  "adiponectin-vs-insulin-glargine": {
+    edited: "2026-12-14",
+    question: "Does a higher leptin-to-adiponectin ratio mean adiponectin fell?",
+    answer: "The ratio rose significantly during glargine treatment in a crossover study of 32 people with type 2 diabetes. A rise in leptin with stable adiponectin could produce that result, as could a fall in adiponectin with stable leptin. The ratio cannot distinguish those explanations.",
+    citations: ["pmid-27150701", "pmid-27150701"],
+  },
+  "adiponectin-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Did the glulisine pump comparison measure the same outcome as the adiponectin study?",
+    answer: "The pump study compared endpoint HbA1c across three insulin periods in people with type 1 diabetes. The adiponectin study followed serum concentrations over 24 months in people with type 2 diabetes receiving aspart or regular insulin. Only the second result describes the protein concentration.",
+    citations: ["pmid-23512415", "pmid-21457066"],
+  },
+  "adiponectin-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "Can a count of low glucose episodes quantify insulin sensitivity?",
+    answer: "The lispro trial counted hypoglycemic episodes per 30 days. Adiponectin helps regulate insulin sensitivity through ADIPOR1 and ADIPOR2. Episode counts give no direct measure of the response to a given amount of insulin or of signaling through those receptors.",
+    citations: ["adiponectin-uniprot", "pmid-9000704"],
+  },
+  "apoa1-vs-leptin": {
+    edited: "2026-12-14",
+    question: "How does moving cholesterol differ from regulating energy balance?",
+    answer: "Apolipoprotein A-I helps cholesterol leave tissues for transport back to the liver. Leptin binds LEPR and helps regulate energy balance and body weight. Tracking cholesterol movement would leave the response to a leptin signal unresolved.",
+    citations: ["apoa1-uniprot", "leptin-uniprot"],
+  },
+  "apoa1-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Which direction does each substance move in the two protein descriptions?",
+    answer: "Apolipoprotein A-I promotes the release of cholesterol from tissues. The resistin entry concerns glucose entering fat cells and describes a possible reduction in the ability of insulin to stimulate that uptake. The two processes involve different substances moving in opposite directions.",
+    citations: ["apoa1-uniprot", "resistin-uniprot"],
+  },
+  "apoe-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Does impaired glucose tolerance in mice establish a change in lipid transport?",
+    answer: "Mice exposed to recombinant resistin showed impaired glucose tolerance. Apolipoprotein E helps transport lipids between organs through plasma. To connect the two findings, researchers would need evidence about lipid movement in the animals that received resistin.",
+    citations: ["apoe-uniprot", "pmid-11201732"],
+  },
+  "glucagon-vs-leptin": {
+    edited: "2026-12-14",
+    question: "Why did studies in type 1 diabetes use windows of 30 minutes and 16 weeks?",
+    answer: "The glucagon investigators tested recovery within 30 minutes after inducing hypoglycemia. The leptin investigators compared hormone levels at the end of two 16-week basal insulin periods. A concentration measured after weeks of treatment cannot establish the speed of recovery during an acute episode.",
+    citations: ["pmid-26681725", "pmid-21593292"],
+  },
+  "insulin-aspart-vs-leptin": {
+    edited: "2026-12-14",
+    question: "Did researchers change insulin aspart to study the difference in leptin?",
+    answer: "Participants used insulin aspart in both periods. The randomized crossover changed the basal insulin between detemir and NPH. Leptin was lower after the detemir period. Because aspart remained part of both regimens, the comparison cannot isolate its effect on leptin.",
+    citations: ["pmid-21593292", "pmid-21593292"],
+  },
+  "insulin-aspart-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Which insulin comparison produced the higher resistin measurement?",
+    answer: "In 23 people with type 1 diabetes, resistin was higher after 16 weeks with detemir than after 16 weeks with NPH insulin. Participants used aspart throughout. Measuring its contribution would require a comparison in which aspart use differed.",
+    citations: ["pmid-21593292", "pmid-21593292"],
+  },
+  "insulin-degludec-vs-leptin": {
+    edited: "2026-12-14",
+    question: "Can the shared glargine comparator connect leptin levels to cardiovascular events?",
+    answer: "DEVOTE compared degludec with glargine for first major cardiovascular events. A separate crossover study measured the leptin-to-adiponectin ratio during glargine and detemir treatment. The shared insulin name cannot link an individual hormone measurement to a later event in another study.",
+    citations: ["pmid-28605603", "pmid-27150701"],
+  },
+  "insulin-degludec-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Was degludec the insulin associated with higher resistin in the crossover trial?",
+    answer: "The crossover trial compared detemir with NPH insulin and found higher resistin after detemir. Degludec was a treatment in DEVOTE, where investigators counted cardiovascular events against a glargine comparator. Those events supply no resistin estimate for degludec.",
+    citations: ["pmid-28605603", "pmid-21593292"],
+  },
+  "insulin-detemir-vs-leptin": {
+    edited: "2026-12-14",
+    question: "Did lower leptin explain the lower energy intake with detemir?",
+    answer: "Both leptin and energy intake were lower after the detemir period than after the NPH period in 23 people with type 1 diabetes. The researchers randomized the order of basal insulin treatments. They did not independently vary leptin, so its role in the change in intake remains uncertain.",
+    citations: ["pmid-21593292", "pmid-21593292"],
+  },
+  "insulin-detemir-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Did leptin and resistin move together in the detemir trial?",
+    answer: "They moved in opposite directions. After 16 weeks with detemir, participants had higher resistin and lower leptin than after 16 weeks with NPH insulin. The same people received both basal insulins in separate periods and continued insulin aspart throughout.",
+    citations: ["pmid-21593292", "pmid-21593292"],
+  },
+  "insulin-glargine-vs-leptin": {
+    edited: "2026-12-14",
+    question: "How did the crossover design affect interpretation of the leptin ratio?",
+    answer: "The 32 participants switched between glargine and detemir without a washout period. The leptin-to-adiponectin ratio rose significantly during glargine treatment. When interpreting the second period, readers need to consider whether effects of the first treatment persisted after the switch.",
+    citations: ["pmid-27150701", "pmid-27150701"],
+  },
+  "insulin-glargine-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Did the glargine study report the same marker as the detemir and NPH trial?",
+    answer: "The glargine comparison tracked a ratio of leptin to adiponectin in people with type 2 diabetes. The detemir and NPH trial measured resistin in people with type 1 diabetes. Resistin appears in neither part of the ratio, so the ratio cannot supply a resistin value for glargine.",
+    citations: ["pmid-27150701", "pmid-21593292"],
+  },
+  "insulin-glulisine-vs-leptin": {
+    edited: "2026-12-14",
+    question: "Which part of insulin treatment changed in each crossover study?",
+    answer: "The pump study rotated participants through glulisine, aspart and lispro periods and compared HbA1c. The study measuring leptin kept aspart in both periods and changed basal insulin between detemir and NPH. Its leptin result therefore leaves the effect of glulisine open.",
+    citations: ["pmid-21457066", "pmid-21593292"],
+  },
+  "insulin-glulisine-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Does similar HbA1c across pump periods rule out a role for resistin in fat cells?",
+    answer: "The pump study found no difference in endpoint HbA1c across glulisine, aspart and lispro periods. The proposed role of resistin concerns how insulin stimulates glucose uptake in fat cells. HbA1c alone cannot isolate glucose uptake in that tissue.",
+    citations: ["pmid-21457066", "resistin-uniprot"],
+  },
+  "insulin-lispro-vs-leptin": {
+    edited: "2026-12-14",
+    question: "Can the monthly episode counts explain the leptin difference?",
+    answer: "The lispro study averaged 6.4 hypoglycemic episodes per 30 days with lispro and 7.2 with regular insulin. The leptin comparison involved detemir and NPH insulin in a separate group of 23 people. The episode counts cannot establish which of those participants had lower leptin.",
+    citations: ["pmid-9000704", "pmid-21593292"],
+  },
+  "insulin-lispro-vs-resistin": {
+    edited: "2026-12-14",
+    question: "Do the B28 and B29 positions identify a site where resistin acts?",
+    answer: "B28 and B29 identify the two amino acids whose order in lispro differs from human insulin. The resistin record describes a possible effect on insulin-stimulated glucose uptake in fat cells. That functional description supplies no binding site on the insulin B chain.",
+    citations: ["insulin-lispro-identity", "resistin-uniprot"],
+  },
   "adiponectin-vs-exenatide": {
     edited: "2026-12-14",
     question: "Can the postmeal glucose finding identify a role for adiponectin?",

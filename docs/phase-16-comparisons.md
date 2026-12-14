@@ -204,3 +204,15 @@ Five abstract checks informed six comparisons. The revised exenatide versus lixi
 | [Davies et al.](https://pubmed.ncbi.nlm.nih.gov/23275363/#abstract) | The exenatide and detemir groups had to meet both glucose and weight targets. |
 | [Heine et al.](https://pubmed.ncbi.nlm.nih.gov/16230722/#abstract) | Exenatide and glargine showed different fasting and postmeal effects despite matching rounded HbA1c declines. |
 | [Diamant et al.](https://pubmed.ncbi.nlm.nih.gov/25011946/#abstract) | Both groups continued glargine and metformin while adding exenatide or lispro. |
+
+## Batch 26, December 14, 2026
+
+Starting from merge ca1642a, twenty-two comparisons gained dedicated answers. All 66 indexable pairs involving adiponectin, leptin or resistin now have dedicated answers. The audit counts 540 dedicated answers and 255 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 23 of 276 metabolic pages.
+
+Three human study abstracts describe these proteins as measured markers during insulin treatment. Their catalog records retain reference status.
+
+| Study | Interpretation |
+| --- | --- |
+| [Herrmann et al.](https://pubmed.ncbi.nlm.nih.gov/23512415/#abstract) | Adiponectin fell over time without a detectable difference between aspart and regular human insulin groups. |
+| [Makino et al.](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | The leptin-to-adiponectin ratio alone cannot identify which concentration changed. |
+| [Zachariah et al.](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | Participants continued aspart during both basal insulin periods. Leptin was lower and resistin higher with detemir than with NPH. |
