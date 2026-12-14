@@ -126,3 +126,11 @@ The audit counts 261 dedicated answers and 534 pages with entirely reused eviden
 Starting from merge 966eddd, seventeen comparisons gained dedicated answers. All growth factor comparisons involving becaplermin or EGF now have dedicated answers. The new answers distinguish ulcer closure from recovery of sensation and explain why a lower incidence of severe oral mucositis and a higher rate of complete healing each favor the respective study treatment.
 
 The audit counts 278 dedicated answers and 517 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 17 of 66 growth factor pages.
+
+## Batch 17, December 14, 2026
+
+Starting from merge 02234d2, seventeen comparisons involving follistatin or palifermin gained dedicated answers. All 66 growth factor comparisons now have dedicated answers. The new answers distinguish liver secretion during exercise from the effects of administering a protein and explain what the incidence of severe oral mucositis can tell readers about recovery.
+
+The audit counts 295 dedicated answers and 500 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+The selected list on /compare now shows one example per represented molecular class. The full directory retains all 797 links. This reduced the local production response from 451,532 to 318,214 bytes and kept it within the existing 450,000 byte limit. Class pages retain their full selections.
