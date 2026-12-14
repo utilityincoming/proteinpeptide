@@ -9,6 +9,7 @@ import { catalogByPart, compounds } from "@/lib/catalog";
 import { EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
 export const metadata: Metadata = {
+  title: { absolute: "Protein and peptide catalog — sequences and evidence tiers" },
   alternates: { canonical: "/" },
 };
 

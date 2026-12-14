@@ -36,6 +36,11 @@ export function siteJsonLd() {
       organization(),
       {
         "@type": "WebSite",
+        potentialAction: {
+          "@type": "SearchAction",
+          target: { "@type": "EntryPoint", urlTemplate: absoluteUrl("/") + "?q={search_term_string}" },
+          "query-input": "required name=search_term_string",
+        },
         "@id": absoluteUrl("/#website"),
         name: SITE_NAME,
         url: absoluteUrl("/"),

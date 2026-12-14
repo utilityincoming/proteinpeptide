@@ -39,6 +39,12 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_catalog_search_metadata(self):
+        page = Page("/")
+        self.assertIn("<title>Protein and peptide catalog — sequences and evidence tiers</title>", page.html)
+        site, = [n for n in page.graph if n["@type"] == "WebSite"]
+        self.assertEqual(site["potentialAction"]["target"]["urlTemplate"], ORIGIN + "/?q={search_term_string}")
+
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
