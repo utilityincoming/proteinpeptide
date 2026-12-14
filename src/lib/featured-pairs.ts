@@ -6,6 +6,144 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "apoa1-vs-glucagon": {
+    edited: "2026-12-14",
+    question: "What moved in each study description?",
+    answer: "Apolipoprotein A-I helps release cholesterol from tissues for transport back to the liver. The glucagon investigators tracked a rise in blood glucose after induced hypoglycemia. Their 30-minute recovery measure gives no estimate of how much cholesterol left a tissue.",
+    citations: ["apoa1-uniprot", "pmid-26681725"],
+  },
+  "apoa1-vs-insulin": {
+    edited: "2026-12-14",
+    question: "How do you compare mature chain lengths when one hormone has two chains?",
+    answer: "Mature apolipoprotein A-I spans positions 25 through 267, giving 243 residues. Human insulin contains 21 residues in chain A and 30 in chain B. Counting both chains gives 51 residues for insulin, a difference of 192 from mature ApoA-I.",
+    citations: ["apoa1-uniprot", "insulin-uniprot"],
+  },
+  "apoa1-vs-insulin-aspart": {
+    edited: "2026-12-14",
+    question: "Does B28 in insulin aspart correspond to position 28 in the ApoA-I record?",
+    answer: "B28 identifies the 28th residue of the insulin B chain, where aspart has aspartic acid. The mature ApoA-I chain begins at position 25 of its precursor. Position 28 in that numbering is only the fourth residue of mature ApoA-I.",
+    citations: ["apoa1-uniprot", "aspart-b28"],
+  },
+  "apoa1-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Can DEVOTE show whether cholesterol release explained the event rates?",
+    answer: "DEVOTE counted first major cardiovascular events in people assigned to degludec or glargine. ApoA-I promotes cholesterol release from tissues. Linking that process to the events would require measurements of cholesterol movement in the trial participants.",
+    citations: ["apoa1-uniprot", "pmid-28605603"],
+  },
+  "apoa1-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Did the lower energy intake with detemir measure a change in cholesterol transport?",
+    answer: "The crossover study compared food energy intake during detemir and NPH insulin periods. ApoA-I helps transport cholesterol from tissues back toward the liver. The amount of energy participants consumed cannot tell us how much cholesterol their tissues released.",
+    citations: ["apoa1-uniprot", "pmid-21593292"],
+  },
+  "apoa1-vs-insulin-glargine": {
+    edited: "2026-12-14",
+    question: "How does the end of the chain differ in these records?",
+    answer: "The truncated ApoA-I chain ends at position 266, one residue before the mature chain ends. Glargine has two extra arginines at the end of the human insulin B chain. Its separate substitution at A21 changes a residue without extending the A chain.",
+    citations: ["apoa1-uniprot", "glargine-chain"],
+  },
+  "apoa1-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Why can the numbers 243 and 5,823 appear together without giving a size ratio?",
+    answer: "The 243 counts amino acid residues in mature ApoA-I. PubChem reports 5,823 grams per mole for insulin glulisine. To compare masses, a reader would need the molar mass of the same mature ApoA-I form.",
+    citations: ["apoa1-uniprot", "insulin-glulisine-pubchem"],
+  },
+  "apoa1-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "What does the number two count in the gene study and the lispro description?",
+    answer: "Researchers identified two introns within the coding region of the human gene for the major HDL protein. In lispro, two amino acids exchange positions at B28 and B29 relative to human insulin. The first count concerns gene structure and the second concerns the protein sequence.",
+    citations: ["pmid-6406984", "insulin-lispro-identity"],
+  },
+  "apoe-vs-fgf21": {
+    edited: "2026-12-14",
+    question: "Why did both groups examine liver material?",
+    answer: "The ApoE researchers used human liver transcripts to distinguish a signal peptide from the mature protein region. The FGF21 researchers compared messenger RNA levels across adult mouse tissues and found the highest expression in liver. One study asked which sequence the transcript encodes, the other where it was most abundant.",
+    citations: ["pmid-6327682", "pmid-10858549"],
+  },
+  "apoe-vs-glucagon": {
+    edited: "2026-12-14",
+    question: "Did the glucagon study measure movement of lipid particles through plasma?",
+    answer: "The glucagon investigators measured plasma FGF21 while holding insulin levels constant in participants with overweight. ApoE helps transport lipids between organs through plasma. Measuring one protein in that fluid leaves the movement of lipid particles unknown.",
+    citations: ["apoe-uniprot", "pmid-38631460"],
+  },
+  "apoe-vs-insulin": {
+    edited: "2026-12-14",
+    question: "Are a signal peptide and an insulin A chain both parts of the mature protein?",
+    answer: "The ApoE study distinguishes the signal peptide from the mature protein region. In human insulin, chain A remains part of the mature hormone. Disulfide bonds connect its 21 residues to the 30-residue B chain.",
+    citations: ["pmid-6327682", "insulin-uniprot"],
+  },
+  "apoe-vs-insulin-aspart": {
+    edited: "2026-12-14",
+    question: "Could a chain length distinguish a single amino acid substitution?",
+    answer: "ApoE variants can differ at one position while retaining all 299 residues. Insulin aspart illustrates why the residue identity matters. The term B28-Asp specifies aspartic acid at a particular site, information that a total count omits.",
+    citations: ["apoe-uniprot", "aspart-b28"],
+  },
+  "apoe-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Does the DEVOTE hazard ratio apply to a particular ApoE variant?",
+    answer: "The reported hazard ratio of 0.91 compares degludec with glargine for a first major cardiovascular event. That estimate gives no breakdown by ApoE variant. Even a 299-residue count would leave variants with single substitutions indistinguishable.",
+    citations: ["apoe-uniprot", "pmid-28605603"],
+  },
+  "apoe-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Does the leptin-to-adiponectin ratio include ApoE?",
+    answer: "The detemir and glargine crossover study used leptin in the numerator and adiponectin in the denominator. ApoE associates with lipid particles in plasma. Its concentration enters neither part of that calculation, so the ratio cannot establish whether ApoE changed.",
+    citations: ["apoe-uniprot", "pmid-27150701"],
+  },
+  "apoe-vs-insulin-glargine": {
+    edited: "2026-12-14",
+    question: "Which sequence changes would a residue count detect?",
+    answer: "A substitution in ApoE can leave the length unchanged. The same holds for the glycine substitution at A21 in glargine. The two additional arginines on the glargine B chain do change its length, so counting residues captures only part of the structural difference from human insulin.",
+    citations: ["apoe-uniprot", "glargine-chain"],
+  },
+  "apoe-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "Can similar HbA1c results across pump periods rule out differences in lipid transport?",
+    answer: "The pump trial found no difference in endpoint HbA1c across glulisine, aspart and lispro periods. ApoE helps transport lipids between organs. The glucose control result leaves open whether lipid particles moved at different rates during those periods.",
+    citations: ["apoe-uniprot", "pmid-21457066"],
+  },
+  "apoe-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "How does reversing two residues differ from replacing one?",
+    answer: "Lispro reverses the order of the residues at B28 and B29, retaining both amino acids. An ApoE variant with a single substitution replaces one amino acid with another. Both changes preserve length, but only the exchange necessarily preserves amino acid composition.",
+    citations: ["apoe-uniprot", "insulin-lispro-identity"],
+  },
+  "fgf21-vs-insulin-aspart": {
+    edited: "2026-12-14",
+    question: "Which protein did the 24-month aspart study track in serum?",
+    answer: "Researchers measured adiponectin during treatment with aspart or regular human insulin. The FGF21 entry describes increased expression of GLUT1 and glucose uptake in differentiated fat cells. A change in serum adiponectin gives no measurement of FGF21 or of GLUT1 expression.",
+    citations: ["fgf21-uniprot", "pmid-23512415"],
+  },
+  "fgf21-vs-insulin-degludec": {
+    edited: "2026-12-14",
+    question: "Was degludec part of the case report about a fall in FGF21?",
+    answer: "The patient with mitochondrial diabetes received glargine and added liraglutide. Degludec appears alongside glargine in DEVOTE, a cardiovascular trial. The shared mention of glargine cannot extend the FGF21 observation in one patient to people receiving degludec.",
+    citations: ["pmid-27212224", "pmid-28605603"],
+  },
+  "fgf21-vs-insulin-detemir": {
+    edited: "2026-12-14",
+    question: "Did the two studies follow the same blood markers over time?",
+    answer: "The three-year combination study measured fasting total and bioactive FGF21 in people with type 2 diabetes. The detemir crossover trial reported leptin and resistin after 16-week periods in people with type 1 diabetes. Those measurements cannot supply a detemir-specific FGF21 result.",
+    citations: ["pmid-35723225", "pmid-21593292"],
+  },
+  "fgf21-vs-insulin-glargine": {
+    edited: "2026-12-14",
+    question: "Can the fall in FGF21 be attributed to glargine alone?",
+    answer: "The case report describes one woman with mitochondrial diabetes who added liraglutide to existing glargine treatment. Her elevated serum FGF21 fell as glucose control improved over 14 weeks. With both treatments present, the report cannot isolate the contribution of glargine.",
+    citations: ["pmid-27212224", "pmid-27212224"],
+  },
+  "fgf21-vs-insulin-glulisine": {
+    edited: "2026-12-14",
+    question: "How would a GLUT1 measurement differ from the pump study endpoint?",
+    answer: "The FGF21 record links increased expression of GLUT1 to greater glucose uptake in fat cells. The pump study compared HbA1c after glulisine, aspart and lispro periods. Its endpoint describes glucose control across the body and cannot identify the amount of a transporter in a particular tissue.",
+    citations: ["fgf21-uniprot", "pmid-21457066"],
+  },
+  "fgf21-vs-insulin-lispro": {
+    edited: "2026-12-14",
+    question: "Can the monthly hypoglycemia count reveal how much glucose entered fat cells?",
+    answer: "The lispro investigators counted repeated events, averaging 6.4 hypoglycemic episodes per 30 days with lispro. The FGF21 entry concerns glucose uptake through increased GLUT1 expression. An episode count gives neither the quantity of glucose entering cells nor the tissue responsible.",
+    citations: ["fgf21-uniprot", "pmid-9000704"],
+  },
   "adiponectin-vs-insulin-aspart": {
     edited: "2026-12-14",
     question: "Did the decline in adiponectin distinguish aspart from regular human insulin?",
@@ -176,9 +314,9 @@ export const featuredPairs: Record<string, {
   },
   "exenatide-vs-fgf21": {
     edited: "2026-12-14",
-    question: "How does glucose uptake in cells differ from a postmeal glucose excursion?",
-    answer: "The FGF21 record describes glucose entering fat cells through increased expression of the transporter GLUT1. The exenatide study tracked how far blood glucose rose after meals. A smaller rise gives no direct count of how much glucose entered fat cells.",
-    citations: ["pmid-16230722", "fgf21-uniprot"],
+    question: "Which FGF21 measurements fell during the three-year combination study?",
+    answer: "Fasting total and bioactive FGF21 both fell in the group receiving metformin, pioglitazone and exenatide. The comparison group received metformin, insulin and glipizide. Because the groups differed in more than one drug, the study cannot isolate the effect of exenatide.",
+    citations: ["pmid-35723225", "pmid-35723225"],
   },
   "exenatide-vs-glucagon": {
     edited: "2026-12-14",
@@ -392,9 +530,9 @@ export const featuredPairs: Record<string, {
   },
   "fgf21-vs-liraglutide": {
     edited: "2026-12-14",
-    question: "Which result identifies a tissue and which describes a treatment response?",
-    answer: "Among the adult mouse tissues examined, liver had the highest FGF21 messenger RNA expression. LEAD-5 reported a mean HbA1c decline of 1.33 percentage points with liraglutide alongside metformin and glimepiride. The tissue survey cannot locate the source of the clinical response.",
-    citations: ["pmid-10858549", "pmid-19688338"],
+    question: "How far can the 14-week observation after adding liraglutide be generalized?",
+    answer: "The report concerns one 24-year-old woman with mitochondrial diabetes who was already taking insulin glargine. Her serum FGF21 fell as glucose control improved after adding liraglutide. One observation cannot establish the average change for other people with diabetes.",
+    citations: ["pmid-27212224", "pmid-27212224"],
   },
   "glucagon-vs-liraglutide": {
     edited: "2026-12-14",
@@ -2264,9 +2402,9 @@ export const featuredPairs: Record<string, {
   },
   "fgf21-vs-glucagon": {
     edited: "2026-12-14",
-    question: "How does glucose uptake in fat cells differ from recovery after hypoglycemia?",
-    answer: "The FGF21 entry describes glucose moving into differentiated fat cells through increased expression of GLUT1. The glucagon study followed 75 adults with type 1 diabetes and assessed glucose recovery after induced hypoglycemia. Its 30-minute endpoint gives no measurement of glucose entry into fat cells.",
-    citations: ["fgf21-uniprot", "pmid-26681725"],
+    question: "What happened to FGF21 when insulin levels stayed constant?",
+    answer: "In participants with overweight, plasma FGF21 did not rise after glucagon stimulation under those conditions. Researchers observed this pattern with and without metabolic dysfunction-associated steatotic liver disease. The result concerns a circulating protein and leaves glucose recovery after hypoglycemia outside its scope.",
+    citations: ["pmid-38631460", "pmid-38631460"],
   },
   "fgf21-vs-insulin": {
     edited: "2026-12-14",

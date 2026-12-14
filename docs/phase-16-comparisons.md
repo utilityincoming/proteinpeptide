@@ -216,3 +216,15 @@ Three human study abstracts describe these proteins as measured markers during i
 | [Herrmann et al.](https://pubmed.ncbi.nlm.nih.gov/23512415/#abstract) | Adiponectin fell over time without a detectable difference between aspart and regular human insulin groups. |
 | [Makino et al.](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | The leptin-to-adiponectin ratio alone cannot identify which concentration changed. |
 | [Zachariah et al.](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | Participants continued aspart during both basal insulin periods. Leptin was lower and resistin higher with detemir than with NPH. |
+
+## Batch 27, December 14, 2026
+
+Starting from merge 1741d95, twenty-three comparisons gained dedicated answers. All 276 indexable metabolic pairs now have dedicated answers. The audit counts 563 dedicated answers and 232 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+Three abstract checks informed four FGF21 comparisons, including revisions to the exenatide, glucagon and liraglutide pages. FGF21 remains a reference protein. The studies measured it as a marker.
+
+| Study | Interpretation |
+| --- | --- |
+| [Murakami et al.](https://pubmed.ncbi.nlm.nih.gov/27212224/#abstract) | One patient with mitochondrial diabetes received liraglutide alongside glargine. The case cannot isolate either treatment effect. |
+| [Samms et al.](https://pubmed.ncbi.nlm.nih.gov/35723225/#abstract) | The trial compared combinations that differed in more than one drug. |
+| [Richter et al.](https://pubmed.ncbi.nlm.nih.gov/38631460/#abstract) | Plasma FGF21 did not rise after glucagon stimulation when insulin levels stayed constant in participants with overweight. |

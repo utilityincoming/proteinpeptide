@@ -329,7 +329,7 @@ export const referenceProteins: Compound[] = [
     slug: "fgf21", name: "Fibroblast growth factor 21", aliases: ["FGF21", "FGF-21"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "FGF21 stimulates glucose uptake in differentiated fat cells through increased expression of the glucose transporter GLUT1.",
-    lastReviewed: reviewed,
+    lastReviewed: "2026-12-14",
     claims: [
       {
         id: "fgf21-uniprot", tier: "reference",
