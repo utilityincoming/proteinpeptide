@@ -139,6 +139,20 @@ class ProductionSEO(unittest.TestCase):
                 for text in ("Loading catalog…", "Open catalog filters"):
                     self.assertNotIn(text, page.html)
 
+    def test_cited_targets(self):
+        label = "Primary mechanism / target"
+        self.assertNotIn(label, Page("/compare/insulin-vs-liraglutide").html)
+        for pair, sources in (
+            ("egf-vs-follistatin", ["follistatin#claim-fst-uniprot"]),
+            ("cagrilintide-vs-semaglutide", ["cagrilintide#claim-pmid-40609154"]),
+            ("retatrutide-vs-tirzepatide", ["retatrutide#claim-pmid-35985340",
+                                           "tirzepatide#claim-tirzepatide-mounjaro"]),
+        ):
+            row = Page("/compare/" + pair).html.split(label, 1)[1].split("</tr>", 1)[0]
+            self.assertEqual(row.count("Not recorded"), 2 - len(sources))
+            for source in sources:
+                self.assertIn('href="/compounds/' + source + '"', row)
+
     def test_comparison_cards(self):
         page = Page("/compare/insulin-vs-liraglutide")
         meta = {a.get("property") or a.get("name"): a.get("content")

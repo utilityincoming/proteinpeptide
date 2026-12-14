@@ -54,19 +54,26 @@ function measurement(data: ReturnType<typeof molecularData>, field: "count" | "w
   </>;
 }
 
+// Only reviewed claim passages qualify. Keep the study context in the excerpt.
+const targetPassages = new Map([
+  ["fst-uniprot", "binds activin"],
+  ["tirzepatide-mounjaro", "glucagon-like peptide-1 receptor agonist"],
+  ["pmid-40609154", "amylin receptors 1 and 3"],
+  ["pmid-35985340", "GIP receptor"],
+]);
+
 function primaryTarget(compound: Compound) {
   for (const claim of citedClaims(compound)) {
-    if (claim.placeholder) continue;
-    const sentence = claim.text.split(/(?<=[.!?])\s+/).find((line) =>
-      /\b(?:receptor agonist|receptor antagonist|binds to|activates the)\b/i.test(line),
-    );
+    const phrase = targetPassages.get(claim.id);
+    if (!phrase || claim.placeholder) continue;
+    const sentence = claim.text.split(/(?<=[.!?])\s+/).find(line => line.includes(phrase));
     if (sentence) return (
       <Link href={`/compounds/${compound.slug}#claim-${claim.id}`} className="text-nitrogen underline">
         {sentence}
       </Link>
     );
   }
-  return "Not recorded";
+  return null;
 }
 
 export function generateStaticParams() {
@@ -145,6 +152,8 @@ export default async function ComparePairPage({
 
   const evidenceSummary = `${compoundA.name} is cataloged as ${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label}) with ${claimsA.length} cited ${claimsA.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierA}), while ${compoundB.name} is cataloged as ${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label}) with ${claimsB.length} cited ${claimsB.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierB}).`;
 
+  const targetA = primaryTarget(compoundA);
+  const targetB = primaryTarget(compoundB);
   const rows = [
     {
       label: "Residue count",
@@ -183,11 +192,11 @@ export default async function ComparePairPage({
       a: tiersA.map((tier) => TIER_META[tier].label).join(", ") || "None",
       b: tiersB.map((tier) => TIER_META[tier].label).join(", ") || "None",
     },
-    {
+    ...(targetA || targetB ? [{
       label: "Primary mechanism / target",
-      a: primaryTarget(compoundA),
-      b: primaryTarget(compoundB),
-    },
+      a: targetA ?? "Not recorded",
+      b: targetB ?? "Not recorded",
+    }] : []),
   ];
 
   const sourcesA = sourceSet(claimsA);
