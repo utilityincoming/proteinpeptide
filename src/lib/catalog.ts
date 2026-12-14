@@ -1,3 +1,4 @@
+import { referenceProteins } from "./reference-proteins";
 import { comparisonPeers } from "./featured-pairs";
 import { additions, reviewEntry } from "./research";
 import { catalogStubs } from "./catalog-stubs";
@@ -343,6 +344,7 @@ const entries: CatalogEntry[] = [
   },
   ...catalogStubs,
   ...additions,
+  ...referenceProteins,
 ];
 
 const filedCompounds = entries.map(reviewEntry);

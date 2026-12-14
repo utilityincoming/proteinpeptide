@@ -568,3 +568,25 @@ test("comparison neighbors stay in class and reach every eligible pair", () => {
     if (siblingPairs(first, second).length) assert.ok(incoming.has(slugs), slugs);
   }
 });
+
+test("reference proteins distinguish intact chains, fragments and precursors", () => {
+  const lengths = {
+    adiponectin: 226, leptin: 146, "kit-ligand": 248, thrombopoietin: 332,
+    bdnf: 119, ngf: 120, prolactin: 199, "relaxin-1": undefined,
+    fgf23: 227, "parathyroid-hormone": 84,
+  };
+  for (const [slug, length] of Object.entries(lengths)) {
+    const record = getCompound(slug)!;
+    assert.equal(record.market, "reference");
+    assert.equal(new Set(record.aliases).size, record.aliases.length);
+    assert.deepEqual(tiersPresent(record), ["reference", "preclinical"]);
+    const data = molecularData(record);
+    assert.equal(data.count, length, slug);
+    if (length) {
+      const span = record.claims[0].text.match(/positions (\d+)–(\d+)/)!;
+      assert.equal(Number(span[2]) - Number(span[1]) + 1, length);
+      assert.equal(data.countBasis, "Calculated from chain positions");
+    }
+  }
+  assert.equal(molecularData(getCompound("fgf23")!).precursorCount, 251);
+});

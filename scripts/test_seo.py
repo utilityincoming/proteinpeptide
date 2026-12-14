@@ -79,6 +79,11 @@ class ProductionSEO(unittest.TestCase):
                             ("insulin-time-action", 2),
                             ("ghrh-vs-ghrp", 2),
                             ("peptide-half-life", 2),
+                            ("adipokines", 1),
+                            ("blood-cell-development", 1),
+                            ("neurotrophins", 1),
+                            ("reproductive-hormone-precursors", 1),
+                            ("phosphate-hormones", 1),
                             ("fragment-vs-analog", 2),
                             ("research-use-only", 2),
                             ("reading-registry-records", 2)):

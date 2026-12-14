@@ -116,7 +116,9 @@ export function molecularData(compound: Compound) {
     formulaSource: formula ? sourceDetails(registry) : undefined,
     weightSource: mass ? sourceDetails(registry) : undefined,
     sequenceSource: sourceDetails(sequenceSource),
-    countBasis: chains.length || tokens?.length ? "Counted from sequence" : "Reported in reference",
+    countBasis: chains.length || tokens?.length ? "Counted from sequence"
+      : countSource && "text" in countSource && countSource.text.includes("a span of ")
+        ? "Calculated from chain positions" : "Reported in reference",
     countSource: sourceDetails(countSource),
   };
 }
