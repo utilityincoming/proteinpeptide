@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "igf-1-vs-igf-1-des": {
+    edited: "2026-12-14",
+    question: "Does the childhood growth study describe the DES variant?",
+    answer: "The childhood study reported height velocity during exposure to recombinant human IGF-I. The DES identity study examined a variant isolated from bovine colostrum and found that it lacked the initial Gly-Pro-Glu segment. The childhood growth rates cannot establish an effect for that variant.",
+    citations: ["pmid-17192294", "igf-1-des-identity"],
+  },
+  "hgh-vs-igf-1-des": {
+    edited: "2026-12-14",
+    question: "Can the rat clearance study explain the fall in serum IGF-I scores in adolescents?",
+    answer: "The rat experiment tracked how quickly labeled des(1–3)IGF-I left plasma compared with labeled IGF-I and IGF-II. The adolescent study tracked serum IGF-I scores after growth hormone replacement stopped or continued. It provides no measurement of DES clearance in those adolescents.",
+    citations: ["pmid-15292323", "pmid-2005410"],
+  },
+  "igf-1-lr3-vs-sermorelin": {
+    edited: "2026-12-14",
+    question: "What did the investigators count as growth?",
+    answer: "The Long R3 IGF-I study in guinea pigs reported increased kidney weight relative to body weight without a significant increase in overall weight gain. The sermorelin study measured height gain in centimeters per year in children with growth hormone deficiency. An organ weight ratio cannot predict a change in height.",
+    citations: ["pmid-7561636", "pmid-8772599"],
+  },
+  "hgh-fragment-176-191-vs-tesamorelin": {
+    edited: "2026-12-14",
+    question: "Did the fragment study measure abdominal fat?",
+    answer: "The synthetic growth hormone fragment produced a brief rise in blood glucose in rats. The pooled tesamorelin trials measured visceral fat area at 26 weeks in adults with HIV and excess abdominal fat. The rat glucose result leaves the question of abdominal fat unanswered.",
+    citations: ["pmid-645904", "pmid-20554713"],
+  },
+  "aod-9604-vs-tesamorelin": {
+    edited: "2026-12-14",
+    question: "How did the studies define the fat measurement?",
+    answer: "The AOD-9604 report describes reduced body fat in obese mice. The tesamorelin trials tracked the area of visceral fat in adults with HIV and excess abdominal fat. A change in a specific fat compartment measured in square centimeters cannot establish how the two compounds compare on total body fat.",
+    citations: ["pmid-11713213", "pmid-20554713"],
+  },
+  "aod-9604-vs-hgh": {
+    edited: "2026-12-14",
+    question: "Why do the serum IGF-I findings differ in scope?",
+    answer: "A safety report covering six placebo-controlled AOD-9604 trials reported no effect on serum IGF-I. The growth hormone study followed 24 adolescents with growth hormone deficiency. Their mean IGF-I Z scores fell after stopping replacement and remained stable with continued replacement. Only the adolescent study addressed withdrawal of replacement therapy.",
+    citations: ["aod-9604-igf", "pmid-15292323"],
+  },
+  "cjc-1295-vs-sermorelin": {
+    edited: "2026-12-14",
+    question: "What does the fourfold difference in the rat study describe?",
+    answer: "The rat study compared CJC-1295 with human GRF(1–29) using the area under the growth hormone curve over two hours. The fourfold difference applies to that measure. The sermorelin study in children tracked height velocity over 12 months, so applying that ratio to childhood growth would go beyond the evidence.",
+    citations: ["pmid-15817669", "pmid-8772599"],
+  },
+  "cjc-1295-vs-ghrp-2": {
+    edited: "2026-12-14",
+    question: "Which study measured food intake directly?",
+    answer: "Seven healthy men ate an average of 35.9% more at a test meal during GHRP-2 exposure than during saline exposure. The CJC-1295 studies tracked plasma growth hormone in healthy adults. The duration of the hormone response cannot tell us how much participants ate.",
+    citations: ["pmid-16352683", "pmid-15699539"],
+  },
+  "cjc-1295-vs-tesamorelin": {
+    edited: "2026-12-14",
+    question: "What do the six-day and 26-week figures refer to?",
+    answer: "In healthy adults, mean plasma growth hormone rose for at least six days after a single exposure to CJC-1295. The tesamorelin trials assessed visceral fat area at week 26 in adults with HIV and excess abdominal fat. The first figure describes a hormone response and the second marks a scheduled assessment.",
+    citations: ["pmid-16352683", "pmid-20554713"],
+  },
+  "ghrp-6-vs-sermorelin": {
+    edited: "2026-12-14",
+    question: "Can a peak growth hormone value predict annual height gain here?",
+    answer: "The GHRP-6 study reported a mean peak response of 8 mU/L in participants with macroprolactinomas before treatment. The sermorelin study measured height velocity in children with growth hormone deficiency. These separate groups provide no way to link a given peak value to annual growth in the same person.",
+    citations: ["pmid-9509075", "pmid-8772599"],
+  },
+  "hexarelin-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "Did the two studies measure the same response in volunteers?",
+    answer: "The hexarelin study tracked overnight growth hormone in seven healthy young volunteers. The ipamorelin trial enrolled patients after bowel resection and found no statistically significant difference from placebo in time to the first tolerated solid meal. The overnight hormone finding cannot establish a difference in surgical recovery.",
+    citations: ["pmid-15177700", "pmid-25331030"],
+  },
+  "ipamorelin-vs-sermorelin": {
+    edited: "2026-12-14",
+    question: "Where did the pituitary cells in the two experiments come from?",
+    answer: "The ipamorelin study used primary rat pituitary cells. The sermorelin study exposed cultured bovine anterior pituitary cells to human GRF(1–29)-NH₂. Both studies observed growth hormone release. The word human in the second study describes the peptide, while the cells came from cattle.",
+    citations: ["pmid-9849822", "pmid-8985668"],
+  },
   "dsip-vs-selank": {
     edited: "2026-12-14",
     question: "Did both studies measure sleep in people with insomnia?",
