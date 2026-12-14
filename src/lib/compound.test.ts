@@ -1,3 +1,4 @@
+import { molecularRecord, molarMass } from "./molecular-reference";
 import { explore, explorerCsv } from "./explorer";
 import { GET as exportCatalog } from "../app/catalog.json/route";
 import { comparisonDescription, comparisonFinding } from "./comparison-evidence";
@@ -631,4 +632,21 @@ test("explorer sorts unknowns last and exports only filtered records", async () 
   assert.equal(explorerCsv(rows).split("\r\n").length, 2);
   assert.match(explorerCsv(rows), /compounds\/ferritin-light/);
   assert.ok(run("sequence=1").rows.every(r => r.sequences.length));
+});
+
+test("molecular reference retains cited counts, chain boundaries and modifications", () => {
+  const entry = (slug: string) => molecularRecord(getCompound(slug)!);
+  assert.deepEqual(entry("insulin").strands.map(s => s.residues.length), [21, 30]);
+  assert.equal(entry("ghrp-2").strands[0].residues[1], "D-2-Nal");
+  assert.equal(entry("igf-1-des").count, undefined);
+  assert.equal(entry("insulin").weight, undefined);
+  assert.equal(molarMass(1419.5, true), "1.4195 kg/mol");
+  assert.equal(molarMass(1419.5, false), "1,419.5 g/mol");
+  for (const record of compounds.map(molecularRecord)) {
+    if (record.weight != null) assert.ok(record.weightSource?.url, record.slug);
+    if (record.strands.length) {
+      assert.ok(record.sequenceSource?.url, record.slug);
+      assert.equal(record.strands.flatMap(s => s.residues).length, record.count, record.slug);
+    }
+  }
 });

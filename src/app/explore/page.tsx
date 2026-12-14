@@ -17,6 +17,7 @@ export default function ExplorePage() {
       <p className="mt-3 max-w-3xl text-ink-soft">
         Filter by the evidence each record cites. Open a tier to read its claims, or select up to four compounds to compare.
         {" "}<Link className="text-nitrogen underline" href="/method#evidence-tiers">Evidence key</Link>
+        {" · "}<Link className="text-nitrogen underline" href="/molecular-reference">Molecular reference</Link>
       </p>
       <Suspense fallback={<p className="mt-6">Loading explorer…</p>}><Explorer /></Suspense>
     </div>

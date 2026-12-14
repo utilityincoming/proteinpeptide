@@ -132,6 +132,7 @@ export function Explorer() {
                 <Link prefetch={false} href={"/compounds/" + r.slug} className="font-serif text-xl text-nitrogen hover:underline">{r.name}</Link>
                 <p className="my-1 text-muted">{CLASS_META[r.category].label} · {r.kind} · {MARKET_META[r.market].label}</p>
                 <div className="flex flex-wrap gap-1">{r.tiers.map(t => <Link key={t} prefetch={false} href={"/compounds/" + r.slug + "#tier-" + t}><TierBadge tier={t} /></Link>)}</div>
+                <Link prefetch={false} className="text-sm text-nitrogen underline" href={"/molecular-reference?compound=" + r.slug}>Mass and sequence</Link>
               </div>
               <div className="w-36 tabular-nums">
                 <p>{r.count == null ? "Count unavailable" : r.count + " residues"}</p>
