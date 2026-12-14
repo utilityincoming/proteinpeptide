@@ -203,13 +203,6 @@ export default async function ComparePairPage({
     <article data-research-pair={slugs} className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
       <ComparisonOpen pair={slugs} />
       <CompoundJsonLd compound={compoundA} comparison={compoundB} />
-      <h1 className="font-serif text-4xl leading-tight text-ink">
-        {compoundA.name} vs {compoundB.name}
-      </h1>
-      <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
-      <GuideLinks pair={`${compoundA.slug}-vs-${compoundB.slug}`} />
-      <PairSummary first={compoundA} second={compoundB} />
-      <ComparisonVisualDiff first={compoundA} second={compoundB} />
       <nav aria-label="Breadcrumb" className="mb-3">
         <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
           <li>
@@ -229,6 +222,13 @@ export default async function ComparePairPage({
           </li>
         </ol>
       </nav>
+      <h1 className="font-serif text-4xl leading-tight text-ink">
+        {compoundA.name} vs {compoundB.name}
+      </h1>
+      <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
+      <GuideLinks pair={`${compoundA.slug}-vs-${compoundB.slug}`} />
+      <PairSummary first={compoundA} second={compoundB} />
+      <ComparisonVisualDiff first={compoundA} second={compoundB} />
 
       <p className="mt-2">
         <Link
