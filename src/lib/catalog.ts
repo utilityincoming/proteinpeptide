@@ -46,7 +46,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "igf-1",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-14",
     name: "IGF-1",
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
     kind: "protein",
@@ -82,6 +82,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "tesamorelin",
+    lastReviewed: "2026-12-14",
     name: "Tesamorelin",
     aliases: ["Egrifta"],
     kind: "peptide",

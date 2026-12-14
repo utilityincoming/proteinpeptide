@@ -939,3 +939,16 @@ test("comparisons preserve shared trial citations and study limits", () => {
     }
   }
 });
+
+test("releasing factor studies distinguish growth velocity from measured IGF-1", () => {
+  const pediatric = getCompound("sermorelin")!.claims.find(c => c.id === "pmid-8772599")!;
+  assert.match(pediatric.text, /110 prepubertal children.*86 qualified.*7\.2 at 12 months/);
+  assert.match(pediatric.limitation ?? "", /lacked a parallel control/);
+  const id = "pmid-20554713";
+  assert.deepEqual(featuredPairs["igf-1-vs-tesamorelin"].citations, [id, id]);
+  for (const slug of ["igf-1", "tesamorelin"]) {
+    const trial = getCompound(slug)!.claims.find(c => c.id === id)!;
+    assert.match(trial.text, /806 adults.*−24 cm².*IGF-1.*108.*−7 ng\/mL/);
+    assert.match(trial.limitation ?? "", /measured IGF-1 as a marker/);
+  }
+});

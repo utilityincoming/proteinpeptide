@@ -228,3 +228,9 @@ Three abstract checks informed four FGF21 comparisons, including revisions to th
 | [Murakami et al.](https://pubmed.ncbi.nlm.nih.gov/27212224/#abstract) | One patient with mitochondrial diabetes received liraglutide alongside glargine. The case cannot isolate either treatment effect. |
 | [Samms et al.](https://pubmed.ncbi.nlm.nih.gov/35723225/#abstract) | The trial compared combinations that differed in more than one drug. |
 | [Richter et al.](https://pubmed.ncbi.nlm.nih.gov/38631460/#abstract) | Plasma FGF21 did not rise after glucagon stimulation when insulin levels stayed constant in participants with overweight. |
+
+## Batch 28, December 14, 2026
+
+Starting from merge 6c27cdc, twenty-three comparisons gained dedicated answers. All 33 indexable pairs involving sermorelin or tesamorelin now have dedicated answers. The audit counts 586 dedicated answers and 209 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 100 of 153 growth hormone family pages.
+
+The [sermorelin study](https://pubmed.ncbi.nlm.nih.gov/8772599/#abstract) treated 110 children and included 86 in the efficacy analysis. The [pooled tesamorelin trials](https://pubmed.ncbi.nlm.nih.gov/20554713/#abstract) measured visceral fat area and IGF-1 in adults with HIV. The IGF-1 and tesamorelin records share that citation because the trials measured IGF-1 as a marker.
