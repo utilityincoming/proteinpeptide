@@ -114,3 +114,9 @@ The audit counts 228 dedicated answers and 567 pages with entirely reused eviden
 Starting from merge 1429781, fourteen comparisons gained dedicated answers. All 28 pairs among glucagon, human insulin and six insulin analogs now have dedicated answers. The new answers distinguish how often hypoglycemia occurred from how quickly glucose recovered and identify which studies measured longer-term outcomes.
 
 The audit counts 242 dedicated answers and 553 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 188 of 276 metabolic pages.
+
+## Batch 15, December 14, 2026
+
+Starting from merge dc64848, nineteen comparisons gained dedicated answers. All 28 pairs among BDNF, NGF, neurotrophin-3, neurotrophin-4, FGF1, FGF2, PlGF and VEGF-B now have dedicated answers. The answers distinguish receptor binding from cell responses and explain how protein forms and chain boundaries affect residue counts.
+
+The audit counts 261 dedicated answers and 534 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 34 of 66 growth factor pages.

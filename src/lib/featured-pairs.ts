@@ -6,6 +6,120 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "ngf-vs-nt-4": {
+    edited: "2026-12-14",
+    question: "What does each entry tell us about how neurons receive support?",
+    answer: "The NGF entry names two receptors, NTRK1 and NGFR, and identifies sensory and sympathetic neurons as beneficiaries. The neurotrophin-4 entry traces a signal back to the target tissues of peripheral neurons. It leaves open which receptor carries that signal.",
+    citations: ["ngf-uniprot", "nt-4-uniprot"],
+  },
+  "bdnf-vs-fgf1": {
+    edited: "2026-12-14",
+    question: "Why does a change in cell count need an explanation?",
+    answer: "BDNF helps selected developing neurons survive. FGF1 participates in cell division and migration. A count in one area could rise because fewer cells died, more cells divided or cells moved into the area. A count alone cannot distinguish those possibilities.",
+    citations: ["bdnf-uniprot", "fgf1-uniprot"],
+  },
+  "bdnf-vs-fgf2": {
+    edited: "2026-12-14",
+    question: "Does a shared role in cell survival imply a shared receptor?",
+    answer: "The entries point to different receptors. BDNF signals through NTRK2 to support selected developing neurons. FGF2 binds FGFR1 through FGFR4, and its entry describes cell survival more broadly. It leaves the response of those same developing neurons unresolved.",
+    citations: ["bdnf-uniprot", "fgf2-uniprot"],
+  },
+  "bdnf-vs-plgf": {
+    edited: "2026-12-14",
+    question: "Which cells respond to the signals described for BDNF and PlGF?",
+    answer: "The BDNF record links NTRK2 signaling to survival in selected developing neurons. For placenta growth factor, UniProt describes VEGFR-1 binding and the movement and multiplication of endothelial cells. Tracking cell movement would miss the survival question in the BDNF record.",
+    citations: ["bdnf-uniprot", "plgf-uniprot"],
+  },
+  "bdnf-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Why does each protein name need a more precise label in a sequence comparison?",
+    answer: "For BDNF, the reader needs to distinguish the mature chain of 119 residues from the longer precursor. For VEGF-B, the 186-residue count refers to VEGF-B186. UniProt gives VEGF-B167 its own binding description. Both names leave room for a paper to describe a different form.",
+    citations: ["bdnf-uniprot", "vegf-b-uniprot"],
+  },
+  "fgf1-vs-ngf": {
+    edited: "2026-12-14",
+    question: "Can the two entries explain how a wound regains sensation?",
+    answer: "FGF1 participates in blood vessel formation and cell migration. NGF helps maintain sensory and sympathetic neurons. Neither entry measures sensation after injury, so the role of FGF1 in vessel formation cannot tell us when sensory function returns.",
+    citations: ["fgf1-uniprot", "ngf-uniprot"],
+  },
+  "fgf1-vs-nt-3": {
+    edited: "2026-12-14",
+    question: "How certain is the link between neurotrophin-3 and position sense?",
+    answer: "Neurotrophin-3 may support the survival of sensory neurons that detect body position. Whether a person can sense a change in position is a separate question. The FGF1 entry describes cell division and migration and gives no measure of that ability.",
+    citations: ["fgf1-uniprot", "nt-3-uniprot"],
+  },
+  "fgf1-vs-nt-4": {
+    edited: "2026-12-14",
+    question: "Does cell migration explain where the neurotrophin-4 signal comes from?",
+    answer: "Migration in the FGF1 entry refers to cells changing location. In the neurotrophin-4 entry, target tissues send signals that help peripheral neurons survive. Identifying the tissue that sends a signal says nothing about whether any cells moved.",
+    citations: ["fgf1-uniprot", "nt-4-uniprot"],
+  },
+  "fgf2-vs-ngf": {
+    edited: "2026-12-14",
+    question: "Which receptor names help distinguish FGF2 from NGF in a paper?",
+    answer: "FGFR1 through FGFR4 appear in the FGF2 binding record. NGF binds NTRK1 and NGFR. The similar endings in FGFR and NGFR can obscure the distinction, so the full receptor name matters when interpreting a binding result.",
+    citations: ["fgf2-uniprot", "ngf-uniprot"],
+  },
+  "fgf2-vs-nt-3": {
+    edited: "2026-12-14",
+    question: "Would a general cell survival result settle the question about neurotrophin-3?",
+    answer: "FGF2 participates in cell survival and division. The neurotrophin-3 entry asks a narrower question about possible survival support for neurons that sense internal organs and body position. A study would need to identify those neurons to address that possibility.",
+    citations: ["fgf2-uniprot", "nt-3-uniprot"],
+  },
+  "fgf2-vs-nt-4": {
+    edited: "2026-12-14",
+    question: "Why do the final sequence positions differ by 78 when the chain lengths differ by 16?",
+    answer: "The FGF2 chain ends at position 288 and neurotrophin-4 ends at 210. Their starting positions also differ by 62, at 143 and 81 respectively. Counting from each start through its end gives 146 and 130 residues. Other FGF2 starts can change that difference.",
+    citations: ["fgf2-uniprot", "nt-4-uniprot"],
+  },
+  "ngf-vs-plgf": {
+    edited: "2026-12-14",
+    question: "What does maintenance mean for NGF compared with proliferation for PlGF?",
+    answer: "NGF helps sustain sensory and sympathetic neurons as they develop and mature. PlGF promotes endothelial cell proliferation, which increases cell numbers through division. Existing neurons can persist without any increase in their number.",
+    citations: ["ngf-uniprot", "plgf-uniprot"],
+  },
+  "ngf-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Does neuropilin-1 binding establish an effect on sensory neurons?",
+    answer: "The VEGF-B entry describes how processing of VEGF-B186 regulates binding to neuropilin-1. Its growth annotation concerns endothelial cells. NGF has a separate role in maintaining sensory neurons. The binding result alone cannot assign that role to VEGF-B186.",
+    citations: ["ngf-uniprot", "vegf-b-uniprot"],
+  },
+  "nt-3-vs-plgf": {
+    edited: "2026-12-14",
+    question: "How would a reader distinguish the two cellular outcomes?",
+    answer: "For PlGF, a reader could look for evidence that endothelial cells moved or divided. For neurotrophin-3, the question is whether particular sensory neurons survived. UniProt qualifies that survival role as a possibility, and endothelial cell counts cannot resolve it.",
+    citations: ["nt-3-uniprot", "plgf-uniprot"],
+  },
+  "nt-3-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Does either record establish recovery of body position sense after injury?",
+    answer: "Neurotrophin-3 may support neurons involved in body position sense, but the record leaves recovery after injury open. VEGF-B supports endothelial cell growth. Even evidence of growth in those cells would leave the sensory outcome unanswered.",
+    citations: ["nt-3-uniprot", "vegf-b-uniprot"],
+  },
+  "nt-4-vs-plgf": {
+    edited: "2026-12-14",
+    question: "Do the entries identify endothelial cells as the source of neurotrophin-4?",
+    answer: "The PlGF entry identifies endothelial cells as cells that migrate and proliferate in response to PlGF. The neurotrophin-4 entry describes target tissues as the source of a survival signal for peripheral neurons. It does not specify endothelial cells as that source.",
+    citations: ["nt-4-uniprot", "plgf-uniprot"],
+  },
+  "nt-4-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Can the VEGF-B record identify how peripheral neurons receive neurotrophin-4?",
+    answer: "Neurotrophin-4 supports peripheral neurons through signals from their target tissues. The neuropilin-1 binding detail in the VEGF-B record depends on processing of VEGF-B186. That detail applies to a particular form of VEGF-B and cannot identify a receptor for neurotrophin-4.",
+    citations: ["nt-4-uniprot", "vegf-b-uniprot"],
+  },
+  "fgf1-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Does endothelial cell growth establish that a new blood vessel formed?",
+    answer: "VEGF-B supports growth of endothelial cells. The FGF1 record describes a broader process, the formation of blood vessels, alongside cell division and migration. A study that counted endothelial cells alone would still need evidence that those cells formed vessels.",
+    citations: ["fgf1-uniprot", "vegf-b-uniprot"],
+  },
+  "fgf2-vs-vegf-b": {
+    edited: "2026-12-14",
+    question: "Why might two papers give different lengths for the same growth factor?",
+    answer: "For FGF2, check where the chain begins. The 146-residue count uses position 143, and UniProt lists other starts. For VEGF-B, check whether the paper names VEGF-B186 or VEGF-B167. The distinction also matters when interpreting neuropilin-1 binding.",
+    citations: ["fgf2-uniprot", "vegf-b-uniprot"],
+  },
   "glucagon-vs-insulin-lispro": {
     edited: "2026-12-14",
     question: "Why do the two hypoglycemia studies use different time windows?",
