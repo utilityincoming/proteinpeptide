@@ -575,6 +575,8 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     bdnf: 119, ngf: 120, prolactin: 199, "relaxin-1": undefined,
     "igfbp-1": 234, "igfbp-3": 264, fgf1: 140, fgf2: 146, fgf21: 181,
     resistin: 90, amh: 109, shbg: 373, angiotensinogen: 452, renin: 340,
+    apoa1: 243, apoe: 299, tbg: 395, transthyretin: 127, "gm-csf": 127,
+    "il-3": 133, "nt-3": 119, "nt-4": 130, plgf: 203, "vegf-b": 186,
     fgf23: 227, "parathyroid-hormone": 84,
   };
   for (const [slug, length] of Object.entries(lengths)) {

@@ -14,6 +14,66 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    slug: "apolipoproteins",
+    title: "ApoA-I and ApoE",
+    description: "ApoA-I helps tissues release cholesterol for transport back to the liver. ApoE travels with lipid particles and helps move lipids between organs.",
+    question: "How do ApoA-I and ApoE participate in lipid transport?",
+    reading: "The early ApoA-I study examined the gene for a major protein of high-density lipoprotein. The ApoE study used human liver transcripts to identify the part that encodes the mature protein. For a study of circulating lipids, check the units and the assay. A measurement of protein abundance answers a different question from a measurement of cholesterol carried by particles.",
+    pairs: ["apoa1-vs-apoe"],
+    sources: [
+      { label: "Shoulders et al., Nucleic Acids Res · PMID 6406984", href: "https://pubmed.ncbi.nlm.nih.gov/6406984/" },
+      { label: "McLean et al., J Biol Chem · PMID 6327682", href: "https://pubmed.ncbi.nlm.nih.gov/6327682/" },
+    ],
+  },
+  {
+    slug: "thyroid-hormone-carriers",
+    title: "Thyroxine-binding globulin and transthyretin",
+    description: "Thyroxine-binding globulin, often shortened to TBG, is a major serum carrier. Transthyretin also binds thyroid hormone and appears under the name prealbumin in older papers.",
+    question: "Which proteins carry thyroid hormones in blood?",
+    reading: "Look for the analyte in the methods. A TBG assay measures the carrier, while a free thyroxine assay concerns hormone outside the bound fraction. The papers below describe how researchers identified the proteins. Neither study establishes a reference interval for interpreting a thyroid test.",
+    pairs: ["tbg-vs-transthyretin"],
+    sources: [
+      { label: "Flink et al., Proc Natl Acad Sci U S A · PMID 3094014", href: "https://pubmed.ncbi.nlm.nih.gov/3094014/" },
+      { label: "Mita et al., Biochem Biophys Res Commun · PMID 6093805", href: "https://pubmed.ncbi.nlm.nih.gov/6093805/" },
+    ],
+  },
+  {
+    slug: "blood-cell-colonies",
+    title: "GM-CSF and interleukin-3",
+    description: "The GM-CSF study counted colonies that developed from human progenitor cells. The early IL-3 study identified genetic material from a different population of cells, stimulated lymphocytes.",
+    question: "What does a blood cell colony assay measure?",
+    reading: "Track the source of the signal separately from the cells that respond. For example, finding a transcript in lymphocytes helps identify where a signal originates. Observing granulocyte and macrophage colonies gives evidence about a response. To compare two studies, check which cells entered each assay and which colonies the investigators counted.",
+    pairs: ["gm-csf-vs-il-3"],
+    sources: [
+      { label: "Lee et al., Proc Natl Acad Sci U S A · PMID 3925454", href: "https://pubmed.ncbi.nlm.nih.gov/3925454/" },
+      { label: "Dorssers et al., Gene · PMID 3497843", href: "https://pubmed.ncbi.nlm.nih.gov/3497843/" },
+    ],
+  },
+  {
+    slug: "nt3-and-nt4",
+    title: "Neurotrophin-3 and neurotrophin-4",
+    description: "The 1990 paper by Kaisho and colleagues used NGF-2 for the factor now indexed as neurotrophin-3. Neurotrophin-4 belongs to a separate gene record.",
+    question: "How do NGF-2, NT-3 and NT-4 relate to one another?",
+    reading: "Start with the human gene symbols NTF3 and NTF4 when matching papers across decades. The NT-3 paper describes a precursor and the shorter chain within it. The NT-4 paper maps a gene and a related pseudogene. A chromosome location alone gives no measurement of protein abundance in a particular neuron.",
+    pairs: ["nt-3-vs-nt-4"],
+    sources: [
+      { label: "Kaisho et al., FEBS Lett · PMID 2365067", href: "https://pubmed.ncbi.nlm.nih.gov/2365067/" },
+      { label: "Ip et al., Proc Natl Acad Sci U S A · PMID 1313578", href: "https://pubmed.ncbi.nlm.nih.gov/1313578/" },
+    ],
+  },
+  {
+    slug: "vascular-growth-factor-isoforms",
+    title: "Placenta growth factor and VEGF-B",
+    description: "One gene can give rise to several protein forms. In studies of vascular growth factors, a name without the form can leave the reader unsure which sequence or binding result applies.",
+    question: "Why do PlGF and VEGF-B papers specify an isoform?",
+    reading: "Hauser and Weich identified an extra segment in PlGF-2 compared with PlGF-1. Olofsson and colleagues traced two VEGF-B forms to alternative splicing involving exon 6. When reading a binding experiment, record the splice form and whether the protein underwent further processing before the measurement.",
+    pairs: ["plgf-vs-vegf-b"],
+    sources: [
+      { label: "Hauser and Weich, Growth Factors · PMID 8148155", href: "https://pubmed.ncbi.nlm.nih.gov/8148155/" },
+      { label: "Olofsson et al., J Biol Chem · PMID 8702615", href: "https://pubmed.ncbi.nlm.nih.gov/8702615/" },
+    ],
+  },
+  {
     slug: "igf-binding-proteins",
     title: "IGFBP-1 and IGFBP-3",
     description: "IGFBP-1 and IGFBP-3 bind insulin-like growth factors. A paper measuring one of these binding proteins answers a different question from a paper measuring IGF-1 itself.",
