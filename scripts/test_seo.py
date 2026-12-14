@@ -46,6 +46,18 @@ class ProductionSEO(unittest.TestCase):
         site, = [n for n in page.graph if n["@type"] == "WebSite"]
         self.assertEqual(site["potentialAction"]["target"]["urlTemplate"], ORIGIN + "/?q={search_term_string}")
 
+    def test_editorial_history(self):
+        sources = Page("/sources")
+        links = {a.get("href") for tag, a in sources.tags if tag == "a"}
+        self.assertIn("https://doi.org/10.1042/bj2510095", links)
+        self.assertIn("https://pubmed.ncbi.nlm.nih.gov/3390164/#abstract", links)
+        for path, anchor in [("/trust", "corrections"), ("/trust", "publication-history"),
+                             ("/method", "regulatory")]:
+            self.assertIn(anchor, [a.get("id") for _, a in Page(path).tags])
+        record = Page("/compounds/hgh")
+        self.assertIn("Review history and source checks", record.html)
+        self.assertIn("2026-11-30", record.html)
+
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}

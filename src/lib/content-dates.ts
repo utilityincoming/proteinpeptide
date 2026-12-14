@@ -3,7 +3,7 @@
 export const contentDates: Readonly<Record<string, string>> = {
   "/": "2026-12-13", // c785197
   "/method": "2026-12-13", // 4a28c3c
-  "/trust": "2026-12-12", // 6e1eccf
+  "/trust": "2026-12-13",
   "/glossary": "2026-12-13", // dbaac4c
   "/story": "2026-12-01", // 50fe117
   "/sources": "2026-12-13", // f702ab7

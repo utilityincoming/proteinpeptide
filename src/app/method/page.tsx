@@ -52,7 +52,7 @@ export default function MethodPage() {
       <EvidenceTierSpectrum />
       <section id="evidence-tiers" aria-labelledby="evidence-tiers-title" className="mt-10 scroll-mt-24">
         <h2 id="evidence-tiers-title" className="font-serif text-2xl text-ink">Evidence tiers</h2>
-        <p className="mt-2 font-sans text-sm text-muted">Listed in the order used on compound records.</p>
+        <p className="mt-2 font-sans text-sm text-muted">The tier identifies the source. A clinical label can describe a product label or a human study. Check the population, comparator and endpoint before applying a result. Animal and cell studies cannot establish a human benefit.</p>
         <ol className="mt-4 space-y-4">
           {EVIDENCE_TIERS.map((tier) => (
             <li key={tier} className="border-b border-rule pb-3">
@@ -65,6 +65,20 @@ export default function MethodPage() {
         </ol>
       </section>
 
+      <section id="regulatory" className="mt-10 scroll-mt-24">
+        <h2 className="font-serif text-2xl text-ink">Reading U.S. regulatory status</h2>
+        <p className="mt-3 leading-relaxed">
+          Approval applies to a particular product and indication. Check the application number,
+          formulation and decision date in <a className="underline" href="https://www.accessdata.fda.gov/scripts/cder/daf/">Drugs@FDA</a>.
+          For biological products, consult the <a className="underline" href="https://purplebooksearch.fda.gov/">Purple Book</a>.
+          A registry identifier or a DailyMed listing alone cannot establish approval.
+        </p>
+        <p className="mt-3 leading-relaxed">
+          Discontinued marketing can have several causes. Check the agency decision before
+          attributing a withdrawal to safety. Research use describes the catalog grouping
+          and gives no assurance of safety or authorization for human use.
+        </p>
+      </section>
       <section className="mt-10">
         <h2 className="font-serif text-2xl text-ink">Catalog labels</h2>
         <p className="mt-3 text-[1.05rem] leading-relaxed text-ink-soft">

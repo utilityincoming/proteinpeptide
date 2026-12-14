@@ -309,6 +309,8 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const visibleClaims = showPlaceholders
     ? allClaims
     : allClaims.filter((claim) => !claim.placeholder);
+  const checks = visibleClaims.filter(c => !c.placeholder && c.checkedOn)
+    .sort((a, b) => b.checkedOn!.localeCompare(a.checkedOn!));
   const stub = isStub(compound) || visibleClaims.length === 0;
   const groups = groupClaimsByTier(visibleClaims);
   const classLabel = CLASS_META[compound.molecularClass].label;
@@ -341,6 +343,23 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time>
         </p>
       </div>
+
+      {!stub && (
+        <details className="mt-3 rounded-lg border border-rule px-4 py-3 font-sans text-sm text-ink-soft">
+          <summary className="cursor-pointer text-nitrogen">Review history and source checks</summary>
+          <p className="mt-3">Record review · {compound.lastReviewed}. Each date below applies to the linked passage. The citation lists the source date separately.</p>
+          <ul className="my-3 space-y-2">
+            {checks.map(c => (
+              <li key={c.id}>{c.checkedOn} · <a className="underline" href={`#claim-${c.id}`}>{c.source}</a></li>
+            ))}
+          </ul>
+          <p>{visibleClaims.length - checks.length} citations without a recorded passage check.</p>
+          <p className="mt-3">
+            <Link className="underline" href="/method#regulatory">How to read regulatory status</Link>
+            {" · "}<Link className="underline" href="/trust#corrections">Corrections policy</Link>
+          </p>
+        </details>
+      )}
 
       <nav
         aria-label="On this record"
