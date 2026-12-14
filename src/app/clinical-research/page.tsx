@@ -24,6 +24,11 @@ export default function ClinicalResearch() {
         human studies and regulatory records. One source can support several claims.
         Dates refer to the source. The directory covers citations in this catalog only.
       </p>
+      <p className="my-4 max-w-3xl text-sm text-ink-soft">
+        See how the same paper supports separate claims for{" "}
+        <Link href="/compounds/semaglutide#claim-pmid-34170647" className="text-nitrogen underline">semaglutide</Link> and{" "}
+        <Link href="/compounds/tirzepatide#claim-pmid-34170647" className="text-nitrogen underline">tirzepatide</Link>.
+      </p>
       <Suspense fallback={<p>Loading citations…</p>}><Research rows={rows} /></Suspense>
     </div>
   );

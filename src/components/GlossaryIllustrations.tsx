@@ -23,14 +23,6 @@ function Art({ title, description, children }: { title: string; description: str
     <svg role="img" aria-label={title} viewBox="0 0 320 170" className="block h-auto w-full font-sans" fontSize="11">
       <title>{title}</title>
       <desc>{description}</desc>
-      <defs>
-        <marker id="gl-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-          <path d="M0 0L8 4L0 8z" fill={MUTED} />
-        </marker>
-        <marker id="gl-strand" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
-          <path d="M0 0L10 5L0 10z" fill={N} />
-        </marker>
-      </defs>
       {children}
     </svg>
   );
@@ -42,6 +34,11 @@ const note = { fill: MUTED } as const;
 function Termini() {
   return (
     <>
+      <defs>
+        <marker id="gl-arrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+          <path d="M0 0L8 4L0 8z" fill={MUTED} />
+        </marker>
+      </defs>
       <path d="M70 90 L105 70 L140 90 L175 70 L210 90 L245 70" fill="none" stroke={INK} strokeWidth="2" />
       <path d="M140 90 L175 70" stroke={N} strokeWidth="5" />
       <circle cx="40" cy="90" r="21" fill={PAPER} stroke={N} strokeWidth="2" />
@@ -72,6 +69,11 @@ function Helix() {
 function Sheet() {
   return (
     <>
+      <defs>
+        <marker id="gl-strand" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="4" markerHeight="4" orient="auto">
+          <path d="M0 0L10 5L0 10z" fill={N} />
+        </marker>
+      </defs>
       <g stroke={N} strokeWidth="12" markerEnd="url(#gl-strand)">
         <path d="M50 45 H250" /><path d="M270 85 H70" /><path d="M50 125 H250" />
       </g>
