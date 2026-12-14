@@ -35,7 +35,7 @@ export function SiteNav() {
           const current = pathname === href;
           return (
             <li key={href}>
-              <Link
+              <Link prefetch={false}
                 href={href}
                 aria-current={current ? "page" : undefined}
                 className={`inline-flex min-h-11 items-center rounded-md px-1.5 font-sans text-sm font-semibold whitespace-nowrap hover:bg-nitrogen-wash hover:text-nitrogen sm:px-2.5 sm:text-base ${

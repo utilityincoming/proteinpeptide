@@ -30,7 +30,7 @@ export function SiteFooter() {
       <div className="mx-auto w-full max-w-5xl px-5 pt-8 sm:px-8 sm:pt-10">
         <div className="grid gap-7 pb-8 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] sm:gap-8">
           <div>
-            <Link href="/" className="inline-flex items-center gap-2 font-serif text-xl text-ink">
+            <Link prefetch={false} href="/" className="inline-flex items-center gap-2 font-serif text-xl text-ink">
               <Mark className="size-6 shrink-0" />
               Protein Peptide
             </Link>
@@ -46,7 +46,7 @@ export function SiteFooter() {
                 <ul className="mt-1">
                   {links.map(({ href, label }) => (
                     <li key={href}>
-                      <Link
+                      <Link prefetch={false}
                         href={href}
                         className="inline-flex min-h-11 items-center py-1 font-sans text-sm leading-snug text-nitrogen underline decoration-nitrogen/30 underline-offset-4 hover:decoration-nitrogen"
                       >

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { comparisonHref, useComparison } from "./ComparisonState";
 import { InsulinLesson } from "./InsulinLesson";
 import { ClaimSource } from "./ClaimSource";
@@ -23,10 +23,40 @@ export type ComparisonRecord = {
 
 const heading = "font-serif text-lg text-ink";
 
-export function Comparison({ records }: { records: ComparisonRecord[] }) {
+type Option = Pick<ComparisonRecord, "slug" | "name">;
+
+type Details = Record<string, ComparisonRecord | null>;
+
+function LoadingRecord({ slug, save }: {
+  slug: string;
+  save: React.Dispatch<React.SetStateAction<Details>>;
+}) {
+  useEffect(() => {
+    const controller = new AbortController();
+    async function load() {
+      try {
+        const response = await fetch("/comparison-data/" + encodeURIComponent(slug), { signal: controller.signal });
+        if (!response.ok) throw new Error("Comparison unavailable");
+        const record: ComparisonRecord = await response.json();
+        if (record.slug !== slug) throw new Error("Unexpected comparison record");
+        if (!controller.signal.aborted) save(previous => ({ ...previous, [slug]: record }));
+      } catch {
+        if (!controller.signal.aborted) save(previous => ({ ...previous, [slug]: null }));
+      }
+    }
+    void load();
+    return () => controller.abort();
+  }, [slug, save]);
+
+  return <p role="status">Loading record…</p>;
+}
+
+export function Comparison({ records }: { records: Option[] }) {
   const { selected, ready, toggle } = useComparison();
   const [candidate, setCandidate] = useState("");
-  const chosen = selected.map((slug) => records.find((record) => record.slug === slug)!);
+  const [details, setDetails] = useState<Details>({});
+
+  const chosen = selected.flatMap(slug => details[slug] ?? []);
   const insulinSource = chosen.find(({ slug }) => slug === "insulin")?.claims.find(({ id }) => id === "insulin-uniprot");
   const lisproSource = chosen.find(({ slug }) => slug === "insulin-lispro")?.claims.find(({ id }) => id === "insulin-lispro-identity");
   const withSequence = chosen.filter(({ molecular }) => molecular.chains.length > 0);
@@ -60,7 +90,7 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
           </button>
         </form>
         <p className="text-sm text-muted">{selected.length} of 4 selected</p>
-        {chosen.length === 2 && (
+        {selected.length === 2 && (
           <Link href={comparisonHref(selected)} className="inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">
             View pair comparison
           </Link>
@@ -78,9 +108,27 @@ export function Comparison({ records }: { records: ComparisonRecord[] }) {
           )}
         </div>
       )}
-      {chosen.length < 2 && <p className="mb-6 font-sans text-muted">Choose at least two compounds to compare.</p>}
-      <div className="comparison-grid grid gap-3" style={{ "--comparison-columns": Math.max(2, chosen.length) } as React.CSSProperties}>
-        {chosen.map((record) => {
+      {selected.length < 2 && <p className="mb-6 font-sans text-muted">Choose at least two compounds to compare.</p>}
+      <div className="comparison-grid grid gap-3" style={{ "--comparison-columns": Math.max(2, selected.length) } as React.CSSProperties}>
+        {selected.map(key => {
+          const record = details[key];
+          if (!record) {
+            const label = records.find(r => r.slug === key)?.name ?? key;
+            return (
+              <div key={key} className="min-w-0 rounded-xl border border-rule p-4">
+                <h2 className={heading}>{label}</h2>
+                {record === null ? <>
+                  <p role="alert">Could not load this record.</p>
+                  <button className="mr-4 min-h-11 underline" onClick={() => setDetails(previous => {
+                    const next = { ...previous };
+                    delete next[key];
+                    return next;
+                  })}>Retry</button>
+                </> : <LoadingRecord slug={key} save={setDetails} />}
+                <button className="min-h-11 underline" onClick={() => toggle(key)}>Remove</button>
+              </div>
+            );
+          }
           const { slug, name, market, status, category, molecular, claims, related } = record;
           return (
             <article data-research-compound={slug} key={slug} className="comparison-card min-w-0 rounded-xl border border-rule bg-paper-raised">

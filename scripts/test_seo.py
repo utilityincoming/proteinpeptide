@@ -321,6 +321,18 @@ class ProductionSEO(unittest.TestCase):
             reached |= {link for path in reached for link in edges[path]}
         self.assertEqual(reached, set(targets))
 
+    def test_comparison_payload(self):
+        # Leave room for directory growth while preventing full catalog hydration.
+        with urlopen(LOCAL + "/compare") as response:
+            self.assertLess(len(response.read()), 450_000)
+        with urlopen(LOCAL + "/catalog-search") as response:
+            catalog = json.load(response)
+        for item in catalog:
+            path = "/comparison-data/" + item["slug"]
+            with self.subTest(path=path), urlopen(LOCAL + path) as response:
+                self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex")
+                self.assertEqual(json.load(response)["slug"], item["slug"])
+
     def test_comparison_cards(self):
         page = Page("/compare/insulin-vs-liraglutide")
         meta = {a.get("property") or a.get("name"): a.get("content")

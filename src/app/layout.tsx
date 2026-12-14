@@ -73,7 +73,7 @@ export default function RootLayout({
           </a>
           <header id="site-header" className="sticky top-0 z-20 border-b border-rule bg-paper/95 backdrop-blur-sm">
             <div data-nosnippet="" className="mx-auto w-full max-w-5xl px-4 sm:flex sm:min-h-16 sm:items-center sm:justify-between sm:gap-4 sm:px-8">
-              <Link
+              <Link prefetch={false}
                 href="/"
                 className="inline-flex min-h-11 items-center gap-2 font-serif text-lg tracking-tight whitespace-nowrap text-ink sm:gap-2.5 sm:text-xl"
               >

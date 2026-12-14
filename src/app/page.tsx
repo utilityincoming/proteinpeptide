@@ -59,8 +59,8 @@ export default function HomePage() {
               >
                 Browse compounds
               </a>
-              <Link href="/explore" className="text-sm font-semibold text-nitrogen underline underline-offset-4">Explore compounds</Link>
-              <Link href="/basics" className="text-sm font-semibold text-nitrogen underline underline-offset-4">
+              <Link prefetch={false} href="/explore" className="text-sm font-semibold text-nitrogen underline underline-offset-4">Explore compounds</Link>
+              <Link prefetch={false} href="/basics" className="text-sm font-semibold text-nitrogen underline underline-offset-4">
                 Learn the basics
               </Link>
               <p className="basis-full text-sm text-muted">
@@ -89,13 +89,13 @@ export default function HomePage() {
             <p className="mt-2 font-sans text-base leading-relaxed text-muted">
               Cited entries show an evidence tier and source. Dates distinguish documents from registry lookups.
             </p>
-            <Link href="/method" className="mt-3 inline-block font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
+            <Link prefetch={false} href="/method" className="mt-3 inline-block font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
               Read the evidence method
             </Link>
           </section>
           <EvidenceDateFigure />
           <TierScale />
-          <Link href="/story" className="group block overflow-hidden rounded-xl border border-rule bg-paper-raised hover:border-nitrogen">
+          <Link prefetch={false} href="/story" className="group block overflow-hidden rounded-xl border border-rule bg-paper-raised hover:border-nitrogen">
             <Image
               src="/story/iletin-packaging.jpg"
               width={836}
