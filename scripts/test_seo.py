@@ -164,6 +164,10 @@ class ProductionSEO(unittest.TestCase):
                 expected = {urljoin(ORIGIN, "/compounds/" + slug + "#entity") for slug in slugs}
                 self.assertEqual({ref["@id"] for ref in refs}, expected)
                 self.assertTrue(expected <= {n.get("@id") for n in nodes})
+                if len(slugs) == 2:
+                    article, = [n for n in nodes if n["@type"] == "Article"]
+                    self.assertEqual(article["about"], medical["about"])
+                    self.assertEqual(article["dateModified"], medical["lastReviewed"])
 
 
 if __name__ == "__main__":

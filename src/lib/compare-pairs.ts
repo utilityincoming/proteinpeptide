@@ -21,3 +21,7 @@ export function indexableComparisonPairs() {
   }
   return pairs;
 }
+
+export function latestReview(first: Compound, second: Compound) {
+  return [first.lastReviewed, second.lastReviewed].filter(Boolean).sort().at(-1);
+}
