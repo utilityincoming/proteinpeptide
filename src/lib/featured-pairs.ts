@@ -6,6 +6,78 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "dsip-vs-selank": {
+    edited: "2026-12-14",
+    question: "Did both studies measure sleep in people with insomnia?",
+    answer: "The double-blind DSIP study reported improved nighttime sleep in 14 middle-aged participants with chronic insomnia. The Selank study compared anxiety symptoms in 62 patients with generalized anxiety disorder or neurasthenia. Similar symptom changes in the Selank and medazepam groups tell us little about nighttime sleep.",
+    citations: ["pmid-3622582", "pmid-18454096"],
+  },
+  "dsip-vs-semax": {
+    edited: "2026-12-14",
+    question: "Does resting-state MRI measure the sleep outcome in the DSIP study?",
+    answer: "The DSIP investigators assessed nighttime sleep in people with chronic insomnia. The MRI investigators studied 52 healthy participants and reported differences in connectivity between the right amygdala and right temporal cortex across Semax, Selank and placebo conditions. Those connectivity findings cannot establish a change in insomnia symptoms.",
+    citations: ["pmid-3622582", "pmid-32342318"],
+  },
+  "humanin-vs-semax": {
+    edited: "2026-12-14",
+    question: "Which experiment measured neuronal survival?",
+    answer: "The Humanin experiment tracked cell death after exposure to amyloid beta in cultured neuronal cells. The Semax investigators measured an increase in BDNF protein in the rat hippocampus. A protein concentration alone cannot tell us how many neurons survived.",
+    citations: ["pmid-11371646", "pmid-16996037"],
+  },
+  "humanin-vs-selank": {
+    edited: "2026-12-14",
+    question: "What did the researchers compare with GABA exposure?",
+    answer: "The Selank investigators compared gene expression changes in rat frontal cortex one hour after exposure and found a correlation with the changes after GABA exposure. The Humanin study examined cell death in cultured neuronal cells exposed to amyloid beta. The gene expression correlation leaves the cell survival question open.",
+    citations: ["pmid-11371646", "pmid-26924987"],
+  },
+  "epitalon-vs-semax": {
+    edited: "2026-12-14",
+    question: "Who had a diagnosed condition in the two human reports?",
+    answer: "The Epitalon report described clinical improvement in patients with degenerative retinal lesions. The Semax imaging study enrolled healthy participants and examined brain connectivity. The imaging results provide no measure of changes in retinal disease.",
+    citations: ["pmid-12195242", "pmid-32342318"],
+  },
+  "epitalon-vs-humanin": {
+    edited: "2026-12-14",
+    question: "Does cell survival establish a change in lifespan?",
+    answer: "The Humanin experiment examined whether cultured neuronal cells survived exposure to amyloid beta. The Epitalon investigators measured adult lifespan in fruit flies and reported an increase of 11–16%. Neither experiment measured how long people lived.",
+    citations: ["pmid-11087911", "pmid-11371646"],
+  },
+  "bpc-157-vs-ll-37": {
+    edited: "2026-12-14",
+    question: "Did the knee pain and ulcer studies use the same kind of comparison?",
+    answer: "In a retrospective telephone follow-up, 11 of 12 people who received BPC-157 alone reported less knee pain. The LL-37 trial compared venous leg ulcer healing with placebo and found no significant difference across the full randomized population. The telephone responses cannot establish a placebo-adjusted effect on healing.",
+    citations: ["pmid-34324435", "pmid-34687253"],
+  },
+  "ghk-cu-vs-ll-37": {
+    edited: "2026-12-14",
+    question: "Which kinds of ulcers did the two trials assess?",
+    answer: "The GHK-Cu trial reported greater median closure of plantar ulcer area with gel than with vehicle under standardized care for diabetic neuropathic ulcers. The LL-37 trial assessed venous leg ulcers and found no significant healing difference from placebo across the full randomized population. The different ulcer types limit any ranking across trials.",
+    citations: ["pmid-17147644", "pmid-34687253"],
+  },
+  "ll-37-vs-tb-500": {
+    edited: "2026-12-14",
+    question: "What did each laboratory study actually test?",
+    answer: "In human skin culture, antibodies against LL-37 inhibited formation of new surface epithelium. In the fibroblast wound assay cited for TB-500, only the metabolite Ac-LKKTE showed significant activity relative to control. Neither experiment directly compared the two peptides in patients.",
+    citations: ["pmid-12603850", "pmid-38382158"],
+  },
+  "bpc-157-vs-epitalon": {
+    edited: "2026-12-14",
+    question: "What changed in each fibroblast experiment?",
+    answer: "The BPC-157 study reported increased migration of fibroblasts from rat Achilles tendon. The Epitalon study reported telomere elongation in human fetal fibroblasts. The cells differed in origin, and the researchers measured movement in one experiment and telomere length in the other.",
+    citations: ["pmid-21030672", "pmid-12937682"],
+  },
+  "epitalon-vs-ghk-cu": {
+    edited: "2026-12-14",
+    question: "Did the fibroblast studies measure collagen production or telomere length?",
+    answer: "The GHK-Cu investigators measured collagen synthesis in fibroblast cultures. The Epitalon investigators observed telomere elongation in cultured human fetal fibroblasts. These separate observations cannot establish whether changes in telomere length predict changes in collagen production.",
+    citations: ["pmid-12937682", "pmid-3169264"],
+  },
+  "tb-500-vs-thymosin-alpha-1": {
+    edited: "2026-12-14",
+    question: "Which thymosin appears in the TB-500 analysis and which appears in TESTS?",
+    answer: "Mass spectrometry identified a fragment of human thymosin β4 in the tested TB-500 formulation. The TESTS sepsis trial evaluated thymosin alpha-1 against placebo and measured mortality at 28 days. Its mortality figures cannot establish a clinical effect for the β4 fragment.",
+    citations: ["pmid-22962027", "pmid-39814420"],
+  },
   "insulin-aspart-vs-insulin-glargine": {
     edited: "2026-12-14",
     question: "Do the two analogs change the same part of human insulin?",

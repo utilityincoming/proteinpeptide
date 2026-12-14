@@ -50,7 +50,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/classes/growth-factors": "2026-12-14",
   "/classes/immunomodulators": "2026-12-12",
   "/classes/melanocortin": "2026-12-12",
-  "/classes/named": "2026-12-12",
+  "/classes/named": "2026-12-14",
   "/topics/growth-factors": "2026-12-14",
   "/topics/reproductive-peptides": "2026-12-14",
   "/topics/immune-signaling": "2026-12-14",

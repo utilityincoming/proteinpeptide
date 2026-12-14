@@ -54,3 +54,11 @@ Starting from merge 8d80343, six insulin analog comparisons and six other metabo
 The insulin answers distinguish chain substitutions, study populations and event counts. The other metabolic answers explain how to interpret different percentage measures, trial comparators and the limits of animal evidence for human outcomes.
 
 The audit counts 132 dedicated answers and 660 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 230 of the 276 metabolic pages.
+
+## Batch 6, December 14, 2026
+
+Starting from merge 2ccf214, twelve comparisons in the named peptide class gained dedicated answers. All twelve appeared in the previous audit's list of pages with entirely reused evidence paragraphs.
+
+The answers distinguish sleep and anxiety measures from imaging findings, cell survival from organism lifespan, and fibroblast observations from clinical wound outcomes. The TB-500 and thymosin alpha-1 comparison identifies which molecule the sepsis trial evaluated.
+
+The audit counts 144 dedicated answers and 648 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 45 of the 66 named peptide pages in the comparison directory.
