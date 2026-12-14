@@ -97,6 +97,9 @@ class ProductionSEO(unittest.TestCase):
             urls = [n.text for n in root.iterfind(".//{*}loc")]
             for entry in root:
                 self.assertTrue(entry.findtext("{*}lastmod"), entry.findtext("{*}loc"))
+                path = entry.findtext("{*}loc").removeprefix(ORIGIN)
+                if not path.startswith(("/compare/", "/compounds/")):
+                    self.assertRegex(entry.findtext("{*}lastmod"), r"^\d{4}-\d{2}-\d{2}$")
         self.assertEqual(len(urls), len(set(urls)))
         self.assertNotIn(ORIGIN + "/history", urls)
         self.assertIn(ORIGIN + "/story", urls)

@@ -5,15 +5,18 @@ import { compounds } from "@/lib/catalog";
 import { indexableComparisonPairs, latestReview } from "@/lib/compare-pairs";
 import { classPath, hubs } from "@/lib/class-hubs";
 import { absoluteUrl } from "@/lib/site";
-
-const buildDate = new Date().toISOString();
+import { contentDates } from "@/lib/content-dates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["/", "/basics", "/method", "/trust", "/glossary", "/story",
     "/compare", ...guides.map(g => g.path), "/sources", "/classes", ...hubs.map(h => classPath(h.meta.id))];
 
   return [
-    ...pages.map(path => ({ url: absoluteUrl(path), lastModified: buildDate })),
+    ...pages.map(path => {
+      const lastModified = contentDates[path];
+      if (!lastModified) throw new Error(`Missing content date for ${path}`);
+      return { url: absoluteUrl(path), lastModified };
+    }),
     ...compounds.filter(hasVerifiedClaims).map(c => ({
       url: absoluteUrl(`/compounds/${c.slug}`), lastModified: c.lastReviewed,
     })),
