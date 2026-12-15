@@ -88,6 +88,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
                 <th scope="row" className="sticky left-0 z-[1] bg-paper p-2 text-left">
                   {r.verified ? (
                     <Link
+                      prefetch={false}
                       href={`/compounds/${r.slug}`}
                       className="text-nitrogen underline"
                     >

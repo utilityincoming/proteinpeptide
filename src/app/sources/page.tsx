@@ -68,6 +68,7 @@ export default function Sources() {
               {g.uses.map((u) => (
                 <li key={u.slug + u.id}>
                   <Link
+                    prefetch={false}
                     href={`/compounds/${u.slug}#claim-${u.id}`}
                     className="text-nitrogen underline"
                   >

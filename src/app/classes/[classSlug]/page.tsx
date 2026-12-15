@@ -1,5 +1,4 @@
 import { GuideLinks } from "@/components/GuideLinks";
-import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClassTable } from "@/components/ClassTable";
@@ -73,10 +72,14 @@ export default async function ClassPage(props: Props) {
         {h.overview}
       </p>
       <GuideLinks category={h.meta.id} />
-      {pairs.length > 1 && <FeaturedComparisons category={h.meta.id} />}
+      {pairs.length > 1 && (
+        <a href="#comparisons" className="mt-4 inline-flex min-h-11 items-center text-nitrogen underline">
+          Browse {pairs.length} comparisons
+        </a>
+      )}
       <ClassTable rows={rows} />
       {pairs.length > 0 && (
-        <section className="mt-10">
+        <section id="comparisons" className="mt-10 scroll-mt-28">
           <h2 className="font-serif text-2xl">Comparisons</h2>
           <ul className="mt-3 grid gap-2 sm:grid-cols-2">
             {pairs.map((p) => (

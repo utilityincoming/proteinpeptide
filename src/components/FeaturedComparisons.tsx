@@ -6,16 +6,13 @@ import { featuredPairs } from "@/lib/featured-pairs";
 import { evidenceDate } from "@/lib/evidence-copy";
 import { TierBadge } from "./TierBadge";
 
-export function FeaturedComparisons({ category }: { category?: MolecularClass }) {
+export function FeaturedComparisons() {
   // The full directory follows on /compare. Show one example per class above it.
   const shown = new Set<MolecularClass>();
   const pairs = Object.keys(featuredPairs).flatMap(pair => {
     const [a, b] = pair.split("-vs-").map(getCompound);
-    if (!a || !b || (category && category !== a.molecularClass)) return [];
-    if (!category) {
-      if (shown.has(a.molecularClass)) return [];
-      shown.add(a.molecularClass);
-    }
+    if (!a || !b || shown.has(a.molecularClass)) return [];
+    shown.add(a.molecularClass);
     return [{ pair, a, b }];
   });
   if (!pairs.length) return null;
@@ -28,12 +25,6 @@ export function FeaturedComparisons({ category }: { category?: MolecularClass })
             <Link className="text-nitrogen underline" href={`/compare/${pair}`} prefetch={false}>
               {a.name} vs {b.name}
             </Link>
-            {category && (
-              <p className="mt-1 text-muted">
-                Records · <Link className="underline" href={`/compounds/${a.slug}`}>{a.name}</Link>
-                {" · "}<Link className="underline" href={`/compounds/${b.slug}`}>{b.name}</Link>
-              </p>
-            )}
           </li>
         ))}
       </ul>
