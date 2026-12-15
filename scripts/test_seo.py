@@ -43,6 +43,22 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_footer_destinations(self):
+        page = Page("/compounds/semaglutide")
+        footer = page.html.rsplit("<footer", 1)[1].split("</footer>", 1)[0]
+        links = re.findall(r'<a\b[^>]* href="([^"]+)"', footer)
+        self.assertCountEqual(links, [
+            "/", "/#record", "/classes", "/basics", "/glossary", "/explore",
+            "/compare", "/clinical-research", "/molecular-reference", "/method",
+            "/method#evidence-tiers", "/sources", "/trust", "/story",
+            "/trust#publication-history", "#content",
+        ])
+        for href in links:
+            path, _, fragment = href.partition("#")
+            target = Page(path) if path else page
+            if fragment:
+                self.assertIn(fragment, [attrs.get("id") for _, attrs in target.tags])
+
     def test_research_tools_navigation(self):
         routes = {"/compare", "/explore", "/clinical-research", "/regulatory",
                   "/molecular-reference", "/sources"}
