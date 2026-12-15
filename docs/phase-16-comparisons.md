@@ -264,3 +264,9 @@ The [CJC-1295 trials](https://pubmed.ncbi.nlm.nih.gov/16352683/#abstract) measur
 Starting from merge 01ae644, twenty-two comparisons gained dedicated answers. All 153 indexable growth hormone family pairs now have dedicated answers. The audit counts 686 dedicated answers and 109 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
 
 The [randomized acromegaly trial](https://pubmed.ncbi.nlm.nih.gov/24423324/#abstract) enrolled 358 patients. At month 12, 31.3% receiving long-acting pasireotide and 19.2% receiving long-acting octreotide met both hormone targets. Hyperglycemia-related adverse events occurred in 57.3% and 21.7%, respectively. The IGF-1 record shares the trial because normal IGF-1 was one of the two criteria for biochemical control.
+
+## Batch 34, December 15, 2026
+
+Starting from merge 9bfa1d3, nineteen comparisons gained dedicated answers. All 27 indexable pairs involving abaloparatide or parathyroid hormone now have dedicated answers. The audit counts 705 dedicated answers and 90 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 57 of 105 endocrine pages.
+
+Sections 11 and 12.1 of the [Tymlos label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=712143d9-e21e-4013-bb3b-3426a21060a8&version=19) describe abaloparatide as a synthetic 34-residue PTHrP analog that activates the PTH1 receptor. Mature human parathyroid hormone contains 84 residues. The [ACTIVE trial](https://pubmed.ncbi.nlm.nih.gov/27533157/#abstract) compared abaloparatide with placebo for its primary fracture outcome and included an open-label teriparatide arm.
