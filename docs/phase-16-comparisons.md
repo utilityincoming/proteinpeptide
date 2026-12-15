@@ -246,3 +246,9 @@ The [GHRP-2 meal study](https://pubmed.ncbi.nlm.nih.gov/15699539/#abstract) meas
 Starting from merge 1ac4485, twenty-two comparisons gained dedicated answers. All 33 indexable pairs involving hexarelin or ipamorelin now have dedicated answers. The audit counts 630 dedicated answers and 165 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 56 of 153 growth hormone family pages.
 
 The [hexarelin volunteer study](https://pubmed.ncbi.nlm.nih.gov/15177700/#abstract) measured overnight growth hormone concentrations in seven people. The [ipamorelin trial](https://pubmed.ncbi.nlm.nih.gov/25331030/#abstract) found no statistically significant difference from placebo in time to the first tolerated solid meal after bowel resection. The [hexarelin receptor study](https://pubmed.ncbi.nlm.nih.gov/15361691/#abstract) examined rats, and the [ipamorelin release experiment](https://pubmed.ncbi.nlm.nih.gov/9849822/#abstract) used rat pituitary cells.
+
+## Batch 31, December 15, 2026
+
+Starting from merge 3c62cda, nineteen comparisons gained dedicated answers. All 33 indexable pairs involving AOD-9604 or HGH Fragment 176–191 now have dedicated answers. The audit counts 649 dedicated answers and 146 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 37 of 153 growth hormone family pages.
+
+[AOD-9604](https://pubchem.ncbi.nlm.nih.gov/compound/71300630) starts with tyrosine. The [native segment](https://pubchem.ncbi.nlm.nih.gov/compound/16131230) starts with phenylalanine. Their other 15 residues match. The [body fat result in obese mice](https://pubmed.ncbi.nlm.nih.gov/11713213/#abstract) concerns AOD-9604. The [blood glucose observation in rats](https://pubmed.ncbi.nlm.nih.gov/645904/#abstract) concerns the synthetic peptide corresponding to the native sequence.
