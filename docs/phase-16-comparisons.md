@@ -240,3 +240,9 @@ The [sermorelin study](https://pubmed.ncbi.nlm.nih.gov/8772599/#abstract) treate
 Starting from merge f2dd44a, twenty-two comparisons gained dedicated answers. All 33 indexable pairs involving GHRP-2 or GHRP-6 now have dedicated answers. The audit counts 608 dedicated answers and 187 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 78 of 153 growth hormone family pages.
 
 The [GHRP-2 meal study](https://pubmed.ncbi.nlm.nih.gov/15699539/#abstract) measured intake at one meal in seven healthy men. The [GHRP-6 study](https://pubmed.ncbi.nlm.nih.gov/9509075/#abstract) measured peak growth hormone in people with macroprolactinomas. The comparisons distinguish those outcomes from long-term weight change and tumor progression.
+
+## Batch 30, December 14, 2026
+
+Starting from merge 1ac4485, twenty-two comparisons gained dedicated answers. All 33 indexable pairs involving hexarelin or ipamorelin now have dedicated answers. The audit counts 630 dedicated answers and 165 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 56 of 153 growth hormone family pages.
+
+The [hexarelin volunteer study](https://pubmed.ncbi.nlm.nih.gov/15177700/#abstract) measured overnight growth hormone concentrations in seven people. The [ipamorelin trial](https://pubmed.ncbi.nlm.nih.gov/25331030/#abstract) found no statistically significant difference from placebo in time to the first tolerated solid meal after bowel resection. The [hexarelin receptor study](https://pubmed.ncbi.nlm.nih.gov/15361691/#abstract) examined rats, and the [ipamorelin release experiment](https://pubmed.ncbi.nlm.nih.gov/9849822/#abstract) used rat pituitary cells.
