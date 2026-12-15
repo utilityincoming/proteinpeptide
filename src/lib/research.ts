@@ -37,14 +37,19 @@ const surpass = paper("clinical", 34170647, "Frías et al., NEJM, SURPASS-2", "2
   "In the open-label SURPASS-2 trial in adults with type 2 diabetes, mean HbA1c declined more in each tirzepatide arm than in the semaglutide arm at 40 weeks.",
   "The comparison covers the regimens and glycemic endpoint studied in SURPASS-2. It cannot rank the compounds for other populations or outcomes.");
 
-function checkedStudy(pmid: number, source: string, date: string, text: string, limitation: string): Claim {
+function checkedStudy(pmid: number, source: string, date: string, text: string, limitation: string, checkedOn = "2026-12-14"): Claim {
   const claim = paper("clinical", pmid, source, date, text, limitation);
   return {
     ...claim,
-    checkedOn: "2026-12-14",
+    checkedOn,
     locator: { label: "Study abstract", url: claim.url + "#abstract" },
   };
 }
+
+const cjcHormones = checkedStudy(16352683, "Teichman et al., JCEM", "2005-12-13",
+  "In placebo-controlled studies of healthy adults, mean plasma growth hormone rose for at least six days after a single exposure to CJC-1295. Mean plasma IGF-1 rose to 1.5 to 3 times baseline for 9 to 11 days.",
+  "The investigators measured IGF-1 as a marker. These results apply to the long-acting analog studied and cannot establish outcomes for peptides described as “without DAC”.",
+  "2026-12-15");
 
 const sustain11 = checkedStudy(35546450, "Kellerer et al., Diabetes Obesity and Metabolism, SUSTAIN 11", "2022-06-29",
   "In SUSTAIN 11, 1,748 adults with type 2 diabetes continued optimized insulin glargine and metformin. At 52 weeks, mean HbA1c fell by 1.5 percentage points with added semaglutide and 1.2 points with added insulin aspart.",
@@ -307,6 +312,7 @@ const studies: Record<string, Claim[]> = {
       "In children with severe IGF-I deficiency due to growth hormone insensitivity, mean height velocity rose from 2.8 cm per year at baseline to 8.0 cm per year during the first year of recombinant human IGF-I exposure.",
       "This predominantly open-label study compared growth with baseline. It did not evaluate Long R3 IGF-I or other IGF-I variants."),
     tesamorelinPooled,
+    cjcHormones,
   ],
   follistatin: [
     paper("clinical", 26652766, "Hansen et al., JCEM", "2015-12-10",
@@ -434,9 +440,7 @@ const studies: Record<string, Claim[]> = {
       "The CJC-1295 registry structure carries a maleimidopropionyl group on the side chain of the added C-terminal Lys30."),
     paper("preclinical", 15817669, "Jetté et al., Endocrinology", "2005-04-07",
       "In rats, the two-hour area under the growth hormone curve was four times as large with CJC-1295 as with human GRF(1–29)."),
-    paper("clinical", 16352683, "Teichman et al., JCEM", "2005-12-13",
-      "In placebo-controlled studies of healthy adults, mean plasma growth hormone rose for at least six days after a single exposure to CJC-1295.",
-      "This hormone measurement applies to the long-acting analog studied. It does not establish outcomes for peptides described as “without DAC”."),
+    cjcHormones,
   ],
   ipamorelin: [
     paper("preclinical", 9849822, "Raun et al., European Journal of Endocrinology", "1998-11",
