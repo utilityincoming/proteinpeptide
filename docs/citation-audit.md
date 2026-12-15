@@ -4,9 +4,15 @@ At 9cc72f9 all 382 cited claims were within the 180-day review window. Checking 
 
 Run `python3 scripts/check_pubmed.py` to repeat the weekly NCBI EFetch check. All 175 article records matched the DOI index, including seven without a DOI. No retraction or expression of concern surfaced. Missing or duplicate records, DOI changes and retraction or concern flags fail the job. Corrections and updates generate review warnings.
 
-## Corrections awaiting passage review
+## Correction review · 2026-12-15
 
-PubMed linked 11 corrections to 10 papers. Six notices have PMIDs but no abstracts. Five have only journal references in the source record. Start with the two table corrections for PMID 37786396 and the figure correction for PMID 27533157. Compare each publisher notice with the passages on all listed profiles before changing a claim or its review date. Link and metadata checks alone cannot establish whether a correction affects a claim.
+We read four of the eleven notices and checked the corresponding study abstracts across five profiles.
+
+- [SURPASS-6](https://pubmed.ncbi.nlm.nih.gov/37786396/) — The [Table 2 correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC10603572/) swapped values for two individual dose groups. The [Table 3 correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC11947962/) changed a discontinuation label. The insulin lispro and tirzepatide profiles cite pooled HbA1c changes of 2.1 and 1.1 percentage points for tirzepatide and lispro respectively. These match the abstract.
+- [Survodutide diabetes trial](https://pubmed.ncbi.nlm.nih.gov/38095657/) — The [graphical abstract correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC10904490/) concerned the wording of glucose-dependent insulin secretion. The semaglutide and survodutide profiles cite randomized enrollment and week 16 HbA1c results. Neither passage uses the corrected wording.
+- [TESTS](https://pubmed.ncbi.nlm.nih.gov/39814420/) — The [BMJ notice](https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/) reports an update to trial data. PubMed gives a hazard ratio of 0.99 (95% CI 0.77–1.27) and the [archived article](https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/) gives 0.97 (0.76–1.24). Both report 127/542 deaths (23.4%) versus 132/547 (24.1%) at 28 days. Retain those rates and omit the estimate pending confirmation in the [publisher version](https://doi.org/10.1136/bmj-2024-082583).
+
+## Seven notices awaiting passage review
 
 | Paper PMID | Profile slugs | Correction PMID or journal reference |
 | --- | --- | --- |
@@ -14,11 +20,7 @@ PubMed linked 11 corrections to 10 papers. Six notices have PMIDs but no abstrac
 | [22397653](https://pubmed.ncbi.nlm.nih.gov/22397653/) | pasireotide | N Engl J Med. 2012 Aug 23;367(8):780 |
 | [25018121](https://pubmed.ncbi.nlm.nih.gov/25018121/) | dulaglutide, liraglutide | Lancet. 2014 Oct 11:384(9951):1348 |
 | [27533157](https://pubmed.ncbi.nlm.nih.gov/27533157/) | abaloparatide, teriparatide | [28118431](https://pubmed.ncbi.nlm.nih.gov/28118431/) |
-| [37786396](https://pubmed.ncbi.nlm.nih.gov/37786396/) | insulin-lispro, tirzepatide | [37883095](https://pubmed.ncbi.nlm.nih.gov/37883095/) |
-| [37786396](https://pubmed.ncbi.nlm.nih.gov/37786396/) | insulin-lispro, tirzepatide | [40136274](https://pubmed.ncbi.nlm.nih.gov/40136274/) |
-| [38095657](https://pubmed.ncbi.nlm.nih.gov/38095657/) | semaglutide, survodutide | [38349400](https://pubmed.ncbi.nlm.nih.gov/38349400/) |
 | [38330987](https://pubmed.ncbi.nlm.nih.gov/38330987/) | survodutide | [41421369](https://pubmed.ncbi.nlm.nih.gov/41421369/) |
-| [39814420](https://pubmed.ncbi.nlm.nih.gov/39814420/) | thymosin-alpha-1 | [40447307](https://pubmed.ncbi.nlm.nih.gov/40447307/) |
 | [7984236](https://pubmed.ncbi.nlm.nih.gov/7984236/) | leptin | Nature 1995 Mar 30;374(6521):479 |
 | [9820297](https://pubmed.ncbi.nlm.nih.gov/9820297/) | interferon-beta | Lancet 1999 Feb 20;353(9153):678 |
 
