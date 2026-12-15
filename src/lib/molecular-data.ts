@@ -63,7 +63,7 @@ function parseNotation(notation?: string) {
   if (!parts || parts.join("-") !== linear) return;
   const modified = ["Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe"];
   if (!parts.every(part => Object.hasOwn(aminoAcids, part) || modified.includes(part))) return;
-  return parts.map(part => aminoAcids[part] ?? part);
+  return parts;
 }
 
 function sourceDetails(source?: EvidenceSource & { locator?: { url: string } }): EvidenceSource | undefined {
@@ -103,7 +103,8 @@ export function molecularData(compound: Compound) {
   // A registry precursor can differ from the molecule named on the page.
   const precursorCount = claims.map(c => c.text.match(/precursor length (\d+) amino acids/i)?.[1]).find(Boolean);
   const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein|erythropoiesis-stimulating protein)| residues\.)/;
-  const tokens = parseNotation(notation);
+  const residueLabels = parseNotation(notation);
+  const tokens = residueLabels?.map(part => aminoAcids[part] ?? part);
   const countSource = chains.length || tokens?.length
     ? sequenceSource
     : claims.find((claim) => countPattern.test(claim.text));
@@ -112,7 +113,7 @@ export function molecularData(compound: Compound) {
     : tokens?.length ?? (explicitCount ? Number(explicitCount) : undefined);
   return {
     precursorCount: precursorCount ? Number(precursorCount) : undefined,
-    formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count, tokens,
+    formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count, tokens, residueLabels,
     formulaSource: formula ? sourceDetails(registry) : undefined,
     weightSource: mass ? sourceDetails(registry) : undefined,
     sequenceSource: sourceDetails(sequenceSource),

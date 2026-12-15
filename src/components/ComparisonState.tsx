@@ -105,10 +105,13 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
   const { selected, toggle, ready } = useComparison();
   const included = selected.includes(slug);
   const full = !included && selected.length >= limit;
+  const style = compact
+    ? "rounded-md px-2 text-nitrogen hover:bg-nitrogen-wash aria-pressed:bg-nitrogen-wash disabled:text-muted"
+    : "rounded-lg bg-nitrogen px-4 text-paper-raised hover:underline aria-pressed:bg-nitrogen-wash aria-pressed:text-nitrogen disabled:bg-rule disabled:text-ink-soft";
   if (ready && !included && selected.length === 1) {
     return <Link href={comparisonHref([...selected, slug])} onClick={() => toggle(slug)}
       aria-label={`Compare ${name} with the selected compound`}
-      className="inline-flex min-h-11 items-center px-2 font-sans text-sm font-semibold text-nitrogen hover:bg-nitrogen-wash">
+      className={`inline-flex min-h-11 items-center font-sans text-sm font-semibold ${style}`}>
       + Compare
     </Link>;
   }
@@ -120,7 +123,7 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
       aria-label={`${included ? "Remove from comparison" : label} · ${name}${full ? ", comparison full" : ""}`}
       aria-pressed={included}
       onClick={() => toggle(slug)}
-      className="min-h-11 shrink-0 rounded-md px-2 font-sans text-sm font-semibold text-nitrogen hover:bg-nitrogen-wash aria-pressed:bg-nitrogen-wash disabled:text-muted"
+      className={`min-h-11 shrink-0 font-sans text-sm font-semibold ${style}`}
     >
       {included ? "Remove" : label}
     </button>
