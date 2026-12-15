@@ -597,7 +597,7 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     const record = getCompound(slug)!;
     assert.equal(record.market, "reference");
     assert.equal(new Set(record.aliases).size, record.aliases.length);
-    const measuredInTrial = ["adiponectin", "leptin", "resistin", "fgf21"].includes(slug);
+    const measuredInTrial = ["adiponectin", "leptin", "resistin", "fgf21", "fgf23"].includes(slug);
     assert.deepEqual(tiersPresent(record), measuredInTrial
       ? ["reference", "clinical", "preclinical"] : ["reference", "preclinical"], slug);
     const data = molecularData(record);
@@ -990,4 +990,14 @@ test("desmopressin comparison keeps nighttime void count separate from awakening
   assert.match(trial.text, /190 women.*void count.*did not differ significantly.*0\.0975/);
   assert.match(trial.text, /significantly prolonged time to first awakening.*0\.0257/);
   assert.match(trial.limitation ?? "", /primary endpoint was the change in nighttime void count/);
+});
+
+test("FGF23 and teriparatide share the bone biopsy finding and its limits", () => {
+  const id = "pmid-33618074";
+  assert.deepEqual(featuredPairs["fgf23-vs-teriparatide"].citations, [id, id]);
+  for (const slug of ["fgf23", "teriparatide"]) {
+    const study = getCompound(slug)!.claims.find(c => c.id === id)!;
+    assert.match(study.text, /six had repeat biopsies.*24 months.*FGF23 expression in trabecular bone/);
+    assert.match(study.limitation ?? "", /cannot establish changes in circulating FGF23 or fracture risk/);
+  }
 });

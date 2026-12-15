@@ -191,7 +191,7 @@ export const referenceProteins: Compound[] = [
     slug: "fgf23", name: "Fibroblast growth factor 23", aliases: ["FGF23", "FGF-23"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "endocrine",
     overview: "Fibroblast growth factor 23 · FGF23 helps regulate phosphate balance by reducing phosphate transport in kidney tubules.",
-    lastReviewed: reviewed,
+    lastReviewed: "2026-12-15",
     claims: [
       {
         id: "fgf23-uniprot", tier: "reference",
