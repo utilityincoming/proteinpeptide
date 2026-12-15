@@ -6,6 +6,120 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "aod-9604-vs-cjc-1295": {
+    edited: "2026-12-15",
+    question: "Did both reports describe a sustained rise in growth hormone?",
+    answer: "The CJC-1295 studies found that mean plasma growth hormone remained elevated for at least six days after a single exposure in healthy adults. The AOD-9604 safety report covered six placebo-controlled trials and found no effect on serum IGF-1.",
+    citations: ["aod-9604-igf", "pmid-16352683"],
+  },
+  "aod-9604-vs-hgh-fragment-176-191": {
+    edited: "2026-12-15",
+    question: "Are AOD-9604 and HGH Fragment 176–191 the same peptide?",
+    answer: "No. AOD-9604 starts with tyrosine, while the natural growth hormone segment starts with phenylalanine at position 176. The remaining 15 residues match. Both sequences place the two cysteines at positions 7 and 14 when counted from the start of each peptide.",
+    citations: ["aod-9604-sequence", "hgh-fragment-176-191-sequence"],
+  },
+  "aod-9604-vs-igf-1": {
+    edited: "2026-12-15",
+    question: "What role did IGF-1 play in each study?",
+    answer: "Researchers measured serum IGF-1 in the AOD-9604 trials and reported no effect on its level. In the pediatric study, children with severe IGF-I deficiency due to growth hormone insensitivity received recombinant IGF-I, and researchers tracked their growth rate.",
+    citations: ["aod-9604-igf", "pmid-17192294"],
+  },
+  "aod-9604-vs-igf-1-des": {
+    edited: "2026-12-15",
+    question: "What do the first three residues reveal about these peptides?",
+    answer: "The AOD-9604 sequence begins with tyrosine, leucine and arginine. Researchers identified the DES variant in bovine colostrum by finding that it lacked the first three residues of IGF-I, glycine, proline and glutamate.",
+    citations: ["aod-9604-sequence", "igf-1-des-identity"],
+  },
+  "aod-9604-vs-igf-1-lr3": {
+    edited: "2026-12-15",
+    question: "Did the animal studies measure the same kind of weight change?",
+    answer: "Researchers reported reduced body fat in obese mice exposed to AOD-9604. In guinea pigs, Long R3 IGF-I increased kidney weight relative to body weight without a significant increase in overall weight gain. Relative kidney weight cannot establish fat loss.",
+    citations: ["pmid-11713213", "pmid-7561636"],
+  },
+  "aod-9604-vs-igfbp-1": {
+    edited: "2026-12-15",
+    question: "Does an unchanged serum IGF-1 level tell us how much reaches receptors?",
+    answer: "The AOD-9604 safety report found no effect on serum IGF-1. IGFBP-1 regulates how much IGF-1 and IGF-2 can reach their receptors. The serum result alone cannot show whether that access changed.",
+    citations: ["aod-9604-igf", "igfbp-1-uniprot"],
+  },
+  "aod-9604-vs-igfbp-3": {
+    edited: "2026-12-15",
+    question: "Can the AOD-9604 findings rule out changes in IGFBP-3 activity?",
+    answer: "The six-trial report found no effect on serum IGF-1. IGFBP-3 regulates IGF availability and can also affect cell proliferation independently of IGFs. Measuring serum IGF-1 alone leaves that second function untested.",
+    citations: ["aod-9604-igf", "igfbp-3-uniprot"],
+  },
+  "aod-9604-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "How do the lengths and structural features compare?",
+    answer: "AOD-9604 contains 16 residues, with a disulfide bridge joining cysteines 7 and 14. The Somatuline Depot label describes lanreotide acetate as an eight-residue cyclic somatostatin analog.",
+    citations: ["aod-9604-sequence", "lanreotide-somatuline-structure"],
+  },
+  "aod-9604-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "Why does IGF-1 appear in both the safety report and the Sandostatin label?",
+    answer: "The AOD-9604 report tracked serum IGF-1 as a safety measure and found no effect. Reducing IGF-1 and growth hormone is a treatment goal in the Sandostatin indication for acromegaly when specified prior treatments fail or cannot be used.",
+    citations: ["aod-9604-igf", "octreotide-acromegaly"],
+  },
+  "aod-9604-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Does the roughly 50% decline in the pasireotide trial refer to body fat?",
+    answer: "The decline was in median urinary free cortisol by month two in both pasireotide groups in a Cushing’s disease trial. The AOD-9604 finding on body fat came from a separate experiment in obese mice.",
+    citations: ["pmid-11713213", "pmid-22397653"],
+  },
+  "cjc-1295-vs-hgh-fragment-176-191": {
+    edited: "2026-12-15",
+    question: "What did each rat study measure in the blood?",
+    answer: "Researchers compared growth hormone levels over two hours after CJC-1295 or human GRF(1–29) exposure. The study of the synthetic 176–191 fragment recorded a brief rise in blood glucose in normal rats. These measurements cannot establish which peptide affects body weight more.",
+    citations: ["pmid-15817669", "pmid-645904"],
+  },
+  "hgh-fragment-176-191-vs-igf-1": {
+    edited: "2026-12-15",
+    question: "Do the numbers 176–191 refer to positions in IGF-1?",
+    answer: "They identify the final 16 residues of mature human growth hormone, which ends at position 191. Mature IGF-1 has 70 residues and comes from the IGF1 gene.",
+    citations: ["hgh-fragment-176-191-sequence", "igf1-uniprot"],
+  },
+  "hgh-fragment-176-191-vs-igf-1-des": {
+    edited: "2026-12-15",
+    question: "What changed over time in the two rat experiments?",
+    answer: "Blood glucose rose briefly in normal rats exposed to the synthetic growth hormone fragment. In the DES experiment, researchers followed labeled peptides in plasma and found that des(1–3)IGF-I cleared faster than IGF-I or IGF-II.",
+    citations: ["pmid-645904", "pmid-2005410"],
+  },
+  "hgh-fragment-176-191-vs-igf-1-lr3": {
+    edited: "2026-12-15",
+    question: "How many disulfide bonds appear in each structural record?",
+    answer: "The oxidized growth hormone fragment contains one bridge between the cysteines at positions 182 and 189 of the mature hormone. Chain A of the Long R3 IGF-I structure in PDB entry 3LRI contains three bridges.",
+    citations: ["hgh-fragment-176-191-sequence", "lr3-chain-a"],
+  },
+  "hgh-fragment-176-191-vs-igfbp-1": {
+    edited: "2026-12-15",
+    question: "Does the glucose response show that the fragment binds IGF-I?",
+    answer: "A brief rise in blood glucose in rats cannot establish molecular binding. The evidence for IGF-I binding comes from a cell study in which Brinkman and colleagues proposed the name IBP-1 for the protein they identified.",
+    citations: ["pmid-645904", "pmid-2461294"],
+  },
+  "hgh-fragment-176-191-vs-igfbp-3": {
+    edited: "2026-12-15",
+    question: "How much of each protein do the numbered positions cover?",
+    answer: "Positions 176–191 describe a 16-residue segment at the end of mature human growth hormone. For human IGFBP-3, UniProt maps the entire mature chain to positions 28–291 of the precursor, a span of 264 residues.",
+    citations: ["hgh-fragment-176-191-sequence", "igfbp-3-uniprot"],
+  },
+  "hgh-fragment-176-191-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "Is the 176–191 fragment an eight-residue somatostatin analog?",
+    answer: "The eight-residue description applies to lanreotide acetate in the Somatuline Depot label. The growth hormone fragment spans 16 residues, beginning and ending with phenylalanine.",
+    citations: ["hgh-fragment-176-191-sequence", "lanreotide-somatuline-structure"],
+  },
+  "hgh-fragment-176-191-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "Does the fragment study show a reduction in growth hormone in acromegaly?",
+    answer: "The fragment experiment recorded a brief blood glucose rise in normal rats. The goal of lowering growth hormone and IGF-1 in acromegaly comes from the Sandostatin indication for patients whose specified prior treatments failed or could not be used.",
+    citations: ["pmid-645904", "octreotide-acromegaly"],
+  },
+  "hgh-fragment-176-191-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "How long did the reported changes in glucose and cortisol last?",
+    answer: "The fragment study described a brief glucose rise in normal rats. The pasireotide trial in Cushing’s disease reported a fall of about half in median urinary free cortisol by month two. That time point alone cannot establish how long the decline persisted.",
+    citations: ["pmid-645904", "pmid-22397653"],
+  },
   "aod-9604-vs-hexarelin": {
     edited: "2026-12-14",
     question: "Did the studies track the same hormone?",
