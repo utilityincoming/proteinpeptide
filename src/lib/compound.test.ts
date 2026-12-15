@@ -470,16 +470,20 @@ test("mitochondrial sequences and clinical comparisons retain their study contex
   }
 });
 
-test("comparison excerpts use separate named sources unless a pair has a cited answer", () => {
+test("every indexable comparison has a distinct answer and search description", () => {
+  const answers = new Set<string>();
+  const descriptions = new Set<string>();
   for (const { first, second, slugs } of indexableComparisonPairs()) {
-    const a = comparisonFinding(first);
-    const b = comparisonFinding(second);
-    assert.ok(a && b, slugs);
-    assert.ok(comparisonDescription(first, second).includes(first.name));
-    if (!featuredPairs[slugs]) {
-      assert.notEqual(a.claim.url, b.claim.url, slugs);
-      assert.ok(comparisonDescription(first, second).includes(b.topic));
-    }
+    const pair = featuredPairs[slugs];
+    assert.ok(pair?.question.trim() && pair.answer.trim(), slugs);
+    assert.ok(comparisonFinding(first) && comparisonFinding(second), slugs);
+    const description = comparisonDescription(first, second);
+    assert.ok(description.includes(first.name) && description.includes(second.name), slugs);
+    assert.ok(description.includes(pair.question), slugs);
+    assert.ok(!answers.has(pair.answer.trim()), slugs);
+    assert.ok(!descriptions.has(description), slugs);
+    answers.add(pair.answer.trim());
+    descriptions.add(description);
   }
 });
 
