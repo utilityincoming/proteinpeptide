@@ -627,7 +627,30 @@ class ProductionSEO(unittest.TestCase):
         for slug, pmid in (("semaglutide", "33567185"), ("tirzepatide", "34170647")):
             self.assertIn(f'/compounds/{slug}#clinical-chart', section)
             self.assertIn(f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/', section)
-        self.assertNotIn('id="clinical-studies"', Page("/compare/dulaglutide-vs-liraglutide").html)
+        self.assertNotIn('id="clinical-studies"', Page("/compare/insulin-vs-liraglutide").html)
+
+    def test_rewind_and_leader_comparison(self):
+        page = Page("/compare/dulaglutide-vs-liraglutide")
+        section = page.html.split('id="clinical-studies"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("prevent a direct ranking", section)
+        self.assertIn("AWARD-6", section)
+        self.assertEqual(section.count("Placebo-controlled"), 2)
+        self.assertLess(section.index("REWIND"), section.index("LEADER"))
+        rows = re.findall(r"<tbody>(.*?)</tbody>", section, re.S)
+        for row, (left, right) in zip(rows, [
+            ("Dulaglutide vs placebo", "Liraglutide vs placebo"),
+            ("9,901", "9,340"),
+            ("5.4 years", "3.8 years"),
+            ("unknown cause", "Time to the first"),
+            ("annual event rates", "each type of event"),
+        ], strict=True):
+            a, b = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            self.assertIn(left, a)
+            self.assertIn(right, b)
+        for slug, pmid in (("dulaglutide", "31189511"), ("liraglutide", "27295427")):
+            self.assertIn(f'/compounds/{slug}#clinical-chart', section)
+            self.assertIn(f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/', section)
+            self.assertIn(f'/compounds/{slug}#claim-pmid-25018121', page.html)
 
     def test_comparison_cards(self):
         page = Page("/compare/insulin-vs-liraglutide")
