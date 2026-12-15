@@ -1,11 +1,10 @@
 import { pageMetadata } from "@/lib/site";
-import type { Metadata } from "next";
-import { EditorialFaq } from "@/components/EditorialFaq";
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { MonographLink } from "@/components/MonographLink";
 import Image from "next/image";
 import Link from "next/link";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata = pageMetadata(
   "From insulin discovery to peptide synthesis",
   "Four milestones in insulin discovery, protein sequencing, and peptide synthesis.",
   "/story",
@@ -57,7 +56,7 @@ const beats = [
 export default function StoryPage() {
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
-      <EditorialFaq path="/story" entries={beats} />
+      <EditorialJsonLd metadata={metadata} type="FAQPage" entries={beats} />
       <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">
         From insulin discovery to peptide synthesis
       </h1>

@@ -1,12 +1,12 @@
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import { GlossaryDiagrams } from "@/components/EditorialDiagrams";
 import { GlossaryIllustrations } from "@/components/GlossaryIllustrations";
-import type { Metadata } from "next";
 import Link from "next/link";
 import { PeptideBackbone } from "@/components/HomeFigures";
 import { TierBadge } from "@/components/TierBadge";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata = pageMetadata(
   "Illustrated glossary",
   "Illustrated definitions of residue, peptide bond, termini, helix, sheet, D-residues, cyclic peptides, alignment terms, and evidence tier in the Protein Peptide catalog.",
   "/glossary",
@@ -19,6 +19,7 @@ const definitionStyle = "mt-1 font-sans text-base leading-relaxed text-ink-soft"
 export default function GlossaryPage() {
   return (
     <article className="mx-auto w-full max-w-5xl px-5 py-10 sm:px-8 sm:py-14">
+      <EditorialJsonLd metadata={metadata} type="CollectionPage" />
       <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">Illustrated glossary</h1>
       <p className="mt-4 max-w-2xl font-sans text-lg leading-relaxed text-ink-soft">
         Read a molecular diagram, follow a sequence, and understand the source labels on a compound record.

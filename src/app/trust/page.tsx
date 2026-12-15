@@ -1,11 +1,11 @@
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { compounds } from "@/lib/catalog";
 import { passageReport, reminderDays } from "@/lib/passage-review";
 import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
-import type { Metadata } from "next";
 import Link from "next/link";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata = pageMetadata(
   "Editorial standards and trust",
   "How Protein Peptide decides what goes on a page: reference and education only, provenance kept separate from freshness, and placeholders labeled until checked.",
   "/trust",
@@ -51,6 +51,7 @@ export default function TrustPage() {
   const report = passageReport(compounds, new Date().toISOString().slice(0, 10));
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <EditorialJsonLd metadata={metadata} type="WebPage" />
       <h1 className="mt-2 font-serif text-4xl leading-tight text-ink">
         Editorial standards and trust
       </h1>

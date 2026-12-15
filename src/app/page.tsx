@@ -1,5 +1,5 @@
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { EvidenceDateFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
@@ -9,7 +9,7 @@ import { classPath, hubs } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
 import { EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata = pageMetadata(
   "Protein and peptide catalog — sequences and evidence tiers",
   "Protein and peptide identities, evidence tiers, and source dates. Research-use-only entries are listed separately.",
   "/",
@@ -43,6 +43,7 @@ const catalogParts = catalogByPart().map(({ meta, classes }) => {
 export default function HomePage() {
   return (
     <div>
+      <EditorialJsonLd metadata={metadata} type="CollectionPage" />
       <section className="home-hero border-b border-rule">
         <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-12 sm:px-8 sm:py-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
           <div className="max-w-xl">

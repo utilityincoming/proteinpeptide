@@ -1,10 +1,10 @@
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
-import type { Metadata } from "next";
 import { EVIDENCE_TIERS, MARKET_META, TIER_META } from "@/lib/compound";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata = pageMetadata(
   "How we cite claims",
   "How Protein Peptide cites claims, groups evidence, and labels compound records.",
   "/method",
@@ -13,6 +13,7 @@ export const metadata: Metadata = pageMetadata(
 export default function MethodPage() {
   return (
     <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+      <EditorialJsonLd metadata={metadata} type="WebPage" />
       <h1 className="mt-2 font-serif text-4xl leading-tight text-ink">
         How we cite claims
       </h1>
