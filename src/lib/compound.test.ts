@@ -975,3 +975,11 @@ test("acromegaly trial distinguishes combined control, normal IGF-1 and hypergly
     assert.match(trial.limitation ?? "", /Hyperglycemia.*57\.3% with pasireotide and 21\.7% with octreotide/);
   }
 });
+
+test("abaloparatide comparison distinguishes the PTHrP analog from mature PTH", () => {
+  const ids = featuredPairs["abaloparatide-vs-parathyroid-hormone"].citations;
+  const analog = getCompound("abaloparatide")!.claims.find(c => c.id === ids[0])!;
+  const hormone = getCompound("parathyroid-hormone")!.claims.find(c => c.id === ids[1])!;
+  assert.match(analog.text, /parathyroid hormone-related peptide.*34 residues.*PTH1 receptor/);
+  assert.match(hormone.text, /32–115.*84 residues/);
+});

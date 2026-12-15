@@ -265,6 +265,13 @@ const studies: Record<string, Claim[]> = {
   ],
   "abaloparatide": [
     activeTrial,
+    {
+      id: "abaloparatide-tymlos", tier: "reference", date: "2026-08-11", checkedOn: "2026-12-15",
+      source: "Tymlos prescribing information, SPL version 19. Sections 11 and 12.1.",
+      url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=712143d9-e21e-4013-bb3b-3426a21060a8&version=19",
+      scope: "Description and mechanism of action",
+      text: "Abaloparatide is a synthetic analog of human parathyroid hormone-related peptide, PTHrP(1–34), containing 34 residues. It activates the PTH1 receptor and stimulates new bone formation through osteoblast activity.",
+    },
   ],
   "calcitonin": [
     paper("clinical", 10996576, "Chesnut et al., Am J Med", "2000-09",

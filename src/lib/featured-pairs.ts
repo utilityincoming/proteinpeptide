@@ -6,6 +6,120 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "abaloparatide-vs-angiotensinogen": {
+    edited: "2026-12-15",
+    question: "Does the 34 in PTHrP(1–34) mean the same thing as position 34 in angiotensinogen?",
+    answer: "The Tymlos label describes abaloparatide as an analog of the first 34 residues of parathyroid hormone-related peptide. In the angiotensinogen precursor, position 34 marks the end of angiotensin I, a ten-residue segment beginning at position 25.",
+    citations: ["abaloparatide-tymlos", "angiotensinogen-uniprot"],
+  },
+  "abaloparatide-vs-cosyntropin": {
+    edited: "2026-12-15",
+    question: "What role did each peptide play in its clinical trial?",
+    answer: "ACTIVE compared new vertebral fractures in postmenopausal women receiving abaloparatide or placebo. In hospitalized patients with pneumonia, researchers used cosyntropin to test cortisol responses. Those responses did not predict how prednisone affected time to clinical stability.",
+    citations: ["pmid-27533157", "pmid-30485501"],
+  },
+  "abaloparatide-vs-desmopressin": {
+    edited: "2026-12-15",
+    question: "Which outcomes did researchers count in the two studies of women?",
+    answer: "ACTIVE found fewer new vertebral fractures with abaloparatide than with placebo in postmenopausal women with osteoporosis. A Japanese trial in women with nocturnal polyuria found no significant difference between desmopressin and placebo in the change in nighttime urination frequency.",
+    citations: ["pmid-27533157", "pmid-31397969"],
+  },
+  "abaloparatide-vs-fgf23": {
+    edited: "2026-12-15",
+    question: "How do the records connect bone formation and phosphate balance to different tissues?",
+    answer: "Abaloparatide activates the PTH1 receptor and stimulates bone formation through osteoblast activity. FGF23 helps regulate phosphate balance by reducing phosphate transport in kidney tubules.",
+    citations: ["abaloparatide-tymlos", "fgf23-uniprot"],
+  },
+  "abaloparatide-vs-linaclotide": {
+    edited: "2026-12-15",
+    question: "What does the nine-week threshold refer to?",
+    answer: "In two linaclotide trials, participants had to meet a complete spontaneous bowel movement criterion in at least nine of twelve weeks. ACTIVE evaluated new vertebral fractures over 18 months in postmenopausal women with osteoporosis receiving abaloparatide or placebo.",
+    citations: ["pmid-27533157", "pmid-21830967"],
+  },
+  "abaloparatide-vs-parathyroid-hormone": {
+    edited: "2026-12-15",
+    question: "Is abaloparatide the first 34 residues of human parathyroid hormone?",
+    answer: "No. Abaloparatide is a synthetic 34-residue analog of parathyroid hormone-related peptide, PTHrP(1–34). It activates the PTH1 receptor. Mature human parathyroid hormone spans 84 residues and helps regulate calcium and phosphate.",
+    citations: ["abaloparatide-tymlos", "parathyroid-hormone-uniprot"],
+  },
+  "abaloparatide-vs-plecanatide": {
+    edited: "2026-12-15",
+    question: "Why does a higher event rate mean improvement in one study and a lower rate in the other?",
+    answer: "The plecanatide trial counted people who met a sustained bowel movement response criterion. More participants met it with plecanatide than with placebo. ACTIVE counted new vertebral fractures, which occurred less often with abaloparatide than with placebo.",
+    citations: ["pmid-27533157", "pmid-28169285"],
+  },
+  "abaloparatide-vs-renin": {
+    edited: "2026-12-15",
+    question: "Which molecule releases angiotensin I and which activates a receptor?",
+    answer: "Renin is an enzyme that releases angiotensin I from angiotensinogen in plasma. Abaloparatide activates the PTH1 receptor and stimulates new bone formation through the activity of bone-forming cells called osteoblasts.",
+    citations: ["abaloparatide-tymlos", "renin-uniprot"],
+  },
+  "abaloparatide-vs-tbg": {
+    edited: "2026-12-15",
+    question: "What distinguishes receptor activation from hormone transport here?",
+    answer: "Abaloparatide activates the PTH1 receptor, stimulating osteoblast activity and bone formation. Thyroxine-binding globulin carries thyroid hormones through the bloodstream. The carrier’s name refers to the hormone it binds.",
+    citations: ["abaloparatide-tymlos", "tbg-uniprot"],
+  },
+  "abaloparatide-vs-teduglutide": {
+    edited: "2026-12-15",
+    question: "Which trial measured a reduction in liters per week?",
+    answer: "The short bowel syndrome trial measured weekly parenteral support volume. At week 24, the mean reduction was 4.4 liters with teduglutide and 2.3 liters with placebo. ACTIVE tracked new vertebral fractures over 18 months in women with osteoporosis.",
+    citations: ["pmid-27533157", "pmid-22982184"],
+  },
+  "abaloparatide-vs-transthyretin": {
+    edited: "2026-12-15",
+    question: "Which protein could carry thyroxine from blood to the brain?",
+    answer: "Transthyretin binds thyroid hormone and may transport thyroxine from blood to the brain. The Tymlos label describes abaloparatide as a synthetic peptide that activates the PTH1 receptor and stimulates bone formation.",
+    citations: ["abaloparatide-tymlos", "transthyretin-uniprot"],
+  },
+  "calcitonin-vs-parathyroid-hormone": {
+    edited: "2026-12-15",
+    question: "Did PROOF compare salmon calcitonin with parathyroid hormone?",
+    answer: "The reported comparison was between nasal salmon calcitonin and placebo. One calcitonin arm recorded 51 new vertebral fracture cases among 287 participants, versus 70 among 270 on placebo. Parathyroid hormone’s role in calcium regulation cannot establish its relative effect on fractures.",
+    citations: ["pmid-10996576", "parathyroid-hormone-uniprot"],
+  },
+  "cosyntropin-vs-parathyroid-hormone": {
+    edited: "2026-12-15",
+    question: "Was parathyroid hormone the response measured after cosyntropin?",
+    answer: "The pneumonia study measured cortisol responses to cosyntropin and tested whether they predicted the effect of prednisone on time to clinical stability. Parathyroid hormone acts primarily on bone and kidney to regulate calcium and phosphate.",
+    citations: ["pmid-30485501", "parathyroid-hormone-uniprot"],
+  },
+  "desmopressin-vs-parathyroid-hormone": {
+    edited: "2026-12-15",
+    question: "Does the nighttime urination result tell us about phosphate regulation?",
+    answer: "The Japanese desmopressin trial counted nighttime urination episodes in women with nocturnal polyuria. Parathyroid hormone regulates calcium and phosphate through actions on bone and kidney. Urination frequency alone cannot quantify phosphate handling.",
+    citations: ["pmid-31397969", "parathyroid-hormone-uniprot"],
+  },
+  "linaclotide-vs-parathyroid-hormone": {
+    edited: "2026-12-15",
+    question: "Can the 79 in the linaclotide formula be compared with the 84 residues of parathyroid hormone?",
+    answer: "In the PubChem formula for linaclotide, H79 counts hydrogen atoms. The 84 for mature parathyroid hormone counts amino acid residues, spanning positions 32 through 115 of its precursor.",
+    citations: ["linaclotide-pubchem", "parathyroid-hormone-uniprot"],
+  },
+  "parathyroid-hormone-vs-plecanatide": {
+    edited: "2026-12-15",
+    question: "Did the plecanatide trial’s response criterion include calcium or phosphate levels?",
+    answer: "The response criterion concerned complete spontaneous bowel movements over 12 weeks in people with chronic idiopathic constipation. Calcium and phosphate regulation belongs to the physiological role of parathyroid hormone in bone and kidney.",
+    citations: ["parathyroid-hormone-uniprot", "pmid-28169285"],
+  },
+  "parathyroid-hormone-vs-renin": {
+    edited: "2026-12-15",
+    question: "How do their roles in mineral balance and angiotensin production differ?",
+    answer: "Parathyroid hormone acts mainly on bone and kidney to regulate extracellular calcium and phosphate. Renin acts as an enzyme in plasma, releasing angiotensin I from angiotensinogen.",
+    citations: ["parathyroid-hormone-uniprot", "renin-uniprot"],
+  },
+  "parathyroid-hormone-vs-tbg": {
+    edited: "2026-12-15",
+    question: "What did the precursor studies reveal about the beginnings of these proteins?",
+    answer: "Hendy and colleagues used the full coding region to predict the initial segment of the parathyroid hormone precursor. For thyroxine-binding globulin, the predicted sequence starting at position 21 closely matched the known start of the mature protein.",
+    citations: ["pmid-6950381", "pmid-3094014"],
+  },
+  "parathyroid-hormone-vs-teduglutide": {
+    edited: "2026-12-15",
+    question: "Does a reduction in parenteral support volume show that parathyroid hormone activity changed?",
+    answer: "The teduglutide trial tracked how many liters of parenteral support people with short bowel syndrome needed each week. Parathyroid hormone helps regulate extracellular calcium and phosphate. A change in support volume alone cannot establish a change in hormone activity.",
+    citations: ["parathyroid-hormone-uniprot", "pmid-22982184"],
+  },
   "igf-1-vs-igfbp-1": {
     edited: "2026-12-15",
     question: "Which protein bound the other in the original cell study?",

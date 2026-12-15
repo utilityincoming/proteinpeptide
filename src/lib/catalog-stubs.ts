@@ -1393,7 +1393,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "abaloparatide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Abaloparatide",
     aliases: ["Tymlos"],
     kind: "peptide",
