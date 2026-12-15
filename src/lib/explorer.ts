@@ -19,7 +19,7 @@ export function explore(entries: SearchEntry[], params: URLSearchParams) {
   const issue = invalidCount ? "Use whole residue counts of at least 1."
     : invalidMass ? "Use a nonnegative molar mass."
     : rangeError ? "The minimum exceeds the maximum." : "";
-  const rows = issue ? [] : searchCatalog(entries, { ...filters, tier: "", cited: "", residues: "" }).filter(row => {
+  const rows = issue ? [] : searchCatalog(entries, { ...filters, tier: "", cited: "", chart: "", residues: "" }).filter(row => {
     if (kind && row.kind !== kind) return false;
     if (params.get("sequence") === "1" && !row.sequences.length) return false;
     if (!tiers.length) return true;

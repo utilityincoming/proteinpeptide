@@ -1152,3 +1152,25 @@ test("trial charts require a checked matching clinical source and limitation", (
     }
   }
 });
+
+test("catalog chart filter follows profile eligibility and intersects with search", async () => {
+  const entries: SearchEntry[] = await catalogSearch().json();
+  const filters = readFilters(new URLSearchParams("chart=1"));
+  const matches = searchCatalog(entries, filters);
+  assert.deepEqual(matches.map(e => e.slug), compounds.filter(c => profileLayout(c).chart).map(c => c.slug));
+  assert.equal(readFilters(new URLSearchParams("chart=0")).chart, "");
+  assert.deepEqual(searchCatalog(entries, { ...filters, q: "ozempic", cited: "1" }).map(e => e.slug), ["semaglutide"]);
+  assert.deepEqual(searchCatalog(entries, { ...filters, q: "bpc-157" }), []);
+});
+
+test("trial axes contain all estimates and label comparator groups explicitly", () => {
+  for (const compound of compounds) {
+    const { chart } = profileLayout(compound);
+    if (!chart) continue;
+    assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
+      chart.trial === "GetGoal Duo-2" ? 2 : 1);
+    for (const [, value] of chart.groups) {
+      assert.ok(value / chart.scaleEnd > 0 && value / chart.scaleEnd <= 1, chart.trial);
+    }
+  }
+});
