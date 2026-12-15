@@ -294,6 +294,9 @@ class ProductionSEO(unittest.TestCase):
 
     def test_trial_charts(self):
         for slug, trial, pmid, values in (
+            ("dulaglutide", "REWIND", "31189511", ["12.0%", "13.4%"]),
+            ("exenatide", "EXSCEL", "28910237", ["11.4%", "12.2%"]),
+            ("lixisenatide", "ELIXA", "26630143", ["13.4%", "13.2%"]),
             ("semaglutide", "STEP 1", "33567185", ["−14.9%", "−2.4%"]),
             ("tirzepatide", "SURPASS-2", "34170647", ["−2.01 pp", "−2.24 pp", "−2.30 pp", "−1.86 pp"]),
             ("liraglutide", "LEADER", "27295427", ["13.0%", "14.9%"]),
@@ -303,6 +306,19 @@ class ProductionSEO(unittest.TestCase):
                 figure = html.split(f'data-trial="{trial}"', 1)[1].split("</figure>", 1)[0]
                 self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", figure)
                 self.assertEqual(re.findall(r"<strong[^>]*>([^<]+)</strong>", figure), values)
+
+    def test_cardiovascular_chart_context(self):
+        for slug, group, endpoint, follow_up in (
+            ("dulaglutide", "Dulaglutide", "unknown cause", "5.4 years"),
+            ("exenatide", "Extended-release exenatide", "nonfatal stroke", "3.2 years"),
+            ("lixisenatide", "Lixisenatide", "hospitalization for unstable angina", "25 months"),
+        ):
+            with self.subTest(slug=slug):
+                html = Page("/compounds/" + slug).html
+                figure = html.split("data-trial=", 1)[1].split("</figure>", 1)[0]
+                self.assertIn(endpoint, figure)
+                self.assertIn(follow_up, figure)
+                self.assertLess(figure.index(group), figure.index("Placebo"))
 
     def test_adaptive_profiles(self):
         for slug, lead in (("semaglutide", "clinical"), ("bpc-157", "structure"),
