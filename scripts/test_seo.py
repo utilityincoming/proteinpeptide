@@ -361,6 +361,13 @@ class ProductionSEO(unittest.TestCase):
                     self.assertTrue(meta["og:image"])
                     self.assertTrue(meta["twitter:image"])
 
+        # Each record should lead directly to every comparison that includes it.
+        for path in targets:
+            if path.startswith("/compare/"):
+                for slug in path.removeprefix("/compare/").split("-vs-"):
+                    source = "/compounds/" + slug
+                    self.assertIn(path, edges[source], (source, path))
+
         for source, destination in sorted(destinations):
             self.assertIn(destination, targets, (source, destination))
         for source, destination, anchor in sorted(fragments):
