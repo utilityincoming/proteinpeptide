@@ -6,6 +6,120 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "angiotensinogen-vs-calcitonin": {
+    edited: "2026-12-15",
+    question: "What did the PROOF investigators count in the calcitonin trial?",
+    answer: "They counted new vertebral fractures in postmenopausal women with osteoporosis. One nasal salmon calcitonin group had 51 cases among 287 participants, compared with 70 among 270 on placebo. Those fracture counts cannot establish a change in blood pressure, which angiotensinogen helps regulate.",
+    citations: ["angiotensinogen-uniprot", "pmid-10996576"],
+  },
+  "angiotensinogen-vs-cosyntropin": {
+    edited: "2026-12-15",
+    question: "Which hormone did researchers measure after cosyntropin in the pneumonia study?",
+    answer: "Researchers measured cortisol. The response did not predict how prednisone affected time to clinical stability. Angiotensin I is a separate peptide formed from the first ten residues of mature angiotensinogen.",
+    citations: ["angiotensinogen-uniprot", "pmid-30485501"],
+  },
+  "angiotensinogen-vs-desmopressin": {
+    edited: "2026-12-15",
+    question: "Can the number of nighttime trips to the bathroom reveal a change in angiotensinogen?",
+    answer: "Angiotensinogen helps regulate fluid balance, but a count of nighttime urinations cannot establish a change in its concentration. In a Japanese trial of women with nocturnal polyuria, the change in that count did not differ significantly between desmopressin and placebo.",
+    citations: ["angiotensinogen-uniprot", "pmid-31397969"],
+  },
+  "angiotensinogen-vs-etelcalcetide": {
+    edited: "2026-12-15",
+    question: "Which protein do the values of 384 and 897 pg/mL describe?",
+    answer: "They are mean parathyroid hormone concentrations during weeks 20–27 in trial A of patients receiving hemodialysis, with etelcalcetide and placebo respectively. Angiotensinogen is a precursor involved in blood pressure and fluid regulation. Those values cannot establish its concentration.",
+    citations: ["angiotensinogen-uniprot", "pmid-28097355"],
+  },
+  "angiotensinogen-vs-linaclotide": {
+    edited: "2026-12-15",
+    question: "How do the records express peptide size?",
+    answer: "Positions 25–34 locate angiotensin I within the human angiotensinogen precursor. Counting both ends gives ten amino acid residues. PubChem reports 1526.8 g/mol as the molecular weight of linaclotide.",
+    citations: ["angiotensinogen-uniprot", "linaclotide-pubchem"],
+  },
+  "angiotensinogen-vs-plecanatide": {
+    edited: "2026-12-15",
+    question: "Did the plecanatide trial’s response rates measure fluid balance?",
+    answer: "The percentages counted participants who met a sustained bowel movement criterion over 12 weeks. Angiotensinogen participates in fluid regulation, but those percentages cannot tell us whether its concentration changed.",
+    citations: ["angiotensinogen-uniprot", "pmid-28169285"],
+  },
+  "angiotensinogen-vs-tbg": {
+    edited: "2026-12-15",
+    question: "How does a hormone precursor differ from a hormone carrier?",
+    answer: "Angiotensin I comes from a segment of angiotensinogen itself, at precursor positions 25–34. Thyroxine-binding globulin carries thyroid hormones in serum by binding them.",
+    citations: ["angiotensinogen-uniprot", "tbg-uniprot"],
+  },
+  "angiotensinogen-vs-teduglutide": {
+    edited: "2026-12-15",
+    question: "What does a reduction in liters per week mean in the teduglutide study?",
+    answer: "It describes a reduction in parenteral support for people with short bowel syndrome. By week 24, weekly volume fell by an average of 4.4 liters with teduglutide and 2.3 liters with placebo. The study result cannot isolate angiotensinogen’s contribution to fluid balance.",
+    citations: ["angiotensinogen-uniprot", "pmid-22982184"],
+  },
+  "angiotensinogen-vs-teriparatide": {
+    edited: "2026-12-15",
+    question: "Why does position 34 appear in both peptide descriptions?",
+    answer: "Angiotensin I spans positions 25–34 of the angiotensinogen precursor, giving ten residues. The osteoporosis trial studied parathyroid hormone (1–34), the first 34 residues of a different hormone. The two ranges share an endpoint but have different starting positions.",
+    citations: ["angiotensinogen-uniprot", "pmid-11346808"],
+  },
+  "angiotensinogen-vs-transthyretin": {
+    edited: "2026-12-15",
+    question: "What did the early studies find outside the mature protein sequences?",
+    answer: "The two preangiotensinogen transcripts differed in the length of their untranslated tails. In the transthyretin study, researchers identified a predicted signal sequence alongside the full prealbumin sequence. An untranslated tail does not add amino acids to a protein.",
+    citations: ["pmid-6089875", "pmid-6093805"],
+  },
+  "calcitonin-vs-renin": {
+    edited: "2026-12-15",
+    question: "Which species do the two reference records describe?",
+    answer: "PubChem entry 16220016 describes salmon calcitonin. The UniProt entry for renin describes the human enzyme that releases angiotensin I from angiotensinogen. Its mature chain spans 340 residues.",
+    citations: ["calcitonin-pubchem", "renin-uniprot"],
+  },
+  "cosyntropin-vs-renin": {
+    edited: "2026-12-15",
+    question: "Does the cortisol response to cosyntropin measure renin activity?",
+    answer: "Renin activity concerns the rate at which renin releases angiotensin I from angiotensinogen. The pneumonia study measured cortisol after cosyntropin to see whether it predicted the effect of prednisone on time to clinical stability. That measurement cannot give the rate of angiotensin I formation.",
+    citations: ["pmid-30485501", "renin-uniprot"],
+  },
+  "desmopressin-vs-renin": {
+    edited: "2026-12-15",
+    question: "What does the P value of 0.0975 refer to in the desmopressin study?",
+    answer: "It describes the comparison with placebo for the change in nighttime urination frequency among Japanese women with nocturnal polyuria. Renin releases angiotensin I from angiotensinogen. The P value provides no estimate of how quickly that reaction occurred.",
+    citations: ["pmid-31397969", "renin-uniprot"],
+  },
+  "etelcalcetide-vs-renin": {
+    edited: "2026-12-15",
+    question: "Can a hormone concentration in pg/mL tell us how fast renin acts?",
+    answer: "In the etelcalcetide trial, pg/mL expressed the concentration of parathyroid hormone in patients receiving hemodialysis. Measuring renin activity requires information about the amount of angiotensin I formed over time.",
+    citations: ["pmid-28097355", "renin-uniprot"],
+  },
+  "linaclotide-vs-renin": {
+    edited: "2026-12-15",
+    question: "Why did the linaclotide trials count weeks?",
+    answer: "Participants had to meet a complete spontaneous bowel movement criterion in at least nine of twelve weeks. Counting those weeks shows how consistently participants met the criterion. Renin activity concerns the rate of angiotensin I formation in plasma.",
+    citations: ["pmid-21830967", "renin-uniprot"],
+  },
+  "plecanatide-vs-renin": {
+    edited: "2026-12-15",
+    question: "Does the 104 in the plecanatide formula count amino acids?",
+    answer: "In the PubChem formula for plecanatide, H104 counts hydrogen atoms. The 340 residues in mature human renin count amino acids, spanning positions 67 through 406 of the precursor.",
+    citations: ["plecanatide-pubchem", "renin-uniprot"],
+  },
+  "renin-vs-teduglutide": {
+    edited: "2026-12-15",
+    question: "Does the teduglutide study’s weekly volume measure enzyme activity?",
+    answer: "The trial measured how much parenteral support people with short bowel syndrome needed each week. Renin activity describes how quickly the enzyme releases angiotensin I from angiotensinogen. A change in support volume cannot quantify that reaction.",
+    citations: ["renin-uniprot", "pmid-22982184"],
+  },
+  "renin-vs-teriparatide": {
+    edited: "2026-12-15",
+    question: "Is the peptide released by renin the one studied in the teriparatide fracture trial?",
+    answer: "Renin releases angiotensin I from angiotensinogen in plasma. The fracture trial studied parathyroid hormone (1–34) in postmenopausal women with osteoporosis. New vertebral fractures occurred in 5% and 4% of the two active groups and 14% of the placebo group.",
+    citations: ["renin-uniprot", "pmid-11346808"],
+  },
+  "renin-vs-transthyretin": {
+    edited: "2026-12-15",
+    question: "Which tissues supplied the material for the early precursor studies?",
+    answer: "Imai and colleagues used material from human kidney tissue to infer the renin precursor sequence. Mita and colleagues used material from human liver to identify the prealbumin sequence and a predicted signal sequence for transthyretin.",
+    citations: ["pmid-6324167", "pmid-6093805"],
+  },
   "abaloparatide-vs-angiotensinogen": {
     edited: "2026-12-15",
     question: "Does the 34 in PTHrP(1–34) mean the same thing as position 34 in angiotensinogen?",
