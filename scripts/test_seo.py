@@ -43,9 +43,23 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_header_navigation(self):
+        page = Page("/compounds/semaglutide")
+        header = page.html.split('<header id="site-header"', 1)[1].split("</header>", 1)[0]
+        destinations = set(re.findall(r'<a\b[^>]* href="([^"]+)"', header))
+        self.assertTrue({"/", "/#record", "/tools", "/compare", "/basics", "/story",
+                         "/glossary", "/method", "/method#evidence-tiers", "/trust",
+                         "/sources"} <= destinations)
+        for group in ("Menu", "Learn", "Evidence"):
+            self.assertIn(f'aria-controls="nav-{group}"', header)
+            self.assertIn(f'id="nav-{group}"', header)
+        self.assertIn('aria-keyshortcuts="Control+K Meta+K /"', header)
+
     def test_footer_destinations(self):
         page = Page("/compounds/semaglutide")
         footer = page.html.rsplit("<footer", 1)[1].split("</footer>", 1)[0]
+        self.assertIn("The catalog does not provide medical advice.", footer)
+        self.assertRegex(footer.replace("<!-- -->", ""), r"© [0-9]{4} Protein Peptide")
         links = re.findall(r'<a\b[^>]* href="([^"]+)"', footer)
         self.assertCountEqual(links, [
             "/", "/#record", "/classes", "/basics", "/glossary", "/explore",

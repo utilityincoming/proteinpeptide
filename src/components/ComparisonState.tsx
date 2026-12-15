@@ -89,9 +89,14 @@ export function CompareNav() {
       href={comparisonHref(selected)}
       aria-current={current ? "page" : undefined}
       prefetch={false}
-      className="inline-flex min-h-11 items-center rounded-md px-1.5 font-sans text-sm font-semibold whitespace-nowrap text-nitrogen hover:bg-nitrogen-wash aria-[current=page]:underline aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4 sm:px-2.5 sm:text-base"
+      className="flex min-h-12 items-center justify-between gap-2 px-5 font-semibold text-nitrogen hover:underline aria-[current=page]:underline lg:min-h-11 lg:px-0"
     >
-      Compare{selected.length > 0 && ` (${selected.length})`}
+      <span>Compare<span className="lg:hidden"> compounds</span></span>
+      {selected.length > 0 && (
+        <span className="rounded-full bg-nitrogen-wash px-2 py-0.5 text-sm">
+          {selected.length}<span className="lg:sr-only"> selected</span>
+        </span>
+      )}
     </Link>
   );
 }
