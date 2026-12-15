@@ -6,6 +6,138 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "aod-9604-vs-hexarelin": {
+    edited: "2026-12-14",
+    question: "Did the studies track the same hormone?",
+    answer: "A safety report covering six placebo-controlled AOD-9604 trials found no effect on serum IGF-1. The hexarelin study recorded an overnight rise in growth hormone in seven healthy young volunteers. That rise alone tells us little about IGF-1.",
+    citations: ["aod-9604-igf", "pmid-15177700"],
+  },
+  "aod-9604-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "What can time to a first meal tell us about body fat?",
+    answer: "The ipamorelin trial timed how soon patients could tolerate solid food after bowel surgery. That measure cannot establish fat loss. The finding of reduced body fat with AOD-9604 came from obese mice.",
+    citations: ["pmid-11713213", "pmid-25331030"],
+  },
+  "hexarelin-vs-hgh": {
+    edited: "2026-12-14",
+    question: "How did the studies use growth hormone differently?",
+    answer: "Researchers measured circulating growth hormone overnight in seven healthy young volunteers exposed to hexarelin. In a study of 24 adolescents with growth hormone deficiency, researchers tracked IGF-I as participants continued or stopped growth hormone replacement.",
+    citations: ["pmid-15177700", "pmid-15292323"],
+  },
+  "hexarelin-vs-hgh-fragment-176-191": {
+    edited: "2026-12-14",
+    question: "Does hexarelin reproduce the end of human growth hormone?",
+    answer: "No. Hexarelin begins with histidine and ends with amidated lysine. The segment spanning positions 176–191 of human growth hormone has phenylalanine at both ends.",
+    citations: ["hexarelin-pubchem", "hgh-fragment-176-191-sequence"],
+  },
+  "hexarelin-vs-igf-1": {
+    edited: "2026-12-14",
+    question: "Which study measured how fast children grew?",
+    answer: "The recombinant IGF-I study measured growth in children with severe IGF-I deficiency due to growth hormone insensitivity. Mean height velocity rose from 2.8 to 8.0 cm per year in the first year. The hexarelin study followed hormone concentrations overnight.",
+    citations: ["pmid-15177700", "pmid-17192294"],
+  },
+  "hexarelin-vs-igf-1-des": {
+    edited: "2026-12-14",
+    question: "Does the DES designation describe a change to hexarelin?",
+    answer: "No. Researchers identified an IGF-I variant in bovine colostrum that lacked the opening Gly-Pro-Glu sequence of IGF-I. Hexarelin has its own six-residue sequence beginning with histidine.",
+    citations: ["hexarelin-pubchem", "igf-1-des-identity"],
+  },
+  "hexarelin-vs-igf-1-lr3": {
+    edited: "2026-12-14",
+    question: "Which animal study found a difference by age?",
+    answer: "Hexarelin increased pituitary GHS-R1a messenger RNA in normal infant rats. Researchers saw no increase in normal young adult rats. The Long R3 IGF-I study in guinea pigs reported greater kidney weight relative to body weight.",
+    citations: ["pmid-15361691", "pmid-7561636"],
+  },
+  "hexarelin-vs-igfbp-1": {
+    edited: "2026-12-14",
+    question: "Does the hexarelin finding explain how much IGF reaches its receptors?",
+    answer: "The rat study measured messenger RNA for GHS-R1a in the pituitary. IGFBP-1 regulates access of IGF-1 and IGF-2 to their receptors. The RNA measurement cannot quantify that access.",
+    citations: ["pmid-15361691", "igfbp-1-uniprot"],
+  },
+  "hexarelin-vs-igfbp-3": {
+    edited: "2026-12-14",
+    question: "Can an overnight growth hormone rise establish an effect on cell proliferation?",
+    answer: "Growth hormone concentrations rose overnight in the hexarelin study. IGFBP-3 can influence cell proliferation independently of insulin-like growth factors. The hormone measurement alone cannot show whether cells divided more frequently.",
+    citations: ["pmid-15177700", "igfbp-3-uniprot"],
+  },
+  "hexarelin-vs-lanreotide": {
+    edited: "2026-12-14",
+    question: "How do the structures of hexarelin and lanreotide differ?",
+    answer: "PubChem lists six residues for hexarelin, ending in D-phenylalanine and amidated lysine. The Somatuline Depot label describes lanreotide acetate as a cyclic somatostatin analog with eight residues.",
+    citations: ["hexarelin-pubchem", "lanreotide-somatuline-structure"],
+  },
+  "hexarelin-vs-octreotide": {
+    edited: "2026-12-14",
+    question: "How does the study population differ from the patients in the Sandostatin label?",
+    answer: "The hexarelin study recorded an overnight rise in healthy young volunteers. The Sandostatin label describes reducing growth hormone and IGF-1 in patients with acromegaly when specified prior treatments have failed or cannot be used.",
+    citations: ["pmid-15177700", "octreotide-acromegaly"],
+  },
+  "hexarelin-vs-pasireotide": {
+    edited: "2026-12-14",
+    question: "Which finding came from patients with Cushing’s disease?",
+    answer: "Median urinary free cortisol fell by about half by month two in both pasireotide groups in the Cushing’s disease trial. The hexarelin finding came from overnight growth hormone measurements in seven healthy young volunteers.",
+    citations: ["pmid-15177700", "pmid-22397653"],
+  },
+  "hgh-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "What does it mean that ipamorelin stimulated growth hormone release?",
+    answer: "In the cited experiment, primary rat pituitary cells released growth hormone in response to ipamorelin. Growth hormone was the measured product. UniProt identifies the mature human form as a chain of 191 residues.",
+    citations: ["hgh-uniprot-identity", "pmid-9849822"],
+  },
+  "hgh-fragment-176-191-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "Can ipamorelin form the same cysteine bridge as the growth hormone fragment?",
+    answer: "The fragment contains two cysteines corresponding to positions 182 and 189 in human growth hormone. The five residues in the PubChem sequence for ipamorelin include no cysteine, so the same bridge cannot form.",
+    citations: ["hgh-fragment-176-191-sequence", "ipamorelin-pubchem"],
+  },
+  "igf-1-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "Does the ipamorelin cell experiment predict a child’s growth rate?",
+    answer: "The experiment measured growth hormone release from rat pituitary cells. The height measurements came from children with severe IGF-I deficiency due to growth hormone insensitivity who received recombinant human IGF-I. Their growth rates cannot be attributed to ipamorelin.",
+    citations: ["pmid-17192294", "pmid-9849822"],
+  },
+  "igf-1-des-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "What did the researchers time in each study?",
+    answer: "In rats, labeled des(1–3)IGF-I cleared from plasma faster than labeled IGF-I or IGF-II. The ipamorelin trial measured time to the first tolerated solid meal after bowel resection and found no statistically significant difference from placebo.",
+    citations: ["pmid-2005410", "pmid-25331030"],
+  },
+  "igf-1-lr3-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "How many residues do the two structural records list?",
+    answer: "The Long-[Arg3]IGF-I polymer in PDB entry 3LRI contains 83 residues. PubChem lists five for ipamorelin, starting with Aib and ending with amidated lysine.",
+    citations: ["igf-1-lr3-identity", "ipamorelin-pubchem"],
+  },
+  "igfbp-1-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "Which cell study demonstrated binding to IGF-I?",
+    answer: "Brinkman and colleagues identified a protein that bound IGF-I and proposed the name IBP-1. The ipamorelin experiment measured growth hormone release from primary rat pituitary cells. Release alone provides no evidence of binding to IGF-I.",
+    citations: ["pmid-2461294", "pmid-9849822"],
+  },
+  "igfbp-3-vs-ipamorelin": {
+    edited: "2026-12-14",
+    question: "Does growth hormone release show how much IGF is available?",
+    answer: "Ipamorelin stimulated growth hormone release from rat pituitary cells. The amount released cannot tell us how much IGF is available to other cells. IGFBP-3 is one of the proteins that regulate that availability.",
+    citations: ["igfbp-3-uniprot", "pmid-9849822"],
+  },
+  "ipamorelin-vs-lanreotide": {
+    edited: "2026-12-14",
+    question: "How did the two trials define the event they timed?",
+    answer: "The ipamorelin trial timed the first tolerated solid meal after bowel resection. In CLARINET, the events were tumor progression or death. Lanreotide prolonged progression-free survival compared with placebo in advanced enteropancreatic neuroendocrine tumors.",
+    citations: ["pmid-25331030", "pmid-25014687"],
+  },
+  "ipamorelin-vs-octreotide": {
+    edited: "2026-12-14",
+    question: "What did the placebo groups reveal about meal tolerance and tumor progression?",
+    answer: "The ipamorelin trial found no significant difference in time to the first tolerated solid meal after bowel resection (P = 0.15). In PROMID, median time to tumor progression was 14.3 months with long-acting octreotide and 6 months with placebo.",
+    citations: ["pmid-25331030", "pmid-19704057"],
+  },
+  "ipamorelin-vs-pasireotide": {
+    edited: "2026-12-14",
+    question: "Does the reported 50% decline describe recovery after surgery?",
+    answer: "The decline refers to median urinary free cortisol by month two in both pasireotide groups in a Cushing’s disease trial. The ipamorelin trial assessed recovery after bowel resection by timing when patients first tolerated solid food.",
+    citations: ["pmid-25331030", "pmid-22397653"],
+  },
   "aod-9604-vs-ghrp-2": {
     edited: "2026-12-14",
     question: "Did both studies measure body fat?",
