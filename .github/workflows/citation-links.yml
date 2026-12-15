@@ -42,3 +42,11 @@ jobs:
       - name: Compare catalog properties with PubChem
         if: "!cancelled()"
         run: NODE_ENV=production npx --no-install tsx scripts/check-pubchem.mjs
+
+  pubmed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check PubMed identifiers and editorial notices
+        run: python3 scripts/check_pubmed.py

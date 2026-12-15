@@ -5,16 +5,20 @@ const citations = new Map<string, string[]>();
 
 for (const compound of compounds) {
   for (const claim of citedClaims(compound)) {
-    const href = claim.locator?.url ?? claim.url;
-    if (!href || claim.placeholder) continue;
-
-    const url = new URL(href);
-    // URL fragments are interpreted by the browser and are never sent to the server.
-    url.hash = "";
-    const key = url.href;
-    const references = citations.get(key) ?? [];
-    references.push(`/compounds/${compound.slug}#claim-${claim.id}`);
-    citations.set(key, references);
+    if (claim.placeholder) continue;
+    const destinations = new Set<string>();
+    for (const href of [claim.url, claim.locator?.url]) {
+      if (!href) continue;
+      const url = new URL(href);
+      // The server never receives fragments, even for different passages.
+      url.hash = "";
+      destinations.add(url.href);
+    }
+    for (const key of destinations) {
+      const references = citations.get(key) ?? [];
+      references.push(`/compounds/${compound.slug}#claim-${claim.id}`);
+      citations.set(key, references);
+    }
   }
 }
 
