@@ -95,6 +95,18 @@ class ProductionSEO(unittest.TestCase):
         self.assertIn("/sources#" + source, hub)
         self.assertIn(source, [a.get("id") for _, a in Page("/sources").tags])
 
+    def test_homepage_discovery(self):
+        page = Page("/")
+        links = {attrs.get("href") for tag, attrs in page.tags if tag == "a"}
+        ids = {attrs.get("id") for _, attrs in page.tags}
+        self.assertTrue({"tripeptide", "molecular-figure", "record"} <= ids)
+        self.assertTrue({"#record", "#molecular-figure", "/classes/metabolic",
+                         "/classes/growth-factors", "/classes/endocrine", "/classes/globins",
+                         "/compare/semaglutide-vs-tirzepatide", "/topics/glp-1-agonists"} <= links)
+        self.assertTrue(any(tag == "form" and attrs.get("action") == "/#record"
+                            for tag, attrs in page.tags))
+        self.assertEqual(sum(tag == "h1" for tag, _ in page.tags), 1)
+
     def test_catalog_search_metadata(self):
         page = Page("/")
         self.assertIn("</span> evidence tiers defined", page.html)

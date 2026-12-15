@@ -1,0 +1,94 @@
+"use client";
+
+import { useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { paletteResults } from "@/lib/quick-jump";
+import { SearchOptions } from "./SearchOptions";
+import { useQuickJump } from "./useCatalogSearch";
+
+export function HomeSearch() {
+  const router = useRouter();
+  const input = useRef<HTMLInputElement>(null);
+  const [query, setQuery] = useState("");
+  const [open, setOpen] = useState(false);
+  const [active, setActive] = useState(-1);
+  const { entries, error, retry } = useQuickJump(open);
+  const { groups, shared } = paletteResults(entries ?? [], query, false);
+  const items = groups.flatMap(group => group.items);
+  const expanded = open && !!query.trim();
+
+  function update(value: string) {
+    setQuery(value);
+    setActive(-1);
+    setOpen(true);
+  }
+
+  function close() {
+    setOpen(false);
+    setActive(-1);
+  }
+
+  return (
+    <div className="mt-6 max-w-xl" onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) close();
+    }}>
+      <div className="relative">
+        <form role="search" aria-label="Find a compound" action="/#record" method="get"
+          onSubmit={event => {
+            if (!query.trim() || error) return;
+            event.preventDefault();
+            setOpen(true);
+            const target = items[Math.max(0, active)];
+            if (target) {
+              close();
+              router.push(target.href);
+            }
+          }}
+          className="flex items-center gap-2 rounded-xl border border-nitrogen/35 bg-paper-raised p-1.5 pl-3 shadow-sm focus-within:ring-2 focus-within:ring-nitrogen sm:gap-3 sm:pl-4">
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="hidden shrink-0 text-muted min-[360px]:block">
+            <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+          </svg>
+          <input ref={input} type="search" name="q" role="combobox" autoComplete="off"
+            aria-label="Search by name or brand" placeholder="Name or brand"
+            aria-autocomplete="list" aria-expanded={expanded && !!items.length}
+            aria-controls={expanded ? "home-options" : undefined}
+            aria-activedescendant={items[active] ? `home-option-${active}` : undefined}
+            className="min-h-11 min-w-0 flex-1 text-base placeholder:text-muted focus-visible:outline-none! sm:text-lg"
+            value={query} onFocus={() => setOpen(true)} onChange={event => update(event.target.value)}
+            onKeyDown={event => {
+              if (event.key === "Escape" && expanded) {
+                event.preventDefault();
+                close();
+              }
+              if (!query.trim() || !items.length || !["ArrowDown", "ArrowUp"].includes(event.key)) return;
+              event.preventDefault();
+              setOpen(true);
+              const step = event.key === "ArrowDown" ? 1 : -1;
+              const next = active < 0 ? (step > 0 ? 0 : items.length - 1) : (active + step + items.length) % items.length;
+              setActive(next);
+              requestAnimationFrame(() => document.getElementById(`home-option-${next}`)?.scrollIntoView({ block: "nearest" }));
+            }} />
+          <button className="min-h-11 rounded-lg bg-nitrogen px-3 font-semibold text-paper-raised hover:underline sm:px-6">Search</button>
+        </form>
+        {expanded && (
+          <div className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-rule bg-paper-raised p-2 shadow-lg"
+            onMouseDown={event => event.preventDefault()}>
+            <p role="status" className="px-2 py-1 text-sm text-muted">
+              {error ? "Search unavailable." : !entries ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
+                : !items.length ? "No matches. Try a compound or brand name." : `${items.length} suggestion${items.length === 1 ? "" : "s"}`}
+            </p>
+            {error && <button type="button" className="min-h-11 px-2 text-nitrogen underline" onClick={retry}>Retry</button>}
+            <SearchOptions key={query} prefix="home" groups={groups} active={active} onChoose={close} />
+          </div>
+        )}
+      </div>
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
+        Try
+        {["Insulin", "Wegovy vs Zepbound"].map(example => (
+          <button key={example} type="button" className="min-h-11 font-semibold text-nitrogen hover:underline"
+            onClick={() => { update(example); input.current?.focus(); }}>{example}</button>
+        ))}
+      </div>
+    </div>
+  );
+}

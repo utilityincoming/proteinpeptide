@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { PeptideBackbone } from "@/components/HomeFigures";
 import { InsulinFigure } from "@/components/InsulinFigure";
 
 import { MonographLink } from "./MonographLink";
@@ -81,6 +82,7 @@ export function ProteinPeptideGuide() {
             </article>
           </div>
         </div>
+        <div className="mx-auto mt-6 max-w-xl"><PeptideBackbone /></div>
         <InsulinFigure />
         <Link href="/glossary" className="mt-5 inline-flex min-h-11 items-center font-sans text-base font-semibold text-nitrogen underline underline-offset-4">
           Explore the illustrated glossary
