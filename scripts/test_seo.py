@@ -606,6 +606,29 @@ class ProductionSEO(unittest.TestCase):
                 self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex")
                 self.assertEqual(json.load(response)["slug"], item["slug"])
 
+    def test_step_and_surpass_comparison(self):
+        page = Page("/compare/semaglutide-vs-tirzepatide")
+        section = page.html.split('id="clinical-studies"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("only <strong>SURPASS-2</strong> directly compared", section)
+        self.assertLess(section.index("Placebo-controlled"), section.index("Head-to-head"))
+        rows = re.findall(r"<tbody>(.*?)</tbody>", section, re.S)
+        for row, expected in zip(rows, [
+            ("Comparison", "Semaglutide vs placebo", "tirzepatide groups"),
+            ("Population", "1,961", "1,879"),
+            ("Duration", "68 weeks", "40 weeks"),
+            ("Primary endpoints", "at least 5%", "change in HbA1c"),
+            ("Limitations", "did not include tirzepatide", "knew the assignments"),
+        ], strict=True):
+            label, left, right = expected
+            self.assertIn(label, row)
+            a, b = re.findall(r"<td[^>]*>(.*?)</td>", row, re.S)
+            self.assertIn(left, a)
+            self.assertIn(right, b)
+        for slug, pmid in (("semaglutide", "33567185"), ("tirzepatide", "34170647")):
+            self.assertIn(f'/compounds/{slug}#clinical-chart', section)
+            self.assertIn(f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/', section)
+        self.assertNotIn('id="clinical-studies"', Page("/compare/dulaglutide-vs-liraglutide").html)
+
     def test_comparison_cards(self):
         page = Page("/compare/insulin-vs-liraglutide")
         meta = {a.get("property") or a.get("name"): a.get("content")

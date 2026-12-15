@@ -1,5 +1,6 @@
 import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
+import { ClinicalStudyComparison } from "@/components/ClinicalStudyComparison";
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
 import { ComparisonOpen } from "@/components/ResearchAnalytics";
@@ -137,6 +138,7 @@ export default async function ComparePairPage({
   const claimsA = citedClaims(compoundA);
   const claimsB = citedClaims(compoundB);
 
+  const showStudies = slugs === "semaglutide-vs-tirzepatide";
   const insulinSource = claimsA.find(({ id }) => id === "insulin-uniprot");
   const lisproSource = claimsB.find(({ id }) => id === "insulin-lispro-identity");
 
@@ -233,8 +235,9 @@ export default async function ComparePairPage({
         {compoundA.name} vs {compoundB.name}
       </h1>
       <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
-      <GuideLinks pair={`${compoundA.slug}-vs-${compoundB.slug}`} />
+      {showStudies ? <ClinicalStudyComparison first={compoundA} second={compoundB} /> : <GuideLinks pair={slugs} />}
       <PairSummary first={compoundA} second={compoundB} />
+      {showStudies && <GuideLinks pair={slugs} />}
       <ComparisonVisualDiff first={compoundA} second={compoundB} />
 
       <p className="mt-2">
