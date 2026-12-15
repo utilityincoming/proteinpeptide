@@ -1363,7 +1363,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "cosyntropin",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Cosyntropin",
     aliases: ["Cortrosyn"],
     kind: "peptide",
@@ -1373,7 +1373,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "desmopressin",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Desmopressin",
     aliases: ["DDAVP"],
     kind: "peptide",

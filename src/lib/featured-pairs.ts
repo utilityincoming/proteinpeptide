@@ -6,6 +6,84 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "calcitonin-vs-cosyntropin": {
+    edited: "2026-12-15",
+    question: "Which study tested whether a hormone response could predict treatment benefit?",
+    answer: "The pneumonia study tested whether cortisol responses to cosyntropin predicted how prednisone affected time to clinical stability. They did not. In PROOF, researchers compared nasal salmon calcitonin with placebo by counting new vertebral fractures in postmenopausal women with osteoporosis.",
+    citations: ["pmid-10996576", "pmid-30485501"],
+  },
+  "calcitonin-vs-desmopressin": {
+    edited: "2026-12-15",
+    question: "What did researchers count in these two studies of women?",
+    answer: "PROOF counted women who developed new vertebral fractures. One nasal salmon calcitonin group had 51 cases among 287 participants. The Japanese desmopressin study counted how often each woman urinated at night and compared the change from baseline with placebo.",
+    citations: ["pmid-10996576", "pmid-31397969"],
+  },
+  "cosyntropin-vs-fgf23": {
+    edited: "2026-12-15",
+    question: "Did the cosyntropin study measure the kidney function that FGF23 regulates?",
+    answer: "FGF23 reduces phosphate transport in kidney tubules. The pneumonia study measured cortisol before and after cosyntropin to see whether it predicted the effect of prednisone on time to clinical stability. Those measurements cannot quantify phosphate transport.",
+    citations: ["pmid-30485501", "fgf23-uniprot"],
+  },
+  "cosyntropin-vs-plecanatide": {
+    edited: "2026-12-15",
+    question: "What did a response mean in each study?",
+    answer: "In the pneumonia analysis, the cortisol response to cosyntropin was a potential predictor of prednisone benefit. In the constipation trial, a response meant meeting a sustained bowel movement criterion. The two plecanatide groups had response rates of 21.0% and 19.5%, versus 10.2% with placebo.",
+    citations: ["pmid-30485501", "pmid-28169285"],
+  },
+  "cosyntropin-vs-tbg": {
+    edited: "2026-12-15",
+    question: "Which hormone did the cosyntropin test track, and which hormones does TBG carry?",
+    answer: "The pneumonia study tracked cortisol before and after cosyntropin. Thyroxine-binding globulin carries thyroid hormones in serum. The cortisol measurements alone cannot establish how much thyroid hormone TBG carries.",
+    citations: ["pmid-30485501", "tbg-uniprot"],
+  },
+  "cosyntropin-vs-teduglutide": {
+    edited: "2026-12-15",
+    question: "What did the timing of each study tell researchers?",
+    answer: "The pneumonia analysis asked whether the cortisol response to cosyntropin predicted how prednisone affected time to clinical stability. The teduglutide study used week 24 as a checkpoint. By then, weekly parenteral support had fallen by an average of 4.4 liters with teduglutide and 2.3 liters with placebo.",
+    citations: ["pmid-30485501", "pmid-22982184"],
+  },
+  "cosyntropin-vs-teriparatide": {
+    edited: "2026-12-15",
+    question: "Which peptide did researchers give as a test of hormone response?",
+    answer: "Researchers used cosyntropin to assess the cortisol response in patients hospitalized with pneumonia. In the osteoporosis trial, researchers evaluated parathyroid hormone (1–34) as a treatment. New vertebral fractures occurred in 5% and 4% of the active groups and 14% of the placebo group.",
+    citations: ["pmid-30485501", "pmid-11346808"],
+  },
+  "cosyntropin-vs-transthyretin": {
+    edited: "2026-12-15",
+    question: "Could the cortisol results tell researchers whether transthyretin transported thyroxine to the brain?",
+    answer: "The cosyntropin analysis measured cortisol in hospitalized patients with pneumonia. Transthyretin binds thyroid hormone and may transport thyroxine from blood to the brain. A cortisol response cannot establish whether that transport occurred.",
+    citations: ["pmid-30485501", "transthyretin-uniprot"],
+  },
+  "desmopressin-vs-etelcalcetide": {
+    edited: "2026-12-15",
+    question: "What did the researchers measure over 12 weeks and during weeks 20–27?",
+    answer: "The 12-week desmopressin trial in women tracked nighttime urination frequency and time to the first awakening to urinate. In trial A of patients receiving hemodialysis, mean parathyroid hormone during weeks 20–27 was 384 pg/mL with etelcalcetide and 897 pg/mL with placebo.",
+    citations: ["pmid-31397969", "pmid-28097355"],
+  },
+  "desmopressin-vs-fgf23": {
+    edited: "2026-12-15",
+    question: "Does a longer interval before nighttime urination show that phosphate transport changed?",
+    answer: "Women receiving desmopressin took longer to wake for their first nighttime urination than women receiving placebo. FGF23 regulates phosphate transport in kidney tubules. Time to first awakening alone cannot tell us how much phosphate the tubules transported.",
+    citations: ["pmid-31397969", "fgf23-uniprot"],
+  },
+  "desmopressin-vs-tbg": {
+    edited: "2026-12-15",
+    question: "How does the molecular weight of desmopressin differ from the chain length reported for TBG?",
+    answer: "PubChem gives desmopressin a molecular weight of 1069.2 g/mol. UniProt maps mature human thyroxine-binding globulin to positions 21–415 of its precursor. That span counts 395 amino acid residues, so the two numbers measure different properties.",
+    citations: ["desmopressin-pubchem", "tbg-uniprot"],
+  },
+  "desmopressin-vs-teriparatide": {
+    edited: "2026-12-15",
+    question: "Did a later first awakening mean fewer nighttime trips to the bathroom?",
+    answer: "In the women’s desmopressin trial, time to first awakening to urinate increased significantly versus placebo. The change in nightly trip count did not differ significantly. The teriparatide trial counted new vertebral fractures in women with osteoporosis, a separate clinical outcome.",
+    citations: ["pmid-31397969", "pmid-11346808"],
+  },
+  "desmopressin-vs-transthyretin": {
+    edited: "2026-12-15",
+    question: "What does the desmopressin study’s P value of 0.0257 describe?",
+    answer: "It refers to the longer time before women first woke to urinate. The trial reported a separate P value of 0.0975 for the change in nighttime urination frequency. Neither result measures transthyretin’s ability to bind thyroid hormone.",
+    citations: ["pmid-31397969", "transthyretin-uniprot"],
+  },
   "angiotensinogen-vs-calcitonin": {
     edited: "2026-12-15",
     question: "What did the PROOF investigators count in the calcitonin trial?",
@@ -3085,9 +3163,9 @@ export const featuredPairs: Record<string, {
     citations: ["pmid-31397969", "pmid-22982184"],
   },
   "cosyntropin-vs-desmopressin": {
-    edited: "2026-12-14",
-    question: "What question did each study leave unanswered?",
-    answer: "The cosyntropin analysis examined whether a cortisol response predicted the effect of prednisone in pneumonia. It left diagnostic accuracy for adrenal insufficiency untested. In the desmopressin study of women, the nonsignificant result for nighttime void count leaves the separate question of time to first awakening open.",
+    edited: "2026-12-15",
+    question: "What did the studies find about time to clinical stability and time to first awakening?",
+    answer: "The cortisol response to cosyntropin did not predict how prednisone affected time to clinical stability in pneumonia. In the Japanese trial of women, desmopressin significantly delayed the first awakening to urinate compared with placebo. The change in nighttime urination frequency did not differ significantly.",
     citations: ["pmid-30485501", "pmid-31397969"],
   },
   "cosyntropin-vs-etelcalcetide": {

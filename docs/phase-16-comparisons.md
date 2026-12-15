@@ -276,3 +276,9 @@ Sections 11 and 12.1 of the [Tymlos label](https://dailymed.nlm.nih.gov/dailymed
 Starting from merge 05b131c, nineteen comparisons gained dedicated answers. All 27 indexable pairs involving angiotensinogen or renin now have dedicated answers. The audit counts 724 dedicated answers and 71 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 38 of 105 endocrine pages.
 
 [Angiotensin I](https://www.uniprot.org/uniprotkb/P01019/entry) spans positions 25–34 of the human angiotensinogen precursor. [Renin](https://www.uniprot.org/uniprotkb/P00797/entry) releases this ten-residue peptide in plasma. The comparisons distinguish the rate of angiotensin I formation from hormone concentrations, nighttime urination frequency and weekly parenteral support volume.
+
+## Batch 36, December 15, 2026
+
+Starting from merge 72d4eba, thirteen comparisons gained dedicated answers and the existing cosyntropin and desmopressin comparison was revised. All 27 indexable pairs involving either peptide now have dedicated answers. The audit counts 737 dedicated answers and 58 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 25 of 105 endocrine pages.
+
+The [pneumonia analysis](https://pubmed.ncbi.nlm.nih.gov/30485501/#abstract) evaluated 635 patients. Cortisol responses to cosyntropin did not predict the effect of prednisone on time to clinical stability. In the [Japanese trial of 190 women](https://pubmed.ncbi.nlm.nih.gov/31397969/#abstract), the change in nighttime void count did not differ significantly from placebo (P = 0.0975). Desmopressin prolonged time to first awakening to void (P = 0.0257), a separate outcome.
