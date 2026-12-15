@@ -46,7 +46,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "igf-1",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "IGF-1",
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
     kind: "protein",

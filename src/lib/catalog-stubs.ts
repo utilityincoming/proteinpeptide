@@ -1484,7 +1484,7 @@ export const catalogStubs: CatalogEntry[] = [
 
   research({
     slug: "cjc-1295",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "CJC-1295",
     aliases: ["CJC-1295 with DAC", "CJC1295"],
     kind: "peptide",

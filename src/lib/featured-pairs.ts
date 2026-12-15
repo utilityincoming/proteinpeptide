@@ -6,6 +6,96 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "cjc-1295-vs-hgh": {
+    edited: "2026-12-15",
+    question: "What role did growth hormone play in each study?",
+    answer: "Researchers measured growth hormone in healthy adults after CJC-1295 exposure. Mean levels remained elevated for at least six days. In a separate study, 24 adolescents with growth hormone deficiency continued or stopped growth hormone replacement while researchers tracked IGF-1.",
+    citations: ["pmid-16352683", "pmid-15292323"],
+  },
+  "cjc-1295-vs-igf-1": {
+    edited: "2026-12-15",
+    question: "Did participants in the CJC-1295 studies receive IGF-1?",
+    answer: "Researchers gave healthy adults CJC-1295 or placebo and measured IGF-1 in plasma. After a single CJC-1295 exposure, mean IGF-1 levels rose to 1.5 to 3 times baseline for 9 to 11 days. The studies did not compare CJC-1295 with IGF-1 therapy.",
+    citations: ["pmid-16352683", "pmid-16352683"],
+  },
+  "cjc-1295-vs-igf-1-des": {
+    edited: "2026-12-15",
+    question: "Which end of each peptide carries the reported change?",
+    answer: "CJC-1295 carries a chemical modification on the added lysine at its C-terminal end. Researchers identified the DES variant of IGF-I by the absence of three residues at the opposite end, the N-terminal Gly-Pro-Glu sequence.",
+    citations: ["cjc-1295-sequence", "igf-1-des-identity"],
+  },
+  "cjc-1295-vs-igf-1-lr3": {
+    edited: "2026-12-15",
+    question: "Does the rise in IGF-1 after CJC-1295 predict weight gain with Long R3 IGF-I?",
+    answer: "The CJC-1295 studies measured circulating IGF-1 in healthy adults. The Long R3 IGF-I study found increased kidney weight relative to body weight in guinea pigs, with no significant increase in overall weight gain. Neither finding predicts weight gain in people taking Long R3 IGF-I.",
+    citations: ["pmid-16352683", "pmid-7561636"],
+  },
+  "cjc-1295-vs-igfbp-1": {
+    edited: "2026-12-15",
+    question: "Does a rise in plasma IGF-1 show how much reaches its receptors?",
+    answer: "Mean plasma IGF-1 remained elevated for 9 to 11 days after a single CJC-1295 exposure. IGFBP-1 regulates how much IGF-1 and IGF-2 can reach their receptors. Plasma concentrations alone cannot quantify receptor access.",
+    citations: ["pmid-16352683", "igfbp-1-uniprot"],
+  },
+  "cjc-1295-vs-igfbp-3": {
+    edited: "2026-12-15",
+    question: "Can the IGF-1 measurements explain all of IGFBP-3’s effects on cells?",
+    answer: "The CJC-1295 studies tracked circulating IGF-1. IGFBP-3 regulates IGF availability and can also influence cell proliferation independently of IGFs. Changes in plasma IGF-1 alone cannot capture that independent activity.",
+    citations: ["pmid-16352683", "igfbp-3-uniprot"],
+  },
+  "cjc-1295-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "What does Lys30 mean in the CJC-1295 structure?",
+    answer: "Lys30 is the added lysine at the end of CJC-1295. Its side chain carries a maleimidopropionyl group. The Somatuline Depot label describes lanreotide acetate as a cyclic somatostatin analog with eight residues.",
+    citations: ["cjc-1295-sequence", "lanreotide-somatuline-structure"],
+  },
+  "cjc-1295-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "Why are growth hormone and IGF-1 tracked in both records?",
+    answer: "The CJC-1295 studies documented rises in both hormones in healthy adults. The Sandostatin label identifies lowering both hormones as a treatment goal in acromegaly when specified prior treatments have failed or cannot be used.",
+    citations: ["pmid-16352683", "octreotide-acromegaly"],
+  },
+  "cjc-1295-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Which hormone change did researchers report at two months?",
+    answer: "In a Cushing’s disease trial, median urinary free cortisol fell by about half by month two in both pasireotide groups. The CJC-1295 studies reported a rise in mean plasma growth hormone lasting at least six days after a single exposure in healthy adults.",
+    citations: ["pmid-16352683", "pmid-22397653"],
+  },
+  "hgh-vs-igf-1-lr3": {
+    edited: "2026-12-15",
+    question: "Does Long R3 IGF-I have a longer chain than mature human growth hormone?",
+    answer: "No. The Long R3 IGF-I polymer in PDB entry 3LRI contains 83 residues. UniProt maps mature human growth hormone to positions 27–217 of its precursor, a chain of 191 residues.",
+    citations: ["hgh-uniprot-identity", "igf-1-lr3-identity"],
+  },
+  "hgh-vs-igfbp-1": {
+    edited: "2026-12-15",
+    question: "What does the fall in IGF-1 after growth hormone withdrawal tell us about IGFBP-1?",
+    answer: "Mean serum IGF-I Z scores fell in adolescents who stopped growth hormone replacement. IGFBP-1 regulates access of IGF-1 and IGF-2 to their receptors. The change in IGF-I scores alone cannot establish whether IGFBP-1 activity changed.",
+    citations: ["pmid-15292323", "igfbp-1-uniprot"],
+  },
+  "hgh-vs-igfbp-3": {
+    edited: "2026-12-15",
+    question: "How do the mature human chains compare in length?",
+    answer: "UniProt maps growth hormone to residues 27–217 of its precursor and IGFBP-3 to residues 28–291 of its own precursor. The mature chains contain 191 and 264 residues respectively, a difference of 73 residues.",
+    citations: ["hgh-uniprot-identity", "igfbp-3-uniprot"],
+  },
+  "hgh-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "Did the lanreotide trial measure the consequences of stopping growth hormone?",
+    answer: "CLARINET evaluated progression-free survival in advanced enteropancreatic neuroendocrine tumors and found longer survival without progression with lanreotide than with placebo. The study of growth hormone withdrawal followed 24 adolescents with growth hormone deficiency.",
+    citations: ["pmid-15292323", "pmid-25014687"],
+  },
+  "hgh-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "Why would one study follow growth hormone replacement while another record describes lowering growth hormone?",
+    answer: "The replacement study enrolled adolescents with growth hormone deficiency. Mean IGF-I Z scores stayed stable in those continuing replacement. The Sandostatin label describes reducing growth hormone and IGF-1 in patients with acromegaly when specified prior treatments fail or cannot be used.",
+    citations: ["pmid-15292323", "octreotide-acromegaly"],
+  },
+  "hgh-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Can the change in IGF-I Z scores be compared directly with a percentage fall in cortisol?",
+    answer: "The adolescent study reported lower serum IGF-I Z scores after growth hormone replacement stopped. The pasireotide trial reported a roughly 50% decline in median urinary free cortisol in Cushing’s disease. The two measures use different scales and describe different hormones.",
+    citations: ["pmid-15292323", "pmid-22397653"],
+  },
   "aod-9604-vs-cjc-1295": {
     edited: "2026-12-15",
     question: "Did both reports describe a sustained rise in growth hormone?",

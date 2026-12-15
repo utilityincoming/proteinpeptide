@@ -252,3 +252,9 @@ The [hexarelin volunteer study](https://pubmed.ncbi.nlm.nih.gov/15177700/#abstra
 Starting from merge 3c62cda, nineteen comparisons gained dedicated answers. All 33 indexable pairs involving AOD-9604 or HGH Fragment 176–191 now have dedicated answers. The audit counts 649 dedicated answers and 146 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 37 of 153 growth hormone family pages.
 
 [AOD-9604](https://pubchem.ncbi.nlm.nih.gov/compound/71300630) starts with tyrosine. The [native segment](https://pubchem.ncbi.nlm.nih.gov/compound/16131230) starts with phenylalanine. Their other 15 residues match. The [body fat result in obese mice](https://pubmed.ncbi.nlm.nih.gov/11713213/#abstract) concerns AOD-9604. The [blood glucose observation in rats](https://pubmed.ncbi.nlm.nih.gov/645904/#abstract) concerns the synthetic peptide corresponding to the native sequence.
+
+## Batch 32, December 15, 2026
+
+Starting from merge 8a1ba30, fifteen comparisons gained dedicated answers. All 33 indexable pairs involving CJC-1295 or HGH now have dedicated answers. The audit counts 664 dedicated answers and 131 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 22 of 153 growth hormone family pages.
+
+The [CJC-1295 trials](https://pubmed.ncbi.nlm.nih.gov/16352683/#abstract) measured IGF-1 as a marker in healthy adults. The CJC-1295 and IGF-1 records share that citation. After a single exposure, mean plasma growth hormone remained elevated for at least six days and mean plasma IGF-1 for 9 to 11 days. The [growth hormone replacement study](https://pubmed.ncbi.nlm.nih.gov/15292323/#abstract) followed 24 adolescents with growth hormone deficiency.

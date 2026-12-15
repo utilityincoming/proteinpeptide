@@ -952,3 +952,13 @@ test("releasing factor studies distinguish growth velocity from measured IGF-1",
     assert.match(trial.limitation ?? "", /measured IGF-1 as a marker/);
   }
 });
+
+test("CJC-1295 comparisons distinguish measured IGF-1 from treatment", () => {
+  const id = "pmid-16352683";
+  assert.deepEqual(featuredPairs["cjc-1295-vs-igf-1"].citations, [id, id]);
+  for (const slug of ["cjc-1295", "igf-1"]) {
+    const claim = getCompound(slug)!.claims.find(c => c.id === id)!;
+    assert.match(claim.text, /growth hormone.*six days.*IGF-1.*9 to 11 days/);
+    assert.match(claim.limitation ?? "", /measured IGF-1 as a marker.*without DAC/);
+  }
+});
