@@ -1,5 +1,6 @@
 "use client";
 
+import { SearchOptions } from "./SearchOptions";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -137,34 +138,8 @@ export function CatalogPalette() {
           {error ? "Search could not load." : entries ? status : "Loading search…"}
         </p>
         {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
-        <div key={JSON.stringify([query, guidesOnly])} id="palette-options" role="listbox" aria-label="Catalog results" className="mt-2 max-h-[42dvh] overflow-y-auto overscroll-contain">
-          {groups.map(({ title, items }) => (
-            <div key={title} role="group" aria-label={title}>
-              <div aria-hidden="true" className="border-t border-rule px-2 pt-3 pb-1 text-xs font-semibold tracking-widest text-muted uppercase">{title}</div>
-              {items.map(item => {
-                const index = visible.indexOf(item);
-                const { href, name, label, question, matchedAliases } = item;
-                return (
-                  <Link
-                    id={`palette-option-${index}`}
-                    key={href}
-                    role="option"
-                    aria-selected={active === index}
-                    tabIndex={-1}
-                    prefetch={false}
-                    href={href}
-                    onClick={() => dialog.current?.close()}
-                    className="flex min-h-12 flex-col justify-center rounded-md px-2 py-2 hover:bg-nitrogen-wash hover:text-nitrogen aria-selected:bg-nitrogen-wash aria-selected:text-nitrogen"
-                  >
-                    <span className="font-semibold">{name}</span>
-                    {matchedAliases?.length ? <span className="text-sm text-ink-soft">{matchedAliases.join(" · ")}</span> : null}
-                    {(question || title === "Compounds") && <span className="text-sm text-muted">{question ?? label}</span>}
-                  </Link>
-                );
-              })}
-            </div>
-          ))}
-        </div>
+        <SearchOptions key={JSON.stringify([query, guidesOnly])} prefix="palette" groups={groups}
+          active={active} onChoose={() => dialog.current?.close()} />
         {!guidesOnly && !shared && <Link href={fullSearch} onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
           Open catalog filters
         </Link>}

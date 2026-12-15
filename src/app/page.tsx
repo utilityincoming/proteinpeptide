@@ -2,18 +2,32 @@ import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
 import Link from "next/link";
-import { EvidenceDateFigure, PeptideBackbone, TierScale } from "@/components/HomeFigures";
+import { EvidenceDateFigure, TierScale } from "@/components/HomeFigures";
 import { ProteinPeptideGuide } from "@/components/ProteinPeptideGuide";
+import { HomeSearch } from "@/components/HomeSearch";
 import { RecordIndex } from "@/components/RecordIndex";
 import { classPath, hubs } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
-import { EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
+import { CLASS_META, EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
 export const metadata = pageMetadata(
   "Protein and peptide catalog — sequences and evidence tiers",
   "Protein and peptide identities, evidence tiers, and source dates. Research-use-only entries are listed separately.",
   "/",
 );
+
+const featuredClasses = [
+  ["metabolic", "M2 17L11 5L23 20L34 6"],
+  ["growth_factors", "M3 20L16 11L29 20M16 11V3"],
+  ["endocrine", "M3 12L10 3H22L30 12L22 21H10Z"],
+  ["globins", "M2 12Q9 -6 17 12T32 12M2 12Q9 30 17 12T32 12"],
+] as const;
+
+const evidenceLinks = [
+  ["Comparison", "Semaglutide vs Tirzepatide", "/compare/semaglutide-vs-tirzepatide"],
+  ["Guide", "GLP-1 agonists and related peptides in trials", "/topics/glp-1-agonists"],
+  ["Basics", "What makes a peptide different from a protein?", "/basics"],
+] as const;
 
 const previewSize = 8;
 const catalogParts = catalogByPart().map(({ meta, classes }) => {
@@ -44,43 +58,78 @@ export default function HomePage() {
   return (
     <div>
       <EditorialJsonLd metadata={metadata} type="CollectionPage" />
-      <section className="home-hero border-b border-rule">
-        <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-12 sm:px-8 sm:py-18 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)] lg:items-center">
-          <div className="max-w-xl">
-            <h1 className="font-serif text-[2.7rem] leading-[1.03] text-ink sm:text-[3.4rem]">
-              Protein and peptide <span className="text-nitrogen">reference catalog</span>
-            </h1>
-            <p className="mt-6 text-[1.1rem] leading-relaxed text-ink-soft">
-              Browse protein and peptide identities, evidence tiers, and source dates. Research-use-only entries have a separate catalog section.
+      <section className="home-hero border-b border-rule font-sans">
+        <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
+          <div className="min-w-0">
+            <p className="flex items-center gap-2 text-[0.675rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
+              <span className="size-2 rounded-full bg-reference" aria-hidden="true" />
+              An illustrated reference · {compounds.length} compounds
             </p>
-            <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 font-sans">
-              <a
-                href="#record"
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-nitrogen"
-              >
-                Browse compounds
-              </a>
-              <Link prefetch={false} href="/explore" className="text-sm font-semibold text-nitrogen underline underline-offset-4">Explore compounds</Link>
-              <Link prefetch={false} href="/basics" className="text-sm font-semibold text-nitrogen underline underline-offset-4">
-                Learn the basics
-              </Link>
-              <p className="basis-full text-sm text-muted">
-                <span className="font-semibold text-ink">{compounds.length}</span>{" "}
-                compounds ·{" "}
-                <span className="font-semibold text-ink">{EVIDENCE_TIERS.length}</span> evidence tiers defined
-              </p>
-            </div>
+            <h1 className="mt-3 font-serif text-[clamp(1.75rem,8.7vw,3.25rem)] leading-[1.08] tracking-tight text-ink">
+              Protein and peptide <span className="block text-nitrogen">catalog</span>
+            </h1>
+            <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
+              Find a compound, compare studies and follow the evidence back to its source.
+            </p>
+            <HomeSearch />
           </div>
-
-          <PeptideBackbone />
+          <figure className="hidden lg:block">
+            <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
+              <Image src="/figures/insulin-3i40.png" width={840} height={490} sizes="420px"
+                alt="Insulin backbone from PDB 3I40, with chain A in blue and chain B in green." />
+            </div>
+            <figcaption className="mt-2 text-center text-base text-muted">
+              <a href="#molecular-figure" className="mr-4 font-semibold text-nitrogen hover:underline">Insulin backbone →</a>
+              <a href="https://www.rcsb.org/structure/3I40" className="hover:underline">PDB 3I40</a>
+            </figcaption>
+          </figure>
         </div>
       </section>
+
+      <div className="border-b border-rule bg-paper-raised font-sans">
+        <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-9">
+          <section>
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Browse by class</h2>
+              <Link href="/classes" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">All classes →</Link>
+            </div>
+            <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {featuredClasses.map(([id, path]) => (
+                <Link key={id} prefetch={false} href={classPath(id)}
+                  className="group rounded-xl border border-rule bg-paper p-3 hover:border-nitrogen sm:p-4">
+                  <svg aria-hidden="true" viewBox="0 0 36 24" className="mb-2 h-6 text-nitrogen group-even:text-reference sm:h-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                    <path d={path} />
+                  </svg>
+                  <span className="flex items-center justify-between gap-1 font-semibold sm:text-lg">
+                    {CLASS_META[id].label}<span aria-hidden="true" className="text-nitrogen">→</span>
+                  </span>
+                </Link>
+              ))}
+            </div>
+          </section>
+          <section className="mt-6 sm:mt-9">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Explore the evidence</h2>
+              <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↓</a>
+            </div>
+            {evidenceLinks.map(([category, label, href]) => (
+              <Link key={href} href={href} prefetch={false} className="flex flex-col gap-1 border-b border-rule py-3 font-semibold text-nitrogen last:border-0 hover:underline sm:flex-row sm:items-center sm:gap-5 sm:text-lg">
+                <span className="w-28 text-sm tracking-wide text-reference uppercase">{category}</span>
+                <span>{label} →</span>
+              </Link>
+            ))}
+          </section>
+        </div>
+      </div>
 
       <ProteinPeptideGuide />
 
       <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
           <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
+          <p className="mb-4 font-sans text-sm text-muted">
+            <span className="font-semibold">{EVIDENCE_TIERS.length}</span> evidence tiers defined. Research-use-only entries have a separate catalog section.
+          </p>
           <RecordIndex parts={catalogParts} />
         </section>
 
