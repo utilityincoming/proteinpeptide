@@ -292,6 +292,22 @@ class ProductionSEO(unittest.TestCase):
         self.assertEqual({u for u in urls if "/compounds/" in u},
                          {ORIGIN + "/compounds/" + c["slug"] for c in catalog if c["verified"]})
 
+    def test_adaptive_profiles(self):
+        for slug, lead in (("semaglutide", "clinical"), ("bpc-157", "structure"),
+                           ("ferritin-heavy", "structure"), ("igf-1-des", "structure")):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                self.assertIn(f'data-profile-layout="{lead}"', page.html)
+                ids = {attrs.get("id") for _, attrs in page.tags}
+                self.assertTrue({"overview", "architecture", "claims", "sources", "related"} <= ids)
+                if slug in ("semaglutide", "bpc-157"):
+                    self.assertEqual(page.html.index('id="summary-title"') <
+                                     page.html.index('id="architecture"'), lead == "clinical")
+                if slug == "semaglutide":
+                    chart = page.html.split("<figure", 1)[1].split("</figure>", 1)[0]
+                    self.assertIn("−14.9%", chart.replace("<!-- -->", ""))
+                    self.assertIn("−2.4%", chart.replace("<!-- -->", ""))
+
     def test_review_and_empty_tiers(self):
         for slug in ("tb-500", "bpc-157", "semaglutide", "ghk-cu", "retatrutide"):
             with self.subTest(slug=slug):

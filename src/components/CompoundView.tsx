@@ -22,7 +22,6 @@ import {
   isStub,
   tiersPresent,
   type Compound,
-  type EvidenceTier,
 } from "@/lib/compound";
 import { evidenceDate } from "@/lib/evidence-copy";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
@@ -31,50 +30,8 @@ import { classPath } from "@/lib/class-hubs";
 import { compoundOpening } from "@/lib/compound-opening";
 import { identitySources, molecularData } from "@/lib/molecular-data";
 
-function provenanceName(present: EvidenceTier[]): string {
-  if (present.length === 0) return "No evidence tiers cited";
-  const labels = present.map((tier) => TIER_META[tier].label);
-  return `Evidence tiers cited: ${labels.join(", ")}`;
-}
-
-function ProvenanceStrip({ compound }: { compound: Compound }) {
-  const present = tiersPresent(compound);
-  const citedTiers = new Set(present);
-
-  return (
-    <ol
-      aria-label={provenanceName(present)}
-      className="flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2"
-    >
-      {EVIDENCE_TIERS.map((tier) => {
-        const meta = TIER_META[tier];
-        const cited = citedTiers.has(tier);
-        const fill =
-          tier === "reference" ? "bg-reference" : "bg-nitrogen";
-        return (
-          <li key={tier}>
-            <span className="sr-only">
-              {meta.label}, {cited ? "cited" : "not cited"}
-            </span>
-            <span
-              aria-hidden
-              className="inline-flex items-center gap-1.5 font-mono text-[0.62rem] tracking-normal text-ink-soft"
-            >
-              <span
-                className={`inline-block h-2.5 w-2.5 shrink-0 border ${
-                  cited
-                    ? `${fill} border-transparent`
-                    : "border-rule bg-transparent"
-                }`}
-              />
-              {meta.short}
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
+import { profileLayout } from "@/lib/profile-layout";
+import { FindingCard, ProfileDetails, ResidueGrid } from "./ProfileOverview";
 
 type Crumb = { label: string; href: string };
 
@@ -207,10 +164,17 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
   );
 }
 
-function TrustFooter({ showPlaceholders }: { showPlaceholders: boolean }) {
+function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: boolean; sources: ReturnType<typeof profileLayout>["sources"] }) {
   return (
     <aside id="sources" className="mt-10 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
-      <h2 className="font-sans text-sm font-semibold text-ink">About the evidence on this page</h2>
+      <h2 className="font-serif text-2xl">Sources</h2>
+      <ul className="my-3 divide-y divide-rule font-sans text-sm">
+        {sources.map(({ key, href, title }) => (
+          <li key={key} className="py-2.5 [overflow-wrap:anywhere]">
+            {href ? <a href={href} className="text-nitrogen underline underline-offset-2">{title}</a> : title}
+          </li>
+        ))}
+      </ul>
       <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
         Cited entries are grouped by evidence tier. Dates distinguish documents from registry lookups.
         {showPlaceholders && " A placeholder citation still needs checking against the original document."}
@@ -240,7 +204,7 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
   const sources = identitySources(compound);
 
   return (
-    <section id="architecture" aria-labelledby="structural-identity" className="mt-8 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5">
+    <section id="architecture" aria-labelledby="structural-identity" className="min-w-0 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5 [overflow-wrap:anywhere] sm:p-6">
       <h2 id="structural-identity" className="font-serif text-2xl text-ink">
         Structural identity
       </h2>
@@ -257,6 +221,9 @@ function StructuralIdentityBlock({ compound }: { compound: Compound }) {
       {molecular.notation && (
         <div className="mt-4 space-y-2 text-sm">
           <p className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Sequence · N to C</p>
+          {molecular.residueLabels && molecular.residueLabels.length <= 60 && (
+            <ResidueGrid tokens={molecular.residueLabels} />
+          )}
           <p className="break-words font-mono text-ink">{molecular.notation}</p>
           {molecular.notation.includes("Aib") && <p>Aib · α-aminoisobutyric acid</p>}
           {molecular.notation.includes("αMeLeu") && <p>αMeLeu · α-methylleucine</p>}
@@ -343,223 +310,205 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const groups = groupClaimsByTier(visibleClaims);
   const classLabel = CLASS_META[compound.molecularClass].label;
   const opening = compoundOpening(compound);
-  const finding = visibleClaims.find(claim => !claim.placeholder && claim.limitation);
+  const layout = profileLayout(compound);
+  const { finding, lead, sources } = layout;
+  const structure = <StructuralIdentityBlock compound={compound} />;
 
   return (
-    <article data-research-compound={compound.slug} className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
+    <article data-research-compound={compound.slug} data-profile-layout={lead} className="pb-12">
       <CompoundJsonLd compound={compound} />
-      <Breadcrumbs compound={compound} />
-      <p className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-        {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link href={classPath(compound.molecularClass)} className="underline">{classLabel}</Link> ·{" "}
-        {MARKET_META[compound.market].label}
-      </p>
-      <div className="mt-2 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-6">
-        <h1 className="font-serif text-4xl leading-tight text-ink">
-          {compound.name}
-        </h1>
-        <ProvenanceStrip compound={compound} />
+      <div className="home-hero border-b border-rule">
+        <div className="mx-auto max-w-5xl px-5 py-5 sm:px-8 sm:py-7">
+          <Breadcrumbs compound={compound} />
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+            <div className="min-w-0">
+              <p className="font-sans text-xs font-semibold tracking-widest text-reference uppercase">
+                {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link href={classPath(compound.molecularClass)} className="hover:underline">{classLabel}</Link> · {MARKET_META[compound.market].label}
+              </p>
+              <h1 className="mt-1 font-serif text-4xl leading-tight tracking-tight text-ink [overflow-wrap:anywhere] sm:text-[3.25rem]">{compound.name}</h1>
+              {compound.aliases.length > 0 && compound.slug !== "insulin" && compound.slug !== "insulin-lispro" && (
+                <p className="mt-1 font-sans text-base text-muted [overflow-wrap:anywhere]">Other catalog search terms · {compound.aliases.join(", ")}</p>
+              )}
+            </div>
+            <div className="shrink-0 font-sans text-sm lg:text-right">
+              <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+                <CompareButton slug={compound.slug} name={compound.name} />
+                {!!sources.length && <a href="#sources" className="inline-flex min-h-11 items-center rounded-lg border border-rule bg-paper-raised px-3 font-semibold text-nitrogen hover:underline">
+                  {sources.length} {sources.length === 1 ? "source" : "sources"} ↓
+                </a>}
+              </div>
+              <p className="mt-2 text-muted">Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time></p>
+            </div>
+          </div>
+          {!stub && (
+            <details className="mt-3 font-sans text-sm text-ink-soft">
+              <summary className="cursor-pointer text-nitrogen">Review history and source checks</summary>
+              <p className="mt-3">Record review · {compound.lastReviewed}. Each date below applies to the linked passage. The citation lists the source date separately.</p>
+              <ul className="my-3 space-y-2">
+                {checks.map(c => (
+                  <li key={c.id}>{c.checkedOn} · <a className="underline" href={`#claim-${c.id}`}>{c.source}</a></li>
+                ))}
+              </ul>
+              <p>{visibleClaims.length - checks.length} citations without a recorded passage check.</p>
+              <p className="mt-3">
+                <Link className="underline" href="/method#regulatory">How to read regulatory status</Link>
+                {" · "}<Link className="underline" href="/trust#passage-checks">What a passage check means</Link>
+                {" · "}<Link className="underline" href="/trust#corrections">Corrections policy</Link>
+              </p>
+            </details>
+          )}
+
+        </div>
       </div>
-      {compound.aliases.length > 0 && compound.slug !== "insulin" && compound.slug !== "insulin-lispro" && (
-        <p className="mt-2 font-sans text-sm text-muted">
-          Other catalog search terms · {compound.aliases.join(", ")}.
-        </p>
-      )}
-
-      <div className="mt-3 flex flex-wrap items-center gap-3">
-        <CompareButton slug={compound.slug} name={compound.name} />
-        <p className="font-sans text-sm text-muted">
-          Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time>
-        </p>
-      </div>
-
-      {!stub && (
-        <details className="mt-3 rounded-lg border border-rule px-4 py-3 font-sans text-sm text-ink-soft">
-          <summary className="cursor-pointer text-nitrogen">Review history and source checks</summary>
-          <p className="mt-3">Record review · {compound.lastReviewed}. Each date below applies to the linked passage. The citation lists the source date separately.</p>
-          <ul className="my-3 space-y-2">
-            {checks.map(c => (
-              <li key={c.id}>{c.checkedOn} · <a className="underline" href={`#claim-${c.id}`}>{c.source}</a></li>
-            ))}
-          </ul>
-          <p>{visibleClaims.length - checks.length} citations without a recorded passage check.</p>
-          <p className="mt-3">
-            <Link className="underline" href="/method#regulatory">How to read regulatory status</Link>
-            {" · "}<Link className="underline" href="/trust#passage-checks">What a passage check means</Link>
-            {" · "}<Link className="underline" href="/trust#corrections">Corrections policy</Link>
-          </p>
-        </details>
-      )}
-
-      <nav
-        aria-label="On this record"
-        className="sticky top-[var(--site-header-height,0px)] z-20 -mx-5 mt-4 border-b border-rule bg-paper/95 px-5 backdrop-blur-sm sm:-mx-8 sm:px-8"
-      >
-        <div className="flex items-baseline gap-4 overflow-x-auto py-2">
-          <p className="shrink-0 font-sans text-[0.65rem] font-semibold tracking-[0.14em] text-muted uppercase">
-            On this record
-          </p>
-          <ul className="flex gap-4">
-            {[
-              ["#architecture", "Architecture"],
-              ["#claims", "Claims"],
-              ["#sources", "Sources"],
-              ["#related", "Related"],
-            ].map(([href, label]) => (
-              <li key={href} className="shrink-0">
-                <a href={href} className="inline-flex min-h-11 items-center font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4">
-                  {label}
-                </a>
-              </li>
-            ))}
-          </ul>
+      <nav aria-label="On this record" className="sticky top-[var(--site-header-height,0px)] z-20 border-b border-rule bg-paper-raised/95 backdrop-blur-sm">
+        <div className="mx-auto flex max-w-5xl justify-between gap-2 px-5 font-sans text-sm font-semibold sm:justify-start sm:gap-8 sm:px-8 sm:text-base">
+          {[
+            ["#overview", "Overview"],
+            ["#architecture", "Structure"],
+            ["#claims", "Evidence"],
+            ["#related", "Related"],
+          ].map(([href, label]) => (
+            <a key={href} href={href} className="inline-flex min-h-12 items-center text-nitrogen underline-offset-8 hover:underline">{label}</a>
+          ))}
         </div>
       </nav>
 
-      <p
-        id="compound-opening"
-        className={`mt-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}
-      >
-        {opening}
-      </p>
+      <div id="overview" className="mx-auto max-w-5xl scroll-mt-36 px-5 pt-5 sm:px-8 sm:pt-7">
+        <div className={lead === "identity" ? "mx-auto max-w-2xl" : "grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-6"}>
+          {lead === "clinical" && finding ? <FindingCard finding={finding} /> : structure}
+          <ProfileDetails compound={compound} layout={layout} />
+        </div>
+      </div>
+      <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        <p id="compound-opening" className={`my-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}>
+          {opening}
+        </p>
+        {lead === "clinical" ? structure : finding && <FindingCard finding={finding} />}
 
-      {finding && (
-        <section aria-labelledby="summary-title" className="mt-6 border-l-2 border-reference pl-4">
-          <h2 id="summary-title" className="font-serif text-2xl text-ink">Evidence summary</h2>
-          <p className="mt-2 leading-relaxed text-ink">{finding.highlight ?? finding.summary ?? finding.text}</p>
-          <p className="mt-2 leading-relaxed text-ink-soft">{finding.limitation}</p>
-          <p className="mt-2 font-sans text-sm text-muted">
-            <TierBadge tier={finding.tier} />{" "}
-            <a className="text-nitrogen underline" href={`#claim-${finding.id}`}>{finding.source}</a>{" "}
-            {evidenceDate(finding)}
-          </p>
-        </section>
-      )}
-
-      <StructuralIdentityBlock compound={compound} />
-
-      {!stub ? (
-        <>
-          <CompoundSequenceDiagram compound={compound} />
-          {illustration && (
-            <>
-              <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
-                Jump to evidence
-              </a>
-              {illustration}
-            </>
-          )}
-          <section id="claims" aria-labelledby="evidence" className="mt-8 scroll-mt-36">
-            <div className="flex flex-wrap items-end justify-between gap-3">
-              <h2 id="evidence" tabIndex={-1} className="scroll-mt-36 font-serif text-3xl text-ink">Evidence</h2>
-              <ul aria-label="Evidence tiers on this record" className="flex flex-wrap gap-1.5">
-                {EVIDENCE_TIERS.map((tier) => {
-                  const cited = groups.some((group) => group.tier === tier);
-                  return (
-                    <li key={tier}>
-                      {cited ? (
-                        <a
-                          href={`#tier-${tier}`}
-                          className="inline-flex min-h-11 items-center border border-rule bg-paper-raised px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-ink uppercase"
-                        >
-                          {TIER_META[tier].short}
-                        </a>
-                      ) : (
-                        <span
-                          className="inline-flex min-h-11 items-center border border-dashed border-rule px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-muted uppercase"
-                          title={`${TIER_META[tier].label}, none cited`}
-                        >
-                          {TIER_META[tier].short}
-                        </span>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </div>
-            <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
-              Each entry lists its source and{" "}
-              <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
-                evidence tier
-              </Link>{" "}
-              with a document date, registry lookup date, or an explicit date status.
-            </p>
-
-            <ol className="mt-8 space-y-10">
-              {groups.map((group) => (
-                <li key={group.tier} id={`tier-${group.tier}`} className="scroll-mt-36">
-                  <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-2">
-                    <h3 className="font-serif text-2xl text-ink">
-                      {group.meta.label}
-                    </h3>
-                    <TierBadge tier={group.tier} />
-                  </header>
-                  <p className="mt-2 font-sans text-sm text-muted">
-                    {group.meta.meaning}
-                  </p>
-                  <ul className="mt-4 space-y-6">
-                    {group.claims.map((claim) => (
-                      <li
-                        key={claim.id}
-                        id={`claim-${claim.id}`}
-                        tabIndex={-1}
-                        className="grid scroll-mt-24 gap-2 rounded-lg target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
-                      >
-                        {claim.placeholder && (
-                            <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
-                              Placeholder citation
-                            </span>
-                          )}
-                        <p id={`claim-text-${claim.id}`} className="text-[1.05rem] leading-relaxed text-ink">
-                          {claim.summary ?? claim.text}
-                        </p>
-                        {claim.sequence && <p className="break-words font-mono text-sm">{claim.sequence}</p>}
-                        <ClaimSource claim={claim} />
-                        <div className="flex min-w-0 flex-wrap items-start gap-x-4">
+        {!stub ? (
+          <>
+            {lead !== "identity" && <CompoundSequenceDiagram compound={compound} />}
+            {illustration && (
+              <>
+                <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
+                  Jump to evidence
+                </a>
+                {illustration}
+              </>
+            )}
+            <section id="claims" aria-labelledby="evidence" className="mt-8 scroll-mt-36">
+              <div className="flex flex-wrap items-end justify-between gap-3">
+                <h2 id="evidence" tabIndex={-1} className="scroll-mt-36 font-serif text-3xl text-ink">Evidence</h2>
+                <ul aria-label="Evidence tiers on this record" className="flex flex-wrap gap-1.5">
+                  {EVIDENCE_TIERS.map((tier) => {
+                    const cited = groups.some((group) => group.tier === tier);
+                    return (
+                      <li key={tier}>
+                        {cited ? (
                           <a
-                            href={`#claim-${claim.id}`}
-                            aria-describedby={`claim-text-${claim.id}`}
-                            className="inline-flex min-h-11 items-center rounded-sm font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen"
+                            href={`#tier-${tier}`}
+                            className="inline-flex min-h-11 items-center border border-rule bg-paper-raised px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-ink uppercase"
                           >
-                            Link to this claim
+                            {TIER_META[tier].short}
                           </a>
-                          <CopyCitation
-                            describedBy={`claim-text-${claim.id}`}
-                            claimPath={`/compounds/${compound.slug}#claim-${claim.id}`}
-                            citation={[
-                              `Protein Peptide · ${compound.name}`,
-                              claim.summary ?? claim.text,
-                              claim.sequence,
-                              `Evidence tier: ${TIER_META[claim.tier].label}`,
-                              evidenceDate(claim),
-                              `Source: ${claim.source}`,
-                              claim.locator?.label,
-                              claim.locator?.url ?? claim.url,
-                              claim.checkedOn ? `Source passage checked ${claim.checkedOn}` : undefined,
-                              claim.scope ? `Scope · ${claim.scope}` : undefined,
-                              claim.placeholder ? "Citation status: Placeholder, pending verification." : undefined,
-                            ].filter(Boolean).join("\n")}
-                          />
-                        </div>
+                        ) : (
+                          <span
+                            className="inline-flex min-h-11 items-center border border-dashed border-rule px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-muted uppercase"
+                            title={`${TIER_META[tier].label}, none cited`}
+                          >
+                            {TIER_META[tier].short}
+                          </span>
+                        )}
                       </li>
-                    ))}
-                  </ul>
-                </li>
-              ))}
-            </ol>
-          </section>
-        </>
-      ) : (
-        <section id="claims" className="mt-8 scroll-mt-36 rounded-xl border border-dashed border-stub bg-stub-wash px-4 py-4">
-          <h2 className="font-serif text-2xl text-ink">Claims</h2>
-          <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">
-            No claim on this record is shown with a named source. Nothing here is offered as established.
-          </p>
-        </section>
-      )}
+                    );
+                  })}
+                </ul>
+              </div>
+              <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
+                Each entry lists its source and{" "}
+                <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
+                  evidence tier
+                </Link>{" "}
+                with a document date, registry lookup date, or an explicit date status.
+              </p>
 
-      <TrustFooter showPlaceholders={showPlaceholders} />
-      <GuideLinks slug={compound.slug} />
-      <RelatedCompounds compound={compound} />
+              <ol className="mt-8 space-y-10">
+                {groups.map((group) => (
+                  <li key={group.tier} id={`tier-${group.tier}`} className="scroll-mt-36">
+                    <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-2">
+                      <h3 className="font-serif text-2xl text-ink">
+                        {group.meta.label}
+                      </h3>
+                      <TierBadge tier={group.tier} />
+                    </header>
+                    <p className="mt-2 font-sans text-sm text-muted">
+                      {group.meta.meaning}
+                    </p>
+                    <ul className="mt-4 space-y-6">
+                      {group.claims.map((claim) => (
+                        <li
+                          key={claim.id}
+                          id={`claim-${claim.id}`}
+                          tabIndex={-1}
+                          className="grid scroll-mt-36 gap-2 rounded-lg target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
+                        >
+                          {claim.placeholder && (
+                              <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
+                                Placeholder citation
+                              </span>
+                            )}
+                          <p id={`claim-text-${claim.id}`} className="text-[1.05rem] leading-relaxed text-ink">
+                            {claim.summary ?? claim.text}
+                          </p>
+                          {claim.sequence && <p className="break-words font-mono text-sm">{claim.sequence}</p>}
+                          <ClaimSource claim={claim} />
+                          <div className="flex min-w-0 flex-wrap items-start gap-x-4">
+                            <a
+                              href={`#claim-${claim.id}`}
+                              aria-describedby={`claim-text-${claim.id}`}
+                              className="inline-flex min-h-11 items-center rounded-sm font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen"
+                            >
+                              Link to this claim
+                            </a>
+                            <CopyCitation
+                              describedBy={`claim-text-${claim.id}`}
+                              claimPath={`/compounds/${compound.slug}#claim-${claim.id}`}
+                              citation={[
+                                `Protein Peptide · ${compound.name}`,
+                                claim.summary ?? claim.text,
+                                claim.sequence,
+                                `Evidence tier: ${TIER_META[claim.tier].label}`,
+                                evidenceDate(claim),
+                                `Source: ${claim.source}`,
+                                claim.locator?.label,
+                                claim.locator?.url ?? claim.url,
+                                claim.checkedOn ? `Source passage checked ${claim.checkedOn}` : undefined,
+                                claim.scope ? `Scope · ${claim.scope}` : undefined,
+                                claim.placeholder ? "Citation status: Placeholder, pending verification." : undefined,
+                              ].filter(Boolean).join("\n")}
+                            />
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </section>
+          </>
+        ) : (
+          <section id="claims" className="mt-8 scroll-mt-36 rounded-xl border border-dashed border-stub bg-stub-wash px-4 py-4">
+            <h2 className="font-serif text-2xl text-ink">Claims</h2>
+            <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">
+              No claim on this record is shown with a named source. Nothing here is offered as established.
+            </p>
+          </section>
+        )}
+
+        <TrustFooter sources={layout.sources} showPlaceholders={showPlaceholders} />
+        <GuideLinks slug={compound.slug} />
+        <RelatedCompounds compound={compound} />
+      </div>
     </article>
   );
 }

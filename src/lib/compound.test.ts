@@ -1,3 +1,4 @@
+import { profileLayout } from "./profile-layout";
 import { correctionNotice } from "./correction-notices";
 import { GET as quickJump, type JumpEntry } from "../app/quick-jump/route";
 import { jumpResults, paletteResults } from "./quick-jump";
@@ -1100,4 +1101,35 @@ test("homepage category counts include matches beyond the suggestion limit", asy
   assert.equal(comparisons.groups[0].items.length, 24);
   assert.ok(comparisons.groups[0].items.every(item => item.href.startsWith("/compare/")));
   assert.equal(comparisons.destination, undefined);
+});
+
+test("profile leads respect record status and keep cited findings available", () => {
+  const sema = getCompound("semaglutide")!;
+  const layout = profileLayout(sema);
+  assert.equal(layout.lead, "clinical");
+  assert.equal(layout.finding?.id, "semaglutide-step1");
+  assert.match(layout.finding!.text, /−14\.9% at 68 weeks, compared with −2\.4%/);
+  assert.equal(layout.sources.length, 6);
+  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 4);
+  const labels = molecularData(sema).residueLabels!;
+  assert.equal(labels.length, 31);
+  assert.equal(labels[1], "Aib");
+  assert.equal(labels[19], "Lys");
+  const research = profileLayout(getCompound("bpc-157")!);
+  assert.equal(research.lead, "structure");
+  assert.equal(research.finding?.tier, "clinical");
+  assert.equal(profileLayout(getCompound("ferritin-heavy")!).lead, "structure");
+  assert.equal(molecularData(getCompound("igf-1-des")!).count, undefined);
+});
+
+test("identity profiles omit findings and ignore placeholder studies", () => {
+  const record = getCompound("semaglutide")!;
+  const reference = record.claims.find(c => c.tier === "reference")!;
+  const placeholder = { ...record.claims.find(c => c.tier === "clinical")!, placeholder: true };
+  for (const claims of [[], [reference], [placeholder], [reference, placeholder]]) {
+    const layout = profileLayout({ ...record, claims });
+    assert.equal(layout.lead, "identity");
+    assert.equal(layout.finding, undefined);
+    assert.equal(layout.sources.length, claims.includes(reference) ? 1 : 0);
+  }
 });
