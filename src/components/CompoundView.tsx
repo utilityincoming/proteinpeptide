@@ -112,8 +112,16 @@ function Breadcrumbs({ compound }: { compound: Compound }) {
   );
 }
 
+function comparisonPath(a: Compound, b: Compound) {
+  return `/compare/${[a.slug, b.slug].sort().join("-vs-")}`;
+}
+
 function RelatedCompounds({ compound }: { compound: Compound }) {
   const related = relatedCompounds(compound);
+  const shown = new Set(related.map(entry => entry.slug));
+  const additional = compoundsInClass(compound.molecularClass)
+    .filter(entry => !shown.has(entry.slug) && isIndexablePair(compound, entry))
+    .sort((a, b) => a.name.localeCompare(b.name, "en"));
   const classLabel = CLASS_META[compound.molecularClass].label;
 
   return (
@@ -158,7 +166,7 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
                 </span>
               </Link>
               {isIndexablePair(compound, entry) ? (
-                <Link href={`/compare/${[compound.slug, entry.slug].sort().join("-vs-")}`}
+                <Link href={comparisonPath(compound, entry)} prefetch={false}
                   aria-label={`Compare ${compound.name} and ${entry.name}`}
                   className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-nitrogen">
                   Compare
@@ -168,6 +176,26 @@ function RelatedCompounds({ compound }: { compound: Compound }) {
           );
         })}
       </ul>
+      )}
+      {additional.length > 0 && (
+        <details className="mt-4 border-b border-rule pb-2">
+          <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-nitrogen">
+            More comparisons with {compound.name} ({additional.length})
+          </summary>
+          <ul className="grid gap-x-4 sm:grid-cols-2">
+            {additional.map(entry => (
+              <li key={entry.slug}>
+                <Link
+                  href={comparisonPath(compound, entry)}
+                  prefetch={false}
+                  className="inline-flex min-h-11 items-center py-2 text-sm text-nitrogen underline underline-offset-4"
+                >
+                  {compound.name} vs {entry.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
       <Link
         href="/#record"
