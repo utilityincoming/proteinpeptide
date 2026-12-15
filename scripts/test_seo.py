@@ -292,6 +292,18 @@ class ProductionSEO(unittest.TestCase):
         self.assertEqual({u for u in urls if "/compounds/" in u},
                          {ORIGIN + "/compounds/" + c["slug"] for c in catalog if c["verified"]})
 
+    def test_trial_charts(self):
+        for slug, trial, pmid, values in (
+            ("semaglutide", "STEP 1", "33567185", ["−14.9%", "−2.4%"]),
+            ("tirzepatide", "SURPASS-2", "34170647", ["−2.01 pp", "−2.24 pp", "−2.30 pp", "−1.86 pp"]),
+            ("liraglutide", "LEADER", "27295427", ["13.0%", "14.9%"]),
+        ):
+            with self.subTest(slug=slug):
+                html = Page("/compounds/" + slug).html
+                figure = html.split(f'data-trial="{trial}"', 1)[1].split("</figure>", 1)[0]
+                self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", figure)
+                self.assertEqual(re.findall(r"<strong[^>]*>([^<]+)</strong>", figure), values)
+
     def test_adaptive_profiles(self):
         for slug, lead in (("semaglutide", "clinical"), ("bpc-157", "structure"),
                            ("ferritin-heavy", "structure"), ("igf-1-des", "structure")):
