@@ -1,5 +1,7 @@
 import type { JumpEntry } from "@/app/quick-jump/route";
 
+const comparisonSeparator = / (?:vs|versus) /;
+
 function normalize(value: string) {
   return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
     .replace(/[‐‑–—-]/g, "").replace(/[?.,]/g, " ").trim().replace(/\s+/g, " ");
@@ -8,7 +10,7 @@ function normalize(value: string) {
 export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boolean) {
   const normalized = normalize(query);
   const terms = normalized.split(" ");
-  const sides = normalized.split(/ (?:vs|versus) /);
+  const sides = normalized.split(comparisonSeparator);
   // Reuse each compound's aliases across pairs without indexing class or status as names.
   const aliases = new Map<string, string[]>();
   const pairRanks = new Map<JumpEntry, number>();
@@ -57,4 +59,50 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
     return entry.question ? 3 : 2;
   }
   return matches.sort((a, b) => rank(a) - rank(b));
+}
+
+function category(entry: JumpEntry) {
+  if (entry.question) return "Evidence guides";
+  if (entry.href.startsWith("/compare/")) return "Comparisons";
+  if (entry.href.startsWith("/compounds/")) return "Compounds";
+  return "Molecular classes";
+}
+
+function sharedCompound(entries: JumpEntry[], sides: string[]) {
+  if (sides.length !== 2) return;
+  const [left, right] = sides.map(side => entries.filter(entry =>
+    entry.href.startsWith("/compounds/") &&
+    [entry.name, ...(entry.aliases ?? [])].some(name => normalize(name) === side)
+  ));
+  // An ambiguous or partial alias cannot establish a shared identity.
+  if (left.length === 1 && right.length === 1 && left[0] === right[0]) return left[0];
+}
+
+export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: boolean) {
+  const normalized = normalize(query);
+  const sides = normalized.split(comparisonSeparator);
+  const shared = guidesOnly ? undefined : sharedCompound(entries, sides);
+  const results = shared ? [shared] : jumpResults(entries, query, guidesOnly);
+  const buckets = new Map<string, JumpEntry[]>();
+  for (const entry of results) {
+    const title = category(entry);
+    if (!buckets.has(title)) buckets.set(title, []);
+    buckets.get(title)!.push(entry);
+  }
+
+  // Reserve a row per matching category before filling the remaining slots by rank.
+  const selected = new Set(normalized ? [...buckets.values()].map(items => items[0]) : []);
+  for (const entry of results) {
+    if (!guidesOnly && selected.size >= 8) break;
+    selected.add(entry);
+  }
+  const groups = Array.from(buckets, ([title, items]) => ({
+    title,
+    items: items.filter(entry => selected.has(entry)).map(entry => ({
+      ...entry,
+      matchedAliases: entry.aliases?.filter(alias => normalized &&
+        sides.some(side => normalize(alias).includes(side))),
+    })),
+  })).filter(group => group.items.length);
+  return { groups, shared, total: results.length };
 }
