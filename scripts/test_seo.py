@@ -286,6 +286,7 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             entries = ElementTree.parse(response).getroot()
         # Reuse the metadata requests to audit links in the initial HTML.
+        class_comparisons = []
         destinations = set()
         edges = {}
         targets = {}
@@ -322,6 +323,8 @@ class ProductionSEO(unittest.TestCase):
                         continue
                     destination = link.path or "/"
                     destinations.add((path, destination))
+                    if path.startswith("/classes/") and destination.startswith("/compare/"):
+                        class_comparisons.append(destination)
                     if link.fragment:
                         fragments.add((path, destination, unquote(link.fragment)))
                     if not link.query and "nofollow" not in attrs.get("rel", "").lower().split():
@@ -360,6 +363,9 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(meta["twitter:title"], meta["og:title"])
                     self.assertTrue(meta["og:image"])
                     self.assertTrue(meta["twitter:image"])
+
+        # Each pair belongs to one class and should appear there exactly once.
+        self.assertCountEqual(class_comparisons, [p for p in targets if p.startswith("/compare/")])
 
         # Each record should lead directly to every comparison that includes it.
         for path in targets:

@@ -36,7 +36,7 @@ export const tools = [
 export function ToolNav({ current }: { current: typeof tools[number]["path"] }) {
   return (
     <nav aria-label="Research tools" className="mb-4 flex flex-wrap items-center gap-x-4 border-b border-rule text-sm text-nitrogen">
-      <Link className="inline-flex min-h-11 items-center font-semibold underline" href="/tools">All tools</Link>
+      <Link className="inline-flex min-h-11 items-center font-semibold underline" prefetch={false} href="/tools">All tools</Link>
       {tools.map(tool => tool.path === current
         ? <span key={tool.path} aria-current="page" className="font-semibold text-ink">{tool.short}</span>
         : <Link key={tool.path} className="inline-flex min-h-11 items-center hover:underline" prefetch={false} href={tool.path}>{tool.short}</Link>
