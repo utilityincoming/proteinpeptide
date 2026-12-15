@@ -94,6 +94,17 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual([i["item"] for i in listing["itemListElement"]],
                                      [ORIGIN + route for route in routes[1:]])
 
+    def test_journal_corrections(self):
+        for path in ("/compounds/abaloparatide", "/compounds/teriparatide",
+                     "/compare/abaloparatide-vs-teriparatide"):
+            with self.subTest(path=path):
+                page = Page(path)
+                links = [a.get("href") for tag, a in page.tags if tag == "a"]
+                self.assertIn("https://pubmed.ncbi.nlm.nih.gov/28118431/", links)
+                self.assertIn("whether this correction affects the cited finding", page.html)
+        self.assertIn("report different hazard ratios", Page("/compounds/thymosin-alpha-1").html)
+        self.assertNotIn("Journal correction", Page("/compounds/insulin-lispro").html)
+
     def test_passage_disclosure(self):
         trust = Page("/trust")
         self.assertIn("passage-checks", [a.get("id") for _, a in trust.tags])

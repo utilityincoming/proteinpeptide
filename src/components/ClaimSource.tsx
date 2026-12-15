@@ -1,13 +1,36 @@
+import { correctionNotice } from "@/lib/correction-notices";
 import Link from "next/link";
 import { TierBadge } from "./TierBadge";
 import { provenance } from "@/lib/provenance";
 import { DATE_STATUS_LABEL, dateStatus, type Claim } from "@/lib/compound";
 import { evidenceDate } from "@/lib/evidence-copy";
 
+function studyId(claim: Claim) {
+  return claim.url?.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/)?.[1];
+}
+
+export function JournalCorrection({ claim }: { claim: Claim }) {
+  const notice = correctionNotice(studyId(claim));
+  if (!notice) return null;
+  return (
+    <p className="mt-1 font-sans text-sm text-muted border-l-2 border-rule pl-3">
+      <strong>Journal correction</strong>{" · "}
+      {notice.href ? (
+        <a className="text-nitrogen underline underline-offset-2" href={notice.href}>
+          {notice.citation}
+        </a>
+      ) : notice.citation}
+      <span className="block">
+        {notice.detail ?? "We have not yet verified whether this correction affects the cited finding."}
+      </span>
+    </p>
+  );
+}
+
 export function ClaimSource({ claim }: { claim: Claim }) {
   const { href, title, id } = provenance(claim);
   const label = claim.locator?.label ?? title;
-  const pmid = claim.url?.match(/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\/(\d+)\/?$/)?.[1];
+  const pmid = studyId(claim);
 
   return (
     <div className="space-y-1 font-sans text-sm leading-relaxed text-muted">
@@ -34,6 +57,7 @@ export function ClaimSource({ claim }: { claim: Claim }) {
             href={`https://europepmc.org/article/MED/${pmid}`}>Europe PMC abstract</a></>
         )}
       </p>
+      <JournalCorrection claim={claim} />
       <p className="text-xs">
         <span data-date-status={dateStatus(claim)} className="mr-1 rounded border border-rule px-1 font-semibold">
           {DATE_STATUS_LABEL[dateStatus(claim)]}

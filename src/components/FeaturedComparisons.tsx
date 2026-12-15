@@ -1,3 +1,4 @@
+import { JournalCorrection } from "./ClaimSource";
 import { comparisonFinding } from "@/lib/comparison-evidence";
 import Link from "next/link";
 import { getCompound } from "@/lib/catalog";
@@ -55,6 +56,7 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
                   {claim.source}
                 </Link>{" "}{evidenceDate(claim)}
               </p>
+              <JournalCorrection claim={claim} />
               {identity && (
                 <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${identity.id}`}>
@@ -83,6 +85,7 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
               <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${claim.id}`}>
                 {record.name} · {claim.source.replace(/\. Registry lookup\.$/, "")}
               </Link>{" "}{evidenceDate(claim)}
+              {(index === 0 || pair.citations[0] !== claim.id) && <JournalCorrection claim={claim} />}
             </li>
           );
         })}
