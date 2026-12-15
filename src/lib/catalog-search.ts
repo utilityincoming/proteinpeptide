@@ -17,6 +17,7 @@ export type SearchEntry = {
   /** At least one named, non-placeholder citation. */
   verified: boolean;
   hasChart: boolean;
+  chartTrial?: string;
 };
 
 export const emptyFilters = { q: "", tier: "", market: "", category: "", minWeight: "", maxWeight: "", residues: "", minResidues: "", maxResidues: "", cited: "", chart: "" };

@@ -313,6 +313,19 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", figure)
                 self.assertEqual(re.findall(r"<strong[^>]*>([^<]+)</strong>", figure), values)
 
+    def test_clinical_chart_destinations(self):
+        with urlopen(LOCAL + "/catalog-search") as response:
+            catalog = json.load(response)
+        for row in catalog:
+            with self.subTest(slug=row["slug"]):
+                self.assertEqual(row["hasChart"], bool(row.get("chartTrial")))
+                if row["hasChart"]:
+                    page = Page("/compounds/" + row["slug"])
+                    targets = [tag for tag, attrs in page.tags if attrs.get("id") == "clinical-chart"]
+                    self.assertEqual(targets, ["section"])
+                    self.assertIn(f'data-trial="{row["chartTrial"]}"', page.html)
+        self.assertNotIn('id="clinical-chart"', Page("/compounds/bpc-157").html)
+
     def test_study_disclosures(self):
         with urlopen(LOCAL + "/catalog-search") as response:
             chart_slugs = [row["slug"] for row in json.load(response) if row["hasChart"]]

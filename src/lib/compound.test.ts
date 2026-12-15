@@ -1198,3 +1198,25 @@ test("study details keep total participants distinct from analysis and arm count
   assert.equal(duo.registryId, "NCT01768559");
   assert.match(duo.design, /298 participants to each/);
 });
+
+test("clinical chart links match the profile claim, including shared publications", async () => {
+  const rows = clinicalClaims(compounds);
+  const filters = { q: "", compound: "", year: "", source: "", chart: "1" };
+  const chartRows = findClinical(rows, filters);
+  const entries: SearchEntry[] = await catalogSearch().json();
+  const catalogCharts = searchCatalog(entries, { ...emptyFilters, chart: "1" });
+  assert.deepEqual(chartRows.map(r => r.slug).sort(), catalogCharts.map(e => e.slug).sort());
+  for (const row of chartRows) {
+    const { chart } = profileLayout(getCompound(row.slug)!);
+    assert.equal(row.id, chart!.claim);
+    assert.equal(row.chart?.trial, chart!.trial);
+    assert.equal(catalogCharts.find(e => e.slug === row.slug)?.chartTrial, chart!.trial);
+  }
+  assert.deepEqual(findClinical(rows, { ...filters, q: "34170647" }).map(r => r.slug), ["tirzepatide"]);
+  assert.deepEqual(findClinical(rows, { ...filters, q: "STEP 1", source: "PubMed", year: "2021" })
+    .map(r => r.slug), ["semaglutide"]);
+  assert.deepEqual(findClinical(rows, { ...filters, q: "34170647", compound: "semaglutide" }), []);
+  assert.equal(findClinical(rows, { ...filters, chart: "0" }).length, rows.length);
+  assert.deepEqual(searchCatalog(entries, { ...emptyFilters, chart: "1", q: "biochemical control" })
+    .map(e => e.slug), ["pasireotide"]);
+});

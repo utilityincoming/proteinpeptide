@@ -5,8 +5,8 @@ import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { findClinical, type ClinicalClaim } from "@/lib/clinical-research";
 
-const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-3 font-normal";
-const empty = { q: "", compound: "", source: "", year: "" };
+const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-2 font-normal sm:px-3";
+const empty = { q: "", compound: "", source: "", year: "", chart: "" };
 
 export function Research({ rows }: { rows: ClinicalClaim[] }) {
   const params = useSearchParams();
@@ -14,6 +14,7 @@ export function Research({ rows }: { rows: ClinicalClaim[] }) {
   const sources = [...new Set(rows.map(r => r.source))].sort();
   const years = [...new Set(rows.map(r => r.date.slice(0, 4)).filter(Boolean))].sort().reverse();
   const [filters, setFilters] = useState(() => ({
+    chart: params.get("chart") === "1" ? "1" : "",
     q: params.get("q") ?? "",
     compound: [...compounds.keys()].find(s => s === params.get("compound")) ?? "",
     source: sources.find(s => s === params.get("source")) ?? "",
@@ -28,11 +29,11 @@ export function Research({ rows }: { rows: ClinicalClaim[] }) {
   const results = findClinical(rows, filters);
   const count = new Set(results.map(r => r.key)).size;
   return <>
-    <div className="grid gap-3 rounded-xl border border-rule p-4 font-semibold sm:grid-cols-3">
-      <label className="sm:col-span-3">Search findings, names, authors or PMID
+    <div className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-rule bg-paper-raised p-4 font-sans text-base font-semibold sm:grid-cols-3">
+      <label className="col-span-full">Search trials, findings, names or PMID
         <input type="search" className={field} value={filters.q} onChange={e => update({ q: e.target.value })} />
       </label>
-      <label className="min-w-0">Compound
+      <label className="col-span-full min-w-0 sm:col-span-1">Compound
         <select className={field} value={filters.compound} onChange={e => update({ compound: e.target.value })}>
           <option value="">All compounds</option>
           {[...compounds].sort((a,b) => a[1].localeCompare(b[1], "en")).map(([slug,name]) =>
@@ -51,18 +52,32 @@ export function Research({ rows }: { rows: ClinicalClaim[] }) {
           {years.map(y => <option key={y}>{y}</option>)}
         </select>
       </label>
+      <label className="col-span-full inline-flex min-h-11 items-center gap-2 text-sm">
+        <input type="checkbox" checked={filters.chart === "1"} className="h-4 w-4 accent-nitrogen"
+          onChange={e => update({ chart: e.target.checked ? "1" : "" })} />
+        Has clinical chart
+      </label>
     </div>
-    <div className="my-3 flex items-center justify-between gap-2">
+    <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 font-sans text-sm">
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
       <button className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
     {!results.length && <p>No matching claims. Try fewer terms or clear a filter.</p>}
     <ul className="divide-y divide-rule border-t border-rule [overflow-wrap:anywhere]">
-      {results.map(r => <li key={r.slug + "/" + r.id} className="grid gap-3 py-6 sm:grid-cols-3">
+      {results.map(r => <li key={r.slug + "/" + r.id} className="grid gap-3 py-5 sm:grid-cols-3">
         <div>
           <h2 className="font-serif text-2xl text-ink">{r.name}</h2>
           <p className="mt-1 text-sm text-muted">{r.source} · {r.date}</p>
           {r.scope && <p className="text-sm text-muted">{r.scope}</p>}
+          {r.chart && (
+            <Link href={`/compounds/${r.slug}#clinical-chart`} prefetch={false}
+              className="mt-2 inline-flex min-h-11 items-center gap-2 rounded-lg bg-nitrogen-wash px-3 py-2 text-sm font-semibold text-nitrogen hover:underline">
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M1 3h10M1 8h14M1 13h7" />
+              </svg>
+              <span>View {r.chart.trial} chart<span className="sr-only"> for {r.name}</span> →</span>
+            </Link>
+          )}
         </div>
         <div className="space-y-3 sm:col-span-2">
           <p>{r.text}</p>
