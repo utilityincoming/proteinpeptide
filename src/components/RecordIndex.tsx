@@ -88,16 +88,20 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             placeholder="Name, alias, sequence, category, or claim"
             className="mt-2 min-h-12 w-full rounded-lg border border-muted/60 bg-paper-raised px-3 font-sans text-base text-ink placeholder:text-muted"
           />
-          <label className="mt-2 inline-flex min-h-11 items-center gap-2 font-sans text-sm text-ink">
-            <input
-              type="checkbox"
-              checked={filters.cited === "1"}
-              onChange={(event) => update({ ...filters, cited: event.target.checked ? "1" : "" })}
-              aria-controls="catalog-results"
-              className="h-4 w-4 shrink-0 accent-nitrogen"
-            />
-            <span>Only entries with verified citations</span>
-          </label>
+          <div className="mt-2 flex flex-wrap gap-x-6">
+            {([["cited", "Only entries with verified citations"], ["chart", "Has clinical chart"]] as const).map(([key, label]) => (
+              <label key={key} className="inline-flex min-h-11 items-center gap-2 font-sans text-sm text-ink">
+                <input
+                  type="checkbox"
+                  checked={filters[key] === "1"}
+                  onChange={(event) => update({ ...filters, [key]: event.target.checked ? "1" : "" })}
+                  aria-controls="catalog-results"
+                  className="h-4 w-4 shrink-0 accent-nitrogen"
+                />
+                <span>{label}</span>
+              </label>
+            ))}
+          </div>
         </div>
         <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
         <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-sm">

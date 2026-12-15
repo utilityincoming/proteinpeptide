@@ -16,15 +16,17 @@ export type SearchEntry = {
   count?: number;
   /** At least one named, non-placeholder citation. */
   verified: boolean;
+  hasChart: boolean;
 };
 
-export const emptyFilters = { q: "", tier: "", market: "", category: "", minWeight: "", maxWeight: "", residues: "", minResidues: "", maxResidues: "", cited: "" };
+export const emptyFilters = { q: "", tier: "", market: "", category: "", minWeight: "", maxWeight: "", residues: "", minResidues: "", maxResidues: "", cited: "", chart: "" };
 export type Filters = typeof emptyFilters;
 export const filterKeys = Object.keys(emptyFilters) as (keyof Filters)[];
 
 export function readFilters(params: URLSearchParams): Filters {
   const filters = Object.fromEntries(filterKeys.map((key) => [key, params.get(key) ?? ""])) as Filters;
   filters.cited = filters.cited === "1" ? "1" : "";
+  filters.chart = filters.chart === "1" ? "1" : "";
   return filters;
 }
 
@@ -40,6 +42,7 @@ export function searchCatalog(entries: SearchEntry[], filters: Filters): SearchE
     (!filters.minResidues || (entry.count !== undefined && entry.count >= Number(filters.minResidues))) &&
     (!filters.maxResidues || (entry.count !== undefined && entry.count <= Number(filters.maxResidues))) &&
     (!filters.cited || entry.verified) &&
+    (!filters.chart || entry.hasChart) &&
     terms.every((term) => entry.text.includes(term) ||
       entry.sequences.some((sequence) => sequence.includes(term.replace(/-/g, "")) && /[a-z]/.test(term))),
   );
