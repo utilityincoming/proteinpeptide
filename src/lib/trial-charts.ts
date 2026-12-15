@@ -12,6 +12,27 @@ export type TrialChart = {
 // Group estimates from each abstract's Results, in publication order.
 // Negative changes share a direction. Never mix directions on a magnitude axis.
 const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+  dulaglutide: {
+    claim: "pmid-31189511", pmid: "31189511", trial: "REWIND",
+    title: "Cardiovascular events in REWIND",
+    caption: "Participants with a first composite event over a median of 5.4 years. The trial counted deaths of unknown cause as cardiovascular deaths.",
+    unit: "%", decimals: 1,
+    groups: [["Dulaglutide", 12.0], ["Placebo", 13.4]],
+  },
+  exenatide: {
+    claim: "pmid-28910237", pmid: "28910237", trial: "EXSCEL",
+    title: "Cardiovascular events in EXSCEL",
+    caption: "Participants with cardiovascular death, nonfatal heart attack or nonfatal stroke over a median of 3.2 years. Only the first event counted.",
+    unit: "%", decimals: 1,
+    groups: [["Extended-release exenatide", 11.4], ["Placebo", 12.2]],
+  },
+  lixisenatide: {
+    claim: "pmid-26630143", pmid: "26630143", trial: "ELIXA",
+    title: "Cardiovascular events in ELIXA",
+    caption: "Participants with cardiovascular death, heart attack, stroke or hospitalization for unstable angina over a median of 25 months.",
+    unit: "%", decimals: 1,
+    groups: [["Lixisenatide", 13.4], ["Placebo", 13.2]],
+  },
   semaglutide: {
     claim: "semaglutide-step1", pmid: "33567185", trial: "STEP 1",
     title: "Weight change at 68 weeks",

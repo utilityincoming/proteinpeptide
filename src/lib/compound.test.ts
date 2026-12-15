@@ -1136,7 +1136,9 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
-  assert.deepEqual(plotted.map(c => c.slug).sort(), ["liraglutide", "semaglutide", "tirzepatide"]);
+  assert.deepEqual(plotted.map(c => c.slug).sort(), [
+    "dulaglutide", "exenatide", "liraglutide", "lixisenatide", "semaglutide", "tirzepatide",
+  ]);
   for (const record of plotted) {
     const { chart, finding } = profileLayout(record);
     assert.equal(finding!.id, chart!.claim);
