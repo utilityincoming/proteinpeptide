@@ -270,3 +270,9 @@ The [randomized acromegaly trial](https://pubmed.ncbi.nlm.nih.gov/24423324/#abst
 Starting from merge 9bfa1d3, nineteen comparisons gained dedicated answers. All 27 indexable pairs involving abaloparatide or parathyroid hormone now have dedicated answers. The audit counts 705 dedicated answers and 90 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 57 of 105 endocrine pages.
 
 Sections 11 and 12.1 of the [Tymlos label](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=712143d9-e21e-4013-bb3b-3426a21060a8&version=19) describe abaloparatide as a synthetic 34-residue PTHrP analog that activates the PTH1 receptor. Mature human parathyroid hormone contains 84 residues. The [ACTIVE trial](https://pubmed.ncbi.nlm.nih.gov/27533157/#abstract) compared abaloparatide with placebo for its primary fracture outcome and included an open-label teriparatide arm.
+
+## Batch 35, December 15, 2026
+
+Starting from merge 05b131c, nineteen comparisons gained dedicated answers. All 27 indexable pairs involving angiotensinogen or renin now have dedicated answers. The audit counts 724 dedicated answers and 71 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 38 of 105 endocrine pages.
+
+[Angiotensin I](https://www.uniprot.org/uniprotkb/P01019/entry) spans positions 25–34 of the human angiotensinogen precursor. [Renin](https://www.uniprot.org/uniprotkb/P00797/entry) releases this ten-residue peptide in plasma. The comparisons distinguish the rate of angiotensin I formation from hormone concentrations, nighttime urination frequency and weekly parenteral support volume.
