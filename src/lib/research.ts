@@ -175,7 +175,12 @@ const tesamorelinPooled = checkedStudy(20554713, "Falutz et al., JCEM", "2010-06
   "Two phase 3 trials randomized 806 adults with HIV and excess abdominal fat. At 26 weeks, mean visceral fat area on CT changed by −24 cm² with tesamorelin and +2 cm² with placebo. Mean IGF-1 changed by +108 and −7 ng/mL, respectively.",
   "The trials measured IGF-1 as a marker. The visceral fat result cannot establish general weight-loss efficacy.");
 
+const boneBiopsies = checkedStudy(33618074, "Fratzl-Zelman et al., Bone", "2021-02-20",
+  "Among 11 patients with WNT1 or PLS3 mutations, six had repeat biopsies after 24 months of teriparatide treatment. The investigators reported increased FGF23 expression in trabecular bone.",
+  "This tissue finding in a small genetic subgroup cannot establish changes in circulating FGF23 or fracture risk.", "2026-12-15");
+
 const studies: Record<string, Claim[]> = {
+  fgf23: [boneBiopsies],
   fgf21: [fgf21GlargineCase, fgf21Combination, fgf21Glucagon],
   adiponectin: [aspartAdiponectin, basalInsulinRatio],
   leptin: [basalInsulinRatio, detemirMarkers],
@@ -262,6 +267,7 @@ const studies: Record<string, Claim[]> = {
       "In a placebo-controlled trial in postmenopausal women with osteoporosis, new vertebral fractures occurred in 5% and 4% of the two parathyroid hormone (1–34) groups and 14% of the placebo group.",
       "These rates concern vertebral fractures in the studied population. This study did not compare teriparatide with abaloparatide."),
     activeTrial,
+    boneBiopsies,
   ],
   "abaloparatide": [
     activeTrial,
@@ -282,21 +288,49 @@ const studies: Record<string, Claim[]> = {
     paper("clinical", 28097355, "Block et al., JAMA", "2017-01",
       "In trial A of two randomized trials in hemodialysis patients with secondary hyperparathyroidism, mean parathyroid hormone during weeks 20–27 was 384 pg/mL with etelcalcetide and 897 pg/mL with placebo.",
       "This biochemical endpoint cannot establish a difference in fracture risk."),
+    {
+      id: "etelcalcetide-mechanism", tier: "reference", date: "2026-03-08", checkedOn: "2026-12-15",
+      source: "Parsabiv prescribing information, SPL version 15. Section 12.1.",
+      url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=cd270093-c6a8-4596-a4ab-e6aa0a2c8a0c&version=15",
+      scope: "Mechanism of action",
+      text: "Etelcalcetide enhances activation of the calcium-sensing receptor by extracellular calcium. Activation of this receptor on parathyroid chief cells reduces parathyroid hormone secretion.",
+    },
   ],
   "teduglutide": [
     paper("clinical", 22982184, "Jeppesen et al., Gastroenterology", "2012-09-11",
       "At week 24 in a short bowel syndrome trial, mean weekly parenteral support volume fell by 4.4 liters with teduglutide and 2.3 liters with placebo.",
       "A decrease in mean volume does not establish independence from parenteral support."),
+    {
+      id: "teduglutide-mechanism", tier: "reference", date: "2026-12-01", checkedOn: "2026-12-15",
+      source: "Gattex prescribing information, SPL version 22. Section 12.1.",
+      url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=66b69c1e-b25c-44d3-b5ff-1c1de9a516fa&version=22",
+      scope: "Mechanism of action",
+      text: "Teduglutide is an analog of human GLP-2 that binds GLP-2 receptors on intestinal cells including enteroendocrine cells and enteric neurons.",
+    },
   ],
   "linaclotide": [
     paper("clinical", 21830967, "Lembo et al., N Engl J Med", "2011-08",
       "In two chronic constipation trials, more participants in each linaclotide group than in the placebo group met the complete spontaneous bowel movement endpoint in at least nine of twelve weeks.",
       "The endpoint required both a minimum weekly frequency and an increase from baseline. It cannot establish a comparative effect against plecanatide."),
+    {
+      id: "linaclotide-mechanism", tier: "reference", date: "2026-10-09", checkedOn: "2026-12-15",
+      source: "Linzess prescribing information, SPL version 40. Section 12.1.",
+      url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=09beda19-56d6-4a56-afdc-9a77b70b2ef3&version=40",
+      scope: "Mechanism of action",
+      text: "Linaclotide activates guanylate cyclase-C on the intestinal lining. This promotes chloride and bicarbonate secretion into the intestine, increasing intestinal fluid and accelerating transit.",
+    },
   ],
   "plecanatide": [
     paper("clinical", 28169285, "Miner et al., Am J Gastroenterol", "2017-02-07",
       "In a 12-week trial of chronic idiopathic constipation, 21.0% and 19.5% of the two plecanatide groups met the durable complete spontaneous bowel movement response criterion versus 10.2% with placebo.",
       "These percentages depend on the trial definition of durable response. They cannot establish superiority to another peptide."),
+    {
+      id: "plecanatide-mechanism", tier: "reference", date: "2024-04-04", checkedOn: "2026-12-15",
+      source: "Trulance prescribing information, SPL version 15. Section 12.1.",
+      url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fe2895bf-71a6-493a-b0ca-e06b2dfefc82&version=15",
+      scope: "Mechanism of action",
+      text: "Plecanatide is a structural analog of human uroguanylin. It activates guanylate cyclase-C on the intestinal lining and promotes chloride and bicarbonate secretion into the intestine.",
+    },
   ],
   "hgh-fragment-176-191": [
     {

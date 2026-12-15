@@ -282,3 +282,11 @@ Starting from merge 05b131c, nineteen comparisons gained dedicated answers. All 
 Starting from merge 72d4eba, thirteen comparisons gained dedicated answers and the existing cosyntropin and desmopressin comparison was revised. All 27 indexable pairs involving either peptide now have dedicated answers. The audit counts 737 dedicated answers and 58 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 25 of 105 endocrine pages.
 
 The [pneumonia analysis](https://pubmed.ncbi.nlm.nih.gov/30485501/#abstract) evaluated 635 patients. Cortisol responses to cosyntropin did not predict the effect of prednisone on time to clinical stability. In the [Japanese trial of 190 women](https://pubmed.ncbi.nlm.nih.gov/31397969/#abstract), the change in nighttime void count did not differ significantly from placebo (P = 0.0975). Desmopressin prolonged time to first awakening to void (P = 0.0257), a separate outcome.
+
+## Batch 37, December 15, 2026
+
+Starting from merge 2097727, twenty-five comparisons gained dedicated answers. All 105 indexable endocrine pairs now have dedicated answers. The audit counts 762 dedicated answers and 33 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+The [bone biopsy study](https://pubmed.ncbi.nlm.nih.gov/33618074/#abstract) reported increased FGF23 expression in trabecular bone after teriparatide. Six patients with WNT1 or PLS3 mutations had repeat biopsies. The FGF23 and teriparatide records share the citation and distinguish this tissue measurement from circulating FGF23 and fracture risk.
+
+Section 12.1 of the Parsabiv, Linzess, Trulance and Gattex labels supports the receptor comparisons. The three intestinal peptides act through two different receptors. Linaclotide and plecanatide activate guanylate cyclase-C, while teduglutide binds GLP-2 receptors.

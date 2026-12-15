@@ -1383,7 +1383,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "teriparatide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Teriparatide",
     aliases: ["Forteo"],
     kind: "peptide",
@@ -1413,7 +1413,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "etelcalcetide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Etelcalcetide",
     aliases: ["Parsabiv"],
     kind: "peptide",
@@ -1423,7 +1423,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "teduglutide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Teduglutide",
     aliases: ["Gattex"],
     kind: "peptide",
@@ -1433,7 +1433,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "linaclotide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Linaclotide",
     aliases: ["Linzess"],
     kind: "peptide",
@@ -1443,7 +1443,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "plecanatide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Plecanatide",
     aliases: ["Trulance"],
     kind: "peptide",
