@@ -6,6 +6,108 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "bpc-157-vs-dsip": {
+    edited: "2026-12-15",
+    question: "How did researchers collect evidence about knee pain and sleep?",
+    answer: "The BPC-157 researchers asked about knee pain by telephone after treatment. Eleven of twelve people who received BPC-157 alone reported improvement, but the survey lacked a placebo group. The DSIP researchers studied nighttime sleep in a double-blind study of 14 people with chronic insomnia.",
+    citations: ["pmid-34324435", "pmid-3622582"],
+  },
+  "bpc-157-vs-selank": {
+    edited: "2026-12-15",
+    question: "Did either study compare symptom changes with placebo?",
+    answer: "The BPC-157 telephone survey lacked a placebo group. The Selank study used medazepam as an active comparator in 62 patients with generalized anxiety disorder or neurasthenia. Similar anxiety changes in those groups cannot tell us how Selank would compare with placebo.",
+    citations: ["pmid-34324435", "pmid-18454096"],
+  },
+  "dsip-vs-epitalon": {
+    edited: "2026-12-15",
+    question: "Does DSIP contain the full Epitalon sequence?",
+    answer: "DSIP contains all four amino acid types found in Epitalon, but they do not appear together in the order Ala–Glu–Asp–Gly. DSIP has nine residues and ends with glutamate. Epitalon has four and ends with glycine.",
+    citations: ["dsip-pubchem", "epitalon-pubchem"],
+  },
+  "dsip-vs-ghk-cu": {
+    edited: "2026-12-15",
+    question: "Does the glycine in DSIP form the same sequence as GHK-Cu?",
+    answer: "GHK-Cu contains copper bound to glycine, histidine and lysine in that order. DSIP contains three glycine residues. Its sequence lacks both histidine and lysine, so it cannot contain the GHK tripeptide.",
+    citations: ["dsip-pubchem", "ghk-cu-identity"],
+  },
+  "dsip-vs-humanin": {
+    edited: "2026-12-15",
+    question: "Were the Humanin measurements taken in people with chronic insomnia?",
+    answer: "The Humanin study followed ten healthy young men after a bout of intense interval exercise. Humanin levels rose in muscle and plasma. The DSIP study assessed nighttime sleep in 14 middle-aged participants with chronic insomnia.",
+    citations: ["pmid-3622582", "pmid-32271093"],
+  },
+  "dsip-vs-ll-37": {
+    edited: "2026-12-15",
+    question: "Which sequence begins with two identical residues?",
+    answer: "LL-37 begins with two leucines. DSIP begins with tryptophan and alanine, followed by two glycines. The repeated pair therefore occupies positions 1–2 in LL-37 and 3–4 in DSIP.",
+    citations: ["dsip-pubchem", "ll-37-pubchem"],
+  },
+  "dsip-vs-mots-c": {
+    edited: "2026-12-15",
+    question: "Which study recorded sleep and which measured a peptide after exercise?",
+    answer: "In a study of 16 people with chronic insomnia, sleep recordings showed higher sleep efficiency with DSIP than with placebo. Participants reported no change in sleep quality. The exercise study measured a rise in naturally produced MOTS-c in muscle and circulation.",
+    citations: ["pmid-1299794", "pmid-33473109"],
+  },
+  "dsip-vs-shlp2": {
+    edited: "2026-12-15",
+    question: "Did the DSIP and SHLP2 studies both rely on self-reports?",
+    answer: "The DSIP study compared sleep recordings with participants’ own ratings. The researchers described weak effects on recorded sleep and no change in subjective sleep quality. The SHLP2 study measured plasma concentrations in ten men after exercise.",
+    citations: ["pmid-1299794", "pmid-32271093"],
+  },
+  "dsip-vs-tb-500": {
+    edited: "2026-12-15",
+    question: "What does the Ac prefix in the TB-500 finding mean?",
+    answer: "Mass spectrometry identified Ac-LKKTETQ in the tested formulation. Ac marks an acetyl group attached to the start of that seven-residue thymosin β4 fragment. The PubChem sequence for DSIP starts with tryptophan and lists nine residues.",
+    citations: ["dsip-pubchem", "pmid-22962027"],
+  },
+  "dsip-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "How large were the studies, and what could each tell us?",
+    answer: "The DSIP study assessed sleep in 14 people with chronic insomnia. The TESTS analysis included 1,089 adults with sepsis. Mortality at 28 days was 23.4% with thymosin alpha-1 and 24.1% with placebo. The trial did not detect a survival benefit.",
+    citations: ["pmid-3622582", "pmid-39814420"],
+  },
+  "epitalon-vs-selank": {
+    edited: "2026-12-15",
+    question: "Where does glycine occur in each peptide?",
+    answer: "Glycine is the fourth and final residue in Epitalon. In Selank it sits between two prolines at position six of seven. The two sequences share glycine as their only amino acid type.",
+    citations: ["epitalon-pubchem", "selank-pubchem"],
+  },
+  "ghk-cu-vs-selank": {
+    edited: "2026-12-15",
+    question: "Do glycine and lysine appear in the same order in GHK-Cu and Selank?",
+    answer: "The peptide in GHK-Cu starts with glycine and ends with lysine, with histidine between them. In Selank, lysine comes first at position two and glycine appears at position six.",
+    citations: ["ghk-cu-identity", "selank-pubchem"],
+  },
+  "ll-37-vs-selank": {
+    edited: "2026-12-15",
+    question: "Do the LL-37 and Selank results both describe comparisons with placebo?",
+    answer: "The randomized LL-37 trial found no significant difference from placebo in venous leg ulcer healing across the full study population. The Selank study compared anxiety symptoms with an active drug, medazepam. Similar changes in those groups do not establish equivalence.",
+    citations: ["pmid-34687253", "pmid-18454096"],
+  },
+  "mots-c-vs-selank": {
+    edited: "2026-12-15",
+    question: "Which study measured a peptide in muscle, and which used brain imaging?",
+    answer: "Researchers measured naturally produced MOTS-c in skeletal muscle and circulation after exercise. The Selank study used resting-state MRI in 52 healthy participants to compare brain connectivity across Selank, Semax and placebo conditions.",
+    citations: ["pmid-33473109", "pmid-32342318"],
+  },
+  "selank-vs-shlp2": {
+    edited: "2026-12-15",
+    question: "What did the human studies measure in the brain and in blood?",
+    answer: "The MRI study reported differences in connectivity between the right amygdala and right temporal cortex across Selank, Semax and placebo conditions. A separate study measured plasma SHLP2 in ten men after exercise. Neither measurement establishes relief of anxiety symptoms.",
+    citations: ["pmid-32342318", "pmid-32271093"],
+  },
+  "selank-vs-tb-500": {
+    edited: "2026-12-15",
+    question: "Do the two seven-residue sequences match?",
+    answer: "Selank begins with threonine and ends with proline. The tested TB-500 formulation contained Ac-LKKTETQ, a fragment of thymosin β4 beginning with acetylated leucine and ending with glutamine. Both have lysine at position two.",
+    citations: ["selank-pubchem", "pmid-22962027"],
+  },
+  "selank-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "What does the comparison group tell us about each clinical result?",
+    answer: "The Selank study reported similar anxiety changes with Selank and medazepam, which leaves the effect relative to placebo unknown. The TESTS sepsis trial compared thymosin alpha-1 directly with placebo and found no significant difference in 28-day mortality.",
+    citations: ["pmid-18454096", "pmid-39814420"],
+  },
   "calcitonin-vs-fgf23": {
     edited: "2026-12-15",
     question: "Did PROOF measure the phosphate transport that FGF23 regulates?",

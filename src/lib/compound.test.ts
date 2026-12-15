@@ -1001,3 +1001,13 @@ test("FGF23 and teriparatide share the bone biopsy finding and its limits", () =
     assert.match(study.limitation ?? "", /cannot establish changes in circulating FGF23 or fracture risk/);
   }
 });
+
+test("DSIP comparisons distinguish recorded sleep from subjective sleep quality", () => {
+  const id = "pmid-1299794";
+  const study = getCompound("dsip")!.claims.find(c => c.id === id)!;
+  assert.match(study.text, /16 people.*higher sleep efficiency.*no change in sleep quality/);
+  assert.match(study.limitation ?? "", /weak.*placebo group/);
+  for (const pair of ["dsip-vs-mots-c", "dsip-vs-shlp2"]) {
+    assert.equal(featuredPairs[pair].citations[0], id);
+  }
+});

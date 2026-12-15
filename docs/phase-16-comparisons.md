@@ -290,3 +290,9 @@ Starting from merge 2097727, twenty-five comparisons gained dedicated answers. A
 The [bone biopsy study](https://pubmed.ncbi.nlm.nih.gov/33618074/#abstract) reported increased FGF23 expression in trabecular bone after teriparatide. Six patients with WNT1 or PLS3 mutations had repeat biopsies. The FGF23 and teriparatide records share the citation and distinguish this tissue measurement from circulating FGF23 and fracture risk.
 
 Section 12.1 of the Parsabiv, Linzess, Trulance and Gattex labels supports the receptor comparisons. The three intestinal peptides act through two different receptors. Linaclotide and plecanatide activate guanylate cyclase-C, while teduglutide binds GLP-2 receptors.
+
+## Batch 38, December 15, 2026
+
+Starting from merge 981483f, seventeen comparisons gained dedicated answers. All 21 indexable pairs involving DSIP or Selank now have dedicated answers. The audit counts 779 dedicated answers and 16 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+The [1987 DSIP study](https://pubmed.ncbi.nlm.nih.gov/3622582/#abstract) reported improved nighttime sleep in 14 participants. The [1992 study](https://pubmed.ncbi.nlm.nih.gov/1299794/#abstract) found weak effects on recorded sleep in 16 participants and no change in subjective sleep quality. The [Selank anxiety study](https://pubmed.ncbi.nlm.nih.gov/18454096/#abstract) used medazepam as an active comparator. The [MRI study](https://pubmed.ncbi.nlm.nih.gov/32342318/#abstract) measured connectivity in healthy volunteers.

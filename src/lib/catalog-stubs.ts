@@ -667,7 +667,7 @@ const RESEARCH_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> = 
   },
   "dsip": {
     overview:
-      "Delta sleep-inducing peptide (DSIP) · Sleep measurements in a small insomnia study.",
+      "Delta sleep-inducing peptide (DSIP) · Recorded and self-reported sleep outcomes in two small insomnia studies.",
     claim: {
       id: "dsip-pubchem",
       checkedOn: "2026-12-14",
@@ -1627,7 +1627,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "selank",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Selank",
     kind: "peptide",
     molecularClass: "named",
@@ -1655,7 +1655,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "dsip",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "DSIP",
     aliases: ["delta sleep-inducing peptide"],
     kind: "peptide",

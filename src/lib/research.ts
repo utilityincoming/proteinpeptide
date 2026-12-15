@@ -349,9 +349,12 @@ const studies: Record<string, Claim[]> = {
       "The authors studied a sequence-defined fragment in rats. This result cannot establish a human weight outcome or be assigned to the modified analog AOD-9604."),
   ],
   "dsip": [
-    paper("clinical", 3622582, "Schneider-Helmert, Eur Neurol", "1987",
+    checkedStudy(3622582, "Schneider-Helmert, Eur Neurol", "1987",
       "A double-blind study in 14 middle-aged participants with chronic insomnia reported improved nighttime sleep during DSIP exposure.",
-      "The small sample and short observation period cannot establish sustained improvement in chronic insomnia."),
+      "The small sample and short observation period cannot establish sustained improvement in chronic insomnia.", "2026-12-15"),
+    checkedStudy(1299794, "Bes et al., Neuropsychobiology", "1992",
+      "In a double-blind study of 16 people with chronic insomnia, sleep recordings showed higher sleep efficiency and shorter time to fall asleep with DSIP than with placebo. Participants reported no change in sleep quality.",
+      "The authors described the effects as weak and partly attributable to a possible chance change in the placebo group. They considered a major short-term benefit unlikely.", "2026-12-15"),
   ],
   cetrorelix: [antagonistTrial],
   ganirelix: [antagonistTrial],
@@ -430,9 +433,9 @@ const studies: Record<string, Claim[]> = {
   selank: [
     paper("preclinical", 26924987, "Volkova et al., Frontiers in Pharmacology", "2016-02-18",
       "In rat frontal cortex, changes in gene expression one hour after Selank exposure correlated with those after GABA exposure."),
-    paper("clinical", 18454096, "Zozulia et al., Zhurnal Nevrologii i Psikhiatrii imeni S.S. Korsakova", "2008",
-      "A study of 62 patients with generalized anxiety disorder or neurasthenia reported similar changes in anxiety symptoms in the Selank and medazepam groups.",
-      "The abstract describes an active comparator. Similar reported changes establish neither equivalence nor the size of any effect relative to placebo."),
+    checkedStudy(18454096, "Zozulia et al., Zhurnal Nevrologii i Psikhiatrii imeni S.S. Korsakova", "2008",
+      "A study of 62 patients with generalized anxiety disorder or neurasthenia reported similar changes in anxiety symptoms with Selank (30 patients) and medazepam (32 patients).",
+      "The abstract describes an active comparator. Similar reported changes establish neither equivalence nor the size of any effect relative to placebo.", "2026-12-15"),
     connectivityStudy,
   ],
   semax: [
