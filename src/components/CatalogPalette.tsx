@@ -7,6 +7,7 @@ import { jumpResults } from "@/lib/quick-jump";
 import { useQuickJump } from "./useCatalogSearch";
 
 export function CatalogPalette() {
+  const button = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const search = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
@@ -48,13 +49,22 @@ export function CatalogPalette() {
     <>
       <button
         type="button"
+        ref={button}
         aria-keyshortcuts="Control+K Meta+K /"
         onClick={(event) => {
           opener.current = event.currentTarget;
           setOpen(true);
         }}
-        className="min-h-11 rounded-md px-1.5 font-sans text-sm font-semibold text-ink hover:bg-nitrogen-wash sm:px-2.5 sm:text-base"
-      >Search</button>
+        aria-label="Search catalog"
+        aria-haspopup="dialog"
+        className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-ink-soft hover:bg-nitrogen-wash hover:text-nitrogen lg:w-52 lg:border lg:border-rule lg:bg-paper lg:px-3"
+      >
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
+          <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
+        </svg>
+        <span className="hidden lg:inline">Search catalog</span>
+        <kbd aria-hidden="true" className="ml-auto hidden rounded border border-rule bg-paper-raised px-1.5 text-sm lg:inline">/</kbd>
+      </button>
       {open && <dialog
         ref={dialog}
         aria-labelledby="palette-title"
@@ -64,8 +74,14 @@ export function CatalogPalette() {
             event.currentTarget.close();
           }
         }}
-        onClose={() => { setOpen(false); setActive(-1); opener.current?.focus(); }}
-        className="fixed inset-x-4 top-[12vh] m-auto max-h-[75vh] w-[calc(100%-2rem)] max-w-xl rounded-xl border border-rule bg-paper-raised p-4 text-ink shadow-2xl backdrop:bg-black/50 sm:p-5"
+        onClose={() => {
+          setOpen(false);
+          setActive(-1);
+          const previous = opener.current;
+          if (previous && previous !== document.body && previous.getClientRects().length) previous.focus();
+          else button.current?.focus();
+        }}
+        className="fixed inset-x-0 top-0 mx-auto mt-0 max-h-[95dvh] w-full max-w-xl rounded-b-xl sm:top-[10vh] sm:max-h-[80dvh] sm:rounded-xl border border-rule bg-paper-raised p-4 text-ink shadow-2xl backdrop:bg-black/50 sm:p-5"
       >
         <div className="flex items-center justify-between gap-3">
           <h2 id="palette-title" className="font-serif text-2xl">Search the catalog</h2>

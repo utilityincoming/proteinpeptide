@@ -1,3 +1,4 @@
+import { CopyrightYear } from "./CopyrightYear";
 import Link from "next/link";
 import { Mark } from "@/components/Mark";
 
@@ -65,10 +66,10 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="border-y border-rule py-4 text-sm leading-relaxed text-muted">
-          For reference and education. The catalog does not provide dosing or medical advice.
+          For reference and education. The catalog does not provide medical advice.
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-6 py-3 text-sm">
-          <span className="text-muted">© Protein Peptide</span>
+          <span className="text-muted">© <CopyrightYear buildYear={new Date().getUTCFullYear()} /> Protein Peptide</span>
           <div className="order-first flex w-full flex-wrap gap-x-5 sm:order-none sm:ml-auto sm:w-auto">
             <Link prefetch={false} href="/story" className={linkStyle}>Research history</Link>
             <Link prefetch={false} href="/trust#publication-history" className={linkStyle}>Publication history</Link>
