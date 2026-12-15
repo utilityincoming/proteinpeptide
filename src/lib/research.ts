@@ -248,14 +248,14 @@ const studies: Record<string, Claim[]> = {
       "The measured scores do not establish equivalence or describe long-term recurrence."),
   ],
   "cosyntropin": [
-    paper("clinical", 30485501, "Blum et al., Clin Endocrinol (Oxf)", "2019-01-09",
-      "In hospitalized patients with community-acquired pneumonia, the cortisol response to cosyntropin did not predict the effect of prednisone on time to clinical stability.",
-      "This secondary analysis assessed prediction of a treatment response. It did not evaluate diagnostic accuracy for adrenal insufficiency."),
+    checkedStudy(30485501, "Blum et al., Clin Endocrinol (Oxf)", "2019-01-09",
+      "In a secondary analysis of 635 patients hospitalized with community-acquired pneumonia, neither baseline cortisol nor the cortisol response to cosyntropin predicted the effect of prednisone on time to clinical stability.",
+      "The analysis assessed prediction of a treatment response. It did not evaluate diagnostic accuracy for adrenal insufficiency.", "2026-12-15"),
   ],
   "desmopressin": [
-    paper("clinical", 31397969, "Yamaguchi et al., Low Urin Tract Symptoms", "2019-08-09",
-      "In the Japanese phase 3 study of women with nocturia due to nocturnal polyuria, the change in nocturnal void count with desmopressin did not differ significantly from placebo (P = 0.0975).",
-      "The trial separately measured time to first awakening to void. A finding for one endpoint cannot be substituted for the other."),
+    checkedStudy(31397969, "Yamaguchi et al., Low Urin Tract Symptoms", "2019-08-09",
+      "In a 12-week Japanese phase 3 study of 190 women with nocturia due to nocturnal polyuria, the change in nocturnal void count with desmopressin did not differ significantly from placebo (P = 0.0975). Desmopressin significantly prolonged time to first awakening to void compared with placebo (P = 0.0257).",
+      "The primary endpoint was the change in nighttime void count. Time to first awakening was a separate endpoint.", "2026-12-15"),
   ],
   "teriparatide": [
     paper("clinical", 11346808, "Neer et al., N Engl J Med", "2001-05",

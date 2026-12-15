@@ -983,3 +983,11 @@ test("abaloparatide comparison distinguishes the PTHrP analog from mature PTH", 
   assert.match(analog.text, /parathyroid hormone-related peptide.*34 residues.*PTH1 receptor/);
   assert.match(hormone.text, /32–115.*84 residues/);
 });
+
+test("desmopressin comparison keeps nighttime void count separate from awakening time", () => {
+  const id = featuredPairs["cosyntropin-vs-desmopressin"].citations[1];
+  const trial = getCompound("desmopressin")!.claims.find(c => c.id === id)!;
+  assert.match(trial.text, /190 women.*void count.*did not differ significantly.*0\.0975/);
+  assert.match(trial.text, /significantly prolonged time to first awakening.*0\.0257/);
+  assert.match(trial.limitation ?? "", /primary endpoint was the change in nighttime void count/);
+});
