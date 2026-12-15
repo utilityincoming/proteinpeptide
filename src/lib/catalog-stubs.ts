@@ -1013,7 +1013,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   {
     slug: "pasireotide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Pasireotide",
     aliases: ["Signifor"],
     kind: "peptide",

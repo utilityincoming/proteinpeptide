@@ -6,6 +6,138 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "igf-1-vs-igfbp-1": {
+    edited: "2026-12-15",
+    question: "Which protein bound the other in the original cell study?",
+    answer: "Brinkman and colleagues proposed the name IBP-1 for the protein that bound IGF-I. IGF-I itself is the product of the IGF1 gene and has a mature chain of 70 residues.",
+    citations: ["igf1-uniprot", "pmid-2461294"],
+  },
+  "igf-1-vs-igfbp-3": {
+    edited: "2026-12-15",
+    question: "Does IGFBP-3 act only through IGF-1?",
+    answer: "IGFBP-3 regulates the availability of insulin-like growth factors, including IGF-1, a member of the insulin family. IGFBP-3 can also influence cell proliferation independently of these growth factors.",
+    citations: ["igf1-uniprot", "igfbp-3-uniprot"],
+  },
+  "igf-1-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "What did the researchers mean by growth in these studies?",
+    answer: "The recombinant IGF-I study tracked height in children with severe IGF-I deficiency due to growth hormone insensitivity. CLARINET tracked tumor progression or death in patients with advanced enteropancreatic neuroendocrine tumors. Lanreotide prolonged progression-free survival compared with placebo.",
+    citations: ["pmid-17192294", "pmid-25014687"],
+  },
+  "igf-1-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "Why would one treatment supply IGF-1 and another aim to lower it?",
+    answer: "Mecasermin has an indication for growth failure in children with severe primary IGF-1 deficiency. In acromegaly, the Sandostatin label describes lowering IGF-1 and growth hormone when specified prior treatments have failed or cannot be used.",
+    citations: ["igf1-mecasermin", "octreotide-acromegaly"],
+  },
+  "igf-1-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Was a normal IGF-1 level enough to meet the acromegaly trial’s main endpoint?",
+    answer: "No. At month 12, participants needed both normal IGF-1 and growth hormone below 2.5 μg/L. In the long-acting pasireotide group, 38.6% had normal IGF-1 and 31.3% met both criteria.",
+    citations: ["pmid-24423324", "pmid-24423324"],
+  },
+  "igf-1-des-vs-igfbp-1": {
+    edited: "2026-12-15",
+    question: "Do these studies show how tightly IGFBP-1 binds the DES variant?",
+    answer: "Sequencing showed that the variant isolated from bovine colostrum lacked the opening Gly-Pro-Glu sequence of IGF-I. The cell study identified a protein that bound IGF-I. Neither result gives a binding affinity for IGFBP-1 and the DES variant.",
+    citations: ["igf-1-des-identity", "pmid-2461294"],
+  },
+  "igf-1-des-vs-igfbp-3": {
+    edited: "2026-12-15",
+    question: "Does faster clearance of DES in rats isolate the role of IGFBP-3?",
+    answer: "Labeled des(1–3)IGF-I left rat plasma faster than labeled IGF-I or IGF-II. IGFBP-3 regulates IGF availability, but the clearance comparison alone cannot tell us how much IGFBP-3 contributed to that difference.",
+    citations: ["pmid-2005410", "igfbp-3-uniprot"],
+  },
+  "igf-1-des-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "What does the 1–3 in des(1–3)IGF-I count?",
+    answer: "It identifies the three missing residues at the start of IGF-I, Gly-Pro-Glu. The eight residues in the Somatuline Depot label describe the entire cyclic lanreotide peptide.",
+    citations: ["igf-1-des-identity", "lanreotide-somatuline-structure"],
+  },
+  "igf-1-des-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "Does the DES clearance study explain how octreotide affects IGF-1 in acromegaly?",
+    answer: "The DES experiment followed labeled peptides in rat plasma. The Sandostatin label identifies reducing growth hormone and IGF-1 as a goal in acromegaly after specified treatments fail or cannot be used. The rat experiment cannot establish that clinical effect.",
+    citations: ["pmid-2005410", "octreotide-acromegaly"],
+  },
+  "igf-1-des-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Did the pasireotide trial measure how quickly DES left the bloodstream?",
+    answer: "The acromegaly trial assessed whether IGF-1 was normal and growth hormone was below 2.5 μg/L at month 12. The clearance finding came from a rat experiment comparing labeled DES with IGF-I and IGF-II.",
+    citations: ["pmid-2005410", "pmid-24423324"],
+  },
+  "igf-1-lr3-vs-igfbp-1": {
+    edited: "2026-12-15",
+    question: "Which chain is longer in the structural records?",
+    answer: "The Long R3 IGF-I polymer in PDB entry 3LRI contains 83 residues. UniProt maps mature human IGFBP-1 to residues 26–259 of its precursor, a total of 234 residues.",
+    citations: ["igf-1-lr3-identity", "igfbp-1-uniprot"],
+  },
+  "igf-1-lr3-vs-igfbp-3": {
+    edited: "2026-12-15",
+    question: "Does the kidney weight finding establish that IGFBP-3 changed cell proliferation?",
+    answer: "Long R3 IGF-I increased kidney weight relative to body weight in guinea pigs. IGFBP-3 can affect cell proliferation independently of IGFs. Relative organ weight alone cannot identify which cells divided or whether IGFBP-3 played a role.",
+    citations: ["pmid-7561636", "igfbp-3-uniprot"],
+  },
+  "igf-1-lr3-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "Can the Long R3 organ weight data predict tumor progression in CLARINET?",
+    answer: "The guinea pig experiment measured kidney weight relative to body weight. CLARINET followed people with advanced enteropancreatic neuroendocrine tumors and found longer progression-free survival with lanreotide than with placebo. The animal measurement cannot predict that clinical outcome.",
+    citations: ["pmid-7561636", "pmid-25014687"],
+  },
+  "igf-1-lr3-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "What do the structural records say about rings and bridges?",
+    answer: "The Long R3 IGF-I structure in PDB entry 3LRI shows three disulfide bridges in chain A. Octreotide acetate is a cyclic peptide with eight residues that mimics the actions of somatostatin.",
+    citations: ["lr3-chain-a", "octreotide-identity"],
+  },
+  "igf-1-lr3-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Does the 3 in Long R3 refer to peptide length?",
+    answer: "It identifies position 3 in the aligned IGF-I domain. In PDB entry 3LRI, a 13-residue extension places that arginine at position 16 of the deposited chain. The six residues listed for pasireotide describe the whole cyclic peptide.",
+    citations: ["lr3-variant", "pasireotide-signifor-lar-structure"],
+  },
+  "igfbp-1-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "Did CLARINET’s primary result quantify cell migration?",
+    answer: "IGFBP-1 participates in cell migration. CLARINET measured how long patients with advanced enteropancreatic neuroendocrine tumors lived without progression. The trial’s hazard ratio of 0.47 compares the hazard of progression or death with lanreotide versus placebo.",
+    citations: ["igfbp-1-uniprot", "pmid-25014687"],
+  },
+  "igfbp-1-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "How does IGF access to receptors differ from the goal of octreotide treatment in acromegaly?",
+    answer: "IGFBP-1 regulates how much IGF-1 and IGF-2 reach their receptors. The Sandostatin label describes lowering growth hormone and IGF-1 levels in patients with acromegaly when specified prior treatments have failed or cannot be used.",
+    citations: ["igfbp-1-uniprot", "octreotide-acromegaly"],
+  },
+  "igfbp-1-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Was IGF-I binding the outcome that fell by about half in the pasireotide trial?",
+    answer: "The decline was in median urinary free cortisol by month two in both groups of a Cushing’s disease trial. The IGF-I binding observation came from the cell study that proposed the name IBP-1.",
+    citations: ["pmid-2461294", "pmid-22397653"],
+  },
+  "igfbp-3-vs-lanreotide": {
+    edited: "2026-12-15",
+    question: "Which record describes a signal sequence preceding a mature protein?",
+    answer: "Wood and colleagues used human plasma BP-53 to identify a predicted signal sequence followed by the mature IGF binding protein. The Somatuline Depot label describes lanreotide acetate itself as a cyclic analog containing eight residues.",
+    citations: ["pmid-2464130", "lanreotide-somatuline-structure"],
+  },
+  "igfbp-3-vs-octreotide": {
+    edited: "2026-12-15",
+    question: "Can PROMID’s tumor progression results establish a mechanism involving IGFBP-3?",
+    answer: "Median time to tumor progression in PROMID was 14.3 months with long-acting octreotide and 6 months with placebo. IGFBP-3 can influence cell proliferation independently of IGFs, but those progression times cannot establish whether it contributed to the trial result.",
+    citations: ["igfbp-3-uniprot", "pmid-19704057"],
+  },
+  "igfbp-3-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "Did the acromegaly trial count IGFBP-3 as a measure of biochemical control?",
+    answer: "The trial required normal IGF-1 and growth hormone below 2.5 μg/L at month 12. IGFBP-3 regulates IGF availability. Its concentration was outside the trial’s definition of biochemical control.",
+    citations: ["igfbp-3-uniprot", "pmid-24423324"],
+  },
+  "octreotide-vs-pasireotide": {
+    edited: "2026-12-15",
+    question: "How did biochemical control and high blood sugar compare in the acromegaly trial?",
+    answer: "At month 12, 31.3% of patients receiving long-acting pasireotide and 19.2% receiving long-acting octreotide met both hormone targets. Adverse events related to high blood sugar were also more common with pasireotide, affecting 57.3% versus 21.7% with octreotide.",
+    citations: ["pmid-24423324", "pmid-24423324"],
+  },
   "cjc-1295-vs-hgh": {
     edited: "2026-12-15",
     question: "What role did growth hormone play in each study?",

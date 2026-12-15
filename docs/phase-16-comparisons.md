@@ -258,3 +258,9 @@ Starting from merge 3c62cda, nineteen comparisons gained dedicated answers. All 
 Starting from merge 8a1ba30, fifteen comparisons gained dedicated answers. All 33 indexable pairs involving CJC-1295 or HGH now have dedicated answers. The audit counts 664 dedicated answers and 131 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct. Separate excerpts remain on 22 of 153 growth hormone family pages.
 
 The [CJC-1295 trials](https://pubmed.ncbi.nlm.nih.gov/16352683/#abstract) measured IGF-1 as a marker in healthy adults. The CJC-1295 and IGF-1 records share that citation. After a single exposure, mean plasma growth hormone remained elevated for at least six days and mean plasma IGF-1 for 9 to 11 days. The [growth hormone replacement study](https://pubmed.ncbi.nlm.nih.gov/15292323/#abstract) followed 24 adolescents with growth hormone deficiency.
+
+## Batch 33, December 15, 2026
+
+Starting from merge 01ae644, twenty-two comparisons gained dedicated answers. All 153 indexable growth hormone family pairs now have dedicated answers. The audit counts 686 dedicated answers and 109 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
+
+The [randomized acromegaly trial](https://pubmed.ncbi.nlm.nih.gov/24423324/#abstract) enrolled 358 patients. At month 12, 31.3% receiving long-acting pasireotide and 19.2% receiving long-acting octreotide met both hormone targets. Hyperglycemia-related adverse events occurred in 57.3% and 21.7%, respectively. The IGF-1 record shares the trial because normal IGF-1 was one of the two criteria for biochemical control.

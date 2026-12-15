@@ -123,7 +123,7 @@ const entries: CatalogEntry[] = [
     molecularClass: "growth_hormone_family",
     part: "prescribed_peptides",
     market: "approved",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-15",
     overview:
       "Octreotide acetate is a cyclic eight-residue somatostatin analog. The Sandostatin injection label covers acromegaly. PROMID studied long-acting octreotide in a different population with metastatic midgut tumors.",
     claims: [
