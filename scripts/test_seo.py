@@ -294,6 +294,9 @@ class ProductionSEO(unittest.TestCase):
 
     def test_trial_charts(self):
         for slug, trial, pmid, values in (
+            ("octreotide", "PROMID", "19704057", ["14.3 months", "6 months"]),
+            ("pasireotide", "Acromegaly trial", "24423324", ["31.3%", "19.2%"]),
+            ("filgrastim", "G-CSF trial", "1711156", ["40%", "77%"]),
             ("insulin-degludec", "DEVOTE", "28605603", ["8.5%", "9.3%"]),
             ("insulin-detemir", "52-week trial", "18204830", ["7.2%", "7.1%"]),
             ("insulin-glulisine", "GetGoal Duo-2", "27222510", ["7.2%", "7.2%", "7.0%"]),
@@ -310,8 +313,12 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", figure)
                 self.assertEqual(re.findall(r"<strong[^>]*>([^<]+)</strong>", figure), values)
 
-    def test_insulin_chart_context(self):
+    def test_trial_endpoints_and_group_order(self):
         for slug, endpoint, groups in (
+            ("octreotide", "Median time to tumor progression", ["Long-acting octreotide", "Placebo"]),
+            ("pasireotide", "normal IGF-1 and growth hormone below 2.5 μg/L",
+             ["Long-acting pasireotide", "Long-acting octreotide"]),
+            ("filgrastim", "at least one episode", ["Recombinant methionyl G-CSF", "Placebo"]),
             ("insulin-degludec", "Only the first event counted", ["Insulin degludec", "Insulin glargine U100"]),
             ("insulin-detemir", "Mean HbA1c at the end", ["Insulin detemir", "Insulin glargine"]),
             ("insulin-glulisine", "26 weeks after randomization",

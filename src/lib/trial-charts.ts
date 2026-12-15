@@ -4,14 +4,35 @@ export type TrialChart = {
   trial: string;
   title: string;
   caption: string;
-  unit: "%" | " pp";
+  unit: "%" | " pp" | " months";
   decimals: number;
   groups: readonly (readonly [string, number])[];
 };
 
-// Group estimates from each abstract's Results, in publication order.
+// Group estimates from each abstract's Results, with the comparator last.
 // Negative changes share a direction. Never mix directions on a magnitude axis.
 const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+  octreotide: {
+    claim: "pmid-19704057", pmid: "19704057", trial: "PROMID",
+    title: "Time to tumor progression",
+    caption: "Median time to tumor progression in the PROMID interim analysis.",
+    unit: " months", decimals: 1,
+    groups: [["Long-acting octreotide", 14.3], ["Placebo", 6]],
+  },
+  pasireotide: {
+    claim: "pmid-24423324", pmid: "24423324", trial: "Acromegaly trial",
+    title: "Biochemical control at 12 months",
+    caption: "Patients who met both criteria at month 12, with normal IGF-1 and growth hormone below 2.5 μg/L.",
+    unit: "%", decimals: 1,
+    groups: [["Long-acting pasireotide", 31.3], ["Long-acting octreotide", 19.2]],
+  },
+  filgrastim: {
+    claim: "pmid-1711156", pmid: "1711156", trial: "G-CSF trial",
+    title: "Fever with neutropenia",
+    caption: "Patients with at least one episode during chemotherapy for small-cell lung cancer.",
+    unit: "%", decimals: 0,
+    groups: [["Recombinant methionyl G-CSF", 40], ["Placebo", 77]],
+  },
   "insulin-degludec": {
     claim: "pmid-28605603", pmid: "28605603", trial: "DEVOTE",
     title: "Cardiovascular events in DEVOTE",

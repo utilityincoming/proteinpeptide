@@ -13,8 +13,8 @@ export function TrialChart({ chart, url }: { chart: Chart; url: string }) {
               <div className={index === chart.groups.length - 1 ? "h-full bg-muted" : "h-full bg-nitrogen"}
                 style={{ width: `${100 * Math.abs(value) / maximum}%` }} />
             </div>
-            <strong className="w-20 text-right tabular-nums">
-              {value.toFixed(chart.decimals).replace("-", "−") + chart.unit}
+            <strong className={`text-right tabular-nums ${chart.unit === " months" ? "w-24" : "w-20"}`}>
+              {value.toFixed(chart.unit === " months" && Number.isInteger(value) ? 0 : chart.decimals).replace("-", "−") + chart.unit}
             </strong>
           </div>
         </div>
