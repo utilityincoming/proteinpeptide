@@ -1,3 +1,4 @@
+import { contentDates } from "@/lib/content-dates";
 import { GuideLinks } from "@/components/GuideLinks";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -35,6 +36,10 @@ export default async function ClassPage(props: Props) {
         url,
         name: h.meta.label,
         description: h.overview,
+        inLanguage: "en",
+        dateModified: contentDates[classPath(h.meta.id)],
+        publisher: { "@id": absoluteUrl("/#organization") },
+        isPartOf: { "@id": absoluteUrl("/classes") },
         breadcrumb: { "@id": url + "#breadcrumb" },
         hasPart: rows
           .filter((r) => r.verified)

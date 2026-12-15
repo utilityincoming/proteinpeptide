@@ -1,14 +1,13 @@
 import { pageMetadata } from "@/lib/site";
 import { GuideLinks } from "@/components/GuideLinks";
-import type { Metadata } from "next";
 import Link from "next/link";
-import { EditorialFaq } from "@/components/EditorialFaq";
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { PeptideBackbone } from "@/components/HomeFigures";
 import { InsulinFigure } from "@/components/InsulinFigure";
 import { ResidueComparison } from "@/components/ProteinPeptideGuide";
 import { MonographLink } from "@/components/MonographLink";
 
-export const metadata: Metadata = pageMetadata(
+export const metadata = pageMetadata(
   "Protein and peptide basics",
   "Amino acids, peptide bonds, chain direction, folding, and chemical modifications illustrated with insulin and oxytocin.",
   "/basics",
@@ -56,7 +55,7 @@ const concepts = [
 
 export default function BasicsPage() {
   return <article className="mx-auto w-full max-w-3xl px-5 py-10 sm:px-8 sm:py-14">
-    <EditorialFaq path="/basics" entries={concepts} />
+    <EditorialJsonLd metadata={metadata} type="FAQPage" entries={concepts} />
     <h1 className="font-serif text-4xl leading-tight text-ink sm:text-5xl">Protein and peptide basics</h1>
     {concepts.map(({ question, answer, figure, detail }) => (
       <section key={question} id={question === "What is a disulfide bridge?" ? "disulfide-bridge" : undefined} className="mt-8 scroll-mt-28 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">

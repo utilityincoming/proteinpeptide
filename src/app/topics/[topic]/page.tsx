@@ -1,3 +1,4 @@
+import { contentDates } from "@/lib/content-dates";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PairSummary } from "@/components/FeaturedComparisons";
@@ -30,7 +31,11 @@ export default async function TopicPage(props: Props) {
     "@graph": [
       {
         "@type": "CollectionPage", "@id": url, url,
-        name: guide.title, description: guide.description,
+        name: guide.title, description: guide.searchDescription ?? guide.description,
+        inLanguage: "en",
+        dateModified: contentDates[guide.path],
+        publisher: { "@id": absoluteUrl("/#organization") },
+        isPartOf: { "@id": absoluteUrl("/#website") },
         breadcrumb: { "@id": url + "#breadcrumb" },
         citation: guide.sources?.map(source => source.href),
         hasPart: guide.comparisons.map(({ key }) => ({ "@id": absoluteUrl("/compare/" + key) })),

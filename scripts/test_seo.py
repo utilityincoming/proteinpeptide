@@ -37,7 +37,8 @@ class Page(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == "script" and self.json_text is not None:
-            self.graph.extend(json.loads("".join(self.json_text)).get("@graph", []))
+            data = json.loads("".join(self.json_text))
+            self.graph.extend(data.get("@graph", [data]))
             self.json_text = None
 
 
@@ -282,6 +283,28 @@ class ProductionSEO(unittest.TestCase):
             for source in sources:
                 self.assertIn('href="/compounds/' + source + '"', row)
 
+    def test_editorial_graphs(self):
+        for path in ("/", "/classes", "/glossary", "/method", "/trust", "/basics", "/story"):
+            with self.subTest(path=path):
+                page = Page(path)
+                node, = [n for n in page.graph if n.get("@id") == ORIGIN + path]
+                if path in ("/basics", "/story"):
+                    self.assertEqual(node["@type"], "FAQPage")
+                    self.assertTrue(node["mainEntity"])
+                    for question in node["mainEntity"]:
+                        self.assertEqual(question["@type"], "Question")
+                        self.assertTrue(question["name"].strip())
+                        self.assertEqual(question["acceptedAnswer"]["@type"], "Answer")
+                        self.assertTrue(question["acceptedAnswer"]["text"].strip())
+                elif path in ("/method", "/trust"):
+                    self.assertEqual(node["@type"], "WebPage")
+                else:
+                    self.assertEqual(node["@type"], "CollectionPage")
+                if path == "/classes":
+                    links = {ORIGIN + a["href"] for tag, a in page.tags
+                             if tag == "a" and a.get("href", "").startswith("/classes/")}
+                    self.assertCountEqual([part["@id"] for part in node["hasPart"]], links)
+
     def test_sitemap_metadata(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             entries = ElementTree.parse(response).getroot()
@@ -305,6 +328,26 @@ class ProductionSEO(unittest.TestCase):
                 canonical = [a["href"] for tag, a in page.tags
                              if tag == "link" and a.get("rel") == "canonical"]
                 self.assertEqual(canonical, [ORIGIN if path == "/" else url])
+                node, = [n for n in page.graph if n.get("@id") == url]
+                self.assertEqual(node["url"], url)
+                self.assertEqual(node["description"], meta["description"])
+                self.assertEqual(node["dateModified"], entry.findtext("{*}lastmod"))
+                self.assertEqual(node["publisher"]["@id"], ORIGIN + "/#organization")
+                self.assertEqual(node["inLanguage"], "en")
+                if path != "/":
+                    crumbs, = [n for n in page.graph if n["@type"] == "BreadcrumbList"]
+                    self.assertEqual(node["breadcrumb"]["@id"], crumbs["@id"])
+                    trail = crumbs["itemListElement"]
+                    self.assertGreaterEqual(len(trail), 2)
+                    self.assertEqual(trail[-1]["item"], url)
+                    for position, step in enumerate(trail, 1):
+                        self.assertEqual(step["position"], position)
+                        self.assertTrue(step["name"].strip())
+                        link = urlsplit(step["item"])
+                        self.assertEqual(link.scheme + "://" + link.netloc, ORIGIN)
+                        destinations.add((path, link.path))
+                        if link.fragment:
+                            fragments.add((path, link.path, unquote(link.fragment)))
                 directives = page.robots_headers + [
                     a.get("content", "") for tag, a in page.tags
                     if tag == "meta" and a.get("name", "").lower() in ("robots", "googlebot")

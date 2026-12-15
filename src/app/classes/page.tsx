@@ -1,3 +1,4 @@
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
 import { classPath, hubs } from "@/lib/class-hubs";
@@ -10,6 +11,7 @@ export const metadata = pageMetadata(
 export default function Classes() {
   return (
     <article className="mx-auto max-w-4xl px-5 py-12">
+      <EditorialJsonLd metadata={metadata} type="CollectionPage" parts={hubs.map(h => classPath(h.meta.id))} />
       <h1 className="font-serif text-4xl">Molecular classes</h1>
       <ul className="mt-6">
         {hubs.map(({ meta, compounds }) => (
