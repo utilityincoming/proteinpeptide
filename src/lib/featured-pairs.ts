@@ -6,6 +6,114 @@ export const featuredPairs: Record<string, {
   answer: string;
   citations: [string, string];
 }> = {
+  "afamelanotide-vs-melanotan-ii": {
+    edited: "2026-12-15",
+    question: "Does increased pigmentation show that someone can spend more time in sunlight without pain?",
+    answer: "The afamelanotide trials measured pain-free time in sunlight in people with erythropoietic protoporphyria and found longer times than with placebo. The Melanotan II pilot detected increased pigmentation in two of three volunteers. Skin reflectance alone cannot establish pain relief.",
+    citations: ["pmid-26132941", "pmid-8637402"],
+  },
+  "bpc-157-vs-semax": {
+    edited: "2026-12-15",
+    question: "What changed in the two rat studies?",
+    answer: "Researchers observed more movement of cultured fibroblasts from rat Achilles tendon after BPC-157 exposure. The Semax study found higher levels of brain-derived neurotrophic factor in the rat hippocampus. Neither observation measures recovery from an injury in people.",
+    citations: ["pmid-21030672", "pmid-16996037"],
+  },
+  "bpc-157-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "Why do the knee pain reports and sepsis trial support different conclusions?",
+    answer: "Eleven of twelve people who received BPC-157 alone reported less knee pain in a telephone follow-up. The survey lacked a placebo group. The TESTS trial compared thymosin alpha-1 with placebo in adults with sepsis and detected no survival benefit at 28 days.",
+    citations: ["pmid-34324435", "pmid-39814420"],
+  },
+  "ghk-cu-vs-semax": {
+    edited: "2026-12-15",
+    question: "Does Semax contain the GHK sequence?",
+    answer: "GHK-Cu contains copper bound to the tripeptide glycine–histidine–lysine. Semax contains histidine at position three and glycine at position six, but its seven-residue sequence contains no lysine.",
+    citations: ["ghk-cu-identity", "semax-pubchem"],
+  },
+  "ghk-cu-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "Which cell study measured collagen and which measured an immune checkpoint protein?",
+    answer: "GHK-Cu stimulated collagen synthesis in cultured fibroblasts. In a separate experiment, thymosin alpha-1 reduced expression of the immune checkpoint protein PD-L1, particularly in plasmacytoid dendritic cells. The experiments give no direct comparison of wound healing.",
+    citations: ["pmid-3169264", "pmid-38149577"],
+  },
+  "humanin-vs-tb-500": {
+    edited: "2026-12-15",
+    question: "How does the peptide identified in the TB-500 sample differ from Humanin?",
+    answer: "Mass spectrometry identified a seven-residue fragment of thymosin β4 in the tested TB-500 formulation. It begins with acetylated leucine. The researchers who named Humanin described a 24-residue peptide beginning with methionine.",
+    citations: ["humanin-sequence", "pmid-22962027"],
+  },
+  "humanin-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "What does survival mean in the Humanin experiment and the TESTS trial?",
+    answer: "Humanin expression protected cultured neuronal cells against cell death induced by amyloid beta. TESTS measured mortality in adults with sepsis. At 28 days, mortality was 23.4% with thymosin alpha-1 and 24.1% with placebo. The trial detected no survival benefit.",
+    citations: ["pmid-11371646", "pmid-39814420"],
+  },
+  "ll-37-vs-semax": {
+    edited: "2026-12-15",
+    question: "Did both studies use placebo to assess a clinical benefit?",
+    answer: "The LL-37 trial assessed venous leg ulcer healing and found no significant difference from placebo across the full trial population. The Semax study included a placebo group, but its MRI scans measured brain connectivity in healthy participants. That comparison cannot establish symptom relief.",
+    citations: ["pmid-34687253", "pmid-32342318"],
+  },
+  "ll-37-vs-shlp2": {
+    edited: "2026-12-15",
+    question: "What kind of cell change did each experiment track?",
+    answer: "Antibodies against LL-37 inhibited formation of new surface epithelium in a human skin culture model. In a separate cell culture experiment, SHLP2 enhanced the differentiation of cells that develop into fat cells. The SHLP2 finding leaves skin repair untested.",
+    citations: ["pmid-12603850", "pmid-27070352"],
+  },
+  "melanotan-ii-vs-setmelanotide": {
+    edited: "2026-12-15",
+    question: "Did the Melanotan II pilot use the same weight-loss endpoint as the setmelanotide trials?",
+    answer: "The pilot assessed pigmentation by skin reflectance in three volunteers. The setmelanotide trials tracked weight in people with specific genetic forms of obesity. At about one year, eight participants in the POMC trial and five in the LEPR trial had lost at least 10% of baseline weight.",
+    citations: ["pmid-8637402", "pmid-33137293"],
+  },
+  "mots-c-vs-semax": {
+    edited: "2026-12-15",
+    question: "What did researchers measure after exercise and during resting-state MRI?",
+    answer: "Naturally produced MOTS-c increased in skeletal muscle and circulation after exercise. The MRI study compared connectivity between the right amygdala and right temporal cortex across Semax, Selank and placebo conditions. The scans cannot tell us whether muscle MOTS-c changed.",
+    citations: ["pmid-33473109", "pmid-32342318"],
+  },
+  "mots-c-vs-tb-500": {
+    edited: "2026-12-15",
+    question: "Does the fragment identified in the TB-500 formulation come from MOTS-c?",
+    answer: "The researchers traced Ac-LKKTETQ to residues 17–23 of human thymosin β4. The MOTS-c sequence listed in PubChem ends at residue 16, so those positions fall outside its chain.",
+    citations: ["mots-c-pubchem", "pmid-22962027"],
+  },
+  "mots-c-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "Which study tested a metabolic outcome and which tracked mortality?",
+    answer: "Researchers reported that MOTS-c prevented insulin resistance in mice fed a high-fat diet. The TESTS trial followed adults with sepsis and found no significant difference in 28-day mortality between thymosin alpha-1 and placebo. The mouse finding cannot predict survival in sepsis.",
+    citations: ["pmid-25738459", "pmid-39814420"],
+  },
+  "semax-vs-shlp2": {
+    edited: "2026-12-15",
+    question: "Did the SHLP2 experiment measure the brain protein studied with Semax?",
+    answer: "The Semax study measured an increase in brain-derived neurotrophic factor in the rat hippocampus. The SHLP2 experiment examined differentiation of cultured fat cell precursors. That result gives no measure of brain-derived neurotrophic factor in the hippocampus.",
+    citations: ["pmid-16996037", "pmid-27070352"],
+  },
+  "semax-vs-tb-500": {
+    edited: "2026-12-15",
+    question: "How can two seven-residue peptides have different identities?",
+    answer: "Semax begins with methionine and ends with proline. The TB-500 sample contained Ac-LKKTETQ, a thymosin β4 fragment beginning with acetylated leucine and ending with glutamine. The sequences differ at all seven positions.",
+    citations: ["semax-pubchem", "pmid-22962027"],
+  },
+  "semax-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "Who participated in the brain imaging study and the sepsis trial?",
+    answer: "The Semax imaging study enrolled 52 healthy participants and examined resting brain connectivity. The TESTS analysis included 1,089 adults with sepsis and compared 28-day mortality with thymosin alpha-1 and placebo. A connectivity difference in healthy volunteers cannot predict that clinical outcome.",
+    citations: ["pmid-32342318", "pmid-39814420"],
+  },
+  "shlp2-vs-tb-500": {
+    edited: "2026-12-15",
+    question: "Which molecule showed activity in the fibroblast wound assay?",
+    answer: "Only the TB-500 metabolite Ac-LKKTE showed significant activity relative to the control in that assay. The SHLP2 study examined differentiation of cultured fat cell precursors. Neither experiment establishes wound healing in patients.",
+    citations: ["pmid-27070352", "pmid-38382158"],
+  },
+  "shlp2-vs-thymosin-alpha-1": {
+    edited: "2026-12-15",
+    question: "What did the investigators measure in plasma and in dendritic cells?",
+    answer: "In ten men, plasma SHLP2 showed no acute rise after exercise like the one observed for Humanin. The thymosin alpha-1 study measured expression of PD-L1 in dendritic cells. A plasma peptide concentration cannot establish how much PD-L1 those cells express.",
+    citations: ["pmid-32271093", "pmid-38149577"],
+  },
   "bpc-157-vs-dsip": {
     edited: "2026-12-15",
     question: "How did researchers collect evidence about knee pain and sleep?",

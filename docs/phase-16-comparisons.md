@@ -2,16 +2,16 @@
 
 Run `npm run --silent audit:comparisons` to produce a JSON inventory from the indexable pairs. The baseline is merge 2a291af. The audit counts exact matches in the evidence prose, excluding headings, claim labels, links, tables and standard disclaimers. A block contains either the dedicated answer or the ordered source excerpts and any accompanying identity details.
 
-| Measure | Before | After |
-| --- | ---: | ---: |
-| Indexable pairs | 797 | 797 |
-| Distinct search descriptions | 797 | 797 |
-| Dedicated answers | 74 | 84 |
-| Distinct evidence blocks | 750 | 797 |
-| Pages where every evidence paragraph occurs elsewhere | 718 | 708 |
-| Metabolic pairs with separate excerpts | 258 | 248 |
+| Measure | Baseline | Batch 1 | Batch 39 |
+| --- | ---: | ---: | ---: |
+| Indexable pairs | 797 | 797 | 797 |
+| Distinct search descriptions | 797 | 797 | 797 |
+| Dedicated answers | 74 | 84 | 797 |
+| Distinct evidence blocks | 750 | 797 | 797 |
+| Pages where every evidence paragraph occurs elsewhere | 718 | 708 | 0 |
+| Metabolic pairs with separate excerpts | 258 | 248 | 0 |
 
-## What changed
+## Batch 1 changes
 
 Two insulin pump records shared one crossover study. Two basal insulin records shared DEVOTE. Ganirelix and cetrorelix shared an ovarian stimulation trial. The shared results belong on both records. The comparison pages that use these excerpts now link to a separate identity claim for each of the six compounds. This adds context to 101 pages without changing the clinical findings.
 
@@ -19,7 +19,7 @@ Ten metabolic comparisons now address a question about the specific pair. Five c
 
 ## How to use the inventory
 
-The allParagraphsReused list flags candidates for editorial review. A unique combination can still repeat familiar material. Conversely, reusing a precise trial finding can be appropriate. Check for a question the two sources can jointly answer before adding prose. The largest remaining groups with separate excerpts are metabolic (248), growth hormone family (141) and endocrine (100).
+The allParagraphsReused list flags candidates for editorial review. A unique combination can still repeat familiar material. Conversely, reusing a precise trial finding can be appropriate. Check for a question the two sources can jointly answer before adding prose. After Batch 1, the largest groups with separate excerpts were metabolic (248), growth hormone family (141) and endocrine (100).
 
 The audit measures text reuse and says nothing about Google's chosen canonical or indexing status. Before removing a page from the sitemap, inspect the URL in Search Console and examine its queries alongside those of the nearest comparison. This pass leaves all routes, canonicals and indexing directives intact.
 
@@ -296,3 +296,11 @@ Section 12.1 of the Parsabiv, Linzess, Trulance and Gattex labels supports the r
 Starting from merge 981483f, seventeen comparisons gained dedicated answers. All 21 indexable pairs involving DSIP or Selank now have dedicated answers. The audit counts 779 dedicated answers and 16 pages with entirely reused evidence paragraphs. All 797 descriptions and evidence blocks remain distinct.
 
 The [1987 DSIP study](https://pubmed.ncbi.nlm.nih.gov/3622582/#abstract) reported improved nighttime sleep in 14 participants. The [1992 study](https://pubmed.ncbi.nlm.nih.gov/1299794/#abstract) found weak effects on recorded sleep in 16 participants and no change in subjective sleep quality. The [Selank anxiety study](https://pubmed.ncbi.nlm.nih.gov/18454096/#abstract) used medazepam as an active comparator. The [MRI study](https://pubmed.ncbi.nlm.nih.gov/32342318/#abstract) measured connectivity in healthy volunteers.
+
+## Batch 39, December 15, 2026
+
+Starting from merge ef99b6f, eighteen comparisons gained dedicated answers. Sixteen had entirely reused paragraphs. The other two paired Melanotan II with afamelanotide and setmelanotide. Their excerpts were distinct, so the reuse list alone missed them.
+
+All 797 indexable pairs now have dedicated answers, distinct search descriptions and distinct evidence blocks. The comparison tests check each indexable pair for a question, a unique answer, a unique description and citations to both records. The audit measures editorial coverage. Search Console is needed to assess indexing.
+
+The [Melanotan II pilot](https://pubmed.ncbi.nlm.nih.gov/8637402/#abstract) measured pigmentation in three volunteers. The [afamelanotide trials](https://pubmed.ncbi.nlm.nih.gov/26132941/#abstract) measured pain-free time in sunlight. The [setmelanotide trials](https://pubmed.ncbi.nlm.nih.gov/33137293/#abstract) measured weight change in specific genetic forms of obesity.
