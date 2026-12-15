@@ -1071,3 +1071,33 @@ test("only unambiguous exact names lead to a shared compound record", async () =
   const duplicate = { name: "Other", aliases: ["Wegovy"], href: "/compounds/other", label: "Monograph", terms: "" };
   assert.equal(paletteResults([...entries, duplicate], "Ozempic vs Wegovy", false).shared, undefined);
 });
+
+test("homepage search opens exact destinations but keeps broad queries available to browse", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  for (const query of ["approved", "growth", "human", "unknownquery"]) {
+    assert.equal(paletteResults(entries, query, false).destination, undefined, query);
+  }
+  for (const [query, href] of [
+    ["Insulin", "/compounds/insulin"],
+    ["wegovy", "/compounds/semaglutide"],
+    ["Ozempic vs Wegovy", "/compounds/semaglutide"],
+    ["Mounjaro vs Wegovy", "/compare/semaglutide-vs-tirzepatide"],
+    ["Metabolic", "/classes/metabolic"],
+  ]) {
+    assert.equal(paletteResults(entries, query, false).destination?.href, href, query);
+  }
+});
+
+test("homepage category counts include matches beyond the suggestion limit", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const all = paletteResults(entries, "insulin", false);
+  assert.equal(all.categories.reduce((sum, category) => sum + category.count, 0), all.total);
+  const options = { filter: "Comparisons", limit: 24 };
+  const comparisons = paletteResults(entries, "insulin", false, options);
+  assert.equal(comparisons.total, all.categories.find(c => c.title === "Comparisons")?.count);
+  assert.deepEqual(comparisons.categories, all.categories);
+  assert.equal(comparisons.groups.length, 1);
+  assert.equal(comparisons.groups[0].items.length, 24);
+  assert.ok(comparisons.groups[0].items.every(item => item.href.startsWith("/compare/")));
+  assert.equal(comparisons.destination, undefined);
+});

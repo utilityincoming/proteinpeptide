@@ -49,7 +49,7 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
   // Keep exact destinations first and surface guides before long lists of pair matches.
   function rank(entry: JumpEntry) {
     const name = normalize(entry.name);
-    if (name === normalized) return 0;
+    if (name === normalized || entry.aliases?.some(alias => normalize(alias) === normalized)) return 0;
     if (entry.href.startsWith("/compare/")) {
       const score = pairRanks.get(entry);
       if (score !== undefined) return score;
@@ -78,7 +78,8 @@ function sharedCompound(entries: JumpEntry[], sides: string[]) {
   if (left.length === 1 && right.length === 1 && left[0] === right[0]) return left[0];
 }
 
-export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: boolean) {
+export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: boolean,
+  { filter = "", limit = 8 } = {}) {
   const normalized = normalize(query);
   const sides = normalized.split(comparisonSeparator);
   const shared = guidesOnly ? undefined : sharedCompound(entries, sides);
@@ -90,10 +91,16 @@ export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: 
     buckets.get(title)!.push(entry);
   }
 
+  const categories = Array.from(buckets, ([title, items]) => ({ title, count: items.length }));
+  const filtered = buckets.get(filter) ?? results;
+  const exact = filtered.filter(entry => normalize(entry.name) === normalized ||
+    entry.aliases?.some(alias => normalize(alias) === normalized));
+  const destination = filtered.length === 1 ? filtered[0] : exact.length === 1 ? exact[0] : undefined;
+
   // Reserve a row per matching category before filling the remaining slots by rank.
-  const selected = new Set(normalized ? [...buckets.values()].map(items => items[0]) : []);
-  for (const entry of results) {
-    if (!guidesOnly && selected.size >= 8) break;
+  const selected = new Set(normalized && !filter ? [...buckets.values()].map(items => items[0]) : []);
+  for (const entry of filtered) {
+    if (!guidesOnly && selected.size >= limit) break;
     selected.add(entry);
   }
   const groups = Array.from(buckets, ([title, items]) => ({
@@ -104,5 +111,5 @@ export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: 
         sides.some(side => normalize(alias).includes(side))),
     })),
   })).filter(group => group.items.length);
-  return { groups, shared, total: results.length };
+  return { groups, shared, total: filtered.length, categories, destination };
 }

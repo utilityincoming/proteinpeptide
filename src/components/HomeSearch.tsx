@@ -12,13 +12,19 @@ export function HomeSearch() {
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(-1);
+  const [filter, setFilter] = useState("");
+  const [limit, setLimit] = useState(8);
   const { entries, error, retry } = useQuickJump(open);
-  const { groups, shared } = paletteResults(entries ?? [], query, false);
+  const { groups, shared, categories, destination, total } = paletteResults(
+    query.trim() ? entries ?? [] : [], query, false, { filter, limit },
+  );
   const items = groups.flatMap(group => group.items);
   const expanded = open && !!query.trim();
 
   function update(value: string) {
     setQuery(value);
+    setFilter("");
+    setLimit(8);
     setActive(-1);
     setOpen(true);
   }
@@ -38,10 +44,13 @@ export function HomeSearch() {
             if (!query.trim() || error) return;
             event.preventDefault();
             setOpen(true);
-            const target = items[Math.max(0, active)];
+            const target = active >= 0 ? items[active] : destination;
             if (target) {
               close();
               router.push(target.href);
+            } else {
+              input.current?.focus();
+              setLimit(Math.max(limit, 16));
             }
           }}
           className="flex items-center gap-2 rounded-xl border border-nitrogen/35 bg-paper-raised p-1.5 pl-3 shadow-sm focus-within:ring-2 focus-within:ring-nitrogen sm:gap-3 sm:pl-4">
@@ -72,13 +81,42 @@ export function HomeSearch() {
         </form>
         {expanded && (
           <div className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-rule bg-paper-raised p-2 shadow-lg"
-            onMouseDown={event => event.preventDefault()}>
+            onMouseDown={event => {
+              if (event.target instanceof Element && !event.target.closest("select")) event.preventDefault();
+            }}>
+            {categories.length > 1 && (
+              <select aria-label="Filter suggestions by type" value={filter}
+                className="mb-1 min-h-11 w-full rounded-lg border border-rule bg-paper px-2 text-base text-ink"
+                onChange={event => {
+                  setFilter(event.target.value);
+                  setActive(-1);
+                  setLimit(8);
+                  input.current?.focus();
+                }}>
+                <option value="">All result types</option>
+                {categories.map(({ title, count }) => (
+                  <option key={title} value={title}>{title} ({count})</option>
+                ))}
+              </select>
+            )}
             <p role="status" className="px-2 py-1 text-sm text-muted">
               {error ? "Search unavailable." : !entries ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
-                : !items.length ? "No matches. Try a compound or brand name." : `${items.length} suggestion${items.length === 1 ? "" : "s"}`}
+                : !items.length ? "No matches. Try a compound or brand name." : items.length < total
+                  ? `Showing ${items.length} of ${total} results`
+                  : `${total} result${total === 1 ? "" : "s"}`}
             </p>
             {error && <button type="button" className="min-h-11 px-2 text-nitrogen underline" onClick={retry}>Retry</button>}
-            <SearchOptions key={query} prefix="home" groups={groups} active={active} onChoose={close} />
+            <SearchOptions key={JSON.stringify([query, filter])} prefix="home" groups={groups} active={active} onChoose={close} />
+            {items.length < total && (
+              <button type="button" className="min-h-11 w-full text-sm font-semibold text-nitrogen hover:underline"
+                onClick={() => {
+                  setLimit(limit + 16);
+                  setActive(-1);
+                  input.current?.focus({ preventScroll: true });
+                }}>
+                Show more results
+              </button>
+            )}
           </div>
         )}
       </div>
