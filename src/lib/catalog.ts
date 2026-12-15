@@ -212,7 +212,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "semaglutide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Semaglutide",
     aliases: ["Ozempic", "Wegovy"],
     kind: "peptide",

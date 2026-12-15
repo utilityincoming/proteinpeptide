@@ -66,7 +66,7 @@ const surpass3 = checkedStudy(34370970, "Ludvik et al., Lancet, SURPASS-3", "202
 
 const surpass6 = checkedStudy(37786396, "Rosenstock et al., JAMA, SURPASS-6", "2023-11-01",
   "In SURPASS-6, adults with type 2 diabetes added tirzepatide or insulin lispro to insulin glargine. At 52 weeks, estimated mean HbA1c fell by 2.1 percentage points across the pooled tirzepatide groups and 1.1 points with lispro.",
-  "The pooled estimate combines the tirzepatide groups. Both groups received basal insulin.");
+  "The pooled estimate combines the tirzepatide groups. Both groups received basal insulin.", "2026-12-15");
 
 const devote = paper("clinical", 28605603, "Marso et al., NEJM, DEVOTE", "2017-06-12",
   "In DEVOTE, a first major cardiovascular event occurred in 8.5% of participants assigned to insulin degludec and 9.3% assigned to insulin glargine (hazard ratio 0.91, 95% CI 0.78–1.06).",
@@ -105,7 +105,7 @@ const mazdutideDiabetesTrial = checkedStudy(37943529, "Zhang et al., Diabetes Ca
 
 const survodutideDiabetesTrial = checkedStudy(38095657, "Blüher et al., Diabetologia", "2023-12-14",
   "A phase 2 trial randomized 413 adults with type 2 diabetes taking metformin. At week 16, adjusted mean HbA1c declines ranged from 0.91 to 1.71 percentage points across six survodutide groups. The semaglutide group averaged a 1.47 point decline.",
-  "The semaglutide arm was open-label. Similar group means alone cannot establish equivalence.");
+  "The semaglutide arm was open-label. Similar group means alone cannot establish equivalence.", "2026-12-15");
 
 const award4 = checkedStudy(26009229, "Blonde et al., The Lancet, AWARD-4", "2015-05",
   "AWARD-4 randomized 884 people with type 2 diabetes. At week 26, adjusted mean HbA1c fell by 1.64 and 1.59 percentage points in the two dulaglutide groups and by 1.41 points with insulin glargine.",
@@ -416,9 +416,9 @@ const studies: Record<string, Claim[]> = {
       "The 28-residue thymosin alpha-1 chain has an acetyl group on its N-terminal serine."),
     paper("preclinical", 38149577, "Espinar-Buitrago et al., International Immunopharmacology", "2023-10-31",
       "In a dendritic cell experiment, thymosin alpha-1 reduced expression of the immune checkpoint protein PD-L1, particularly in plasmacytoid dendritic cells."),
-    paper("clinical", 39814420, "Wu et al., BMJ, TESTS", "2025-01-15",
-      "In the TESTS phase 3 sepsis trial, 28-day mortality was 23.4% with thymosin alpha-1 and 24.1% with placebo among 1,089 adults in the analysis (hazard ratio 0.99, 95% CI 0.77–1.27).",
-      "The trial did not detect a survival benefit. Changes in immune markers in isolated cells cannot predict survival in sepsis."),
+    checkedStudy(39814420, "Wu et al., BMJ, TESTS", "2025-01-15",
+      "In the TESTS phase 3 sepsis trial, 28-day mortality was 23.4% with thymosin alpha-1 and 24.1% with placebo among 1,089 adults in the analysis.",
+      "The trial did not detect a survival benefit. Changes in immune markers in isolated cells cannot predict survival in sepsis.", "2026-12-15"),
     paper("clinical", 23327199, "Wu et al., Critical Care, ETASS", "2013-01-17",
       "In the earlier ETASS sepsis trial, 28-day mortality was 26.0% with thymosin alpha-1 and 35.0% in the control group (relative risk 0.74, 95% CI 0.54–1.02).",
       "The confidence interval for the relative risk includes 1. The numerical difference alone cannot establish a survival benefit."),
@@ -713,7 +713,7 @@ export const additions: CatalogEntry[] = [
     ],
   },
   {
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     slug: "survodutide", name: "Survodutide", aliases: ["BI 456906", "BI456906"],
     kind: "peptide", molecularClass: "metabolic", part: "research_peptides", market: "research_use_only",
     overview: "Survodutide · Modified peptide structure, mouse studies and phase 2 trials of weight and glucose control.",

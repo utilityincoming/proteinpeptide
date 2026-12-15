@@ -727,7 +727,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "proteins",
     market: "approved",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     overview:
       "Insulin lispro is a rapid-acting human insulin analog with residues B28 and B29 reversed. A crossover trial compared hypoglycemia rates with regular human insulin.",
     claims: [
@@ -1194,7 +1194,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   {
     slug: "tirzepatide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Tirzepatide",
     aliases: ["Mounjaro", "Zepbound"],
     kind: "peptide",
@@ -1607,7 +1607,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "thymosin-alpha-1",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-15",
     name: "Thymosin alpha-1",
     aliases: ["thymalfasin"],
     kind: "peptide",
