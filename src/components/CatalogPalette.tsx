@@ -90,6 +90,7 @@ export function CatalogPalette() {
         <label htmlFor="palette-search" className="sr-only">Search compounds, classes, comparisons, and guides</label>
         <input
           id="palette-search"
+          aria-describedby={guidesOnly ? undefined : "comparison-hint"}
           ref={search}
           type="search"
           value={query}
@@ -118,6 +119,11 @@ export function CatalogPalette() {
           placeholder={guidesOnly ? "Guide title, question, or compound" : "Compound, class, comparison, or guide"}
           className="min-h-12 w-full rounded-md border border-muted bg-paper px-3 font-sans"
         />
+        {!guidesOnly && (
+          <p id="comparison-hint" className="mt-2 text-sm text-muted">
+            Use “vs” between names or brands. Results compare compounds.
+          </p>
+        )}
         <label className="flex min-h-11 items-center gap-2 font-sans text-sm">
           <input type="checkbox" checked={guidesOnly} onChange={event => {
             setGuidesOnly(event.target.checked);

@@ -1028,3 +1028,18 @@ test("correction notices distinguish unresolved papers from reviewed studies", (
     assert.equal(correctionNotice(id), undefined);
   }
 });
+
+test("comparison search resolves brand names on distinct sides of an existing pair", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const pair = "/compare/semaglutide-vs-tirzepatide";
+  for (const query of ["Wegovy vs Zepbound", "Mounjaro vs. Ozempic", "tirzepatide versus Wegovy", "  OZEMPIC  VS  tirzepatide "]) {
+    const results = jumpResults(entries, query, false);
+    assert.equal(results[0]?.href, pair, query);
+    assert.equal(results[0].name, "Semaglutide vs Tirzepatide");
+    assert.equal(results.filter(entry => entry.href === pair).length, 1);
+    assert.ok(!jumpResults(entries, query, true).some(entry => entry.href === pair));
+  }
+  for (const query of ["Ozempic vs Wegovy", "Wegovy vs approved", "metabolic vs tirzepatide", "Wegovy vs unknown"]) {
+    assert.ok(!jumpResults(entries, query, false).some(entry => entry.href.startsWith("/compare/")), query);
+  }
+});

@@ -11,12 +11,14 @@ export type JumpEntry = {
   label: string;
   terms: string;
   question?: string;
+  aliases?: string[];
 };
 export function GET() {
   const entries: JumpEntry[] = compounds.map((c) => {
     const r = classRow(c);
     return {
       name: c.name,
+      aliases: c.aliases,
       href: `/compounds/${c.slug}`,
       label: r.verified ? "Monograph" : "Identity only",
       terms: [
