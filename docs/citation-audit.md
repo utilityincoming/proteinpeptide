@@ -15,7 +15,11 @@ We read five of the eleven notices and checked the corresponding study passages 
 
 The [BMJ abstract deposited with Crossref](https://api.crossref.org/works/10.1136/bmj-2024-082583) also reports 0.97 (0.76–1.24) for TESTS. The publisher article was inaccessible during review. Keep the estimate out until the discrepancy with PubMed is resolved.
 
-## Six notices awaiting passage review
+## Six notices awaiting full-text review
+
+The indexed abstracts support the cited cortisol change, AWARD-6 HbA1c estimates, ACTIVE fracture comparison, planned-treatment weight changes, mouse phenotype and PRISMS relapse counts. This check does not establish what the corrections changed. Review dates remain unchanged.
+
+The shared citation component displays a notice for each of these papers and a separate explanation for TESTS. When a correction is resolved, record the passage comparison here and update the original PMID in `src/lib/correction-notices.ts` and its tests. PubMed will continue reporting the relation after review.
 
 The [ACTIVE notice](https://doi.org/10.1001/jama.2016.20139) identifies incorrect figures. The [survodutide notice](https://doi.org/10.1016/S2213-8587(25)00399-7) links to the weight trial. Neither record supplied the text needed to assess the endpoints. The Nature page for the leptin correction requires subscription access.
 

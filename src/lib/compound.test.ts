@@ -1,3 +1,4 @@
+import { correctionNotice } from "./correction-notices";
 import { GET as quickJump, type JumpEntry } from "../app/quick-jump/route";
 import { jumpResults } from "./quick-jump";
 import { guides } from "./guides";
@@ -1013,5 +1014,17 @@ test("DSIP comparisons distinguish recorded sleep from subjective sleep quality"
   assert.match(study.limitation ?? "", /weak.*placebo group/);
   for (const pair of ["dsip-vs-mots-c", "dsip-vs-shlp2"]) {
     assert.equal(featuredPairs[pair].citations[0], id);
+  }
+});
+
+test("correction notices distinguish unresolved papers from reviewed studies", () => {
+  assert.equal(correctionNotice("27533157")?.href, "https://pubmed.ncbi.nlm.nih.gov/28118431/");
+  assert.equal(correctionNotice("38330987")?.href, "https://pubmed.ncbi.nlm.nih.gov/41421369/");
+  for (const id of ["22397653", "25018121", "7984236", "9820297"]) {
+    assert.ok(correctionNotice(id)?.citation);
+  }
+  assert.match(correctionNotice("39814420")?.detail ?? "", /different hazard ratios/);
+  for (const id of [undefined, "38095657", "37786396", "11371646", "28118431"]) {
+    assert.equal(correctionNotice(id), undefined);
   }
 });
