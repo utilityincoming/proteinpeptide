@@ -1,3 +1,4 @@
+import { trialFor } from "./trial-charts";
 import { citedClaims, groupClaimsByTier, type Compound } from "./compound";
 import { provenance } from "./provenance";
 
@@ -10,9 +11,11 @@ export function profileLayout(compound: Compound) {
     : study && compound.market !== "reference" && compound.market !== "research_use_only"
       ? "clinical" : "structure";
 
+  const trial = lead === "clinical" ? trialFor(compound.slug, clinical) : undefined;
   return {
+    chart: trial?.chart,
     lead,
-    finding: identityOnly ? undefined : study ?? claims.find(claim => claim.limitation),
+    finding: identityOnly ? undefined : trial?.finding ?? study ?? claims.find(claim => claim.limitation),
     tiers: groupClaimsByTier(claims),
     sources: Array.from(new Map(claims.map(claim => {
       const source = provenance(claim);

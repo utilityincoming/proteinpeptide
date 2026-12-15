@@ -375,7 +375,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
       <div id="overview" className="mx-auto max-w-5xl scroll-mt-36 px-5 pt-5 sm:px-8 sm:pt-7">
         <div className={lead === "identity" ? "mx-auto max-w-2xl" : "grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-6"}>
-          {lead === "clinical" && finding ? <FindingCard finding={finding} /> : structure}
+          {lead === "clinical" && finding ? <FindingCard finding={finding} chart={layout.chart} /> : structure}
           <ProfileDetails compound={compound} layout={layout} />
         </div>
       </div>
@@ -383,7 +383,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         <p id="compound-opening" className={`my-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}>
           {opening}
         </p>
-        {lead === "clinical" ? structure : finding && <FindingCard finding={finding} />}
+        {lead === "clinical" ? structure : finding && <FindingCard finding={finding} chart={layout.chart} />}
 
         {!stub ? (
           <>

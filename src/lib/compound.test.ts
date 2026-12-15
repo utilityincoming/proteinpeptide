@@ -1133,3 +1133,19 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
     assert.equal(layout.sources.length, claims.includes(reference) ? 1 : 0);
   }
 });
+
+test("trial charts require a checked matching clinical source and limitation", () => {
+  const plotted = compounds.filter(c => profileLayout(c).chart);
+  assert.deepEqual(plotted.map(c => c.slug).sort(), ["liraglutide", "semaglutide", "tirzepatide"]);
+  for (const record of plotted) {
+    const { chart, finding } = profileLayout(record);
+    assert.equal(finding!.id, chart!.claim);
+    const signs = new Set(chart!.groups.map(([, n]) => Math.sign(n)));
+    assert.equal(signs.size, 1);
+    assert.ok(!signs.has(0));
+    for (const change of [{ url: undefined }, { checkedOn: undefined }, { limitation: undefined }, { placeholder: true }]) {
+      const claims = record.claims.map(c => c.id === finding!.id ? { ...c, ...change } : c);
+      assert.equal(profileLayout({ ...record, claims }).chart, undefined);
+    }
+  }
+});

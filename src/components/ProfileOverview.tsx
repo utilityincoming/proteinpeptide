@@ -1,3 +1,4 @@
+import { TrialChart } from "./TrialChart";
 import Link from "next/link";
 import type { Claim, Compound } from "@/lib/compound";
 import { CLASS_META, SUBSTANCE_KIND_LABEL } from "@/lib/compound";
@@ -42,34 +43,18 @@ export function ProfileDetails({ compound, layout }: { compound: Compound; layou
   );
 }
 
-export function FindingCard({ finding }: { finding: Claim }) {
-  const step = finding.id === "semaglutide-step1";
+export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout["chart"] }) {
   return (
     <section aria-labelledby="summary-title" className="min-w-0 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2 font-sans text-sm">
         <TierBadge tier={finding.tier} />
-        <a href={`#claim-${finding.id}`} className="font-semibold text-nitrogen hover:underline">{step ? "STEP 1" : "View claim"} →</a>
+        <a href={`#claim-${finding.id}`} className="font-semibold text-nitrogen hover:underline">{chart?.trial ?? "View claim"} →</a>
       </div>
       <h2 id="summary-title" className="mt-3 font-serif text-2xl leading-tight sm:text-[1.7rem]">
-        {step ? <><span className="sr-only">Evidence summary · </span>Weight change at 68 weeks</> : "Evidence summary"}
+        {chart ? <><span className="sr-only">Evidence summary · </span>{chart.title}</> : "Evidence summary"}
       </h2>
       <p className="mt-3 leading-relaxed text-ink-soft">{finding.highlight ?? finding.summary ?? finding.text}</p>
-      {step && (
-        <figure className="mt-4 font-sans text-sm">
-          <figcaption className="font-semibold">Mean change from baseline</figcaption>
-          {([["Semaglutide", 14.9], ["Placebo", 2.4]] as const).map(([label, reduction]) => (
-            <div key={label} className="mt-2">
-              {label}
-              <div className="flex items-center gap-3">
-                <div aria-hidden="true" className="h-3 flex-1 overflow-hidden rounded-sm bg-rule">
-                  <div className={label === "Placebo" ? "h-full bg-muted" : "h-full bg-nitrogen"} style={{ width: `${100 * reduction / 15}%` }} />
-                </div>
-                <strong className="w-14 text-right tabular-nums">−{reduction}%</strong>
-              </div>
-            </div>
-          ))}
-        </figure>
-      )}
+      {chart && finding.url && <TrialChart chart={chart} url={finding.url} />}
       {finding.limitation && (
         <div className="mt-4 border-l-2 border-reference bg-reference/5 px-4 py-3 font-sans text-base text-ink-soft">
           <h3 className="font-semibold text-reference">Limits of the evidence</h3>
