@@ -656,19 +656,28 @@ const studies: Record<string, Claim[]> = {
 
 export const additions: CatalogEntry[] = [
   {
+    lastReviewed: "2026-12-15",
     slug: "humanin", name: "Humanin", aliases: ["HN"],
     kind: "peptide", molecularClass: "named", part: "research_peptides", market: "research_use_only",
     overview: "Humanin · The 24-residue sequence, neuronal cell models and endogenous levels after exercise.",
     claims: [
       {
-        id: "humanin-sequence", tier: "reference", date: "2001-05-22", checkedOn: catalogReview,
+        id: "humanin-sequence", tier: "reference", date: "2001-05-22", checkedOn: "2026-12-15",
+        locator: { label: "Screening of Antagonistic Genes", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/#sec6" },
         source: "Hashimoto et al., PNAS, PMID 11371646. Results.",
         url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/",
         sequence: "Met-Ala-Pro-Arg-Gly-Phe-Ser-Cys-Leu-Leu-Leu-Leu-Thr-Ser-Glu-Ile-Asp-Leu-Pro-Val-Lys-Arg-Arg-Ala",
-        text: "Hashimoto and colleagues identified a 24-residue peptide beginning Met–Ala–Pro–Arg and named it Humanin.",
+        text: "Hashimoto and colleagues found a short reading frame that predicts a 24-residue peptide beginning Met–Ala–Pro–Arg. They named the peptide Humanin.",
+        limitation: "The authors later clarified that this experiment could not establish whether the body produces the predicted peptide.",
       },
-      paper("preclinical", 11371646, "Hashimoto et al., PNAS", "2001-05-22",
-        "In cultured neuronal cells, expression of Humanin protected against cell death induced by amyloid beta."),
+      {
+        id: "humanin-correction", tier: "reference", date: "2001-10-16", checkedOn: "2026-12-15",
+        source: "PNAS correction, 98(22), page 12854. Medical Sciences.",
+        url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC60143/",
+        text: "The authors reported that the long Humanin cDNA sequence was nearly identical to mitochondrial 16S ribosomal RNA. They also corrected the GenBank accession to AY029066.",
+      },
+      { ...paper("preclinical", 11371646, "Hashimoto et al., PNAS", "2001-05-22",
+        "In cultured neuronal cells, expression of Humanin protected against cell death induced by amyloid beta."), checkedOn: "2026-12-15" },
       paper("clinical", 32271093, "Woodhead et al., Journal of Applied Physiology", "2020-04-09",
         "In ten healthy young men, muscle and plasma Humanin increased after an acute bout of high-intensity interval exercise.",
         "The investigators measured endogenous Humanin. This study cannot establish whether administering Humanin affects cognition or exercise performance."),

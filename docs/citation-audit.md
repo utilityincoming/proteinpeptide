@@ -6,22 +6,26 @@ Run `python3 scripts/check_pubmed.py` to repeat the weekly NCBI EFetch check. Al
 
 ## Correction review · 2026-12-15
 
-We read four of the eleven notices and checked the corresponding study abstracts across five profiles.
+We read five of the eleven notices and checked the corresponding study passages across six profiles.
 
 - [SURPASS-6](https://pubmed.ncbi.nlm.nih.gov/37786396/) — The [Table 2 correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC10603572/) swapped values for two individual dose groups. The [Table 3 correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC11947962/) changed a discontinuation label. The insulin lispro and tirzepatide profiles cite pooled HbA1c changes of 2.1 and 1.1 percentage points for tirzepatide and lispro respectively. These match the abstract.
 - [Survodutide diabetes trial](https://pubmed.ncbi.nlm.nih.gov/38095657/) — The [graphical abstract correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC10904490/) concerned the wording of glucose-dependent insulin secretion. The semaglutide and survodutide profiles cite randomized enrollment and week 16 HbA1c results. Neither passage uses the corrected wording.
 - [TESTS](https://pubmed.ncbi.nlm.nih.gov/39814420/) — The [BMJ notice](https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/) reports an update to trial data. PubMed gives a hazard ratio of 0.99 (95% CI 0.77–1.27) and the [archived article](https://pmc.ncbi.nlm.nih.gov/articles/PMC11780596/) gives 0.97 (0.76–1.24). Both report 127/542 deaths (23.4%) versus 132/547 (24.1%) at 28 days. Retain those rates and omit the estimate pending confirmation in the [publisher version](https://doi.org/10.1136/bmj-2024-082583).
+- [Humanin](https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/#sec6) — The [PNAS correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC60143/) fixes the accession to AY029066 and limits what can be inferred about the origin of the cDNA and production of the peptide in vivo. The predicted 24-residue sequence and cultured-cell finding remain supported. We added the correction to the profile and limited the caveat to the original experiment. The later exercise study is independent.
 
-## Seven notices awaiting passage review
+The [BMJ abstract deposited with Crossref](https://api.crossref.org/works/10.1136/bmj-2024-082583) also reports 0.97 (0.76–1.24) for TESTS. The publisher article was inaccessible during review. Keep the estimate out until the discrepancy with PubMed is resolved.
+
+## Six notices awaiting passage review
+
+The [ACTIVE notice](https://doi.org/10.1001/jama.2016.20139) identifies incorrect figures. The [survodutide notice](https://doi.org/10.1016/S2213-8587(25)00399-7) links to the weight trial. Neither record supplied the text needed to assess the endpoints. The Nature page for the leptin correction requires subscription access.
 
 | Paper PMID | Profile slugs | Correction PMID or journal reference |
 | --- | --- | --- |
-| [11371646](https://pubmed.ncbi.nlm.nih.gov/11371646/) | humanin | Proc Natl Acad Sci U S A 2001 Oct 23;98(22):12854 |
 | [22397653](https://pubmed.ncbi.nlm.nih.gov/22397653/) | pasireotide | N Engl J Med. 2012 Aug 23;367(8):780 |
 | [25018121](https://pubmed.ncbi.nlm.nih.gov/25018121/) | dulaglutide, liraglutide | Lancet. 2014 Oct 11:384(9951):1348 |
 | [27533157](https://pubmed.ncbi.nlm.nih.gov/27533157/) | abaloparatide, teriparatide | [28118431](https://pubmed.ncbi.nlm.nih.gov/28118431/) |
 | [38330987](https://pubmed.ncbi.nlm.nih.gov/38330987/) | survodutide | [41421369](https://pubmed.ncbi.nlm.nih.gov/41421369/) |
-| [7984236](https://pubmed.ncbi.nlm.nih.gov/7984236/) | leptin | Nature 1995 Mar 30;374(6521):479 |
+| [7984236](https://pubmed.ncbi.nlm.nih.gov/7984236/) | leptin | [Nature 374, 479 (1995)](https://www.nature.com/articles/374479a0) |
 | [9820297](https://pubmed.ncbi.nlm.nih.gov/9820297/) | interferon-beta | Lancet 1999 Feb 20;353(9153):678 |
 
 ## Historical audit · 2026-12-13
