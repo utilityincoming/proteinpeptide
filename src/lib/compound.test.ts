@@ -962,3 +962,16 @@ test("CJC-1295 comparisons distinguish measured IGF-1 from treatment", () => {
     assert.match(claim.limitation ?? "", /measured IGF-1 as a marker.*without DAC/);
   }
 });
+
+test("acromegaly trial distinguishes combined control, normal IGF-1 and hyperglycemia", () => {
+  const id = "pmid-24423324";
+  for (const pair of ["octreotide-vs-pasireotide", "igf-1-vs-pasireotide"]) {
+    assert.deepEqual(featuredPairs[pair].citations, [id, id]);
+  }
+  for (const slug of ["igf-1", "octreotide", "pasireotide"]) {
+    const trial = getCompound(slug)!.claims.find(c => c.id === id)!;
+    assert.match(trial.text, /31\.3%.*pasireotide.*19\.2%.*octreotide.*normal IGF-1 and growth hormone below 2\.5 μg\/L/);
+    assert.match(trial.text, /regardless of growth hormone.*38\.6% and 23\.6%/);
+    assert.match(trial.limitation ?? "", /Hyperglycemia.*57\.3% with pasireotide and 21\.7% with octreotide/);
+  }
+});

@@ -46,6 +46,11 @@ function checkedStudy(pmid: number, source: string, date: string, text: string, 
   };
 }
 
+const acromegalyTrial = checkedStudy(24423324, "Colao et al., JCEM", "2014-01-13",
+  "In a randomized trial of 358 patients with acromegaly, 31.3% on long-acting pasireotide and 19.2% on long-acting octreotide had normal IGF-1 and growth hormone below 2.5 μg/L at month 12. The proportions with normal IGF-1 regardless of growth hormone were 38.6% and 23.6%, respectively.",
+  "Participants had no prior medical therapy for acromegaly. Hyperglycemia-related adverse events occurred in 57.3% with pasireotide and 21.7% with octreotide.",
+  "2026-12-15");
+
 const cjcHormones = checkedStudy(16352683, "Teichman et al., JCEM", "2005-12-13",
   "In placebo-controlled studies of healthy adults, mean plasma growth hormone rose for at least six days after a single exposure to CJC-1295. Mean plasma IGF-1 rose to 1.5 to 3 times baseline for 9 to 11 days.",
   "The investigators measured IGF-1 as a marker. These results apply to the long-acting analog studied and cannot establish outcomes for peptides described as “without DAC”.",
@@ -197,7 +202,9 @@ const studies: Record<string, Claim[]> = {
       "In the CLARINET trial of advanced enteropancreatic neuroendocrine tumors, lanreotide prolonged progression-free survival compared with placebo (hazard ratio for progression or death 0.47).",
       "The composite endpoint includes disease progression. It cannot by itself establish longer overall survival."),
   ],
+  octreotide: [acromegalyTrial],
   "pasireotide": [
+    acromegalyTrial,
     paper("clinical", 22397653, "Colao et al., N Engl J Med", "2012-03",
       "In a phase 3 study of Cushing’s disease, median urinary free cortisol fell by approximately 50% by month two in both pasireotide groups.",
       "This was a comparison between two active groups. The median change does not describe how many participants reached normal cortisol levels."),
@@ -313,6 +320,7 @@ const studies: Record<string, Claim[]> = {
       "This predominantly open-label study compared growth with baseline. It did not evaluate Long R3 IGF-I or other IGF-I variants."),
     tesamorelinPooled,
     cjcHormones,
+    acromegalyTrial,
   ],
   follistatin: [
     paper("clinical", 26652766, "Hansen et al., JCEM", "2015-12-10",
