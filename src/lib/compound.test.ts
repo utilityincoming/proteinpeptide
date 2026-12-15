@@ -1,6 +1,6 @@
 import { correctionNotice } from "./correction-notices";
 import { GET as quickJump, type JumpEntry } from "../app/quick-jump/route";
-import { jumpResults } from "./quick-jump";
+import { jumpResults, paletteResults } from "./quick-jump";
 import { guides } from "./guides";
 import { passageReport } from "./passage-review";
 import { GET as comparisonData } from "../app/comparison-data/[slug]/route";
@@ -1042,4 +1042,32 @@ test("comparison search resolves brand names on distinct sides of an existing pa
   for (const query of ["Ozempic vs Wegovy", "Wegovy vs approved", "metabolic vs tirzepatide", "Wegovy vs unknown"]) {
     assert.ok(!jumpResults(entries, query, false).some(entry => entry.href.startsWith("/compare/")), query);
   }
+});
+
+test("palette groups keep the top result and include matching guides and comparisons", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const { groups, total } = paletteResults(entries, "semaglutide", false);
+  assert.deepEqual(groups.map(group => group.title), ["Compounds", "Evidence guides", "Comparisons"]);
+  assert.equal(groups[0].items[0].href, "/compounds/semaglutide");
+  assert.ok(total > 8);
+  assert.equal(new Set(groups.flatMap(group => group.items.map(item => item.href))).size, 8);
+  assert.deepEqual(paletteResults(entries, "wego", false).groups[0].items[0].matchedAliases, ["Wegovy"]);
+  assert.equal(paletteResults(entries, "Wegovy vs Zepbound", false).groups[0].title, "Comparisons");
+  assert.deepEqual(paletteResults(entries, "metabolic", false).groups.find(g => g.title === "Molecular classes")?.items[0].name, "Metabolic");
+});
+
+test("only unambiguous exact names lead to a shared compound record", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  for (const query of ["Ozempic vs Wegovy", "wegovy VS. semaglutide", "Zepbound versus Mounjaro"]) {
+    const { shared, groups, total } = paletteResults(entries, query, false);
+    assert.equal(total, 1);
+    assert.equal(shared?.name, query.startsWith("Zepbound") ? "Tirzepatide" : "Semaglutide");
+    assert.equal(groups[0].items[0].href, shared?.href);
+    assert.equal(paletteResults(entries, query, true).shared, undefined);
+  }
+  for (const query of ["Ozem vs Wegovy", "Wegovy vs unknown", "Wegovy vs Zepbound"]) {
+    assert.equal(paletteResults(entries, query, false).shared, undefined);
+  }
+  const duplicate = { name: "Other", aliases: ["Wegovy"], href: "/compounds/other", label: "Monograph", terms: "" };
+  assert.equal(paletteResults([...entries, duplicate], "Ozempic vs Wegovy", false).shared, undefined);
 });
