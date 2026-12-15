@@ -294,6 +294,9 @@ class ProductionSEO(unittest.TestCase):
 
     def test_trial_charts(self):
         for slug, trial, pmid, values in (
+            ("insulin-degludec", "DEVOTE", "28605603", ["8.5%", "9.3%"]),
+            ("insulin-detemir", "52-week trial", "18204830", ["7.2%", "7.1%"]),
+            ("insulin-glulisine", "GetGoal Duo-2", "27222510", ["7.2%", "7.2%", "7.0%"]),
             ("dulaglutide", "REWIND", "31189511", ["12.0%", "13.4%"]),
             ("exenatide", "EXSCEL", "28910237", ["11.4%", "12.2%"]),
             ("lixisenatide", "ELIXA", "26630143", ["13.4%", "13.2%"]),
@@ -306,6 +309,21 @@ class ProductionSEO(unittest.TestCase):
                 figure = html.split(f'data-trial="{trial}"', 1)[1].split("</figure>", 1)[0]
                 self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", figure)
                 self.assertEqual(re.findall(r"<strong[^>]*>([^<]+)</strong>", figure), values)
+
+    def test_insulin_chart_context(self):
+        for slug, endpoint, groups in (
+            ("insulin-degludec", "Only the first event counted", ["Insulin degludec", "Insulin glargine U100"]),
+            ("insulin-detemir", "Mean HbA1c at the end", ["Insulin detemir", "Insulin glargine"]),
+            ("insulin-glulisine", "26 weeks after randomization",
+             ["Lixisenatide", "Insulin glulisine (once daily)", "Insulin glulisine (three times daily)"]),
+        ):
+            with self.subTest(slug=slug):
+                html = Page("/compounds/" + slug).html
+                figure = html.split("data-trial=", 1)[1].split("</figure>", 1)[0]
+                self.assertIn(endpoint, figure)
+                rows = figure.split("<strong")
+                for group, row in zip(groups, rows[:-1], strict=True):
+                    self.assertIn(group, row)
 
     def test_cardiovascular_chart_context(self):
         for slug, group, endpoint, follow_up in (

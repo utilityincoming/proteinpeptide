@@ -12,6 +12,27 @@ export type TrialChart = {
 // Group estimates from each abstract's Results, in publication order.
 // Negative changes share a direction. Never mix directions on a magnitude axis.
 const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+  "insulin-degludec": {
+    claim: "pmid-28605603", pmid: "28605603", trial: "DEVOTE",
+    title: "Cardiovascular events in DEVOTE",
+    caption: "Participants with cardiovascular death, nonfatal heart attack or nonfatal stroke during the trial. Only the first event counted.",
+    unit: "%", decimals: 1,
+    groups: [["Insulin degludec", 8.5], ["Insulin glargine U100", 9.3]],
+  },
+  "insulin-detemir": {
+    claim: "pmid-18204830", pmid: "18204830", trial: "52-week trial",
+    title: "HbA1c at 52 weeks",
+    caption: "Mean HbA1c at the end of the trial in people starting insulin alongside other glucose-lowering medicines.",
+    unit: "%", decimals: 1,
+    groups: [["Insulin detemir", 7.2], ["Insulin glargine", 7.1]],
+  },
+  "insulin-glulisine": {
+    claim: "pmid-27222510", pmid: "27222510", trial: "GetGoal Duo-2",
+    title: "HbA1c at 26 weeks",
+    caption: "Mean HbA1c 26 weeks after randomization. Each group continued insulin glargine alongside the treatment shown.",
+    unit: "%", decimals: 1,
+    groups: [["Lixisenatide", 7.2], ["Insulin glulisine (once daily)", 7.2], ["Insulin glulisine (three times daily)", 7.0]],
+  },
   dulaglutide: {
     claim: "pmid-31189511", pmid: "31189511", trial: "REWIND",
     title: "Cardiovascular events in REWIND",
