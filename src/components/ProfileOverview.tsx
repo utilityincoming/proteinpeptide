@@ -1,4 +1,4 @@
-import { TrialChart } from "./TrialChart";
+import { StudyDetails, TrialChart } from "./TrialChart";
 import Link from "next/link";
 import type { Claim, Compound } from "@/lib/compound";
 import { CLASS_META, SUBSTANCE_KIND_LABEL } from "@/lib/compound";
@@ -61,6 +61,7 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
           <p>{finding.limitation}</p>
         </div>
       )}
+      {chart && <StudyDetails study={chart.study} />}
       <p className="mt-4 font-sans text-sm text-muted">
         <a className="text-nitrogen underline" href={`#claim-${finding.id}`}>{finding.source}</a>{" "}
         {evidenceDate(finding)}

@@ -313,6 +313,27 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", figure)
                 self.assertEqual(re.findall(r"<strong[^>]*>([^<]+)</strong>", figure), values)
 
+    def test_study_disclosures(self):
+        with urlopen(LOCAL + "/catalog-search") as response:
+            chart_slugs = [row["slug"] for row in json.load(response) if row["hasChart"]]
+        self.assertTrue(chart_slugs)
+        for slug in chart_slugs:
+            with self.subTest(slug=slug):
+                html = Page("/compounds/" + slug).html.replace("<!-- -->", "")
+                card = html.split('aria-labelledby="summary-title"', 1)[1].split("</section>", 1)[0]
+                before, disclosure = card.split("<details", 1)
+                self.assertIn("Limits of the evidence", before)
+                self.assertNotIn(" open", disclosure.split(">", 1)[0])
+                summary, body = disclosure.split("</summary>", 1)
+                self.assertIn("Study details", summary)
+                self.assertRegex(summary, r"[0-9,]+ participants")
+                body = body.split("</details>", 1)[0]
+                self.assertEqual(re.findall(r"<dt[^>]*>([^<]+)</dt>", body),
+                                 ["Population", "Study design", "Endpoint", "Chart limits"])
+                if slug == "insulin-glulisine":
+                    self.assertIn("https://clinicaltrials.gov/study/NCT01768559#results", body)
+        self.assertNotIn("Study details", Page("/compounds/bpc-157").html)
+
     def test_trial_endpoints_and_group_order(self):
         for slug, endpoint, groups in (
             ("octreotide", "Median time to tumor progression", ["Long-acting octreotide", "Placebo"]),

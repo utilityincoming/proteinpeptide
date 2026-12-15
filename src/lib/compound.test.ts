@@ -1174,3 +1174,27 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
     }
   }
 });
+
+test("study details keep total participants distinct from analysis and arm counts", () => {
+  const totals = new Map([
+    ["19704057", 85], ["24423324", 358], ["1711156", 211], ["28605603", 7637],
+    ["18204830", 582], ["27222510", 894], ["31189511", 9901], ["28910237", 14752],
+    ["26630143", 6068], ["33567185", 1961], ["34170647", 1879], ["27295427", 9340],
+  ]);
+  for (const compound of compounds) {
+    const { chart } = profileLayout(compound);
+    if (!chart) continue;
+    const { study, pmid } = chart;
+    assert.equal(study.participants, totals.get(pmid), chart.trial);
+    for (const field of [study.population, study.design, study.endpoint, study.chartLimit]) {
+      assert.ok(field.trim(), chart.trial);
+    }
+    totals.delete(pmid);
+  }
+  assert.equal(totals.size, 0);
+  const gcsf = profileLayout(getCompound("filgrastim")!).chart!.study;
+  assert.match(gcsf.design, /efficacy analysis included 199/);
+  const duo = profileLayout(getCompound("insulin-glulisine")!).chart!.study;
+  assert.equal(duo.registryId, "NCT01768559");
+  assert.match(duo.design, /298 participants to each/);
+});
