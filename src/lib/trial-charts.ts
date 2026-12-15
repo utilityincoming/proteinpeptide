@@ -4,6 +4,14 @@ export type TrialChart = {
   trial: string;
   title: string;
   caption: string;
+  study: {
+    participants: number;
+    population: string;
+    design: string;
+    endpoint: string;
+    chartLimit: string;
+    registryId?: string;
+  };
   unit: "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
@@ -15,6 +23,13 @@ export type TrialChart = {
 const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   octreotide: {
     claim: "pmid-19704057", pmid: "19704057", trial: "PROMID",
+    study: {
+      participants: 85,
+      population: "People with well-differentiated metastatic midgut neuroendocrine tumors who had received no prior treatment.",
+      design: "The double-blind trial randomly assigned participants to long-acting octreotide or placebo.",
+      endpoint: "Time until the tumor progressed. The bars show the median for each group.",
+      chartLimit: "The planned interim analysis included 67 cases of progression. The medians cannot predict when an individual tumor will progress.",
+    },
     title: "Time to tumor progression",
     caption: "Median time to tumor progression in the PROMID interim analysis.",
     unit: " months", decimals: 1,
@@ -23,6 +38,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   pasireotide: {
     claim: "pmid-24423324", pmid: "24423324", trial: "Acromegaly trial",
+    study: {
+      participants: 358,
+      population: "People with acromegaly who had received no prior medical therapy. Some had undergone pituitary surgery.",
+      design: "The double-blind trial randomly assigned 176 participants to long-acting pasireotide and 182 to long-acting octreotide.",
+      endpoint: "At month 12, participants needed both normal IGF-1 and growth hormone below 2.5 μg/L to meet the study definition of control.",
+      chartLimit: "The study counted IGF-1 below the normal range separately. Including those results would change both percentages.",
+    },
     title: "Biochemical control at 12 months",
     caption: "Patients who met both criteria at month 12, with normal IGF-1 and growth hormone below 2.5 μg/L.",
     unit: "%", decimals: 1,
@@ -31,6 +53,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   filgrastim: {
     claim: "pmid-1711156", pmid: "1711156", trial: "G-CSF trial",
+    study: {
+      participants: 211,
+      population: "Patients with small-cell lung cancer receiving up to six cycles of chemotherapy.",
+      design: "The double-blind trial randomly assigned 211 patients to G-CSF or placebo. The efficacy analysis included 199 patients and the safety analysis included 207.",
+      endpoint: "At least one episode of fever with neutropenia during chemotherapy.",
+      chartLimit: "The percentages count each affected patient once. They do not show how many episodes occurred or how long they lasted.",
+    },
     title: "Fever with neutropenia",
     caption: "Patients with at least one episode during chemotherapy for small-cell lung cancer.",
     unit: "%", decimals: 0,
@@ -39,6 +68,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   "insulin-degludec": {
     claim: "pmid-28605603", pmid: "28605603", trial: "DEVOTE",
+    study: {
+      participants: 7637,
+      population: "People with type 2 diabetes. Most had cardiovascular disease, chronic kidney disease or both.",
+      design: "The double-blind trial randomly assigned 3,818 participants to degludec and 3,819 to glargine U100.",
+      endpoint: "Time to the first confirmed event among cardiovascular death, nonfatal heart attack and nonfatal stroke.",
+      chartLimit: "The bars show the share of people who had an event. The trial analysis also accounted for how long it took to occur.",
+    },
     title: "Cardiovascular events in DEVOTE",
     caption: "Participants with cardiovascular death, nonfatal heart attack or nonfatal stroke during the trial. Only the first event counted.",
     unit: "%", decimals: 1,
@@ -47,6 +83,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   "insulin-detemir": {
     claim: "pmid-18204830", pmid: "18204830", trial: "52-week trial",
+    study: {
+      participants: 582,
+      population: "Adults with type 2 diabetes taking oral glucose-lowering medicines who had never used insulin.",
+      design: "The trial randomly assigned participants in equal proportions to detemir or glargine. Both participants and investigators knew the assignment.",
+      endpoint: "Mean HbA1c at 52 weeks. The trial compared final levels after adding insulin to oral treatment.",
+      chartLimit: "The group averages do not show how many people reached an HbA1c target without hypoglycemia.",
+    },
     title: "HbA1c at 52 weeks",
     caption: "Mean HbA1c at the end of the trial in people starting insulin alongside other glucose-lowering medicines.",
     unit: "%", decimals: 1,
@@ -55,6 +98,14 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   "insulin-glulisine": {
     claim: "pmid-27222510", pmid: "27222510", trial: "GetGoal Duo-2",
+    study: {
+      participants: 894,
+      population: "People with type 2 diabetes whose HbA1c remained between 7% and 9% after 12 weeks of insulin glargine adjustment.",
+      design: "The open-label trial randomly assigned 298 participants to each of three groups. All continued glargine, with or without metformin.",
+      endpoint: "The chart shows mean HbA1c at 26 weeks. The trial assessed the change in HbA1c from randomization.",
+      chartLimit: "The final HbA1c levels leave out differences in body weight and symptomatic hypoglycemia.",
+      registryId: "NCT01768559",
+    },
     title: "HbA1c at 26 weeks",
     caption: "Mean HbA1c 26 weeks after randomization. Each group continued insulin glargine alongside the treatment shown.",
     unit: "%", decimals: 1,
@@ -63,6 +114,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   dulaglutide: {
     claim: "pmid-31189511", pmid: "31189511", trial: "REWIND",
+    study: {
+      participants: 9901,
+      population: "People aged 50 or older with type 2 diabetes and either a previous cardiovascular event or cardiovascular risk factors.",
+      design: "The double-blind trial randomly assigned 4,949 participants to dulaglutide and 4,952 to placebo.",
+      endpoint: "First nonfatal heart attack, nonfatal stroke or cardiovascular death over a median follow-up of 5.4 years.",
+      chartLimit: "The percentages cover the full follow-up period. They cannot be read as annual event rates.",
+    },
     title: "Cardiovascular events in REWIND",
     caption: "Participants with a first composite event over a median of 5.4 years. The trial counted deaths of unknown cause as cardiovascular deaths.",
     unit: "%", decimals: 1,
@@ -71,6 +129,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   exenatide: {
     claim: "pmid-28910237", pmid: "28910237", trial: "EXSCEL",
+    study: {
+      participants: 14752,
+      population: "People with type 2 diabetes, including those with and without prior cardiovascular disease.",
+      design: "The trial randomly assigned 7,356 participants to extended-release exenatide and 7,396 to placebo alongside usual care.",
+      endpoint: "First occurrence of cardiovascular death, nonfatal heart attack or nonfatal stroke over a median follow-up of 3.2 years.",
+      chartLimit: "Only the first qualifying event counted. The bars omit repeat events in the same person.",
+    },
     title: "Cardiovascular events in EXSCEL",
     caption: "Participants with cardiovascular death, nonfatal heart attack or nonfatal stroke over a median of 3.2 years. Only the first event counted.",
     unit: "%", decimals: 1,
@@ -79,6 +144,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   lixisenatide: {
     claim: "pmid-26630143", pmid: "26630143", trial: "ELIXA",
+    study: {
+      participants: 6068,
+      population: "People with type 2 diabetes who had a heart attack or a hospital stay for unstable angina in the previous 180 days.",
+      design: "Participants continued usual care and received either lixisenatide or placebo by random assignment.",
+      endpoint: "Cardiovascular death, heart attack, stroke or hospitalization for unstable angina over a median follow-up of 25 months.",
+      chartLimit: "Including hospitalization for unstable angina makes direct comparisons with trials using only the other three outcomes unreliable.",
+    },
     title: "Cardiovascular events in ELIXA",
     caption: "Participants with cardiovascular death, heart attack, stroke or hospitalization for unstable angina over a median of 25 months.",
     unit: "%", decimals: 1,
@@ -87,6 +159,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   semaglutide: {
     claim: "semaglutide-step1", pmid: "33567185", trial: "STEP 1",
+    study: {
+      participants: 1961,
+      population: "Adults without diabetes who had a BMI of at least 30, or at least 27 with a weight-related health condition.",
+      design: "The double-blind trial randomly assigned participants to semaglutide or placebo in a 2-to-1 ratio. Both groups received lifestyle support.",
+      endpoint: "Mean percentage change in body weight from baseline to week 68. The analysis counted outcomes even if participants stopped treatment or needed a rescue intervention.",
+      chartLimit: "The average does not show how many participants lost at least 5% of their weight. The study assessed that outcome separately.",
+    },
     title: "Weight change at 68 weeks",
     caption: "Mean body weight change from baseline",
     unit: "%", decimals: 1,
@@ -95,6 +174,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   tirzepatide: {
     claim: "pmid-34170647", pmid: "34170647", trial: "SURPASS-2",
+    study: {
+      participants: 1879,
+      population: "Adults with type 2 diabetes. The average starting HbA1c was 8.28%.",
+      design: "The open-label trial randomly assigned participants in equal proportions to three tirzepatide groups and one semaglutide group.",
+      endpoint: "Mean change in HbA1c from baseline to week 40, expressed in percentage points.",
+      chartLimit: "The bars show the change within each group. The trial separately estimated differences between groups and their confidence intervals.",
+    },
     title: "HbA1c change at 40 weeks",
     caption: "Estimated mean change from baseline in percentage points (pp)",
     unit: " pp", decimals: 2,
@@ -104,6 +190,13 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
   },
   liraglutide: {
     claim: "pmid-27295427", pmid: "27295427", trial: "LEADER",
+    study: {
+      participants: 9340,
+      population: "People with type 2 diabetes and high cardiovascular risk.",
+      design: "The double-blind trial randomly assigned 4,668 participants to liraglutide and 4,672 to placebo alongside standard care.",
+      endpoint: "Time to the first event among cardiovascular death, nonfatal heart attack and nonfatal stroke. Median follow-up was 3.8 years.",
+      chartLimit: "The percentages show how many people had an event during follow-up. They do not show the timing of those events.",
+    },
     title: "Cardiovascular events in LEADER",
     caption: "Participants with a first composite event over a median of 3.8 years",
     unit: "%", decimals: 1,
