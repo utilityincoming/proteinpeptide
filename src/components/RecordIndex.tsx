@@ -14,6 +14,7 @@ import { MARKET_META, TIER_META, type Compound, type EvidenceTier } from "@/lib/
 type Part = ReturnType<typeof catalogByPart>[number];
 type CatalogEntry = Pick<Compound, "slug" | "name" | "kind" | "market"> & {
   tiers: EvidenceTier[];
+  chartTrial?: string;
 };
 
 export type CatalogParts = {
@@ -43,6 +44,7 @@ function CatalogUrlState({ sync }: { sync: (params: URLSearchParams) => void }) 
 export function RecordIndex({ parts }: { parts: CatalogParts }) {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [interacted, setInteracted] = useState(false);
+  const chartsOnly = filters.chart === "1";
   const active = Object.values(filters).some((value) => value.trim() !== "");
   const [expanded, setExpanded] = useState<string[]>([]);
   const { entries, error, retry } = useCatalogSearch(active || interacted || expanded.length > 0);
@@ -85,7 +87,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             value={filters.q}
             onFocus={() => setInteracted(true)}
             onChange={(event) => update({ ...filters, q: event.target.value })}
-            placeholder="Name, alias, sequence, category, or claim"
+            placeholder={chartsOnly ? "Compound, trial or outcome" : "Name, alias, sequence, category, or claim"}
             className="mt-2 min-h-12 w-full rounded-lg border border-muted/60 bg-paper-raised px-3 font-sans text-base text-ink placeholder:text-muted"
           />
           <div className="mt-2 flex flex-wrap gap-x-6">
@@ -108,6 +110,11 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
           <p role="status" className="text-muted">
             {waiting ? (error ? "Search could not load." : "Loading catalog search…") : count === 0 ? "No matching compounds" : `${count} ${count === 1 ? "compound" : "compounds"}`}
           </p>
+          {chartsOnly && (
+            <Link href="/clinical-research?chart=1" className="order-last inline-flex min-h-11 w-full sm:order-none sm:w-auto items-center font-semibold text-nitrogen hover:underline">
+              Browse all charts by study →
+            </Link>
+          )}
           {active && (
             <button type="button" onClick={() => update(emptyFilters)} className="min-h-11 font-semibold text-nitrogen underline">Clear filters</button>
           )}
@@ -195,11 +202,11 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                     </p>
                     <ul className="mt-2">
                       {section.compounds.map((compound) => {
-                        const { tiers } = compound;
+                        const { tiers, chartTrial } = compound;
                         return (
                           <li key={compound.slug} className="flex items-center gap-1 border-b border-rule">
                             <Link
-                              href={`/compounds/${compound.slug}`}
+                              href={`/compounds/${compound.slug}${chartsOnly ? "#clinical-chart" : ""}`}
                               prefetch={false}
                               className="group grid min-w-0 flex-1 grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-0.5 rounded-md py-2 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:hover:bg-nitrogen-wash"
                             >
@@ -210,6 +217,9 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                                 <span className="font-serif text-xl text-ink transition-colors group-hover:text-nitrogen">
                                   {compound.name}
                                 </span>
+                                {chartsOnly && (
+                                  <span className="block font-sans text-sm font-semibold text-nitrogen group-hover:underline">{chartTrial} chart →</span>
+                                )}
                                 <span className="mt-0.5 block font-sans text-xs tracking-[0.12em] text-muted uppercase sm:hidden">
                                   {MARKET_META[compound.market].label}
                                 </span>
