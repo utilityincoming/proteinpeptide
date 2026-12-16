@@ -1,4 +1,24 @@
 export const trialMetadata: Record<string, { title: string; description: string }> = {
+  "cetrorelix-lh-surge": {
+    title: "Cetrorelix and premature LH surges during stimulation",
+    description: "Compare premature luteinizing hormone surges during ovarian stimulation with and without cetrorelix. Review the counts and a rounding discrepancy.",
+  },
+  "cjc-1295-safety": {
+    title: "Adverse events in the first CJC-1295 trial in adults",
+    description: "Examine adverse event reports in 42 healthy adults in the first CJC-1295 study. See the FDA review, placebo group size and limits of the safety data.",
+  },
+  "hexarelin-day-night": {
+    title: "Hexarelin and peak growth hormone by day and at night",
+    description: "Compare morning and nighttime growth hormone peaks after hexarelin in eight men. See why peak levels and the total two-hour response differ.",
+  },
+  "gh-bone-mineral": {
+    title: "Growth hormone and bone mineral content in adolescents",
+    description: "Compare one-year changes in bone mineral content in adolescents with severe growth hormone deficiency who continued or stopped treatment after linear growth.",
+  },
+  "selank-add-on": {
+    title: "Selank and phenazepam in a 14-day anxiety study in adults",
+    description: "Review the day 14 response threshold, group sizes and limitations of an open study of Selank added to phenazepam in adults with anxiety-related disorders.",
+  },
   "endometriosis-pain": {
     title: "Leuprolide and oral contraception for endometriosis pain",
     description: "Compare pain scores at 48 weeks with leuprolide plus add-back therapy and continuous oral contraception. See how missing follow-up limits the findings.",

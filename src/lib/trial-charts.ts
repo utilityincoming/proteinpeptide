@@ -15,7 +15,7 @@ export type TrialChart = {
   };
   control?: string;
   table?: { label: string; href: string };
-  unit: " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
+  unit: " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
@@ -24,6 +24,82 @@ export type TrialChart = {
 // Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
+  cetrorelix: {
+    claim: "pmid-18054932", pmid: "18054932", trial: "Cetrorelix LH surge trial",
+    control: "Stimulation without cetrorelix",
+    study: {
+      participants: 61,
+      population: "Patients undergoing controlled ovarian stimulation before intrauterine insemination.",
+      design: "Investigators randomly assigned 31 patients to additional cetrorelix and 30 to stimulation alone. Both groups received letrozole and gonadotropins.",
+      endpoint: "Proportion of patients with a premature surge in luteinizing hormone (LH) during stimulation.",
+      chartLimit: "The abstract prints 43.4% for 13 of 30. The chart calculates both percentages from the reported counts and rounds once. A surge is distinct from a pregnancy outcome.",
+    },
+    title: "Premature luteinizing hormone surge",
+    caption: "Six of 31 patients with added cetrorelix and 13 of 30 without it had a premature surge.",
+    unit: "%", decimals: 1, scaleEnd: 50,
+    groups: [["With cetrorelix", 19.4], ["Without cetrorelix", 43.3, "comparator"]],
+  },
+  "cjc-1295": {
+    claim: "cjc-study-one-events", pmid: "16352683", trial: "CJC-1295 safety study 1",
+    study: {
+      participants: 42,
+      population: "Healthy adults in the first of two trials reported by Teichman and colleagues.",
+      design: "The randomized double-blind study included 35 active and seven placebo participants across successive cohorts. The second study enrolled a separate group of 24.",
+      endpoint: "Participants who reported an adverse event during the first study. Each participant counts once regardless of how many events they reported.",
+      chartLimit: "The FDA briefing provides the counts on page 36. These figures include events of different types and severities and apply only to the long-acting formulation studied.",
+    },
+    title: "Participants reporting adverse events",
+    caption: "Study 1 only. The FDA reports 94% for CJC-1295 and 29% for placebo, rounded to whole percentages.",
+    table: { label: "FDA briefing · Study 1, page 36", href: "https://www.fda.gov/media/183819/download#page=40" },
+    unit: "%", decimals: 0, scaleEnd: 100,
+    groups: [["CJC-1295", 94], ["Placebo", 29, "comparator"]],
+  },
+  hexarelin: {
+    claim: "pmid-9156035", pmid: "9156035", trial: "Hexarelin day and night study",
+    control: "Morning and sleep sessions",
+    study: {
+      participants: 8,
+      population: "Eight healthy men aged 21 to 33 years.",
+      design: "Each participant underwent four sessions with saline or hexarelin in the morning and during sleep. Both bars show the hexarelin condition.",
+      endpoint: "Mean peak growth hormone concentration during two hours of blood sampling after exposure.",
+      chartLimit: "The integrated two-hour response was higher during sleep (P < 0.001). A peak captures only the highest concentration. Neither measure describes a full night.",
+    },
+    title: "Peak growth hormone after hexarelin",
+    caption: "The same eight men contributed to both means. The comparison concerns time of day and sleep state.",
+    unit: " μg/L", decimals: 1, scaleEnd: 80,
+    groups: [["During sleep", 61.2], ["Morning", 58.2, "comparator"]],
+  },
+  hgh: {
+    claim: "pmid-12679453", pmid: "12679453", trial: "Growth hormone and bone mineral study",
+    control: "Continuation versus cessation",
+    study: {
+      participants: 24,
+      population: "Adolescents with severe growth hormone deficiency who had completed linear growth.",
+      design: "A UK multicenter study randomized participants to continue or stop growth hormone. Researchers performed whole-body scans at baseline, six months and one year.",
+      endpoint: "Median percentage change from baseline in whole-body bone mineral content at 12 months.",
+      chartLimit: "A statistically significant change within one group cannot establish a difference between groups. The paper reports lumbar spine density separately.",
+    },
+    title: "Whole-body bone mineral content at one year",
+    caption: "Median changes with interquartile ranges of 3.7–9.1% for continuation and 0.4–4.9% for cessation.",
+    unit: "%", decimals: 1, scaleEnd: 10,
+    groups: [["Continued growth hormone", 6.0], ["Stopped growth hormone", 2.4, "comparator"]],
+  },
+  selank: {
+    claim: "pmid-26356395", pmid: "26356395", trial: "Selank add-on study",
+    control: "Phenazepam alone",
+    study: {
+      participants: 70,
+      population: "Adults aged 18 to 55 with anxiety-related or somatoform disorders.",
+      design: "The authors describe open treatment with random assignment to Selank plus phenazepam (40 people) or phenazepam alone (30 people).",
+      endpoint: "The study defined response as a reduction of at least 50% in the total rating scale score by day 14. The paper calls this scale HDRS.",
+      chartLimit: "Only 20 people from the combination group continued Selank after day 14. The later subgroup observations cannot replace the original comparison.",
+    },
+    title: "Participants meeting the response criterion at day 14",
+    caption: "The results section reports rounded percentages for the original two groups. The comparison precedes the split into follow-up subgroups.",
+    table: { label: "Full paper in Russian · Methods and results, pp. 34–35", href: "https://doi.org/10.17116/jnevro20151156133-40" },
+    unit: "%", decimals: 0, scaleEnd: 50,
+    groups: [["Selank plus phenazepam", 40], ["Phenazepam alone", 23, "comparator"]],
+  },
   leuprolide: {
     claim: "pmid-21300339", pmid: "21300339", trial: "Endometriosis pain trial",
     control: "Continuous oral contraception",
@@ -840,6 +916,11 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("cetrorelix", "cetrorelix-lh-surge", "Ovarian stimulation", "One stimulation cycle", "cetrorelix"),
+  study("cjc-1295", "cjc-1295-safety", "Healthy adults", "28 days", "cjc-1295"),
+  study("hexarelin", "hexarelin-day-night", "Healthy men", "2 hours per test", "hexarelin"),
+  study("hgh", "gh-bone-mineral", "Adolescent growth hormone deficiency", "12 months", "hgh"),
+  study("selank", "selank-add-on", "Anxiety-related disorders", "14 days", "selank"),
   study("leuprolide", "endometriosis-pain", "Endometriosis", "48 weeks", "leuprolide"),
   study("ghrp-2", "ghrp-2-test-meal", "Healthy men", "Two visits", "ghrp-2"),
   study("ghrp-6", "ghrp-6-pituitary", "Macroprolactinoma subgroup", "2 hours", "ghrp-6"),

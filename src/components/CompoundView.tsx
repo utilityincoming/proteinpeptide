@@ -261,11 +261,19 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 function ClinicalContext({ id }: { id: string }) {
   const review = clinicalReviews[id];
   if (!review) return null;
-  const { kind, context, registry } = review;
+  const { kind, context, registry, followUp } = review;
   return (
     <details className="rounded-lg bg-nitrogen-wash px-3 text-sm leading-relaxed text-ink">
       <summary className="cursor-pointer py-3 font-semibold">Source context · {kind}</summary>
       <p className="pb-3">{context}</p>
+      {followUp && (
+        <div className="mb-3 border-l-2 border-nitrogen pl-3">
+          <a href={followUp.href} className="font-semibold text-nitrogen underline underline-offset-4">
+            {followUp.label}
+          </a>
+          <p className="mt-1">{followUp.note}</p>
+        </div>
+      )}
       {review.chartGap && <p className="pb-3"><strong className="block">Limits on charting this result</strong>{review.chartGap}</p>}
       {registry && (
         <a className="inline-block pb-3 text-nitrogen underline underline-offset-4" href={`https://clinicaltrials.gov/study/${registry.id}`}>

@@ -4,6 +4,7 @@ type Review = {
   kind: "Regulatory record" | "Biomarker" | "Diagnostic test" | "Clinical outcome" | "Physiology" | "Safety analysis";
   context: string;
   chartGap?: string;
+  followUp?: { label: string; href: string; note: string };
   registry?: { id: string; description: string };
 };
 
@@ -46,6 +47,11 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
     kind: "Physiology",
     context: "The 52 volunteers underwent resting-state scans at baseline and after five and 20 minutes. Researchers measured connectivity between the right amygdala and temporal cortex in three groups.",
     chartGap: "The abstract gives no group sizes or numerical connectivity changes. Brain imaging cannot establish anxiety relief.",
+    followUp: {
+      label: "Imaging paper · Regions and timing",
+      href: "https://doi.org/10.1134/S001249662001007X",
+      note: "The analysis included the amygdala and dorsolateral prefrontal cortex in both hemispheres. The comparison between the right amygdala and temporal cortex came from a post hoc analysis. It provides no symptom scores.",
+    },
   },
   "pmid-32271093": {
     kind: "Biomarker",
@@ -80,7 +86,12 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
   "aod-9604-igf": {
     kind: "Safety analysis",
     context: "The report covers 893 participants across six trials. METAOD005 studied 300 adults for 12 weeks. METAOD006 enrolled 534 and randomized 502. Its reported IGF-1 changes at weeks 12 and 24 combine groups.",
-    chartGap: "Table 1 omits group denominators and labels the 12-week changes in mmol/L. The later trial uses nmol/L. The units need confirmation before comparison.",
+    chartGap: "Table 1 omits the number with paired IGF-1 measurements and prints mmol/L. The later trial uses nmol/L. Both the analysis counts and units need confirmation.",
+    followUp: {
+      label: "FDA briefing, page 35",
+      href: "https://www.fda.gov/media/183584/download#page=39",
+      note: "The FDA reports 50 people assigned to each of six groups in METAOD005. The separately reported 502-person METAOD006 trial lasted twice as long. Its safety counts cannot supply the missing blood test counts.",
+    },
   },
   "pmid-23512415": {
     kind: "Biomarker",
@@ -112,6 +123,11 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
     kind: "Clinical outcome",
     context: "Researchers compared Selank (30 patients) with medazepam (32 patients) using Hamilton, Zung and Clinical Global Impression scales. The paper also describes a blood marker.",
     chartGap: "The abstract supplies neither group scores at a common visit nor a margin for testing equivalence.",
+    followUp: {
+      label: "Medvedev et al. · Add-on study",
+      href: "https://pubmed.ncbi.nlm.nih.gov/26356395/",
+      note: "The later 70-person study used phenazepam in both groups. Its day 14 response rates cannot estimate the difference between Selank and medazepam here.",
+    },
   },
   "pmid-17192294": {
     kind: "Clinical outcome",
@@ -122,11 +138,21 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
     kind: "Clinical outcome",
     context: "Thirteen people completed the laser resurfacing study. Blinded observers measured how long redness lasted. Participants also completed a questionnaire before treatment and at 12 weeks.",
     chartGap: "The abstract gives no time to resolution per group. A difference in patient satisfaction cannot stand in for the redness measurement.",
+    followUp: {
+      label: "Separate facial skin study · NCT05932732",
+      href: "https://clinicaltrials.gov/study/NCT05932732",
+      note: "The 27-person registry record concerns facial treatments and a composite skin assessment. It cannot supply time to redness resolution after laser resurfacing.",
+    },
   },
   "pmid-16352683": {
     kind: "Physiology",
     context: "Two randomized double-blind trials followed healthy adults aged 21 to 61 for 28 and 49 days. The paper describes a 2- to 10-fold rise in mean growth hormone for at least six days after a single exposure.",
-    chartGap: "The abstract gives a range across conditions without arm sizes or matching placebo values. The separate HIV study enrolled a different population.",
+    chartGap: "Group assignments do not reveal how many people contributed hormone measurements at each visit. The reported fold changes span different exposures.",
+    followUp: {
+      label: "FDA briefing, pages 33–34",
+      href: "https://www.fda.gov/media/183819/download#page=37",
+      note: "The FDA describes 35 active and seven placebo participants in study 1, then 20 active and four placebo participants in study 2.",
+    },
   },
   "igf1-mecasermin": {
     kind: "Regulatory record",
@@ -135,13 +161,23 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
   "pmid-16009165": {
     kind: "Clinical outcome",
     context: "The 185-person study compared cetrorelix and ganirelix. Researchers defined absence of a premature surge as luteinizing hormone below 10 IU/L on the trigger day. Neither group had a reported surge.",
-    chartGap: "The registry has no posted results and the abstract gives no group denominators. Zero observed events cannot establish equivalence.",
+    chartGap: "The registry has no posted results. We could not verify how many people in each group had a trigger-day measurement. Zero observed surges cannot establish equivalence.",
+    followUp: {
+      label: "Systematic review and supplement, Table SII",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10152179/#sup1",
+      note: "The review lists 185 participants with group counts of 87 and 89. Those counts total 176. The review also discusses clinical pregnancy, which is a different endpoint.",
+    },
     registry: { id: "NCT00298025", description: "Matching design and enrollment, phase 4, completed" },
   },
   "pmid-16038370": {
     kind: "Clinical outcome",
     context: "The study randomized 59 women with confirmed endometriosis in Taiwan. Investigators measured both the laparoscopy score and total symptom severity at 90 and 180 days.",
-    chartGap: "The abstract reports no significant difference. It omits the mean changes and numbers assessed by group at each visit.",
+    chartGap: "The 41-person efficacy sample clarifies attrition. The review’s pelvic tenderness comparison cannot supply group means for total symptom severity at both visits.",
+    followUp: {
+      label: "Cochrane review · Cheng 2005 study table",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10283345/#CD014788-tblf-0012",
+      note: "The review identifies 22 of 29 nafarelin recipients and 19 of 30 danazol recipients as eligible for efficacy analysis. At six months the review reports a risk ratio of 1.10 for complete resolution of pelvic tenderness (95% CI 0.67–1.81), with very low certainty.",
+    },
   },
   "pmid-15699539": {
     kind: "Physiology",
@@ -151,16 +187,31 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
     kind: "Physiology",
     context: "Seven volunteers took part in a placebo comparison. Researchers reported growth hormone across the full night, but the findings for cortisol and stage 4 sleep concern the first half of the night.",
     chartGap: "The abstract gives neither overnight growth hormone means by condition nor a numerical difference between them.",
+    followUp: {
+      label: "Loche et al. · Day and night study",
+      href: "https://pubmed.ncbi.nlm.nih.gov/9156035/",
+      note: "The separate eight-person experiment compared peak growth hormone over two hours in the morning and during sleep. Its values cannot stand in for the full-night averages in seven volunteers.",
+    },
   },
   "pmid-15292323": {
     kind: "Biomarker",
     context: "Twelve adolescents continued growth hormone and 12 stopped. In the group that stopped, mean IGF-I Z scores were −1.62 at baseline and −2.52 at both six and 12 months. These scores measure hormone levels relative to a reference population.",
     chartGap: "The abstract describes stable levels in the continuation group without giving the matching means. Stability cannot be entered as zero change.",
+    followUp: {
+      label: "Drake et al. · Bone mineral study",
+      href: "https://pubmed.ncbi.nlm.nih.gov/12679453/",
+      note: "Another report describes 24 adolescents with similar baseline characteristics and supplies bone mineral changes. The samples may overlap. Bone measurements cannot replace the missing IGF-I values.",
+    },
   },
   "pmid-12195242": {
     kind: "Clinical outcome",
     context: "The abstract mentions a positive clinical effect in 90% of cases involving degenerative retinal lesions. It does not say what visual function researchers measured or how much it changed.",
-    chartGap: "The percentage lacks a denominator, comparison group, time point and definition of response.",
+    chartGap: "The abstract does not define a positive response or specify whether the percentage counts patients or eyes. The review gives no matching control response rate.",
+    followUp: {
+      label: "Jain et al. · Review, section 6.4",
+      href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC13664938/#sec6dot4-ijms-27-08922",
+      note: "A later review describes 162 treated patients (324 eyes) and 46 patients receiving conventional therapy (92 eyes). It lists visual acuity, visual fields and retinal electrical activity. The review says randomization and blinding were unclear.",
+    },
   },
   "pmid-9509075": {
     kind: "Physiology",
@@ -178,20 +229,40 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
     kind: "Physiology",
     context: "Three men received alternating exposures to saline and Melanotan II in a single-blind phase 1 study. Investigators assessed pigmentation by reflectance and visual inspection one week after the study exposures ended.",
     chartGap: "Two men showed increased pigmentation. The abstract gives no separate saline-period reflectance estimate or parallel control group.",
+    followUp: {
+      label: "Vitiligo study · NCT07437560",
+      href: "https://clinicaltrials.gov/study/NCT07437560",
+      note: "The later registry record studies Melanotan II alongside phototherapy for vitiligo. It measures a disease severity score at 24 weeks. No results were posted at review. This cannot supply a saline-period reading for the pilot.",
+    },
   },
   "pmid-17147644": {
     kind: "Clinical outcome",
     context: "The median percentages of plantar ulcer area closed were 98.5% with the copper gel and 60.8% with vehicle. The paper separately reports the proportion reaching at least 98% closure and infections after immediate treatment.",
     chartGap: "The abstract lacks a common assessment time and group counts for median area closure. The medians cannot establish the percentage of people who healed completely.",
+    followUp: {
+      label: "Acute wound study · NCT07437586",
+      href: "https://clinicaltrials.gov/study/NCT07437586",
+      note: "A separate acute wound study tracks days to full skin coverage over 21 days. Its target of 60 participants and its follow-up window do not apply to diabetic plantar ulcers. The registry had no posted results at review.",
+    },
   },
   "pmid-1299794": {
     kind: "Clinical outcome",
     context: "The 16-person parallel study used one adaptation night, one baseline night and three study nights. The authors describe weak differences in recorded sleep efficiency and latency and no change in subjective sleep quality.",
     chartGap: "The abstract gives no nightly group means. A change in the placebo group may partly explain the recorded differences.",
+    followUp: {
+      label: "Monti et al. · Four-night crossover study",
+      href: "https://pubmed.ncbi.nlm.nih.gov/3583493/",
+      note: "Another study found that differences in stage 2 and non-REM sleep were already present at baseline. Crossover nights in that study cannot supply the missing parallel-group values here.",
+    },
   },
   "pmid-3622582": {
     kind: "Clinical outcome",
     context: "In the 14-person study, researchers recorded sleep at placebo baseline and at the start and end of a seven-night treatment period. They also report observations from the first night afterward.",
     chartGap: "The abstract gives no numerical sleep efficiency for each period. These observations cannot be pooled with the separate five-night study.",
+    followUp: {
+      label: "Separate sleep laboratory study",
+      href: "https://pubmed.ncbi.nlm.nih.gov/3792404/",
+      note: "A related report describes 18 patients in two age groups with a further week of follow-up. The reports do not establish whether participants overlapped, so their samples cannot be added together.",
+    },
   },
 };

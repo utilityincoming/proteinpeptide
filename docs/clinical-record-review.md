@@ -2,7 +2,7 @@
 
 At 3dfcecd the 30 profiles awaiting review had 43 clinical claim links to 41 distinct sources. We checked 37 PubMed records and abstracts, two archived labels, an FDA approval letter and a journal safety report. PubMed metadata matched the catalog DOIs and returned no correction or retraction links for the reviewed papers. This was a review of the cited evidence. It does not establish that the literature search is exhaustive.
 
-The first pass added trial charts to two profiles. A [deeper review](#deeper-review-of-16-profiles) added five more. The other 23 retain narrative evidence. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
+The first pass added trial charts to two profiles. A [deeper review](#deeper-review-of-16-profiles) added five more. The [follow-up review](#follow-up-on-the-eleven-profiles) added charts to five more profiles. The other 18 retain narrative evidence. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
 
 ## Chart decisions
 
@@ -27,9 +27,10 @@ The first pass added trial charts to two profiles. A [deeper review](#deeper-rev
 | Narrative evidence | Adiponectin, cosyntropin, FGF21, FGF23, follistatin, humanin, leptin, MOTS-c | Marker, test or endogenous measurement. A treatment chart requires a different study |
 | Narrative evidence | BPC-157, histrelin, IGF-1, sermorelin | Uncontrolled observations, regulatory evidence or a marker in another intervention’s trial |
 | Published after deeper review | Leuprolide, GHRP-2, GHRP-6, interferon alfa, kisspeptin-10 | Five outcomes with defined analysis groups and units |
-| Awaiting additional evidence | AOD-9604, cetrorelix, CJC-1295, DSIP, epitalon, GHK-Cu, hexarelin, HGH, melanotan II, nafarelin, Selank | See individual gaps below |
+| Chart for a distinct outcome or report | Cetrorelix, CJC-1295, hexarelin, HGH, Selank | The original limitations remain report-specific |
+| Further evidence needed for charts | AOD-9604, DSIP, epitalon, GHK-Cu, melanotan II, nafarelin | See follow-up decisions below |
 
-## Source inventory
+## Original source inventory
 
 Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. The [original extractions](clinical-drafts.json) document the published analyses. The sample column describes the publication unless otherwise specified.
 
@@ -104,7 +105,7 @@ We rechecked 19 PubMed reports and the AOD-9604 journal report on December 16, 2
 | Kisspeptin-10 | Baseline 4.1 and peak 12.4 IU/L | [Abstract and Figure 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC3380939/#F1) describe six men at the condition with maximal stimulation. The [study in women](https://pubmed.ncbi.nlm.nih.gov/22956346/) reports one-hour integrated responses by hormonal context. Keep it separate. |
 | Interferon alfa | Initial median relapse-free survival of 1.7 and 1.0 years | [Original abstract](https://pubmed.ncbi.nlm.nih.gov/8558223/) uses rounded values. The [follow-up](https://pmc.ncbi.nlm.nih.gov/articles/PMC7428054/) gives 1.72 and 0.98 years in the introduction and lists 286 in Table 2 versus 287 randomized. Figures 1A and 3A distinguish recurrence-free from overall survival. Avoid pooled E1690 estimates. |
 
-### Eleven profiles with unresolved evidence gaps
+### Eleven profiles flagged in the first deeper review
 
 The source-specific notes also appear in the profiles and the uncharted rows of the coverage report. A missing value indicates a limit of the material reviewed.
 
@@ -121,3 +122,28 @@ The source-specific notes also appear in the profiles and the uncharted rows of 
 | Melanotan II | Check whether separate saline-period reflectance measurements exist. The alternating exposures involved just three men. |
 | Nafarelin | Obtain the mean score changes and numbers assessed by group and visit for the Taiwanese study. [NCT03991520](https://clinicaltrials.gov/study/NCT03991520) studies anakinra. |
 | Selank | Obtain arm-specific anxiety ratings at a defined visit. The separate imaging study in healthy volunteers measures connectivity. |
+
+## Follow-up on the eleven profiles
+
+On December 16, 2026 we checked 14 original reports on 11 profiles against related publications, registry records, an FDA review of each of AOD-9604 and CJC-1295 and systematic review tables. Four additional PubMed reports and a second endpoint from the CJC-1295 paper support charts. The original missing values remain unplotted. Follow-up links and the limits of each comparison appear under Source context and in the trial coverage report.
+
+### Five additional chart decisions
+
+| Profile | Source and extraction | Interpretation |
+|---|---|---|
+| Cetrorelix | [Lee 2007, abstract](https://pubmed.ncbi.nlm.nih.gov/18054932/) reports 6/31 versus 13/30 premature LH surges. Dividing once gives 19.4% and 43.3%. The printed 43.4% differs by 0.1 percentage point. | This comparator received stimulation without cetrorelix. In the original Wilcox comparison with ganirelix, [Venetis, supplementary Table SII](https://pmc.ncbi.nlm.nih.gov/articles/PMC10152179/#sup1) lists 185 (87/89). The group counts total 176. Neither this table nor the registry establishes both trigger-day denominators. |
+| CJC-1295 | [Teichman](https://pubmed.ncbi.nlm.nih.gov/16352683/) reports two trials. The [FDA briefing](https://www.fda.gov/media/183819/download#page=37), printed pages 33–34 and 36–37, identifies 35 active and 7 placebo participants in study 1 and 20 and 4 in study 2. | Only study 1 contributes the reported adverse event rates of 33/35 and 2/7. The FDA review supplies these figures. The hormone claim is separate and IGF-1 remains a marker. [Sackmann-Sala](https://pmc.ncbi.nlm.nih.gov/articles/PMC2787983/) analyzed a subset of another study. |
+| Hexarelin | [Loche 1997, abstract](https://pubmed.ncbi.nlm.nih.gov/9156035/) reports four sessions in eight men. Peak GH averaged 61.2 μg/L during sleep and 58.2 μg/L in the morning after hexarelin. | The peak comparison was nonsignificant. Integrated response over two hours differed. Neither value replaces the missing full-night means in the separate seven-person report. |
+| HGH | [Drake 2003, abstract](https://pubmed.ncbi.nlm.nih.gov/12679453/) reports median whole-body bone mineral changes at 12 months of 6.0% and 2.4% in a randomized study of 24 adolescents. | The between-group P value was 0.074. The paper supplies interquartile ranges. Do not combine participants with the Carroll cohort or infer continuation-group IGF-I Z scores. |
+| Selank | [Medvedev 2015](https://pubmed.ncbi.nlm.nih.gov/26356395/), [Russian full text](https://doi.org/10.17116/jnevro20151156133-40), printed pages 34–35. Randomized open study of 70 adults. Response required at least a 50% reduction in total score. | The reported day 14 rates were 40% with Selank plus phenazepam and 23% with phenazepam alone (P = 0.14). Only 20 continued Selank afterward. Keep day 21 subgroups, the medazepam comparison and imaging results separate. |
+
+### Six profiles that still need evidence for a chart
+
+| Profile | Verified information | Remaining limitation |
+|---|---|---|
+| AOD-9604 | [FDA briefing p. 35](https://www.fda.gov/media/183584/download#page=39) confirms 50 per group in METAOD005. For METAOD006, [Table 2](https://www.jofem.org/tables/jem157wt.htm#outT2) reports 18 people with serious adverse events across 502 participants. The new claim gives each count and denominator. | Assignment counts cannot establish paired IGF-1 samples. Table 1 units remain unresolved. The METAOD006 safety counts describe a different study. |
+| DSIP | [Monti 1987](https://pubmed.ncbi.nlm.nih.gov/3583493/) identifies baseline sleep differences in a four-night crossover. [A separate report](https://pubmed.ncbi.nlm.nih.gov/3792404/) describes 18 people grouped by age. | Neither provides the original five- or seven-night numerical series. Participant overlap is unclear. |
+| Epitalon | [Jain, section 6.4](https://pmc.ncbi.nlm.nih.gov/articles/PMC13664938/#sec6dot4-ijms-27-08922) reports 162 treated patients and 46 conventional-care controls and lists retinal measurements. These details come from a secondary review. | [The indexed abstract](https://pubmed.ncbi.nlm.nih.gov/12195242/) does not define the unit behind the 90% figure. Do not convert eyes to patients or infer a control response rate. |
+| GHK-Cu | [NCT07437586](https://clinicaltrials.gov/study/NCT07437586) concerns acute wounds and [NCT05932732](https://clinicaltrials.gov/study/NCT05932732) concerns a facial treatment. Neither had posted results. [Bishop](https://pubmed.ncbi.nlm.nih.gov/1495150/) studied venous stasis ulcers. | These records cannot supply the plantar ulcer assessment time and counts or laser resurfacing redness estimates. |
+| Melanotan II | [NCT07437560](https://clinicaltrials.gov/study/NCT07437560) uses a 24-week vitiligo score alongside phototherapy. No posted results. [The separate pigmentation study](https://pubmed.ncbi.nlm.nih.gov/9113347/) involves melanotan I. | Neither supplies the original pilot’s missing saline-period reflectance data. |
+| Nafarelin | [Cochrane, Cheng 2005](https://pmc.ncbi.nlm.nih.gov/articles/PMC10283345/#CD014788-tblf-0012) confirms 22/29 and 19/30 eligible for efficacy evaluation. Analysis 4.1 reports a six-month risk ratio of 1.10 (95% CI 0.67–1.81) for complete resolution of pelvic tenderness, with very low certainty. | A relative estimate for tenderness cannot supply both groups’ total symptom scores or laparoscopy scores at each visit. |

@@ -6,6 +6,11 @@ import { provenance } from "./provenance";
 // Classify the plotted outcome by publication. A paper can also support
 // unrelated claims on other records, which must not inherit its chart.
 export const chartEndpoints = [
+  { id: "lh-surge", label: "Premature LH surge", pmids: ["18054932"] },
+  { id: "adverse-events", label: "Participants reporting adverse events", pmids: ["16352683"] },
+  { id: "gh-peak", label: "Peak growth hormone concentration", pmids: ["9156035"] },
+  { id: "bone-mineral", label: "Bone mineral content", pmids: ["12679453"] },
+  { id: "scale-response", label: "Rating scale response", pmids: ["26356395"] },
   { id: "pelvic-pain", label: "Pelvic pain score", pmids: ["21300339"] },
   { id: "meal-intake", label: "Test meal energy intake", pmids: ["15699539"] },
   { id: "gh-response", label: "Integrated growth hormone response", pmids: ["9509075"] },

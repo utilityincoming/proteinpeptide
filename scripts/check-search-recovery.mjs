@@ -11,12 +11,12 @@ try {
       const page = await browser.newPage({ viewport: { width, height: 850 }, colorScheme });
       page.setDefaultTimeout(8000);
       for (const keepSearch of [true, false]) {
-        await page.goto(base + "/?q=Hexarelin&chart=1");
+        await page.goto(base + "/?q=Epitalon&chart=1");
         const action = page.getByRole("button", { name: keepSearch ? /^Keep search/ : /^Clear search and keep/ });
         const count = Number((await action.textContent()).match(/\((\d+)\)/)[1]);
         assert(count > 0);
         await action.press("Enter");
-        assert.equal(await page.locator("#compound-search").inputValue(), keepSearch ? "Hexarelin" : "");
+        assert.equal(await page.locator("#compound-search").inputValue(), keepSearch ? "Epitalon" : "");
         assert.equal(new URL(page.url()).searchParams.has("chart"), !keepSearch);
         await page.locator("#catalog-results a[href^='/compounds/']").first().waitFor();
         assert.equal(await page.locator("#catalog-results a[href^='/compounds/']").count(), count);
