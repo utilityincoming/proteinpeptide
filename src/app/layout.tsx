@@ -12,13 +12,13 @@ import { siteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
 const sans = Source_Sans_3({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-sans",
   display: "swap",
 });
 
 const serif = Source_Serif_4({
-  subsets: ["latin"],
+  subsets: ["latin", "latin-ext"],
   variable: "--font-serif",
   weight: "400",
   display: "swap",
