@@ -1,8 +1,6 @@
-import { SearchOptions } from "./SearchOptions";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
-import { paletteResults } from "@/lib/quick-jump";
+import { useEffect, useMemo, useState } from "react";
 import type { JumpEntry } from "@/app/quick-jump/route";
 
 export default function PaletteSearch({ entries, error, retry, close }: {
@@ -11,13 +9,19 @@ export default function PaletteSearch({ entries, error, retry, close }: {
   retry: () => void;
   close: () => void;
 }) {
-  const search = useRef<HTMLInputElement>(null);
+  // Keep the input mounted and focused while code and data arrive independently.
+  const [tools, setTools] = useState<typeof import("./palette-tools")>();
+  const [loadFailed, setLoadFailed] = useState(false);
+  useEffect(() => {
+    import("./palette-tools").then(setTools, () => setLoadFailed(true));
+  }, []);
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
   const [guidesOnly, setGuidesOnly] = useState(false);
-  useEffect(() => { search.current?.focus(); }, []);
-  const { groups, shared, total } = paletteResults(entries ?? [], query, guidesOnly);
+  const results = useMemo(() => entries && tools?.paletteResults(entries, query, guidesOnly),
+    [tools, entries, query, guidesOnly]);
+  const { groups = [], shared, total = 0 } = results ?? {};
   const visible = groups.flatMap(group => group.items);
   const count = total === 1 ? "1 result" : `${total} results`;
   const status = shared
@@ -31,11 +35,11 @@ export default function PaletteSearch({ entries, error, retry, close }: {
       <input
         id="palette-search"
         aria-describedby={guidesOnly ? undefined : "comparison-hint"}
-        ref={search}
         type="search"
         value={query}
         onChange={(event) => { setQuery(event.target.value); setActive(-1); }}
         onKeyDown={(event) => {
+          if (event.nativeEvent.isComposing) return;
           if (event.key === "ArrowDown" || event.key === "ArrowUp") {
             if (!visible.length) return;
             event.preventDefault();
@@ -53,7 +57,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
         }}
         role="combobox"
         aria-autocomplete="list"
-        aria-controls="palette-options"
+        aria-controls={results ? "palette-options" : undefined}
         aria-expanded={visible.length > 0}
         aria-activedescendant={visible[active] ? `palette-option-${active}` : undefined}
         placeholder={guidesOnly ? "Guide title, question, or compound" : "Compound, class, comparison, or guide"}
@@ -72,11 +76,14 @@ export default function PaletteSearch({ entries, error, retry, close }: {
         Evidence guides only
       </label>
       <p role="status" className="mt-2 font-sans text-sm text-muted">
-        {error ? "Search could not load." : entries ? status : "Loading search…"}
+        {loadFailed ? "Suggestions unavailable. Reload the page to try again."
+          : error ? "Search could not load." : results ? status : "Loading search…"}
       </p>
       {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
-      <SearchOptions key={JSON.stringify([query, guidesOnly])} prefix="palette" groups={groups}
-        active={active} onChoose={close} />
+      {tools && results && (
+        <tools.SearchOptions key={JSON.stringify([query, guidesOnly])} prefix="palette" groups={groups}
+          active={active} onChoose={close} />
+      )}
       {!guidesOnly && !shared && <Link prefetch={false} href={fullSearch} onClick={close} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
         Open catalog filters
       </Link>}
