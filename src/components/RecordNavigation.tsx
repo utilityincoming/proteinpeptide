@@ -1,26 +1,74 @@
 "use client";
 
+import { useEffect, useMemo, useRef, useState } from "react";
+
 type Props = {
   findingId?: "clinical-chart" | "evidence-summary";
   structureFirst: boolean;
 };
 
-export function RecordNavigation({ findingId, structureFirst }: Props) {
+function recordSections({ findingId, structureFirst }: Props) {
   const structure = ["architecture", "Structure"];
   const finding = findingId ? [findingId, findingId === "clinical-chart" ? "Study chart" : "Summary"] : null;
-  const sections = [
+  return [
     ...(finding ? (structureFirst ? [structure, finding] : [finding, structure]) : [structure]),
     ["claims", "Evidence"],
     ["sources", "Sources"],
     ["related", "Related"],
   ];
+}
+
+export function RecordNavigation({ findingId, structureFirst }: Props) {
+  const sections = useMemo(() => recordSections({ findingId, structureFirst }), [findingId, structureFirst]);
+  const nav = useRef<HTMLElement>(null);
+  const [current, setCurrent] = useState("");
+
+  useEffect(() => {
+    const bar = nav.current;
+    if (!bar) return;
+    const targets = sections.map(([id]) => document.getElementById(id))
+      .filter((node): node is HTMLElement => node !== null);
+    if (!targets.length) return;
+
+    // Use the same reading line for native fragment jumps and manual scrolling.
+    let margin = 0;
+    let frame = 0;
+    const measure = () => {
+      frame = 0;
+      const line = Math.max(margin, bar.getBoundingClientRect().bottom) + 1;
+      const active = targets.findLast(target => target.getBoundingClientRect().top <= line);
+      setCurrent((active ?? targets[0]).id);
+    };
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(measure);
+    }
+    function resize() {
+      margin = parseFloat(getComputedStyle(targets[0]).scrollMarginTop) || 0;
+      schedule();
+    }
+    const observer = new ResizeObserver(resize);
+    observer.observe(bar);
+    observer.observe(bar.closest("article") ?? bar);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", resize);
+    resize();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", resize);
+      cancelAnimationFrame(frame);
+    };
+  }, [sections]);
+
+  const currentLabel = sections.find(([id]) => id === current)?.[1];
   const links = sections.map(([id, label]) => (
-    <a key={id} href={`#${id}`} className="inline-flex min-h-12 items-center text-nitrogen underline-offset-8 hover:underline">
+    <a key={id} href={`#${id}`} aria-current={current === id ? "location" : undefined}
+      className="inline-flex min-h-12 items-center text-nitrogen underline-offset-8 hover:underline aria-[current=location]:underline aria-[current=location]:decoration-2">
       {label}
     </a>
   ));
   return (
-    <nav aria-label="On this record" className="sticky top-[var(--site-header-height,0px)] z-20 border-b border-rule bg-paper-raised font-sans font-semibold">
+    <nav ref={nav} aria-label="On this record" className="sticky top-[var(--site-header-height,0px)] z-20 border-b border-rule bg-paper-raised font-sans font-semibold">
       <div className="mx-auto hidden max-w-5xl gap-8 px-8 sm:flex">{links}</div>
       <details className="relative px-5 text-sm sm:hidden"
         onKeyDown={event => {
@@ -32,7 +80,10 @@ export function RecordNavigation({ findingId, structureFirst }: Props) {
         onBlur={event => {
           if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false;
         }}>
-        <summary className="py-3.5 text-nitrogen">Jump to section</summary>
+        <summary className="py-3.5 text-nitrogen">
+          {currentLabel && <span className="float-right text-ink">{currentLabel}</span>}
+          Jump to section
+        </summary>
         <div className="absolute inset-x-0 top-full grid max-h-[60dvh] overflow-auto border-b border-rule bg-paper-raised px-5 shadow-sm"
           onClick={event => {
             const menu = event.currentTarget.closest("details");
