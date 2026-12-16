@@ -1,3 +1,4 @@
+import { guideCharts } from "@/lib/guide-charts";
 import { clinicalComparisons } from "./ClinicalStudyComparison";
 import { StudyDetails, TrialChart } from "./TrialChart";
 import Link from "next/link";
@@ -106,6 +107,12 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
         <JournalCorrection claim={finding} />
       </div>
       {chart && <StudyDetails study={chart.study} />}
+      {chart && guideCharts.filter(link => link.chart === chart).map(({ guide }) => (
+        <Link key={guide.slug} href={guide.path} prefetch={false}
+          className="flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">
+          {guide.title}
+        </Link>
+      ))}
       {chart && clinicalComparisons()
         .filter(({ trials }) => trials.some(trial => trial.chart === chart))
         .map(({ slugs, first, second }) => (

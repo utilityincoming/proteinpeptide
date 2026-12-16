@@ -5,6 +5,7 @@ import { correctionNotice } from "./correction-notices";
 import { GET as quickJump, type JumpEntry } from "../app/quick-jump/route";
 import { jumpResults, paletteResults } from "./quick-jump";
 import { guides } from "./guides";
+import { guideCharts } from "./guide-charts";
 import { passageReport } from "./passage-review";
 import { GET as comparisonData } from "../app/comparison-data/[slug]/route";
 import { chartEndpoints, clinicalClaims, findClinical } from "./clinical-research";
@@ -1379,4 +1380,22 @@ test("guide discovery includes research areas and only trials discussed in each 
   assert.deepEqual(paths("SURPASS 2"), ["/topics/glp-1-agonists"]);
   assert.deepEqual(paths("STEP 68"), []);
   assert.deepEqual(paths("SURPASS 40"), []);
+});
+
+test("guide links target the named trial on the corresponding compound profile", () => {
+  const links = guideCharts.map(({ guide, record, chart }) => {
+    assert.equal(profileLayout(record).chart, chart);
+    return [guide.slug, chart.trial].join("/");
+  });
+  assert.equal(new Set(links).size, links.length);
+  assert.deepEqual(links.sort(), [
+    "endocrine-trial-definitions/CLARINET",
+    "glp-1-agonists/STEP 1",
+    "glp-1-agonists/SURPASS-2",
+    "insulin-analogs/DEVOTE",
+    "metabolic-trial-design/ELIXA",
+    "metabolic-trial-design/STEP 1",
+    "promid-and-clarinet/CLARINET",
+    "promid-and-clarinet/PROMID",
+  ]);
 });

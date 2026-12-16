@@ -2,6 +2,7 @@ import { contentDates } from "@/lib/content-dates";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PairSummary } from "@/components/FeaturedComparisons";
+import { guideCharts } from "@/lib/guide-charts";
 import { guides, relatedGuides } from "@/lib/guides";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
@@ -25,6 +26,7 @@ export async function generateMetadata(props: Props) {
 export default async function TopicPage(props: Props) {
   const guide = await load(props);
   const url = absoluteUrl(guide.path);
+  const charts = guideCharts.filter(link => link.guide.slug === guide.slug);
   const records = [...new Set(guide.comparisons.flatMap(({ first, second }) => [first, second]))];
   const graph = {
     "@context": "https://schema.org",
@@ -73,11 +75,21 @@ export default async function TopicPage(props: Props) {
       )}
       <nav aria-label="Compound records" className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm">
         {records.map(record => (
-          <Link key={record.slug} href={`/compounds/${record.slug}`} className="text-nitrogen underline">
+          <Link key={record.slug} href={`/compounds/${record.slug}`} className="inline-flex min-h-11 items-center text-nitrogen underline">
             {record.name}
           </Link>
         ))}
       </nav>
+      {charts.length > 0 && (
+        <nav aria-label="Study charts" className="flex flex-wrap gap-x-4 text-sm">
+          {charts.map(({ record, chart }) => (
+            <Link key={record.slug} href={`/compounds/${record.slug}#clinical-chart`} prefetch={false}
+              className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
+              {chart.trial} chart ({record.name})
+            </Link>
+          ))}
+        </nav>
+      )}
       {guide.comparisons.map(({ key, first, second }) => (
         <section key={key} className="mt-8 border-t border-rule pt-5">
           <Link href={`/compare/${key}`} className="text-nitrogen underline">
