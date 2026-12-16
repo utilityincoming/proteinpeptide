@@ -1,4 +1,3 @@
-import { createHash } from "node:crypto";
 import { existsSync, globSync, readFileSync, statSync } from "node:fs";
 import { pathToFileURL } from "node:url";
 import { parse } from "node-html-parser";
@@ -73,22 +72,11 @@ export function locate(hit, sources) {
 function main() {
   const files = globSync(".next/server/app/**/*.html").sort();
   const sources = globSync("src/**/*.{ts,tsx,mdx}").filter(f => !f.endsWith(".test.ts"));
-  const index = sources.sort().map(file => [file, readFileSync(file, "utf8")]);
-  // Preview checkouts can have timestamps from a different clock. Compare the
-  // actual input files across the build when the verifier runs both steps.
-  const digest = createHash("sha256").update(JSON.stringify(index)).digest("hex");
-  if (process.argv[2] === "--source-hash") {
-    console.log(digest);
-    return;
+  const built = existsSync(".next/BUILD_ID") && statSync(".next/BUILD_ID").mtimeMs;
+  if (!files.length || !built || sources.some(f => statSync(f).mtimeMs > built)) {
+    throw new Error("Missing or stale production pages. Run npm run build before check:voice.");
   }
-  if (!files.length || !existsSync(".next/BUILD_ID")) {
-    throw new Error(`Missing production build in ${process.cwd()} (${files.length} HTML files). Run npm run build first.`);
-  }
-  const built = statSync(".next/BUILD_ID").mtimeMs;
-  const expected = process.env.VOICE_SOURCE_HASH;
-  if (expected ? expected !== digest : sources.some(f => statSync(f).mtimeMs > built)) {
-    throw new Error("Sources changed since the build. Run npm run build before check:voice.");
-  }
+  const index = sources.map(file => [file, readFileSync(file, "utf8")]);
   let count = 0;
   for (const file of files) {
     const html = readFileSync(file, "utf8");
