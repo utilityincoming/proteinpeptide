@@ -19,7 +19,7 @@ export type TrialChart = {
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
 };
 
-// Group estimates from each abstract's Results, with the comparator last.
+// Group estimates from each abstract, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
   lanreotide: {
@@ -292,6 +292,49 @@ const charts = {
     unit: " pp", decimals: 2, scaleEnd: -2,
     groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
   },
+  "insulin-lispro": {
+    claim: "pmid-25011946", pmid: "25011946", trial: "4B",
+    study: {
+      participants: 627, registryId: "NCT00960661",
+      population: "People with type 2 diabetes whose blood glucose remained above target after 12 weeks of insulin glargine adjustment.",
+      design: "This open-label trial randomly assigned participants to add exenatide or mealtime insulin lispro. Both groups continued insulin glargine and metformin.",
+      endpoint: "Mean change in HbA1c from randomization to week 30. Researchers tested whether exenatide met a prespecified noninferiority margin against insulin lispro.",
+      chartLimit: "Similar HbA1c changes can accompany different outcomes. Average weight fell with exenatide and rose with lispro. Participants reported more gastrointestinal side effects with exenatide.",
+    },
+    title: "HbA1c change at 30 weeks",
+    caption: "Mean change in HbA1c in percentage points (pp) after adding exenatide or insulin lispro.",
+    unit: " pp", decimals: 2, scaleEnd: -1.5,
+    groups: [["Exenatide", -1.13], ["Insulin lispro", -1.10, "comparator"]],
+  },
+  "insulin-aspart": {
+    claim: "pmid-24443830", pmid: "24443830", trial: "BEGIN VICTOZA ADD-ON",
+    study: {
+      participants: 177,
+      population: "People with type 2 diabetes whose HbA1c remained at least 7% after 104 weeks on insulin degludec and metformin.",
+      design: "Researchers randomly assigned 88 people to add liraglutide and 89 to add insulin aspart with the largest meal. Both groups continued insulin degludec and metformin.",
+      endpoint: "Mean change in HbA1c during the 26 weeks after randomization.",
+      chartLimit: "The chart excludes 236 people whose HbA1c was already below 7%. They continued their previous treatment in a separate observational group.",
+    },
+    title: "HbA1c change at 26 weeks",
+    caption: "Mean change in HbA1c in percentage points (pp) among the 177 randomized participants.",
+    unit: " pp", decimals: 2, scaleEnd: -1,
+    groups: [["Liraglutide", -0.74], ["Insulin aspart", -0.39, "comparator"]],
+  },
+  etelcalcetide: {
+    claim: "pmid-28097355", pmid: "28097355", trial: "Etelcalcetide trials A and B",
+    study: {
+      participants: 1023,
+      population: "People receiving hemodialysis who had moderate to severe secondary hyperparathyroidism.",
+      design: "Two phase 3 trials randomly assigned participants to etelcalcetide or placebo for 26 weeks. Trial A enrolled 508 people and trial B enrolled 515.",
+      endpoint: "The primary endpoint was a drop of more than 30% from baseline in mean parathyroid hormone (PTH) during weeks 20–27.",
+      chartLimit: "Each trial had its own placebo group. The bars show the percentage of participants who reached the threshold. They do not measure the size of the average PTH decrease.",
+    },
+    title: "Parathyroid hormone response in two trials",
+    caption: "Participants whose mean PTH fell by more than 30% from baseline during weeks 20–27.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["Trial A · Etelcalcetide", 74.0], ["Trial A · Placebo", 8.3, "comparator"],
+      ["Trial B · Etelcalcetide", 75.3], ["Trial B · Placebo", 9.6, "comparator"]],
+  },
   egf: {
     claim: "pmid-29902542", pmid: "29902542", trial: "EGF foot ulcer trial",
     study: {
@@ -506,6 +549,9 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("insulin-lispro", "4b", diabetes, "30 weeks", "exenatide", "insulin-lispro"),
+  study("insulin-aspart", "begin-victoza-add-on", diabetes, "26 weeks", "liraglutide", "insulin-aspart"),
+  study("etelcalcetide", "etelcalcetide", "Hemodialysis with secondary hyperparathyroidism", "26 weeks", "etelcalcetide"),
   study("egf", "egf-foot-ulcer", "Diabetic ulcers", "Up to 12 weeks", "egf"),
   study("epo", "choir", "Chronic kidney disease and anemia", "Median 16 months", "epo"),
   study("thymosin-alpha-1", "tests", "Sepsis", "28 days", "thymosin-alpha-1"),

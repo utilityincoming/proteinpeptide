@@ -290,9 +290,9 @@ const studies: Record<string, Claim[]> = {
       "The estimate describes one study arm. Of 1,108 participants with follow-up radiographs, 511 completed five years."),
   ],
   "etelcalcetide": [
-    paper("clinical", 28097355, "Block et al., JAMA", "2017-01",
-      "In trial A of two randomized trials in hemodialysis patients with secondary hyperparathyroidism, mean parathyroid hormone during weeks 20–27 was 384 pg/mL with etelcalcetide and 897 pg/mL with placebo.",
-      "This biochemical endpoint cannot establish a difference in fracture risk."),
+    checkedStudy(28097355, "Block et al., JAMA", "2017-01",
+      "Two randomized trials measured parathyroid hormone (PTH) in people receiving hemodialysis who had secondary hyperparathyroidism. In trial A, mean PTH during weeks 20–27 was 384 pg/mL with etelcalcetide and 897 pg/mL with placebo. In trial B, the corresponding means were 363 and 960 pg/mL.",
+      "This biochemical endpoint cannot establish a difference in fracture risk.", "2026-12-16"),
     {
       id: "etelcalcetide-mechanism", tier: "reference", date: "2026-03-08", checkedOn: "2026-12-15",
       source: "Parsabiv prescribing information, SPL version 15. Section 12.1.",

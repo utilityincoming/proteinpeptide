@@ -1413,7 +1413,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "etelcalcetide",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "Etelcalcetide",
     aliases: ["Parsabiv"],
     kind: "peptide",

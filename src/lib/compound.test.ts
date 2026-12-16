@@ -1140,7 +1140,7 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "dulaglutide", "egf", "epo", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
+    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro",
     "lanreotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "thymosin-alpha-1", "tirzepatide",
   ]);
@@ -1173,7 +1173,7 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
   for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
-      ["GetGoal Duo-2", "Cagrilintide phase 2"].includes(chart.trial) ? 2 : 1);
+      ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B"].includes(chart.trial) ? 2 : 1);
     for (const [, value] of chart.groups) {
       assert.ok(Math.abs(value) <= Math.abs(chart.scaleEnd), chart.trial);
     }
@@ -1182,6 +1182,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["25011946", 627], ["24443830", 177], ["28097355", 1023],
     ["29902542", 167], ["17108343", 1432], ["39814420", 1106],
     ["34798060", 706], ["38330987", 387], ["38092790", 248],
     ["9589248", 382], ["10996576", 1255], ["11346808", 1637], ["22982184", 86],
@@ -1320,7 +1321,7 @@ test("chart search understands trial spacing and keeps study numbers separate fr
   }
   assert.ok(!jumpResults(entries, "STEP 1", true).some(e => e.study));
   const charts = paletteResults(entries, "HbA1c", false, { filter: "Clinical charts" });
-  assert.equal(charts.total, 5);
+  assert.equal(charts.total, 7);
   assert.equal(charts.destination, undefined);
 });
 
@@ -1330,7 +1331,8 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   const all = findClinical(rows, { ...filters, chart: "1" });
   const expected = {
     cardiovascular: ["DEVOTE", "ELIXA", "EXSCEL", "LEADER", "REWIND"],
-    hba1c: ["52-week trial", "AWARD-6", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
+    pth: ["Etelcalcetide trials A and B"],
+    hba1c: ["4B", "52-week trial", "AWARD-6", "BEGIN VICTOZA ADD-ON", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
     weight: ["Cagrilintide phase 2", "Mazdutide phase 2", "Retatrutide phase 2", "STEP 1", "SURMOUNT-5", "Survodutide phase 2"],
     "vertebral-fractures": ["Fracture prevention trial", "PROOF"],
     "wound-closure": ["Diabetic ulcer trial", "EGF foot ulcer trial"],
@@ -1469,4 +1471,27 @@ test("wound healing, hemoglobin targets and sepsis retain their analysis units",
   assert.match(tests.caption, /no clear survival benefit/);
   assert.deepEqual(tests.groups.map(([, n]) => n),
     [127 / 542, 132 / 547].map(n => Number((100 * n).toFixed(1))));
+});
+
+test("insulin add-on charts exclude shared treatments and the observational arm", () => {
+  const lispro = profileLayout(getCompound("insulin-lispro")!).chart!;
+  const aspart = profileLayout(getCompound("insulin-aspart")!).chart!;
+  assert.deepEqual(lispro.arms, ["exenatide", "insulin-lispro"]);
+  assert.deepEqual(aspart.arms, ["liraglutide", "insulin-aspart"]);
+  assert.deepEqual(lispro.groups.map(([, n]) => n), [-1.13, -1.10]);
+  assert.deepEqual(aspart.groups.map(([, n]) => n), [-0.74, -0.39]);
+  assert.equal(aspart.study.participants, 88 + 89);
+  assert.match(aspart.study.chartLimit, /236/);
+  for (const [slug, pmid] of [["insulin-glargine", "25011946"], ["insulin-degludec", "24443830"]]) {
+    assert.equal(clinicalClaims([getCompound(slug)!]).find(row => row.id === "pmid-" + pmid)!.chart, undefined);
+  }
+});
+
+test("etelcalcetide response rates use each trial’s own denominators", () => {
+  const chart = profileLayout(getCompound("etelcalcetide")!).chart!;
+  assert.equal(chart.study.participants, 508 + 515);
+  assert.deepEqual(chart.groups.map(([label, value]) => [label, value]), [
+    ["Trial A · Etelcalcetide", 188 / 254], ["Trial A · Placebo", 21 / 254],
+    ["Trial B · Etelcalcetide", 192 / 255], ["Trial B · Placebo", 25 / 260],
+  ].map(([label, rate]) => [label, Number((100 * Number(rate)).toFixed(1))]));
 });

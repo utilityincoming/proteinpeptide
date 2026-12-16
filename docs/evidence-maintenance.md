@@ -29,3 +29,9 @@ The 2026-12-16 directory release uses published results for SURMOUNT-5 (PMID 403
 - [Cagrilintide](https://pubmed.ncbi.nlm.nih.gov/34798060/) uses the paper’s week 26 estimates assuming adherence. The chart includes the highest cagrilintide group, liraglutide and pooled placebo. The [registry](https://clinicaltrials.gov/study/NCT03856047#results) also reports descriptive means from a different analysis. Keep these separate.
 - [Survodutide](https://pubmed.ncbi.nlm.nih.gov/38330987/) uses the planned-treatment analysis. All five estimates match the [registry primary outcome](https://clinicaltrials.gov/study/NCT04667377#results) to one decimal place. Keep the [correction notice](https://pubmed.ncbi.nlm.nih.gov/41421369/) visible until its scope is confirmed.
 - [Mazdutide](https://pubmed.ncbi.nlm.nih.gov/38092790/) uses the 24-week interim analysis. The placebo mean increased 1.0%. Verify both directions from the same zero with the browser chart check.
+
+### Insulin comparisons and parathyroid hormone
+
+- [4B](https://pubmed.ncbi.nlm.nih.gov/25011946/) compares exenatide and insulin lispro after 12 weeks of optimization. Glargine and metformin continued in both groups. The chart uses change from randomization at 30 weeks.
+- [BEGIN VICTOZA ADD-ON](https://pubmed.ncbi.nlm.nih.gov/24443830/) compares 88 participants assigned to liraglutide and 89 assigned to insulin aspart. The chart excludes the 236 participants in the observational group. Both randomized arms continued degludec and metformin.
+- [Etelcalcetide](https://pubmed.ncbi.nlm.nih.gov/28097355/) reports two trials on one page. The chart shows the proportion with a greater than 30% drop in mean PTH. Trial A reports 188/254 versus 21/254. Trial B reports 192/255 versus 25/260. Keep the paired comparisons separate from the mean concentrations in the text.
