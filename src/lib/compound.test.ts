@@ -1050,7 +1050,7 @@ test("comparison search resolves brand names on distinct sides of an existing pa
 test("palette groups keep the top result and include matching guides and comparisons", async () => {
   const entries: JumpEntry[] = await quickJump().json();
   const { groups, total } = paletteResults(entries, "semaglutide", false);
-  assert.deepEqual(groups.map(group => group.title), ["Compounds", "Evidence guides", "Comparisons"]);
+  assert.deepEqual(groups.map(group => group.title), ["Compounds", "Clinical charts", "Evidence guides", "Comparisons"]);
   assert.equal(groups[0].items[0].href, "/compounds/semaglutide");
   assert.ok(total > 8);
   assert.equal(new Set(groups.flatMap(group => group.items.map(item => item.href))).size, 8);
@@ -1281,4 +1281,39 @@ test("search prioritizes alias prefixes and matches partial brands on either sid
   const metadata = { name: "Example", label: "Monograph", href: "/compounds/example", terms: "wego" };
   assert.equal(jumpResults([metadata, ...entries], "wego", false)[0].href, "/compounds/semaglutide");
   assert.equal(jumpResults(entries, "Ozem vs Wego", false).length, 0);
+});
+
+test("quick search links every verified trial and PMID to the chart with its endpoint", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const charts = entries.filter(entry => entry.study);
+  const records = compounds.filter(record => profileLayout(record).chart);
+  assert.equal(charts.length, records.length);
+  for (const record of records) {
+    const chart = profileLayout(record).chart!;
+    const href = `/compounds/${record.slug}#clinical-chart`;
+    const entry = charts.find(item => item.href === href);
+    assert.deepEqual(entry?.study, { compound: record.name, endpoint: chart.title, pmid: chart.pmid });
+    for (const query of [chart.trial, chart.pmid, `PMID: ${chart.pmid}`]) {
+      assert.equal(paletteResults(entries, query, false).destination?.href, href, query);
+    }
+    assert.ok(jumpResults(entries, chart.title, false).includes(entry!));
+    assert.equal(paletteResults(entries, record.name, false).destination?.href, "/compounds/" + record.slug);
+  }
+});
+
+test("chart search understands trial spacing and keeps study numbers separate from endpoints", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const trials = (q: string) => jumpResults(entries, q, false).filter(e => e.study).map(e => e.name);
+  for (const term of ["STEP1", "STEP-1", "Wegovy 68 weeks", "weight change"]) {
+    assert.deepEqual(trials(term), ["STEP 1"]);
+  }
+  assert.deepEqual(trials("SURPASS 2"), ["SURPASS-2"]);
+  assert.deepEqual(trials("HbA1c 40 weeks"), ["SURPASS-2"]);
+  for (const term of ["STEP 2", "STEP 68", "SURPASS 40", "3356718", "Wegovy vs Zepbound"]) {
+    assert.deepEqual(trials(term), [], term);
+  }
+  assert.ok(!jumpResults(entries, "STEP 1", true).some(e => e.study));
+  const charts = paletteResults(entries, "HbA1c", false, { filter: "Clinical charts" });
+  assert.equal(charts.total, 3);
+  assert.equal(charts.destination, undefined);
 });

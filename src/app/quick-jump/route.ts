@@ -1,3 +1,4 @@
+import { profileLayout } from "@/lib/profile-layout";
 import { guides } from "@/lib/guides";
 import { compounds } from "@/lib/catalog";
 import { classPath, classRow, hubs } from "@/lib/class-hubs";
@@ -11,6 +12,7 @@ export type JumpEntry = {
   label: string;
   terms: string;
   question?: string;
+  study?: { compound: string; endpoint: string; pmid: string };
   aliases?: string[];
 };
 export function GET() {
@@ -29,6 +31,17 @@ export function GET() {
       ].join(" "),
     };
   });
+  for (const record of compounds) {
+    const { chart } = profileLayout(record);
+    if (!chart) continue;
+    entries.push({
+      name: chart.trial,
+      href: `/compounds/${record.slug}#clinical-chart`,
+      label: "Clinical chart",
+      terms: record.aliases.join(" "),
+      study: { compound: record.name, endpoint: chart.title, pmid: chart.pmid },
+    });
+  }
   for (const h of hubs)
     entries.push({
       name: h.meta.label,
