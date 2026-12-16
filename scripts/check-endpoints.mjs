@@ -10,7 +10,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     page.setDefaultTimeout(7000);
     const endpoint = page.getByRole("combobox", { name: "Chart endpoint" });
-    const links = page.locator('main a[href$="#clinical-chart"]');
+    const links = page.locator('#clinical-results a[href$="#clinical-chart"]');
     await page.goto(new URL("/compare#clinical-comparisons", url).href);
     await page.getByRole("link", { name: /Search these studies by endpoint/ }).click();
     await page.waitForURL(url + "?comparison=1");
@@ -27,6 +27,12 @@ try {
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
     assert.equal(await links.count(), 20);
+    const directory = page.locator("#clinical-charts");
+    await directory.locator("summary").press("Enter");
+    const destinations = locator => locator.evaluateAll(nodes => nodes.map(a => a.href).sort());
+    assert.deepEqual(await destinations(directory.locator("a")), await destinations(links));
+    assert.equal(await directory.locator("h2").count(), 11);
+    await directory.locator("summary").press("Enter");
     const studies = page.locator('main a[href$="#clinical-studies"]');
     const pairs = [
       "semaglutide-vs-tirzepatide", "dulaglutide-vs-liraglutide", "exenatide-vs-lixisenatide",
