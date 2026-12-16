@@ -16,7 +16,12 @@ export function isIndexablePair(a: Compound, b: Compound): boolean {
   return comparisonPair(a, b).tier === "core";
 }
 
+// The catalog is fixed for a deployment. Reuse the same ordered core list
+// across static params, class hubs, chart links and sitemap generation.
+let corePairs: readonly ReturnType<typeof comparisonPair>[] | undefined;
+
 export function indexableComparisonPairs() {
+  if (corePairs) return corePairs;
   const sorted = [...compounds].sort((a, b) => a.slug < b.slug ? -1 : a.slug > b.slug ? 1 : 0);
   const pairs = [];
   for (let i = 0; i < sorted.length; i++) {
@@ -25,7 +30,8 @@ export function indexableComparisonPairs() {
       if (pair.tier === "core") pairs.push(pair);
     }
   }
-  return pairs;
+  corePairs = Object.freeze(pairs);
+  return corePairs;
 }
 
 export function latestReview(first: Compound, second: Compound) {
