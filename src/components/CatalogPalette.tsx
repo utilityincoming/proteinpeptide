@@ -1,12 +1,8 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import PaletteSearch from "./PaletteSearch";
 import { useEffect, useRef, useState } from "react";
 import { useQuickJump } from "./useCatalogSearch";
-
-const PaletteSearch = dynamic(() => import("./PaletteSearch"), {
-  loading: () => <p role="status" className="min-h-12 text-muted">Loading search…</p>,
-});
 
 export function CatalogPalette() {
   const button = useRef<HTMLButtonElement>(null);
