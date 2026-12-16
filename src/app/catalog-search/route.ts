@@ -11,14 +11,14 @@ export function GET() {
   return Response.json(compounds.map((compound): SearchEntry => {
     const { name, slug, aliases, market, molecularClass, part } = compound;
     const { chains, notation, weight, count, formula } = molecularData(compound);
-    const { chart } = profileLayout(compound);
+    const { chart, studies } = profileLayout(compound);
     return {
       name, slug, kind: compound.kind, part, evidence: evidenceStatus(compound), market, category: molecularClass, weight, count, tiers: tiersPresent(compound), verified: hasVerifiedClaims(compound),
       hasChart: Boolean(chart),
       chartTrial: chart?.trial,
       names: [name, ...aliases].map((value) => value.toLowerCase()),
       text: [name, slug, ...aliases, CLASS_META[molecularClass].label, PART_META[part].label,
-        MARKET_META[market].label, compound.overview, notation, formula, chart?.trial, chart?.title,
+        MARKET_META[market].label, compound.overview, notation, formula, ...studies.flatMap(({ chart }) => [chart.trial, chart.title, chart.pmid]),
         ...citedClaims(compound).map((claim) => claim.summary ?? claim.text)].join(" ").toLowerCase(),
       sequences: chains.map((chain) => chain.sequence.toLowerCase()),
     };

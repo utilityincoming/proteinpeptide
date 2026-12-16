@@ -15,3 +15,11 @@ Open the claim and compare its wording with the exact passage and version. Recor
 During each comparison review, list the population, endpoint and follow-up implied by the page and its search aliases. Search PubMed and ClinicalTrials.gov for both compounds together and check for newly published results, corrections and retractions. Distinguish direct trials from common comparators. Check that each relevant head-to-head publication appears on both compound records, in clinical search and on the comparison with the right endpoint and units. Record gaps even when every existing passage has a check date.
 
 On 2026-12-16 the semaglutide and tirzepatide review added [SURMOUNT-5](https://pubmed.ncbi.nlm.nih.gov/40353578/) for weight change at 72 weeks. The abstract and [NCT05822830](https://clinicaltrials.gov/study/NCT05822830) identify the primary outcome. The chart uses the published estimates. SURPASS-2 covers HbA1c at 40 weeks. STEP 1 provides placebo context. The regression test checks coverage of those two direct endpoints. It cannot detect future publications.
+
+### Trial coverage report
+
+Run `npm run --silent check:trials` to produce the weekly trial-coverage artifact locally. For every compound, it lists the number of clinical claims, links to charted trials and source links for claims without charts. Missing checks on a listed intervention or ambiguous endpoint assignments fail the job. Uncharted sources are leads for editorial review. They can include regulatory labels, biomarkers or background treatments that should never inherit a treatment chart.
+
+For a new trial, check the intervention arms, population, measurement time, endpoint and units against the publication. Record each distinct outcome with its own limitation. Compare the registry and paper, check corrections, and add only the compounds being compared to the intervention list. Confirm each cited claim passes the source and passage checks. A clean report cannot establish that every relevant publication has been found.
+
+The 2026-12-16 directory release uses published results for SURMOUNT-5 (PMID 40353578), AWARD-6 (PMID 25018121) and GetGoal-X (PMID 23698396). GetGoal-X enrolled 318 and 316 participants in the two arms. The AWARD-6 record carries the catalog’s outstanding journal correction notice.

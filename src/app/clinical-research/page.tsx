@@ -1,3 +1,4 @@
+import { trials } from "@/lib/trial-charts";
 import { clinicalComparisons } from "@/components/ClinicalStudyComparison";
 import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
@@ -19,8 +20,8 @@ export default function ClinicalResearch() {
   const rows = clinicalClaims(compounds).map(row => ({
     ...row,
     comparisons: row.chart ? studies
-      .filter(({ trials }) => trials.some(({ record, chart }) =>
-        record.slug === row.slug && chart.claim === row.id))
+      .filter(({ trials, headToHead }) => headToHead?.chart.pmid === row.chart?.pmid ||
+        trials.some(({ chart }) => chart.pmid === row.chart?.pmid))
       .map(({ slugs, first, second }) => ({
         href: `/compare/${slugs}#clinical-studies`,
         label: `Compare ${first.name} and ${second.name} studies`,
@@ -44,6 +45,16 @@ export default function ClinicalResearch() {
           A chart link appears only beside the claim it illustrates. Study comparisons show
           populations, endpoints and limitations side by side. Some trials measured different outcomes.
         </p>
+      </details>
+      <details className="mb-5 rounded-xl border border-rule bg-paper-raised px-4">
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Browse all {trials.length} trial records</summary>
+        <ul className="grid gap-x-5 pb-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[...trials].sort((a,b) => a.trial.localeCompare(b.trial, "en")).map(chart => (
+            <li key={chart.pmid}><Link prefetch={false} href={chart.path} className="block min-h-11 border-t border-rule py-2 text-nitrogen hover:underline">
+              {chart.trial}<span className="block text-sm text-muted">{chart.title}</span>
+            </Link></li>
+          ))}
+        </ul>
       </details>
       <Suspense fallback={<p>Loading citations…</p>}><Research rows={rows} /></Suspense>
     </div>

@@ -1,3 +1,4 @@
+import { trials as trialIndex } from "./trial-charts";
 import sitemap from "../app/sitemap";
 import { hubs } from "./class-hubs";
 import { profileLayout } from "./profile-layout";
@@ -1139,19 +1140,22 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "dulaglutide", "exenatide", "filgrastim", "insulin-degludec", "insulin-detemir", "insulin-glulisine",
+    "dulaglutide", "exenatide", "filgrastim", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
     "lanreotide", "liraglutide", "lixisenatide", "octreotide", "palifermin", "pasireotide",
     "pegfilgrastim", "semaglutide", "tirzepatide",
   ]);
   for (const record of plotted) {
-    const { chart, finding } = profileLayout(record);
-    assert.equal(finding!.id, chart!.claim);
-    const signs = new Set(chart!.groups.map(([, n]) => Math.sign(n)));
-    assert.equal(signs.size, 1);
-    assert.ok(!signs.has(0));
-    for (const change of [{ url: undefined }, { checkedOn: undefined }, { limitation: undefined }, { placeholder: true }]) {
-      const claims = record.claims.map(c => c.id === finding!.id ? { ...c, ...change } : c);
-      assert.equal(profileLayout({ ...record, claims }).chart, undefined);
+    for (const { chart, finding } of profileLayout(record).studies) {
+      assert.equal(finding.id, chart.claim);
+      const signs = new Set(chart.groups.map(([, n]) => Math.sign(n)));
+      assert.equal(signs.size, 1);
+      assert.ok(!signs.has(0));
+      for (const change of [{ url: undefined }, { checkedOn: undefined }, { limitation: undefined }, { placeholder: true }]) {
+        const claims = record.claims.map(c => c.id === finding.id ? { ...c, ...change } : c);
+        const layout = profileLayout({ ...record, claims });
+        assert.ok(!layout.studies.some(s => s.chart.pmid === chart.pmid));
+        assert.notEqual(layout.chart?.pmid, chart.pmid);
+      }
     }
   }
 });
@@ -1167,9 +1171,7 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 });
 
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
-  for (const compound of compounds) {
-    const { chart } = profileLayout(compound);
-    if (!chart) continue;
+  for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
       chart.trial === "GetGoal Duo-2" ? 2 : 1);
     for (const [, value] of chart.groups) {
@@ -1180,14 +1182,13 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["40353578", 751], ["25018121", 599], ["23698396", 634],
     ["25014687", 204], ["15602019", 212], ["15718314", 928],
     ["19704057", 85], ["24423324", 358], ["1711156", 211], ["28605603", 7637],
     ["18204830", 582], ["27222510", 894], ["31189511", 9901], ["28910237", 14752],
     ["26630143", 6068], ["33567185", 1961], ["34170647", 1879], ["27295427", 9340],
   ]);
-  for (const compound of compounds) {
-    const { chart } = profileLayout(compound);
-    if (!chart) continue;
+  for (const chart of trialIndex) {
     const { study, pmid } = chart;
     assert.equal(study.participants, totals.get(pmid), chart.trial);
     for (const field of [study.population, study.design, study.endpoint, study.chartLimit]) {
@@ -1209,20 +1210,21 @@ test("clinical chart links match the profile claim, including shared publication
   const chartRows = findClinical(rows, filters);
   const entries: SearchEntry[] = await catalogSearch().json();
   const catalogCharts = searchCatalog(entries, { ...emptyFilters, chart: "1" });
-  assert.deepEqual(chartRows.map(r => r.slug).sort(), catalogCharts.map(e => e.slug).sort());
+  assert.deepEqual([...new Set(chartRows.map(r => r.slug))].sort(), catalogCharts.map(e => e.slug).sort());
   for (const row of chartRows) {
-    const { chart } = profileLayout(getCompound(row.slug)!);
+    const { studies } = profileLayout(getCompound(row.slug)!);
+    const chart = studies.find(s => s.chart.pmid === row.chart?.pmid)?.chart;
     assert.equal(row.id, chart!.claim);
     assert.equal(row.chart?.trial, chart!.trial);
-    assert.equal(catalogCharts.find(e => e.slug === row.slug)?.chartTrial, chart!.trial);
+    assert.equal(catalogCharts.find(e => e.slug === row.slug)?.chartTrial, studies[0].chart.trial);
   }
-  assert.deepEqual(findClinical(rows, { ...filters, q: "34170647" }).map(r => r.slug), ["tirzepatide"]);
+  assert.deepEqual(findClinical(rows, { ...filters, q: "34170647" }).map(r => r.slug), ["semaglutide", "tirzepatide"]);
   assert.deepEqual(findClinical(rows, { ...filters, q: "STEP 1", source: "PubMed", year: "2021" })
     .map(r => r.slug), ["semaglutide"]);
-  assert.deepEqual(findClinical(rows, { ...filters, q: "34170647", compound: "semaglutide" }), []);
+  assert.deepEqual(findClinical(rows, { ...filters, q: "34170647", compound: "semaglutide" }).map(r => r.slug), ["semaglutide"]);
   assert.equal(findClinical(rows, { ...filters, chart: "0" }).length, rows.length);
   assert.deepEqual(searchCatalog(entries, { ...emptyFilters, chart: "1", q: "biochemical control" })
-    .map(e => e.slug), ["pasireotide"]);
+    .map(e => e.slug), ["octreotide", "pasireotide"]);
 });
 
 test("only reviewed core pairs enter the sitemap and all record and class links resolve", () => {
@@ -1286,13 +1288,12 @@ test("search prioritizes alias prefixes and matches partial brands on either sid
 test("quick search links every verified trial and PMID to the chart with its endpoint", async () => {
   const entries: JumpEntry[] = await quickJump().json();
   const charts = entries.filter(entry => entry.study);
-  const records = compounds.filter(record => profileLayout(record).chart);
-  assert.equal(charts.length, records.length);
-  for (const record of records) {
-    const chart = profileLayout(record).chart!;
-    const href = `/compounds/${record.slug}#clinical-chart`;
+  assert.equal(charts.length, trialIndex.length);
+  for (const chart of trialIndex) {
+    const record = getCompound(chart.arms[0])!;
+    const href = chart.path;
     const entry = charts.find(item => item.href === href);
-    assert.deepEqual(entry?.study, { compound: record.name, endpoint: chart.title, pmid: chart.pmid });
+    assert.deepEqual(entry?.study, { compound: chart.arms.map(slug => getCompound(slug)!.name).join(" vs "), endpoint: chart.title, pmid: chart.pmid });
     for (const query of [chart.trial, chart.pmid, `PMID: ${chart.pmid}`]) {
       assert.equal(paletteResults(entries, query, false).destination?.href, href, query);
     }
@@ -1304,9 +1305,10 @@ test("quick search links every verified trial and PMID to the chart with its end
 test("chart search understands trial spacing and keeps study numbers separate from endpoints", async () => {
   const entries: JumpEntry[] = await quickJump().json();
   const trials = (q: string) => jumpResults(entries, q, false).filter(e => e.study).map(e => e.name);
-  for (const term of ["STEP1", "STEP-1", "Wegovy 68 weeks", "weight change"]) {
+  for (const term of ["STEP1", "STEP-1", "Wegovy 68 weeks"]) {
     assert.deepEqual(trials(term), ["STEP 1"]);
   }
+  assert.deepEqual(trials("weight change"), ["STEP 1", "SURMOUNT-5"]);
   assert.deepEqual(trials("SURPASS 2"), ["SURPASS-2"]);
   assert.deepEqual(trials("HbA1c 40 weeks"), ["SURPASS-2"]);
   for (const term of ["STEP 2", "STEP 68", "SURPASS 40", "3356718", "Wegovy vs Zepbound"]) {
@@ -1314,7 +1316,7 @@ test("chart search understands trial spacing and keeps study numbers separate fr
   }
   assert.ok(!jumpResults(entries, "STEP 1", true).some(e => e.study));
   const charts = paletteResults(entries, "HbA1c", false, { filter: "Clinical charts" });
-  assert.equal(charts.total, 3);
+  assert.equal(charts.total, 5);
   assert.equal(charts.destination, undefined);
 });
 
@@ -1324,8 +1326,8 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   const all = findClinical(rows, { ...filters, chart: "1" });
   const expected = {
     cardiovascular: ["DEVOTE", "ELIXA", "EXSCEL", "LEADER", "REWIND"],
-    hba1c: ["52-week trial", "GetGoal Duo-2", "SURPASS-2"],
-    weight: ["STEP 1"],
+    hba1c: ["52-week trial", "AWARD-6", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
+    weight: ["STEP 1", "SURMOUNT-5"],
     acromegaly: ["Acromegaly trial"],
     "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
     "oral-mucositis": ["Transplant trial"],
@@ -1334,16 +1336,16 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   };
   const pmids = chartEndpoints.flatMap(group => group.pmids);
   assert.equal(new Set(pmids).size, pmids.length);
-  assert.equal(pmids.length, all.length);
+  assert.equal(pmids.length, new Set(all.map(row => row.chart?.pmid)).size);
   assert.deepEqual(chartEndpoints.map(group => group.id).sort(), Object.keys(expected).sort());
   for (const [endpoint, trials] of Object.entries(expected)) {
     const matches = findClinical(rows, { ...filters, endpoint });
-    assert.deepEqual(matches.map(row => row.chart?.trial).sort(), trials);
+    assert.deepEqual([...new Set(matches.map(row => row.chart?.trial))].sort(), trials);
     assert.deepEqual(matches, findClinical(rows, { ...filters, endpoint, chart: "1" }));
   }
   const selected = { ...filters, endpoint: "hba1c", q: "34170647", source: "PubMed", year: "2021" };
-  assert.deepEqual(findClinical(rows, selected).map(row => row.slug), ["tirzepatide"]);
-  assert.deepEqual(findClinical(rows, { ...selected, compound: "semaglutide" }), []);
+  assert.deepEqual(findClinical(rows, selected).map(row => row.slug), ["semaglutide", "tirzepatide"]);
+  assert.deepEqual(findClinical(rows, { ...selected, compound: "semaglutide" }).map(row => row.slug), ["semaglutide"]);
   assert.deepEqual(findClinical(rows, { ...selected, year: "2020" }), []);
   assert.deepEqual(findClinical(rows, { ...selected, source: "FDA" }), []);
 });
@@ -1373,7 +1375,7 @@ test("guide discovery includes research areas and only trials discussed in each 
   }
   for (const query of ["STEP 1", "step1", "STEP-1"]) {
     assert.deepEqual(paths(query), ["/topics/glp-1-agonists", "/topics/metabolic-trial-design"]);
-    assert.equal(paletteResults(entries, query, false).destination?.href, "/compounds/semaglutide#clinical-chart");
+    assert.equal(paletteResults(entries, query, false).destination?.href, "/trials/step-1");
   }
   assert.deepEqual(paths("DEVOTE"), ["/topics/insulin-analogs"]);
   assert.deepEqual(paths("SURPASS 2"), ["/topics/glp-1-agonists"]);
@@ -1393,4 +1395,22 @@ test("semaglutide and tirzepatide cover both direct endpoints with checked passa
       assert.ok(getCompound(row.slug)?.claims.find(c => c.id === row.id)?.checkedOn);
     }
   }
+});
+
+test("trial filters include every checked intervention and exclude background therapy and biomarkers", () => {
+  const rows = clinicalClaims(compounds);
+  const base = { q: "", compound: "", year: "", source: "", chart: "1" };
+  for (const chart of trialIndex) {
+    const matches = findClinical(rows, { ...base, q: chart.pmid });
+    assert.deepEqual(matches.map(row => row.slug).sort(), [...chart.arms].sort());
+    assert.ok(matches.every(row => row.chart?.path === chart.path && row.chart.endpoint));
+  }
+  const filters = { ...base, q: "SURMOUNT 5", endpoint: "weight", duration: "72 weeks",
+    comparator: "Head-to-head", population: "Overweight or obesity without diabetes" };
+  assert.deepEqual(findClinical(rows, filters).map(r => r.slug), ["semaglutide", "tirzepatide"]);
+  for (const mismatch of [{ duration: "68 weeks" }, { comparator: "Placebo-controlled" }, { population: "Type 2 diabetes" }]) {
+    assert.deepEqual(findClinical(rows, { ...filters, ...mismatch }), []);
+  }
+  assert.deepEqual(findClinical(rows, { ...base, q: "27222510", compound: "insulin-glargine" }), []);
+  assert.deepEqual(findClinical(rows, { ...base, q: "24423324", compound: "igf-1" }), []);
 });

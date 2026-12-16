@@ -10,12 +10,12 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     page.setDefaultTimeout(7000);
     const endpoint = page.getByRole("combobox", { name: "Chart endpoint" });
-    const links = page.locator('main a[href$="#clinical-chart"]');
+    const links = page.locator('main li div a[href^="/trials/"]');
     await page.goto(new URL("/compare#clinical-comparisons", url).href);
     await page.getByRole("link", { name: /Search these studies by endpoint/ }).click();
     await page.waitForURL(url + "?comparison=1");
     await page.getByText("5 matching comparisons", { exact: true }).waitFor();
-    assert.equal(await links.count(), 10);
+    assert.equal(await links.count(), 20);
     await endpoint.selectOption("weight");
     await page.getByText("1 matching comparison", { exact: true }).waitFor();
     await endpoint.selectOption("oral-mucositis");
@@ -26,19 +26,22 @@ try {
     await page.goto(url + "?chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
-    assert.equal(await links.count(), 15);
+    assert.equal(await links.count(), 26);
     const studies = page.locator('main a[href$="#clinical-studies"]');
-    const pairs = [
-      "semaglutide-vs-tirzepatide", "dulaglutide-vs-liraglutide", "exenatide-vs-lixisenatide",
-      "insulin-degludec-vs-insulin-detemir", "octreotide-vs-pasireotide",
-    ];
+    const pairs = {
+      "semaglutide-vs-tirzepatide": ["step-1", "surpass-2", "surmount-5"],
+      "dulaglutide-vs-liraglutide": ["rewind", "leader", "award-6"],
+      "exenatide-vs-lixisenatide": ["exscel", "elixa", "getgoal-x"],
+      "insulin-degludec-vs-insulin-detemir": ["devote", "detemir-glargine"],
+      "octreotide-vs-pasireotide": ["promid", "acromegaly"],
+    };
     const actual = await studies.evaluateAll(nodes => nodes.map(node => [
-      node.closest("li").querySelector('a[href$="#clinical-chart"]').pathname,
+      node.closest("li").querySelector('a[href^="/trials/"]').pathname,
       node.getAttribute("href"),
     ]));
-    assert.deepEqual(actual.sort(), pairs.flatMap(pair => pair.split("-vs-").map(slug =>
-      ["/compounds/" + slug, "/compare/" + pair + "#clinical-studies"]
-    )).sort());
+    const expected = Object.entries(pairs).flatMap(([pair, paths]) => paths.map(path =>
+      ["/trials/" + path, "/compare/" + pair + "#clinical-studies"]));
+    assert.deepEqual([...new Set(actual.map(row => JSON.stringify(row)))].sort(), expected.map(row => JSON.stringify(row)).sort());
     const comparison = page.getByRole("checkbox", { name: "Only studies with comparisons" });
     async function checkCounts() {
       const initial = await endpoint.inputValue();
@@ -54,15 +57,15 @@ try {
     await checkCounts();
     await comparison.check();
     await page.waitForURL("**/*comparison=1*");
-    assert.equal(await links.count(), 10);
+    assert.equal(await links.count(), 20);
     await checkCounts();
     await endpoint.selectOption("hba1c");
     await page.waitForURL("**/*endpoint=hba1c*");
     await page.reload();
     await comparison.waitFor();
     assert.ok(await comparison.isChecked());
-    assert.equal(await links.count(), 2);
-    assert.equal(await studies.count(), 2);
+    assert.equal(await links.count(), 8);
+    assert.equal(await studies.count(), 8);
     await endpoint.selectOption("oral-mucositis");
     await page.getByRole("button", { name: "Include studies without comparisons" }).click();
     assert.equal(await endpoint.inputValue(), "oral-mucositis");
@@ -73,34 +76,45 @@ try {
     assert.ok(!await comparison.isChecked());
     await comparison.check();
     await page.waitForURL(url + "?comparison=1");
-    assert.equal(await studies.count(), 10);
+    assert.equal(await studies.count(), 20);
     await comparison.uncheck();
-    for (const [id, count] of [["cardiovascular", 5], ["weight", 1], ["hba1c", 3]]) {
+    for (const [id, count] of [["cardiovascular", 6], ["weight", 3], ["hba1c", 10]]) {
       await endpoint.selectOption(id);
       await page.waitForURL(url + "?endpoint=" + id);
       assert.equal(await links.count(), count);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     }
     const search = page.getByRole("searchbox");
+    await search.fill("SURMOUNT 5");
+    await endpoint.selectOption("weight");
+    await page.getByLabel("Population", { exact: false }).first().selectOption("Overweight or obesity without diabetes");
+    await page.getByLabel("Comparator").selectOption("Head-to-head");
+    await page.getByLabel("Duration or follow-up").selectOption("72 weeks");
+    await page.reload();
+    await endpoint.waitFor();
+    assert.equal(await links.count(), 2);
+    assert.equal(await links.first().getAttribute("href"), "/trials/surmount-5");
+    await page.getByRole("button", { name: "Reset filters" }).click();
+    await endpoint.selectOption("hba1c");
     await search.fill("34170647");
     await page.waitForURL("**/*q=34170647*");
     await page.reload();
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "hba1c");
-    assert.equal(await links.getAttribute("href"), "/compounds/tirzepatide#clinical-chart");
+    assert.equal(await links.first().getAttribute("href"), "/trials/surpass-2");
     await checkCounts();
     await endpoint.selectOption("weight");
     await page.getByRole("button", { name: "Try all chart endpoints" }).click();
     assert.equal(await search.inputValue(), "34170647");
-    assert.equal(await links.count(), 1);
+    assert.equal(await links.count(), 2);
     await page.getByRole("button", { name: "Reset filters" }).click();
     await page.waitForURL(url);
     assert.equal(await endpoint.inputValue(), "");
     assert.equal(await search.inputValue(), "");
     await search.fill("34170647");
     await page.waitForURL("**/*q=34170647*");
-    assert.equal(await studies.count(), 1);
-    await studies.click();
+    assert.equal(await studies.count(), 2);
+    await studies.first().click();
     await page.locator("#clinical-studies").waitFor();
     assert.ok(page.url().endsWith("/compare/semaglutide-vs-tirzepatide#clinical-studies"));
     const share = page.getByRole("button", { name: "Copy search link" });

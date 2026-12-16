@@ -20,7 +20,7 @@ export type TrialChart = {
 
 // Group estimates from each abstract's Results, with the comparator last.
 // Negative changes share a direction. Never mix directions on a magnitude axis.
-const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+const charts = {
   lanreotide: {
     claim: "pmid-25014687", pmid: "25014687", trial: "CLARINET",
     study: {
@@ -248,13 +248,88 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
     scaleEnd: 16,
     groups: [["Liraglutide", 13.0], ["Placebo", 14.9, "comparator"]],
   },
-};
 
-export function trialFor(slug: string, claims: Claim[]) {
-  const chart = charts[slug];
-  if (!chart) return;
-  const finding = claims.find(c => c.id === chart.claim && c.tier === "clinical" &&
-    !c.placeholder && c.checkedOn && c.limitation &&
-    c.url === `https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`);
-  if (finding) return { finding, chart };
+  "surmount-5": {
+    claim: "pmid-40353578", pmid: "40353578", trial: "SURMOUNT-5",
+    study: {
+      participants: 751, registryId: "NCT05822830",
+      population: "Adults with obesity without type 2 diabetes.",
+      design: "Researchers randomly assigned participants to tirzepatide or semaglutide in an open-label trial.",
+      endpoint: "Percentage change in body weight from baseline to week 72.",
+      chartLimit: "The estimates describe group averages at 72 weeks. Individual responses varied.",
+    },
+    title: "Weight change at 72 weeks",
+    caption: "Estimated mean change in body weight from baseline at week 72",
+    unit: "%", decimals: 1, scaleEnd: -24,
+    groups: [["Tirzepatide", -20.2], ["Semaglutide", -13.7, "comparator"]],
+  },
+  "award-6": {
+    claim: "pmid-25018121", pmid: "25018121", trial: "AWARD-6",
+    study: {
+      participants: 599,
+      population: "Adults with type 2 diabetes taking metformin.",
+      design: "The open-label trial randomly assigned participants to dulaglutide or liraglutide.",
+      endpoint: "Change in HbA1c from baseline to week 26.",
+      chartLimit: "The trial tested noninferiority. The group means alone cannot establish superiority.",
+    },
+    title: "HbA1c change at 26 weeks",
+    caption: "Estimated mean HbA1c change at week 26 in percentage points (pp)",
+    unit: " pp", decimals: 2, scaleEnd: -2,
+    groups: [["Dulaglutide", -1.42], ["Liraglutide", -1.36, "comparator"]],
+  },
+  "getgoal-x": {
+    claim: "pmid-23698396", pmid: "23698396", trial: "GetGoal-X",
+    study: {
+      participants: 634,
+      population: "Adults with type 2 diabetes taking metformin.",
+      design: "The open-label trial randomly assigned 318 people to lixisenatide and 316 to exenatide.",
+      endpoint: "Change in HbA1c from baseline to week 24.",
+      chartLimit: "This glucose control endpoint cannot establish which treatment prevents more cardiovascular events.",
+    },
+    title: "HbA1c change at 24 weeks",
+    caption: "Estimated mean HbA1c change at week 24 in percentage points (pp)",
+    unit: " pp", decimals: 2, scaleEnd: -2,
+    groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
+  },
+} satisfies Record<string, TrialChart & { pmid: string; claim: string }>;
+
+// A shared publication may also describe biomarkers and background treatments.
+// Only attach charts to records for the interventions compared in the trial.
+function study(key: keyof typeof charts, slug: string, population: string, duration: string, ...arms: string[]) {
+  const chart: TrialChart & { pmid: string; claim: string } = charts[key];
+  const comparator = arms.length > 1 ? "Head-to-head" : "Placebo-controlled";
+  return { ...chart, primary: key, slug, path: `/trials/${slug}`, population, duration, comparator, arms };
+}
+
+const diabetes = "Type 2 diabetes";
+const oncology = "Cancer";
+export const trials = [
+  study("lanreotide", "clarinet", oncology, "24 months", "lanreotide"),
+  study("palifermin", "transplant", oncology, "28 days", "palifermin"),
+  study("pegfilgrastim", "docetaxel", oncology, "During chemotherapy", "pegfilgrastim"),
+  study("octreotide", "promid", oncology, "Event-driven", "octreotide"),
+  study("pasireotide", "acromegaly", "Acromegaly", "12 months", "pasireotide", "octreotide"),
+  study("filgrastim", "g-csf", oncology, "During chemotherapy", "filgrastim"),
+  study("insulin-degludec", "devote", diabetes, "Event-driven", "insulin-degludec", "insulin-glargine"),
+  study("insulin-detemir", "detemir-glargine", diabetes, "52 weeks", "insulin-detemir", "insulin-glargine"),
+  study("insulin-glulisine", "getgoal-duo-2", diabetes, "26 weeks", "insulin-glulisine", "lixisenatide"),
+  study("dulaglutide", "rewind", diabetes, "Median 5.4 years", "dulaglutide"),
+  study("exenatide", "exscel", diabetes, "Median 3.2 years", "exenatide"),
+  study("lixisenatide", "elixa", diabetes, "Median 25 months", "lixisenatide"),
+  study("semaglutide", "step-1", "Overweight or obesity without diabetes", "68 weeks", "semaglutide"),
+  study("tirzepatide", "surpass-2", diabetes, "40 weeks", "tirzepatide", "semaglutide"),
+  study("liraglutide", "leader", diabetes, "Median 3.8 years", "liraglutide"),
+  study("surmount-5", "surmount-5", "Overweight or obesity without diabetes", "72 weeks", "tirzepatide", "semaglutide"),
+  study("award-6", "award-6", diabetes, "26 weeks", "dulaglutide", "liraglutide"),
+  study("getgoal-x", "getgoal-x", diabetes, "24 weeks", "lixisenatide", "exenatide"),
+];
+
+export function trialsFor(slug: string, claims: Claim[]) {
+  return trials.flatMap(chart => {
+    if (!chart.arms.includes(slug)) return [];
+    const finding = claims.find(c => c.id === chart.claim && c.tier === "clinical" &&
+      !c.placeholder && c.checkedOn && c.limitation &&
+      c.url === `https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`);
+    return finding ? [{ finding, chart }] : [];
+  }).sort((a, b) => Number(b.chart.primary === slug) - Number(a.chart.primary === slug));
 }

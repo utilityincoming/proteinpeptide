@@ -15,7 +15,7 @@ try {
     await page.evaluate(() => document.fonts.ready);
     for (const width of [320, 640, 1280]) {
       await page.setViewportSize({ width, height: 850 });
-      const issues = await page.locator("figure[data-trial]").evaluate(figure => {
+      const issues = await page.locator("#clinical-chart figure[data-trial]").evaluate(figure => {
         const errors = [];
         const ticks = [...figure.querySelectorAll(":scope > div[aria-hidden] span")];
         const number = node => parseFloat(node.textContent.replace("−", "-"));

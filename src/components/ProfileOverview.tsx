@@ -106,6 +106,9 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
         <JournalCorrection claim={finding} />
       </div>
       {chart && <StudyDetails study={chart.study} />}
+      {chart && <Link prefetch={false} href={chart.path} className="flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
+        Read the {chart.trial} trial record →
+      </Link>}
       {chart && clinicalComparisons()
         .filter(({ trials }) => trials.some(trial => trial.chart === chart))
         .map(({ slugs, first, second }) => (

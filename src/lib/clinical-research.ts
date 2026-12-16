@@ -1,4 +1,5 @@
 import { citedClaims, type Compound } from "./compound";
+import { normalizeSearch } from "./search-text";
 import { profileLayout } from "./profile-layout";
 import { provenance } from "./provenance";
 
@@ -6,8 +7,8 @@ import { provenance } from "./provenance";
 // unrelated claims on other records, which must not inherit its chart.
 export const chartEndpoints = [
   { id: "cardiovascular", label: "Cardiovascular events", pmids: ["28605603", "31189511", "28910237", "26630143", "27295427"] },
-  { id: "hba1c", label: "Glucose control (HbA1c)", pmids: ["18204830", "27222510", "34170647"] },
-  { id: "weight", label: "Weight change", pmids: ["33567185"] },
+  { id: "hba1c", label: "Glucose control (HbA1c)", pmids: ["18204830", "27222510", "34170647", "25018121", "23698396"] },
+  { id: "weight", label: "Weight change", pmids: ["33567185", "40353578"] },
   { id: "acromegaly", label: "Biochemical control in acromegaly", pmids: ["24423324"] },
   { id: "febrile-neutropenia", label: "Febrile neutropenia", pmids: ["15718314", "1711156"] },
   { id: "oral-mucositis", label: "Severe oral mucositis", pmids: ["15602019"] },
@@ -17,11 +18,12 @@ export const chartEndpoints = [
 
 export function clinicalClaims(records: Compound[]) {
   return records.flatMap(record => {
-    const { chart } = profileLayout(record);
-    const endpoint = chart && chartEndpoints.find(group => group.pmids.includes(chart.pmid))?.id;
+    const { studies } = profileLayout(record);
     return citedClaims(record)
       .filter(c => c.tier === "clinical" && !c.placeholder)
       .map(c => {
+        const chart = studies.find(study => study.finding.id === c.id)?.chart;
+        const endpoint = chart && chartEndpoints.find(group => group.pmids.includes(chart.pmid))?.id;
         const { key, href } = provenance(c);
         const host = href && new URL(href).hostname;
         const source = host === "pubmed.ncbi.nlm.nih.gov" ? "PubMed"
@@ -29,7 +31,10 @@ export function clinicalClaims(records: Compound[]) {
           : host === "dailymed.nlm.nih.gov" ? "DailyMed"
           : host || "Other";
         return {
-          chart: chart?.claim === c.id ? { trial: chart.trial, title: chart.title, endpoint } : undefined,
+          chart: chart ? {
+            trial: chart.trial, title: chart.title, endpoint, path: chart.path, pmid: chart.pmid,
+            population: chart.population, comparator: chart.comparator, duration: chart.duration,
+          } : undefined,
           slug: record.slug, name: record.name, aliases: record.aliases,
           key, href, source, citation: c.source, date: c.date, id: c.id,
           text: c.summary ?? c.text, scope: c.scope, limitation: c.limitation,
@@ -40,15 +45,18 @@ export function clinicalClaims(records: Compound[]) {
 
 export type ClinicalClaim = ReturnType<typeof clinicalClaims>[number];
 
-export function findClinical<T extends ClinicalClaim>(rows: T[], filters: { q: string; year: string; source: string; compound: string; chart?: string; endpoint?: string }) {
-  const terms = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
+export function findClinical<T extends ClinicalClaim>(rows: T[], filters: { q: string; year: string; source: string; compound: string; chart?: string; endpoint?: string; population?: string; comparator?: string; duration?: string }) {
+  const terms = normalizeSearch(filters.q).split(/\s+/).filter(Boolean);
   return rows.filter(row => {
+    for (const key of ["population", "comparator", "duration"] as const) {
+      if (filters[key] && row.chart?.[key] !== filters[key]) return false;
+    }
     if (filters.endpoint && row.chart?.endpoint !== filters.endpoint) return false;
     if (filters.chart === "1" && !row.chart) return false;
     if (filters.source && row.source !== filters.source) return false;
     if (filters.year && row.date.slice(0, 4) !== filters.year) return false;
     if (filters.compound && row.slug !== filters.compound) return false;
-    const text = [row.name, row.slug, ...row.aliases, row.citation, row.text, row.href, row.chart?.trial, row.chart?.title].join(" ").toLowerCase();
+    const text = normalizeSearch([row.name, row.slug, ...row.aliases, row.citation, row.text, row.href, row.chart?.trial, row.chart?.title].join(" "));
     return terms.every(term => text.includes(term));
   });
 }
