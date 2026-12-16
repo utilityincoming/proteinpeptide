@@ -11,9 +11,20 @@ try {
   const urls = await page.locator('#clinical-comparisons a[href$="#clinical-studies"]').evaluateAll(
     links => links.map(link => link.href));
   assert.equal(urls.length, 5);
+  const directTrials = new Map([
+    ["semaglutide-vs-tirzepatide", "SURPASS-2"],
+    ["octreotide-vs-pasireotide", "Acromegaly trial"],
+  ]);
+  const directory = await page.locator("#clinical-comparisons [data-study-context]").evaluateAll(
+    labels => labels.map(label => [label.closest("a").href, label.textContent]));
+  const contexts = new Map(directory);
   for (const url of urls) {
+    const trial = directTrials.get(new URL(url).pathname.split("/").pop());
+    const expected = trial ? "Direct comparison in this table · " + trial : "No direct comparison in this table";
+    assert.equal(contexts.get(url), expected);
     await page.goto(url);
     await page.evaluate(() => document.fonts.ready);
+    assert.equal(await page.locator("#clinical-studies [data-study-context]").textContent(), expected);
     const table = page.locator("#clinical-studies table");
     assert.equal(await table.locator('th[scope="rowgroup"]').count(), 5);
     const names = await table.locator("thead th span:first-child").allTextContents();

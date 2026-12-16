@@ -82,7 +82,12 @@ export function checkedStudyPair(first: Compound, second: Compound) {
     { record: first, chart: left, design: pair.designs[0] },
     { record: second, chart: right, design: pair.designs[1] },
   ];
-  return { pair, trials };
+  // Only classify the two displayed trials. The introduction may cite other studies.
+  const direct = trials.filter(trial => trial.design === "Head-to-head");
+  const context = direct.length
+    ? `Direct comparison in this table · ${direct.map(t => t.chart.trial).join(" and ")}`
+    : "No direct comparison in this table";
+  return { pair, trials, context };
 }
 
 export function clinicalComparisons(pairs = indexableComparisonPairs()) {
@@ -95,7 +100,7 @@ export function clinicalComparisons(pairs = indexableComparisonPairs()) {
 }
 
 export function ClinicalStudyComparison({ studies }: { studies: NonNullable<ReturnType<typeof checkedStudyPair>> }) {
-  const { pair, trials } = studies;
+  const { pair, trials, context } = studies;
   const rows = [
     ["Comparison", ...trials.map(({ chart, design }, index) => (
       <div key={chart.pmid}>
@@ -117,6 +122,9 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
   return (
     <section id="clinical-studies" aria-labelledby="study-comparison-title" className="mt-7 scroll-mt-24">
       <h2 id="study-comparison-title" className="font-serif text-3xl">Clinical trials side by side</h2>
+      <p data-study-context="" className="mt-3 inline-block rounded-lg bg-nitrogen-wash px-3 py-2 font-sans text-sm font-semibold text-ink">
+        {context}
+      </p>
       <p className="mt-2 leading-relaxed text-ink-soft">
         {pair.intro}
       </p>

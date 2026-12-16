@@ -39,7 +39,7 @@ export default function ComparePage() {
         <h2 id="clinical-title" className="font-serif text-3xl">Clinical comparisons</h2>
         <p className="mt-2 text-ink-soft">Compare study populations, follow-up and endpoints. Each page explains which findings come from direct comparisons.</p>
         <ul className="mt-4 divide-y divide-rule rounded-xl border border-rule bg-paper-raised">
-          {studies.map(({ slugs, first, second, pair, trials }) => (
+          {studies.map(({ slugs, first, second, pair, trials, context }) => (
             <li key={slugs}>
               <Link href={`/compare/${slugs}#clinical-studies`} prefetch={false}
                 className="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-4 hover:bg-nitrogen-wash sm:grid-cols-[1.3fr_1fr_auto] sm:px-5">
@@ -47,7 +47,10 @@ export default function ComparePage() {
                   <span className="block font-serif text-xl text-nitrogen group-hover:underline">{first.name} vs {second.name}</span>
                   <span className="font-sans text-sm text-ink-soft">{pair.focus}</span>
                 </span>
-                <span className="col-start-1 font-sans text-sm font-semibold text-reference sm:col-start-auto">{trials.map(t => t.chart.trial).join(" · ")}</span>
+                <span className="col-start-1 font-sans text-sm font-semibold text-reference sm:col-start-auto">
+                  {trials.map(t => t.chart.trial).join(" · ")}
+                  <span data-study-context="" className="mt-1 block font-normal text-ink">{context}</span>
+                </span>
                 <span aria-hidden="true" className="col-start-2 row-span-2 row-start-1 text-nitrogen sm:col-start-3 sm:row-span-1">→</span>
               </Link>
             </li>
