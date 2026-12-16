@@ -256,9 +256,12 @@ const studies: Record<string, Claim[]> = {
       "Menstrual resumption and pregnancy are separate outcomes. The trial found no statistically significant difference in pregnancy rates.", "2026-12-16"),
   ],
   "histrelin": [
-    paper("clinical", 24433825, "Fisher et al., J Pediatr", "2014-01-14",
-      "In a follow-up study, 26 of 30 girls with central precocious puberty reached menarche after histrelin implant removal, averaging 12.75 months among those who reached it.",
-      "This average describes the observed subgroup. It cannot predict timing for an individual."),
+    { ...paper("clinical", 24433825, "Fisher et al., J Pediatr", "2014-01-14",
+      "In a follow-up study, 26 of 30 girls with central precocious puberty reached menarche after histrelin implant removal. The 24 with known dates averaged 12.75 months.",
+      "Follow-up varied. This average cannot predict timing for an individual."),
+      checkedOn: "2026-12-16", scope: "Results · Time to Menarche in Girls with and without CPP",
+      locator: { label: "Results · Time to menarche", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4096830/#S8" },
+    },
   ],
   "nafarelin": [
     checkedStudy(9389816, "Hornstein et al., Fertility and Sterility", "1997-11",
@@ -269,9 +272,12 @@ const studies: Record<string, Claim[]> = {
       "The measured scores do not establish equivalence or describe long-term recurrence.", "2026-12-16"),
   ],
   "cosyntropin": [
+    checkedStudy(30256074, "Abu-Ahmad et al., Minerva Endocrinologica", "2018-09-24",
+      "In 13 healthy adults, mean serum cortisol 30 minutes after cosyntropin was 21.33 μg/dL in morning tests and 21.08 μg/dL in afternoon tests.",
+      "The difference was not statistically significant (P = 0.782). This study cannot establish diagnostic accuracy in people with suspected adrenal insufficiency.", "2026-12-16"),
     checkedStudy(30485501, "Blum et al., Clin Endocrinol (Oxf)", "2019-01-09",
       "In a secondary analysis of 635 patients hospitalized with community-acquired pneumonia, neither baseline cortisol nor the cortisol response to cosyntropin predicted the effect of prednisone on time to clinical stability.",
-      "The analysis assessed prediction of a treatment response. It did not evaluate diagnostic accuracy for adrenal insufficiency.", "2026-12-15"),
+      "The analysis assessed prediction of a treatment response. It did not evaluate diagnostic accuracy for adrenal insufficiency.", "2026-12-16"),
   ],
   "desmopressin": [
     checkedStudy(31397969, "Yamaguchi et al., Low Urin Tract Symptoms", "2019-08-09",
@@ -378,11 +384,16 @@ const studies: Record<string, Claim[]> = {
       "In a randomized ovarian stimulation study, 6 of 31 patients with added cetrorelix and 13 of 30 without it had a premature luteinizing hormone surge.",
       "This study used letrozole and gonadotropins in both groups. It cannot establish a difference between cetrorelix and ganirelix.", "2026-12-16"),
   ],
-  ganirelix: [antagonistTrial],
+  ganirelix: [
+    antagonistTrial,
+    checkedStudy(16361296, "Lambalk et al., Human Reproduction", "2005-12-16",
+      "During stimulated insemination cycles, 4 of 103 women assigned to ganirelix and 28 of 100 assigned to placebo had a premature luteinizing hormone rise.",
+      "The counts include rises before treatment began. Ongoing pregnancy rates per attempt were 12.6% and 12.0%, respectively.", "2026-12-16"),
+  ],
   "igf-1": [
-    paper("clinical", 17192294, "Chernausek et al., JCEM", "2006-12-27",
+    checkedStudy(17192294, "Chernausek et al., JCEM", "2006-12-27",
       "In children with severe IGF-I deficiency due to growth hormone insensitivity, mean height velocity rose from 2.8 cm per year at baseline to 8.0 cm per year during the first year of recombinant human IGF-I exposure.",
-      "This predominantly open-label study compared growth with baseline. It did not evaluate Long R3 IGF-I or other IGF-I variants."),
+      "This predominantly open-label study compared growth with baseline. It did not evaluate Long R3 IGF-I or other IGF-I variants.", "2026-12-16"),
     tesamorelinPooled,
     cjcHormones,
     acromegalyTrial,
@@ -624,7 +635,7 @@ const studies: Record<string, Claim[]> = {
       "Human GRF(1–29)-NH₂ stimulated growth hormone release from cultured bovine anterior pituitary cells."),
     checkedStudy(8772599, "Thorner et al., Geref International Study Group, JCEM", "1996-03",
       "An open-label study treated 110 prepubertal children with growth hormone deficiency. Of these, 86 qualified for the efficacy analysis. Mean height velocity rose from 4.1 cm/year at baseline to 8.0 at six months and 7.2 at 12 months with GHRH(1–29).",
-      "The study lacked a parallel control arm. It provides no adult outcome or evidence of current product availability."),
+      "The study lacked a parallel control arm. It provides no adult outcome or evidence of current product availability.", "2026-12-16"),
   ],
   tesamorelin: [
     structure("tesamorelin-sequence", 16137828,

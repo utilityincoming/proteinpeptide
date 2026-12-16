@@ -1147,9 +1147,9 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "abaloparatide", "afamelanotide", "aod-9604", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "cetrorelix", "cjc-1295", "darbepoetin", "desmopressin", "dsip", "dulaglutide", "egf", "epitalon", "epo", "etelcalcetide", "exenatide", "filgrastim", "ghk-cu", "ghrp-2", "ghrp-6", "glucagon", "goserelin", "hexarelin", "hgh", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-alfa", "interferon-beta", "ipamorelin", "kisspeptin-10",
+    "abaloparatide", "afamelanotide", "aod-9604", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "cetrorelix", "cjc-1295", "cosyntropin", "darbepoetin", "desmopressin", "dsip", "dulaglutide", "egf", "epitalon", "epo", "etelcalcetide", "exenatide", "filgrastim", "ganirelix", "ghk-cu", "ghrp-2", "ghrp-6", "glucagon", "goserelin", "hexarelin", "hgh", "histrelin", "igf-1", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-alfa", "interferon-beta", "ipamorelin", "kisspeptin-10",
     "lanreotide", "leuprolide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "melanotan-ii", "nafarelin", "octreotide", "oxytocin", "palifermin", "pasireotide",
-    "pegfilgrastim", "plecanatide", "retatrutide", "selank", "semaglutide", "setmelanotide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide", "triptorelin",
+    "pegfilgrastim", "plecanatide", "retatrutide", "selank", "semaglutide", "sermorelin", "setmelanotide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide", "triptorelin",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
@@ -1180,7 +1180,7 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
   for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
-      chart.publicationId === "33137293" ? 0 :
+      ["33137293", "24433825"].includes(chart.publicationId) ? 0 :
       ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B", "Linaclotide trials 303 and 01", "Afamelanotide sunlight trials", "RECONNECT"].includes(chart.trial) ? 2 : 1);
     for (const [, value] of chart.groups) {
       assert.ok(Math.abs(value) <= Math.abs(chart.scaleEnd), chart.trial);
@@ -1190,6 +1190,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map<string, number | null>([
+    ["17192294", 76], ["8772599", 110], ["24433825", 30], ["30256074", 13], ["16361296", 203],
     ["10.4021/jem157w", 502], ["3622582", 14], ["33280326", 75],
     ["17147644", null], ["9679884", 10], ["9389816", 109],
     ["18054932", 61], ["16352683", 42], ["9156035", 8], ["12679453", 24], ["26356395", 70],
@@ -1373,7 +1374,10 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     "vertebral-fractures": ["ACTIVE", "PROOF", "Vertebral fracture trial"],
     "ovarian-failure": ["POEMS"],
     "menstrual-resumption": ["PROMISE-GIM6"],
-    "lh-surge": ["Cetrorelix LH surge trial"],
+    "lh-surge": ["Cetrorelix LH surge trial", "Ganirelix insemination study"],
+    "height-velocity": ["IGF-1 childhood growth study", "Sermorelin childhood growth study"],
+    "serum-cortisol": ["Cosyntropin time-of-day study"],
+    menarche: ["Histrelin implant follow-up"],
     "adverse-events": ["CJC-1295 safety study 1"],
     "gh-peak": ["Hexarelin day and night study"],
     "bone-mineral": ["Growth hormone and bone mineral study"],
@@ -1655,7 +1659,7 @@ test("clinical source reviews cover every original claim on the 30 profiles", ()
     "interferon-alfa", "kisspeptin-10", "leptin", "leuprolide", "ll-37",
     "melanotan-ii", "mots-c", "nafarelin", "selank", "sermorelin",
   ]);
-  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && row.id !== "pmid-9000704" && !followUpClaims.has(row.id));
+  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && !["pmid-9000704", "pmid-30256074"].includes(row.id) && !followUpClaims.has(row.id));
   assert.deepEqual(new Set(rows.map(row => row.slug)), profiles);
   assert.equal(rows.length, 43);
   assert.deepEqual(new Set(rows.map(row => row.id)), new Set(Object.keys(clinicalReviews)));
@@ -1763,7 +1767,7 @@ test("new charts preserve condition, denominator, timing and units", () => {
   assert.deepEqual(cetrorelix.groups.map(g => g[1]), [6 / 31, 13 / 30].map(n => Math.round(n * 1000) / 10));
   assert.deepEqual(chart("cjc-1295").groups.map(g => g[1]), [33 / 35, 2 / 7].map(n => Math.round(n * 100)));
   assert.equal(chart("cjc-1295").claim, "cjc-study-one-events");
-  assert.equal(profileLayout(getCompound("igf-1")!).chart, undefined);
+  assert.equal(chart("igf-1").claim, "pmid-17192294");
   assert.equal(chart("hexarelin").unit, " μg/L");
   assert.deepEqual(chart("hexarelin").groups.map(g => g[1]), [61.2, 58.2]);
   assert.deepEqual(chart("hgh").groups.map(g => g[1]), [6, 2.4]);
@@ -1788,4 +1792,27 @@ test("six profile charts preserve their source, reference group and analysis lim
   assert.equal(chart("melanotan-ii").unit, " min");
   assert.deepEqual(values("nafarelin"), [31, 57]);
   assert.match(chart("nafarelin").study.chartLimit, /93 of 109/);
+});
+
+test("clinical charts distinguish cohort counts, growth rates and stimulated measurements", () => {
+  const study = (slug: string) => profileLayout(getCompound(slug)!).studies[0];
+  const values = (slug: string) => study(slug).chart.groups.map(([, value]) => value);
+  const { chart, finding } = study("histrelin");
+  assert.deepEqual(values("histrelin"), [26, 4]);
+  assert.equal(chart.study.participants, 30);
+  assert.match(finding.text, /24 with known dates averaged 12\.75 months/);
+  assert.match(finding.locator!.url, /PMC4096830\/#S8$/);
+  assert.deepEqual(values("sermorelin"), [4.1, 8, 7.2]);
+  assert.match(study("sermorelin").chart.study.design, /110 treated children, 86/);
+  assert.deepEqual(values("igf-1"), [2.8, 8]);
+  for (const slug of ["igf-1", "sermorelin"]) {
+    assert.equal(study(slug).chart.unit, " cm/year");
+    assert.deepEqual(study(slug).chart.groups[0].slice(2), ["comparator"]);
+  }
+  assert.deepEqual(values("ganirelix"), [4 / 103, 28 / 100].map(n => Math.round(n * 1000) / 10));
+  assert.equal(study("ganirelix").finding.id, "pmid-16361296");
+  assert.match(study("ganirelix").chart.study.chartLimit, /preceded treatment/);
+  assert.equal(study("cosyntropin").finding.id, "pmid-30256074");
+  assert.deepEqual(values("cosyntropin"), [21.33, 21.08]);
+  assert.equal(study("cosyntropin").chart.unit, " μg/dL");
 });

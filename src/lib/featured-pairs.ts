@@ -2559,7 +2559,7 @@ export const featuredPairs: Record<string, {
   "amh-vs-histrelin": {
     edited: "2026-12-14",
     question: "Which developmental milestones do the two studies describe?",
-    answer: "The AMH paper describes duct regression during embryonic development. The histrelin researchers followed girls with central precocious puberty after implant removal. Their average of 12.75 months measures time to the first menstrual period among the 26 girls who reached it.",
+    answer: "The AMH paper describes duct regression during embryonic development. The histrelin researchers followed girls with central precocious puberty after implant removal. Their average of 12.75 months measures time to the first menstrual period among the 24 girls with a known month and year.",
     citations: ["pmid-3754790", "pmid-24433825"],
   },
   "amh-vs-leuprolide": {
@@ -2643,7 +2643,7 @@ export const featuredPairs: Record<string, {
   "histrelin-vs-prolactin": {
     edited: "2026-12-14",
     question: "Does the time to a first period indicate when prolactin reached a particular level?",
-    answer: "The histrelin follow-up timed the first menstrual period after implant removal. Its average covers 26 of 30 girls. The prolactin entry describes mammary gland function and supplies no blood concentration threshold that could turn this interval into a time to hormone normalization.",
+    answer: "The histrelin follow-up timed the first menstrual period after implant removal. Of 30 girls, 26 reached that milestone and 24 had dates for the average. The prolactin entry describes mammary gland function and supplies no blood concentration threshold that could turn this interval into a time to hormone normalization.",
     citations: ["pmid-24433825", "prolactin-uniprot"],
   },
   "histrelin-vs-relaxin-1": {
@@ -2745,7 +2745,7 @@ export const featuredPairs: Record<string, {
   "cetrorelix-vs-histrelin": {
     edited: "2026-12-14",
     question: "What started the clock in the histrelin follow-up?",
-    answer: "Investigators measured time from implant removal to the first menstrual period. The average of 12.75 months covers the 26 girls who reached that milestone. The cetrorelix study looked for premature hormone surges during ovarian stimulation, so it offers no comparable interval after treatment ended.",
+    answer: "Investigators measured time from implant removal to the first menstrual period. The average of 12.75 months covers the 24 girls with recorded dates. The cetrorelix study looked for premature hormone surges during ovarian stimulation, so it offers no comparable interval after treatment ended.",
     citations: ["pmid-16009165", "pmid-24433825"],
   },
   "cetrorelix-vs-leuprolide": {
@@ -2781,7 +2781,7 @@ export const featuredPairs: Record<string, {
   "ganirelix-vs-histrelin": {
     edited: "2026-12-14",
     question: "Does the absence of an early surge predict when a first period will occur?",
-    answer: "The ganirelix investigators looked for premature luteinizing hormone surges during ovarian stimulation. The histrelin follow-up concerned girls with central precocious puberty after implant removal. Only the follow-up recorded when girls reached their first period, and its average applies to those who reached it.",
+    answer: "The ganirelix investigators looked for premature luteinizing hormone surges during ovarian stimulation. The histrelin follow-up concerned girls with central precocious puberty after implant removal. Only the follow-up recorded when girls reached their first period, and its average uses the 24 known dates.",
     citations: ["pmid-16009165", "pmid-24433825"],
   },
   "ganirelix-vs-leuprolide": {
@@ -2853,7 +2853,7 @@ export const featuredPairs: Record<string, {
   "histrelin-vs-leuprolide": {
     edited: "2026-12-14",
     question: "Why is 12.75 months a different kind of number from 48 weeks?",
-    answer: "The histrelin investigators calculated an average waiting time to a first period among girls who reached it after implant removal. The leuprolide investigators used 48 weeks as the period for tracking pelvic pain. That interval tells us how long researchers observed participants, leaving the average time to relief unknown.",
+    answer: "The histrelin investigators calculated an average waiting time to a first period among 24 girls with known dates after implant removal. The leuprolide investigators used 48 weeks as the period for tracking pelvic pain. That interval tells us how long researchers observed participants, leaving the average time to relief unknown.",
     citations: ["pmid-24433825", "pmid-21300339"],
   },
   "histrelin-vs-nafarelin": {
@@ -2865,7 +2865,7 @@ export const featuredPairs: Record<string, {
   "histrelin-vs-oxytocin": {
     edited: "2026-12-14",
     question: "Who contributed to the average after implant removal and the rate after birth?",
-    answer: "The histrelin average includes 26 of 30 girls who reached their first period after implant removal. The oxytocin rate of 14.4% describes the share of the oxytocin group who met a combined blood loss or medication outcome after vaginal birth. Only the first calculation selects participants by whether the event occurred.",
+    answer: "Of 30 girls followed after histrelin implant removal, 26 reached their first period and 24 had dates for the average. The oxytocin rate of 14.4% describes the share of the oxytocin group who met a combined blood loss or medication outcome after vaginal birth. Only the first calculation selects participants by whether the event occurred.",
     citations: ["pmid-24433825", "pmid-29949473"],
   },
   "leuprolide-vs-oxytocin": {
@@ -4191,7 +4191,7 @@ export const featuredPairs: Record<string, {
   "histrelin-vs-triptorelin": {
     edited: "2026-12-14",
     question: "How does time to menarche differ from menstrual resumption?",
-    answer: "After histrelin implant removal, 26 of 30 girls reached their first menstrual period. The mean of 12.75 months applies to those 26 girls. The triptorelin study estimated the proportion of premenopausal women with breast cancer whose periods had resumed by five years.",
+    answer: "After histrelin implant removal, 26 of 30 girls reached their first menstrual period. The mean of 12.75 months uses the 24 known dates. The triptorelin study estimated the proportion of premenopausal women with breast cancer whose periods had resumed by five years.",
     citations: ["pmid-24433825", "pmid-26720025"],
   },
   "cetrorelix-vs-kisspeptin-10": {
