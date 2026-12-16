@@ -3,16 +3,19 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
-import { CatalogFilters } from "./CatalogFilters";
-import { CompareButton } from "./ComparisonState";
+import dynamic from "next/dynamic";
+import { CatalogRow } from "./CatalogRow";
 import { useCatalogSearch } from "./useCatalogSearch";
 import { emptyFilters, filterKeys, readFilters, searchCatalog, type Filters, type SearchEntry } from "@/lib/catalog-search";
-import { KindMark } from "@/components/HomeFigures";
 import type { catalogByPart } from "@/lib/catalog";
-import { MARKET_META, TIER_META, type Compound, type EvidenceTier } from "@/lib/compound";
+import type { Compound, EvidenceTier } from "@/lib/compound";
+
+const CatalogFilters = dynamic(() => import("./CatalogFilters").then(mod => mod.CatalogFilters), {
+  loading: () => <p role="status">Loading filters…</p>,
+});
 
 type Part = ReturnType<typeof catalogByPart>[number];
-type CatalogEntry = Pick<Compound, "slug" | "name" | "kind" | "market"> & {
+export type CatalogEntry = Pick<Compound, "slug" | "name" | "kind" | "market"> & {
   tiers: EvidenceTier[];
   chartTrial?: string;
 };
@@ -27,10 +30,10 @@ function visibleParts(parts: CatalogParts, entries: SearchEntry[], expanded: str
   return parts.map((part) => {
     if (!active && !expanded.includes(part.meta.id)) return part;
     const rows = entries.filter((entry) => entry.part === part.meta.id);
-    const classes = part.classes.map((section) => ({
-      ...section,
-      compounds: rows.filter((entry) => entry.category === section.meta.id),
-    })).filter((section) => section.compounds.length > 0);
+    const classes = part.classes.flatMap(section => {
+      const compounds = rows.filter(entry => entry.category === section.meta.id);
+      return compounds.length ? [{ ...section, compounds, total: compounds.length }] : [];
+    });
     return { ...part, classes, total: rows.length };
   }).filter((part) => part.total > 0);
 }
@@ -44,6 +47,9 @@ function CatalogUrlState({ sync }: { sync: (params: URLSearchParams) => void }) 
 export function RecordIndex({ parts }: { parts: CatalogParts }) {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [interacted, setInteracted] = useState(false);
+  const [advanced, setAdvanced] = useState(false);
+  const hasAdvanced = Object.entries(filters).some(([key, value]) =>
+    !["q", "cited", "chart"].includes(key) && value !== "");
   const chartsOnly = filters.chart === "1";
   const active = Object.values(filters).some((value) => value.trim() !== "");
   const [expanded, setExpanded] = useState<string[]>([]);
@@ -105,7 +111,12 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             ))}
           </div>
         </div>
-        <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
+        <details open={hasAdvanced || undefined} onToggle={event => setAdvanced(event.currentTarget.open)}>
+          <summary className="py-2 font-sans text-sm font-semibold text-nitrogen">Advanced filters</summary>
+          {(advanced || hasAdvanced) && (
+            <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
+          )}
+        </details>
         <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-sm">
           <p role="status" className="text-muted">
             {waiting ? (error ? "Search could not load." : "Loading catalog search…") : count === 0 ? "No matching compounds" : `${count} ${count === 1 ? "compound" : "compounds"}`}
@@ -174,7 +185,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                     <div className="mt-2 flex flex-wrap gap-x-4 font-sans text-sm">
                       <span className="inline-flex min-h-11 items-center text-muted">More classes</span>
                       {otherClasses.map((section) => (
-                        <Link key={section.href} href={section.href} className="inline-flex min-h-11 items-center text-nitrogen underline">
+                        <Link key={section.href} prefetch={false} href={section.href} className="inline-flex min-h-11 items-center text-nitrogen underline">
                           {section.meta.label}
                         </Link>
                       ))}
@@ -191,7 +202,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                         id={`${part.meta.id}-${section.meta.id}`}
                         className="scroll-mt-24 font-serif text-2xl text-ink"
                       >
-                        <Link href={section.href} className="underline decoration-rule underline-offset-4 hover:text-nitrogen">{section.meta.label}</Link>
+                        <Link prefetch={false} href={section.href} className="underline decoration-rule underline-offset-4 hover:text-nitrogen">{section.meta.label}</Link>
                       </h4>
                       <p className="font-sans text-xs tracking-[0.12em] text-nitrogen uppercase">
                         {section.total}
@@ -201,46 +212,9 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                       {section.meta.description}
                     </p>
                     <ul className="mt-2">
-                      {section.compounds.map((compound) => {
-                        const { tiers, chartTrial } = compound;
-                        return (
-                          <li key={compound.slug} className="flex items-center gap-1 border-b border-rule">
-                            <Link
-                              href={`/compounds/${compound.slug}${chartsOnly ? "#clinical-chart" : ""}`}
-                              prefetch={false}
-                              className="group grid min-w-0 flex-1 grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-3 gap-y-0.5 rounded-md py-2 transition-colors sm:grid-cols-[1.5rem_minmax(0,1fr)_auto] sm:px-2 sm:hover:bg-nitrogen-wash"
-                            >
-                              <span className="translate-y-0.5 self-center">
-                                <KindMark kind={compound.kind} />
-                              </span>
-                              <span className="min-w-0">
-                                <span className="font-serif text-xl text-ink transition-colors group-hover:text-nitrogen">
-                                  {compound.name}
-                                </span>
-                                {chartsOnly && (
-                                  <span className="block font-sans text-sm font-semibold text-nitrogen group-hover:underline">{chartTrial} chart →</span>
-                                )}
-                                <span className="mt-0.5 block font-sans text-xs tracking-[0.12em] text-muted uppercase sm:hidden">
-                                  {MARKET_META[compound.market].label}
-                                </span>
-                              </span>
-                              <span className="col-start-2 font-sans text-xs tracking-[0.12em] text-ink-soft uppercase sm:col-start-auto sm:text-right">
-                                <span className="hidden sm:inline">
-                                  {MARKET_META[compound.market].label}
-                                  {" · "}
-                                </span>
-                                {tiers.length === 0 ? "Stub" : (
-                                  <>
-                                    <span aria-hidden>{tiers.map((tier) => TIER_META[tier].short).join(" · ")}</span>
-                                    <span className="sr-only">Evidence tiers: {tiers.map((tier) => TIER_META[tier].label).join(", ")}</span>
-                                  </>
-                                )}
-                              </span>
-                            </Link>
-                            <CompareButton slug={compound.slug} name={compound.name} compact />
-                          </li>
-                        );
-                      })}
+                      {section.compounds.map(compound => (
+                        <CatalogRow key={compound.slug} compound={compound} chartsOnly={chartsOnly} />
+                      ))}
                     </ul>
                   </section>
                 ))}

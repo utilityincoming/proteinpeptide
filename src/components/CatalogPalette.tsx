@@ -1,30 +1,19 @@
 "use client";
 
-import { SearchOptions } from "./SearchOptions";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import dynamic from "next/dynamic";
 import { useEffect, useRef, useState } from "react";
-import { paletteResults } from "@/lib/quick-jump";
 import { useQuickJump } from "./useCatalogSearch";
+
+const PaletteSearch = dynamic(() => import("./PaletteSearch"), {
+  loading: () => <p role="status" className="min-h-12 text-muted">Loading search…</p>,
+});
 
 export function CatalogPalette() {
   const button = useRef<HTMLButtonElement>(null);
   const dialog = useRef<HTMLDialogElement>(null);
-  const search = useRef<HTMLInputElement>(null);
   const opener = useRef<HTMLElement | null>(null);
-  const router = useRouter();
   const [open, setOpen] = useState(false);
-  const [query, setQuery] = useState("");
-  const [active, setActive] = useState(-1);
   const { entries, error, retry } = useQuickJump(open);
-  const [guidesOnly, setGuidesOnly] = useState(false);
-  const { groups, shared, total } = paletteResults(entries ?? [], query, guidesOnly);
-  const visible = groups.flatMap(group => group.items);
-  const count = total === 1 ? "1 result" : `${total} results`;
-  const status = shared
-    ? `Both names refer to ${shared.name}. The catalog compares different compounds. Open the shared record below.`
-    : visible.length < total ? `Showing ${visible.length} of ${count}` : count;
-  const fullSearch = query.trim() ? `/?q=${encodeURIComponent(query.trim())}#record` : "/#record";
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
@@ -44,7 +33,7 @@ export function CatalogPalette() {
   useEffect(() => {
     if (open && !dialog.current?.open) {
       dialog.current?.showModal();
-      search.current?.focus();
+      dialog.current?.querySelector("input")?.focus();
     }
   }, [open]);
 
@@ -79,7 +68,6 @@ export function CatalogPalette() {
         }}
         onClose={() => {
           setOpen(false);
-          setActive(-1);
           const previous = opener.current;
           if (previous && previous !== document.body && previous.getClientRects().length) previous.focus();
           else button.current?.focus();
@@ -90,59 +78,7 @@ export function CatalogPalette() {
           <h2 id="palette-title" className="font-serif text-2xl">Search the catalog</h2>
           <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 px-2 font-sans text-sm text-nitrogen">Close</button>
         </div>
-        <label htmlFor="palette-search" className="sr-only">Search compounds, classes, comparisons, and guides</label>
-        <input
-          id="palette-search"
-          aria-describedby={guidesOnly ? undefined : "comparison-hint"}
-          ref={search}
-          type="search"
-          value={query}
-          onChange={(event) => { setQuery(event.target.value); setActive(-1); }}
-          onKeyDown={(event) => {
-            if (event.key === "ArrowDown" || event.key === "ArrowUp") {
-              if (!visible.length) return;
-              event.preventDefault();
-              const step = event.key === "ArrowDown" ? 1 : -1;
-              const next = active === -1 ? (step > 0 ? 0 : visible.length - 1) : (active + step + visible.length) % visible.length;
-              setActive(next);
-              document.getElementById(`palette-option-${next}`)?.scrollIntoView({ block: "nearest" });
-            }
-            if (event.key === "Enter") {
-              event.preventDefault();
-              if (guidesOnly && !visible.length) return;
-              dialog.current?.close();
-              router.push(visible[Math.max(active, 0)]?.href ?? fullSearch);
-            }
-          }}
-          role="combobox"
-          aria-autocomplete="list"
-          aria-controls="palette-options"
-          aria-expanded={visible.length > 0}
-          aria-activedescendant={visible[active] ? `palette-option-${active}` : undefined}
-          placeholder={guidesOnly ? "Guide title, question, or compound" : "Compound, class, comparison, or guide"}
-          className="min-h-12 w-full rounded-md border border-muted bg-paper px-3 font-sans"
-        />
-        {!guidesOnly && (
-          <p id="comparison-hint" className="mt-2 text-sm text-muted">
-            Use “vs” between names or brands. Results compare compounds.
-          </p>
-        )}
-        <label className="flex min-h-11 items-center gap-2 font-sans text-sm">
-          <input type="checkbox" checked={guidesOnly} onChange={event => {
-            setGuidesOnly(event.target.checked);
-            setActive(-1);
-          }} />
-          Evidence guides only
-        </label>
-        <p role="status" className="mt-2 font-sans text-sm text-muted">
-          {error ? "Search could not load." : entries ? status : "Loading search…"}
-        </p>
-        {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
-        <SearchOptions key={JSON.stringify([query, guidesOnly])} prefix="palette" groups={groups}
-          active={active} onChoose={() => dialog.current?.close()} />
-        {!guidesOnly && !shared && <Link href={fullSearch} onClick={() => dialog.current?.close()} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
-          Open catalog filters
-        </Link>}
+        <PaletteSearch entries={entries} error={error} retry={retry} close={() => dialog.current?.close()} />
       </dialog>}
     </>
   );

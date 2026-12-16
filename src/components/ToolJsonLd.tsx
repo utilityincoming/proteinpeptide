@@ -1,8 +1,12 @@
+import { itemList } from "@/lib/item-list";
 import { contentDates } from "@/lib/content-dates";
 import { absoluteUrl, type pageMetadata } from "@/lib/site";
 import { tools } from "./ResearchTools";
 
-export function ToolJsonLd({ metadata }: { metadata: ReturnType<typeof pageMetadata> }) {
+export function ToolJsonLd({ metadata, list }: {
+  metadata: ReturnType<typeof pageMetadata>;
+  list?: ReturnType<typeof itemList>;
+}) {
   const { title: name, description, url: path } = metadata.openGraph;
   const url = absoluteUrl(path);
   const hub = absoluteUrl("/tools");
@@ -22,16 +26,7 @@ export function ToolJsonLd({ metadata }: { metadata: ReturnType<typeof pageMetad
         publisher: { "@id": absoluteUrl("/#organization") },
         isPartOf: { "@id": isHub ? absoluteUrl("/#website") : hub },
         breadcrumb: { "@id": url + "#breadcrumb" },
-        ...(isHub && {
-          mainEntity: {
-            "@type": "ItemList",
-            numberOfItems: tools.length,
-            itemListElement: tools.map((tool, index) => ({
-              "@type": "ListItem", position: index + 1,
-              name: tool.title, item: absoluteUrl(tool.path),
-            })),
-          },
-        }),
+        mainEntity: isHub ? itemList("Research tools", tools) : list,
       },
       {
         "@type": "BreadcrumbList", "@id": url + "#breadcrumb",

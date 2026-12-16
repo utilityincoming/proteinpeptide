@@ -1,0 +1,71 @@
+import Link from "next/link";
+import { CLASS_META, PART_META, type Compound } from "@/lib/compound";
+import { classPath } from "@/lib/class-hubs";
+
+import { profileLayout } from "@/lib/profile-layout";
+
+type Crumb = { label: string; href: string };
+
+export function Breadcrumbs({ compound }: { compound: Compound }) {
+  const crumbs: Crumb[] = [
+    { label: "Catalog", href: "/#record" },
+    { label: PART_META[compound.part].label, href: `/#${compound.part}` },
+    {
+      label: CLASS_META[compound.molecularClass].label,
+      href: classPath(compound.molecularClass),
+    },
+  ];
+
+  return (
+    <nav aria-label="Breadcrumb" className="mb-3">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
+        {crumbs.map((crumb) => (
+          <li key={crumb.href} className="flex items-center gap-x-1.5">
+            <Link prefetch={false}
+              href={crumb.href}
+              className="underline decoration-rule underline-offset-2 hover:text-nitrogen hover:decoration-nitrogen"
+            >
+              {crumb.label}
+            </Link>
+            <span aria-hidden className="text-rule">
+              /
+            </span>
+          </li>
+        ))}
+        <li aria-current="page" className="text-ink-soft">
+          {compound.name}
+        </li>
+      </ol>
+    </nav>
+  );
+}
+
+export function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: boolean; sources: ReturnType<typeof profileLayout>["sources"] }) {
+  return (
+    <aside id="sources" className="mt-10 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+      <h2 className="font-serif text-2xl">Sources</h2>
+      <ul className="my-3 divide-y divide-rule font-sans text-sm">
+        {sources.map(({ key, href, title }) => (
+          <li key={key} className="py-2.5 [overflow-wrap:anywhere]">
+            {href ? <a href={href} className="text-nitrogen underline underline-offset-2">{title}</a> : title}
+          </li>
+        ))}
+      </ul>
+      <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
+        Cited entries are grouped by evidence tier. Dates distinguish documents from registry lookups.
+        {showPlaceholders && " A placeholder citation still needs checking against the original document."}
+      </p>
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm">
+        <Link prefetch={false} href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
+          How we cite claims
+        </Link>
+        <a href="https://americanpeptide.org/standards/evidence-tier/0.1.1" className="font-semibold text-nitrogen underline underline-offset-4">
+          Evidence Tier Schema 0.1.1
+        </a>
+        <Link prefetch={false} href="/trust" className="font-semibold text-nitrogen underline underline-offset-4">
+          Editorial standards
+        </Link>
+      </p>
+    </aside>
+  );
+}

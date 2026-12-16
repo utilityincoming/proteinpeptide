@@ -1,3 +1,5 @@
+import sitemap from "../app/sitemap";
+import { hubs } from "./class-hubs";
 import { profileLayout } from "./profile-layout";
 import { correctionNotice } from "./correction-notices";
 import { GET as quickJump, type JumpEntry } from "../app/quick-jump/route";
@@ -14,7 +16,7 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
-import { indexableComparisonPairs, siblingPairs } from "./compare-pairs";
+import { comparisonPair, indexableComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -1221,4 +1223,32 @@ test("clinical chart links match the profile claim, including shared publication
   assert.equal(findClinical(rows, { ...filters, chart: "0" }).length, rows.length);
   assert.deepEqual(searchCatalog(entries, { ...emptyFilters, chart: "1", q: "biochemical control" })
     .map(e => e.slug), ["pasireotide"]);
+});
+
+test("only reviewed core pairs enter the sitemap and all record and class links resolve", () => {
+  const slugs = new Set(compounds.map(record => record.slug));
+  assert.equal(slugs.size, compounds.length);
+  const members = hubs.flatMap(hub => hub.compounds.map(record => {
+    assert.equal(record.molecularClass, hub.meta.id);
+    return record.slug;
+  }));
+  assert.deepEqual(members.sort(), [...slugs].sort());
+  const core = indexableComparisonPairs();
+  assert.ok(core.length <= 797, "Review the sitemap budget when expanding comparison coverage");
+  const paths = new Set<string>();
+  for (const pair of core) {
+    assert.equal(pair.tier, "core");
+    assert.equal(getCompound(pair.first.slug), pair.first);
+    assert.equal(getCompound(pair.second.slug), pair.second);
+    assert.equal(comparisonPair(pair.second, pair.first).slugs, pair.slugs);
+    paths.add("/compare/" + pair.slugs);
+  }
+  assert.equal(paths.size, core.length);
+  assert.equal(comparisonPair(getCompound("insulin")!, getCompound("oxytocin")!).tier, "derived");
+  const urls = sitemap().map(entry => new URL(entry.url).pathname);
+  assert.equal(urls.length, new Set(urls).size);
+  assert.deepEqual(new Set(urls.filter(path => path.startsWith("/compare/"))), paths);
+  for (const path of urls.filter(path => path.startsWith("/compounds/"))) {
+    assert.ok(slugs.has(path.slice("/compounds/".length)));
+  }
 });

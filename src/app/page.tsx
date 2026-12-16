@@ -1,3 +1,4 @@
+import { itemList } from "@/lib/item-list";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
@@ -6,7 +7,7 @@ import { EvidenceDateFigure, TierScale } from "@/components/HomeFigures";
 import { ProteinPeptideGuide } from "@/components/ProteinPeptideGuide";
 import { HomeSearch } from "@/components/HomeSearch";
 import { RecordIndex } from "@/components/RecordIndex";
-import { classPath, hubs } from "@/lib/class-hubs";
+import { classPath } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
 import { CLASS_META, EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
@@ -35,7 +36,7 @@ const evidenceLinks = [
   ["Basics", "What makes a peptide different from a protein?", "/basics"],
 ] as const;
 
-const previewSize = 8;
+const previewSize = 4;
 const catalogParts = catalogByPart().map(({ meta, classes }) => {
   let remaining = previewSize;
   return {
@@ -47,7 +48,7 @@ const catalogParts = catalogByPart().map(({ meta, classes }) => {
       return {
         meta: section.meta,
         href: classPath(section.meta.id),
-        total: hubs.find(hub => hub.meta.id === section.meta.id)!.compounds.length,
+        total: section.compounds.length,
         compounds: preview.map((compound) => ({
           slug: compound.slug,
           name: compound.name,
@@ -63,7 +64,8 @@ const catalogParts = catalogByPart().map(({ meta, classes }) => {
 export default function HomePage() {
   return (
     <div>
-      <EditorialJsonLd metadata={metadata} type="CollectionPage" />
+      <EditorialJsonLd metadata={metadata} type="CollectionPage" list={itemList("Browse by class",
+        featuredClasses.map(([id]) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
       <section className="home-hero border-b border-rule font-sans">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">
@@ -75,13 +77,13 @@ export default function HomePage() {
               Protein and peptide <span className="block text-nitrogen">catalog</span>
             </h1>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
-              Find a compound, compare studies and follow the evidence back to its source.
+              Find a compound, <Link prefetch={false} href="/compare#clinical-comparisons" className="text-nitrogen underline underline-offset-4">compare studies</Link> and follow the evidence back to its source.
             </p>
             <HomeSearch />
           </div>
           <figure className="hidden lg:block">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
-              <Image src="/figures/insulin-3i40.png" width={840} height={490} sizes="420px"
+              <Image src="/figures/insulin-3i40.png" width={840} height={490} sizes="(min-width: 1024px) 420px, 1px" fetchPriority="high"
                 alt="Insulin backbone from PDB 3I40, with chain A in blue and chain B in green." />
             </div>
             <figcaption className="mt-2 text-center text-base text-muted">
@@ -97,7 +99,7 @@ export default function HomePage() {
           <section>
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Browse by class</h2>
-              <Link href="/classes" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">All classes →</Link>
+              <Link prefetch={false} href="/classes" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">All classes →</Link>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
               {featuredClasses.map(([id, path]) => (

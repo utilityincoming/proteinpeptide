@@ -4,7 +4,7 @@ import { ClinicalStudyComparison, checkedStudyPair } from "@/components/Clinical
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
 import { ComparisonOpen } from "@/components/ResearchAnalytics";
-import { SourceNote } from "@/components/SourceNote";
+import { PairAttributes } from "@/components/PairAttributes";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { InsulinLesson } from "@/components/InsulinLesson";
 import type { Metadata } from "next";
@@ -42,39 +42,6 @@ function parsePair(slugs: string): { slugA: string; slugB: string } | null {
   const [slugA, slugB] = parts;
   if (!slugA || !slugB || slugA === slugB) return null;
   return { slugA, slugB };
-}
-
-function measurement(data: ReturnType<typeof molecularData>, field: "count" | "weight") {
-  const value = data[field];
-  if (value === undefined) return "Not recorded";
-  const count = field === "count";
-  const source = count ? data.countSource : data.weightSource;
-  return <>
-    {value} {count ? "residues" : "g/mol"}
-    {source && <SourceNote source={source} label={count ? data.countBasis : "Reported in reference"} />}
-  </>;
-}
-
-// Only reviewed claim passages qualify. Keep the study context in the excerpt.
-const targetPassages = new Map([
-  ["fst-uniprot", "binds activin"],
-  ["tirzepatide-mounjaro", "glucagon-like peptide-1 receptor agonist"],
-  ["pmid-40609154", "amylin receptors 1 and 3"],
-  ["pmid-35985340", "GIP receptor"],
-]);
-
-function primaryTarget(compound: Compound) {
-  for (const claim of citedClaims(compound)) {
-    const phrase = targetPassages.get(claim.id);
-    if (!phrase || claim.placeholder) continue;
-    const sentence = claim.text.split(/(?<=[.!?])\s+/).find(line => line.includes(phrase));
-    if (sentence) return (
-      <Link href={`/compounds/${compound.slug}#claim-${claim.id}`} className="text-nitrogen underline">
-        {sentence}
-      </Link>
-    );
-  }
-  return null;
 }
 
 export function generateStaticParams() {
@@ -151,54 +118,8 @@ export default async function ComparePairPage({
 
   const evidenceSummary = `${compoundA.name} is cataloged as ${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label}) with ${claimsA.length} cited ${claimsA.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierA}), while ${compoundB.name} is cataloged as ${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label}) with ${claimsB.length} cited ${claimsB.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierB}).`;
 
-  const siblings = siblingPairs(compoundA, compoundB);
-  const targetA = primaryTarget(compoundA);
-  const targetB = primaryTarget(compoundB);
-  const rows = [
-    {
-      label: "Residue count",
-      a: measurement(molA, "count"),
-      b: measurement(molB, "count"),
-    },
-    {
-      label: "Residue delta",
-      a: molA.count !== undefined && molB.count !== undefined ? "Baseline" : "Not computable",
-      b: molA.count !== undefined && molB.count !== undefined
-        ? `${molB.count - molA.count > 0 ? "+" : ""}${molB.count - molA.count} residues vs ${compoundA.name}`
-        : "Needs a cited count on both records",
-    },
-    {
-      label: "Highest evidence tier",
-      a: highestTierA,
-      b: highestTierB,
-    },
-    {
-      label: "Molar mass",
-      a: measurement(molA, "weight"),
-      b: measurement(molB, "weight"),
-    },
-    {
-      label: "Molecular class",
-      a: classA,
-      b: classB,
-    },
-    {
-      label: "Regulatory / filing status",
-      a: `${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label})`,
-      b: `${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label})`,
-    },
-    {
-      label: "Evidence tiers present",
-      a: tiersA.map((tier) => TIER_META[tier].label).join(", ") || "None",
-      b: tiersB.map((tier) => TIER_META[tier].label).join(", ") || "None",
-    },
-    ...(targetA || targetB ? [{
-      label: "Primary mechanism / target",
-      a: targetA ?? "Not recorded",
-      b: targetB ?? "Not recorded",
-    }] : []),
-  ];
-
+  const core = isIndexablePair(compoundA, compoundB);
+  const siblings = core ? siblingPairs(compoundA, compoundB) : [];
   const sourcesA = sourceSet(claimsA);
   const sourcesB = sourceSet(claimsB);
   const shared = [...sourcesA.keys()].filter((key) => sourcesB.has(key));
@@ -235,10 +156,15 @@ export default async function ComparePairPage({
         {compoundA.name} vs {compoundB.name}
       </h1>
       <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
-      {studies ? <ClinicalStudyComparison studies={studies} /> : <GuideLinks pair={slugs} />}
+      <p className="mt-2 text-sm text-muted">
+        {classA === classB
+          ? `Both records belong to the ${classA} class. A shared class does not imply equivalent effects.`
+          : `This custom comparison spans two classes, ${classA} and ${classB}.`}
+      </p>
       <PairSummary first={compoundA} second={compoundB} />
-      {studies && <GuideLinks pair={slugs} />}
-      <ComparisonVisualDiff first={compoundA} second={compoundB} />
+      {studies && <ClinicalStudyComparison studies={studies} />}
+      {core && <GuideLinks pair={slugs} />}
+      {core && <ComparisonVisualDiff first={compoundA} second={compoundB} />}
 
       {/* Submit editor state on demand instead of publishing a query link for every pair. */}
       <form action="/compare" method="get" className="mt-2">
@@ -251,38 +177,7 @@ export default async function ComparePairPage({
         </button>
       </form>
 
-      <div className="mt-8 overflow-x-auto rounded-xl border border-rule bg-paper-raised">
-        <table className="w-full min-w-[36rem] border-collapse text-left font-sans text-sm">
-          <thead>
-            <tr className="border-b border-rule">
-              <th scope="col" className="sticky left-0 z-[1] bg-paper-raised px-4 py-3 font-semibold text-muted">
-                Attribute
-              </th>
-              <th scope="col" className="px-4 py-3 font-serif text-lg text-ink">
-                <Link href={`/compounds/${compoundA.slug}`} className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
-                  {compoundA.name}
-                </Link>
-              </th>
-              <th scope="col" className="px-4 py-3 font-serif text-lg text-ink">
-                <Link href={`/compounds/${compoundB.slug}`} className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
-                  {compoundB.name}
-                </Link>
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={row.label} className="border-b border-rule last:border-b-0">
-                <th scope="row" className="sticky left-0 z-[1] bg-paper-raised px-4 py-3 text-left font-medium whitespace-nowrap text-muted">
-                  {row.label}
-                </th>
-                <td className="px-4 py-3 text-ink">{row.a}</td>
-                <td className="px-4 py-3 text-ink">{row.b}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
+      <PairAttributes compoundA={compoundA} compoundB={compoundB} />
 
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
 

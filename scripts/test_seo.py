@@ -107,6 +107,21 @@ class ProductionSEO(unittest.TestCase):
                             for tag, attrs in page.tags))
         self.assertEqual(sum(tag == "h1" for tag, _ in page.tags), 1)
 
+    def test_visible_item_lists(self):
+        for path, title, size in [("/", "Browse by class", 4), ("/compare", "Clinical comparisons", 5),
+                                  ("/compare/insulin-vs-liraglutide", "Compared compounds", 2)]:
+            with self.subTest(path=path):
+                page = Page(path)
+                links = {urljoin(ORIGIN, a["href"]).split("#")[0] for tag, a in page.tags
+                         if tag == "a" and "href" in a}
+                listing, = [obj for node in page.graph for obj in node.values()
+                            if isinstance(obj, dict) and obj.get("@type") == "ItemList" and obj.get("name") == title]
+                self.assertEqual(listing["numberOfItems"], size)
+                self.assertEqual(len(listing["itemListElement"]), size)
+                for i, item in enumerate(listing["itemListElement"], 1):
+                    self.assertEqual(item["position"], i)
+                    self.assertIn(item["item"], links)
+
     def test_catalog_search_metadata(self):
         page = Page("/")
         self.assertIn("</span> evidence tiers defined", page.html)
@@ -482,6 +497,7 @@ class ProductionSEO(unittest.TestCase):
         edges = {}
         targets = {}
         fragments = set()
+        pair_headings = set()
         titles = set()
         descriptions = set()
         for entry in entries:
@@ -522,10 +538,14 @@ class ProductionSEO(unittest.TestCase):
                 ]
                 for directive in directives:
                     self.assertNotRegex(directive.lower(), r"\b(noindex|nofollow|none)\b")
+                self.assertEqual(sum(tag == "h1" for tag, _ in page.tags), 1, path)
                 ids = [a["id"] for _, a in page.tags if a.get("id")]
                 targets[path] = set(ids)
                 self.assertEqual(len(ids), len(targets[path]), "Repeated HTML id")
                 if path.startswith("/compare/"):
+                    heading, = re.findall(r"<h1[^>]*>(.*?)</h1>", page.html, re.S)
+                    self.assertNotIn(heading, pair_headings)
+                    pair_headings.add(heading)
                     pair = path.removeprefix("/compare/").replace("-vs-", ",")
                     self.assertTrue(any(tag == "form" and attrs.get("action") == "/compare"
                                         and attrs.get("method", "").lower() == "get" for tag, attrs in page.tags))
@@ -717,6 +737,9 @@ class ProductionSEO(unittest.TestCase):
                               if tag == "link" and attrs.get("rel") == "canonical"]
                 self.assertEqual(canonicals, [ORIGIN + path])
                 self.assertEqual(ORIGIN + path in urls, indexable)
+                self.assertEqual("Structure and evidence coverage" in page.html, indexable)
+                for slug in ("insulin", second):
+                    self.assertIn(f'href="/compounds/{slug}"', page.html)
                 self.assertNotIn(ORIGIN + "/compare/" + second + "-vs-insulin", urls)
 
     def test_shared_editor_urls(self):
