@@ -11,6 +11,13 @@ import { classPath } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
 import { CLASS_META, EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
 
+function heroSources(format: string) {
+  return [418, 420, 640, 840, 1260].map(width => {
+    const suffix = width === 840 && format === "png" ? "" : "-" + width;
+    return `/figures/insulin-3i40${suffix}.${format} ${width}w`;
+  }).join(", ");
+}
+
 export const metadata = pageMetadata(
   "Protein and peptide catalog — sequences and evidence tiers",
   "Protein and peptide identities, evidence tiers, and source dates. Research-use-only entries are listed separately.",
@@ -83,8 +90,13 @@ export default function HomePage() {
           </div>
           <figure className="hidden lg:block">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
-              <Image src="/figures/insulin-3i40.png" width={840} height={490} sizes="(min-width: 1024px) 420px, 1px" fetchPriority="high"
-                alt="Insulin backbone from PDB 3I40, with chain A in blue and chain B in green." />
+              <picture>
+                <source type="image/avif" srcSet={heroSources("avif")} sizes="418px" />
+                <source type="image/webp" srcSet={heroSources("webp")} sizes="418px" />
+                <img src="/figures/insulin-3i40.png" srcSet={heroSources("png")} sizes="418px"
+                  width={840} height={490} loading="eager" fetchPriority="high" className="h-auto w-full"
+                  alt="Insulin backbone from PDB 3I40, with chain A in blue and chain B in green." />
+              </picture>
             </div>
             <figcaption className="mt-2 text-center text-base text-muted">
               <a href="#molecular-figure" className="mr-4 font-semibold text-nitrogen hover:underline">Insulin backbone →</a>
