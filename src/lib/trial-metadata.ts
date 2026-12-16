@@ -1,4 +1,12 @@
 export const trialMetadata: Record<string, { title: string; description: string }> = {
+  "setmelanotide-pomc-lepr": {
+    title: "Setmelanotide trials in POMC and LEPR deficiency obesity",
+    description: "See how many people lost at least 10% of their starting weight at one year in two small setmelanotide trials and why the cohorts need separate interpretation.",
+  },
+  "promise-gim6": {
+    title: "Triptorelin and menstrual resumption in PROMISE-GIM6",
+    description: "Review five-year estimates of menstrual resumption after breast cancer chemotherapy with or without triptorelin and the limits of this post hoc analysis.",
+  },
   "heal-ll-37": {
     title: "HEAL LL-37 trial of venous leg ulcer closure at 13 weeks",
     description: "Compare confirmed wound closure in two LL-37 groups and placebo with compression therapy. See how researchers estimated rates for 144 participants.",

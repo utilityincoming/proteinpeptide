@@ -22,7 +22,7 @@ Two profiles now have trial charts. The other 28 retain narrative evidence. [Sou
 | Status | Profiles | Reason |
 |---|---|---|
 | Published | LL-37, insulin | Two chart decisions above |
-| Ready to normalize | Setmelanotide, triptorelin | Separate drafts from the earlier review |
+| Published | Setmelanotide, triptorelin | Separate cohorts and post hoc follow-up as described below |
 | Duplicate publications | Semax, SHLP2, resistin, ganirelix | Preserve each attribution and reuse the publication context |
 | Narrative evidence | Adiponectin, cosyntropin, FGF21, FGF23, follistatin, humanin, leptin, MOTS-c | Marker, test or endogenous measurement. A treatment chart requires a different study |
 | Narrative evidence | BPC-157, histrelin, IGF-1, sermorelin | Uncontrolled observations, regulatory evidence or a marker in another intervention’s trial |
@@ -31,7 +31,7 @@ Two profiles now have trial charts. The other 28 retain narrative evidence. [Sou
 
 ## Source inventory
 
-Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. The two earlier [drafts](clinical-drafts.json) remain separate. The sample column describes the publication unless otherwise specified.
+Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. The [original extractions](clinical-drafts.json) document the published analyses. The sample column describes the publication unless otherwise specified.
 
 | Profile | Source | Date | Registry | Phase | Registry status | Outcome or evidence scope | Sample | Decision |
 |---|---|---|---|---|---|---|---|---|
@@ -43,7 +43,7 @@ Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. Th
 | BPC-157 | [34324435](https://pubmed.ncbi.nlm.nih.gov/34324435/) | 2021-07 | Unknown | Unknown | Unknown | Knee pain by telephone follow-up | 16 reached, 12 alone | Clinical outcome |
 | Fibroblast growth factor 23 | [33618074](https://pubmed.ncbi.nlm.nih.gov/33618074/#abstract) | 2021-02-20 | Unknown | Unknown | Unknown | Bone FGF23 after teriparatide | 11, six repeat biopsies | Biomarker |
 | MOTS-c | [33473109](https://pubmed.ncbi.nlm.nih.gov/33473109/) | 2021-01-20 | Unknown | Unknown | Unknown | Endogenous MOTS-c after exercise | 10 | Biomarker |
-| Setmelanotide | [33137293](https://pubmed.ncbi.nlm.nih.gov/33137293/) | 2020-10-30 | NCT02896192, NCT03287960 | III | Completed | Weight loss of at least 10% at about one year | 10 POMC, 11 LEPR | Ready |
+| Setmelanotide | [33137293](https://pubmed.ncbi.nlm.nih.gov/33137293/) | 2020-10-30 | NCT02896192, NCT03287960 | III | Completed | Weight loss of at least 10% at about one year | 10 POMC, 11 LEPR | Chart |
 | Selank | [32342318](https://pubmed.ncbi.nlm.nih.gov/32342318/) | 2020-04-27 | Unknown | Unknown | Unknown | Amygdala connectivity by MRI | 52 | Physiology |
 | Semax | [32342318](https://pubmed.ncbi.nlm.nih.gov/32342318/) | 2020-04-27 | Unknown | Unknown | Unknown | Amygdala connectivity by MRI | 52 | Physiology |
 | Humanin | [32271093](https://pubmed.ncbi.nlm.nih.gov/32271093/) | 2020-04-09 | Unknown | Unknown | Unknown | Muscle and plasma Humanin after exercise | 10 | Biomarker |
@@ -53,7 +53,7 @@ Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. Th
 | Adiponectin | [27150701](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | 2016-05-30 | UMIN000004973 | Unknown | Unknown | Leptin to adiponectin ratio during insulin treatment | 32 | Biomarker |
 | Leptin | [27150701](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | 2016-05-30 | UMIN000004973 | Unknown | Unknown | Leptin to adiponectin ratio during insulin treatment | 32 | Biomarker |
 | Follistatin | [26652766](https://pubmed.ncbi.nlm.nih.gov/26652766/) | 2015-12-10 | Unknown | Unknown | Unknown | Hepatic follistatin release | Unconfirmed | Biomarker |
-| Triptorelin | [26720025](https://pubmed.ncbi.nlm.nih.gov/26720025/) | 2015-12 | NCT00311636 | III | Completed | Menstrual resumption at five years, post hoc | 281 | Ready |
+| Triptorelin | [26720025](https://pubmed.ncbi.nlm.nih.gov/26720025/) | 2015-12 | NCT00311636 | III | Completed | Menstrual resumption at five years, post hoc | 281 | Chart |
 | Histrelin | [24433825](https://pubmed.ncbi.nlm.nih.gov/24433825/) | 2014-01-14 | Unknown | Unknown | Unknown | Menarche after implant removal | 43 analyzed, 30 in subgroup | Clinical outcome |
 | IGF-1 | [24423324](https://pubmed.ncbi.nlm.nih.gov/24423324/#abstract) | 2014-01-13 | [NCT00600886](https://clinicaltrials.gov/study/NCT00600886) | III | Completed | Biochemical control, IGF-1 as marker | 358 | Biomarker |
 | AOD-9604 | [jofem.org](https://jofem.org/index.php/jofem/article/view/157/194) | 2013-04-24 | Unknown | Unknown | Unknown | Serum IGF-1 in six trials, separate cohorts needed | About 900 across six trials | Safety analysis |
@@ -84,3 +84,8 @@ Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. Th
 | GHK-Cu | [17147644](https://pubmed.ncbi.nlm.nih.gov/17147644/) | 1994-10 | Unknown | Unknown | Unknown | Plantar ulcer area closure | Unconfirmed | Clinical outcome |
 | DSIP | [1299794](https://pubmed.ncbi.nlm.nih.gov/1299794/#abstract) | 1992 | Unknown | Unknown | Unknown | Sleep efficiency and latency | 16 | Clinical outcome |
 | DSIP | [3622582](https://pubmed.ncbi.nlm.nih.gov/3622582/#abstract) | 1987 | Unknown | Unknown | Unknown | Nighttime sleep | 14 | Clinical outcome |
+
+## Publication of the two earlier drafts
+
+- **Setmelanotide** — [POMC](https://clinicaltrials.gov/study/NCT02896192#results) and [LEPR](https://clinicaltrials.gov/study/NCT03287960#results) each enrolled 15. Their week 52 primary outcomes use the pivotal cohorts of 10 and 11. The [paper](https://pubmed.ncbi.nlm.nih.gov/33137293/) reports 8/10 and 5/11 as 80% and 45%. The registry gives 45.5% for LEPR. The endpoint counts participants reaching a threshold. Keep it separate from mean percentage weight change and from the withdrawal comparisons.
+- **PROMISE-GIM6** — [NCT00311636](https://clinicaltrials.gov/study/NCT00311636) estimated 280 participants. The [follow-up paper](https://pubmed.ncbi.nlm.nih.gov/26720025/) reports 281 randomized. The five-year estimates concern a post hoc endpoint. Report both unadjusted and age-adjusted hazard ratios and distinguish menstrual resumption from pregnancy.

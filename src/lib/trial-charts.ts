@@ -24,6 +24,37 @@ export type TrialChart = {
 // Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
+  setmelanotide: {
+    claim: "pmid-33137293", pmid: "33137293", trial: "Setmelanotide POMC and LEPR trials",
+    control: "Separate single-arm trials",
+    study: {
+      participants: 21,
+      registries: [{ label: "POMC", id: "NCT02896192" }, { label: "LEPR", id: "NCT03287960" }],
+      population: "People aged six or older with severe obesity due to POMC or leptin receptor (LEPR) deficiency.",
+      design: "Each open-label trial followed one genetic cohort. Some participants also entered a short placebo withdrawal phase. Neither trial had a parallel control group for the one-year outcome.",
+      endpoint: "The proportion of participants who lost at least 10% of their starting weight at about one year.",
+      chartLimit: "Each trial enrolled 15 people. The registries and paper agree on the primary analysis groups of 10 and 11. The bars describe separate cohorts and cannot establish whether one group responded better.",
+    },
+    title: "Participants who lost at least 10% of starting weight",
+    caption: "At about one year, 8 of 10 people in the POMC trial and 5 of 11 in the LEPR trial reached the threshold. The paper rounds 5 of 11 to 45%. The registry reports 45.5%.",
+    unit: "%", decimals: 0, scaleEnd: 100,
+    groups: [["POMC deficiency", 80], ["LEPR deficiency", 45]],
+  },
+  triptorelin: {
+    claim: "pmid-26720025", pmid: "26720025", trial: "PROMISE-GIM6",
+    control: "Chemotherapy alone",
+    study: {
+      participants: 281, registryId: "NCT00311636",
+      population: "Premenopausal women with stage I to III breast cancer at 16 Italian centers.",
+      design: "The registry estimated enrollment of 280. The open-label trial randomized 148 women to chemotherapy with triptorelin and 133 to chemotherapy alone.",
+      endpoint: "Investigators assessed menstrual activity yearly. At least one menstrual cycle counted as resumption. The chart shows estimated cumulative incidence at five years.",
+      chartLimit: "The planned primary outcome was early menopause. This post hoc analysis found an unadjusted hazard ratio of 1.28 (95% CI 0.98–1.68) and an age-adjusted hazard ratio of 1.48 (95% CI 1.12–1.95). The five-year estimates account for follow-up time.",
+    },
+    title: "Menstrual resumption by five years",
+    caption: "Estimated cumulative incidence with 95% confidence intervals of 65.7–80.3% with triptorelin and chemotherapy and 56.2–72.8% with chemotherapy alone.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["Chemotherapy plus triptorelin", 72.6], ["Chemotherapy alone", 64.0, "comparator"]],
+  },
   "ll-37": {
     claim: "pmid-34687253", pmid: "34687253", trial: "HEAL LL-37",
     study: {
@@ -730,6 +761,8 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("setmelanotide", "setmelanotide-pomc-lepr", "POMC or LEPR deficiency obesity", "About 1 year", "setmelanotide"),
+  study("triptorelin", "promise-gim6", "Premenopausal women with breast cancer", "5 years", "triptorelin"),
   study("ll-37", "heal-ll-37", "Venous leg ulcers", "13 weeks plus confirmation", "ll-37"),
   study("insulin", "lispro-crossover", "Insulin-dependent diabetes", "6 months", "insulin-lispro", "insulin"),
   study("abaloparatide", "active", "Postmenopausal osteoporosis", "18 months", "abaloparatide"),
