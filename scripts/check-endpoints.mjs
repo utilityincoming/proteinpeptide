@@ -27,6 +27,29 @@ try {
     assert.deepEqual(actual.sort(), pairs.flatMap(pair => pair.split("-vs-").map(slug =>
       ["/compounds/" + slug, "/compare/" + pair + "#clinical-studies"]
     )).sort());
+    const comparison = page.getByRole("checkbox", { name: "Only studies with comparisons" });
+    await comparison.check();
+    await page.waitForURL("**/*comparison=1*");
+    assert.equal(await links.count(), 10);
+    await endpoint.selectOption("hba1c");
+    await page.waitForURL("**/*endpoint=hba1c*");
+    await page.reload();
+    await comparison.waitFor();
+    assert.ok(await comparison.isChecked());
+    assert.equal(await links.count(), 2);
+    assert.equal(await studies.count(), 2);
+    await endpoint.selectOption("oral-mucositis");
+    await page.getByRole("button", { name: "Include studies without comparisons" }).click();
+    assert.equal(await endpoint.inputValue(), "oral-mucositis");
+    assert.equal(await links.count(), 1);
+    await comparison.check();
+    await page.getByRole("button", { name: "Reset filters" }).click();
+    await page.waitForURL(url);
+    assert.ok(!await comparison.isChecked());
+    await comparison.check();
+    await page.waitForURL(url + "?comparison=1");
+    assert.equal(await studies.count(), 10);
+    await comparison.uncheck();
     for (const [id, count] of [["cardiovascular", 5], ["weight", 1], ["hba1c", 3]]) {
       await endpoint.selectOption(id);
       await page.waitForURL(url + "?endpoint=" + id);

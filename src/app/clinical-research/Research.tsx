@@ -6,7 +6,7 @@ import { useState } from "react";
 import { chartEndpoints, findClinical, type ClinicalClaim } from "@/lib/clinical-research";
 
 const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-2 font-normal sm:px-3";
-const empty = { q: "", compound: "", source: "", year: "", chart: "", endpoint: "" };
+const empty = { q: "", compound: "", source: "", year: "", chart: "", endpoint: "", comparison: "" };
 
 type ResearchRow = ClinicalClaim & { comparisons: { href: string; label: string }[] };
 
@@ -18,6 +18,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
   const [filters, setFilters] = useState(() => ({
     endpoint: chartEndpoints.find(group => group.id === params.get("endpoint"))?.id ?? "",
     chart: params.get("chart") === "1" ? "1" : "",
+    comparison: params.get("comparison") === "1" ? "1" : "",
     q: params.get("q") ?? "",
     compound: [...compounds.keys()].find(s => s === params.get("compound")) ?? "",
     source: sources.find(s => s === params.get("source")) ?? "",
@@ -29,7 +30,8 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
     const search = new URLSearchParams(Object.entries(next).filter(([, value]) => value)).toString();
     window.history.replaceState(null, "", location.pathname + (search ? "?" + search : ""));
   }
-  const results = findClinical(rows, filters);
+  const matches = findClinical(rows, filters);
+  const results = filters.comparison ? matches.filter(row => row.comparisons.length > 0) : matches;
   const count = new Set(results.map(r => r.key)).size;
   return <>
     <div className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-rule bg-paper-raised p-4 font-sans text-base font-semibold sm:grid-cols-3">
@@ -68,16 +70,23 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
           </optgroup>
         </select>
       </label>
-      <p className="col-span-full self-end text-sm font-normal text-muted sm:col-span-1 sm:pb-1">
-        Choose an endpoint to see only charts that measure that outcome.
-      </p>
+      <label className="col-span-full flex min-h-11 cursor-pointer items-center gap-2 self-end text-sm sm:col-span-1">
+        <input type="checkbox" className="size-4 shrink-0 accent-nitrogen"
+          checked={filters.comparison === "1"}
+          onChange={event => update({ comparison: event.target.checked ? "1" : "" })} />
+        Only studies with comparisons
+      </label>
     </div>
     <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 font-sans text-sm">
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
       <button className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
     {!results.length && (
-      <p>No matching claims. {filters.endpoint ? (
+      <p>No matching claims. {filters.comparison && matches.length ? (
+        <button className="min-h-11 text-nitrogen underline" onClick={() => update({ comparison: "" })}>
+          Include studies without comparisons
+        </button>
+      ) : filters.endpoint ? (
         <button className="min-h-11 text-nitrogen underline" onClick={() => update({ endpoint: "", chart: "1" })}>
           Try all chart endpoints
         </button>
