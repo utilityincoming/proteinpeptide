@@ -48,9 +48,9 @@ export function SiteFooter() {
               An illustrated guide to proteins, peptides and the evidence behind them.
             </p>
           </div>
-          <nav aria-label="Footer navigation" className="grid grid-cols-2 gap-x-4 gap-y-5 text-[0.9375rem] leading-snug sm:grid-cols-3 sm:gap-6 lg:pt-3">
+          <nav aria-label="Footer navigation" className="grid grid-cols-2 [&>div:last-child]:col-span-2 [&>div:last-child_ul]:grid-cols-2 sm:[&>div:last-child]:col-span-1 gap-x-4 gap-y-5 text-[0.9375rem] leading-snug sm:grid-cols-3 sm:gap-6 lg:pt-3">
             {groups.map(({ label, links }) => (
-              <div key={label} className="last:col-span-2 last:[&_ul]:grid-cols-2 sm:last:col-span-1">
+              <div key={label}>
                 <h2 className="font-semibold text-ink">{label}</h2>
                 <ul className="mt-2 grid gap-x-4 sm:block">
                   {links.map(({ href, label }) => (
