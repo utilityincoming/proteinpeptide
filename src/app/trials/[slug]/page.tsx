@@ -49,7 +49,7 @@ export default async function TrialPage({ params }: Props) {
   return (
     <article className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-10">
       <EditorialJsonLd type="Article" metadata={metadata} citation={finding.url!} />
-      <Link className={link} href="/clinical-research">← Clinical research directory</Link>
+      <Link className={link} href="/trials">← Trial Explorer</Link>
       <p className="mt-5 text-sm font-semibold tracking-wider text-reference uppercase">Clinical trial · {chart.comparator}</p>
       <h1 className="mt-2 font-serif text-4xl tracking-tight sm:text-5xl">{chart.trial}</h1>
       <p className="mt-2 text-xl text-ink-soft">{comparison}</p>

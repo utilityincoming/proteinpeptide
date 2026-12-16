@@ -154,7 +154,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(fragment, [attrs.get("id") for _, attrs in target.tags])
 
     def test_research_tools_navigation(self):
-        routes = {"/compare", "/explore", "/clinical-research", "/regulatory",
+        routes = {"/compare", "/explore", "/trials", "/clinical-research", "/regulatory",
                   "/molecular-reference", "/sources"}
 
         def links(page):
@@ -216,7 +216,7 @@ class ProductionSEO(unittest.TestCase):
     def test_tool_graphs(self):
         hub = ORIGIN + "/tools"
         routes = ["/tools", "/explore", "/compare", "/molecular-reference",
-                  "/clinical-research", "/regulatory", "/sources"]
+                  "/trials", "/clinical-research", "/regulatory", "/sources"]
         for path in routes:
             with self.subTest(path=path):
                 page = Page(path)

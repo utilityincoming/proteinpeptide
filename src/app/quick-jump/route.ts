@@ -1,3 +1,4 @@
+import { trialIndex } from "@/lib/trial-index";
 import { trials } from "@/lib/trial-charts";
 import { guides, guideSearchTerms } from "@/lib/guides";
 import { compounds } from "@/lib/catalog";
@@ -39,7 +40,7 @@ export function GET() {
       label: "Clinical chart",
       terms: [
         ...records.flatMap(r => [r.name, ...r.aliases]), chart.population,
-        chart.study.registryId, ...(chart.study.registries ?? []).map(registry => registry.id),
+        ...(trialIndex[chart.pmid]?.ids ?? []),
       ].join(" "),
       study: { compound: records.map(r => r.name).join(" vs "), endpoint: chart.title, pmid: chart.pmid },
     });
@@ -59,6 +60,7 @@ export function GET() {
       terms: CLASS_META[p.first.molecularClass].label,
     });
   for (const [href, name, terms] of [
+    ["/trials", "Trial Explorer", "clinical trials studies endpoints"],
     ["/basics", "Protein and peptide basics", "amino acids chains"],
     ["/glossary", "Illustrated glossary", "definitions terminology"],
     ["/story", "Research history", "timeline"],

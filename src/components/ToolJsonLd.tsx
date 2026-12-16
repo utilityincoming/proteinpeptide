@@ -20,7 +20,7 @@ export function ToolJsonLd({ metadata, list }: {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": isHub || path === "/sources" ? "CollectionPage" : "WebPage",
+        "@type": isHub || path === "/sources" || path === "/trials" ? "CollectionPage" : "WebPage",
         "@id": url, url, name, description, inLanguage: "en",
         dateModified: contentDates[path],
         publisher: { "@id": absoluteUrl("/#organization") },
