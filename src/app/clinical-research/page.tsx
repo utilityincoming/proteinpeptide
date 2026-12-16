@@ -16,9 +16,9 @@ export const metadata = pageMetadata(
 );
 
 function ChartDirectory() {
-  const groups = chartEndpoints.map(({ id, label, pmids }) => ({
+  const groups = chartEndpoints.map(({ id, label, publicationIds }) => ({
     id, label,
-    studies: trials.filter(chart => pmids.includes(chart.pmid)).map(chart => ({
+    studies: trials.filter(chart => publicationIds.includes(chart.publicationId)).map(chart => ({
       path: chart.path, trial: chart.trial,
       name: chart.arms.map(slug => compounds.find(c => c.slug === slug)!.name).join(" vs "),
     })).sort((a, b) => a.name.localeCompare(b.name, "en")),
@@ -58,8 +58,8 @@ export default function ClinicalResearch() {
   const rows = clinicalClaims(compounds).map(row => ({
     ...row,
     comparisons: row.chart ? studies
-      .filter(({ trials, headToHead }) => headToHead?.chart.pmid === row.chart?.pmid ||
-        trials.some(({ chart }) => chart.pmid === row.chart?.pmid))
+      .filter(({ trials, headToHead }) => headToHead?.chart.publicationId === row.chart?.publicationId ||
+        trials.some(({ chart }) => chart.publicationId === row.chart?.publicationId))
       .map(({ slugs, first, second }) => ({
         href: `/compare/${slugs}#clinical-studies`,
         label: `Compare ${first.name} and ${second.name} studies`,
@@ -78,8 +78,8 @@ export default function ClinicalResearch() {
         <p className="pb-3">
           The directory includes human studies and regulatory records. Dates refer to the source.
           One paper can support several claims, as in the records for{" "}
-          <Link href="/compounds/semaglutide#claim-pmid-34170647" className="text-nitrogen underline">semaglutide</Link> and{" "}
-          <Link href="/compounds/tirzepatide#claim-pmid-34170647" className="text-nitrogen underline">tirzepatide</Link>.
+          <Link href="/compounds/semaglutide#claim-publicationId-34170647" className="text-nitrogen underline">semaglutide</Link> and{" "}
+          <Link href="/compounds/tirzepatide#claim-publicationId-34170647" className="text-nitrogen underline">tirzepatide</Link>.
           A chart link appears only beside the claim it illustrates. Study comparisons show
           populations, endpoints and limitations side by side. Some trials measured different outcomes.
         </p>

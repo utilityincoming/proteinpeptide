@@ -29,6 +29,7 @@ export function evidenceSummary(compound: Compound): string {
 
 const participantFormat = new Intl.NumberFormat("en-US");
 
-export function participantCount(count: number) {
-  return participantFormat.format(count);
+export function participantCount(count: number | null, withLabel = false) {
+  if (count === null) return withLabel ? "Sample size unavailable in abstract" : "Unavailable in abstract";
+  return participantFormat.format(count) + (withLabel ? " participants" : "");
 }

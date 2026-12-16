@@ -63,7 +63,7 @@ try {
     assert.equal(await links.count(), studies.length);
   }
   for (const entry of studies) {
-    await search.fill(entry.study.pmid);
+    await search.fill(entry.study.publicationId);
     assert.equal(await links.count(), 1);
     assert.equal(await links.first().getAttribute("href"), entry.href);
   }

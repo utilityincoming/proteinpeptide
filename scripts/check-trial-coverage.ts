@@ -7,8 +7,8 @@ import { trials } from "../src/lib/trial-charts";
 const rows = clinicalClaims(compounds);
 const issues: string[] = [];
 for (const trial of trials) {
-  const matches = rows.filter(row => row.chart?.pmid === trial.pmid);
-  const groups = chartEndpoints.filter(group => group.pmids.includes(trial.pmid));
+  const matches = rows.filter(row => row.chart?.publicationId === trial.publicationId);
+  const groups = chartEndpoints.filter(group => group.publicationIds.includes(trial.publicationId));
   if (groups.length !== 1) issues.push(`${trial.trial}: expected one chart endpoint`);
   for (const slug of trial.arms) {
     if (!matches.some(row => row.slug === slug)) issues.push(`${trial.trial}: missing checked intervention on ${slug}`);

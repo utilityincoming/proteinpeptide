@@ -51,7 +51,7 @@ export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string })
       <div aria-hidden="true" className="mt-2 grid grid-cols-[1fr_auto_1fr] text-sm tabular-nums text-ink-soft">
         {ticks.map(tick => <span key={tick} className="whitespace-nowrap text-center first:text-left last:text-right">{[" μg/L", " relapses", " episodes", " points", " mU·min/L", " kJ/kg", " IU/L"].includes(unit) ? tick : format(tick)}</span>)}
       </div>
-      {url && <a data-primary-source="" className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4" href={url}>{chart.trial} results on PubMed</a>}
+      {url && <a data-primary-source="" className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4" href={url}>{chart.trial} results{url.startsWith("https://pubmed.ncbi.nlm.nih.gov/") ? " on PubMed" : " in the journal"}</a>}
       {chart.table && (
         <div><a data-primary-source="" className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4"
           href={chart.table.href}>{chart.table.label}</a></div>
@@ -73,7 +73,7 @@ export function StudyDetails({ study }: { study: Chart["study"] }) {
       <summary className="flex min-h-12 list-none items-center justify-between gap-2 rounded-lg bg-nitrogen-wash px-4 py-3 text-nitrogen hover:underline [&::-webkit-details-marker]:hidden">
         <span className="flex flex-wrap items-baseline gap-x-3">
           <span className="text-base font-semibold">Study details</span>
-          <span className="text-sm tabular-nums text-ink-soft">{participantCount(study.participants)} participants</span>
+          <span className="text-sm tabular-nums text-ink-soft">{participantCount(study.participants, true)}</span>
         </span>
         <svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18" className="shrink-0 group-open/study:rotate-180">
           <path d="m4 7 5 5 5-5" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" />

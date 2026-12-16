@@ -5,10 +5,11 @@ const comparisonSeparator = / (?:vs|versus) /;
 
 function studyMatches(entry: JumpEntry, query: string) {
   if (!entry.study) return false;
-  const { compound, endpoint, pmid } = entry.study;
+  const { compound, endpoint, publicationId } = entry.study;
   // An ID is a lookup key. Never match trial numbers against digits in a PMID.
   const id = query.match(/^(?:pmid:? *)?(\d+)$/);
-  if (id) return id[1] === pmid;
+  if (id) return id[1] === publicationId;
+  if (publicationId.startsWith("10.") && query.replace(/^(?:doi: *|https?:\/\/doi org\/)/, "") === normalize(publicationId)) return true;
   // Keep a numbered trial together so “STEP 68” cannot match the 68-week endpoint of STEP 1.
   const numbered = normalize(entry.name).match(/^([a-z]+) *(\d+)$/);
   if (numbered) {

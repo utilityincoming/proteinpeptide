@@ -2,7 +2,7 @@
 
 At 3dfcecd the 30 profiles awaiting review had 43 clinical claim links to 41 distinct sources. We checked 37 PubMed records and abstracts, two archived labels, an FDA approval letter and a journal safety report. PubMed metadata matched the catalog DOIs and returned no correction or retraction links for the reviewed papers. This was a review of the cited evidence. It does not establish that the literature search is exhaustive.
 
-The first pass added trial charts to two profiles. A [deeper review](#deeper-review-of-16-profiles) added five more. The [follow-up review](#follow-up-on-the-eleven-profiles) added charts to five more profiles. The other 18 retain narrative evidence. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
+The first pass added trial charts to two profiles. A [deeper review](#deeper-review-of-16-profiles) added five more. The [follow-up review](#follow-up-on-the-eleven-profiles) added charts to five more profiles. The [six remaining profiles in that review](#six-additional-charts) now have charts, leaving 12 of the original 30 with narrative evidence only. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
 
 ## Chart decisions
 
@@ -137,7 +137,7 @@ On December 16, 2026 we checked 14 original reports on 11 profiles against relat
 | HGH | [Drake 2003, abstract](https://pubmed.ncbi.nlm.nih.gov/12679453/) reports median whole-body bone mineral changes at 12 months of 6.0% and 2.4% in a randomized study of 24 adolescents. | The between-group P value was 0.074. The paper supplies interquartile ranges. Do not combine participants with the Carroll cohort or infer continuation-group IGF-I Z scores. |
 | Selank | [Medvedev 2015](https://pubmed.ncbi.nlm.nih.gov/26356395/), [Russian full text](https://doi.org/10.17116/jnevro20151156133-40), printed pages 34–35. Randomized open study of 70 adults. Response required at least a 50% reduction in total score. | The reported day 14 rates were 40% with Selank plus phenazepam and 23% with phenazepam alone (P = 0.14). Only 20 continued Selank afterward. Keep day 21 subgroups, the medazepam comparison and imaging results separate. |
 
-### Six profiles that still need evidence for a chart
+### Six profiles awaiting charts after the follow-up
 
 | Profile | Verified information | Remaining limitation |
 |---|---|---|
@@ -147,3 +147,16 @@ On December 16, 2026 we checked 14 original reports on 11 profiles against relat
 | GHK-Cu | [NCT07437586](https://clinicaltrials.gov/study/NCT07437586) concerns acute wounds and [NCT05932732](https://clinicaltrials.gov/study/NCT05932732) concerns a facial treatment. Neither had posted results. [Bishop](https://pubmed.ncbi.nlm.nih.gov/1495150/) studied venous stasis ulcers. | These records cannot supply the plantar ulcer assessment time and counts or laser resurfacing redness estimates. |
 | Melanotan II | [NCT07437560](https://clinicaltrials.gov/study/NCT07437560) uses a 24-week vitiligo score alongside phototherapy. No posted results. [The separate pigmentation study](https://pubmed.ncbi.nlm.nih.gov/9113347/) involves melanotan I. | Neither supplies the original pilot’s missing saline-period reflectance data. |
 | Nafarelin | [Cochrane, Cheng 2005](https://pmc.ncbi.nlm.nih.gov/articles/PMC10283345/#CD014788-tblf-0012) confirms 22/29 and 19/30 eligible for efficacy evaluation. Analysis 4.1 reports a six-month risk ratio of 1.10 (95% CI 0.67–1.81) for complete resolution of pelvic tenderness, with very low certainty. | A relative estimate for tenderness cannot supply both groups’ total symptom scores or laparoscopy scores at each visit. |
+
+## Six additional charts
+
+The catalog now links 65 studies to 63 profiles. These six charts address specific outcomes. The limitations above still apply to other endpoints and papers.
+
+| Profile | Chart and evidence | Interpretation |
+|---|---|---|
+| AOD-9604 | [Stier, METAOD006](https://doi.org/10.4021/jem157w), [Table 2](https://www.jofem.org/tables/jem157wt.htm#outT2). In ascending dose order, 3/127, 1/125 and 6/125 participants reported serious adverse events, compared with 8/125 on placebo. | Count each participant once. Attribution and relative safety remain uncertain. The phase IIb designation comes from the article. |
+| DSIP | [Schneider-Helmert](https://pubmed.ncbi.nlm.nih.gov/3622582/), [FDA review, p. 26](https://www.fda.gov/media/193344/download#page=26). Mean sleep onset took 58.4, 38.9 and 27.6 minutes at baseline and on nights one and seven of treatment. | All three observations come from the same 14 people. Healthy external controls cannot establish what would have happened to people with insomnia on placebo. |
+| Epitalon | [Ivko](https://pubmed.ncbi.nlm.nih.gov/33280326/), [FDA review, pp. 26–27](https://www.fda.gov/media/193345/download#page=26). Urinary 6-sulfatoxymelatonin rose to 1.7 times the AEDG group's own baseline after 20 days. | The review cites the English report in 2021. We index the 2020 Russian publication and count the study once. Of 75 women, 35 formed a reference group and 40 entered randomization. Neither source supplies a precise placebo ratio. Sleep and retinal outcomes were outside the study. |
+| GHK-Cu | [Mulder, abstract](https://pubmed.ncbi.nlm.nih.gov/17147644/). Median plantar ulcer area closure was 98.5% with gel and 60.8% with vehicle. | Display the reported medians with an explicit warning about unavailable participant numbers and timing. Do not infer a healing rate, a patient count or a time to closure. |
+| Melanotan II | [Wessells, abstract](https://pubmed.ncbi.nlm.nih.gov/9679884/). Ten men participated in both crossover periods. Mean duration above 80% penile tip rigidity was 38 versus 3 minutes in six hours. | Keep this physiological endpoint separate from the pigmentation pilot. |
+| Nafarelin | [Hornstein, abstract](https://pubmed.ncbi.nlm.nih.gov/9389816/). After surgery, 15/49 and 25/44 required alternative treatment (31% versus 57%). | Counts cover 93 of 109 women. The six-month treatment period does not define the observation window. This placebo comparison is separate from the danazol trial. |
