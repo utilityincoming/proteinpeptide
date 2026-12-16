@@ -1,7 +1,9 @@
-// Snapshot from ClinicalTrials.gov study records (2026-12-16).
+// Snapshot from ClinicalTrials.gov and the EU Clinical Trials Register (2026-12-16).
 // Fall back to PubMed publication types for phase only. Omit ambiguous links.
 // Keyed by the PMID used by the chart. A paper can describe multiple trials.
 export const trialIndex: Record<string, { phase?: number; status?: string; ids?: string[] }> = {
+  // HEAL LL-37 phase IIb, EU results 2018-000536-10, global end on 13 July 2020.
+  "34687253": { phase: 2, status: "Completed", ids: ["2018-000536-10"] },
   "27533157": { phase: 3, status: "Completed", ids: ["NCT01343004"] },
   "26132941": { phase: 3, status: "Completed", ids: ["NCT01605136", "NCT00979745"] },
   "31599840": { phase: 3, status: "Completed", ids: ["NCT02333071", "NCT02338960"] },

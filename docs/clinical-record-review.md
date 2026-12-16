@@ -1,100 +1,86 @@
-# Uncharted clinical profiles
+# Clinical profile review · December 16, 2026
 
-Snapshot of the production catalog at d76d00a. The 36 profiles have 49 clinical claims. Each row below represents one claim. A shared publication can support different findings. Group duplicate papers for discovery and retain each attribution.
+At 3dfcecd the 30 profiles awaiting review had 43 clinical claim links to 41 distinct sources. We checked 37 PubMed records and abstracts, two archived labels, an FDA approval letter and a journal safety report. PubMed metadata matched the catalog DOIs and returned no correction or retraction links for the reviewed papers. This was a review of the cited evidence. It does not establish that the literature search is exhaustive.
 
-## Profile decisions
+Two profiles now have trial charts. The other 28 retain narrative evidence. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
 
-| Profile | Decision | Review scope |
+## Chart decisions
+
+- **LL-37** — [Full paper, Tables 2 and 4](https://pmc.ncbi.nlm.nih.gov/articles/PMC9298190/) and [EU results](https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-000536-10/results). Phase IIb ended July 13, 2020. Of 149 randomized, 148 received treatment and 144 entered the full analysis. Each group had 13 closures among 46, 48 and 50 people respectively. Use the adjusted estimates of 26.5%, 24.7% and 25.3% with 90% intervals. Neither comparison was significant. Keep the post hoc subgroup out of the chart.
+- **Human insulin** — [Anderson et al.](https://pubmed.ncbi.nlm.nih.gov/9000704/) already appeared on insulin lispro. Link the same crossover study to regular human insulin. The 1,008 participants contributed to two treatment periods. Rates of 6.4 and 7.2 episodes per 30 days include episodes without symptoms. The publication does not identify the comparator as Humulin R. Phase and registration remain unconfirmed.
+
+## Registration and cohort checks
+
+- [FGF21 analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC9291413/) identifies its parent trial in Methods. The trial enrolled 318 people and this analysis covered 46. The glucagon paper combines multiple experiments. Keep the linked enrollment separate.
+- PMID 27150701 cites UMIN000004973. Its current status remains unconfirmed. [NCT00509925](https://clinicaltrials.gov/study/NCT00509925) lists termination despite a published crossover analysis.
+- [Pelvic pain study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4271794/) randomized 47. [NCT00229996](https://clinicaltrials.gov/study/NCT00229996) matches the design but lists estimated enrollment of 194. Treat it as a candidate until directly linked. [Histrelin follow-up](https://pmc.ncbi.nlm.nih.gov/articles/PMC4096830/) mentions NCT00779103 in a disclosure. That does not identify the retrospective cohort.
+- The cetrorelix registry matches the arms and enrollment but cites the paper as background. Verify group denominators before charting. For tesamorelin, NCT00435136 resolves to [NCT00123253](https://clinicaltrials.gov/study/NCT00123253) and [NCT00608023](https://clinicaltrials.gov/study/NCT00608023) covers an extension. Avoid counting three primary cohorts.
+- For CJC-1295, NCT00267527 concerns a different population. For MOTS-c use [Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/) for the human observations. For kisspeptin use the [separate experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3380939/) without summing their samples.
+
+## Disposition of the 36 original profiles
+
+| Status | Profiles | Reason |
 |---|---|---|
-| AOD-9604 | Needs verification | Resolve gaps below before charting |
-| Adiponectin | Needs verification | Resolve gaps below before charting |
-| BPC-157 | Needs verification | Resolve gaps below before charting |
-| CJC-1295 | Needs verification | Resolve gaps below before charting |
-| Cetrorelix | Needs verification | Resolve gaps below before charting |
-| Cosyntropin | Needs verification | Resolve gaps below before charting |
-| DSIP | Needs verification | Resolve gaps below before charting |
-| Epitalon | Needs verification | Resolve gaps below before charting |
-| Fibroblast growth factor 21 | Needs verification | Resolve gaps below before charting |
-| Fibroblast growth factor 23 | Needs verification | Resolve gaps below before charting |
-| Follistatin | Needs verification | Resolve gaps below before charting |
-| GHK-Cu | Needs verification | Resolve gaps below before charting |
-| GHRP-2 | Needs verification | Resolve gaps below before charting |
-| GHRP-6 | Needs verification | Resolve gaps below before charting |
-| Ganirelix | Duplicate publication | Group with Cetrorelix |
-| Hexarelin | Needs verification | Resolve gaps below before charting |
-| Histrelin | Needs verification | Resolve gaps below before charting |
-| Human growth hormone | Needs verification | Resolve gaps below before charting |
-| Humanin | Needs verification | Resolve gaps below before charting |
-| IGF-1 | Needs verification | Resolve gaps below before charting |
-| Insulin | Needs verification | Find a primary study |
-| Interferon alfa | Needs verification | Resolve gaps below before charting |
-| Kisspeptin-10 | Needs verification | Resolve gaps below before charting |
-| LL-37 | Needs verification | Resolve gaps below before charting |
-| Leptin | Needs verification | Resolve gaps below before charting |
-| Leuprolide | Needs verification | Resolve gaps below before charting |
-| MOTS-c | Needs verification | Resolve gaps below before charting |
-| Melanotan II | Needs verification | Resolve gaps below before charting |
-| Nafarelin | Needs verification | Resolve gaps below before charting |
-| Resistin | Duplicate publication | Group with Leptin |
-| SHLP2 | Duplicate publication | Group with Humanin |
-| Selank | Needs verification | Resolve gaps below before charting |
-| Semax | Duplicate publication | Group with Selank |
-| Sermorelin | Needs verification | Resolve gaps below before charting |
-| Setmelanotide | Ready to normalize and publish | See structured drafts |
-| Triptorelin | Ready to normalize and publish | See structured drafts |
+| Published | LL-37, insulin | Two chart decisions above |
+| Ready to normalize | Setmelanotide, triptorelin | Separate drafts from the earlier review |
+| Duplicate publications | Semax, SHLP2, resistin, ganirelix | Preserve each attribution and reuse the publication context |
+| Narrative evidence | Adiponectin, cosyntropin, FGF21, FGF23, follistatin, humanin, leptin, MOTS-c | Marker, test or endogenous measurement. A treatment chart requires a different study |
+| Narrative evidence | BPC-157, histrelin, IGF-1, sermorelin | Uncontrolled observations, regulatory evidence or a marker in another intervention’s trial |
+| Further verification needed for charts | AOD-9604, cetrorelix, CJC-1295, epitalon, GHK-Cu, leuprolide, nafarelin, Selank | Confirm per-arm samples, analysis populations and estimates at a defined time point |
+| Further verification needed for charts | DSIP, GHRP-2, GHRP-6, hexarelin, HGH, interferon alfa, kisspeptin-10, melanotan II | Resolve repeated measurements, subgroup estimates or time-to-event reporting before comparing groups |
 
 ## Source inventory
 
-Dates retain catalog precision. PubMed abstracts and indexing supply additional phase and registry leads. Only the three registrations in the draft file have independently checked recruitment status. Other IDs need reconciliation with the relevant cohort. Unknown fields are marked ?. A dash marks regulatory material without an individual study. Counts may describe subsets as labeled. Verify analysis denominators, endpoint definitions and time points before extracting estimates. For biomarker studies confirm the actual intervention before treating a profile as a trial arm.
+Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. The two earlier [drafts](clinical-drafts.json) remain separate. The sample column describes the publication unless otherwise specified.
 
 | Profile | Source | Date | Registry | Phase | Registry status | Outcome or evidence scope | Sample | Decision |
 |---|---|---|---|---|---|---|---|---|
-| Leuprolide | [DailyMed](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb&version=1478) | 2025-09-18 | — | — | — | Label indication, no trial endpoint|— | Verify |
-| Fibroblast growth factor 21 | [38631460](https://pubmed.ncbi.nlm.nih.gov/38631460/#abstract) | 2024-04-16 | NCT04907721 | ? | ? | Plasma FGF21 after glucagon stimulation|? | Verify |
-| Insulin | [DailyMed](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f&version=33#section-1) | 2023-06-01 | — | — | — | Label indication, no trial endpoint|— | Verify |
-| Fibroblast growth factor 21 | [35723225](https://pubmed.ncbi.nlm.nih.gov/35723225/#abstract) | 2022-06-20 | ? | ? | ? | Fasting FGF21 after combination therapy|46 | Verify |
-| LL-37 | [34687253](https://pubmed.ncbi.nlm.nih.gov/34687253/) | 2021-10-23 | ? | IIb | ? | Venous leg ulcer healing|148 | Verify |
-| BPC-157 | [34324435](https://pubmed.ncbi.nlm.nih.gov/34324435/) | 2021-07 | ? | ? | ? | Knee pain by telephone follow-up|12 monotherapy respondents | Verify |
-| Fibroblast growth factor 23 | [33618074](https://pubmed.ncbi.nlm.nih.gov/33618074/#abstract) | 2021-02-20 | ? | ? | ? | Bone FGF23 after teriparatide|11, six repeat biopsies | Verify |
-| MOTS-c | [33473109](https://pubmed.ncbi.nlm.nih.gov/33473109/) | 2021-01-20 | ? | ? | ? | Endogenous MOTS-c after exercise|? | Verify |
-| Setmelanotide | [33137293](https://pubmed.ncbi.nlm.nih.gov/33137293/) | 2020-10-30 | NCT02896192, NCT03287960 | III | Completed | Weight loss of at least 10% at about one year|10 POMC, 11 LEPR | Ready |
-| Selank | [32342318](https://pubmed.ncbi.nlm.nih.gov/32342318/) | 2020-04-27 | ? | ? | ? | Amygdala connectivity by MRI|52 | Verify |
-| Semax | [32342318](https://pubmed.ncbi.nlm.nih.gov/32342318/) | 2020-04-27 | ? | ? | ? | Amygdala connectivity by MRI|52 | Group with Selank |
-| Humanin | [32271093](https://pubmed.ncbi.nlm.nih.gov/32271093/) | 2020-04-09 | ? | ? | ? | Muscle and plasma Humanin after exercise|10 | Verify |
-| SHLP2 | [32271093](https://pubmed.ncbi.nlm.nih.gov/32271093/) | 2020-04-09 | ? | ? | ? | Plasma SHLP2 after exercise|10 | Group with Humanin |
-| Cosyntropin | [30485501](https://pubmed.ncbi.nlm.nih.gov/30485501/#abstract) | 2019-01-09 | NCT00973154 | ? | ? | Cortisol response in pneumonia, secondary analysis|635 | Verify |
-| Fibroblast growth factor 21 | [27212224](https://pubmed.ncbi.nlm.nih.gov/27212224/#abstract) | 2016-06 | ? | ? | ? | Serum FGF21 case report|1 | Verify |
-| Adiponectin | [27150701](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | 2016-05-30 | ? | ? | ? | Leptin to adiponectin ratio during insulin treatment|32 | Verify |
-| Leptin | [27150701](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | 2016-05-30 | ? | ? | ? | Leptin to adiponectin ratio during insulin treatment|32 | Group with Adiponectin |
-| Follistatin | [26652766](https://pubmed.ncbi.nlm.nih.gov/26652766/) | 2015-12-10 | ? | ? | ? | Hepatic follistatin release|? | Verify |
-| Triptorelin | [26720025](https://pubmed.ncbi.nlm.nih.gov/26720025/) | 2015-12 | NCT00311636 | III | Completed | Menstrual resumption at five years, post hoc|281 | Ready |
-| Histrelin | [24433825](https://pubmed.ncbi.nlm.nih.gov/24433825/) | 2014-01-14 | ? | ? | ? | Menarche after implant removal|30 girls | Verify |
-| IGF-1 | [24423324](https://pubmed.ncbi.nlm.nih.gov/24423324/#abstract) | 2014-01-13 | ? | ? | ? | Biochemical control, IGF-1 as marker|358 | Group with /trials/acromegaly |
-| AOD-9604 | [jofem.org](https://jofem.org/index.php/jofem/article/view/157/194) | 2013-04-24 | ? | ? | ? | Serum IGF-1 in six trials, separate cohorts needed|? | Verify |
-| Adiponectin | [23512415](https://pubmed.ncbi.nlm.nih.gov/23512415/#abstract) | 2013-03-19 | ? | ? | ? | Serum adiponectin change|29 | Verify |
-| Kisspeptin-10 | [22956346](https://pubmed.ncbi.nlm.nih.gov/22956346/) | 2012-09-05 | ? | ? | ? | Luteinizing hormone response in women|? | Verify |
-| Kisspeptin-10 | [21632807](https://pubmed.ncbi.nlm.nih.gov/21632807/) | 2011-06-01 | ? | ? | ? | Luteinizing hormone response in men|? | Verify |
-| Leptin | [21593292](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | 2011-05-18 | NCT00509925 | ? | ? | Leptin and resistin during insulin treatment|23 | Verify |
-| Resistin | [21593292](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | 2011-05-18 | NCT00509925 | ? | ? | Leptin and resistin during insulin treatment|23 | Group with Leptin |
-| Leuprolide | [21300339](https://pubmed.ncbi.nlm.nih.gov/21300339/) | 2011 | ? | ? | ? | Pelvic pain over 48 weeks|47 | Verify |
-| IGF-1 | [20554713](https://pubmed.ncbi.nlm.nih.gov/20554713/#abstract) | 2010-06-16 | NCT00123253, NCT00435136, NCT00608023 | III | ? | Visceral fat area with tesamorelin|806 | Group with /trials/tesamorelin |
-| Selank | [18454096](https://pubmed.ncbi.nlm.nih.gov/18454096/#abstract) | 2008 | ? | ? | ? | Anxiety symptoms|62 | Verify |
-| IGF-1 | [17192294](https://pubmed.ncbi.nlm.nih.gov/17192294/) | 2006-12-27 | ? | ? | ? | Height velocity with recombinant IGF-I|76 | Verify |
-| GHK-Cu | [16847171](https://pubmed.ncbi.nlm.nih.gov/16847171/) | 2006-07 | ? | ? | ? | Time to resolution of redness|13 completers | Verify |
-| CJC-1295 | [16352683](https://pubmed.ncbi.nlm.nih.gov/16352683/#abstract) | 2005-12-13 | ? | ? | ? | Growth hormone and IGF-1 response|? | Verify |
-| IGF-1 | [16352683](https://pubmed.ncbi.nlm.nih.gov/16352683/#abstract) | 2005-12-13 | ? | ? | ? | Growth hormone and IGF-1 response|? | Group with CJC-1295 |
-| IGF-1 | [FDA](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/021839ltr.pdf) | 2005-08-30 | — | — | — | Approval letter, no trial endpoint|— | Verify |
-| Cetrorelix | [16009165](https://pubmed.ncbi.nlm.nih.gov/16009165/) | 2005-07 | ? | IV | ? | Premature LH surge|185 | Verify |
-| Ganirelix | [16009165](https://pubmed.ncbi.nlm.nih.gov/16009165/) | 2005-07 | ? | IV | ? | Premature LH surge|185 | Group with Cetrorelix |
-| Nafarelin | [16038370](https://pubmed.ncbi.nlm.nih.gov/16038370/) | 2005-07 | ? | ? | ? | Endometriosis symptom and sign scores|? | Verify |
-| GHRP-2 | [15699539](https://pubmed.ncbi.nlm.nih.gov/15699539/) | 2005-02 | ? | ? | ? | Test meal intake|7 | Verify |
-| Hexarelin | [15177700](https://pubmed.ncbi.nlm.nih.gov/15177700/) | 2004-08 | ? | ? | ? | Overnight growth hormone response|7 | Verify |
-| Human growth hormone | [15292323](https://pubmed.ncbi.nlm.nih.gov/15292323/) | 2004-08 | ? | ? | ? | Serum IGF-I after growth hormone cessation|24 | Verify |
-| Epitalon | [12195242](https://pubmed.ncbi.nlm.nih.gov/12195242/) | 2002-08 | ? | ? | ? | Retinal lesions, improvement undefined|? | Verify |
-| GHRP-6 | [9509075](https://pubmed.ncbi.nlm.nih.gov/9509075/) | 1998-01 | ? | ? | ? | Peak growth hormone response|? | Verify |
-| Sermorelin | [8772599](https://pubmed.ncbi.nlm.nih.gov/8772599/#abstract) | 1996-03 | ? | ? | ? | Height velocity|110 treated, 86 analyzed | Verify |
-| Interferon alfa | [8558223](https://pubmed.ncbi.nlm.nih.gov/8558223/) | 1996-01 | ? | ? | ? | Relapse-free and overall survival|287 | Verify |
-| Melanotan II | [8637402](https://pubmed.ncbi.nlm.nih.gov/8637402/) | 1996 | ? | I | ? | Pigmentation by reflectance|3 | Verify |
-| GHK-Cu | [17147644](https://pubmed.ncbi.nlm.nih.gov/17147644/) | 1994-10 | ? | ? | ? | Plantar ulcer area closure|? | Verify |
-| DSIP | [1299794](https://pubmed.ncbi.nlm.nih.gov/1299794/#abstract) | 1992 | ? | ? | ? | Sleep efficiency and latency|16 | Verify |
-| DSIP | [3622582](https://pubmed.ncbi.nlm.nih.gov/3622582/#abstract) | 1987 | ? | ? | ? | Nighttime sleep|14 | Verify |
+| Leuprolide | [DailyMed](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=00c486b0-bd7b-4898-834d-8c656e5e73cb&version=1478) | 2025-09-18 | — | — | — | Label indication, no trial endpoint | — | Regulatory record |
+| Fibroblast growth factor 21 | [38631460](https://pubmed.ncbi.nlm.nih.gov/38631460/#abstract) | 2024-04-16 | [NCT04907721](https://clinicaltrials.gov/study/NCT04907721) | N/A | Completed | Plasma FGF21 after glucagon stimulation | Multiple experiments | Biomarker |
+| Insulin | [DailyMed](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f&version=33#section-1) | 2023-06-20 | — | — | — | Label indication, no trial endpoint | — | Regulatory record |
+| Fibroblast growth factor 21 | [35723225](https://pubmed.ncbi.nlm.nih.gov/35723225/#abstract) | 2022-06-20 | [NCT01107717](https://clinicaltrials.gov/study/NCT01107717) | IV | Completed | Fasting FGF21 after combination therapy | 46 | Biomarker |
+| LL-37 | [34687253](https://pubmed.ncbi.nlm.nih.gov/34687253/) | 2021-10-23 | 2018-000536-10 | IIb | Completed | Venous leg ulcer healing | 149 randomized, 144 analyzed | Chart |
+| BPC-157 | [34324435](https://pubmed.ncbi.nlm.nih.gov/34324435/) | 2021-07 | Unknown | Unknown | Unknown | Knee pain by telephone follow-up | 16 reached, 12 alone | Clinical outcome |
+| Fibroblast growth factor 23 | [33618074](https://pubmed.ncbi.nlm.nih.gov/33618074/#abstract) | 2021-02-20 | Unknown | Unknown | Unknown | Bone FGF23 after teriparatide | 11, six repeat biopsies | Biomarker |
+| MOTS-c | [33473109](https://pubmed.ncbi.nlm.nih.gov/33473109/) | 2021-01-20 | Unknown | Unknown | Unknown | Endogenous MOTS-c after exercise | 10 | Biomarker |
+| Setmelanotide | [33137293](https://pubmed.ncbi.nlm.nih.gov/33137293/) | 2020-10-30 | NCT02896192, NCT03287960 | III | Completed | Weight loss of at least 10% at about one year | 10 POMC, 11 LEPR | Ready |
+| Selank | [32342318](https://pubmed.ncbi.nlm.nih.gov/32342318/) | 2020-04-27 | Unknown | Unknown | Unknown | Amygdala connectivity by MRI | 52 | Physiology |
+| Semax | [32342318](https://pubmed.ncbi.nlm.nih.gov/32342318/) | 2020-04-27 | Unknown | Unknown | Unknown | Amygdala connectivity by MRI | 52 | Physiology |
+| Humanin | [32271093](https://pubmed.ncbi.nlm.nih.gov/32271093/) | 2020-04-09 | Unknown | Unknown | Unknown | Muscle and plasma Humanin after exercise | 10 | Biomarker |
+| SHLP2 | [32271093](https://pubmed.ncbi.nlm.nih.gov/32271093/) | 2020-04-09 | Unknown | Unknown | Unknown | Plasma SHLP2 after exercise | 10 | Biomarker |
+| Cosyntropin | [30485501](https://pubmed.ncbi.nlm.nih.gov/30485501/#abstract) | 2019-01-09 | [NCT00973154](https://clinicaltrials.gov/study/NCT00973154) | III | Completed | Cortisol response in pneumonia, secondary analysis | 635 | Diagnostic test |
+| Fibroblast growth factor 21 | [27212224](https://pubmed.ncbi.nlm.nih.gov/27212224/#abstract) | 2016-06 | Unknown | Unknown | Unknown | Serum FGF21 case report | 1 | Biomarker |
+| Adiponectin | [27150701](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | 2016-05-30 | UMIN000004973 | Unknown | Unknown | Leptin to adiponectin ratio during insulin treatment | 32 | Biomarker |
+| Leptin | [27150701](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | 2016-05-30 | UMIN000004973 | Unknown | Unknown | Leptin to adiponectin ratio during insulin treatment | 32 | Biomarker |
+| Follistatin | [26652766](https://pubmed.ncbi.nlm.nih.gov/26652766/) | 2015-12-10 | Unknown | Unknown | Unknown | Hepatic follistatin release | Unconfirmed | Biomarker |
+| Triptorelin | [26720025](https://pubmed.ncbi.nlm.nih.gov/26720025/) | 2015-12 | NCT00311636 | III | Completed | Menstrual resumption at five years, post hoc | 281 | Ready |
+| Histrelin | [24433825](https://pubmed.ncbi.nlm.nih.gov/24433825/) | 2014-01-14 | Unknown | Unknown | Unknown | Menarche after implant removal | 43 analyzed, 30 in subgroup | Clinical outcome |
+| IGF-1 | [24423324](https://pubmed.ncbi.nlm.nih.gov/24423324/#abstract) | 2014-01-13 | [NCT00600886](https://clinicaltrials.gov/study/NCT00600886) | III | Completed | Biochemical control, IGF-1 as marker | 358 | Biomarker |
+| AOD-9604 | [jofem.org](https://jofem.org/index.php/jofem/article/view/157/194) | 2013-04-24 | Unknown | Unknown | Unknown | Serum IGF-1 in six trials, separate cohorts needed | About 900 across six trials | Safety analysis |
+| Adiponectin | [23512415](https://pubmed.ncbi.nlm.nih.gov/23512415/#abstract) | 2013-03-19 | Unknown | Unknown | Unknown | Serum adiponectin change | 29 | Biomarker |
+| Kisspeptin-10 | [22956346](https://pubmed.ncbi.nlm.nih.gov/22956346/) | 2012-09-05 | Unknown | Unknown | Unknown | Luteinizing hormone response in women | 24 | Physiology |
+| Kisspeptin-10 | [21632807](https://pubmed.ncbi.nlm.nih.gov/21632807/) | 2011-06-01 | Unknown | Unknown | Unknown | Luteinizing hormone response in men | 6 acute, 4 per infusion experiment | Physiology |
+| Leptin | [21593292](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | 2011-05-18 | [NCT00509925](https://clinicaltrials.gov/study/NCT00509925) | IV | Terminated | Leptin and resistin during insulin treatment | 23 | Biomarker |
+| Resistin | [21593292](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | 2011-05-18 | [NCT00509925](https://clinicaltrials.gov/study/NCT00509925) | IV | Terminated | Leptin and resistin during insulin treatment | 23 | Biomarker |
+| Leuprolide | [21300339](https://pubmed.ncbi.nlm.nih.gov/21300339/) | 2011 | Unknown | Unknown | Unknown | Pelvic pain over 48 weeks | 47 randomized, 24 completed | Clinical outcome |
+| IGF-1 | [20554713](https://pubmed.ncbi.nlm.nih.gov/20554713/#abstract) | 2010-06-16 | See cohort checks | III | Unknown | Visceral fat area with tesamorelin | 806 | Biomarker |
+| Selank | [18454096](https://pubmed.ncbi.nlm.nih.gov/18454096/#abstract) | 2008 | Unknown | Unknown | Unknown | Anxiety symptoms | 62 | Clinical outcome |
+| IGF-1 | [17192294](https://pubmed.ncbi.nlm.nih.gov/17192294/) | 2006-12-27 | [NCT00571727](https://clinicaltrials.gov/study/NCT00571727) | II/III | Completed | Height velocity with recombinant IGF-I | 76 | Clinical outcome |
+| GHK-Cu | [16847171](https://pubmed.ncbi.nlm.nih.gov/16847171/) | 2006-07 | Unknown | Unknown | Unknown | Time to resolution of redness | 13 completed | Clinical outcome |
+| CJC-1295 | [16352683](https://pubmed.ncbi.nlm.nih.gov/16352683/#abstract) | 2005-12-13 | Unknown | Unknown | Unknown | Growth hormone and IGF-1 response | Unconfirmed | Physiology |
+| IGF-1 | [16352683](https://pubmed.ncbi.nlm.nih.gov/16352683/#abstract) | 2005-12-13 | Unknown | Unknown | Unknown | Growth hormone and IGF-1 response | Unconfirmed | Physiology |
+| IGF-1 | [FDA](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/021839ltr.pdf) | 2005-08-30 | — | — | — | Approval letter, no trial endpoint | — | Regulatory record |
+| Cetrorelix | [16009165](https://pubmed.ncbi.nlm.nih.gov/16009165/) | 2005-07 | [NCT00298025](https://clinicaltrials.gov/study/NCT00298025) | IV | Completed | Premature LH surge | 185 | Clinical outcome |
+| Ganirelix | [16009165](https://pubmed.ncbi.nlm.nih.gov/16009165/) | 2005-07 | [NCT00298025](https://clinicaltrials.gov/study/NCT00298025) | IV | Completed | Premature LH surge | 185 | Clinical outcome |
+| Nafarelin | [16038370](https://pubmed.ncbi.nlm.nih.gov/16038370/) | 2005-07 | Unknown | Unknown | Unknown | Endometriosis symptom and sign scores | 59 | Clinical outcome |
+| GHRP-2 | [15699539](https://pubmed.ncbi.nlm.nih.gov/15699539/) | 2005-02 | Unknown | Unknown | Unknown | Test meal intake | 7 | Physiology |
+| Hexarelin | [15177700](https://pubmed.ncbi.nlm.nih.gov/15177700/) | 2004-08 | Unknown | Unknown | Unknown | Overnight growth hormone response | 7 | Physiology |
+| Human growth hormone | [15292323](https://pubmed.ncbi.nlm.nih.gov/15292323/) | 2004-08 | Unknown | Unknown | Unknown | Serum IGF-I after growth hormone cessation | 24 | Biomarker |
+| Epitalon | [12195242](https://pubmed.ncbi.nlm.nih.gov/12195242/) | 2002-08 | Unknown | Unknown | Unknown | Retinal lesions, improvement undefined | Unconfirmed | Clinical outcome |
+| GHRP-6 | [9509075](https://pubmed.ncbi.nlm.nih.gov/9509075/) | 1998-01 | Unknown | Unknown | Unknown | Peak growth hormone response | 11 in subgroup | Physiology |
+| Sermorelin | [8772599](https://pubmed.ncbi.nlm.nih.gov/8772599/#abstract) | 1996-03 | Unknown | Unknown | Unknown | Height velocity | 86 eligible of 110 | Clinical outcome |
+| Interferon alfa | [8558223](https://pubmed.ncbi.nlm.nih.gov/8558223/) | 1996-01 | Unknown | Unknown | Unknown | Relapse-free and overall survival | 287 | Clinical outcome |
+| Melanotan II | [8637402](https://pubmed.ncbi.nlm.nih.gov/8637402/) | 1996 | Unknown | I | Unknown | Pigmentation by reflectance | 3 | Physiology |
+| GHK-Cu | [17147644](https://pubmed.ncbi.nlm.nih.gov/17147644/) | 1994-10 | Unknown | Unknown | Unknown | Plantar ulcer area closure | Unconfirmed | Clinical outcome |
+| DSIP | [1299794](https://pubmed.ncbi.nlm.nih.gov/1299794/#abstract) | 1992 | Unknown | Unknown | Unknown | Sleep efficiency and latency | 16 | Clinical outcome |
+| DSIP | [3622582](https://pubmed.ncbi.nlm.nih.gov/3622582/#abstract) | 1987 | Unknown | Unknown | Unknown | Nighttime sleep | 14 | Clinical outcome |

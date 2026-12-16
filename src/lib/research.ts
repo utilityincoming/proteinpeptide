@@ -184,7 +184,12 @@ const boneBiopsies = checkedStudy(33618074, "Fratzl-Zelman et al., Bone", "2021-
   "Among 11 patients with WNT1 or PLS3 mutations, six had repeat biopsies after 24 months of teriparatide treatment. The investigators reported increased FGF23 expression in trabecular bone.",
   "This tissue finding in a small genetic subgroup cannot establish changes in circulating FGF23 or fracture risk.", "2026-12-15");
 
+const lisproCrossover = checkedStudy(9000704, "Anderson et al., Diabetes", "1997-02",
+  "In a six-month randomized crossover trial of 1,008 people with insulin-dependent diabetes, participants averaged 6.4 hypoglycemic episodes per 30 days with insulin lispro and 7.2 with regular human insulin.",
+  "The trial was open-label and the timing relative to meals differed between groups. The rates include episodes with and without symptoms.", "2026-12-16");
+
 const studies: Record<string, Claim[]> = {
+  insulin: [lisproCrossover],
   fgf23: [boneBiopsies],
   fgf21: [fgf21GlargineCase, fgf21Combination, fgf21Glucagon],
   adiponectin: [aspartAdiponectin, basalInsulinRatio],
@@ -431,9 +436,9 @@ const studies: Record<string, Claim[]> = {
   "ll-37": [
     paper("preclinical", 12603850, "Heilborn et al., Journal of Investigative Dermatology", "2003-03",
       "Antibodies against LL-37 inhibited the formation of new surface epithelium in a human skin culture model."),
-    paper("clinical", 34687253, "Mahlapuu et al., Wound Repair and Regeneration", "2021-10-23",
-      "Across the full randomized trial population, investigators found no significant difference in venous leg ulcer healing between LL-37 and placebo.",
-      "A subgroup finding in larger ulcers requires confirmation in a trial designed to test that question."),
+    checkedStudy(34687253, "Mahlapuu et al., Wound Repair and Regeneration", "2021-10-23",
+      "In the full analysis set of 144 participants, investigators found no statistically significant difference in confirmed venous leg ulcer closure between either LL-37 group and placebo.",
+      "A subgroup finding in larger ulcers requires confirmation in a trial designed to test that question.", "2026-12-16"),
   ],
   selank: [
     paper("preclinical", 26924987, "Volkova et al., Frontiers in Pharmacology", "2016-02-18",
@@ -609,7 +614,7 @@ const studies: Record<string, Claim[]> = {
     surpass3,
     surpass6,
   ],
-  "insulin-lispro": [surpass6, award4, exenatideLispro],
+  "insulin-lispro": [lisproCrossover, surpass6, award4, exenatideLispro],
   "insulin-aspart": [
     pumpTrial,
     sustain11,
@@ -663,7 +668,7 @@ const studies: Record<string, Claim[]> = {
 
 export const additions: CatalogEntry[] = [
   {
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     slug: "humanin", name: "Humanin", aliases: ["HN"],
     kind: "peptide", molecularClass: "named", part: "research_peptides", market: "research_use_only",
     overview: "Humanin · The 24-residue sequence, neuronal cell models and endogenous levels after exercise.",
@@ -691,6 +696,7 @@ export const additions: CatalogEntry[] = [
     ],
   },
   {
+    lastReviewed: "2026-12-16",
     slug: "shlp2", name: "SHLP2", aliases: ["Small humanin-like peptide 2", "SHLP-2"],
     kind: "peptide", molecularClass: "named", part: "research_peptides", market: "research_use_only",
     overview: "SHLP2 · Predicted sequence, cell differentiation and plasma measurements after exercise.",
@@ -795,6 +801,7 @@ export const additions: CatalogEntry[] = [
     ],
   },
   {
+    lastReviewed: "2026-12-16",
     slug: "ghk-cu", name: "GHK-Cu", aliases: ["Copper tripeptide", "Gly-His-Lys-Cu(II)", "Copper tripeptide-1"],
     kind: "peptide", molecularClass: "named", part: "research_peptides", market: "research_use_only",
     overview: "GHK-Cu · Copper complex identity, fibroblast experiments and human skin studies.",
@@ -804,7 +811,8 @@ export const additions: CatalogEntry[] = [
       paper("preclinical", 3169264, "Maquart et al., FEBS Letters", "1988-10",
         "GHK-Cu stimulated collagen synthesis in fibroblast cultures."),
       paper("clinical", 17147644, "Mulder et al., Wound Repair and Regeneration", "1994-10",
-        "A randomized study of diabetic neuropathic ulcers reported greater median plantar ulcer area closure with a GHK-Cu gel than with vehicle under standardized wound care."),
+        "A randomized study of diabetic neuropathic ulcers reported greater median plantar ulcer area closure with a GHK-Cu gel than with vehicle under standardized wound care.",
+        "Median area change does not tell us how many people achieved complete wound closure."),
       paper("clinical", 16847171, "Miller et al., Archives of Facial Plastic Surgery", "2006-07",
         "In a randomized study with 13 completers after laser resurfacing, blinded observers found no significant difference in time to resolution of redness with a GHK-Cu skin regimen.",
         "This small study concerned redness after a specific procedure. The fibroblast finding alone cannot establish a cosmetic effect in people."),

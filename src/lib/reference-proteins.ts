@@ -7,7 +7,7 @@ export const referenceProteins: Compound[] = [
     slug: "adiponectin", name: "Adiponectin", aliases: ["ADIPOQ", "GBP28"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "Adiponectin binds ADIPOR1 or ADIPOR2 and helps regulate fat metabolism and insulin sensitivity.",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     claims: [
       {
         id: "adiponectin-uniprot", tier: "reference",
@@ -30,7 +30,7 @@ export const referenceProteins: Compound[] = [
     slug: "leptin", name: "Leptin", aliases: ["LEP", "ob protein"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "Leptin binds the leptin receptor LEPR and helps regulate energy balance and body weight.",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     claims: [
       {
         id: "leptin-uniprot", tier: "reference",
@@ -191,7 +191,7 @@ export const referenceProteins: Compound[] = [
     slug: "fgf23", name: "Fibroblast growth factor 23", aliases: ["FGF23", "FGF-23"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "endocrine",
     overview: "Fibroblast growth factor 23 · FGF23 helps regulate phosphate balance by reducing phosphate transport in kidney tubules.",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     claims: [
       {
         id: "fgf23-uniprot", tier: "reference",
@@ -329,7 +329,7 @@ export const referenceProteins: Compound[] = [
     slug: "fgf21", name: "Fibroblast growth factor 21", aliases: ["FGF21", "FGF-21"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "FGF21 stimulates glucose uptake in differentiated fat cells through increased expression of the glucose transporter GLUT1.",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     claims: [
       {
         id: "fgf21-uniprot", tier: "reference",
@@ -352,7 +352,7 @@ export const referenceProteins: Compound[] = [
     slug: "resistin", name: "Resistin", aliases: ["RETN", "FIZZ3"],
     kind: "protein", part: "proteins", market: "reference", molecularClass: "metabolic",
     overview: "UniProt suggests that resistin may reduce the ability of insulin to stimulate glucose uptake in fat cells.",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     claims: [
       {
         id: "resistin-uniprot", tier: "reference",

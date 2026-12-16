@@ -727,7 +727,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "proteins",
     market: "approved",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     overview:
       "Insulin lispro is a rapid-acting human insulin analog with residues B28 and B29 reversed. A crossover trial compared hypoglycemia rates with regular human insulin.",
     claims: [
@@ -763,18 +763,6 @@ export const catalogStubs: CatalogEntry[] = [
         source: "DailyMed, Humalog prescribing information, Indications and Usage, section 1. SPL version 87.",
         date: "2026-06-16",
         url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=c8ecbd7a-0e22-4fc7-a503-faa58c1b6f3f&version=87",
-      },
-      {
-        id: "pmid-9000704",
-        tier: "clinical",
-        text: "In a six-month randomized crossover trial of 1,008 people with insulin-dependent diabetes, participants averaged 6.4 hypoglycemic episodes per 30 days with insulin lispro and 7.2 with regular human insulin.",
-        limitation: "The trial was open-label and the timing relative to meals differed between groups. The rates include episodes with and without symptoms.",
-        source: "Anderson et al., Diabetes. PMID 9000704.",
-        date: "1997-02",
-        url: "https://pubmed.ncbi.nlm.nih.gov/9000704/",
-        locator: { label: "Study abstract", url: "https://pubmed.ncbi.nlm.nih.gov/9000704/#abstract" },
-        scope: "Study abstract",
-        checkedOn: "2026-12-13",
       },
     ],
   },
@@ -1049,7 +1037,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "sermorelin",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Sermorelin",
     aliases: ["Geref"],
     kind: "peptide",
@@ -1234,7 +1222,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "reproductive",
     part: "prescribed_peptides",
     market: "approved",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-16",
     overview:
       "The Lupron Depot 3.75 mg label lists indications. A separate trial studied pelvic pain with a different depot formulation and hormonal add-back.",
     claims: [
@@ -1287,7 +1275,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "histrelin",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Histrelin",
     aliases: ["Supprelin", "Vantas"],
     kind: "peptide",
@@ -1297,7 +1285,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "nafarelin",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Nafarelin",
     aliases: ["Synarel"],
     kind: "peptide",
@@ -1307,7 +1295,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "ganirelix",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Ganirelix",
     kind: "peptide",
     molecularClass: "reproductive",
@@ -1316,7 +1304,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "cetrorelix",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Cetrorelix",
     aliases: ["Cetrotide"],
     kind: "peptide",
@@ -1363,7 +1351,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "cosyntropin",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "Cosyntropin",
     aliases: ["Cortrosyn"],
     kind: "peptide",
@@ -1484,7 +1472,7 @@ export const catalogStubs: CatalogEntry[] = [
 
   research({
     slug: "cjc-1295",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "CJC-1295",
     aliases: ["CJC-1295 with DAC", "CJC1295"],
     kind: "peptide",
@@ -1502,6 +1490,7 @@ export const catalogStubs: CatalogEntry[] = [
     market: "research_use_only",
   }),
   research({
+    lastReviewed: "2026-12-16",
     slug: "ghrp-2",
     name: "GHRP-2",
     aliases: ["Pralmorelin", "KP-102", "GHRP2"],
@@ -1512,7 +1501,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "ghrp-6",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "GHRP-6",
     aliases: ["GHRP6"],
     kind: "peptide",
@@ -1522,7 +1511,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "hexarelin",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     aliases: ["Examorelin"],
     name: "Hexarelin",
     kind: "peptide",
@@ -1532,7 +1521,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "aod-9604",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "AOD-9604",
     kind: "peptide",
     molecularClass: "growth_hormone_family",
@@ -1567,7 +1556,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "kisspeptin-10",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     aliases: ["KP-10", "Kisspeptin 10"],
     name: "Kisspeptin-10",
     kind: "peptide",
@@ -1577,7 +1566,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "melanotan-ii",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Melanotan II",
     aliases: ["MT-II", "Melanotan 2"],
     kind: "peptide",
@@ -1587,7 +1576,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "bpc-157",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "BPC-157",
     aliases: ["BPC 157", "BPC157"],
     kind: "peptide",
@@ -1617,7 +1606,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "ll-37",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     aliases: ["LL37", "Cathelicidin LL-37"],
     name: "LL-37",
     kind: "peptide",
@@ -1627,7 +1616,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "selank",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "Selank",
     kind: "peptide",
     molecularClass: "named",
@@ -1636,7 +1625,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "semax",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Semax",
     kind: "peptide",
     molecularClass: "named",
@@ -1645,7 +1634,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "epitalon",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     aliases: ["Epithalon", "AEDG"],
     name: "Epitalon",
     kind: "peptide",
@@ -1655,7 +1644,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "dsip",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "DSIP",
     aliases: ["delta sleep-inducing peptide"],
     kind: "peptide",
@@ -1665,7 +1654,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "mots-c",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     aliases: ["MOTS C", "MOTSc"],
     name: "MOTS-c",
     kind: "peptide",

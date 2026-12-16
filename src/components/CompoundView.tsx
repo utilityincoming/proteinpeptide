@@ -1,3 +1,4 @@
+import { clinicalReviews } from "@/lib/clinical-review";
 import { TrialChart } from "./TrialChart";
 import { RecordNavigation } from "./RecordNavigation";
 import { GuideLinks } from "@/components/GuideLinks";
@@ -199,6 +200,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                           </p>
                           {claim.sequence && <p className="break-words font-mono text-sm">{claim.sequence}</p>}
                           <ClaimSource claim={claim} />
+                          {claim.tier === "clinical" && !claim.placeholder && <ClinicalContext id={claim.id} />}
                           <div className="flex min-w-0 flex-wrap items-start gap-x-4">
                             <a
                               href={`#claim-${claim.id}`}
@@ -253,5 +255,22 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         <RelatedCompounds compound={compound} />
       </div>
     </article>
+  );
+}
+
+function ClinicalContext({ id }: { id: string }) {
+  const review = clinicalReviews[id];
+  if (!review) return null;
+  const { kind, context, registry } = review;
+  return (
+    <details className="rounded-lg bg-nitrogen-wash px-3 text-sm leading-relaxed text-ink">
+      <summary className="cursor-pointer py-3 font-semibold">Source context · {kind}</summary>
+      <p className="pb-3">{context}</p>
+      {registry && (
+        <a className="inline-block pb-3 text-nitrogen underline underline-offset-4" href={`https://clinicaltrials.gov/study/${registry.id}`}>
+          {registry.id} · {registry.description} (December 16, 2026)
+        </a>
+      )}
+    </details>
   );
 }
