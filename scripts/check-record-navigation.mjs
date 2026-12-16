@@ -15,6 +15,18 @@ try {
       ["semaglutide", "clinical-chart", "architecture"],
     ]) {
       await page.goto(url + slug);
+      const card = page.locator('section[aria-labelledby="summary-title"]');
+      const claim = card.getByRole("link", { name: /^View claim/ });
+      const target = await claim.getAttribute("href");
+      assert.ok(target.startsWith("#claim-"));
+      assert.equal(await page.locator(target).count(), 1);
+      const source = card.getByRole("heading", { name: "Source", exact: true });
+      const citation = source.locator("../p").first().getByRole("link");
+      const href = await citation.getAttribute("href");
+      assert.ok(href.startsWith("https://"));
+      assert.ok((await page.locator(target).locator("a").evaluateAll(nodes =>
+        nodes.map(node => node.getAttribute("href")))).includes(href));
+      assert.ok(await card.evaluate(node => node.scrollWidth <= node.clientWidth));
       const nav = page.getByRole("navigation", { name: "On this record" });
       const menu = nav.locator("summary");
       if (width < 640) await menu.click();
