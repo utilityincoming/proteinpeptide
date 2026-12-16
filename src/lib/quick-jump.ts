@@ -1,11 +1,7 @@
+import { normalizeSearch as normalize } from "./search-text";
 import type { JumpEntry } from "@/app/quick-jump/route";
 
 const comparisonSeparator = / (?:vs|versus) /;
-
-function normalize(value: string) {
-  return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "")
-    .replace(/[‐‑–—-]/g, "").replace(/[?.,]/g, " ").trim().replace(/\s+/g, " ");
-}
 
 function studyMatches(entry: JumpEntry, query: string) {
   if (!entry.study) return false;
@@ -90,14 +86,16 @@ function category(entry: JumpEntry) {
   return "Molecular classes";
 }
 
-function sharedCompound(entries: JumpEntry[], sides: string[]) {
+function exactComparison(entries: JumpEntry[], sides: string[]) {
   if (sides.length !== 2) return;
   const [left, right] = sides.map(side => entries.filter(entry =>
     !entry.study && entry.href.startsWith("/compounds/") &&
     [entry.name, ...(entry.aliases ?? [])].some(name => normalize(name) === side)
   ));
-  // An ambiguous or partial alias cannot establish a shared identity.
-  if (left.length === 1 && right.length === 1 && left[0] === right[0]) return left[0];
+  if (left.length !== 1 || right.length !== 1) return;
+  if (left[0] === right[0]) return { shared: left[0] };
+  const slugs = [left[0], right[0]].map(entry => entry.href.slice("/compounds/".length)).sort();
+  return { href: "/compare/" + slugs.join("-vs-") };
 }
 
 // Allow one missing, extra, substituted or transposed letter. Keep identifiers
@@ -128,7 +126,8 @@ export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: 
   { filter = "", limit = 8 } = {}) {
   const normalized = normalize(query);
   const sides = normalized.split(comparisonSeparator);
-  const shared = guidesOnly ? undefined : sharedCompound(entries, sides);
+  const comparison = guidesOnly ? undefined : exactComparison(entries, sides);
+  const shared = comparison?.shared;
   const results = shared ? [shared] : jumpResults(entries, query, guidesOnly);
   const buckets = new Map<string, JumpEntry[]>();
   for (const entry of results) {
@@ -139,7 +138,7 @@ export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: 
 
   const categories = Array.from(buckets, ([title, items]) => ({ title, count: items.length }));
   const filtered = buckets.get(filter) ?? results;
-  const exact = filtered.filter(entry => normalize(entry.name) === normalized ||
+  const exact = filtered.filter(entry => entry.href === comparison?.href || normalize(entry.name) === normalized ||
     entry.aliases?.some(alias => normalize(alias) === normalized));
   const destination = filtered.length === 1 ? filtered[0] : exact.length === 1 ? exact[0] : undefined;
 

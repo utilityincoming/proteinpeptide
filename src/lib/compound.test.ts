@@ -1347,3 +1347,36 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   assert.deepEqual(findClinical(rows, { ...selected, year: "2020" }), []);
   assert.deepEqual(findClinical(rows, { ...selected, source: "FDA" }), []);
 });
+
+test("numbered compound labels stay together across search and comparison routes", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const catalog: SearchEntry[] = await catalogSearch().json();
+  for (const query of ["GHRP 6", "GHRP-6", "GHRP‑6", "ghrp6"]) {
+    const result = paletteResults(entries, query, false);
+    assert.equal(result.destination?.href, "/compounds/ghrp-6", query);
+    assert.equal(result.groups[0].items[0].name, "GHRP-6");
+    assert.ok(!jumpResults(entries, query, false).some(e => e.href === "/compounds/ghrp-2"));
+    const slugs = searchCatalog(catalog, { ...emptyFilters, q: query }).map(e => e.slug);
+    assert.ok(slugs.includes("ghrp-6"));
+    assert.ok(!slugs.includes("ghrp-2"));
+  }
+  assert.equal(paletteResults(entries, "GHRP 6 vs GHRP 2", false).destination?.href, "/compare/ghrp-2-vs-ghrp-6");
+  assert.equal(paletteResults(entries, "IGF 1 DES", false).destination?.href, "/compounds/igf-1-des");
+  assert.equal(paletteResults(entries, "GHRP 7", false).destination, undefined);
+});
+
+test("guide discovery includes research areas and only trials discussed in each guide", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const paths = (query: string) => jumpResults(entries, query, true).map(e => e.href).sort();
+  for (const area of new Set(guides.map(guide => guide.area))) {
+    assert.deepEqual(paths(area), guides.filter(g => g.area === area).map(g => g.path).sort());
+  }
+  for (const query of ["STEP 1", "step1", "STEP-1"]) {
+    assert.deepEqual(paths(query), ["/topics/glp-1-agonists", "/topics/metabolic-trial-design"]);
+    assert.equal(paletteResults(entries, query, false).destination?.href, "/compounds/semaglutide#clinical-chart");
+  }
+  assert.deepEqual(paths("DEVOTE"), ["/topics/insulin-analogs"]);
+  assert.deepEqual(paths("SURPASS 2"), ["/topics/glp-1-agonists"]);
+  assert.deepEqual(paths("STEP 68"), []);
+  assert.deepEqual(paths("SURPASS 40"), []);
+});

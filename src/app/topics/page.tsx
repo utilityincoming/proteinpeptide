@@ -1,5 +1,5 @@
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
-import { guideAreas, guides } from "@/lib/guides";
+import { guideAreas, guides, guideSearchTerms } from "@/lib/guides";
 import { pageMetadata } from "@/lib/site";
 import { GuideDirectory } from "./GuideDirectory";
 
@@ -14,12 +14,9 @@ export default function TopicsPage() {
     area,
     entries: guides.filter(guide => guide.area === area)
       .sort((a, b) => a.title.localeCompare(b.title, "en"))
-      .map(({ title, question, path, comparisons }) => {
-        const names = new Set(comparisons.flatMap(({ first, second }) =>
-          [first, second].flatMap(record => [record.name, ...record.aliases])
-        ));
-        return { title, question, path, names: [...names].join(" ") };
-      }),
+      .map(guide => ({
+        title: guide.title, question: guide.question, path: guide.path, terms: guideSearchTerms(guide),
+      })),
   }));
 
   return (
