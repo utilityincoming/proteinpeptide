@@ -46,7 +46,7 @@ export function ProfileDetails({ compound, layout }: { compound: Compound; layou
 
 export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout["chart"] }) {
   return (
-    <section id={chart ? "clinical-chart" : undefined} aria-labelledby="summary-title" className="min-w-0 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
+    <section id={chart ? "clinical-chart" : "evidence-summary"} tabIndex={-1} aria-labelledby="summary-title" className="min-w-0 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2 font-sans text-sm">
         <TierBadge tier={finding.tier} />
         <a href={`#claim-${finding.id}`} className="font-semibold text-nitrogen hover:underline">{chart?.trial ?? "View claim"} →</a>

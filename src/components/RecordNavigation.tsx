@@ -1,14 +1,19 @@
 "use client";
 
-const sections = [
-  ["overview", "Overview"],
-  ["architecture", "Structure"],
-  ["claims", "Evidence"],
-  ["sources", "Sources"],
-  ["related", "Related"],
-] as const;
+type Props = {
+  findingId?: "clinical-chart" | "evidence-summary";
+  structureFirst: boolean;
+};
 
-export function RecordNavigation() {
+export function RecordNavigation({ findingId, structureFirst }: Props) {
+  const structure = ["architecture", "Structure"];
+  const finding = findingId ? [findingId, findingId === "clinical-chart" ? "Study chart" : "Summary"] : null;
+  const sections = [
+    ...(finding ? (structureFirst ? [structure, finding] : [finding, structure]) : [structure]),
+    ["claims", "Evidence"],
+    ["sources", "Sources"],
+    ["related", "Related"],
+  ];
   const links = sections.map(([id, label]) => (
     <a key={id} href={`#${id}`} className="inline-flex min-h-12 items-center text-nitrogen underline-offset-8 hover:underline">
       {label}
