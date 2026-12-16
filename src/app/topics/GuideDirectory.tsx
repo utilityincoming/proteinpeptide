@@ -2,17 +2,43 @@
 
 import { normalizeSearch } from "@/lib/search-text";
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useSearchParams } from "next/navigation";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 
 type Group = {
   area: string;
   entries: { title: string; question: string; path: string; terms: string }[];
 };
 
+// Keep the full directory in the static HTML while reading filters on the client.
+function GuideUrlState({ sync }: { sync: (query: string, area: string) => void }) {
+  const params = useSearchParams();
+  useEffect(() => {
+    sync(params.get("q") ?? "", params.get("area") ?? "");
+  }, [params, sync]);
+  return null;
+}
+
 export function GuideDirectory({ groups }: { groups: Group[] }) {
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
   const input = useRef<HTMLInputElement>(null);
+  const sync = useCallback((query: string, area: string) => {
+    setQuery(query);
+    setArea(groups.some(group => group.area === area) ? area : "");
+  }, [groups]);
+
+  function update(query: string, area: string) {
+    setQuery(query);
+    setArea(area);
+    const url = new URL(window.location.href);
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    if (area) url.searchParams.set("area", area);
+    else url.searchParams.delete("area");
+    window.history.replaceState(null, "", url);
+  }
+
   const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
   const results = groups.filter(group => !area || group.area === area).map(group => ({
     area: group.area,
@@ -27,16 +53,17 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
 
   return (
     <>
+      <Suspense><GuideUrlState sync={sync} /></Suspense>
       <div role="search" aria-label="Evidence guides" className="mt-6 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
         <div className="grid gap-4 text-sm font-semibold sm:grid-cols-[1.5fr_1fr]">
           <label className="min-w-0">
             Search guides
-            <input type="search" ref={input} value={query} onChange={event => setQuery(event.target.value)}
+            <input type="search" ref={input} value={query} onChange={event => update(event.target.value, area)}
               aria-controls="guide-results" placeholder="Question, compound or alias" className={field} />
           </label>
           <label className="min-w-0">
             Research area
-            <select className={field} value={area} onChange={event => setArea(event.target.value)} aria-controls="guide-results">
+            <select className={field} value={area} onChange={event => update(query, event.target.value)} aria-controls="guide-results">
               <option value="">All research areas</option>
               {groups.map(group => <option key={group.area}>{group.area}</option>)}
             </select>
@@ -48,7 +75,7 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
           </p>
           {(query || area) && (
             <button type="button" className="min-h-11 shrink-0 font-semibold text-nitrogen underline underline-offset-4"
-              onClick={() => { setQuery(""); setArea(""); input.current?.focus(); }}>
+              onClick={() => { update("", ""); input.current?.focus(); }}>
               Clear filters
             </button>
           )}
