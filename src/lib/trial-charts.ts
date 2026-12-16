@@ -21,6 +21,51 @@ export type TrialChart = {
 // Group estimates from each abstract's Results, with the comparator last.
 // Negative changes share a direction. Never mix directions on a magnitude axis.
 const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+  lanreotide: {
+    claim: "pmid-25014687", pmid: "25014687", trial: "CLARINET",
+    study: {
+      participants: 204,
+      population: "People with advanced, nonfunctioning grade 1 or 2 neuroendocrine tumors with somatostatin receptors.",
+      design: "The double-blind trial randomly assigned 101 people to lanreotide and 103 to placebo for 96 weeks.",
+      endpoint: "Researchers measured time to tumor progression or death. The bars show the estimated percentage alive without progression at 24 months.",
+      chartLimit: "Most participants (96%) had stable disease before the trial. Overall survival did not differ significantly between groups.",
+    },
+    title: "Progression-free survival at 24 months",
+    caption: "Estimated percentage alive without tumor progression at 24 months.",
+    unit: "%", decimals: 1,
+    scaleEnd: 100,
+    groups: [["Lanreotide", 65.1], ["Placebo", 33.0, "comparator"]],
+  },
+  palifermin: {
+    claim: "pmid-15602019", pmid: "15602019", trial: "Transplant trial",
+    study: {
+      participants: 212,
+      population: "People with blood cancers who received total-body irradiation and high-dose chemotherapy before a transplant of their own stem cells.",
+      design: "The double-blind trial compared 106 people who received palifermin with 106 who received placebo.",
+      endpoint: "Researchers checked daily for severe inflammation and sores in the mouth (WHO grade 3 or 4 oral mucositis) for 28 days after transplantation.",
+      chartLimit: "The bars show how many people developed severe mucositis. They do not show how long symptoms lasted.",
+    },
+    title: "Severe oral mucositis after transplant",
+    caption: "Participants who developed grade 3 or 4 oral mucositis within 28 days of transplant.",
+    unit: "%", decimals: 0,
+    scaleEnd: 100,
+    groups: [["Palifermin", 63], ["Placebo", 98, "comparator"]],
+  },
+  pegfilgrastim: {
+    claim: "pmid-15718314", pmid: "15718314", trial: "Docetaxel trial",
+    study: {
+      participants: 928,
+      population: "People receiving docetaxel chemotherapy for breast cancer.",
+      design: "Researchers randomly assigned participants to pegfilgrastim (463 people) or placebo (465 people).",
+      endpoint: "The trial counted participants who developed a fever of at least 38.2 °C with a neutrophil count below 500 per microliter on the same day or the next day.",
+      chartLimit: "After an episode, participants received pegfilgrastim in later cycles. The chart cannot show the risk of repeat episodes on placebo.",
+    },
+    title: "Febrile neutropenia during chemotherapy",
+    caption: "Participants who developed febrile neutropenia during docetaxel chemotherapy.",
+    unit: "%", decimals: 0,
+    scaleEnd: 100,
+    groups: [["Pegfilgrastim", 1], ["Placebo", 17, "comparator"]],
+  },
   octreotide: {
     claim: "pmid-19704057", pmid: "19704057", trial: "PROMID",
     study: {

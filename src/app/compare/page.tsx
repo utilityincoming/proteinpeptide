@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { checkedStudyPair, studyComparisons } from "@/components/ClinicalStudyComparison";
+import { clinicalComparisons } from "@/components/ClinicalStudyComparison";
 import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import { pageMetadata } from "@/lib/site";
@@ -19,12 +19,7 @@ export const metadata = pageMetadata(
 
 export default function ComparePage() {
   const pairs = indexableComparisonPairs();
-  const studies = Object.keys(studyComparisons).flatMap(key => {
-    const match = pairs.find(p => p.slugs === key);
-    if (!match) return [];
-    const data = checkedStudyPair(match.first, match.second);
-    return data ? [{ ...match, ...data }] : [];
-  });
+  const studies = clinicalComparisons(pairs);
   const groups = Object.values(CLASS_META).map(({ id, label, description }) => ({
     id, label, description,
     entries: pairs.filter(({ first }) => first.molecularClass === id)
