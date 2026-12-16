@@ -7,7 +7,7 @@ import { jumpResults, paletteResults } from "./quick-jump";
 import { guides } from "./guides";
 import { passageReport } from "./passage-review";
 import { GET as comparisonData } from "../app/comparison-data/[slug]/route";
-import { clinicalClaims, findClinical } from "./clinical-research";
+import { chartEndpoints, clinicalClaims, findClinical } from "./clinical-research";
 import { filterRegulatory, regulatoryRecord } from "./regulatory";
 import { molecularRecord, molarMass } from "./molecular-reference";
 import { explore, explorerCsv } from "./explorer";
@@ -1316,4 +1316,34 @@ test("chart search understands trial spacing and keeps study numbers separate fr
   const charts = paletteResults(entries, "HbA1c", false, { filter: "Clinical charts" });
   assert.equal(charts.total, 3);
   assert.equal(charts.destination, undefined);
+});
+
+test("each chart belongs to exactly one outcome and filters preserve claim scope", () => {
+  const rows = clinicalClaims(compounds);
+  const filters = { q: "", source: "", year: "", compound: "" };
+  const all = findClinical(rows, { ...filters, chart: "1" });
+  const expected = {
+    cardiovascular: ["DEVOTE", "ELIXA", "EXSCEL", "LEADER", "REWIND"],
+    hba1c: ["52-week trial", "GetGoal Duo-2", "SURPASS-2"],
+    weight: ["STEP 1"],
+    acromegaly: ["Acromegaly trial"],
+    "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
+    "oral-mucositis": ["Transplant trial"],
+    "progression-free-survival": ["CLARINET"],
+    "tumor-progression": ["PROMID"],
+  };
+  const pmids = chartEndpoints.flatMap(group => group.pmids);
+  assert.equal(new Set(pmids).size, pmids.length);
+  assert.equal(pmids.length, all.length);
+  assert.deepEqual(chartEndpoints.map(group => group.id).sort(), Object.keys(expected).sort());
+  for (const [endpoint, trials] of Object.entries(expected)) {
+    const matches = findClinical(rows, { ...filters, endpoint });
+    assert.deepEqual(matches.map(row => row.chart?.trial).sort(), trials);
+    assert.deepEqual(matches, findClinical(rows, { ...filters, endpoint, chart: "1" }));
+  }
+  const selected = { ...filters, endpoint: "hba1c", q: "34170647", source: "PubMed", year: "2021" };
+  assert.deepEqual(findClinical(rows, selected).map(row => row.slug), ["tirzepatide"]);
+  assert.deepEqual(findClinical(rows, { ...selected, compound: "semaglutide" }), []);
+  assert.deepEqual(findClinical(rows, { ...selected, year: "2020" }), []);
+  assert.deepEqual(findClinical(rows, { ...selected, source: "FDA" }), []);
 });

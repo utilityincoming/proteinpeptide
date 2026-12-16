@@ -1,0 +1,47 @@
+// Run against the production build with the same Playwright setup as check-palette.mjs.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+const url = "http://127.0.0.1:3951/clinical-research";
+try {
+  for (const width of [320, 768, 1280]) {
+    const page = await browser.newPage({ viewport: { width, height: 900 } });
+    page.setDefaultTimeout(7000);
+    const endpoint = page.getByRole("combobox", { name: "Chart endpoint" });
+    const links = page.locator('main a[href$="#clinical-chart"]');
+    await page.goto(url + "?chart=1");
+    await endpoint.waitFor();
+    assert.equal(await endpoint.inputValue(), "all");
+    assert.equal(await links.count(), 15);
+    for (const [id, count] of [["cardiovascular", 5], ["weight", 1], ["hba1c", 3]]) {
+      await endpoint.selectOption(id);
+      await page.waitForURL(url + "?endpoint=" + id);
+      assert.equal(await links.count(), count);
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    }
+    const search = page.getByRole("searchbox");
+    await search.fill("34170647");
+    await page.waitForURL("**/*q=34170647*");
+    await page.reload();
+    await endpoint.waitFor();
+    assert.equal(await endpoint.inputValue(), "hba1c");
+    assert.equal(await links.getAttribute("href"), "/compounds/tirzepatide#clinical-chart");
+    await endpoint.selectOption("weight");
+    await page.getByRole("button", { name: "Try all chart endpoints" }).click();
+    assert.equal(await search.inputValue(), "34170647");
+    assert.equal(await links.count(), 1);
+    await page.getByRole("button", { name: "Reset filters" }).click();
+    await page.waitForURL(url);
+    assert.equal(await endpoint.inputValue(), "");
+    assert.equal(await search.inputValue(), "");
+    await page.goto(url + "?endpoint=unknown&chart=1");
+    await endpoint.waitFor();
+    assert.equal(await endpoint.inputValue(), "all");
+    await page.close();
+    console.log(`Passed at ${width}px`);
+  }
+} finally {
+  await browser.close();
+}
