@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { usePaletteTools } from "./useCatalogSearch";
 import type { JumpEntry } from "@/app/quick-jump/route";
 
 export default function PaletteSearch({ entries, error, retry, close }: {
@@ -9,12 +10,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
   retry: () => void;
   close: () => void;
 }) {
-  // Keep the input mounted and focused while code and data arrive independently.
-  const [tools, setTools] = useState<typeof import("./palette-tools")>();
-  const [loadFailed, setLoadFailed] = useState(false);
-  useEffect(() => {
-    import("./palette-tools").then(setTools, () => setLoadFailed(true));
-  }, []);
+  const { tools, loadFailed } = usePaletteTools(true);
   const router = useRouter();
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(-1);
