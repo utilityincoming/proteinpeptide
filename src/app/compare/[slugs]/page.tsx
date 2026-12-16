@@ -1,3 +1,4 @@
+import { brandedTitle } from "@/lib/site";
 import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
 import { ClinicalStudyComparison, checkedStudyPair } from "@/components/ClinicalStudyComparison";
@@ -72,7 +73,13 @@ export async function generateMetadata({
   if (!compoundA || !compoundB) return { title: "Not found" };
 
   const indexable = pair.slugA < pair.slugB && isIndexablePair(compoundA, compoundB);
-  const title = `${compoundA.name} vs ${compoundB.name} · Protein Peptide`;
+  const fullTitle = `${compoundA.name} vs ${compoundB.name}`;
+  // Keep both full names when possible. Prefer one established abbreviation
+  // over clipping a distinguishing factor number or isoform.
+  const title = fullTitle.length <= 60 ? brandedTitle(fullTitle)
+    : compoundB.slug === "vegf-b" ? `${compoundA.name} vs VEGF-B`
+    : compoundA.slug === "bdnf" ? `BDNF vs ${compoundB.name}`
+    : fullTitle;
   const description = comparisonLede(compoundA, compoundB);
   const url = `/compare/${first}-vs-${second}`;
   return {

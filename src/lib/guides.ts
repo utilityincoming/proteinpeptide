@@ -68,6 +68,7 @@ const topics: Guide[] = [
   {
     area: "Blood and immunity",
     slug: "hemoglobin-and-myoglobin",
+    searchDescription: "How does hemoglobin carry oxygen in blood while myoglobin stores it in muscle? Compare myoglobin with the beta chain of hemoglobin A.",
     title: "Hemoglobin and myoglobin",
     description: "Hemoglobin A carries oxygen from the lungs to peripheral tissues. Myoglobin stores oxygen and helps it move within muscle. The comparison below uses the beta chain to represent one part of hemoglobin A.",
     question: "How do hemoglobin and myoglobin handle oxygen in different tissues?",
@@ -120,6 +121,7 @@ const topics: Guide[] = [
   {
     area: "Blood and immunity",
     slug: "muscle-and-brain-globins",
+    searchDescription: "Myoglobin and neuroglobin both bind oxygen through heme. Compare the evidence for oxygen storage in muscle with open questions about neuroglobin.",
     title: "Myoglobin and neuroglobin",
     description: "Both proteins bind oxygen through heme. Myoglobin has a documented role in oxygen storage in muscle. The neuroglobin record leaves more room for uncertainty about its main role in tissue.",
     question: "Do myoglobin and neuroglobin store oxygen in the same way?",
@@ -146,6 +148,7 @@ const topics: Guide[] = [
   {
     area: "Blood and immunity",
     slug: "cardiac-troponin-subunits",
+    searchDescription: "What distinguishes cardiac troponin I from troponin T? See how one inhibits contraction and the other binds tropomyosin in the same protein complex.",
     title: "Cardiac troponin I and T",
     description: "Troponin I provides the inhibitory component of the muscle regulatory complex. Troponin T binds tropomyosin. The letters identify different proteins within the same complex.",
     question: "What is the difference between cardiac troponin I and T?",
@@ -172,6 +175,7 @@ const topics: Guide[] = [
   {
     area: "Transport and cell biology",
     slug: "thyroid-hormone-carriers",
+    searchDescription: "Compare thyroxine-binding globulin (TBG) and transthyretin as thyroid hormone carriers. Learn why older papers call transthyretin prealbumin.",
     title: "Thyroxine-binding globulin and transthyretin",
     description: "Thyroxine-binding globulin, often shortened to TBG, is a major serum carrier. Transthyretin also binds thyroid hormone and appears under the name prealbumin in older papers.",
     question: "Which proteins carry thyroid hormones in blood?",
@@ -185,6 +189,7 @@ const topics: Guide[] = [
   {
     area: "Blood and immunity",
     slug: "blood-cell-colonies",
+    searchDescription: "Compare how a GM-CSF study counted colonies from human progenitor cells with how an early IL-3 study examined genetic material in stimulated lymphocytes.",
     title: "GM-CSF and interleukin-3",
     description: "The GM-CSF study counted colonies that developed from human progenitor cells. The early IL-3 study identified genetic material from a different population of cells, stimulated lymphocytes.",
     question: "What does a blood cell colony assay measure?",
@@ -211,6 +216,7 @@ const topics: Guide[] = [
   {
     area: "Growth and tissue repair",
     slug: "vascular-growth-factor-isoforms",
+    searchDescription: "How can one gene produce several forms of a vascular growth factor? Learn why the specific form matters when interpreting sequence and binding studies.",
     title: "Placenta growth factor and VEGF-B",
     description: "One gene can give rise to several protein forms. In studies of vascular growth factors, a name without the form can leave the reader unsure which sequence or binding result applies.",
     question: "Why do PlGF and VEGF-B papers specify an isoform?",
@@ -224,6 +230,7 @@ const topics: Guide[] = [
   {
     area: "Growth and tissue repair",
     slug: "igf-binding-proteins",
+    searchDescription: "IGFBP-1 and IGFBP-3 bind insulin-like growth factors. Learn how measuring a binding protein differs from measuring IGF-1 itself.",
     title: "IGFBP-1 and IGFBP-3",
     description: "IGFBP-1 and IGFBP-3 bind insulin-like growth factors. A paper measuring one of these binding proteins answers a different question from a paper measuring IGF-1 itself.",
     question: "What do IGF binding proteins tell us about IGF activity?",
@@ -263,6 +270,7 @@ const topics: Guide[] = [
   {
     area: "Hormones and reproduction",
     slug: "amh-and-shbg",
+    searchDescription: "Anti-Müllerian hormone (AMH) signals through a receptor. Sex hormone-binding globulin (SHBG) carries steroids in blood. Compare their roles in reproduction.",
     title: "Anti-Müllerian hormone and SHBG",
     description: "Anti-Müllerian hormone signals through a receptor. Sex hormone-binding globulin carries steroid hormones in blood. Both appear in reproductive research, where their abbreviations can obscure the different roles.",
     question: "What is the difference between AMH and SHBG?",
@@ -525,6 +533,7 @@ const topics: Guide[] = [
   {
     area: "Peptide identity and evidence",
     slug: "peptide-half-life",
+    searchDescription: "What does plasma half-life measure? See why the time for a peptide concentration to fall by half can differ from the duration of a hormone response.",
     title: "Peptide half-life and duration of effect",
     question: "Does a prolonged hormone response reveal a peptide’s half-life?",
     description: "Plasma half-life describes the time for the measured concentration to fall by half during a specified phase. A downstream hormone can follow a different time course.",
@@ -537,6 +546,7 @@ const topics: Guide[] = [
   {
     area: "Peptide identity and evidence",
     slug: "fragment-vs-analog",
+    searchDescription: "A fragment comes from a stretch of a parent chain. An analog has a structural change. See how one modified peptide can fit both descriptions.",
     title: "Fragments and analogs",
     question: "Can a peptide be both a fragment and an analog?",
     description: "A fragment identifies a stretch of a parent chain. An analog describes a structural change relative to a reference molecule. A modified stretch can fit both descriptions.",
@@ -549,6 +559,7 @@ const topics: Guide[] = [
   {
     area: "Peptide identity and evidence",
     slug: "research-use-only",
+    searchDescription: "What does “research use only” mean in this catalog? See why diagnostic labeling rules alone cannot establish whether a peptide has approval as a medicine.",
     title: "Research use only across jurisdictions",
     question: "Does “research use only” have the same meaning in every country?",
     description: "In this catalog, the phrase is a filing label. Two diagnostic regulations illustrate why the product category and the manufacturer’s intended use matter. Neither provision determines whether a particular peptide has authorization as a medicine.",
@@ -562,6 +573,7 @@ const topics: Guide[] = [
   {
     area: "Peptide identity and evidence",
     slug: "reading-registry-records",
+    searchDescription: "Compare PubChem CIDs with UniProt accessions. Learn how to check which precursor or processed protein chain a paper studied.",
     title: "Reading a peptide registry record",
     question: "What does a registry identifier actually identify?",
     description: "A PubChem CID points to a compound record. A UniProt accession points to a protein entry that can include a precursor and its processed chains. The identifier alone does not say which chain a paper studied.",

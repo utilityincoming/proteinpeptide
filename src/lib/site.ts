@@ -7,6 +7,12 @@ export function absoluteUrl(path: string): string {
   return new URL(path, SITE_URL).toString();
 }
 
+export const titleSuffix = " · Protein Peptide";
+
+export function brandedTitle(title: string, suffix = titleSuffix) {
+  return title.length + suffix.length <= 60 ? title + suffix : title;
+}
+
 export function pageMetadata(title: string, description: string, url: string) {
   const images = [{
     url: "/opengraph-image",
@@ -15,7 +21,7 @@ export function pageMetadata(title: string, description: string, url: string) {
     alt: "Protein and peptide reference catalog. The human insulin backbone is shown in blue and green.",
   }];
   return {
-    title: url === "/" ? { absolute: title } : title,
+    title: { absolute: url === "/" ? title : brandedTitle(title) },
     description,
     alternates: { canonical: url },
     openGraph: { title, description, url, images, siteName: "Protein Peptide", type: "website" as const },
