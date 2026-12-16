@@ -75,6 +75,9 @@ export default function GlossaryPage() {
         <GlossaryDiagrams />
         <p className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm">
           <a href="https://www.ncbi.nlm.nih.gov/books/NBK26830/" className={linkStyle}>Molecular Biology of the Cell on protein structure</a>
+          <Link href="/story#milestone-1958" prefetch={false} className={`inline-flex min-h-11 items-center ${linkStyle}`}>
+            Who determined the sequence of insulin?
+          </Link>
           <a href="https://pdb101.rcsb.org/global-health/diabetes-mellitus/drugs/insulin/insulin" className={linkStyle}>RCSB PDB on human insulin</a>
         </p>
       </section>

@@ -91,7 +91,7 @@ export default function StoryPage() {
 
       <ol className="mt-14">
         {beats.map((beat, index) => (
-          <li key={beat.year} className="grid grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-8">
+          <li key={beat.year} id={`milestone-${beat.year}`} tabIndex={-1} className="grid scroll-mt-24 grid-cols-[4.5rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[6.5rem_minmax(0,1fr)] sm:gap-x-8">
             <div className="flex flex-col items-center">
               <span className="font-serif text-[1.35rem] leading-none tracking-tight text-nitrogen tabular-nums sm:text-2xl">
                 {beat.year}
