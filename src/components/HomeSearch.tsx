@@ -1,11 +1,9 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
-import { paletteResults } from "@/lib/quick-jump";
-import { SearchOptions } from "./SearchOptions";
-import { useQuickJump } from "./useCatalogSearch";
+import { usePaletteTools, useQuickJump } from "./useCatalogSearch";
 
 export function HomeSearch() {
   const router = useRouter();
@@ -16,9 +14,11 @@ export function HomeSearch() {
   const [filter, setFilter] = useState("");
   const [limit, setLimit] = useState(8);
   const { entries, error, retry } = useQuickJump(open);
-  const { groups, shared, categories, destination, total, suggested } = paletteResults(
-    query.trim() ? entries ?? [] : [], query, false, { filter, limit },
-  );
+  const { tools, loadFailed } = usePaletteTools(open);
+  const results = useMemo(() => entries && query.trim()
+    ? tools?.paletteResults(entries, query, false, { filter, limit })
+    : undefined, [tools, entries, query, filter, limit]);
+  const { groups = [], shared, categories = [], destination, total = 0, suggested } = results ?? {};
   const items = groups.flatMap(group => group.items);
   const expanded = open && !!query.trim();
 
@@ -42,7 +42,7 @@ export function HomeSearch() {
       <div className="relative">
         <form role="search" aria-label="Find a compound" action="/#record" method="get"
           onSubmit={event => {
-            if (!query.trim() || error) return;
+            if (!query.trim() || error || loadFailed) return;
             event.preventDefault();
             setOpen(true);
             const target = active >= 0 ? items[active] : destination;
@@ -102,15 +102,17 @@ export function HomeSearch() {
               </select>
             )}
             <p role="status" className="px-2 py-1 text-sm text-muted">
-              {error ? "Search unavailable." : !entries ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
+              {loadFailed ? "Suggestions unavailable. Reload the page to try again."
+                : error ? "Search unavailable." : !results ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
                 : suggested ? "No matches. Choose a spelling suggestion below."
                 : !items.length ? "No matches. Try a compound or brand name." : items.length < total
                   ? `Showing ${items.length} of ${total} results`
                   : `${total} result${total === 1 ? "" : "s"}`}
             </p>
             {error && <button type="button" className="min-h-11 px-2 text-nitrogen underline" onClick={retry}>Retry</button>}
-            <SearchOptions key={JSON.stringify([query, filter])} prefix="home" groups={groups} active={active} onChoose={close} />
-            {entries && !total && (
+            {tools ? <tools.SearchOptions key={JSON.stringify([query, filter])} prefix="home" groups={groups} active={active} onChoose={close} />
+              : <div id="home-options" role="listbox" aria-label="Catalog results" hidden />}
+            {(loadFailed || (results && !total)) && (
               <Link href={`/?q=${encodeURIComponent(query.trim())}#record`} prefetch={false} onClick={close}
                 className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-nitrogen underline">
                 Search the full catalog and claims →
