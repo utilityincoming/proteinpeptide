@@ -652,6 +652,26 @@ class ProductionSEO(unittest.TestCase):
             self.assertIn(f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/', section)
             self.assertIn(f'/compounds/{slug}#claim-pmid-25018121', page.html)
 
+    def test_clinical_comparison_directory(self):
+        html = Page("/compare").html.split('id="clinical-comparisons"', 1)[1].split("</section>", 1)[0]
+        links = re.findall(r'href="/compare/([^"]+)#clinical-studies"', html)
+        pairs = {
+            "exenatide-vs-lixisenatide": ("28910237", "26630143", "3.2 years", "25 months", "GetGoal-X"),
+            "insulin-degludec-vs-insulin-detemir": ("28605603", "18204830", "Event-driven", "52 weeks", "Neither directly"),
+            "octreotide-vs-pasireotide": ("19704057", "24423324", "67 progressions", "12 months", "acromegaly trial"),
+        }
+        self.assertCountEqual(links, [*pairs, "semaglutide-vs-tirzepatide", "dulaglutide-vs-liraglutide"])
+        for pair, (a, b, left, right, context) in pairs.items():
+            with self.subTest(pair=pair):
+                section = Page("/compare/" + pair).html.split('id="clinical-studies"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(context, section)
+                rows = re.findall(r"<tbody>(.*?)</tbody>", section, re.S)
+                self.assertEqual(len(rows), 5)
+                self.assertLess(rows[2].index(left), rows[2].index(right))
+                for slug, pmid in zip(pair.split("-vs-"), (a, b), strict=True):
+                    self.assertIn(f"/compounds/{slug}#clinical-chart", section)
+                    self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", section)
+
     def test_comparison_cards(self):
         page = Page("/compare/insulin-vs-liraglutide")
         meta = {a.get("property") or a.get("name"): a.get("content")

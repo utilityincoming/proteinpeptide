@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { checkedStudyPair, studyComparisons } from "@/components/ClinicalStudyComparison";
 import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import { pageMetadata } from "@/lib/site";
@@ -17,6 +19,12 @@ export const metadata = pageMetadata(
 
 export default function ComparePage() {
   const pairs = indexableComparisonPairs();
+  const studies = Object.keys(studyComparisons).flatMap(key => {
+    const match = pairs.find(p => p.slugs === key);
+    if (!match) return [];
+    const data = checkedStudyPair(match.first, match.second);
+    return data ? [{ ...match, ...data }] : [];
+  });
   const groups = Object.values(CLASS_META).map(({ id, label, description }) => ({
     id, label, description,
     entries: pairs.filter(({ first }) => first.molecularClass === id)
@@ -29,6 +37,25 @@ export default function ComparePage() {
       <ToolJsonLd metadata={metadata} />
       <h1 className="font-serif text-4xl text-ink">Compare compounds</h1>
       <Comparison records={records} />
+      <section id="clinical-comparisons" aria-labelledby="clinical-title" className="mt-8 scroll-mt-24">
+        <h2 id="clinical-title" className="font-serif text-3xl">Clinical comparisons</h2>
+        <p className="mt-2 text-ink-soft">Compare study populations, follow-up and endpoints. Each page explains which findings come from direct comparisons.</p>
+        <ul className="mt-4 divide-y divide-rule rounded-xl border border-rule bg-paper-raised">
+          {studies.map(({ slugs, first, second, pair, trials }) => (
+            <li key={slugs}>
+              <Link href={`/compare/${slugs}#clinical-studies`} prefetch={false}
+                className="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-4 hover:bg-nitrogen-wash sm:grid-cols-[1.3fr_1fr_auto] sm:px-5">
+                <span>
+                  <span className="block font-serif text-xl text-nitrogen group-hover:underline">{first.name} vs {second.name}</span>
+                  <span className="font-sans text-sm text-ink-soft">{pair.focus}</span>
+                </span>
+                <span className="col-start-1 font-sans text-sm font-semibold text-reference sm:col-start-auto">{trials.map(t => t.chart.trial).join(" · ")}</span>
+                <span aria-hidden="true" className="col-start-2 row-span-2 row-start-1 text-nitrogen sm:col-start-3 sm:row-span-1">→</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
       <GuideLinks />
       <FeaturedComparisons />
       <ComparisonDirectory groups={groups} />
