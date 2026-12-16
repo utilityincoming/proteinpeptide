@@ -23,6 +23,11 @@ const sansExtended = localFont({
   weight: "200 900",
   variable: "--source-sans-ext",
   preload: false,
+  // Limit fallback probes to the extended font’s character blocks.
+  declarations: [{
+    prop: "unicode-range",
+    value: "U+0100-036F, U+1D00-1EFF, U+2020, U+20A0-20BF, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  }],
 });
 const serif = localFont({
   src: "./fonts/source-serif-4-latin.woff2",
@@ -36,6 +41,11 @@ const serifExtended = localFont({
   variable: "--source-serif-ext",
   adjustFontFallback: "Times New Roman",
   preload: false,
+  // Limit fallback probes to the extended font’s character blocks.
+  declarations: [{
+    prop: "unicode-range",
+    value: "U+0100-036F, U+1D00-1EFF, U+2020, U+20A0-20BF, U+2113, U+2C60-2C7F, U+A720-A7FF",
+  }],
 });
 
 export const viewport: Viewport = {
