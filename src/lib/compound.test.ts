@@ -1252,3 +1252,33 @@ test("only reviewed core pairs enter the sitemap and all record and class links 
     assert.ok(slugs.has(path.slice("/compounds/".length)));
   }
 });
+
+test("search suggests one spelling edit without selecting a destination", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  for (const [query, slug] of [
+    ["semaglutde", "semaglutide"], ["semaglutade", "semaglutide"],
+    ["tirzepatidde", "tirzepatide"], ["INSULNI", "insulin"], ["ozempci", "semaglutide"],
+  ]) {
+    const result = paletteResults(entries, query, false);
+    assert.equal(result.suggested, true, query);
+    assert.equal(result.total, 0);
+    assert.equal(result.destination, undefined);
+    assert.equal(result.groups[0].items[0].href, "/compounds/" + slug);
+  }
+  assert.deepEqual(paletteResults(entries, "ozempci", false).groups[0].items[0].matchedAliases, ["Ozempic"]);
+  for (const query of ["ghrp-7", "BPC-158", "insulni vs Wegovy", "semaglutide", "IGF", "unknownquery"]) {
+    assert.equal(paletteResults(entries, query, false).suggested, false, query);
+  }
+  assert.equal(paletteResults(entries, "insulni", true).suggested, false);
+});
+
+test("search prioritizes alias prefixes and matches partial brands on either side of a pair", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  for (const query of ["Moun vs Wego", "Wego versus Moun", "Tirzepatide vs Ozem"]) {
+    const matches = jumpResults(entries, query, false);
+    assert.equal(matches[0]?.href, "/compare/semaglutide-vs-tirzepatide", query);
+  }
+  const metadata = { name: "Example", label: "Monograph", href: "/compounds/example", terms: "wego" };
+  assert.equal(jumpResults([metadata, ...entries], "wego", false)[0].href, "/compounds/semaglutide");
+  assert.equal(jumpResults(entries, "Ozem vs Wego", false).length, 0);
+});
