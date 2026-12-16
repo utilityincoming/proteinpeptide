@@ -1,3 +1,4 @@
+import { humanStudies } from "./human-studies";
 import { clinicalReviews } from "./clinical-review";
 import { trials as trialIndex } from "./trial-charts";
 import sitemap from "../app/sitemap";
@@ -613,9 +614,7 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     const record = getCompound(slug)!;
     assert.equal(record.market, "reference");
     assert.equal(new Set(record.aliases).size, record.aliases.length);
-    const measuredInTrial = ["adiponectin", "leptin", "resistin", "fgf21", "fgf23"].includes(slug);
-    assert.deepEqual(tiersPresent(record), measuredInTrial
-      ? ["reference", "clinical", "preclinical"] : ["reference", "preclinical"], slug);
+    assert.deepEqual(tiersPresent(record), ["reference", "clinical", "preclinical"], slug);
     const data = molecularData(record);
     assert.equal(data.count, length, slug);
     if (length) {
@@ -1351,6 +1350,43 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   const filters = { q: "", source: "", year: "", compound: "" };
   const all = findClinical(rows, { ...filters, chart: "1" });
   const expected = {
+    "globin-variants": ["Alpha-globin genotypes in hemoglobin H disease", "Beta-globin variants in a hospital series"],
+    "reference-measurements": [
+      "Angiotensinogen across stages of liver disease",
+      "Average serum albumin during prolonged seizures",
+      "Cardiac troponin I at admission for ketoacidosis",
+      "Mean serum FGF2 during mania",
+      "Mean serum GM-CSF before follow-up",
+      "Mean serum copper-zinc SOD activity",
+      "Mean serum extracellular SOD in type 2 diabetes",
+      "Mean serum nerve growth factor during mania",
+      "Mean serum transferrin in respiratory failure",
+      "Median direct renin concentration during atenolol use",
+      "Median plasma high-sensitivity cardiac troponin T",
+      "Median plasma lactoferrin in pediatric sepsis",
+      "Median serum prolactin at diagnosis",
+      "Myoglobin at admission for ketoacidosis",
+      "Placental growth factor by kidney function",
+      "Plasma ApoE relative to total protein",
+      "Plasma neuroglobin in open-angle glaucoma",
+      "Plasma thyroxine-binding globulin in lung disease",
+      "Plasma transthyretin during cognitive follow-up",
+      "Red cell catalase activity in cataract patients",
+      "SHBG at age ten by androgen receptor repeat length",
+      "Serum BDNF by depression status",
+      "Serum IGFBP-1 in nasopharyngeal cancer",
+      "Serum IGFBP-3 in colorectal cancer",
+      "Serum VEGF-B in type 2 diabetes",
+      "Serum anti-Müllerian hormone by diagnosis",
+      "Serum apolipoprotein A-I in Friedreich ataxia",
+      "Serum interleukin-3 in major depression",
+      "Serum neurotrophin-3 by depression status",
+      "Serum parathyroid hormone at hospital admission",
+      "Serum stem cell factor",
+      "Serum thrombopoietin on the first day of life",
+      "Serum vitamin D-binding protein by menopausal status",
+      "Skeletal muscle SOD2 in McArdle disease",
+    ],
     "fasting-hormones": ["Fasting adiponectin across insulin periods", "Fasting leptin across insulin periods", "Fasting resistin across insulin periods", "Fasting total FGF21 over three years"],
     "blood-levels": ["Intact FGF23 by developmental stage", "Median serum SHLP2 before prostate biopsy", "Serum Humanin at hospital admission"],
     "exercise-markers": ["Circulating MOTS-c during and after cycling", "Follistatin before and after exercise training"],
@@ -1851,4 +1887,25 @@ test("profile charts stay with checked claims and outside the trial intervention
   const markers = rows.filter(row => row.chart?.publicationId === "21593292");
   assert.deepEqual(markers.map(row => row.slug).sort(), ["adiponectin", "leptin", "resistin"]);
   assert.equal(rows.find(row => row.slug === "exenatide" && row.id === "pmid-35723225")!.chart, undefined);
+});
+
+test("human protein measurements stay scoped to the measured protein and sample", () => {
+  assert.equal(Object.keys(humanStudies).length, 42);
+  assert.equal(Object.values(humanStudies).filter(s => s.chart).length, 36);
+  for (const [slug, study] of Object.entries(humanStudies)) {
+    const record = getCompound(slug)!;
+    const layout = profileLayout(record);
+    assert.equal(layout.lead, "structure", slug);
+    assert.equal(layout.finding?.id, "pmid-" + study.pmid, slug);
+    assert.equal(layout.chart, undefined);
+    assert.equal(Boolean(layout.displayChart), Boolean(study.chart));
+    if (!study.chart) continue;
+    const { groups, scaleEnd } = study.chart;
+    assert.ok(groups.length >= 2 && groups.every(([, n]) => n > 0 && n <= scaleEnd));
+    assert.equal(profileLayout({ ...record, claims: record.claims.filter(c => c.id !== layout.finding?.id) }).displayChart, undefined);
+  }
+  assert.deepEqual(humanStudies.bdnf.chart!.groups.map(g => g[1]), [18.82, 22.1]);
+  assert.deepEqual(humanStudies["nt-3"].chart!.groups.map(g => g[1]), [133.31, 56.04]);
+  assert.equal(humanStudies.myoglobin.chart!.unit, " μg/dL");
+  assert.equal(humanStudies["cardiac-troponin-i"].chart!.unit, " ng/dL");
 });

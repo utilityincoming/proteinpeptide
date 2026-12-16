@@ -1,3 +1,4 @@
+import { humanStudies } from "./human-studies";
 import { citedClaims, type Compound } from "./compound";
 import { normalizeSearch } from "./search-text";
 import { profileLayout } from "./profile-layout";
@@ -6,6 +7,9 @@ import { provenance } from "./provenance";
 // Classify the plotted outcome by publication. A paper can also support
 // unrelated claims on other records, which must not inherit its chart.
 export const chartEndpoints = [
+  { id: "reference-measurements", label: "Protein levels and enzyme activity", publicationIds: [...new Set(Object.values(humanStudies)
+    .filter(s => s.chart && s.chart.unit !== " people").map(s => s.pmid))] },
+  { id: "globin-variants", label: "Globin variants", publicationIds: ["34951342", "37782073"] },
   { id: "fasting-hormones", label: "Fasting hormone concentrations", publicationIds: ["21593292", "35723225"] },
   { id: "blood-levels", label: "Blood concentrations by group", publicationIds: ["37991698", "34525397", "29212276"] },
   { id: "exercise-markers", label: "Blood markers and exercise", publicationIds: ["33473109", "39895162"] },

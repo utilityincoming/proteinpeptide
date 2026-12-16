@@ -1,3 +1,4 @@
+import { humanStudies } from "./human-studies";
 import type { Claim } from "./compound";
 import type { TrialChart } from "./trial-charts";
 
@@ -5,7 +6,7 @@ import type { TrialChart } from "./trial-charts";
 // identify the compound as a trial intervention, even when a trial supplied data.
 type Observation = Pick<TrialChart, "title" | "caption" | "groups" | "table" | "decimals" | "scaleEnd"> & {
   pmid: string;
-  unit: " pg/mL" | " ng/mL" | " people" | "%" | "×";
+  unit: TrialChart["unit"];
   participants: number | null;
   population: string;
   design: string;
@@ -22,7 +23,24 @@ const fasting = {
   unit: " ng/mL", decimals: 2,
 } as const;
 
+const referenceCharts: Record<string, Observation> = {};
+for (const [slug, study] of Object.entries(humanStudies)) {
+  const { chart, pmid, year } = study;
+  if (!chart) continue;
+  const repeated = slug === "renin" || slug === "transthyretin";
+  const genetics = chart.unit === " people";
+  const comparator = genetics ? "Single cohort" : repeated ? "Within-group baseline" : "Study groups";
+  referenceCharts[slug] = {
+    ...chart, pmid, comparator,
+    endpoint: genetics ? "globin-variants" : "reference-measurements",
+    design: study.text,
+    duration: slug === "renin" ? "4 weeks" : slug === "transthyretin" ? "Variable follow-up" : "Group assessment",
+    caption: [chart.population, chart.participants ? study.source + " (" + year + ")" : "Total sample size unavailable in abstract"].join(" · "),
+  };
+}
+
 export const observations: Readonly<Record<string, Observation>> = {
+  ...referenceCharts,
   adiponectin: {
     ...fasting, endpoint: "fasting-hormones", title: "Fasting adiponectin across insulin periods",
     caption: "Mean concentrations were similar after both insulin periods (P = 0.953). The study measured naturally occurring adiponectin.",
