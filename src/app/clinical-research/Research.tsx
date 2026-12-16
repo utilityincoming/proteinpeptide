@@ -30,8 +30,13 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
     const search = new URLSearchParams(Object.entries(next).filter(([, value]) => value)).toString();
     window.history.replaceState(null, "", location.pathname + (search ? "?" + search : ""));
   }
-  const matches = findClinical(rows, filters);
-  const results = filters.comparison ? matches.filter(row => row.comparisons.length > 0) : matches;
+  // Count alternatives before applying the current endpoint selection.
+  const base = findClinical(rows, { ...filters, chart: "", endpoint: "" });
+  const eligible = filters.comparison ? base.filter(row => row.comparisons.length > 0) : base;
+  const charts = eligible.filter(row => row.chart);
+  const results = filters.endpoint
+    ? charts.filter(row => row.chart?.endpoint === filters.endpoint)
+    : filters.chart ? charts : eligible;
   const count = new Set(results.map(r => r.key)).size;
   return <>
     <div className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-rule bg-paper-raised p-4 font-sans text-base font-semibold sm:grid-cols-3">
@@ -63,10 +68,14 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
             const value = event.target.value;
             update({ chart: value === "all" ? "1" : "", endpoint: value === "all" ? "" : value });
           }}>
-          <option value="">All claims</option>
-          <option value="all">All clinical charts</option>
+          <option value="">All claims ({eligible.length})</option>
+          <option value="all">All clinical charts ({charts.length})</option>
           <optgroup label="Charted outcomes">
-            {chartEndpoints.map(group => <option key={group.id} value={group.id}>{group.label}</option>)}
+            {chartEndpoints.map(group => (
+              <option key={group.id} value={group.id}>
+                {group.label} ({charts.filter(row => row.chart?.endpoint === group.id).length})
+              </option>
+            ))}
           </optgroup>
         </select>
       </label>
@@ -82,7 +91,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
       <button className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
     {!results.length && (
-      <p>No matching claims. {filters.comparison && matches.length ? (
+      <p>No matching claims. {filters.comparison && findClinical(base, filters).length ? (
         <button className="min-h-11 text-nitrogen underline" onClick={() => update({ comparison: "" })}>
           Include studies without comparisons
         </button>

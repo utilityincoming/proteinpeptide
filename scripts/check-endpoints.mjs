@@ -28,9 +28,22 @@ try {
       ["/compounds/" + slug, "/compare/" + pair + "#clinical-studies"]
     )).sort());
     const comparison = page.getByRole("checkbox", { name: "Only studies with comparisons" });
+    async function checkCounts() {
+      const initial = await endpoint.inputValue();
+      const options = await endpoint.locator("option").evaluateAll(nodes =>
+        nodes.map(node => [node.value, node.textContent]));
+      for (const [value, label] of options) {
+        await endpoint.selectOption({ value });
+        const total = await page.locator('main a[href*="#claim-"]').filter({ hasText: "View claim in" }).count();
+        assert.ok(label.endsWith("(" + total + ")"), label + " returned " + total);
+      }
+      await endpoint.selectOption({ value: initial });
+    }
+    await checkCounts();
     await comparison.check();
     await page.waitForURL("**/*comparison=1*");
     assert.equal(await links.count(), 10);
+    await checkCounts();
     await endpoint.selectOption("hba1c");
     await page.waitForURL("**/*endpoint=hba1c*");
     await page.reload();
@@ -63,6 +76,7 @@ try {
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "hba1c");
     assert.equal(await links.getAttribute("href"), "/compounds/tirzepatide#clinical-chart");
+    await checkCounts();
     await endpoint.selectOption("weight");
     await page.getByRole("button", { name: "Try all chart endpoints" }).click();
     assert.equal(await search.inputValue(), "34170647");
