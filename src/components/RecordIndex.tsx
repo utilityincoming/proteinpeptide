@@ -91,7 +91,8 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             placeholder={chartsOnly ? "Compound, trial or outcome" : "Name, alias, sequence, category, or claim"}
             className="mt-2 min-h-12 w-full rounded-lg border border-muted/60 bg-paper-raised px-3 font-sans text-base text-ink placeholder:text-muted"
           />
-          <div className="mt-2 flex flex-wrap gap-x-6">
+          <fieldset className="mt-2 flex flex-wrap gap-x-6">
+            <legend className="sr-only">Catalog filters</legend>
             {([["cited", "Only entries with verified citations"], ["chart", "Has clinical chart"]] as const).map(([key, label]) => (
               <label key={key} className="inline-flex min-h-11 items-center gap-2 font-sans text-sm text-ink">
                 <input
@@ -104,7 +105,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                 <span>{label}</span>
               </label>
             ))}
-          </div>
+          </fieldset>
         </div>
         <details open={hasAdvanced || undefined}>
           <summary className="min-h-11 py-3 font-sans text-sm font-semibold text-nitrogen">Advanced filters</summary>
