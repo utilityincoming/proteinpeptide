@@ -52,6 +52,8 @@ for url, title, desc in rows:
         "missing text": not title or not desc,
         "duplicate title": titles[title.casefold()] > 1,
         "duplicate description": descriptions[desc.casefold()] > 1,
+        "trial title under 50": "/trials/" in url and len(title) < 50,
+        "trial description under 140": "/trials/" in url and len(desc) < 140,
         "title over 60": len(title) > 60,
         "description over 160": len(desc) > 160,
     }

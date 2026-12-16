@@ -93,7 +93,7 @@ export function SiteNav() {
   }
 
   const catalog = pathname === "/" || pathname.startsWith("/compounds/") || pathname.startsWith("/classes");
-  const tools = ["/explore", "/molecular-reference", "/clinical-research", "/regulatory"].includes(pathname);
+  const tools = pathname.startsWith("/trials") || ["/explore", "/molecular-reference", "/clinical-research", "/regulatory"].includes(pathname);
 
   return (
     <nav ref={nav} aria-label="Main navigation" className="flex items-center lg:flex-1 lg:gap-4"

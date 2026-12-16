@@ -8,6 +8,7 @@ type Props = {
   | { type: "FAQPage"; entries: readonly { question: string; answer: string }[] }
   | { type: "CollectionPage"; parts?: string[]; list?: ReturnType<typeof itemList> }
   | { type: "WebPage" }
+  | { type: "Article"; citation: string }
 );
 
 export function EditorialJsonLd(props: Props) {
@@ -24,6 +25,7 @@ export function EditorialJsonLd(props: Props) {
   const page = {
     "@type": props.type,
     "@id": url, url, name, description, inLanguage: "en",
+    ...(props.type === "Article" && { headline: name, citation: props.citation }),
     dateModified: contentDates[path],
     publisher: { "@id": absoluteUrl("/#organization") },
     isPartOf: { "@id": absoluteUrl("/#website") },

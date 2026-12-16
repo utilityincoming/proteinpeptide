@@ -17,6 +17,11 @@ export const tools = [
     example: "Inspect insulin chains A and B", href: "/molecular-reference?compound=insulin",
   },
   {
+    path: "/trials", short: "Trials", title: "Trial Explorer",
+    description: "Find published trial results by study phase, registry status, endpoint and publication year.",
+    example: "Read the STEP 1 trial", href: "/trials/step-1",
+  },
+  {
     path: "/clinical-research", short: "Clinical", title: "Clinical research",
     description: "Search human studies and regulatory clinical records by author, finding or PubMed identifier. Narrow results by year and source.",
     example: "See two claims from one paper", href: "/clinical-research?q=34170647",

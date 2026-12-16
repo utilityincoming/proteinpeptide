@@ -193,3 +193,7 @@ div:has(> label > .sequence-zoom:checked) > div > .sequence-viewport > svg {
     animation-duration: 0s !important;
   }
 }
+
+html:has([aria-controls="nav-Menu"][aria-expanded="true"]) {
+  overflow: hidden;
+}

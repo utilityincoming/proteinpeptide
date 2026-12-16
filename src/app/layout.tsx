@@ -118,8 +118,7 @@ export default function RootLayout({
           <main id="content" tabIndex={-1} className="scroll-mt-24">{children}<ComparisonTray /></main>
           <SiteFooter />
         </ComparisonProvider>
-        <Analytics />
-        <ResearchAnalytics />
+        {process.env.VERCEL && <><Analytics /><ResearchAnalytics /></>}
       </body>
     </html>
   );

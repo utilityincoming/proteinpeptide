@@ -1,0 +1,36 @@
+[
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/33137293/",
+    "publicationDate": "2020-10-30",
+    "intervention": "Setmelanotide",
+    "phase": 3,
+    "endpoint": "At least 10% weight loss from baseline at approximately one year",
+    "analysis": "Full analysis set",
+    "studies": [
+      { "registry": "NCT02896192", "status": "COMPLETED", "population": "POMC deficiency obesity", "participants": 10, "metEndpoint": 8 },
+      { "registry": "NCT03287960", "status": "COMPLETED", "population": "LEPR deficiency obesity", "participants": 11, "metEndpoint": 5 }
+    ],
+    "editorialSummary": "Each trial assessed change from baseline in one small genetic cohort. The withdrawal sequence does not provide a parallel control group for the one-year endpoint."
+  },
+  {
+    "source": "https://pubmed.ncbi.nlm.nih.gov/26720025/",
+    "publicationDate": "2015-12",
+    "intervention": "Triptorelin plus chemotherapy",
+    "phase": 3,
+    "endpoint": "Estimated cumulative incidence of menstrual resumption at five years",
+    "analysis": "Post hoc follow-up of a randomized open-label trial",
+    "studies": [
+      {
+        "registry": "NCT00311636",
+        "status": "COMPLETED",
+        "population": "Premenopausal women with stage I to III breast cancer",
+        "participants": 281,
+        "arms": [
+          { "label": "Chemotherapy plus triptorelin", "randomized": 148, "estimatePercent": 72.6, "ci95Percent": [65.7, 80.3] },
+          { "label": "Chemotherapy alone", "randomized": 133, "estimatePercent": 64.0, "ci95Percent": [56.2, 72.8] }
+        ]
+      }
+    ],
+    "editorialSummary": "Menstrual resumption and pregnancy are distinct outcomes. These cumulative estimates cannot be interpreted as raw proportions or as pregnancy rates."
+  }
+]

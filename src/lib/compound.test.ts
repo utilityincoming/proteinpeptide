@@ -1309,6 +1309,9 @@ test("quick search links every verified trial and PMID to the chart with its end
     const href = chart.path;
     const entry = charts.find(item => item.href === href);
     assert.deepEqual(entry?.study, { compound: chart.arms.map(slug => getCompound(slug)!.name).join(" vs "), endpoint: chart.title, pmid: chart.pmid });
+    for (const id of [chart.study.registryId, ...chart.study.registries?.map(r => r.id) ?? []]) {
+      if (id) assert.ok(jumpResults(entries, id, false).includes(entry!), id);
+    }
     for (const query of [chart.trial, chart.pmid, `PMID: ${chart.pmid}`]) {
       assert.equal(paletteResults(entries, query, false).destination?.href, href, query);
     }

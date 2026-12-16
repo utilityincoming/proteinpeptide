@@ -43,6 +43,34 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_trial_metadata(self):
+        titles, descriptions = set(), set()
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            urls = [n.text for n in ElementTree.parse(response).iterfind(".//{*}loc") if "/trials/" in n.text]
+        self.assertTrue(urls)
+        for url in urls:
+            with self.subTest(url=url):
+                page = Page(urlsplit(url).path)
+                meta = {a.get("property", a.get("name")): a.get("content") for tag, a in page.tags if tag == "meta"}
+                title, = re.findall(r"<title>(.*?)</title>", page.html)
+                description = meta["description"]
+                self.assertTrue(50 <= len(title) <= 60)
+                self.assertTrue(140 <= len(description) <= 160)
+                self.assertNotIn(title.casefold(), titles)
+                self.assertNotIn(description.casefold(), descriptions)
+                titles.add(title.casefold())
+                descriptions.add(description.casefold())
+                self.assertEqual([a["href"] for tag, a in page.tags if tag == "link" and a.get("rel") == "canonical"], [url])
+                self.assertEqual(meta["og:url"], url)
+                self.assertEqual(meta["twitter:card"], "summary_large_image")
+                for prefix in ("og", "twitter"):
+                    self.assertEqual(meta[prefix + ":title"], title)
+                    self.assertEqual(meta[prefix + ":description"], description)
+                    self.assertTrue(meta[prefix + ":image"].startswith("https://"))
+                article, = [n for n in page.graph if n["@type"] == "Article"]
+                self.assertEqual(article["headline"], title)
+                self.assertRegex(article["citation"], r"^https://pubmed\.ncbi\.nlm\.nih\.gov/\d+/$")
+
     def test_homepage_controls(self):
         page = Page("/")
         header = page.html.split('<header id="site-header"', 1)[1].split("</header>", 1)[0]
@@ -126,7 +154,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(fragment, [attrs.get("id") for _, attrs in target.tags])
 
     def test_research_tools_navigation(self):
-        routes = {"/compare", "/explore", "/clinical-research", "/regulatory",
+        routes = {"/compare", "/explore", "/trials", "/clinical-research", "/regulatory",
                   "/molecular-reference", "/sources"}
 
         def links(page):
@@ -188,7 +216,7 @@ class ProductionSEO(unittest.TestCase):
     def test_tool_graphs(self):
         hub = ORIGIN + "/tools"
         routes = ["/tools", "/explore", "/compare", "/molecular-reference",
-                  "/clinical-research", "/regulatory", "/sources"]
+                  "/trials", "/clinical-research", "/regulatory", "/sources"]
         for path in routes:
             with self.subTest(path=path):
                 page = Page(path)
