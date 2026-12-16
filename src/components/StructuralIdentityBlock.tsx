@@ -3,15 +3,13 @@ import { insulinIdentities } from "@/lib/insulin-identities";
 import { ClaimSource } from "./ClaimSource";
 import Link from "next/link";
 import { compoundsInClass } from "@/lib/catalog";
-import { CLASS_META, MARKET_META, PART_META, TIER_META, citedClaims, isStub, type Compound } from "@/lib/compound";
-import { classPath } from "@/lib/class-hubs";
+import { TIER_META, citedClaims, isStub, type Compound } from "@/lib/compound";
 import { identitySources, molecularData } from "@/lib/molecular-data";
 
-import { ResidueGrid } from "./ProfileOverview";
+import { MolecularFacts, ResidueGrid } from "./ProfileOverview";
 
 export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
   const molecular = molecularData(compound);
-  const classLabel = CLASS_META[compound.molecularClass].label;
   const insulinIdentity = compound.slug === "insulin" || compound.slug === "insulin-lispro"
     ? insulinIdentities[compound.slug]
     : undefined;
@@ -52,36 +50,8 @@ export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           ))}
         </div>
       )}
-      <dl className="mt-4 grid gap-4 sm:grid-cols-2">
-        <div>
-          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Residue count
-          </dt>
-          <dd className="mt-1 font-sans text-sm text-ink">
-            {molecular.count !== undefined ? `${molecular.count} residues` : "Not yet recorded"}
-            {molecular.precursorCount !== undefined && (
-              <span className="block">Registry precursor · {molecular.precursorCount} residues</span>
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Molecular class
-          </dt>
-          <dd className="mt-1 font-sans text-sm text-ink"><Link prefetch={false} href={classPath(compound.molecularClass)} className="text-nitrogen underline">{classLabel}</Link></dd>
-        </div>
-        <div>
-          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
-            Catalog status
-          </dt>
-          <dd className="mt-1 font-sans text-sm text-ink">
-            {MARKET_META[compound.market].label}
-          </dd>
-        </div>
-        <div>
-          <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Filing category</dt>
-          <dd>{PART_META[compound.part].label}</dd>
-        </div>
+      <MolecularFacts compound={compound} molecular={molecular} />
+      <dl className="mt-4 grid gap-4 empty:hidden">
         {isStub(compound) && <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Other records in this class</dt>
           <dd><ul>{compoundsInClass(compound.molecularClass).filter((entry) => entry.slug !== compound.slug).map((entry) => (
