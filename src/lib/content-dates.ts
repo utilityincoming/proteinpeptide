@@ -1,3 +1,5 @@
+import { compounds } from "./catalog";
+
 // Git author dates of copy changes, including embedded guides and listings.
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
@@ -26,7 +28,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/neurotrophins": "2026-12-14",
   "/topics/reproductive-hormone-precursors": "2026-12-14",
   "/topics/phosphate-hormones": "2026-12-14",
-  "/": "2026-12-13", // c785197
+  "/": compounds.map(record => record.lastReviewed).sort().at(-1)!,
   "/explore": "2026-12-13",
   "/molecular-reference": "2026-12-13",
   "/regulatory": "2026-12-13",
