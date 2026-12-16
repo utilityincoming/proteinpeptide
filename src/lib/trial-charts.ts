@@ -21,6 +21,48 @@ export type TrialChart = {
 // Group estimates from each abstract's Results, with the comparator last.
 // Negative changes share a direction. Never mix directions on a magnitude axis.
 const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+  plecanatide: {
+    claim: "pmid-28169285", pmid: "28169285", trial: "CIC3",
+    study: {
+      participants: 1394, registryId: "NCT01982240",
+      population: "Adults with chronic idiopathic constipation.",
+      design: "The double-blind trial randomly assigned 1,394 people. The efficacy analysis included 453 in the 3 mg group, 441 in the 6 mg group and 452 in the placebo group.",
+      endpoint: "A qualifying week required at least three complete spontaneous bowel movements and at least one more than at baseline. Participants had to qualify in at least 9 of 12 weeks, including at least 3 of the final 4.",
+      chartLimit: "The percentages describe sustained response under the trial definition. They do not show the average change in weekly bowel movements.",
+    },
+    title: "Durable response over 12 weeks",
+    caption: "Percentage of the 1,346 participants in the efficacy analysis who met the durable response criteria in CIC3.",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["Plecanatide 3 mg", 21.0], ["Plecanatide 6 mg", 19.5], ["Placebo", 10.2, "comparator"]],
+  },
+  teriparatide: {
+    claim: "pmid-11346808", pmid: "11346808", trial: "Vertebral fracture trial",
+    study: {
+      participants: 1637,
+      population: "Postmenopausal women with previous vertebral fractures.",
+      design: "Researchers randomly assigned women to one of two parathyroid hormone (1–34) groups or placebo. Median observation time was 21 months.",
+      endpoint: "Researchers compared spinal X-rays from the start and end of the study to identify new vertebral fractures.",
+      chartLimit: "The percentages describe women with new vertebral fractures. They exclude fractures elsewhere and do not establish a difference between the two active groups.",
+    },
+    title: "New vertebral fractures",
+    caption: "Percentage of women with a new vertebral fracture on follow-up X-rays. Median follow-up was 21 months.",
+    unit: "%", decimals: 0, scaleEnd: 20,
+    groups: [["Teriparatide 20 µg", 5], ["Teriparatide 40 µg", 4], ["Placebo", 14, "comparator"]],
+  },
+  goserelin: {
+    claim: "pmid-25738668", pmid: "25738668", trial: "POEMS",
+    study: {
+      participants: 257, registryId: "NCT00068601",
+      population: "Premenopausal women with operable hormone receptor-negative breast cancer.",
+      design: "Researchers randomly assigned 257 women to chemotherapy with or without goserelin. Of 218 eligible women, 135 had complete data for the primary outcome.",
+      endpoint: "At two years, ovarian failure required both six months without menstruation and a follicle-stimulating hormone level in the postmenopausal range.",
+      chartLimit: "Missing data limit interpretation. The analysis included 66 women in the goserelin group and 69 in the chemotherapy-only group. Pregnancy was a separate outcome.",
+    },
+    title: "Ovarian failure at two years",
+    caption: "Percentage with ovarian failure among the 135 women with complete two-year outcome data in POEMS.",
+    unit: "%", decimals: 0, scaleEnd: 30,
+    groups: [["Goserelin plus chemotherapy", 8], ["Chemotherapy alone", 22, "comparator"]],
+  },
   lanreotide: {
     claim: "pmid-25014687", pmid: "25014687", trial: "CLARINET",
     study: {

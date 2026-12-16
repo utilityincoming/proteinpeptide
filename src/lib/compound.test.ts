@@ -1140,9 +1140,9 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "dulaglutide", "exenatide", "filgrastim", "insulin-degludec", "insulin-detemir", "insulin-glulisine",
+    "dulaglutide", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glulisine",
     "lanreotide", "liraglutide", "lixisenatide", "octreotide", "palifermin", "pasireotide",
-    "pegfilgrastim", "semaglutide", "tirzepatide",
+    "pegfilgrastim", "plecanatide", "semaglutide", "teriparatide", "tirzepatide",
   ]);
   for (const record of plotted) {
     const { chart, finding } = profileLayout(record);
@@ -1181,6 +1181,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["28169285", 1394], ["11346808", 1637], ["25738668", 257],
     ["25014687", 204], ["15602019", 212], ["15718314", 928],
     ["19704057", 85], ["24423324", 358], ["1711156", 211], ["28605603", 7637],
     ["18204830", 582], ["27222510", 894], ["31189511", 9901], ["28910237", 14752],
@@ -1328,6 +1329,9 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     hba1c: ["52-week trial", "GetGoal Duo-2", "SURPASS-2"],
     weight: ["STEP 1"],
     acromegaly: ["Acromegaly trial"],
+    "constipation-response": ["CIC3"],
+    "vertebral-fractures": ["Vertebral fracture trial"],
+    "ovarian-failure": ["POEMS"],
     "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
     "oral-mucositis": ["Transplant trial"],
     "progression-free-survival": ["CLARINET"],
@@ -1397,5 +1401,20 @@ test("guide links target the named trial on the corresponding compound profile",
     "metabolic-trial-design/STEP 1",
     "promid-and-clarinet/CLARINET",
     "promid-and-clarinet/PROMID",
+  ]);
+});
+
+test("CIC3 and POEMS percentages follow the registry analysis groups in chart order", () => {
+  const cic = profileLayout(getCompound("plecanatide")!).chart!;
+  const poems = profileLayout(getCompound("goserelin")!).chart!;
+  assert.equal(cic.study.registryId, "NCT01982240");
+  assert.equal(poems.study.registryId, "NCT00068601");
+  assert.deepEqual(cic.groups.map(([label, value]) => [label, value]), [
+    ["Plecanatide 3 mg", 21], ["Plecanatide 6 mg", 19.5], ["Placebo", 10.2],
+  ]);
+  assert.match(cic.caption, /1,346/);
+  assert.match(poems.caption, /135/);
+  assert.deepEqual(poems.groups.map(([label, value]) => [label, value]), [
+    ["Goserelin plus chemotherapy", 8], ["Chemotherapy alone", 22],
   ]);
 });
