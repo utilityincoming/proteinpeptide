@@ -97,10 +97,15 @@ export function clinicalComparisons(pairs = indexableComparisonPairs()) {
 export function ClinicalStudyComparison({ studies }: { studies: NonNullable<ReturnType<typeof checkedStudyPair>> }) {
   const { pair, trials } = studies;
   const rows = [
-    ["Comparison", ...pair.arms],
+    ["Comparison", ...trials.map(({ chart, design }, index) => (
+      <div key={chart.pmid}>
+        <span className="mb-1 block font-semibold text-reference">{design}</span>
+        {pair.arms[index]}
+      </div>
+    ))],
     ["Population", ...trials.map(({ chart }) => (
       <div key={chart.pmid}>
-        <span className="mb-1 block font-semibold text-ink">{participantCount(chart.study.participants)} participants</span>
+        <span className="mb-1 block font-semibold tabular-nums text-ink">{participantCount(chart.study.participants)} participants</span>
         {chart.study.population}
       </div>
     ))],
@@ -115,14 +120,14 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
       <p className="mt-2 leading-relaxed text-ink-soft">
         {pair.intro}
       </p>
-      <div className="mt-4 rounded-xl border border-rule bg-paper-raised">
-        <table aria-labelledby="study-comparison-title" className="w-full table-fixed border-separate border-spacing-0 text-left font-sans text-sm leading-snug text-ink-soft sm:text-base sm:leading-relaxed">
+      <div className="mt-4 -mx-2 rounded-xl border sm:mx-0 border-rule bg-paper-raised">
+        <table aria-labelledby="study-comparison-title" className="w-full table-fixed border-separate border-spacing-0 text-left font-sans text-sm leading-relaxed text-ink-soft [overflow-wrap:anywhere] sm:text-base">
           <thead className="sticky top-[var(--site-header-height,0px)] z-10">
             <tr>
-              {trials.map(({ chart, design }) => (
-                <th key={chart.pmid} scope="col" className="border-b border-rule bg-paper-raised px-2.5 py-3 align-top first:rounded-tl-xl last:rounded-tr-xl last:border-l sm:px-5 sm:py-4">
-                  <span className="block font-serif text-lg font-normal text-ink sm:text-2xl">{chart.trial}</span>
-                  <span className="block text-xs font-semibold text-reference sm:text-sm">{design}</span>
+              {trials.map(({ record, chart }) => (
+                <th key={chart.pmid} scope="col" className="border-b-2 border-rule bg-paper-raised px-2.5 py-3 align-top first:rounded-tl-xl last:rounded-tr-xl last:border-l sm:px-5 sm:py-4">
+                  <span className="block font-serif text-base font-normal leading-tight text-ink sm:text-2xl">{record.name}</span>
+                  <span className="mt-1 block text-sm font-semibold leading-snug text-reference">{chart.trial}</span>
                 </th>
               ))}
             </tr>
@@ -130,11 +135,11 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
           {rows.map(([label, left, right]) => (
             <tbody key={label}>
               <tr>
-                <th scope="rowgroup" colSpan={2} className="bg-nitrogen-wash/60 px-2.5 py-1.5 text-xs font-semibold tracking-wide text-ink sm:px-5 sm:text-sm">{label}</th>
+                <th scope="rowgroup" colSpan={2} className="bg-nitrogen-wash px-2.5 py-2 text-sm font-semibold text-ink sm:px-5">{label}</th>
               </tr>
               <tr>
                 {[left, right].map((text, index) => (
-                  <td key={trials[index].chart.pmid} className="border-rule px-2.5 py-3 align-top last:border-l sm:px-5">
+                  <td key={trials[index].chart.pmid} className="border-rule px-2.5 py-3 align-top last:border-l sm:px-5 sm:py-4">
                     {text}
                   </td>
                 ))}

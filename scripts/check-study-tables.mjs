@@ -1,0 +1,43 @@
+// Run against the production build with the same Playwright setup as check-palette.mjs.
+import assert from "node:assert/strict";
+import { createRequire } from "node:module";
+
+const { chromium } = createRequire(import.meta.url)("playwright");
+const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH });
+const origin = "http://127.0.0.1:3951";
+try {
+  const page = await browser.newPage();
+  await page.goto(origin + "/compare");
+  const urls = await page.locator('#clinical-comparisons a[href$="#clinical-studies"]').evaluateAll(
+    links => links.map(link => link.href));
+  assert.equal(urls.length, 5);
+  for (const url of urls) {
+    await page.goto(url);
+    await page.evaluate(() => document.fonts.ready);
+    const table = page.locator("#clinical-studies table");
+    assert.equal(await table.locator('th[scope="rowgroup"]').count(), 5);
+    const names = await table.locator("thead th span:first-child").allTextContents();
+    const slugs = new URL(url).pathname.split("/").pop().split("-vs-");
+    assert.deepEqual(names.map(name => name.toLowerCase().replaceAll(" ", "-")), slugs);
+    for (const width of [320, 390, 768, 1280]) {
+      await page.setViewportSize({ width, height: 800 });
+      const issues = await table.evaluate(node => {
+        const errors = [];
+        const head = node.tHead;
+        const offset = parseFloat(getComputedStyle(head).top);
+        window.scrollBy({ top: node.getBoundingClientRect().top + 120, behavior: "instant" });
+        if (Math.abs(head.getBoundingClientRect().top - offset) > 1) errors.push("sticky heading");
+        if (node.getBoundingClientRect().right > innerWidth || node.getBoundingClientRect().left < 0)
+          errors.push("table outside viewport");
+        for (const cell of node.querySelectorAll("td, th")) {
+          if (cell.scrollWidth > cell.clientWidth) errors.push(cell.innerText);
+        }
+        return errors;
+      });
+      assert.deepEqual(issues, [], url + " at " + width);
+    }
+    console.log("Passed", url);
+  }
+} finally {
+  await browser.close();
+}
