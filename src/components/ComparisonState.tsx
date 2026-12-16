@@ -40,7 +40,10 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
       setSelected(valid);
       setReady(true);
       if (url.pathname === "/compare") {
-        if (valid.length || explicit !== null) url.searchParams.set("compounds", valid.join(","));
+        // Preserve valid shared URLs verbatim, including literal commas.
+        if ((valid.length || explicit !== null) && explicit !== valid.join(",")) {
+          url.searchParams.set("compounds", valid.join(","));
+        }
         if (url.href !== window.location.href) window.history.replaceState(null, "", url);
         try { localStorage.setItem(storageKey, valid.join(",")); } catch {}
       }

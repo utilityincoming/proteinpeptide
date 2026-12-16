@@ -240,15 +240,16 @@ export default async function ComparePairPage({
       {studies && <GuideLinks pair={slugs} />}
       <ComparisonVisualDiff first={compoundA} second={compoundB} />
 
-      <p className="mt-2">
-        <Link
-          href={`/compare?compounds=${compoundA.slug},${compoundB.slug}`}
-          prefetch={false}
-          className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
+      {/* Submit editor state on demand instead of publishing a query link for every pair. */}
+      <form action="/compare" method="get" className="mt-2">
+        <input type="hidden" name="compounds" value={`${compoundA.slug},${compoundB.slug}`} />
+        <button
+          type="submit"
+          className="inline-flex min-h-11 cursor-pointer items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
         >
           Edit compared compounds
-        </Link>
-      </p>
+        </button>
+      </form>
 
       <div className="mt-8 overflow-x-auto rounded-xl border border-rule bg-paper-raised">
         <table className="w-full min-w-[36rem] border-collapse text-left font-sans text-sm">

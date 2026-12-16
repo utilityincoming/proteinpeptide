@@ -4,7 +4,7 @@ import re
 import unittest
 from html.parser import HTMLParser
 from http.client import HTTPConnection
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import parse_qs, unquote, urljoin, urlsplit
 from urllib.request import urlopen
 from xml.etree import ElementTree
 
@@ -525,6 +525,12 @@ class ProductionSEO(unittest.TestCase):
                 ids = [a["id"] for _, a in page.tags if a.get("id")]
                 targets[path] = set(ids)
                 self.assertEqual(len(ids), len(targets[path]), "Repeated HTML id")
+                if path.startswith("/compare/"):
+                    pair = path.removeprefix("/compare/").replace("-vs-", ",")
+                    self.assertTrue(any(tag == "form" and attrs.get("action") == "/compare"
+                                        and attrs.get("method", "").lower() == "get" for tag, attrs in page.tags))
+                    self.assertEqual([attrs.get("value") for tag, attrs in page.tags
+                                      if tag == "input" and attrs.get("name") == "compounds"], [pair])
                 edges[path] = set()
                 for tag, attrs in page.tags:
                     if tag != "a" or not attrs.get("href") or "download" in attrs:
@@ -533,6 +539,8 @@ class ProductionSEO(unittest.TestCase):
                     if link.netloc != urlsplit(ORIGIN).netloc:
                         continue
                     destination = link.path or "/"
+                    if destination == "/compare":
+                        self.assertNotIn("compounds", parse_qs(link.query, keep_blank_values=True), path)
                     destinations.add((path, destination))
                     if path.startswith("/classes/") and destination.startswith("/compare/"):
                         class_comparisons.append(destination)
@@ -710,6 +718,15 @@ class ProductionSEO(unittest.TestCase):
                 self.assertEqual(canonicals, [ORIGIN + path])
                 self.assertEqual(ORIGIN + path in urls, indexable)
                 self.assertNotIn(ORIGIN + "/compare/" + second + "-vs-insulin", urls)
+
+    def test_shared_editor_urls(self):
+        for comma in (",", "%2C"):
+            path = f"/compare?compounds=ghrp-2{comma}pasireotide"
+            with self.subTest(path=path):
+                page = Page(path)
+                self.assertEqual(page.final_url, LOCAL + path)
+                self.assertEqual([attrs["href"] for tag, attrs in page.tags
+                                  if tag == "link" and attrs.get("rel") == "canonical"], [ORIGIN + "/compare"])
 
     def test_reverse_pair_redirects_permanently(self):
         path = "/compare/liraglutide-vs-insulin"
