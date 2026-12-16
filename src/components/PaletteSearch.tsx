@@ -76,8 +76,8 @@ export default function PaletteSearch({ entries, error, retry, close }: {
       </p>
       {error && <button type="button" onClick={retry} className="min-h-11 text-sm text-nitrogen underline">Retry</button>}
       <SearchOptions key={JSON.stringify([query, guidesOnly])} prefix="palette" groups={groups}
-        active={active} onChoose={() => close()} />
-      {!guidesOnly && !shared && <Link href={fullSearch} onClick={() => close()} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
+        active={active} onChoose={close} />
+      {!guidesOnly && !shared && <Link prefetch={false} href={fullSearch} onClick={close} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
         Open catalog filters
       </Link>}
     </>

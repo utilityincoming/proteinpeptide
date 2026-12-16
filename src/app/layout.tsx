@@ -71,7 +71,7 @@ export default function RootLayout({
           >
             Skip to content
           </a>
-          <header id="site-header" className="sticky top-0 z-40 border-b border-rule bg-paper-raised/95 backdrop-blur-sm">
+          <header id="site-header" className="sticky top-0 z-40 border-b border-rule bg-paper-raised">
             <div data-nosnippet="" className="mx-auto flex min-h-16 w-full max-w-5xl items-center justify-between gap-1 px-4 sm:gap-6 sm:px-8 lg:min-h-[74px]">
               <Link prefetch={false}
                 href="/"
