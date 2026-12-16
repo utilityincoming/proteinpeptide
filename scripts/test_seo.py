@@ -383,7 +383,16 @@ class ProductionSEO(unittest.TestCase):
                          {ORIGIN + "/compounds/" + c["slug"] for c in catalog if c["verified"]})
 
     def test_research_discovery(self):
-        block = Page("/").html.split('id="research-discovery"', 1)[1].split("</div>", 1)[0]
+        home = Page("/").html
+        block, examples = home.split('id="research-discovery"', 1)[1].split("</nav>", 1)
+        with urlopen(LOCAL + "/catalog-search") as response:
+            charts = sum(row["hasChart"] for row in json.load(response))
+        guides = sum(tag == "a" and attrs.get("href", "").startswith("/topics/")
+                     for tag, attrs in Page("/topics").tags)
+        text = re.sub(r"<[^>]*>", "", block)
+        self.assertIn(f"Clinical charts ({charts})", text)
+        self.assertIn(f"Evidence guides ({guides})", text)
+        self.assertIn('href="/compounds/semaglutide#clinical-chart"', examples.split("</section>", 1)[0])
         self.assertEqual(re.findall(r'href="([^"]+)"', block), [
             "/clinical-research?chart=1", "/compare#clinical-comparisons", "/topics", "/tools",
         ])
