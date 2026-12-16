@@ -21,10 +21,13 @@ export default function PaletteSearch({ entries, error, retry, close }: {
   const [guidesOnly, setGuidesOnly] = useState(false);
   const results = useMemo(() => entries && tools?.paletteResults(entries, query, guidesOnly),
     [tools, entries, query, guidesOnly]);
-  const { groups = [], shared, total = 0 } = results ?? {};
+  const { groups = [], shared, total = 0, suggested } = results ?? {};
   const visible = groups.flatMap(group => group.items);
   const count = total === 1 ? "1 result" : `${total} results`;
-  const status = shared
+  const status = suggested ? "No matches. Choose a spelling suggestion below."
+    : !total && guidesOnly ? "No guides found. Clear the guides filter to search all records."
+    : !total ? "No matches. Try a compound or brand name."
+    : shared
     ? `Both names refer to ${shared.name}. The catalog compares different compounds. Open the shared record below.`
     : visible.length < total ? `Showing ${visible.length} of ${count}` : count;
   const fullSearch = query.trim() ? `/?q=${encodeURIComponent(query.trim())}#record` : "/#record";
@@ -50,6 +53,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
           }
           if (event.key === "Enter") {
             event.preventDefault();
+            if (suggested && active < 0) return;
             if (guidesOnly && !visible.length) return;
             close();
             router.push(visible[Math.max(active, 0)]?.href ?? fullSearch);
