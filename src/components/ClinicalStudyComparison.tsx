@@ -1,3 +1,4 @@
+import { JournalCorrection } from "./ClaimSource";
 import { participantCount } from "@/lib/evidence-copy";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import Link from "next/link";
@@ -20,6 +21,7 @@ export const studyComparisons = {
   },
   "dulaglutide-vs-liraglutide": {
     focus: "Cardiovascular outcomes and AWARD-6",
+    separateStudy: { name: "AWARD-6", pmid: "25018121" },
     pmids: ["31189511", "27295427"],
     intro: <>REWIND and LEADER each compared one drug with placebo. Differences in cardiovascular risk and follow-up prevent a direct ranking of the drugs.
       <strong> AWARD-6</strong> compared them directly on HbA1c at 26 weeks.</>,
@@ -34,6 +36,7 @@ export const studyComparisons = {
   },
   "exenatide-vs-lixisenatide": {
     focus: "Cardiovascular outcomes and GetGoal-X",
+    separateStudy: { name: "GetGoal-X", pmid: "23698396" },
     pmids: ["28910237", "26630143"],
     intro: <>EXSCEL and ELIXA compared each drug with placebo in different populations. <strong>GetGoal-X</strong> directly compared the drugs on HbA1c over 24 weeks. It cannot establish which drug prevents more cardiovascular events.</>,
     designs: ["Placebo-controlled", "Placebo-controlled"],
@@ -87,7 +90,14 @@ export function checkedStudyPair(first: Compound, second: Compound) {
   const context = direct.length
     ? `Direct comparison in this table · ${direct.map(t => t.chart.trial).join(" and ")}`
     : "No direct comparison in this table";
-  return { pair, trials, context };
+  const separate = "separateStudy" in pair ? pair.separateStudy : undefined;
+  const shared = separate && trials.map(({ record }) => record.claims.find(claim =>
+    claim.id === `pmid-${separate.pmid}` && claim.tier === "clinical" && !claim.placeholder &&
+    claim.checkedOn && claim.url === `https://pubmed.ncbi.nlm.nih.gov/${separate.pmid}/`));
+  const headToHead = separate && shared?.[0] && shared[1] &&
+    shared[0].text === shared[1].text && shared[0].limitation === shared[1].limitation
+    ? { name: separate.name, claim: shared[0] } : null;
+  return { pair, trials, context, headToHead };
 }
 
 export function clinicalComparisons(pairs = indexableComparisonPairs()) {
@@ -100,7 +110,7 @@ export function clinicalComparisons(pairs = indexableComparisonPairs()) {
 }
 
 export function ClinicalStudyComparison({ studies }: { studies: NonNullable<ReturnType<typeof checkedStudyPair>> }) {
-  const { pair, trials, context } = studies;
+  const { pair, trials, context, headToHead } = studies;
   const rows = [
     ["Comparison", ...trials.map(({ chart, design }, index) => (
       <div key={chart.pmid}>
@@ -172,6 +182,22 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
           </tfoot>
         </table>
       </div>
+      {headToHead && (
+        <aside aria-labelledby="direct-hba1c" className="mt-5 rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
+          <h3 id="direct-hba1c" className="scroll-mt-24 font-serif text-2xl">
+            {headToHead.name} · Direct comparison of HbA1c
+          </h3>
+          <p className="mt-2 leading-relaxed">{headToHead.claim.text}</p>
+          <p className="mt-3 border-l-2 border-reference pl-3 leading-relaxed text-ink-soft">
+            {headToHead.claim.limitation} This separate trial cannot establish which drug prevents more cardiovascular events.
+          </p>
+          <a className="mt-2 inline-flex min-h-11 items-center font-sans text-sm text-nitrogen underline underline-offset-4"
+            href={headToHead.claim.locator?.url ?? headToHead.claim.url}>
+            {headToHead.claim.source}
+          </a>
+          <JournalCorrection claim={headToHead.claim} />
+        </aside>
+      )}
     </section>
   );
 }
