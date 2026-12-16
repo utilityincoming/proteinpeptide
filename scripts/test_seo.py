@@ -482,6 +482,7 @@ class ProductionSEO(unittest.TestCase):
         edges = {}
         targets = {}
         fragments = set()
+        pair_headings = set()
         titles = set()
         descriptions = set()
         for entry in entries:
@@ -526,6 +527,9 @@ class ProductionSEO(unittest.TestCase):
                 targets[path] = set(ids)
                 self.assertEqual(len(ids), len(targets[path]), "Repeated HTML id")
                 if path.startswith("/compare/"):
+                    heading, = re.findall(r"<h1[^>]*>(.*?)</h1>", page.html, re.S)
+                    self.assertNotIn(heading, pair_headings)
+                    pair_headings.add(heading)
                     pair = path.removeprefix("/compare/").replace("-vs-", ",")
                     self.assertTrue(any(tag == "form" and attrs.get("action") == "/compare"
                                         and attrs.get("method", "").lower() == "get" for tag, attrs in page.tags))
