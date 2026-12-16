@@ -2,7 +2,8 @@ import { featuredPairs } from "@/lib/featured-pairs";
 import Link from "next/link";
 import { CompareButton } from "./ComparisonState";
 import { KindMark } from "@/components/HomeFigures";
-import { compoundsInClass, compoundStatus, relatedCompounds } from "@/lib/catalog";
+import { compoundsInClass, compoundStatus } from "@/lib/catalog";
+import { relatedCompounds } from "@/lib/related-compounds";
 import { CLASS_META, MARKET_META, TIER_META, tiersPresent, type Compound } from "@/lib/compound";
 import { comparisonPair, isIndexablePair } from "@/lib/compare-pairs";
 
