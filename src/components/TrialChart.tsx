@@ -1,7 +1,9 @@
 import { participantCount } from "@/lib/evidence-copy";
 import type { TrialChart as Chart } from "@/lib/trial-charts";
 
-export function TrialChart({ chart, url }: { chart: Chart; url: string }) {
+type ChartSeries = Pick<Chart, "trial" | "caption" | "groups" | "scaleEnd" | "unit" | "decimals">;
+
+export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string }) {
   const { scaleEnd, unit, decimals } = chart;
   const captionId = `trial-caption-${chart.trial.toLowerCase().replaceAll(" ", "-")}`;
   const negative = scaleEnd < 0;
@@ -43,7 +45,7 @@ export function TrialChart({ chart, url }: { chart: Chart; url: string }) {
       <div aria-hidden="true" className="mt-2 grid grid-cols-[1fr_auto_1fr] text-sm tabular-nums text-ink-soft">
         {ticks.map(tick => <span key={tick} className="whitespace-nowrap text-center first:text-left last:text-right">{format(tick)}</span>)}
       </div>
-      <a className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4" href={url}>{chart.trial} results on PubMed</a>
+      {url && <a className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4" href={url}>{chart.trial} results on PubMed</a>}
     </figure>
   );
 }
