@@ -10,8 +10,8 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
     page.setDefaultTimeout(5000);
     for (const [slug, first, second] of [
-      ["dsip", "architecture", "evidence-summary"],
-      ["nafarelin", "evidence-summary", "architecture"],
+      ["bpc-157", "architecture", "clinical-chart"],
+      ["nafarelin", "clinical-chart", "architecture"],
       ["triptorelin", "clinical-chart", "architecture"],
       ["semaglutide", "clinical-chart", "architecture"],
     ]) {

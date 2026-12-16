@@ -154,27 +154,27 @@ const exenatideLispro = checkedStudy(25011946, "Diamant et al., Diabetes Care", 
 
 const aspartAdiponectin = checkedStudy(23512415, "Herrmann et al., Exp Clin Endocrinol Diabetes", "2013-03-19",
   "In a 24-month randomized study of 29 people with type 2 diabetes, serum adiponectin declined over time. Researchers found no difference in that decline between the insulin aspart and regular human insulin groups.",
-  "Adiponectin was a measured marker. Participants in both groups could also receive detemir.");
+  "Adiponectin was a measured marker. Participants in both groups could also receive detemir.", "2026-12-16");
 
 const basalInsulinRatio = checkedStudy(27150701, "Makino et al., Diabetic Medicine", "2016-05-30",
   "In a crossover study of 32 people with type 2 diabetes, the leptin-to-adiponectin ratio rose significantly during glargine treatment. Researchers found no significant rise during detemir treatment.",
-  "Participants switched treatments without a washout period. A ratio alone cannot identify how each protein concentration changed.");
+  "Participants switched treatments without a washout period. A ratio alone cannot identify how each protein concentration changed.", "2026-12-16");
 
 const detemirMarkers = checkedStudy(21593292, "Zachariah et al., Diabetes Care", "2011-05-18",
   "In a crossover trial of 23 people with type 1 diabetes, leptin was lower and resistin higher after 16 weeks with detemir than after 16 weeks with NPH insulin. Energy intake was also lower with detemir.",
-  "Participants used insulin aspart in both periods. The biomarker differences cannot establish what caused the change in energy intake.");
+  "Participants used insulin aspart in both periods. The biomarker differences cannot establish what caused the change in energy intake.", "2026-12-16");
 
 const fgf21GlargineCase = checkedStudy(27212224, "Murakami et al., Tohoku J Exp Med", "2016-06",
   "A case report described a 24-year-old woman with mitochondrial diabetes. Her elevated serum FGF21 level fell as glucose control improved during 14 weeks of observation after liraglutide was added to insulin glargine.",
-  "A single case cannot separate the effects of the two treatments or establish a typical FGF21 response.");
+  "A single case cannot separate the effects of the two treatments or establish a typical FGF21 response.", "2026-12-16");
 
 const fgf21Combination = checkedStudy(35723225, "Samms et al., Am J Physiol Endocrinol Metab", "2022-06-20",
   "Researchers randomized 46 people with type 2 diabetes to two treatment combinations. After three years, fasting total and bioactive FGF21 fell in the group receiving metformin, pioglitazone and exenatide.",
-  "The other group received metformin, insulin and glipizide. The comparison cannot isolate the contribution of exenatide.");
+  "The other group received metformin, insulin and glipizide. The comparison cannot isolate the contribution of exenatide.", "2026-12-16");
 
 const fgf21Glucagon = checkedStudy(38631460, "Richter et al., Metabolism", "2024-04-16",
   "In participants with overweight, plasma FGF21 did not increase after glucagon stimulation when insulin levels stayed constant. The finding applied both with and without metabolic dysfunction-associated steatotic liver disease.",
-  "The result concerns FGF21 under controlled insulin conditions. It cannot establish how quickly blood glucose recovers after hypoglycemia.");
+  "The result concerns FGF21 under controlled insulin conditions. It cannot establish how quickly blood glucose recovers after hypoglycemia.", "2026-12-16");
 
 const tesamorelinPooled = checkedStudy(20554713, "Falutz et al., JCEM", "2010-06-16",
   "Two phase 3 trials randomized 806 adults with HIV and excess abdominal fat. At 26 weeks, mean visceral fat area on CT changed by −24 cm² with tesamorelin and +2 cm² with placebo. Mean IGF-1 changed by +108 and −7 ng/mL, respectively.",
@@ -182,7 +182,7 @@ const tesamorelinPooled = checkedStudy(20554713, "Falutz et al., JCEM", "2010-06
 
 const boneBiopsies = checkedStudy(33618074, "Fratzl-Zelman et al., Bone", "2021-02-20",
   "Among 11 patients with WNT1 or PLS3 mutations, six had repeat biopsies after 24 months of teriparatide treatment. The investigators reported increased FGF23 expression in trabecular bone.",
-  "This tissue finding in a small genetic subgroup cannot establish changes in circulating FGF23 or fracture risk.", "2026-12-15");
+  "This tissue finding in a small genetic subgroup cannot establish changes in circulating FGF23 or fracture risk.", "2026-12-16");
 
 const lisproCrossover = checkedStudy(9000704, "Anderson et al., Diabetes", "1997-02",
   "In a six-month randomized crossover trial of 1,008 people with insulin-dependent diabetes, participants averaged 6.4 hypoglycemic episodes per 30 days with insulin lispro and 7.2 with regular human insulin.",
@@ -190,9 +190,21 @@ const lisproCrossover = checkedStudy(9000704, "Anderson et al., Diabetes", "1997
 
 const studies: Record<string, Claim[]> = {
   insulin: [lisproCrossover],
-  fgf23: [boneBiopsies],
+  fgf23: [
+    boneBiopsies,
+    { ...checkedStudy(37991698, "Baroncelli et al., J Endocrinol Invest", "2023-11-22",
+      "In 282 healthy participants, mean plasma intact FGF23 was higher in infants than in prepubertal and postpubertal groups.",
+      "These measurements depend on the assay and developmental stage. Group averages cannot define a diagnostic threshold.", "2026-12-16"),
+      locator: { label: "Table 1", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC10965647/#Tab1" }, scope: "Table 1, healthy participants" },
+  ],
   fgf21: [fgf21GlargineCase, fgf21Combination, fgf21Glucagon],
-  adiponectin: [aspartAdiponectin, basalInsulinRatio],
+  adiponectin: [
+    aspartAdiponectin, basalInsulinRatio,
+    { ...detemirMarkers,
+      text: "Researchers found no significant difference in fasting adiponectin between the two 16-week insulin periods in a crossover study of 23 people with type 1 diabetes.",
+      limitation: "Adiponectin was a secondary measurement. A nonsignificant result cannot establish that the insulins have identical effects.",
+      locator: { label: "Table 2", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3120205/#T2" }, scope: "Table 2, fasting adiponectin" },
+  ],
   leptin: [basalInsulinRatio, detemirMarkers],
   resistin: [detemirMarkers],
   liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn, fgf21GlargineCase],
@@ -399,9 +411,12 @@ const studies: Record<string, Claim[]> = {
     acromegalyTrial,
   ],
   follistatin: [
-    paper("clinical", 26652766, "Hansen et al., JCEM", "2015-12-10",
+    checkedStudy(39895162, "Ayaz et al., J Cachexia Sarcopenia Muscle", "2025-02",
+      "After 12 weeks, older adults in the exercise group had higher circulating follistatin than controls. Of 66 randomized participants, 31 in each group completed the study.",
+      "The study tracked a naturally occurring protein after exercise. It cannot show whether giving follistatin increases muscle mass.", "2026-12-16"),
+    checkedStudy(26652766, "Hansen et al., JCEM", "2015-12-10",
       "In human participants, investigators identified the liver as a source of circulating follistatin at rest and during exercise.",
-      "This study measured endogenous secretion. It cannot establish the effect of administering follistatin on muscle growth."),
+      "This study measured endogenous secretion. It cannot establish the effect of administering follistatin on muscle growth.", "2026-12-16"),
   ],
   egf: [
     paper("clinical", 29902542, "Park et al., Diabetes Research and Clinical Practice", "2018-06-11",
@@ -438,9 +453,9 @@ const studies: Record<string, Claim[]> = {
   "mots-c": [
     paper("preclinical", 25738459, "Lee et al., Cell Metabolism", "2015-03",
       "In mice fed a high-fat diet, Lee and colleagues reported that MOTS-c prevented the development of insulin resistance."),
-    paper("clinical", 33473109, "Reynolds et al., Nature Communications", "2021-01-20",
+    checkedStudy(33473109, "Reynolds et al., Nature Communications", "2021-01-20",
       "In the human exercise study, levels of naturally produced MOTS-c rose in skeletal muscle and circulation after exercise.",
-      "The human study measured a response to exercise. It cannot establish what administering MOTS-c would do to exercise performance or lifespan."),
+      "The human study measured a response to exercise. It cannot establish what administering MOTS-c would do to exercise performance or lifespan.", "2026-12-16"),
   ],
   "thymosin-alpha-1": [
     structure("thymosin-alpha-1-sequence", 16130571,
@@ -474,6 +489,9 @@ const studies: Record<string, Claim[]> = {
     connectivityStudy,
   ],
   semax: [
+    checkedStudy(12459874, "Ivanikov et al., Bull Exp Biol Med", "2002-07",
+      "A 2002 report on refractory peptic ulcers described healing at day 14 in 89.5% of patients receiving Semax with other treatments and 30.8% of controls.",
+      "The report cannot isolate the contribution of Semax. The abstract omits group sizes and provides no information about cognitive outcomes.", "2026-12-16"),
     paper("preclinical", 16996037, "Dolotov et al., Brain Research", "2006-09-22",
       "In rat hippocampus, investigators measured an increase in brain-derived neurotrophic factor (BDNF) protein after Semax exposure."),
     { ...connectivityStudy,
@@ -516,9 +534,9 @@ const studies: Record<string, Claim[]> = {
   "bpc-157": [
     paper("preclinical", 21030672, "Chang et al., Journal of Applied Physiology", "2010-10-28",
       "BPC-157 increased migration of cultured fibroblasts from rat Achilles tendon."),
-    paper("clinical", 34324435, "Lee and Padgett, Alternative Therapies in Health and Medicine", "2021-07",
+    checkedStudy(34324435, "Lee and Padgett, Alternative Therapies in Health and Medicine", "2021-07",
       "In a retrospective telephone follow-up, 11 of 12 people who received BPC-157 alone reported improvement in knee pain.",
-      "The survey lacked a placebo group. Self-reported pain changes cannot establish tendon repair or a causal effect."),
+      "The survey lacked a placebo group. Self-reported pain changes cannot establish tendon repair or a causal effect.", "2026-12-16"),
   ],
   "tb-500": [
     paper("preclinical", 22962027, "Esposito et al., Drug Testing and Analysis", "2012-09-07",
@@ -743,9 +761,12 @@ export const additions: CatalogEntry[] = [
       },
       { ...paper("preclinical", 11371646, "Hashimoto et al., PNAS", "2001-05-22",
         "In cultured neuronal cells, expression of Humanin protected against cell death induced by amyloid beta."), checkedOn: "2026-12-15" },
-      paper("clinical", 32271093, "Woodhead et al., Journal of Applied Physiology", "2020-04-09",
+      checkedStudy(34525397, "Cai et al., Biochim Biophys Acta Gen Subj", "2021-09-12",
+        "Among 327 hospital patients, circulating Humanin at admission was lower in patients with angina or myocardial infarction than in controls.",
+        "These groups differed in clinical status. The findings cannot establish whether Humanin protects against heart disease.", "2026-12-16"),
+      checkedStudy(32271093, "Woodhead et al., Journal of Applied Physiology", "2020-04-09",
         "In ten healthy young men, muscle and plasma Humanin increased after an acute bout of high-intensity interval exercise.",
-        "The investigators measured endogenous Humanin. This study cannot establish whether administering Humanin affects cognition or exercise performance."),
+        "The investigators measured endogenous Humanin. This study cannot establish whether administering Humanin affects cognition or exercise performance.", "2026-12-16"),
     ],
   },
   {
@@ -763,9 +784,13 @@ export const additions: CatalogEntry[] = [
       },
       paper("preclinical", 27070352, "Cobb et al., Aging", "2016-04-10",
         "SHLP2 enhanced differentiation of 3T3-L1 preadipocytes in cell culture."),
-      paper("clinical", 32271093, "Woodhead et al., Journal of Applied Physiology", "2020-04-09",
+      { ...checkedStudy(29212276, "Xiao et al., Oncotarget", "2017-08-10",
+        "Among men selected by prostate biopsy results, median pre-biopsy serum SHLP2 was lower in 100 cancer cases than in 100 controls.",
+        "This selected sample cannot establish screening accuracy in the general population or a protective effect of SHLP2.", "2026-12-16"),
+        locator: { label: "Table 1", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5706922/#T1" }, scope: "Table 1, median serum SHLP2" },
+      checkedStudy(32271093, "Woodhead et al., Journal of Applied Physiology", "2020-04-09",
         "Plasma SHLP2 did not show the acute post-exercise increase reported for Humanin in the same study of ten men.",
-        "This small exercise study measured circulating peptide levels. It cannot rule out responses in other tissues or after different exercise protocols."),
+        "This small exercise study measured circulating peptide levels. It cannot rule out responses in other tissues or after different exercise protocols.", "2026-12-16"),
     ],
   },
   {

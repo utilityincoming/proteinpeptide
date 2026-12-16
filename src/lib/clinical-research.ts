@@ -6,6 +6,11 @@ import { provenance } from "./provenance";
 // Classify the plotted outcome by publication. A paper can also support
 // unrelated claims on other records, which must not inherit its chart.
 export const chartEndpoints = [
+  { id: "fasting-hormones", label: "Fasting hormone concentrations", publicationIds: ["21593292", "35723225"] },
+  { id: "blood-levels", label: "Blood concentrations by group", publicationIds: ["37991698", "34525397", "29212276"] },
+  { id: "exercise-markers", label: "Blood markers and exercise", publicationIds: ["33473109", "39895162"] },
+  { id: "knee-survey", label: "Self-reported knee pain", publicationIds: ["34324435"] },
+  { id: "ulcer-healing", label: "Peptic ulcer healing", publicationIds: ["12459874"] },
   { id: "height-velocity", label: "Height velocity", publicationIds: ["17192294", "8772599"] },
   { id: "serum-cortisol", label: "Stimulated serum cortisol", publicationIds: ["30256074"] },
   { id: "menarche", label: "Menarche after implant removal", publicationIds: ["24433825"] },
@@ -57,11 +62,11 @@ export const chartEndpoints = [
 
 export function clinicalClaims(records: Compound[]) {
   return records.flatMap(record => {
-    const { studies } = profileLayout(record);
+    const { studies, observation } = profileLayout(record);
     return citedClaims(record)
       .filter(c => c.tier === "clinical" && !c.placeholder)
       .map(c => {
-        const chart = studies.find(study => study.finding.id === c.id)?.chart;
+        const chart = observation?.finding.id === c.id ? observation.chart : studies.find(study => study.finding.id === c.id)?.chart;
         const endpoint = chart && chartEndpoints.find(group => group.publicationIds.includes(chart.publicationId))?.id;
         const { key, href } = provenance(c);
         const host = href && new URL(href).hostname;
@@ -71,7 +76,7 @@ export function clinicalClaims(records: Compound[]) {
           : host || "Other";
         return {
           chart: chart ? {
-            trial: chart.trial, title: chart.title, endpoint, path: chart.path, publicationId: chart.publicationId,
+            profileOnly: !("arms" in chart), trial: chart.trial, title: chart.title, endpoint, path: chart.path, publicationId: chart.publicationId,
             population: chart.population, comparator: chart.comparator, duration: chart.duration,
           } : undefined,
           slug: record.slug, name: record.name, aliases: record.aliases,

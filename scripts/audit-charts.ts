@@ -5,15 +5,15 @@ import { guides } from "../src/lib/guides";
 import { profileLayout } from "../src/lib/profile-layout";
 
 const profiles = compounds.map(record => {
-  const { lead, chart, studies } = profileLayout(record);
+  const { lead, displayChart: chart, studies, observation } = profileLayout(record);
   const clinical = citedClaims(record).filter(c => c.tier === "clinical" && !c.placeholder);
   const status = chart ? "charted" : !clinical.length ? "noClinicalClaim"
     : lead === "clinical" ? "unplotted" : "structureFirst";
-  return { record, status, studies, clinical };
+  return { record, status, studies, clinical, observation };
 });
 
 // Count papers once across profiles, including comparator records.
-const plotted = new Set(profiles.flatMap(({ studies }) => studies.map(({ chart }) => chart.publicationId)));
+const plotted = new Set(profiles.flatMap(({ studies, observation }) => observation ? [observation.chart.publicationId] : studies.map(({ chart }) => chart.publicationId)));
 const papers = new Map<string, { slug: string; claim: string; text: string; limitation: string; guides: string[] }[]>();
 for (const { record, status, clinical } of profiles) {
   if (status !== "unplotted") continue;
@@ -33,6 +33,7 @@ console.log(JSON.stringify({
   profiles: profiles.length,
   coverage: Object.fromEntries(["charted", "unplotted", "structureFirst", "noClinicalClaim"]
     .map(status => [status, profiles.filter(p => p.status === status).length])),
+  profileCharts: profiles.filter(p => p.observation).length,
   plottedPapers: plotted.size,
   guideChartLinks: guideCharts.length,
   reviewPapers: papers.size,
