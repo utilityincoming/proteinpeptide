@@ -13,6 +13,10 @@ try {
   for (const { slug } of charts) {
     await page.goto(url + slug);
     await page.evaluate(() => document.fonts.ready);
+    if (slug === "desmopressin") {
+      const table = page.locator("#clinical-chart figure a[href*=PMC7004048]");
+      assert.equal(await table.getAttribute("href"), "https://pmc.ncbi.nlm.nih.gov/articles/PMC7004048/#luts12276-tbl-0003");
+    }
     for (const width of [320, 640, 1280]) {
       await page.setViewportSize({ width, height: 850 });
       const issues = await page.locator("#clinical-chart figure[data-trial]").evaluate(figure => {

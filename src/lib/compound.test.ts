@@ -1140,15 +1140,15 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro",
+    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "ipamorelin",
     "lanreotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "palifermin", "pasireotide",
-    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "thymosin-alpha-1", "tirzepatide",
+    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
       assert.equal(finding.id, chart.claim);
       const signs = new Set(chart.groups.map(([, n]) => Math.sign(n)));
-      assert.equal(signs.size, chart.pmid === "38092790" ? 2 : 1);
+      assert.equal(signs.size, ["38092790", "20554713"].includes(chart.pmid) ? 2 : 1);
       assert.ok(!signs.has(0));
       for (const change of [{ url: undefined }, { checkedOn: undefined }, { limitation: undefined }, { placeholder: true }]) {
         const claims = record.claims.map(c => c.id === finding.id ? { ...c, ...change } : c);
@@ -1182,6 +1182,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["20554713", 806], ["31397969", 190], ["25331030", 117],
     ["25011946", 627], ["24443830", 177], ["28097355", 1023],
     ["29902542", 167], ["17108343", 1432], ["39814420", 1106],
     ["34798060", 706], ["38330987", 387], ["38092790", 248],
@@ -1331,6 +1332,9 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   const all = findClinical(rows, { ...filters, chart: "1" });
   const expected = {
     cardiovascular: ["DEVOTE", "ELIXA", "EXSCEL", "LEADER", "REWIND"],
+    "visceral-fat": ["Tesamorelin pooled analysis"],
+    nocturia: ["Desmopressin nocturia trial"],
+    "solid-meal": ["Ipamorelin phase 2"],
     pth: ["Etelcalcetide trials A and B"],
     hba1c: ["4B", "52-week trial", "AWARD-6", "BEGIN VICTOZA ADD-ON", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
     weight: ["Cagrilintide phase 2", "Mazdutide phase 2", "Retatrutide phase 2", "STEP 1", "SURMOUNT-5", "Survodutide phase 2"],
@@ -1494,4 +1498,22 @@ test("etelcalcetide response rates use each trial’s own denominators", () => {
     ["Trial A · Etelcalcetide", 188 / 254], ["Trial A · Placebo", 21 / 254],
     ["Trial B · Etelcalcetide", 192 / 255], ["Trial B · Placebo", 25 / 260],
   ].map(([label, rate]) => [label, Number((100 * Number(rate)).toFixed(1))]));
+});
+
+test("pooled CT changes and nonsignificant comparisons preserve their measures", () => {
+  const chart = (slug: string) => profileLayout(getCompound(slug)!).chart!;
+  const ct = chart("tesamorelin");
+  assert.deepEqual(ct.arms, ["tesamorelin"]);
+  assert.equal(ct.unit, " cm²");
+  assert.deepEqual(ct.groups.map(([, value]) => value), [-24, 2]);
+  const nocturia = chart("desmopressin");
+  assert.equal(nocturia.study.registryId, "NCT02905682");
+  assert.match(nocturia.table!.href, /PMC7004048\/#luts12276-tbl-0003$/);
+  assert.deepEqual(nocturia.groups.map(([, value]) => value), [-1.11, -0.95]);
+  assert.match(nocturia.caption, /187 women.*not statistically significant/);
+  assert.match(nocturia.study.chartLimit, /−0\.34 to \+0\.03/);
+  const meal = chart("ipamorelin");
+  assert.equal(meal.unit, " hours");
+  assert.match(meal.caption, /Median.*not statistically significant/);
+  assert.deepEqual(meal.groups.map(([, value]) => value), [25.3, 32.6]);
 });

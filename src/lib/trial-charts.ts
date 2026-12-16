@@ -13,13 +13,14 @@ export type TrialChart = {
     registryId?: string;
   };
   control?: string;
-  unit: " events" | " L/week" | "%" | " pp" | " months";
+  table?: { label: string; href: string };
+  unit: " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
 };
 
-// Group estimates from each abstract, with each comparator after its intervention.
+// Group estimates from the abstract or linked results table, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
   lanreotide: {
@@ -292,6 +293,49 @@ const charts = {
     unit: " pp", decimals: 2, scaleEnd: -2,
     groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
   },
+  tesamorelin: {
+    claim: "pmid-20554713", pmid: "20554713", trial: "Tesamorelin pooled analysis",
+    study: {
+      participants: 806,
+      population: "Adults with HIV and excess abdominal fat who were receiving antiretroviral therapy.",
+      design: "Two phase 3 trials randomly assigned a total of 543 participants to tesamorelin and 263 to placebo. The chart combines results from the first 26 weeks.",
+      endpoint: "Researchers measured visceral fat area on CT scans. The primary analysis assessed percentage change. The bars show the reported mean changes in square centimeters (P < 0.001).",
+      chartLimit: "The placebo group switched to tesamorelin after week 26. The extension cannot provide the same placebo comparison at week 52.",
+    },
+    title: "Visceral fat area change at 26 weeks",
+    caption: "Mean change in abdominal visceral fat area on CT across two trials.",
+    unit: " cm²", decimals: 0, scaleEnd: 30,
+    groups: [["Tesamorelin", -24], ["Placebo", 2, "comparator"]],
+  },
+  desmopressin: {
+    claim: "pmid-31397969", pmid: "31397969", trial: "Desmopressin nocturia trial",
+    table: { label: "Table 3 · Full study results", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7004048/#luts12276-tbl-0003" },
+    study: {
+      participants: 190, registryId: "NCT02905682",
+      population: "Women in Japan who woke to urinate because they produced excess urine at night.",
+      design: "The double-blind phase 3 trial randomly assigned 190 women to desmopressin or placebo. The analysis included 90 women taking desmopressin and 97 taking placebo.",
+      endpoint: "The primary outcome was the change in the average number of times participants urinated each night during 12 weeks of treatment.",
+      chartLimit: "The adjusted difference was −0.16 voids per night (95% confidence interval −0.34 to +0.03). The interval includes zero. The paper reports a separate trial in men.",
+    },
+    title: "Nighttime urination over 12 weeks",
+    caption: "Adjusted mean change in voids per night among 187 women. The difference between groups was not statistically significant (P = 0.0975).",
+    unit: " voids", decimals: 2, scaleEnd: -2,
+    groups: [["Desmopressin", -1.11], ["Placebo", -0.95, "comparator"]],
+  },
+  ipamorelin: {
+    claim: "pmid-25331030", pmid: "25331030", trial: "Ipamorelin phase 2",
+    study: {
+      participants: 117, registryId: "NCT00672074",
+      population: "Adults recovering in hospital after open or laparoscopic bowel resection.",
+      design: "The double-blind trial randomly assigned participants to ipamorelin or placebo. Of 117 enrolled, 114 entered the analysis. Treatment lasted up to seven days or until hospital discharge.",
+      endpoint: "Researchers timed how long it took participants to tolerate a standardized solid meal after the first study dose.",
+      chartLimit: "The small study included people with a range of underlying conditions. The group medians alone cannot establish that ipamorelin accelerated recovery.",
+    },
+    title: "Time to tolerate a solid meal after surgery",
+    caption: "Median hours from the first study dose to the first tolerated solid meal. The difference was not statistically significant (P = 0.15).",
+    unit: " hours", decimals: 1, scaleEnd: 40,
+    groups: [["Ipamorelin", 25.3], ["Placebo", 32.6, "comparator"]],
+  },
   "insulin-lispro": {
     claim: "pmid-25011946", pmid: "25011946", trial: "4B",
     study: {
@@ -549,6 +593,9 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("tesamorelin", "tesamorelin", "HIV with excess abdominal fat", "26 weeks", "tesamorelin"),
+  study("desmopressin", "desmopressin", "Women with nocturnal polyuria", "12 weeks", "desmopressin"),
+  study("ipamorelin", "ipamorelin", "Bowel resection", "Up to 7 days", "ipamorelin"),
   study("insulin-lispro", "4b", diabetes, "30 weeks", "exenatide", "insulin-lispro"),
   study("insulin-aspart", "begin-victoza-add-on", diabetes, "26 weeks", "liraglutide", "insulin-aspart"),
   study("etelcalcetide", "etelcalcetide", "Hemodialysis with secondary hyperparathyroidism", "26 weeks", "etelcalcetide"),

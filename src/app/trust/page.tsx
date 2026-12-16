@@ -110,6 +110,7 @@ export default function TrustPage() {
         <h2 className="font-serif text-2xl">Publication history</h2>
         <p className="mt-2 text-sm text-muted">Selected catalog changes by edition date. Individual records list their own review dates.</p>
         <ul className="mt-4 space-y-3">
+          <li>2026-12-16 · Added pooled tesamorelin data and trial results for ipamorelin and <Link className={linkStyle} href="/trials/desmopressin">desmopressin</Link>. The desmopressin chart links to the table with both groups’ results.</li>
           <li>2026-12-16 · Added the 4B and BEGIN VICTOZA ADD-ON comparisons. The <Link className={linkStyle} href="/trials/etelcalcetide">etelcalcetide report</Link> shows each trial alongside its own placebo group.</li>
           <li>2026-12-16 · Added the EGF foot ulcer trial, CHOIR and <Link className={linkStyle} href="/trials/tests">TESTS</Link>. The TESTS citation now gives the BMJ’s corrected estimate for 28-day mortality.</li>
           <li>2026-12-16 · Added phase 2 <Link className={linkStyle} href="/clinical-research?endpoint=weight">weight change charts</Link> for cagrilintide, mazdutide and survodutide. The mazdutide chart shows weight gain and loss on opposite sides of zero.</li>
