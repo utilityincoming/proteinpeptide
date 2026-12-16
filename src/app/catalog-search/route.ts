@@ -18,7 +18,7 @@ export function GET() {
       chartTrial: chart?.trial,
       names: [name, ...aliases].map((value) => value.toLowerCase()),
       text: [name, slug, ...aliases, CLASS_META[molecularClass].label, PART_META[part].label,
-        MARKET_META[market].label, compound.overview, notation, formula, ...studies.flatMap(({ chart }) => [chart.trial, chart.title, chart.pmid]),
+        MARKET_META[market].label, compound.overview, notation, formula, ...studies.flatMap(({ chart }) => [chart.trial, chart.title, chart.publicationId]),
         ...citedClaims(compound).map((claim) => claim.summary ?? claim.text)].join(" ").toLowerCase(),
       sequences: chains.map((chain) => chain.sequence.toLowerCase()),
     };

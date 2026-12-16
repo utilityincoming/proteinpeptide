@@ -10,7 +10,7 @@ export const studyComparisons = {
   "semaglutide-vs-tirzepatide": {
     focus: "Weight loss and glucose control",
     separateStudy: "40353578",
-    pmids: ["33567185", "34170647"],
+    publicationIds: ["33567185", "34170647"],
     intro: <>Of the two trials in the table, only <strong>SURPASS-2</strong> directly compared the drugs.
       Its primary endpoint was change in HbA1c, a measure of blood sugar control. The mean decline was greater in each tirzepatide group than in the semaglutide group.
       STEP 1 compared semaglutide with placebo for weight loss. See the <a className="text-nitrogen underline" href="#direct-weight">SURMOUNT-5 weight comparison</a> below.</>,
@@ -25,7 +25,7 @@ export const studyComparisons = {
   "dulaglutide-vs-liraglutide": {
     focus: "Cardiovascular outcomes and AWARD-6",
     separateStudy: "25018121",
-    pmids: ["31189511", "27295427"],
+    publicationIds: ["31189511", "27295427"],
     intro: <>REWIND and LEADER each compared one drug with placebo. Differences in cardiovascular risk and follow-up prevent a direct ranking of the drugs.
       <strong> AWARD-6</strong> compared them directly on HbA1c at 26 weeks.</>,
     designs: ["Placebo-controlled", "Placebo-controlled"],
@@ -40,7 +40,7 @@ export const studyComparisons = {
   "exenatide-vs-lixisenatide": {
     focus: "Cardiovascular outcomes and GetGoal-X",
     separateStudy: "23698396",
-    pmids: ["28910237", "26630143"],
+    publicationIds: ["28910237", "26630143"],
     intro: <>EXSCEL and ELIXA compared each drug with placebo in different populations. <strong>GetGoal-X</strong> directly compared the drugs on HbA1c over 24 weeks. It cannot establish which drug prevents more cardiovascular events.</>,
     designs: ["Placebo-controlled", "Placebo-controlled"],
     arms: ["Extended-release exenatide vs placebo alongside usual care.", "Lixisenatide vs placebo alongside usual care."],
@@ -52,7 +52,7 @@ export const studyComparisons = {
   },
   "insulin-degludec-vs-insulin-detemir": {
     focus: "Cardiovascular safety and glucose control",
-    pmids: ["28605603", "18204830"],
+    publicationIds: ["28605603", "18204830"],
     intro: <>Both trials used <strong>insulin glargine</strong> as a comparator. Neither directly compared degludec with detemir, and the trials measured different outcomes.</>,
     designs: ["Double-blind", "Open-label"],
     arms: ["Insulin degludec vs insulin glargine U100.", "Insulin detemir vs insulin glargine alongside oral diabetes medicines."],
@@ -64,7 +64,7 @@ export const studyComparisons = {
   },
   "octreotide-vs-pasireotide": {
     focus: "Tumor progression and acromegaly control",
-    pmids: ["19704057", "24423324"],
+    publicationIds: ["19704057", "24423324"],
     intro: <>Only the <strong>acromegaly trial</strong> directly compared the two drugs. PROMID studied tumor progression in a different population and did not include pasireotide.</>,
     designs: ["Placebo-controlled", "Head-to-head"],
     arms: ["Long-acting octreotide vs placebo.", "Long-acting pasireotide vs long-acting octreotide."],
@@ -82,7 +82,7 @@ export function checkedStudyPair(first: Compound, second: Compound) {
   const left = profileLayout(first).chart;
   const right = profileLayout(second).chart;
   // Keep study-specific descriptions paired with their checked publications.
-  if (left?.pmid !== pair.pmids[0] || right?.pmid !== pair.pmids[1]) return null;
+  if (left?.publicationId !== pair.publicationIds[0] || right?.publicationId !== pair.publicationIds[1]) return null;
 
   const trials = [
     { record: first, chart: left, design: pair.designs[0] },
@@ -95,7 +95,7 @@ export function checkedStudyPair(first: Compound, second: Compound) {
     : "No direct comparison in this table";
   const separate = "separateStudy" in pair ? pair.separateStudy : undefined;
   const shared = separate && trials.map(({ record }) =>
-    profileLayout(record).studies.find(({ chart }) => chart.pmid === separate));
+    profileLayout(record).studies.find(({ chart }) => chart.publicationId === separate));
   const headToHead = shared && shared[0] && shared[1] &&
     shared[0].finding.text === shared[1].finding.text &&
     shared[0].finding.limitation === shared[1].finding.limitation
@@ -119,14 +119,14 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
   const directId = weight ? "direct-weight" : "direct-hba1c";
   const rows = [
     ["Comparison", ...trials.map(({ chart, design }, index) => (
-      <div key={chart.pmid}>
+      <div key={chart.publicationId}>
         <span className="mb-1 block font-semibold text-reference">{design}</span>
         {pair.arms[index]}
       </div>
     ))],
     ["Population", ...trials.map(({ chart }) => (
-      <div key={chart.pmid}>
-        <span className="mb-1 block font-semibold tabular-nums text-ink">{participantCount(chart.study.participants)} participants</span>
+      <div key={chart.publicationId}>
+        <span className="mb-1 block font-semibold tabular-nums text-ink">{participantCount(chart.study.participants, true)}</span>
         {chart.study.population}
       </div>
     ))],
@@ -149,7 +149,7 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
           <thead className="sticky top-[var(--sticky-header-offset,0px)] z-10">
             <tr>
               {trials.map(({ record, chart }) => (
-                <th key={chart.pmid} scope="col" className="border-b-2 border-rule bg-paper-raised px-2.5 py-3 align-top first:rounded-tl-xl last:rounded-tr-xl last:border-l sm:px-5 sm:py-4">
+                <th key={chart.publicationId} scope="col" className="border-b-2 border-rule bg-paper-raised px-2.5 py-3 align-top first:rounded-tl-xl last:rounded-tr-xl last:border-l sm:px-5 sm:py-4">
                   <span className="block font-serif text-base font-normal leading-tight text-ink sm:text-2xl">{record.name}</span>
                   <span className="mt-1 block text-sm font-semibold leading-snug text-reference">{chart.trial}</span>
                 </th>
@@ -163,7 +163,7 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
               </tr>
               <tr>
                 {[left, right].map((text, index) => (
-                  <td key={trials[index].chart.pmid} className="border-rule px-2.5 py-3 align-top last:border-l sm:px-5 sm:py-4">
+                  <td key={trials[index].chart.publicationId} className="border-rule px-2.5 py-3 align-top last:border-l sm:px-5 sm:py-4">
                     {text}
                   </td>
                 ))}
@@ -173,13 +173,13 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
           <tfoot>
             <tr>
               {trials.map(({ record, chart }) => (
-                <td key={chart.pmid} className="border-t border-rule px-2.5 py-1 align-top last:border-l sm:px-5">
+                <td key={chart.publicationId} className="border-t border-rule px-2.5 py-1 align-top last:border-l sm:px-5">
                   <div className="flex flex-wrap gap-x-5 text-sm font-semibold text-nitrogen">
                     <Link href={`/compounds/${record.slug}#clinical-chart`} className="inline-flex min-h-11 items-center hover:underline">
                       View chart<span className="sr-only"> for {chart.trial}</span> →
                     </Link>
                     <Link href={chart.path} className="inline-flex min-h-11 items-center hover:underline">Trial record<span className="sr-only"> for {chart.trial}</span> →</Link>
-                    <a data-primary-source="" href={`https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                    <a data-primary-source="" href={chart.sourceUrl} className="inline-flex min-h-11 items-center underline underline-offset-4">
                       PubMed<span className="sr-only"> for {chart.trial}</span>
                     </a>
                   </div>

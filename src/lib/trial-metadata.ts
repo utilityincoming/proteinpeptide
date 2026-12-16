@@ -1,4 +1,28 @@
 export const trialMetadata: Record<string, { title: string; description: string }> = {
+  "metaod006": {
+    title: "AOD-9604 and serious adverse events in the METAOD006 trial",
+    description: "See how many participants reported serious adverse events in each group of the 502-person METAOD006 trial and why these counts cannot establish causation.",
+  },
+  "dsip-sleep-onset": {
+    title: "DSIP and time to fall asleep in adults with insomnia",
+    description: "Review mean sleep onset times in 14 adults at baseline and on two DSIP nights. See how the FDA assessed the study design and its comparison groups.",
+  },
+  "epitalon-melatonin": {
+    title: "Epitalon and a urinary melatonin marker in night workers",
+    description: "Explore a 20-day study of Epitalon in women with low melatonin production. See what the urinary marker measures and why sleep outcomes remain unknown.",
+  },
+  "ghk-cu-plantar-ulcers": {
+    title: "GHK-Cu gel and plantar ulcer area closure in diabetes",
+    description: "Compare median plantar ulcer area closure with GHK-Cu gel and vehicle. See which details are missing and how area change differs from complete healing.",
+  },
+  "melanotan-ii-crossover": {
+    title: "Melanotan II and penile rigidity in a crossover study",
+    description: "Review six hours of monitoring in ten men with erectile dysfunction. Compare time above the rigidity threshold with melanotan II and placebo during testing.",
+  },
+  "nafarelin-laparoscopy": {
+    title: "Nafarelin after laparoscopic surgery for endometriosis",
+    description: "Compare the need for alternative therapy after surgery with nafarelin and placebo. See why the reported counts cover only 93 of the 109 women enrolled.",
+  },
   "cetrorelix-lh-surge": {
     title: "Cetrorelix and premature LH surges during stimulation",
     description: "Compare premature luteinizing hormone surges during ovarian stimulation with and without cetrorelix. Review the counts and a rounding discrepancy.",

@@ -45,14 +45,14 @@ export default function TrialsPage() {
   const rows = trials.map(chart => {
     const records = chart.arms.map(slug => getCompound(slug)!);
     const claim = records[0].claims.find(c => c.id === chart.claim)!;
-    const info = trialIndex[chart.pmid];
-    const endpoint = chartEndpoints.find(group => group.pmids.includes(chart.pmid))!.label;
+    const info = trialIndex[chart.publicationId];
+    const endpoint = chartEndpoints.find(group => group.publicationIds.includes(chart.publicationId))!.label;
     const terms = records.flatMap(r => [
       ...r.aliases, mechanisms[r.slug],
       ["liraglutide", "dulaglutide", "exenatide", "lixisenatide"].includes(r.slug) ? "GLP-1 receptor agonist incretin" : "",
     ]);
     return {
-      name: chart.trial, path: chart.path, pmid: chart.pmid, ids: info?.ids ?? [],
+      name: chart.trial, path: chart.path, publicationId: chart.publicationId, sourceUrl: chart.sourceUrl, ids: info?.ids ?? [],
       compounds: records.map(r => r.name).join(" vs "),
       date: claim.date, year: claim.date.slice(0, 4), participants: chart.study.participants,
       phase: info?.phase ? `Phase ${info.phase}` : "Unknown", status: info?.status ?? "Unknown",
@@ -70,7 +70,7 @@ export default function TrialsPage() {
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">How to read phases, endpoints and registry status</summary>
         <p>Phase describes the stage of research. Phase 2 often explores effects and safety. Phase 3 usually tests a larger group. Phase 4 follows approval. An endpoint is the outcome researchers measure, such as weight change at a specific week.</p>
         <p className="mt-2">Each card represents one paper, which may cover several trials. Counts can include participants outside the final analysis. Compare results within a study because populations and follow-up differ.</p>
-        <p className="mt-2">Registry status comes from ClinicalTrials.gov and the EU Clinical Trials Register as of December 16, 2026. Phase comes from the registry or PubMed. Unknown means the catalog lacks a confirmed value. The year refers to publication.</p>
+        <p className="mt-2">Registry status comes from ClinicalTrials.gov and the EU Clinical Trials Register as of December 16, 2026. Phase comes from the registry or publication. Unknown means the catalog lacks a confirmed value. The year refers to publication.</p>
       </details>
       <TrialExplorer rows={rows} />
     </div>

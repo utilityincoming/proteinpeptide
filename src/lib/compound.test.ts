@@ -1147,21 +1147,21 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "cetrorelix", "cjc-1295", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "ghrp-2", "ghrp-6", "glucagon", "goserelin", "hexarelin", "hgh", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-alfa", "interferon-beta", "ipamorelin", "kisspeptin-10",
-    "lanreotide", "leuprolide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
+    "abaloparatide", "afamelanotide", "aod-9604", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "cetrorelix", "cjc-1295", "darbepoetin", "desmopressin", "dsip", "dulaglutide", "egf", "epitalon", "epo", "etelcalcetide", "exenatide", "filgrastim", "ghk-cu", "ghrp-2", "ghrp-6", "glucagon", "goserelin", "hexarelin", "hgh", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-alfa", "interferon-beta", "ipamorelin", "kisspeptin-10",
+    "lanreotide", "leuprolide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "melanotan-ii", "nafarelin", "octreotide", "oxytocin", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "retatrutide", "selank", "semaglutide", "setmelanotide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide", "triptorelin",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
       assert.equal(finding.id, chart.claim);
       const signs = new Set(chart.groups.map(([, n]) => Math.sign(n)));
-      assert.equal(signs.size, ["38092790", "20554713"].includes(chart.pmid) ? 2 : 1);
+      assert.equal(signs.size, ["38092790", "20554713"].includes(chart.publicationId) ? 2 : 1);
       assert.ok(!signs.has(0));
       for (const change of [{ url: undefined }, { checkedOn: undefined }, { limitation: undefined }, { placeholder: true }]) {
         const claims = record.claims.map(c => c.id === finding.id ? { ...c, ...change } : c);
         const layout = profileLayout({ ...record, claims });
-        assert.ok(!layout.studies.some(s => s.chart.pmid === chart.pmid));
-        assert.notEqual(layout.chart?.pmid, chart.pmid);
+        assert.ok(!layout.studies.some(s => s.chart.publicationId === chart.publicationId));
+        assert.notEqual(layout.chart?.publicationId, chart.publicationId);
       }
     }
   }
@@ -1180,7 +1180,7 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
   for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
-      chart.pmid === "33137293" ? 0 :
+      chart.publicationId === "33137293" ? 0 :
       ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B", "Linaclotide trials 303 and 01", "Afamelanotide sunlight trials", "RECONNECT"].includes(chart.trial) ? 2 : 1);
     for (const [, value] of chart.groups) {
       assert.ok(Math.abs(value) <= Math.abs(chart.scaleEnd), chart.trial);
@@ -1189,7 +1189,9 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 });
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
-  const totals = new Map([
+  const totals = new Map<string, number | null>([
+    ["10.4021/jem157w", 502], ["3622582", 14], ["33280326", 75],
+    ["17147644", null], ["9679884", 10], ["9389816", 109],
     ["18054932", 61], ["16352683", 42], ["9156035", 8], ["12679453", 24], ["26356395", 70],
     ["21300339", 47], ["15699539", 7], ["9509075", 33], ["21632807", 6], ["8558223", 287],
     ["33137293", 21], ["26720025", 281],
@@ -1209,12 +1211,12 @@ test("study details keep total participants distinct from analysis and arm count
     ["26630143", 6068], ["33567185", 1961], ["34170647", 1879], ["27295427", 9340],
   ]);
   for (const chart of trialIndex) {
-    const { study, pmid } = chart;
-    assert.equal(study.participants, totals.get(pmid), chart.trial);
+    const { study, publicationId } = chart;
+    assert.equal(study.participants, totals.get(publicationId), chart.trial);
     for (const field of [study.population, study.design, study.endpoint, study.chartLimit]) {
       assert.ok(field.trim(), chart.trial);
     }
-    totals.delete(pmid);
+    totals.delete(publicationId);
   }
   assert.equal(totals.size, 0);
   const gcsf = profileLayout(getCompound("filgrastim")!).chart!.study;
@@ -1233,7 +1235,7 @@ test("clinical chart links match the profile claim, including shared publication
   assert.deepEqual([...new Set(chartRows.map(r => r.slug))].sort(), catalogCharts.map(e => e.slug).sort());
   for (const row of chartRows) {
     const { studies } = profileLayout(getCompound(row.slug)!);
-    const chart = studies.find(s => s.chart.pmid === row.chart?.pmid)?.chart;
+    const chart = studies.find(s => s.chart.publicationId === row.chart?.publicationId)?.chart;
     assert.equal(row.id, chart!.claim);
     assert.equal(row.chart?.trial, chart!.trial);
     assert.equal(catalogCharts.find(e => e.slug === row.slug)?.chartTrial, studies[0].chart.trial);
@@ -1313,11 +1315,11 @@ test("quick search links every verified trial and PMID to the chart with its end
     const record = getCompound(chart.arms[0])!;
     const href = chart.path;
     const entry = charts.find(item => item.href === href);
-    assert.deepEqual(entry?.study, { compound: chart.arms.map(slug => getCompound(slug)!.name).join(" vs "), endpoint: chart.title, pmid: chart.pmid });
+    assert.deepEqual(entry?.study, { compound: chart.arms.map(slug => getCompound(slug)!.name).join(" vs "), endpoint: chart.title, publicationId: chart.publicationId });
     for (const id of [chart.study.registryId, ...chart.study.registries?.map(r => r.id) ?? []]) {
       if (id) assert.ok(jumpResults(entries, id, false).includes(entry!), id);
     }
-    for (const query of [chart.trial, chart.pmid, `PMID: ${chart.pmid}`]) {
+    for (const query of [chart.trial, chart.publicationId, `${"doi" in chart ? "DOI" : "PMID"}: ${chart.publicationId}`]) {
       assert.equal(paletteResults(entries, query, false).destination?.href, href, query);
     }
     assert.ok(jumpResults(entries, chart.title, false).includes(entry!));
@@ -1386,10 +1388,16 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     "oral-mucositis": ["Transplant trial"],
     "progression-free-survival": ["CLARINET"],
     "tumor-progression": ["PROMID"],
+    "serious-events": ["METAOD006"],
+    "sleep-onset": ["DSIP sleep laboratory study"],
+    melatonin: ["Epitalon circadian biomarker study"],
+    "ulcer-area": ["GHK-Cu plantar ulcer study"],
+    rigidity: ["Melanotan II crossover study"],
+    "alternative-therapy": ["Nafarelin after laparoscopy"],
   };
-  const pmids = chartEndpoints.flatMap(group => group.pmids);
-  assert.equal(new Set(pmids).size, pmids.length);
-  assert.equal(pmids.length, new Set(all.map(row => row.chart?.pmid)).size);
+  const publicationIds = chartEndpoints.flatMap(group => group.publicationIds);
+  assert.equal(new Set(publicationIds).size, publicationIds.length);
+  assert.equal(publicationIds.length, new Set(all.map(row => row.chart?.publicationId)).size);
   assert.deepEqual(chartEndpoints.map(group => group.id).sort(), Object.keys(expected).sort());
   for (const [endpoint, trials] of Object.entries(expected)) {
     const matches = findClinical(rows, { ...filters, endpoint });
@@ -1454,7 +1462,7 @@ test("trial filters include every checked intervention and exclude background th
   const rows = clinicalClaims(compounds);
   const base = { q: "", compound: "", year: "", source: "", chart: "1" };
   for (const chart of trialIndex) {
-    const matches = findClinical(rows, { ...base, q: chart.pmid });
+    const matches = findClinical(rows, { ...base, q: chart.publicationId });
     assert.deepEqual(matches.map(row => row.slug).sort(), [...chart.arms].sort());
     assert.ok(matches.every(row => row.chart?.path === chart.path && row.chart.endpoint));
   }
@@ -1593,7 +1601,7 @@ test("PRISMS presents two-year counts alongside its unresolved correction", () =
   assert.equal(chart.unit, " relapses");
   assert.deepEqual(chart.groups.map(([, n]) => n), [1.82, 1.73, 2.56]);
   assert.match(chart.table!.href, /dailymed/);
-  assert.match(correctionNotice(chart.pmid)!.detail!, /could not verify/);
+  assert.match(correctionNotice(chart.publicationId)!.detail!, /could not verify/);
 });
 
 test("each named guide trial links once to its chart or dedicated trial page", () => {
@@ -1637,7 +1645,7 @@ test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
 });
 
 // The two historical audits predate these additional reports.
-const followUpClaims = new Set(["aod-9604-events", "pmid-18054932", "cjc-study-one-events", "pmid-9156035", "pmid-12679453", "pmid-26356395"]);
+const followUpClaims = new Set(["pmid-33280326", "pmid-9679884", "pmid-9389816", "aod-9604-events", "pmid-18054932", "cjc-study-one-events", "pmid-9156035", "pmid-12679453", "pmid-26356395"]);
 
 test("clinical source reviews cover every original claim on the 30 profiles", () => {
   const profiles = new Set([
@@ -1661,12 +1669,12 @@ test("clinical source reviews cover every original claim on the 30 profiles", ()
 });
 
 test("HEAL uses adjusted rates and the lispro crossover reports recurrent episodes", () => {
-  const heal = trialIndex.find(t => t.pmid === "34687253")!;
+  const heal = trialIndex.find(t => t.publicationId === "34687253")!;
   assert.deepEqual(heal.groups.map(g => g[1]), [26.5, 24.7, 25.3]);
   assert.match(heal.study.design, /149.*148.*144/);
   assert.match(heal.study.chartLimit, /logistic regression.*46, 48 and 50/);
   assert.match(heal.table!.href, /2018-000536-10/);
-  const crossover = trialIndex.find(t => t.pmid === "9000704")!;
+  const crossover = trialIndex.find(t => t.publicationId === "9000704")!;
   assert.deepEqual(crossover.groups.map(g => g[1]), [6.4, 7.2]);
   assert.equal(crossover.unit, " episodes");
   assert.match(crossover.study.endpoint, /per participant per 30 days/);
@@ -1699,7 +1707,7 @@ test("the deeper review accounts for 20 reports across 16 profiles", () => {
   const reports = clinicalClaims(compounds).filter(r => reviewed.has(r.slug) && r.source !== "DailyMed" && !followUpClaims.has(r.id));
   assert.deepEqual(new Set(reports.map(r => r.slug)), reviewed);
   assert.equal(reports.length, 20);
-  assert.equal(reports.filter(r => r.chart).length, 5);
+  assert.equal(reports.filter(r => r.chart).length, 7);
   for (const row of reports) {
     const review = clinicalReviews[row.id]!;
     assert.equal(Boolean(review.chartGap), !row.chart, row.id);
@@ -1738,13 +1746,13 @@ test("follow-up evidence covers all eleven profiles while retaining the original
   assert.deepEqual(new Set(original.map(r => r.slug)), profiles);
   for (const row of original) {
     const review = clinicalReviews[row.id]!;
-    assert.ok(review.chartGap && review.followUp?.note && review.followUp.label, row.id);
+    assert.equal(Boolean(review.chartGap), !row.chart);
+    assert.ok(review.followUp?.note && review.followUp.label, row.id);
     assert.equal(new URL(review.followUp.href).protocol, "https:");
-    assert.equal(row.chart, undefined);
   }
   const added = rows.filter(r => followUpClaims.has(r.id));
   assert.deepEqual(new Set(added.map(row => row.id)), followUpClaims);
-  assert.equal(added.filter(row => row.chart).length, 5);
+  assert.equal(added.filter(row => row.chart).length, 9);
   assert.match(added.find(row => row.id === "aod-9604-events")!.text, /18 of 502.*8 of 125.*3 of 127.*1 of 125.*6 of 125/);
   assert.match(clinicalReviews["pmid-16038370"]!.followUp!.note, /22 of 29.*19 of 30/);
 });
@@ -1761,4 +1769,23 @@ test("new charts preserve condition, denominator, timing and units", () => {
   assert.deepEqual(chart("hgh").groups.map(g => g[1]), [6, 2.4]);
   assert.equal(chart("selank").duration, "14 days");
   assert.deepEqual(chart("selank").groups.map(g => g[1]), [40, 23]);
+});
+
+test("six profile charts preserve their source, reference group and analysis limits", () => {
+  const chart = (slug: string) => profileLayout(getCompound(slug)!).chart!;
+  const values = (slug: string) => chart(slug).groups.map(([, value]) => value);
+  assert.equal(chart("aod-9604").publicationId, "10.4021/jem157w");
+  assert.match(chart("aod-9604").table!.href, /#outT2$/);
+  assert.deepEqual(values("aod-9604"), [3 / 127, 1 / 125, 6 / 125, 8 / 125].map(n => Math.round(n * 1000) / 10));
+  assert.deepEqual(values("dsip"), [58.4, 38.9, 27.6]);
+  assert.match(chart("dsip").table!.href, /193344\/download#page=26/);
+  assert.deepEqual(chart("epitalon").groups, [["Baseline", 1, "comparator"], ["Day 20", 1.7]]);
+  assert.match(chart("epitalon").study.design, /40 women.*only the AEDG group/);
+  assert.equal(chart("ghk-cu").study.participants, null);
+  assert.deepEqual(values("ghk-cu"), [98.5, 60.8]);
+  assert.match(chart("ghk-cu").study.endpoint, /Median percentage.*area/);
+  assert.deepEqual(values("melanotan-ii"), [38, 3]);
+  assert.equal(chart("melanotan-ii").unit, " min");
+  assert.deepEqual(values("nafarelin"), [31, 57]);
+  assert.match(chart("nafarelin").study.chartLimit, /93 of 109/);
 });

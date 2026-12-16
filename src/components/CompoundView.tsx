@@ -107,7 +107,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           <section className="mt-6">
             <h2 className="font-serif text-2xl">More trial charts</h2>
             {layout.studies.slice(1).map(({ chart, finding }) => (
-              <details key={chart.pmid} id={chart.slug} className="mt-3 scroll-mt-36 rounded-xl border border-rule bg-paper-raised px-4">
+              <details key={chart.publicationId} id={chart.slug} className="mt-3 scroll-mt-36 rounded-xl border border-rule bg-paper-raised px-4">
                 <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">{chart.trial} · {chart.title}</summary>
                 <p className="text-sm text-muted">{chart.comparator} · {chart.duration}</p>
                 <p className="mt-2">{chart.study.population}</p>

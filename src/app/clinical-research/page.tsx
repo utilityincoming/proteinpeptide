@@ -16,9 +16,9 @@ export const metadata = pageMetadata(
 );
 
 function ChartDirectory() {
-  const groups = chartEndpoints.map(({ id, label, pmids }) => ({
+  const groups = chartEndpoints.map(({ id, label, publicationIds }) => ({
     id, label,
-    studies: trials.filter(chart => pmids.includes(chart.pmid)).map(chart => ({
+    studies: trials.filter(chart => publicationIds.includes(chart.publicationId)).map(chart => ({
       path: chart.path, trial: chart.trial,
       name: chart.arms.map(slug => compounds.find(c => c.slug === slug)!.name).join(" vs "),
     })).sort((a, b) => a.name.localeCompare(b.name, "en")),
@@ -58,8 +58,8 @@ export default function ClinicalResearch() {
   const rows = clinicalClaims(compounds).map(row => ({
     ...row,
     comparisons: row.chart ? studies
-      .filter(({ trials, headToHead }) => headToHead?.chart.pmid === row.chart?.pmid ||
-        trials.some(({ chart }) => chart.pmid === row.chart?.pmid))
+      .filter(({ trials, headToHead }) => headToHead?.chart.publicationId === row.chart?.publicationId ||
+        trials.some(({ chart }) => chart.publicationId === row.chart?.publicationId))
       .map(({ slugs, first, second }) => ({
         href: `/compare/${slugs}#clinical-studies`,
         label: `Compare ${first.name} and ${second.name} studies`,

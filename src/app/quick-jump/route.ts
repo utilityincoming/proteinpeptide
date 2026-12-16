@@ -13,7 +13,7 @@ export type JumpEntry = {
   label: string;
   terms: string;
   question?: string;
-  study?: { compound: string; endpoint: string; pmid: string };
+  study?: { compound: string; endpoint: string; publicationId: string };
   aliases?: string[];
 };
 export function GET() {
@@ -40,9 +40,9 @@ export function GET() {
       label: "Clinical chart",
       terms: [
         ...records.flatMap(r => [r.name, ...r.aliases]), chart.population,
-        ...(trialIndex[chart.pmid]?.ids ?? []),
+        ...(trialIndex[chart.publicationId]?.ids ?? []),
       ].join(" "),
-      study: { compound: records.map(r => r.name).join(" vs "), endpoint: chart.title, pmid: chart.pmid },
+      study: { compound: records.map(r => r.name).join(" vs "), endpoint: chart.title, publicationId: chart.publicationId },
     });
   }
   for (const h of hubs)

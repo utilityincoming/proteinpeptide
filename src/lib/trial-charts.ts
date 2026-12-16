@@ -5,7 +5,7 @@ export type TrialChart = {
   title: string;
   caption: string;
   study: {
-    participants: number;
+    participants: number | null;
     population: string;
     design: string;
     endpoint: string;
@@ -15,7 +15,7 @@ export type TrialChart = {
   };
   control?: string;
   table?: { label: string; href: string };
-  unit: " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
+  unit: " min" | "×" | " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
@@ -23,7 +23,103 @@ export type TrialChart = {
 
 // Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
+type ChartRecord = TrialChart & { claim: string } & (
+  | { pmid: string }
+  | { doi: string; articleUrl: string }
+);
+
 const charts = {
+  "aod-9604": {
+    claim: "aod-9604-events", doi: "10.4021/jem157w", articleUrl: "https://jofem.org/index.php/jofem/article/view/157/194",
+    trial: "METAOD006",
+    study: {
+      participants: 502,
+      population: "Adults with obesity who entered randomization after a four-week run-in.",
+      design: "Double-blind randomized trial with three AOD-9604 groups and a placebo group. Follow-up continued for 30 days after 24 weeks of treatment.",
+      endpoint: "Percentage of participants reporting at least one serious adverse event during the study.",
+      chartLimit: "The counts describe people, regardless of whether treatment caused an event. The small numbers cannot establish that any group was safer.",
+    },
+    table: { label: "Table 2 · Serious adverse events", href: "https://www.jofem.org/tables/jem157wt.htm#outT2" },
+    title: "Participants reporting serious adverse events",
+    caption: "The three active groups follow the order in Table 2. Each percentage counts a person once, even if they reported several events.",
+    unit: "%", decimals: 1, scaleEnd: 8,
+    groups: [["AOD-9604 group 1", 2.4], ["AOD-9604 group 2", 0.8], ["AOD-9604 group 3", 4.8], ["Placebo", 6.4, "comparator"]],
+  },
+  dsip: {
+    claim: "pmid-3622582", pmid: "3622582", trial: "DSIP sleep laboratory study",
+    control: "Within-person baseline",
+    study: {
+      participants: 14,
+      population: "Middle-aged adults with chronic insomnia.",
+      design: "The same participants received placebo at baseline and DSIP on seven successive nights. Researchers also recruited healthy controls for reference.",
+      endpoint: "Mean time to fall asleep at baseline and on the first and last DSIP nights.",
+      chartLimit: "The FDA review supplies the means. Without a parallel placebo group with insomnia, changes over time cannot be attributed to DSIP alone.",
+    },
+    table: { label: "FDA review · Schneider-Helmert 1987, p. 26", href: "https://www.fda.gov/media/193344/download#page=26" },
+    title: "Mean time to fall asleep",
+    caption: "The same group took an average of 58.4 minutes to fall asleep at baseline and 27.6 minutes on the seventh DSIP night.",
+    unit: " min", decimals: 1, scaleEnd: 60,
+    groups: [["Baseline", 58.4, "comparator"], ["First night", 38.9], ["Seventh night", 27.6]],
+  },
+  epitalon: {
+    claim: "pmid-33280326", pmid: "33280326", trial: "Epitalon circadian biomarker study",
+    control: "Within-group baseline",
+    study: {
+      participants: 75,
+      population: "Women aged 40 to 50, mostly night workers. Of 75 women, 35 formed a reference group.",
+      design: "Researchers randomized the 40 women with low melatonin production to AEDG or placebo. The chart follows only the AEDG group.",
+      endpoint: "Urinary excretion of 6-sulfatoxymelatonin relative to the AEDG group’s own baseline, set to one.",
+      chartLimit: "The FDA review reports no change with placebo but gives no exact placebo ratio or arm sizes. This biomarker cannot establish better sleep or slower aging.",
+    },
+    table: { label: "FDA review · Ivko study, pp. 26–27", href: "https://www.fda.gov/media/193345/download#page=26" },
+    title: "Urinary melatonin metabolite relative to baseline",
+    caption: "After 20 days, the AEDG group excreted 1.7 times its baseline amount. The ratio compares two time points in one group.",
+    unit: "×", decimals: 1, scaleEnd: 2,
+    groups: [["Baseline", 1, "comparator"], ["Day 20", 1.7]],
+  },
+  "ghk-cu": {
+    claim: "pmid-17147644", pmid: "17147644", trial: "GHK-Cu plantar ulcer study",
+    control: "Vehicle gel",
+    study: {
+      participants: null,
+      population: "People with diabetic neuropathic ulcers. These results cover only ulcers on the sole of the foot.",
+      design: "Randomized multicenter trial with blinded assessors. Both groups received standardized wound care.",
+      endpoint: "Median percentage of the original plantar ulcer area that closed.",
+      chartLimit: "The abstract gives neither group sizes nor a common assessment time. These medians cannot tell us how many people healed completely or how quickly.",
+    },
+    title: "Median plantar ulcer area closure",
+    caption: "The abstract reports 98.5% median area closure with GHK-Cu and 60.8% with vehicle (P < 0.05). Group sizes and timing are unavailable.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["GHK-Cu gel", 98.5], ["Vehicle gel", 60.8, "comparator"]],
+  },
+  "melanotan-ii": {
+    claim: "pmid-9679884", pmid: "9679884", trial: "Melanotan II crossover study",
+    study: {
+      participants: 10,
+      population: "Men with erectile dysfunction of no known organic cause.",
+      design: "In a double-blind crossover, each man received both melanotan II and placebo in separate sessions.",
+      endpoint: "Mean duration of penile tip rigidity above 80% during six hours of RigiScan monitoring.",
+      chartLimit: "This short physiological measurement cannot establish sustained improvement. Participants reported nausea and yawning more often with melanotan II.",
+    },
+    title: "Mean time above the rigidity threshold",
+    caption: "Researchers used the same 80% threshold in both six-hour sessions (P = 0.0045 for the difference in mean duration).",
+    unit: " min", decimals: 1, scaleEnd: 40,
+    groups: [["Melanotan II", 38], ["Placebo", 3, "comparator"]],
+  },
+  nafarelin: {
+    claim: "pmid-9389816", pmid: "9389816", trial: "Nafarelin after laparoscopy",
+    study: {
+      participants: 109,
+      population: "Women aged 18 to 47 with pelvic pain who had laparoscopic surgery for endometriosis.",
+      design: "Researchers at 13 clinics randomly assigned women to six months of nafarelin or placebo.",
+      endpoint: "Proportion requiring alternative therapy during follow-up, using the published percentages.",
+      chartLimit: "The denominators cover 93 of 109 women. The abstract does not explain the difference or give a common cutoff. Six months refers to treatment duration.",
+    },
+    title: "Need for alternative therapy after surgery",
+    caption: "The authors rounded the percentages to whole numbers. Follow-up extended beyond the six months of treatment.",
+    unit: "%", decimals: 0, scaleEnd: 60,
+    groups: [["Nafarelin", 31], ["Placebo", 57, "comparator"]],
+  },
   cetrorelix: {
     claim: "pmid-18054932", pmid: "18054932", trial: "Cetrorelix LH surge trial",
     control: "Stimulation without cetrorelix",
@@ -903,19 +999,27 @@ const charts = {
     unit: "%", decimals: 1, scaleEnd: 6,
     groups: [["Darbepoetin alfa", 5.0], ["Placebo", 2.6, "comparator"]],
   },
-} satisfies Record<string, TrialChart & { pmid: string; claim: string }>;
+} satisfies Record<string, ChartRecord>;
 
 // A shared publication may also describe biomarkers and background treatments.
 // Only attach charts to records for the interventions compared in the trial.
 function study(key: keyof typeof charts, slug: string, population: string, duration: string, ...arms: string[]) {
-  const chart: TrialChart & { pmid: string; claim: string } = charts[key];
+  const chart: ChartRecord = charts[key];
   const comparator = chart.control ?? (arms.length > 1 ? "Head-to-head" : "Placebo-controlled");
-  return { ...chart, primary: key, slug, path: `/trials/${slug}`, population, duration, comparator, arms };
+  const publicationId = "pmid" in chart ? chart.pmid : chart.doi;
+  const sourceUrl = "pmid" in chart ? `https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/` : chart.articleUrl;
+  return { ...chart, publicationId, sourceUrl, primary: key, slug, path: `/trials/${slug}`, population, duration, comparator, arms };
 }
 
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("aod-9604", "metaod006", "Obesity", "24 weeks plus follow-up", "aod-9604"),
+  study("dsip", "dsip-sleep-onset", "Chronic insomnia", "7 nights", "dsip"),
+  study("epitalon", "epitalon-melatonin", "Predominantly night workers", "20 days", "epitalon"),
+  study("ghk-cu", "ghk-cu-plantar-ulcers", "Diabetic ulcers", "Duration unspecified in abstract", "ghk-cu"),
+  study("melanotan-ii", "melanotan-ii-crossover", "Erectile dysfunction", "6 hours per session", "melanotan-ii"),
+  study("nafarelin", "nafarelin-laparoscopy", "Endometriosis", "6 months plus follow-up", "nafarelin"),
   study("cetrorelix", "cetrorelix-lh-surge", "Ovarian stimulation", "One stimulation cycle", "cetrorelix"),
   study("cjc-1295", "cjc-1295-safety", "Healthy adults", "28 days", "cjc-1295"),
   study("hexarelin", "hexarelin-day-night", "Healthy men", "2 hours per test", "hexarelin"),
@@ -982,7 +1086,7 @@ export function trialsFor(slug: string, claims: Claim[]) {
     if (!chart.arms.includes(slug)) return [];
     const finding = claims.find(c => c.id === chart.claim && c.tier === "clinical" &&
       !c.placeholder && c.checkedOn && c.limitation &&
-      c.url === `https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`);
+      c.url === chart.sourceUrl);
     return finding ? [{ finding, chart }] : [];
   }).sort((a, b) => Number(b.chart.primary === slug) - Number(a.chart.primary === slug));
 }

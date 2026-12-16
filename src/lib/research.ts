@@ -261,6 +261,9 @@ const studies: Record<string, Claim[]> = {
       "This average describes the observed subgroup. It cannot predict timing for an individual."),
   ],
   "nafarelin": [
+    checkedStudy(9389816, "Hornstein et al., Fertility and Sterility", "1997-11",
+      "After surgery for endometriosis, 15 of 49 women in the nafarelin group and 25 of 44 in the placebo group required alternative therapy during follow-up.",
+      "The trial enrolled 109 women. The abstract gives these proportions for 93 women and does not specify a common cutoff for the counts.", "2026-12-16"),
     checkedStudy(16038370, "Cheng et al., J Chin Med Assoc", "2005-07",
       "In a randomized study of endometriosis, investigators found no significant difference in total symptom severity scores between nafarelin and danazol at 90 or 180 days.",
       "The measured scores do not establish equivalence or describe long-term recurrence.", "2026-12-16"),
@@ -466,6 +469,9 @@ const studies: Record<string, Claim[]> = {
       limitation: "The scans measured short-term changes in brain activity. They cannot establish an improvement in memory or everyday function." },
   ],
   epitalon: [
+    checkedStudy(33280326, "Ivko et al., Advances in Gerontology", "2020",
+      "Researchers reported that urinary excretion of a melatonin metabolite rose to 1.7 times baseline after AEDG (Epitalon) in a study of night workers.",
+      "This is a within-group biomarker measurement. The study did not measure sleep outcomes or vision.", "2026-12-16"),
     paper("preclinical", 12937682, "Khavinson et al., Bulletin of Experimental Biology and Medicine", "2003-06",
       "The researchers observed telomere elongation in cultured human fetal fibroblasts exposed to Epithalon."),
     paper("preclinical", 11087911, "Khavinson et al., Mechanisms of Ageing and Development", "2000-12",
@@ -554,6 +560,9 @@ const studies: Record<string, Claim[]> = {
       "The investigators measured a short-term hormonal response in a specific pituitary disorder. This result gives no clinical outcome for healthy adults.", "2026-12-16"),
   ],
   "melanotan-ii": [
+    checkedStudy(9679884, "Wessells et al., Journal of Urology", "1998-08",
+      "In a crossover study of ten men, penile tip rigidity exceeded 80% for an average of 38 minutes with melanotan II and three minutes with placebo.",
+      "Monitoring lasted six hours. The study cannot establish lasting benefit or effects on skin pigmentation. Participants reported nausea more often with melanotan II.", "2026-12-16"),
     paper("preclinical", 29812984, "Jain et al., American Journal of Physiology – Endocrinology and Metabolism", "2018-05-29",
       "The transient fall in body temperature seen with Melanotan II in mice was absent in the mast-cell-deficient mice studied."),
     checkedStudy(8637402, "Dorr et al., Life Sciences", "1996",

@@ -238,7 +238,6 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
   "pmid-17147644": {
     kind: "Clinical outcome",
     context: "The median percentages of plantar ulcer area closed were 98.5% with the copper gel and 60.8% with vehicle. The paper separately reports the proportion reaching at least 98% closure and infections after immediate treatment.",
-    chartGap: "The abstract lacks a common assessment time and group counts for median area closure. The medians cannot establish the percentage of people who healed completely.",
     followUp: {
       label: "Acute wound study · NCT07437586",
       href: "https://clinicaltrials.gov/study/NCT07437586",
@@ -258,7 +257,6 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
   "pmid-3622582": {
     kind: "Clinical outcome",
     context: "In the 14-person study, researchers recorded sleep at placebo baseline and at the start and end of a seven-night treatment period. They also report observations from the first night afterward.",
-    chartGap: "The abstract gives no numerical sleep efficiency for each period. These observations cannot be pooled with the separate five-night study.",
     followUp: {
       label: "Separate sleep laboratory study",
       href: "https://pubmed.ncbi.nlm.nih.gov/3792404/",

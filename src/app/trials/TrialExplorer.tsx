@@ -8,8 +8,8 @@ import { normalizeSearch } from "@/lib/search-text";
 const facets = ["phase", "status", "endpoint", "year"] as const;
 const empty = { phase: "", status: "", endpoint: "", year: "" };
 type Row = typeof empty & {
-  name: string; path: string; pmid: string; ids: string[]; compounds: string;
-  date: string; participants: number; population: string; focus: string; terms: string;
+  name: string; path: string; publicationId: string; sourceUrl: string; ids: string[]; compounds: string;
+  date: string; participants: number | null; population: string; focus: string; terms: string;
 };
 
 const field = "mt-1 min-h-12 w-full min-w-0 rounded-lg border border-muted bg-paper-raised px-3 text-base font-normal text-ink";
@@ -60,10 +60,10 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
     window.dispatchEvent(new Event("trialsearch"));
   }
 
-  const q = normalizeSearch(query).replace(/^pmid:?\s*(?=\d)/, "");
+  const q = normalizeSearch(query.replace(/^(?:doi:\s*|https?:\/\/doi\.org\/)/i, "")).replace(/^pmid:?\s*(?=\d)/, "");
   const results = rows.flatMap(row => {
     if (facets.some(key => filters[key] && filters[key] !== row[key])) return [];
-    const ids = [row.pmid, ...row.ids.map(normalizeSearch)];
+    const ids = [normalizeSearch(row.publicationId), ...row.ids.map(normalizeSearch)];
     const title = normalizeSearch(row.name + " " + row.compounds);
     const text = normalizeSearch([title, row.terms, row.population, row.focus, row.endpoint, ...ids].join(" "));
     if (/^(nct)?\d{6,}$/.test(q) ? !ids.includes(q) : !q.split(" ").every(word => text.includes(word))) return [];
@@ -134,10 +134,10 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
               <Link prefetch={false} className="inline-flex min-h-11 items-center text-nitrogen underline-offset-4 hover:underline" href={row.path}>{row.name} →</Link>
             </h2>
             <p className="font-semibold">{row.compounds}</p>
-            <p className="mt-1 text-sm text-ink-soft">{row.population} · {row.participants.toLocaleString("en-US")} participants</p>
+            <p className="mt-1 text-sm text-ink-soft">{row.population} · {row.participants === null ? "Sample size unavailable" : `${row.participants.toLocaleString("en-US")} participants`}</p>
             <p className="mb-4 mt-4 flex-1 border-t border-rule pt-3 text-ink-soft"><span className="font-semibold text-reference">Results reported</span> · {row.focus}</p>
             <div className="flex flex-wrap gap-x-4 text-sm text-nitrogen underline underline-offset-4">
-              <a className="inline-flex min-h-11 items-center" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>PMID {row.pmid}</a>
+              <a className="inline-flex min-h-11 items-center" href={row.sourceUrl}>{row.publicationId.startsWith("10.") ? "DOI" : "PMID"} {row.publicationId}</a>
               {row.ids.map(id => <a key={id} className="inline-flex min-h-11 items-center" href={id.startsWith("NCT")
                 ? `https://clinicaltrials.gov/study/${id}`
                 : `https://www.clinicaltrialsregister.eu/ctr-search/trial/${id}/results`}>{id}</a>)}
