@@ -82,8 +82,8 @@ export default async function TopicPage(props: Props) {
       </nav>
       {charts.length > 0 && (
         <nav aria-label="Study charts" className="flex flex-wrap gap-x-4 text-sm">
-          {charts.map(({ record, chart }) => (
-            <Link key={record.slug} href={`/compounds/${record.slug}#clinical-chart`} prefetch={false}
+          {charts.map(({ record, chart, href }) => (
+            <Link key={chart.slug} href={href} prefetch={false}
               className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
               {chart.trial} chart ({record.name})
             </Link>

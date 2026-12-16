@@ -148,6 +148,10 @@ class ProductionSEO(unittest.TestCase):
         self.assertIn(source, [a.get("id") for _, a in Page("/sources").tags])
 
     def test_homepage_discovery(self):
+        html = Page("/").html
+        self.assertLess(html.index('id="home-search"'), html.index("<h1"))
+        self.assertLess(html.index('id="record"'), html.index('id="research-discovery"'))
+        self.assertLess(html.index('id="research-discovery"'), html.index('id="tripeptide"'))
         page = Page("/")
         links = {attrs.get("href") for tag, attrs in page.tags if tag == "a"}
         ids = {attrs.get("id") for _, attrs in page.tags}
@@ -211,7 +215,12 @@ class ProductionSEO(unittest.TestCase):
                 links = [a.get("href") for tag, a in page.tags if tag == "a"]
                 self.assertIn("https://pubmed.ncbi.nlm.nih.gov/28118431/", links)
                 self.assertIn("whether this correction affects the cited finding", page.html)
-        self.assertIn("report different hazard ratios", Page("/compounds/thymosin-alpha-1").html)
+        for path in ("/compounds/thymosin-alpha-1", "/trials/tests"):
+            html = Page(path).html
+            self.assertIn("0.97 (95% confidence interval 0.76 to 1.24)", html)
+            self.assertIn("PMC12123687", html)
+        self.assertIn("Higher target (13.5 g/dL) vs Lower target (11.3 g/dL)", Page("/trials/choir").html)
+        self.assertIn("Saline placebo spray", Page("/trials/egf-foot-ulcer").html)
         self.assertNotIn("Journal correction", Page("/compounds/insulin-lispro").html)
 
     def test_passage_disclosure(self):
@@ -395,8 +404,8 @@ class ProductionSEO(unittest.TestCase):
     def test_research_discovery(self):
         home = Page("/").html
         block, examples = home.split('id="research-discovery"', 1)[1].split("</nav>", 1)
-        with urlopen(LOCAL + "/catalog-search") as response:
-            charts = sum(row["hasChart"] for row in json.load(response))
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            charts = sum("/trials/" in node.text for node in ElementTree.parse(response).iterfind(".//{*}loc"))
         guides = sum(tag == "a" and attrs.get("href", "").startswith("/topics/")
                      for tag, attrs in Page("/topics").tags)
         text = re.sub(r"<[^>]*>", "", block)
@@ -780,6 +789,8 @@ class ProductionSEO(unittest.TestCase):
     def test_step_and_surpass_comparison(self):
         page = Page("/compare/semaglutide-vs-tirzepatide")
         section = page.html.split('id="clinical-studies"', 1)[1].split("</section>", 1)[0]
+        for term in ("SURMOUNT-5", "40353578", "NCT05822830", "week 72", "−20.2%", "−13.7%"):
+            self.assertIn(term, section)
         self.assertIn("only <strong>SURPASS-2</strong> directly compared", section)
         self.assertLess(section.index("Placebo-controlled"), section.index("Head-to-head"))
         rows = re.findall(r"<tbody>(.*?)</tbody>", section, re.S)

@@ -46,6 +46,11 @@ function checkedStudy(pmid: number, source: string, date: string, text: string, 
   };
 }
 
+const surmount5 = checkedStudy(40353578, "Aronne et al., NEJM, SURMOUNT-5", "2025-05-11",
+  "SURMOUNT-5 randomly assigned 751 adults with obesity without type 2 diabetes to tirzepatide or semaglutide. At 72 weeks, estimated mean body weight fell by 20.2% with tirzepatide (95% CI, 19.1% to 21.4%) and 13.7% with semaglutide (95% CI, 12.6% to 14.9%).",
+  "Participants and investigators knew the treatment assignments. These group averages describe weight change at week 72 and cannot predict an individual outcome. Eli Lilly funded the trial.",
+  "2026-12-16");
+
 const acromegalyTrial = checkedStudy(24423324, "Colao et al., JCEM", "2014-01-13",
   "In a randomized trial of 358 patients with acromegaly, 31.3% on long-acting pasireotide and 19.2% on long-acting octreotide had normal IGF-1 and growth hormone below 2.5 μg/L at month 12. The proportions with normal IGF-1 regardless of growth hormone were 38.6% and 23.6%, respectively.",
   "Participants had no prior medical therapy for acromegaly. Hyperglycemia-related adverse events occurred in 57.3% with pasireotide and 21.7% with octreotide.",
@@ -285,9 +290,9 @@ const studies: Record<string, Claim[]> = {
       "The estimate describes one study arm. Of 1,108 participants with follow-up radiographs, 511 completed five years."),
   ],
   "etelcalcetide": [
-    paper("clinical", 28097355, "Block et al., JAMA", "2017-01",
-      "In trial A of two randomized trials in hemodialysis patients with secondary hyperparathyroidism, mean parathyroid hormone during weeks 20–27 was 384 pg/mL with etelcalcetide and 897 pg/mL with placebo.",
-      "This biochemical endpoint cannot establish a difference in fracture risk."),
+    checkedStudy(28097355, "Block et al., JAMA", "2017-01",
+      "Two randomized trials measured parathyroid hormone (PTH) in people receiving hemodialysis who had secondary hyperparathyroidism. In trial A, mean PTH during weeks 20–27 was 384 pg/mL with etelcalcetide and 897 pg/mL with placebo. In trial B, the corresponding means were 363 and 960 pg/mL.",
+      "This biochemical endpoint cannot establish a difference in fracture risk.", "2026-12-16"),
     {
       id: "etelcalcetide-mechanism", tier: "reference", date: "2026-03-08", checkedOn: "2026-12-15",
       source: "Parsabiv prescribing information, SPL version 15. Section 12.1.",
@@ -589,6 +594,7 @@ const studies: Record<string, Claim[]> = {
     paper("preclinical", 26308095, "Lau et al., Journal of Medicinal Chemistry", "2015-09-11",
       "In the binding experiments, semaglutide had higher albumin affinity than liraglutide."),
     surpass,
+    surmount5,
     sustain11,
     survodutideDiabetesTrial,
   ],
@@ -599,6 +605,7 @@ const studies: Record<string, Claim[]> = {
     paper("preclinical", 30473097, "Coskun et al., Molecular Metabolism", "2018-10-03",
       "LY3298176 (tirzepatide) activated both GIP and GLP-1 receptor signaling in cell assays."),
     surpass,
+    surmount5,
     surpass3,
     surpass6,
   ],

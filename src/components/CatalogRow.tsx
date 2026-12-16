@@ -7,7 +7,7 @@ import type { CatalogEntry } from "./RecordIndex";
 export function CatalogRow({ compound, chartsOnly }: { compound: CatalogEntry; chartsOnly: boolean }) {
   const { tiers, chartTrial } = compound;
   return (
-    <li className="flex items-center gap-1 border-b border-rule">
+    <li className="flex items-center gap-1 border-b border-rule has-[button[aria-pressed=true]]:border-l-4 has-[button[aria-pressed=true]]:border-l-nitrogen has-[button[aria-pressed=true]]:bg-nitrogen-wash">
       <Link
         href={`/compounds/${compound.slug}${chartsOnly ? "#clinical-chart" : ""}`}
         prefetch={false}
@@ -34,7 +34,7 @@ export function CatalogRow({ compound, chartsOnly }: { compound: CatalogEntry; c
           </span>
           {tiers.length === 0 ? "Stub" : (
             <>
-              <span aria-hidden className="lining-nums tabular-nums">{tiers.map((tier) => TIER_META[tier].short).join(" · ")}</span>
+              <span aria-hidden className="lining-nums tabular-nums">{tiers.map((tier, i) => <span key={tier}>{i > 0 && " · "}<abbr title={TIER_META[tier].label}>{TIER_META[tier].short}</abbr></span>)}</span>
               <span className="sr-only">Evidence tiers: {tiers.map((tier) => TIER_META[tier].label).join(", ")}</span>
             </>
           )}

@@ -66,7 +66,7 @@ try {
       assert.match(await option.innerText(), /Tirzepatide/);
       assert.match(await option.innerText(), /HbA1c change at 40 weeks/);
       await field.press("Enter");
-      await page.waitForURL("**/compounds/tirzepatide#clinical-chart");
+      await page.waitForURL("**/trials/surpass-2");
       await page.locator('#clinical-chart [data-trial="SURPASS-2"]').waitFor();
     }
     await page.close();

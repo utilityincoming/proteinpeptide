@@ -164,7 +164,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
         )}
       </div>
 
-      <div id="catalog-results" className="space-y-10">
+      <div id="catalog-results" className="space-y-10 max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_2500px]">
         {waiting ? null : visible.length === 0 ? (
           <div className="rounded-xl border border-dashed border-rule px-4 py-5">
             <p className="text-base text-ink">No compounds match.</p>
@@ -216,7 +216,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                 {part.classes.filter((section) => section.compounds.length > 0).map((section) => (
                   <section
                     key={`${part.meta.id}-${section.meta.id}`}
-                    aria-labelledby={`${part.meta.id}-${section.meta.id}`}
+                    aria-labelledby={`${part.meta.id} ${part.meta.id}-${section.meta.id}`}
                   >
                     <div className="flex items-baseline justify-between gap-4 border-b-2 border-ink pb-1.5">
                       <h4

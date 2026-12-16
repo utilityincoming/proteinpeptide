@@ -1,6 +1,6 @@
 import { guides } from "@/lib/guides";
 import { guideCharts } from "@/lib/guide-charts";
-import { profileLayout } from "@/lib/profile-layout";
+import { trials } from "@/lib/trial-charts";
 import { itemList } from "@/lib/item-list";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
@@ -12,7 +12,7 @@ import { HomeSearch } from "@/components/HomeSearch";
 import { RecordIndex } from "@/components/RecordIndex";
 import { classPath } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
-import { CLASS_META, EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
+import { CLASS_META, EVIDENCE_TIERS, TIER_META, tiersPresent } from "@/lib/compound";
 
 function heroSources(format: string) {
   return [418, 420, 640, 840, 1260].map(width => {
@@ -34,7 +34,7 @@ const featuredClasses = [
   ["globins", "M2 12Q9 -6 17 12T32 12M2 12Q9 30 17 12T32 12"],
 ] as const;
 
-const chartCount = compounds.filter(record => profileLayout(record).chart).length;
+const chartCount = trials.length;
 const featuredStudy = guideCharts.find(({ guide, chart }) =>
   guide.slug === "glp-1-agonists" && chart.trial === "STEP 1"
 );
@@ -89,8 +89,9 @@ export default function HomePage() {
         featuredClasses.map(([id]) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
       <section className="home-hero border-b border-rule">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 text-[0.675rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
+          <div className="flex min-w-0 flex-col">
+            <HomeSearch />
+            <p className="flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
               <span className="size-2 rounded-full bg-reference" aria-hidden="true" />
               An illustrated reference · {compounds.length} compounds
             </p>
@@ -100,7 +101,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
               Find a compound, <Link prefetch={false} href="/compare#clinical-comparisons" className="text-nitrogen underline underline-offset-4">compare studies</Link> and follow the evidence back to its source.
             </p>
-            <HomeSearch />
+            <a href="#record" className="inline-flex min-h-11 w-fit items-center font-semibold text-nitrogen hover:underline sm:order-last">Full catalog ↓</a>
           </div>
           <figure className="mx-auto w-full max-w-[704px]">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
@@ -141,17 +142,70 @@ export default function HomePage() {
                   <svg aria-hidden="true" viewBox="0 0 36 24" className="mb-2 h-6 text-nitrogen group-even:text-reference sm:h-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d={path} />
                   </svg>
-                  <span className="flex items-center justify-between gap-1 font-semibold sm:text-lg">
-                    {CLASS_META[id].label}<span aria-hidden="true" className="text-nitrogen">→</span>
+                  <span className="flex items-center gap-1 font-semibold sm:text-lg">
+                    {CLASS_META[id].label}<span aria-hidden="true" className="w-5 shrink-0 text-nitrogen">→</span>
                   </span>
                 </Link>
               ))}
             </div>
           </section>
+        </div>
+      </div>
+
+      {/* Reserve the collapsed catalog height while mobile browsers skip offscreen layout. */}
+      <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 max-lg:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_4340px] sm:px-8 sm:max-lg:[contain-intrinsic-height:auto_3400px] lg:grid-cols-[minmax(0,1fr)_17rem]">
+        <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
+          <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
+          <details className="mb-2">
+            <summary className="min-h-11 cursor-pointer py-2 font-semibold text-nitrogen">What the tier abbreviations mean</summary>
+            <dl className="space-y-3">
+              {EVIDENCE_TIERS.map(tier => {
+                const { short, label, meaning } = TIER_META[tier];
+                return <div key={tier}><dt className="font-semibold">{short} · {label}</dt><dd>{meaning}</dd></div>;
+              })}
+            </dl>
+            <Link href="/method#evidence-tiers" className="inline-flex min-h-11 items-center text-nitrogen underline">Evidence tiers and method →</Link>
+          </details>
+          <p className="mb-4 text-sm text-muted">
+            <span className="font-semibold">{EVIDENCE_TIERS.length}</span> evidence tiers defined. Research-use-only entries have a separate catalog section.
+          </p>
+          <RecordIndex parts={catalogParts} />
+        </section>
+
+        <aside aria-label="Catalog reading guides" className="max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_1050px] min-w-0 space-y-6">
+          <section className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+            <h2 className="font-serif text-xl text-ink">How to read a record</h2>
+            <p className="mt-2 text-base leading-relaxed text-muted">
+              Cited entries show an evidence tier and source. Dates distinguish documents from registry lookups.
+            </p>
+            <Link prefetch={false} href="/method" className="mt-3 inline-block text-sm font-semibold text-nitrogen underline underline-offset-4">
+              Read the evidence method
+            </Link>
+          </section>
+          <EvidenceDateFigure />
+          <TierScale />
+          <Link prefetch={false} href="/story" className="group block overflow-hidden rounded-xl border border-rule bg-paper-raised hover:border-nitrogen">
+            <Image
+              src="/story/iletin-packaging.jpg"
+              width={836}
+              height={690}
+              alt=""
+              sizes="(min-width: 1024px) 272px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+              className="aspect-video w-full object-cover"
+            />
+            <div className="p-4">
+              <h2 className="font-serif text-xl text-ink group-hover:text-nitrogen">From insulin discovery to peptide synthesis</h2>
+            </div>
+          </Link>
+        </aside>
+      </div>
+
+      <div className="border-y border-rule bg-paper-raised max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_750px]">
+        <div className="mx-auto max-w-5xl px-5 pb-8 sm:px-8">
           <section className="mt-6 sm:mt-9">
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Explore the evidence</h2>
-              <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↓</a>
+              <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↑</a>
             </div>
             <nav aria-label="Research shortcuts" id="research-discovery" className="my-3 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
               {researchLinks.map(([label, description, href, path, count]) => (
@@ -179,45 +233,10 @@ export default function HomePage() {
         </div>
       </div>
 
-      <ProteinPeptideGuide />
-
-      {/* Reserve the collapsed catalog height while mobile browsers skip offscreen layout. */}
-      <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 max-lg:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_4340px] sm:px-8 sm:max-lg:[contain-intrinsic-height:auto_3400px] lg:grid-cols-[minmax(0,1fr)_17rem]">
-        <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
-          <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
-          <p className="mb-4 text-sm text-muted">
-            <span className="font-semibold">{EVIDENCE_TIERS.length}</span> evidence tiers defined. Research-use-only entries have a separate catalog section.
-          </p>
-          <RecordIndex parts={catalogParts} />
-        </section>
-
-        <aside aria-label="Catalog reading guides" className="min-w-0 space-y-6">
-          <section className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
-            <h2 className="font-serif text-xl text-ink">How to read a record</h2>
-            <p className="mt-2 text-base leading-relaxed text-muted">
-              Cited entries show an evidence tier and source. Dates distinguish documents from registry lookups.
-            </p>
-            <Link prefetch={false} href="/method" className="mt-3 inline-block text-sm font-semibold text-nitrogen underline underline-offset-4">
-              Read the evidence method
-            </Link>
-          </section>
-          <EvidenceDateFigure />
-          <TierScale />
-          <Link prefetch={false} href="/story" className="group block overflow-hidden rounded-xl border border-rule bg-paper-raised hover:border-nitrogen">
-            <Image
-              src="/story/iletin-packaging.jpg"
-              width={836}
-              height={690}
-              alt=""
-              sizes="(min-width: 1024px) 272px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
-              className="aspect-video w-full object-cover"
-            />
-            <div className="p-4">
-              <h2 className="font-serif text-xl text-ink group-hover:text-nitrogen">From insulin discovery to peptide synthesis</h2>
-            </div>
-          </Link>
-        </aside>
+      <div className="max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_2400px]">
+        <ProteinPeptideGuide />
       </div>
+
     </div>
   );
 }

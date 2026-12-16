@@ -5,15 +5,15 @@ import { guides } from "../src/lib/guides";
 import { profileLayout } from "../src/lib/profile-layout";
 
 const profiles = compounds.map(record => {
-  const { lead, chart } = profileLayout(record);
+  const { lead, chart, studies } = profileLayout(record);
   const clinical = citedClaims(record).filter(c => c.tier === "clinical" && !c.placeholder);
   const status = chart ? "charted" : !clinical.length ? "noClinicalClaim"
     : lead === "clinical" ? "unplotted" : "structureFirst";
-  return { record, status, chart, clinical };
+  return { record, status, studies, clinical };
 });
 
 // Count papers once across profiles, including comparator records.
-const plotted = new Set(profiles.flatMap(({ chart }) => chart ? [chart.pmid] : []));
+const plotted = new Set(profiles.flatMap(({ studies }) => studies.map(({ chart }) => chart.pmid)));
 const papers = new Map<string, { slug: string; claim: string; text: string; limitation: string; guides: string[] }[]>();
 for (const { record, status, clinical } of profiles) {
   if (status !== "unplotted") continue;

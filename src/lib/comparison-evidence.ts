@@ -86,6 +86,7 @@ const topics: Record<string, string> = {
   "dulaglutide-identity": "fusion protein structure",
   "pmid-28910237": "cardiovascular events in EXSCEL",
   "pmid-26630143": "cardiovascular events in ELIXA",
+  "pmid-40353578": "weight change in SURMOUNT-5",
   "pmid-34170647": "HbA1c in SURPASS-2",
   "pmid-26681725": "glucose recovery",
   "leuprolide-lupron-375": "label indications",

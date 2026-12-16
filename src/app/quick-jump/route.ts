@@ -1,4 +1,4 @@
-import { profileLayout } from "@/lib/profile-layout";
+import { trials } from "@/lib/trial-charts";
 import { guides, guideSearchTerms } from "@/lib/guides";
 import { compounds } from "@/lib/catalog";
 import { classPath, classRow, hubs } from "@/lib/class-hubs";
@@ -31,15 +31,14 @@ export function GET() {
       ].join(" "),
     };
   });
-  for (const record of compounds) {
-    const { chart } = profileLayout(record);
-    if (!chart) continue;
+  for (const chart of trials) {
+    const records = chart.arms.map(slug => compounds.find(record => record.slug === slug)!);
     entries.push({
       name: chart.trial,
-      href: `/compounds/${record.slug}#clinical-chart`,
+      href: chart.path,
       label: "Clinical chart",
-      terms: record.aliases.join(" "),
-      study: { compound: record.name, endpoint: chart.title, pmid: chart.pmid },
+      terms: records.flatMap(r => [r.name, ...r.aliases]).join(" "),
+      study: { compound: records.map(r => r.name).join(" vs "), endpoint: chart.title, pmid: chart.pmid },
     });
   }
   for (const h of hubs)

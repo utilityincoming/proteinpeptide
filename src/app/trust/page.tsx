@@ -1,4 +1,5 @@
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
+import { editorial } from "@/lib/editorial";
 import { compounds } from "@/lib/catalog";
 import { passageReport, reminderDays } from "@/lib/passage-review";
 import { pageMetadata } from "@/lib/site";
@@ -70,7 +71,7 @@ export default function TrustPage() {
           a registry entry or one section of a product label. Open the claim to see its source and scope.
         </p>
         <p className="mt-3">
-          Protein Peptide publishes this educational catalog. No individual medical reviewer is credited.
+          Protein Peptide publishes this educational catalog. {!editorial.reviewedBy && "No individual medical reviewer is credited."}
           A check date does not establish clinical consensus, safety or suitability for an individual.
         </p>
         <p className="mt-3">
@@ -92,10 +93,33 @@ export default function TrustPage() {
         ))}
       </ol>
 
+      <section id="contributors" className="mt-10 scroll-mt-24 border-t border-rule pt-6">
+        <h2 className="font-serif text-2xl">Editorial credits</h2>
+        <h3 className="mt-4 font-semibold">Protein Peptide · Publisher</h3>
+        <p className="mt-2">Protein Peptide maintains the catalog, links findings to source passages and publishes corrections.
+          The investigators named in a paper receive credit for the original research. Their citation does not imply review of this site.</p>
+        {Object.entries(editorial).map(([role, person]) => person && (
+          <article key={role} className="mt-4">
+            <h3 className="font-semibold">{person.name} · {role === "author" ? "Author" : "Medical reviewer"}</h3>
+            {person.url && <a className={linkStyle} href={person.url}>Contributor profile →</a>}
+          </article>
+        ))}
+      </section>
+
       <section id="publication-history" className="mt-10 scroll-mt-24 border-t border-rule pt-6">
         <h2 className="font-serif text-2xl">Publication history</h2>
-        <p className="mt-2 text-sm text-muted">Selected catalog changes by merge date. Individual records list their own review dates.</p>
+        <p className="mt-2 text-sm text-muted">Selected catalog changes by edition date. Individual records list their own review dates.</p>
         <ul className="mt-4 space-y-3">
+          <li>2026-12-16 · Added the afamelanotide trials, RECONNECT and <Link className={linkStyle} href="/trials/prisms">PRISMS</Link>. The PRISMS chart links to the prescribing information that confirms the relapse counts.</li>
+          <li>2026-12-16 · Added CHAMPION, the glucagon crossover trial and both <Link className={linkStyle} href="/trials/linaclotide">linaclotide trials</Link> with links to their separate results.</li>
+          <li>2026-12-16 · Added pooled tesamorelin data and trial results for ipamorelin and <Link className={linkStyle} href="/trials/desmopressin">desmopressin</Link>. The desmopressin chart links to the table with both groups’ results.</li>
+          <li>2026-12-16 · Added the 4B and BEGIN VICTOZA ADD-ON comparisons. The <Link className={linkStyle} href="/trials/etelcalcetide">etelcalcetide report</Link> shows each trial alongside its own placebo group.</li>
+          <li>2026-12-16 · Added the EGF foot ulcer trial, CHOIR and <Link className={linkStyle} href="/trials/tests">TESTS</Link>. The TESTS citation now gives the BMJ’s corrected estimate for 28-day mortality.</li>
+          <li>2026-12-16 · Added phase 2 <Link className={linkStyle} href="/clinical-research?endpoint=weight">weight change charts</Link> for cagrilintide, mazdutide and survodutide. The mazdutide chart shows weight gain and loss on opposite sides of zero.</li>
+          <li>2026-12-16 · Added eight trial charts, including <Link className={linkStyle} href="/trials/poems-s0230">POEMS/S0230</Link> and <Link className={linkStyle} href="/trials/treat">TREAT</Link>. The PROOF and TREAT charts show percentages calculated from published counts.</li>
+          <li>2026-12-16 · Added <Link className={linkStyle} href="/trials/surmount-5">SURMOUNT-5</Link> to
+            the semaglutide and tirzepatide records. The <Link className={linkStyle} href="/clinical-research">clinical directory</Link> now
+            links each chart to a trial record and distinguishes trial duration from median follow-up.</li>
           <li>2026-12-14 · The catalog completed passage checks for the remaining PubChem claims and clarified that
             the <Link className={linkStyle} href="/compounds/calcitonin#claim-calcitonin-pubchem">calcitonin record</Link> cites
             <a className={linkStyle} href="https://pubchem.ncbi.nlm.nih.gov/compound/16220016"> salmon calcitonin</a>.</li>

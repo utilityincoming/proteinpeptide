@@ -1,10 +1,11 @@
+import { trials } from "@/lib/trial-charts";
 import { clinicalComparisons } from "@/components/ClinicalStudyComparison";
 import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import Link from "next/link";
 import { Suspense } from "react";
 import { compounds } from "@/lib/catalog";
-import { chartEndpoints, clinicalClaims, type ClinicalClaim } from "@/lib/clinical-research";
+import { chartEndpoints, clinicalClaims } from "@/lib/clinical-research";
 import { pageMetadata } from "@/lib/site";
 import { Research } from "./Research";
 
@@ -14,12 +15,13 @@ export const metadata = pageMetadata(
   "/clinical-research",
 );
 
-function ChartDirectory({ rows }: { rows: ClinicalClaim[] }) {
-  const groups = chartEndpoints.map(({ id, label }) => ({
+function ChartDirectory() {
+  const groups = chartEndpoints.map(({ id, label, pmids }) => ({
     id, label,
-    studies: rows.flatMap(({ slug, name, chart }) =>
-      chart?.endpoint === id ? [{ slug, name, trial: chart.trial }] : []
-    ).sort((a, b) => a.name.localeCompare(b.name, "en")),
+    studies: trials.filter(chart => pmids.includes(chart.pmid)).map(chart => ({
+      path: chart.path, trial: chart.trial,
+      name: chart.arms.map(slug => compounds.find(c => c.slug === slug)!.name).join(" vs "),
+    })).sort((a, b) => a.name.localeCompare(b.name, "en")),
   })).filter(group => group.studies.length).sort((a, b) => a.label.localeCompare(b.label, "en"));
   const count = groups.reduce((total, group) => total + group.studies.length, 0);
   if (!count) return null;
@@ -34,9 +36,9 @@ function ChartDirectory({ rows }: { rows: ClinicalClaim[] }) {
           <section key={id} className="break-inside-avoid pb-4">
             <h2 className="border-b border-rule pb-2 font-serif text-lg text-ink">{label}</h2>
             <ul>
-              {studies.map(({ slug, name, trial }) => (
-                <li key={slug}>
-                  <Link href={`/compounds/${slug}#clinical-chart`} prefetch={false}
+              {studies.map(({ path, name, trial }) => (
+                <li key={path}>
+                  <Link href={path} prefetch={false}
                     className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 py-2 text-nitrogen hover:underline">
                     <span className="font-semibold underline underline-offset-4">{name}</span>
                     <span className="text-ink-soft">{trial}</span>
@@ -56,8 +58,8 @@ export default function ClinicalResearch() {
   const rows = clinicalClaims(compounds).map(row => ({
     ...row,
     comparisons: row.chart ? studies
-      .filter(({ trials }) => trials.some(({ record, chart }) =>
-        record.slug === row.slug && chart.claim === row.id))
+      .filter(({ trials, headToHead }) => headToHead?.chart.pmid === row.chart?.pmid ||
+        trials.some(({ chart }) => chart.pmid === row.chart?.pmid))
       .map(({ slugs, first, second }) => ({
         href: `/compare/${slugs}#clinical-studies`,
         label: `Compare ${first.name} and ${second.name} studies`,
@@ -82,7 +84,7 @@ export default function ClinicalResearch() {
           populations, endpoints and limitations side by side. Some trials measured different outcomes.
         </p>
       </details>
-      <ChartDirectory rows={rows} />
+      <ChartDirectory />
       <Suspense fallback={<p>Loading citations…</p>}><Research rows={rows} /></Suspense>
     </div>
   );

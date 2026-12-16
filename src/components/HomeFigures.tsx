@@ -139,7 +139,7 @@ export function TierScale() {
         {EVIDENCE_TIERS.map((tier) => (
           <li key={tier} className="grid grid-cols-[5rem_1fr] items-center gap-3">
             <span aria-hidden className="text-sm font-medium text-ink">{TIER_META[tier].short}</span>
-            <span className="sr-only">{TIER_META[tier].label}, weight {WEIGHT[tier]}</span>
+            <span className="sr-only">{TIER_META[tier].label}</span>
             <span aria-hidden className="block h-2.5 rounded-full bg-rule/60">
               <span
                 className="block h-2.5 rounded-full"
@@ -152,9 +152,6 @@ export function TierScale() {
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs leading-relaxed text-muted">
-        Bar length shows the weight assigned to each type of evidence by the schema.
-      </p>
     </figure>
   );
 }

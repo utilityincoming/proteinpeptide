@@ -1,4 +1,5 @@
 "use client";
+import Theme from "./Theme";
 
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
@@ -95,7 +96,7 @@ export function SiteNav() {
   const tools = ["/explore", "/molecular-reference", "/clinical-research", "/regulatory"].includes(pathname);
 
   return (
-    <nav ref={nav} aria-label="Main navigation" className="flex items-center lg:flex-1 lg:gap-8"
+    <nav ref={nav} aria-label="Main navigation" className="flex items-center lg:flex-1 lg:gap-4"
       onClick={event => {
         if (event.target instanceof Element && event.target.closest("a")) setPanel(null);
       }}>
@@ -133,7 +134,7 @@ export function SiteNav() {
           </div>
         ))}
       </div>
-      <CatalogPalette />
+      <div className="flex items-center"><CatalogPalette /><Theme /></div>
     </nav>
   );
 }

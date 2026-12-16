@@ -9,9 +9,11 @@ import { profileLayout } from "@/lib/profile-layout";
 export const studyComparisons = {
   "semaglutide-vs-tirzepatide": {
     focus: "Weight loss and glucose control",
+    separateStudy: "40353578",
     pmids: ["33567185", "34170647"],
-    intro: <>Of these two trials, only <strong>SURPASS-2</strong> directly compared the drugs.
-      Its primary endpoint was change in HbA1c, a measure of blood sugar control. STEP 1 studied weight loss.</>,
+    intro: <>Of the two trials in the table, only <strong>SURPASS-2</strong> directly compared the drugs.
+      Its primary endpoint was change in HbA1c, a measure of blood sugar control. The mean decline was greater in each tirzepatide group than in the semaglutide group.
+      STEP 1 compared semaglutide with placebo for weight loss. See the <a className="text-nitrogen underline" href="#direct-weight">SURMOUNT-5 weight comparison</a> below.</>,
     designs: ["Placebo-controlled", "Head-to-head"],
     arms: ["Semaglutide vs placebo. Both groups received lifestyle support.",
       "Three tirzepatide groups vs one semaglutide group."],
@@ -22,10 +24,7 @@ export const studyComparisons = {
   },
   "dulaglutide-vs-liraglutide": {
     focus: "Cardiovascular outcomes and AWARD-6",
-    separateStudy: {
-      name: "AWARD-6", pmid: "25018121", weeks: 26,
-      groups: [["Dulaglutide", -1.42], ["Liraglutide", -1.36, "comparator"]],
-    },
+    separateStudy: "25018121",
     pmids: ["31189511", "27295427"],
     intro: <>REWIND and LEADER each compared one drug with placebo. Differences in cardiovascular risk and follow-up prevent a direct ranking of the drugs.
       <strong> AWARD-6</strong> compared them directly on HbA1c at 26 weeks.</>,
@@ -40,10 +39,7 @@ export const studyComparisons = {
   },
   "exenatide-vs-lixisenatide": {
     focus: "Cardiovascular outcomes and GetGoal-X",
-    separateStudy: {
-      name: "GetGoal-X", pmid: "23698396", weeks: 24,
-      groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
-    },
+    separateStudy: "23698396",
     pmids: ["28910237", "26630143"],
     intro: <>EXSCEL and ELIXA compared each drug with placebo in different populations. <strong>GetGoal-X</strong> directly compared the drugs on HbA1c over 24 weeks. It cannot establish which drug prevents more cardiovascular events.</>,
     designs: ["Placebo-controlled", "Placebo-controlled"],
@@ -98,12 +94,13 @@ export function checkedStudyPair(first: Compound, second: Compound) {
     ? `Direct comparison in this table · ${direct.map(t => t.chart.trial).join(" and ")}`
     : "No direct comparison in this table";
   const separate = "separateStudy" in pair ? pair.separateStudy : undefined;
-  const shared = separate && trials.map(({ record }) => record.claims.find(claim =>
-    claim.id === `pmid-${separate.pmid}` && claim.tier === "clinical" && !claim.placeholder &&
-    claim.checkedOn && claim.url === `https://pubmed.ncbi.nlm.nih.gov/${separate.pmid}/`));
-  const headToHead = separate && shared?.[0] && shared[1] &&
-    shared[0].text === shared[1].text && shared[0].limitation === shared[1].limitation
-    ? { ...separate, claim: shared[0] } : null;
+  const shared = separate && trials.map(({ record }) =>
+    profileLayout(record).studies.find(({ chart }) => chart.pmid === separate));
+  const headToHead = shared && shared[0] && shared[1] &&
+    shared[0].finding.text === shared[1].finding.text &&
+    shared[0].finding.limitation === shared[1].finding.limitation
+    ? { chart: shared[0].chart, claim: shared[0].finding } : null;
+  if (separate && !headToHead) return null;
   return { pair, trials, context, headToHead };
 }
 
@@ -118,6 +115,8 @@ export function clinicalComparisons(pairs = indexableComparisonPairs()) {
 
 export function ClinicalStudyComparison({ studies }: { studies: NonNullable<ReturnType<typeof checkedStudyPair>> }) {
   const { pair, trials, context, headToHead } = studies;
+  const weight = headToHead?.chart.unit === "%";
+  const directId = weight ? "direct-weight" : "direct-hba1c";
   const rows = [
     ["Comparison", ...trials.map(({ chart, design }, index) => (
       <div key={chart.pmid}>
@@ -179,7 +178,8 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
                     <Link href={`/compounds/${record.slug}#clinical-chart`} className="inline-flex min-h-11 items-center hover:underline">
                       View chart<span className="sr-only"> for {chart.trial}</span> →
                     </Link>
-                    <a href={`https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`} className="inline-flex min-h-11 items-center underline underline-offset-4">
+                    <Link href={chart.path} className="inline-flex min-h-11 items-center hover:underline">Trial record<span className="sr-only"> for {chart.trial}</span> →</Link>
+                    <a data-primary-source="" href={`https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`} className="inline-flex min-h-11 items-center underline underline-offset-4">
                       PubMed<span className="sr-only"> for {chart.trial}</span>
                     </a>
                   </div>
@@ -190,24 +190,27 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
         </table>
       </div>
       {headToHead && (
-        <aside aria-labelledby="direct-hba1c" className="mt-5 rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
-          <h3 id="direct-hba1c" className="scroll-mt-24 font-serif text-2xl">
-            {headToHead.name} · Direct comparison of HbA1c
+        <aside aria-labelledby={directId} className="mt-5 rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
+          <h3 id={directId} className="scroll-mt-24 font-serif text-2xl">
+            {headToHead.chart.trial} · Direct comparison of {weight ? "weight change" : "HbA1c"}
           </h3>
           <p className="mt-2 leading-relaxed">{headToHead.claim.text}</p>
-          <TrialChart chart={{
-            trial: headToHead.name,
-            caption: `Estimated mean HbA1c change at week ${headToHead.weeks} in percentage points (pp)`,
-            groups: headToHead.groups,
-            unit: " pp", decimals: 2, scaleEnd: -2,
-          }} />
+          <TrialChart chart={headToHead.chart} />
           <p className="mt-3 border-l-2 border-reference pl-3 leading-relaxed text-ink-soft">
-            {headToHead.claim.limitation} This separate trial cannot establish which drug prevents more cardiovascular events.
+            {headToHead.claim.limitation}
+            {!weight && " This separate trial cannot establish which drug prevents more cardiovascular events."}
           </p>
           <a className="mt-2 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4"
-            href={headToHead.claim.locator?.url ?? headToHead.claim.url}>
+            data-primary-source="" href={headToHead.claim.locator?.url ?? headToHead.claim.url}>
             {headToHead.claim.source}
           </a>
+          {headToHead.chart.study.registryId && (
+            <a href={`https://clinicaltrials.gov/study/${headToHead.chart.study.registryId}`}
+              className="flex min-h-11 items-center text-sm text-nitrogen underline">
+              Trial registration · {headToHead.chart.study.registryId}
+            </a>
+          )}
+          <Link href={headToHead.chart.path} className="flex min-h-11 items-center font-semibold text-nitrogen hover:underline">Read the {headToHead.chart.trial} trial record →</Link>
           <JournalCorrection claim={headToHead.claim} />
         </aside>
       )}

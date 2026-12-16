@@ -3,7 +3,7 @@ import { compounds } from "./src/lib/catalog";
 
 const nextConfig: NextConfig = {
   // Inline the public manifest once in the cacheable comparison client bundle.
-  env: { COMPARISON_SLUGS: compounds.map(({ slug }) => slug).join(",") },
+  env: { COMPARISON_NAMES: JSON.stringify(Object.fromEntries(compounds.map(({ slug, name }) => [slug, name]))) },
   poweredByHeader: false,
   turbopack: {
     root: process.cwd(),

@@ -1,8 +1,10 @@
+import { trials } from "./trial-charts";
 import { compounds } from "./catalog";
 
 // Git author dates of copy changes, including embedded guides and listings.
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
+  ...Object.fromEntries(trials.map(trial => [trial.path, "2026-12-16"])),
   "/topics": "2026-12-16",
   "/topics/promid-and-clarinet": "2026-12-16",
   "/topics/glucagon-crossover-trial": "2026-12-16",
@@ -43,10 +45,10 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/explore": "2026-12-13",
   "/molecular-reference": "2026-12-13",
   "/regulatory": "2026-12-13",
-  "/clinical-research": "2026-12-13",
+  "/clinical-research": "2026-12-16",
   "/tools": "2026-12-13",
   "/method": "2026-12-13", // 4a28c3c
-  "/trust": "2026-12-14",
+  "/trust": "2026-12-16",
   "/glossary": "2026-12-13", // dbaac4c
   "/story": "2026-12-01", // 50fe117
   "/sources": "2026-12-13", // f702ab7
@@ -70,7 +72,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/insulin-analogs": "2026-12-14",
   "/topics/melanocortin-agonists": "2026-12-14",
   "/topics/mitochondrial-peptides": "2026-12-14",
-  "/topics/glp-1-agonists": "2026-12-14",
+  "/topics/glp-1-agonists": "2026-12-16",
   "/topics/growth-hormone-secretagogues": "2026-12-14",
   "/topics/research-peptides": "2026-12-14",
 

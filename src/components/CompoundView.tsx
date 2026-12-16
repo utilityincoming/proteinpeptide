@@ -1,3 +1,4 @@
+import { TrialChart } from "./TrialChart";
 import { RecordNavigation } from "./RecordNavigation";
 import { GuideLinks } from "@/components/GuideLinks";
 import { CompoundSequenceDiagram } from "@/components/StructuralDiagrams";
@@ -101,6 +102,21 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         </div>
       </div>
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
+        {layout.studies.length > 1 && (
+          <section className="mt-6">
+            <h2 className="font-serif text-2xl">More trial charts</h2>
+            {layout.studies.slice(1).map(({ chart, finding }) => (
+              <details key={chart.pmid} id={chart.slug} className="mt-3 scroll-mt-36 rounded-xl border border-rule bg-paper-raised px-4">
+                <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">{chart.trial} · {chart.title}</summary>
+                <p className="text-sm text-muted">{chart.comparator} · {chart.duration}</p>
+                <p className="mt-2">{chart.study.population}</p>
+                <TrialChart chart={chart} url={finding.url} />
+                <p className="my-2 text-sm text-ink-soft">{chart.study.chartLimit}</p>
+                <Link href={chart.path} prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">Read the {chart.trial} trial record →</Link>
+              </details>
+            ))}
+          </section>
+        )}
         <p id="compound-opening" className={`oldstyle-nums proportional-nums my-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}>
           {opening}
         </p>

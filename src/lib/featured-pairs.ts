@@ -4704,9 +4704,10 @@ export const featuredPairs: Record<string, {
     citations: ["bpc-157-pubchem", "tb-500-pubchem"],
   },
   "semaglutide-vs-tirzepatide": {
-    question: "What did SURPASS-2 compare directly?",
-    answer: "SURPASS-2 compared change in HbA1c over 40 weeks in adults with type 2 diabetes. The mean decline was greater in each tirzepatide group than in the semaglutide group. This endpoint does not answer a weight-loss question in people without diabetes.",
-    citations: ["pmid-34170647", "pmid-34170647"],
+    edited: "2026-12-16",
+    question: "Which trial compared weight loss directly?",
+    answer: "SURMOUNT-5 compared the drugs in adults with obesity without type 2 diabetes. At 72 weeks, estimated mean weight loss was 20.2% with tirzepatide and 13.7% with semaglutide. These are group averages from an open-label trial.",
+    citations: ["pmid-40353578", "pmid-40353578"],
   },
   "retatrutide-vs-tirzepatide": {
     question: "Does the same residue count mean the same structure?",

@@ -5,8 +5,14 @@ import { profileLayout } from "./profile-layout";
 export const guideCharts = guides.flatMap(guide => {
   if (!guide.trials?.length) return [];
   const records = new Set(guide.comparisons.flatMap(({ first, second }) => [first, second]));
-  return [...records].flatMap(record => {
-    const { chart } = profileLayout(record);
-    return chart && guide.trials?.includes(chart.trial) ? [{ guide, record, chart }] : [];
+  const studies = [...records].flatMap(record =>
+    profileLayout(record).studies.map(({ chart }) => ({ record, chart })));
+  return guide.trials.flatMap(name => {
+    const matches = studies.filter(({ chart }) => chart.trial === name);
+    const match = matches.find(({ record, chart }) => chart.primary === record.slug) ?? matches[0];
+    if (!match) return [];
+    const { record, chart } = match;
+    const href = profileLayout(record).chart === chart ? `/compounds/${record.slug}#clinical-chart` : chart.path;
+    return [{ guide, record, chart, href }];
   });
 });

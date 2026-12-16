@@ -33,11 +33,20 @@ jobs:
       - run: npm ci
       - name: Build passage review queue
         run: npm run --silent check:freshness > passage-review.json
+      - name: Audit charted interventions across the catalog
+        if: "!cancelled()"
+        run: npm run --silent check:trials > trial-coverage.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: passage-review
           path: passage-review.json
+          retention-days: 30
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: trial-coverage
+          path: trial-coverage.json
           retention-days: 30
       - name: Compare catalog properties with PubChem
         if: "!cancelled()"

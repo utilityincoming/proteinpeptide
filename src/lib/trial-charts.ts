@@ -11,16 +11,19 @@ export type TrialChart = {
     endpoint: string;
     chartLimit: string;
     registryId?: string;
+    registries?: readonly { label: string; id: string }[];
   };
-  unit: "%" | " pp" | " months";
+  control?: string;
+  table?: { label: string; href: string };
+  unit: " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
 };
 
-// Group estimates from the study reports, with the comparator last.
-// Negative changes share a direction. Never mix directions on a magnitude axis.
-const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+// Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.
+// For mixed signs the chart uses the absolute scale limit on both sides of zero.
+const charts = {
   abaloparatide: {
     claim: "pmid-27533157", pmid: "27533157", trial: "ACTIVE",
     study: {
@@ -78,6 +81,7 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
     groups: [["Teriparatide 20 µg", 5], ["Teriparatide 40 µg", 4], ["Placebo", 14, "comparator"]],
   },
   goserelin: {
+    control: "Chemotherapy alone",
     claim: "pmid-25738668", pmid: "25738668", trial: "POEMS",
     study: {
       participants: 257, registryId: "NCT00068601",
@@ -318,13 +322,438 @@ const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
     scaleEnd: 16,
     groups: [["Liraglutide", 13.0], ["Placebo", 14.9, "comparator"]],
   },
-};
 
-export function trialFor(slug: string, claims: Claim[]) {
-  const chart = charts[slug];
-  if (!chart) return;
-  const finding = claims.find(c => c.id === chart.claim && c.tier === "clinical" &&
-    !c.placeholder && c.checkedOn && c.limitation &&
-    c.url === `https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`);
-  if (finding) return { finding, chart };
+  "surmount-5": {
+    claim: "pmid-40353578", pmid: "40353578", trial: "SURMOUNT-5",
+    study: {
+      participants: 751, registryId: "NCT05822830",
+      population: "Adults with obesity without type 2 diabetes.",
+      design: "Researchers randomly assigned participants to tirzepatide or semaglutide in an open-label trial.",
+      endpoint: "Percentage change in body weight from baseline to week 72.",
+      chartLimit: "The estimates describe group averages at 72 weeks. Individual responses varied.",
+    },
+    title: "Weight change at 72 weeks",
+    caption: "Estimated mean change in body weight from baseline at week 72",
+    unit: "%", decimals: 1, scaleEnd: -24,
+    groups: [["Tirzepatide", -20.2], ["Semaglutide", -13.7, "comparator"]],
+  },
+  "award-6": {
+    claim: "pmid-25018121", pmid: "25018121", trial: "AWARD-6",
+    study: {
+      participants: 599,
+      population: "Adults with type 2 diabetes taking metformin.",
+      design: "The open-label trial randomly assigned participants to dulaglutide or liraglutide.",
+      endpoint: "Change in HbA1c from baseline to week 26.",
+      chartLimit: "The trial tested noninferiority. The group means alone cannot establish superiority.",
+    },
+    title: "HbA1c change at 26 weeks",
+    caption: "Estimated mean HbA1c change at week 26 in percentage points (pp)",
+    unit: " pp", decimals: 2, scaleEnd: -2,
+    groups: [["Dulaglutide", -1.42], ["Liraglutide", -1.36, "comparator"]],
+  },
+  "getgoal-x": {
+    claim: "pmid-23698396", pmid: "23698396", trial: "GetGoal-X",
+    study: {
+      participants: 634,
+      population: "Adults with type 2 diabetes taking metformin.",
+      design: "The open-label trial randomly assigned 318 people to lixisenatide and 316 to exenatide.",
+      endpoint: "Change in HbA1c from baseline to week 24.",
+      chartLimit: "This glucose control endpoint cannot establish which treatment prevents more cardiovascular events.",
+    },
+    title: "HbA1c change at 24 weeks",
+    caption: "Estimated mean HbA1c change at week 24 in percentage points (pp)",
+    unit: " pp", decimals: 2, scaleEnd: -2,
+    groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
+  },
+  afamelanotide: {
+    claim: "pmid-26132941", pmid: "26132941", trial: "Afamelanotide sunlight trials",
+    table: { label: "Table 2 · Sunlight exposure", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4780255/#T2" },
+    study: {
+      participants: 168,
+      registries: [{ label: "US trial", id: "NCT01605136" }, { label: "EU trial", id: "NCT00979745" }],
+      population: "People with erythropoietic protoporphyria, a condition that can cause severe pain after sunlight exposure.",
+      design: "Two double-blind trials randomized 94 participants in the United States and 74 in the European Union. The primary outcome table includes 89 US and 74 EU participants.",
+      endpoint: "Participants recorded time in direct sunlight without pain. The US study counted hours from 10 a.m. to 6 p.m. over six months. The EU study counted hours from 10 a.m. to 3 p.m. over nine months.",
+      chartLimit: "The observation windows and study durations differed. Compare each group with the placebo group in its own trial.",
+    },
+    title: "Pain-free time in direct sunlight",
+    caption: "Median total hours per participant. The two trials used different daily recording windows and follow-up periods.",
+    unit: " hours", decimals: 1, scaleEnd: 80,
+    groups: [["US · Afamelanotide (6 months)", 69.4], ["US · Placebo (6 months)", 40.8, "comparator"],
+      ["EU · Afamelanotide (9 months)", 6], ["EU · Placebo (9 months)", 0.8, "comparator"]],
+  },
+  bremelanotide: {
+    claim: "pmid-31599840", pmid: "31599840", trial: "RECONNECT",
+    study: {
+      participants: 1267,
+      registries: [{ label: "Study 301", id: "NCT02333071" }, { label: "Study 302", id: "NCT02338960" }],
+      population: "Premenopausal women with hypoactive sexual desire disorder.",
+      design: "Two double-blind phase 3 trials randomized 1,267 women to bremelanotide or placebo for 24 weeks. The paper includes 1,202 women in the efficacy analysis.",
+      endpoint: "The trials measured changes in both desire and related distress. Higher desire scores and lower distress scores indicate improvement. Distress fell by 0.37 points more than placebo in study 301 and 0.29 points more in study 302.",
+      chartLimit: "The bars show mean changes within each group. The paper reports differences versus placebo of 0.30 points in study 301 and 0.42 points in study 302 for desire. The distress measure uses a separate scale.",
+    },
+    title: "Change in sexual desire scores at 24 weeks",
+    caption: "Mean change from baseline on the desire scale of the Female Sexual Function Index. Scores range from 1.2 to 6.",
+    unit: " points", decimals: 2, scaleEnd: 1,
+    groups: [["301 · Bremelanotide", 0.54], ["301 · Placebo", 0.24, "comparator"],
+      ["302 · Bremelanotide", 0.63], ["302 · Placebo", 0.21, "comparator"]],
+  },
+  "interferon-beta": {
+    claim: "pmid-9820297", pmid: "9820297", trial: "PRISMS",
+    table: { label: "Rebif prescribing information · Table 4", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6fcb5d2-8fcd-44fa-a838-b84ee5f44f0f" },
+    study: {
+      participants: 560,
+      population: "People with relapsing-remitting multiple sclerosis at 22 centers in nine countries.",
+      design: "The double-blind trial randomized 189 people to the lower interferon beta-1a group, 184 to the higher group and 187 to placebo. Researchers had clinical data for 533 participants at two years.",
+      endpoint: "Mean number of relapses per participant over two years. Researchers analyzed participants according to their original assignment.",
+      chartLimit: "One person could have several relapses. The average count cannot tell us how many people remained relapse-free.",
+    },
+    title: "Mean relapse count over two years",
+    caption: "Average number of relapses per participant over the full two years. The journal published a correction. See the source note below.",
+    unit: " relapses", decimals: 2, scaleEnd: 3,
+    groups: [["Interferon beta-1a 22 μg", 1.82], ["Interferon beta-1a 44 μg", 1.73], ["Placebo", 2.56, "comparator"]],
+  },
+  linaclotide: {
+    claim: "pmid-21830967", pmid: "21830967", trial: "Linaclotide trials 303 and 01",
+    study: {
+      participants: 1276,
+      registries: [{ label: "Trial 303", id: "NCT00730015" }, { label: "Trial 01", id: "NCT00765882" }],
+      population: "People with chronic constipation in two multicenter trials.",
+      design: "Both double-blind trials randomly assigned participants to one of two linaclotide groups or placebo. Trial 303 enrolled 643 people and analyzed 642 for this outcome. Trial 01 enrolled 633 and analyzed 630.",
+      endpoint: "A response required at least three complete spontaneous bowel movements per week and at least one more per week than at baseline. Participants had to meet both criteria in at least nine of twelve weeks.",
+      chartLimit: "Each trial had its own placebo group. The 12-week results do not establish how long symptom relief lasts.",
+    },
+    title: "Bowel response over 12 weeks",
+    caption: "Participants who met both weekly criteria in at least nine of twelve weeks. Each comparison with placebo had P < 0.01.",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["303 · Linaclotide 145 μg", 21.2], ["303 · Linaclotide 290 μg", 19.4], ["303 · Placebo", 3.3, "comparator"],
+      ["01 · Linaclotide 145 μg", 16.0], ["01 · Linaclotide 290 μg", 21.3], ["01 · Placebo", 6.0, "comparator"]],
+  },
+  oxytocin: {
+    claim: "pmid-29949473", pmid: "29949473", trial: "CHAMPION", control: "Head-to-head",
+    study: {
+      participants: 29645,
+      population: "Women giving birth vaginally at 23 sites in 10 countries.",
+      design: "The double-blind trial randomly assigned women to heat-stable carbetocin or oxytocin immediately after vaginal birth.",
+      endpoint: "The first primary outcome counted women who lost at least 500 mL of blood or needed additional medication to stimulate uterine contractions. The relative risk with carbetocin versus oxytocin was 1.01 (95% confidence interval 0.95 to 1.06).",
+      chartLimit: "For the second primary outcome, blood loss of at least 1,000 mL, rates were 1.51% with carbetocin and 1.45% with oxytocin. The confidence interval for relative risk extended beyond the prespecified noninferiority margin.",
+    },
+    title: "Blood loss or additional medication after vaginal birth",
+    caption: "Women with blood loss of at least 500 mL or use of additional uterotonic medication. Carbetocin met the noninferiority criterion for this combined outcome.",
+    unit: "%", decimals: 1, scaleEnd: 20,
+    groups: [["Heat-stable carbetocin", 14.5], ["Oxytocin", 14.4, "comparator"]],
+  },
+  glucagon: {
+    claim: "pmid-26681725", pmid: "26681725", trial: "Glucagon crossover trial", control: "Route comparison",
+    table: { label: "Full study · Crossover results", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722945/" },
+    study: {
+      participants: 77, registryId: "NCT01994746",
+      population: "Adults with type 1 diabetes who experienced experimentally induced hypoglycemia at eight clinical centers.",
+      design: "Researchers randomized the order of the two glucagon visits. All 77 participants contributed safety data. The efficacy analysis included the 75 who completed both visits.",
+      endpoint: "Within 30 minutes, plasma glucose had to reach at least 70 mg/dL or rise at least 20 mg/dL from its lowest level.",
+      chartLimit: "The bars count visits meeting the threshold. Mean time to recovery was 16 minutes with intranasal glucagon and 13 minutes with intramuscular glucagon.",
+    },
+    title: "Glucose recovery within 30 minutes",
+    caption: "The same 75 adults completed both visits. Glucose met the recovery criterion at 74 of 75 intranasal visits and all 75 intramuscular visits.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["Intranasal glucagon", 98.7], ["Intramuscular glucagon", 100, "comparator"]],
+  },
+  tesamorelin: {
+    claim: "pmid-20554713", pmid: "20554713", trial: "Tesamorelin pooled analysis",
+    study: {
+      participants: 806,
+      population: "Adults with HIV and excess abdominal fat who were receiving antiretroviral therapy.",
+      design: "Two phase 3 trials randomly assigned a total of 543 participants to tesamorelin and 263 to placebo. The chart combines results from the first 26 weeks.",
+      endpoint: "Researchers measured visceral fat area on CT scans. The primary analysis assessed percentage change. The bars show the reported mean changes in square centimeters (P < 0.001).",
+      chartLimit: "The placebo group switched to tesamorelin after week 26. The extension cannot provide the same placebo comparison at week 52.",
+    },
+    title: "Visceral fat area change at 26 weeks",
+    caption: "Mean change in abdominal visceral fat area on CT across two trials.",
+    unit: " cm²", decimals: 0, scaleEnd: 30,
+    groups: [["Tesamorelin", -24], ["Placebo", 2, "comparator"]],
+  },
+  desmopressin: {
+    claim: "pmid-31397969", pmid: "31397969", trial: "Desmopressin nocturia trial",
+    table: { label: "Table 3 · Full study results", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7004048/#luts12276-tbl-0003" },
+    study: {
+      participants: 190, registryId: "NCT02905682",
+      population: "Women in Japan who woke to urinate because they produced excess urine at night.",
+      design: "The double-blind phase 3 trial randomly assigned 190 women to desmopressin or placebo. The analysis included 90 women taking desmopressin and 97 taking placebo.",
+      endpoint: "The primary outcome was the change in the average number of times participants urinated each night during 12 weeks of treatment.",
+      chartLimit: "The adjusted difference was −0.16 voids per night (95% confidence interval −0.34 to +0.03). The interval includes zero. The paper reports a separate trial in men.",
+    },
+    title: "Nighttime urination over 12 weeks",
+    caption: "Adjusted mean change in voids per night among 187 women. The difference between groups was not statistically significant (P = 0.0975).",
+    unit: " voids", decimals: 2, scaleEnd: -2,
+    groups: [["Desmopressin", -1.11], ["Placebo", -0.95, "comparator"]],
+  },
+  ipamorelin: {
+    claim: "pmid-25331030", pmid: "25331030", trial: "Ipamorelin phase 2",
+    study: {
+      participants: 117, registryId: "NCT00672074",
+      population: "Adults recovering in hospital after open or laparoscopic bowel resection.",
+      design: "The double-blind trial randomly assigned participants to ipamorelin or placebo. Of 117 enrolled, 114 entered the analysis. Treatment lasted up to seven days or until hospital discharge.",
+      endpoint: "Researchers timed how long it took participants to tolerate a standardized solid meal after the first study dose.",
+      chartLimit: "The small study included people with a range of underlying conditions. The group medians alone cannot establish that ipamorelin accelerated recovery.",
+    },
+    title: "Time to tolerate a solid meal after surgery",
+    caption: "Median hours from the first study dose to the first tolerated solid meal. The difference was not statistically significant (P = 0.15).",
+    unit: " hours", decimals: 1, scaleEnd: 40,
+    groups: [["Ipamorelin", 25.3], ["Placebo", 32.6, "comparator"]],
+  },
+  "insulin-lispro": {
+    claim: "pmid-25011946", pmid: "25011946", trial: "4B",
+    study: {
+      participants: 627, registryId: "NCT00960661",
+      population: "People with type 2 diabetes whose blood glucose remained above target after 12 weeks of insulin glargine adjustment.",
+      design: "This open-label trial randomly assigned participants to add exenatide or mealtime insulin lispro. Both groups continued insulin glargine and metformin.",
+      endpoint: "Mean change in HbA1c from randomization to week 30. Researchers tested whether exenatide met a prespecified noninferiority margin against insulin lispro.",
+      chartLimit: "Similar HbA1c changes can accompany different outcomes. Average weight fell with exenatide and rose with lispro. Participants reported more gastrointestinal side effects with exenatide.",
+    },
+    title: "HbA1c change at 30 weeks",
+    caption: "Mean change in HbA1c in percentage points (pp) after adding exenatide or insulin lispro.",
+    unit: " pp", decimals: 2, scaleEnd: -1.5,
+    groups: [["Exenatide", -1.13], ["Insulin lispro", -1.10, "comparator"]],
+  },
+  "insulin-aspart": {
+    claim: "pmid-24443830", pmid: "24443830", trial: "BEGIN VICTOZA ADD-ON",
+    study: {
+      participants: 177,
+      population: "People with type 2 diabetes whose HbA1c remained at least 7% after 104 weeks on insulin degludec and metformin.",
+      design: "Researchers randomly assigned 88 people to add liraglutide and 89 to add insulin aspart with the largest meal. Both groups continued insulin degludec and metformin.",
+      endpoint: "Mean change in HbA1c during the 26 weeks after randomization.",
+      chartLimit: "The chart excludes 236 people whose HbA1c was already below 7%. They continued their previous treatment in a separate observational group.",
+    },
+    title: "HbA1c change at 26 weeks",
+    caption: "Mean change in HbA1c in percentage points (pp) among the 177 randomized participants.",
+    unit: " pp", decimals: 2, scaleEnd: -1,
+    groups: [["Liraglutide", -0.74], ["Insulin aspart", -0.39, "comparator"]],
+  },
+  etelcalcetide: {
+    claim: "pmid-28097355", pmid: "28097355", trial: "Etelcalcetide trials A and B",
+    study: {
+      participants: 1023,
+      population: "People receiving hemodialysis who had moderate to severe secondary hyperparathyroidism.",
+      design: "Two phase 3 trials randomly assigned participants to etelcalcetide or placebo for 26 weeks. Trial A enrolled 508 people and trial B enrolled 515.",
+      endpoint: "The primary endpoint was a drop of more than 30% from baseline in mean parathyroid hormone (PTH) during weeks 20–27.",
+      chartLimit: "Each trial had its own placebo group. The bars show the percentage of participants who reached the threshold. They do not measure the size of the average PTH decrease.",
+    },
+    title: "Parathyroid hormone response in two trials",
+    caption: "Participants whose mean PTH fell by more than 30% from baseline during weeks 20–27.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["Trial A · Etelcalcetide", 74.0], ["Trial A · Placebo", 8.3, "comparator"],
+      ["Trial B · Etelcalcetide", 75.3], ["Trial B · Placebo", 9.6, "comparator"]],
+  },
+  egf: {
+    claim: "pmid-29902542", pmid: "29902542", trial: "EGF foot ulcer trial",
+    study: {
+      participants: 167,
+      population: "Adults with chronic diabetic foot ulcers at six medical centers.",
+      design: "The double-blind phase 3 trial randomly assigned 82 adults to topical recombinant human EGF spray and 85 to saline spray. Both groups received routine wound care.",
+      endpoint: "Percentage of participants whose foot ulcer healed completely during up to 12 weeks of treatment.",
+      chartLimit: "The percentages describe complete healing. The researchers separately measured the time it took for an ulcer to shrink by half.",
+    },
+    title: "Complete foot ulcer healing within 12 weeks",
+    caption: "Participants whose ulcers healed completely with routine wound care and the assigned spray.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["Topical EGF spray", 73.2], ["Saline placebo spray", 50.6, "comparator"]],
+  },
+  epo: {
+    claim: "pmid-17108343", pmid: "17108343", trial: "CHOIR",
+    control: "Hemoglobin targets",
+    study: {
+      participants: 1432, registryId: "NCT00211120",
+      population: "People with chronic kidney disease and anemia.",
+      design: "This open-label trial randomly assigned 715 participants to the higher hemoglobin target and 717 to the lower target. Both groups received epoetin alfa.",
+      endpoint: "The primary outcome combined death, heart attack, stroke and hospitalization for heart failure without renal replacement therapy.",
+      chartLimit: "The bars show event counts. The reported hazard ratio also accounts for the time until an event occurred. The combined outcome cannot show how each component differed.",
+    },
+    title: "Deaths and cardiovascular events in CHOIR",
+    caption: "Primary outcome events by hemoglobin target over a median study duration of 16 months.",
+    unit: " events", decimals: 0, scaleEnd: 150,
+    groups: [["Higher target (13.5 g/dL)", 125], ["Lower target (11.3 g/dL)", 97, "comparator"]],
+  },
+  "thymosin-alpha-1": {
+    claim: "pmid-39814420", pmid: "39814420", trial: "TESTS",
+    study: {
+      participants: 1106, registryId: "NCT02867267",
+      population: "Adults aged 18 to 85 with sepsis at 22 centers in China.",
+      design: "The double-blind phase 3 trial randomly assigned 1,106 adults to thymosin alpha-1 or placebo. The analysis included 1,089 participants who received at least one dose.",
+      endpoint: "Death from any cause within 28 days of randomization. There were 127 deaths among 542 participants receiving thymosin alpha-1 and 132 among 547 receiving placebo.",
+      chartLimit: "The confidence interval for the corrected hazard ratio includes 1. The data remain compatible with both lower and higher mortality.",
+    },
+    title: "28-day mortality in adults with sepsis",
+    caption: "Deaths from any cause by day 28. The trial found no clear survival benefit.",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["Thymosin alpha-1", 23.4], ["Placebo", 24.1, "comparator"]],
+  },
+  becaplermin: {
+    claim: "pmid-9589248", pmid: "9589248", trial: "Diabetic ulcer trial",
+    study: {
+      participants: 382,
+      population: "People with diabetes and neuropathic lower limb ulcers lasting at least eight weeks.",
+      design: "The double-blind phase 3 trial randomly assigned participants to two strengths of becaplermin gel or placebo gel. All groups received standardized wound care.",
+      endpoint: "Percentage of participants whose ulcer closed completely within 20 weeks.",
+      chartLimit: "The abstract reports closure rates for the higher strength and placebo. The chart omits the lower strength.",
+    },
+    title: "Complete wound closure within 20 weeks",
+    caption: "Participants whose ulcer closed completely during treatment.",
+    unit: "%", decimals: 0, scaleEnd: 60,
+    groups: [["Becaplermin gel (higher strength)", 50], ["Placebo gel", 35, "comparator"]],
+  },
+  teduglutide: {
+    claim: "pmid-22982184", pmid: "22982184", trial: "STEPS",
+    study: {
+      participants: 86, registryId: "NCT00798967",
+      population: "People with short bowel syndrome and intestinal failure who needed intravenous fluid or nutrition support.",
+      design: "The trial compared 43 participants receiving teduglutide with 43 receiving placebo over 24 weeks.",
+      endpoint: "The chart shows mean volume change. The primary response criterion required a reduction of more than 20% in weekly parenteral support volume at both weeks 20 and 24.",
+      chartLimit: "Participants could meet the response threshold while still needing intravenous support.",
+    },
+    title: "Reduced need for parenteral support",
+    caption: "Mean reduction in weekly parenteral support volume from baseline to week 24 in liters per week.",
+    unit: " L/week", decimals: 1, scaleEnd: 6,
+    groups: [["Teduglutide", 4.4], ["Placebo", 2.3, "comparator"]],
+  },
+  cagrilintide: {
+    claim: "pmid-34798060", pmid: "34798060", trial: "Cagrilintide phase 2",
+    control: "Active and placebo controls",
+    study: {
+      participants: 706, registryId: "NCT03856047",
+      population: "Adults without diabetes who had obesity or had overweight with high blood pressure or abnormal blood lipid levels.",
+      design: "Researchers randomly assigned participants to five cagrilintide groups, liraglutide or matching placebo. The study followed 26 weeks of treatment with six weeks off treatment.",
+      endpoint: "Mean percentage change in body weight from baseline to week 26, assuming participants followed their assigned treatment.",
+      chartLimit: "The abstract gives the range across all five cagrilintide groups and singles out the highest dose for comparison with liraglutide. The chart shows that comparison and pooled placebo.",
+    },
+    title: "Weight change at 26 weeks",
+    caption: "Estimated mean change assuming adherence. The chart shows one of five cagrilintide groups.",
+    unit: "%", decimals: 1, scaleEnd: -12,
+    groups: [["Cagrilintide 4.5 mg", -10.8], ["Liraglutide 3 mg", -9, "comparator"], ["Pooled placebo", -3, "comparator"]],
+  },
+  survodutide: {
+    claim: "pmid-38330987", pmid: "38330987", trial: "Survodutide phase 2",
+    study: {
+      participants: 387, registryId: "NCT04667377",
+      population: "Adults aged 18 to 75 without diabetes and with a body mass index of at least 27 kg/m².",
+      design: "The double-blind trial randomly assigned participants to four survodutide groups or placebo. Of 387 enrolled participants, 386 started treatment.",
+      endpoint: "The primary analysis compared mean percentage change in body weight from baseline to week 46 by the group assigned at randomization.",
+      chartLimit: "The analysis included participants who started treatment and had data for at least one efficacy endpoint. Some participants received a different dose during maintenance.",
+    },
+    title: "Weight change at 46 weeks",
+    caption: "Mean change by assigned group. Of 386 participants who started treatment, 233 completed 46 weeks.",
+    unit: "%", decimals: 1, scaleEnd: -16,
+    groups: [["Survodutide 0.6 mg", -6.2], ["Survodutide 2.4 mg", -12.5], ["Survodutide 3.6 mg", -13.2],
+      ["Survodutide 4.8 mg", -14.9], ["Placebo", -2.8, "comparator"]],
+  },
+  mazdutide: {
+    claim: "pmid-38092790", pmid: "38092790", trial: "Mazdutide phase 2",
+    study: {
+      participants: 248, registryId: "NCT04904913",
+      population: "Adults in China with obesity or with overweight and excessive appetite or a weight-related condition.",
+      design: "In this double-blind trial at 20 hospitals, researchers randomly assigned participants to three mazdutide groups or matching placebo.",
+      endpoint: "The primary endpoint measured percentage change in body weight from baseline to week 24.",
+      chartLimit: "This interim analysis covers the first part of a two-part trial. It excludes the separate higher-dose group and cannot show whether the changes lasted beyond week 24.",
+    },
+    title: "Weight change at 24 weeks",
+    caption: "Mean change from baseline. The placebo group gained weight on average.",
+    unit: "%", decimals: 1, scaleEnd: 12,
+    groups: [["Mazdutide 3 mg", -6.7], ["Mazdutide 4.5 mg", -10.4], ["Mazdutide 6 mg", -11.3], ["Placebo", 1, "comparator"]],
+  },
+  retatrutide: {
+    claim: "pmid-37366315", pmid: "37366315", trial: "Retatrutide phase 2",
+    study: {
+      participants: 338, registryId: "NCT04881760",
+      population: "Adults with obesity or with overweight and at least one weight-related condition.",
+      design: "The double-blind trial randomly assigned adults to six retatrutide groups or placebo for 48 weeks.",
+      endpoint: "The primary endpoint measured percentage change in body weight from baseline to week 24. The researchers also measured change at week 48.",
+      chartLimit: "The two middle estimates each combine groups with different starting doses. Researchers reported more gastrointestinal side effects at higher doses.",
+    },
+    title: "Weight change at 24 weeks",
+    caption: "Estimated mean change in body weight at the primary endpoint, halfway through the 48-week trial.",
+    unit: "%", decimals: 1, scaleEnd: -20,
+    groups: [["Retatrutide 1 mg", -7.2], ["Retatrutide 4 mg (combined)", -12.9], ["Retatrutide 8 mg (combined)", -17.3],
+      ["Retatrutide 12 mg", -17.5], ["Placebo", -1.6, "comparator"]],
+  },
+  darbepoetin: {
+    claim: "pmid-19880844", pmid: "19880844", trial: "TREAT",
+    study: {
+      participants: 4038, registryId: "NCT00093015",
+      population: "People with diabetes, chronic kidney disease and anemia who were off dialysis.",
+      design: "Researchers randomly assigned 2,012 people to darbepoetin alfa and 2,026 to placebo. The placebo group could receive rescue darbepoetin alfa for severe anemia.",
+      endpoint: "The chart shows fatal or nonfatal stroke. Neither of the two primary composite outcomes differed significantly between groups.",
+      chartLimit: "These percentages use raw event counts. The published hazard ratio of 1.92 (95% confidence interval 1.38 to 2.68) also accounts for time to stroke.",
+    },
+    title: "Fatal or nonfatal stroke during follow-up",
+    caption: "Participants with a stroke, calculated from the reported counts (101 of 2,012 and 53 of 2,026).",
+    unit: "%", decimals: 1, scaleEnd: 6,
+    groups: [["Darbepoetin alfa", 5.0], ["Placebo", 2.6, "comparator"]],
+  },
+} satisfies Record<string, TrialChart & { pmid: string; claim: string }>;
+
+// A shared publication may also describe biomarkers and background treatments.
+// Only attach charts to records for the interventions compared in the trial.
+function study(key: keyof typeof charts, slug: string, population: string, duration: string, ...arms: string[]) {
+  const chart: TrialChart & { pmid: string; claim: string } = charts[key];
+  const comparator = chart.control ?? (arms.length > 1 ? "Head-to-head" : "Placebo-controlled");
+  return { ...chart, primary: key, slug, path: `/trials/${slug}`, population, duration, comparator, arms };
+}
+
+const diabetes = "Type 2 diabetes";
+const oncology = "Cancer";
+export const trials = [
+  study("abaloparatide", "active", "Postmenopausal osteoporosis", "18 months", "abaloparatide"),
+  study("afamelanotide", "afamelanotide", "Erythropoietic protoporphyria", "6 and 9 months", "afamelanotide"),
+  study("bremelanotide", "reconnect", "Hypoactive sexual desire disorder", "24 weeks", "bremelanotide"),
+  study("interferon-beta", "prisms", "Relapsing-remitting multiple sclerosis", "24 months", "interferon-beta"),
+  study("linaclotide", "linaclotide", "Chronic constipation", "12 weeks", "linaclotide"),
+  study("oxytocin", "champion", "Vaginal birth", "After delivery", "oxytocin"),
+  study("glucagon", "glucagon", "Type 1 diabetes", "30 minutes", "glucagon"),
+  study("tesamorelin", "tesamorelin", "HIV with excess abdominal fat", "26 weeks", "tesamorelin"),
+  study("desmopressin", "desmopressin", "Women with nocturnal polyuria", "12 weeks", "desmopressin"),
+  study("ipamorelin", "ipamorelin", "Bowel resection", "Up to 7 days", "ipamorelin"),
+  study("insulin-lispro", "4b", diabetes, "30 weeks", "exenatide", "insulin-lispro"),
+  study("insulin-aspart", "begin-victoza-add-on", diabetes, "26 weeks", "liraglutide", "insulin-aspart"),
+  study("etelcalcetide", "etelcalcetide", "Hemodialysis with secondary hyperparathyroidism", "26 weeks", "etelcalcetide"),
+  study("egf", "egf-foot-ulcer", "Diabetic ulcers", "Up to 12 weeks", "egf"),
+  study("epo", "choir", "Chronic kidney disease and anemia", "Median 16 months", "epo"),
+  study("thymosin-alpha-1", "tests", "Sepsis", "28 days", "thymosin-alpha-1"),
+  study("becaplermin", "diabetic-ulcer", "Diabetic ulcers", "Up to 20 weeks", "becaplermin"),
+  study("calcitonin", "proof", "Postmenopausal osteoporosis", "5 years", "calcitonin"),
+  study("teriparatide", "fracture-prevention", "Postmenopausal osteoporosis", "Median 21 months", "teriparatide"),
+  study("teduglutide", "steps", "Short bowel syndrome", "24 weeks", "teduglutide"),
+  study("plecanatide", "plecanatide-phase-3", "Chronic idiopathic constipation", "12 weeks", "plecanatide"),
+  study("cagrilintide", "cagrilintide-phase-2", "Overweight or obesity without diabetes", "26 weeks", "cagrilintide", "liraglutide"),
+  study("survodutide", "survodutide-phase-2", "Overweight or obesity without diabetes", "46 weeks", "survodutide"),
+  study("mazdutide", "mazdutide-phase-2", "Overweight or obesity", "24 weeks", "mazdutide"),
+  study("retatrutide", "retatrutide-phase-2", "Overweight or obesity", "48 weeks", "retatrutide"),
+  study("goserelin", "poems-s0230", oncology, "24 months", "goserelin"),
+  study("darbepoetin", "treat", "Diabetes with kidney disease and anemia", "Duration unspecified in abstract", "darbepoetin"),
+  study("lanreotide", "clarinet", oncology, "24 months", "lanreotide"),
+  study("palifermin", "transplant", oncology, "28 days", "palifermin"),
+  study("pegfilgrastim", "docetaxel", oncology, "During chemotherapy", "pegfilgrastim"),
+  study("octreotide", "promid", oncology, "Event-driven", "octreotide"),
+  study("pasireotide", "acromegaly", "Acromegaly", "12 months", "pasireotide", "octreotide"),
+  study("filgrastim", "g-csf", oncology, "During chemotherapy", "filgrastim"),
+  study("insulin-degludec", "devote", diabetes, "Event-driven", "insulin-degludec", "insulin-glargine"),
+  study("insulin-detemir", "detemir-glargine", diabetes, "52 weeks", "insulin-detemir", "insulin-glargine"),
+  study("insulin-glulisine", "getgoal-duo-2", diabetes, "26 weeks", "insulin-glulisine", "lixisenatide"),
+  study("dulaglutide", "rewind", diabetes, "Median 5.4 years", "dulaglutide"),
+  study("exenatide", "exscel", diabetes, "Median 3.2 years", "exenatide"),
+  study("lixisenatide", "elixa", diabetes, "Median 25 months", "lixisenatide"),
+  study("semaglutide", "step-1", "Overweight or obesity without diabetes", "68 weeks", "semaglutide"),
+  study("tirzepatide", "surpass-2", diabetes, "40 weeks", "tirzepatide", "semaglutide"),
+  study("liraglutide", "leader", diabetes, "Median 3.8 years", "liraglutide"),
+  study("surmount-5", "surmount-5", "Overweight or obesity without diabetes", "72 weeks", "tirzepatide", "semaglutide"),
+  study("award-6", "award-6", diabetes, "26 weeks", "dulaglutide", "liraglutide"),
+  study("getgoal-x", "getgoal-x", diabetes, "24 weeks", "lixisenatide", "exenatide"),
+];
+
+export function trialsFor(slug: string, claims: Claim[]) {
+  return trials.flatMap(chart => {
+    if (!chart.arms.includes(slug)) return [];
+    const finding = claims.find(c => c.id === chart.claim && c.tier === "clinical" &&
+      !c.placeholder && c.checkedOn && c.limitation &&
+      c.url === `https://pubmed.ncbi.nlm.nih.gov/${chart.pmid}/`);
+    return finding ? [{ finding, chart }] : [];
+  }).sort((a, b) => Number(b.chart.primary === slug) - Number(a.chart.primary === slug));
 }
