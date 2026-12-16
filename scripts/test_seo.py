@@ -304,6 +304,12 @@ class ProductionSEO(unittest.TestCase):
                             ("neurotrophins", 1),
                             ("reproductive-hormone-precursors", 1),
                             ("phosphate-hormones", 1),
+                            ("promid-and-clarinet", 1),
+                            ("glucagon-crossover-trial", 1),
+                            ("weekly-trial-measures", 1),
+                            ("fractures-and-hormone-endpoints", 1),
+                            ("predictors-and-outcomes", 1),
+                            ("peptide-sequence-identity", 2),
                             ("blood-cell-protein-modifications", 2),
                             ("award-6-noninferiority", 1),
                             ("constipation-trial-endpoints", 1),
@@ -692,7 +698,11 @@ class ProductionSEO(unittest.TestCase):
             self.assertTrue(any(link.startswith("/compounds/") for link in edges[path]), path)
 
         topics = {path for path in edges if path.startswith("/topics/")}
+        for record in records:
+            self.assertTrue(edges[record] & topics, record)
         for path in topics:
+            for record in edges[path] & records:
+                self.assertIn(path, edges[record], (record, path))
             # Fragment links such as the skip link also resolve to this path.
             related = (edges[path] & topics) - {path}
             self.assertTrue(related, path)
