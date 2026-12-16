@@ -87,6 +87,12 @@ export function StudyDetails({ study }: { study: Chart["study"] }) {
           </div>
         ))}
       </dl>
+      {study.registries?.map(({ id, label }) => (
+        <a key={id} href={`https://clinicaltrials.gov/study/${id}#results`}
+          className="mx-4 flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">
+          {label} results · {id}
+        </a>
+      ))}
       {study.registryId && (
         <a href={`https://clinicaltrials.gov/study/${study.registryId}#results`}
           className="mx-4 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">

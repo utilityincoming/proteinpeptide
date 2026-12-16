@@ -110,6 +110,7 @@ export default function TrustPage() {
         <h2 className="font-serif text-2xl">Publication history</h2>
         <p className="mt-2 text-sm text-muted">Selected catalog changes by edition date. Individual records list their own review dates.</p>
         <ul className="mt-4 space-y-3">
+          <li>2026-12-16 · Added CHAMPION, the glucagon crossover trial and both <Link className={linkStyle} href="/trials/linaclotide">linaclotide trials</Link> with links to their separate results.</li>
           <li>2026-12-16 · Added pooled tesamorelin data and trial results for ipamorelin and <Link className={linkStyle} href="/trials/desmopressin">desmopressin</Link>. The desmopressin chart links to the table with both groups’ results.</li>
           <li>2026-12-16 · Added the 4B and BEGIN VICTOZA ADD-ON comparisons. The <Link className={linkStyle} href="/trials/etelcalcetide">etelcalcetide report</Link> shows each trial alongside its own placebo group.</li>
           <li>2026-12-16 · Added the EGF foot ulcer trial, CHOIR and <Link className={linkStyle} href="/trials/tests">TESTS</Link>. The TESTS citation now gives the BMJ’s corrected estimate for 28-day mortality.</li>

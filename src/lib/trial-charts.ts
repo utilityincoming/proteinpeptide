@@ -11,6 +11,7 @@ export type TrialChart = {
     endpoint: string;
     chartLimit: string;
     registryId?: string;
+    registries?: readonly { label: string; id: string }[];
   };
   control?: string;
   table?: { label: string; href: string };
@@ -292,6 +293,51 @@ const charts = {
     caption: "Estimated mean HbA1c change at week 24 in percentage points (pp)",
     unit: " pp", decimals: 2, scaleEnd: -2,
     groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
+  },
+  linaclotide: {
+    claim: "pmid-21830967", pmid: "21830967", trial: "Linaclotide trials 303 and 01",
+    study: {
+      participants: 1276,
+      registries: [{ label: "Trial 303", id: "NCT00730015" }, { label: "Trial 01", id: "NCT00765882" }],
+      population: "People with chronic constipation in two multicenter trials.",
+      design: "Both double-blind trials randomly assigned participants to one of two linaclotide groups or placebo. Trial 303 enrolled 643 people and analyzed 642 for this outcome. Trial 01 enrolled 633 and analyzed 630.",
+      endpoint: "A response required at least three complete spontaneous bowel movements per week and at least one more per week than at baseline. Participants had to meet both criteria in at least nine of twelve weeks.",
+      chartLimit: "Each trial had its own placebo group. The 12-week results do not establish how long symptom relief lasts.",
+    },
+    title: "Bowel response over 12 weeks",
+    caption: "Participants who met both weekly criteria in at least nine of twelve weeks. Each comparison with placebo had P < 0.01.",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["303 · Linaclotide 145 μg", 21.2], ["303 · Linaclotide 290 μg", 19.4], ["303 · Placebo", 3.3, "comparator"],
+      ["01 · Linaclotide 145 μg", 16.0], ["01 · Linaclotide 290 μg", 21.3], ["01 · Placebo", 6.0, "comparator"]],
+  },
+  oxytocin: {
+    claim: "pmid-29949473", pmid: "29949473", trial: "CHAMPION", control: "Head-to-head",
+    study: {
+      participants: 29645,
+      population: "Women giving birth vaginally at 23 sites in 10 countries.",
+      design: "The double-blind trial randomly assigned women to heat-stable carbetocin or oxytocin immediately after vaginal birth.",
+      endpoint: "The first primary outcome counted women who lost at least 500 mL of blood or needed additional medication to stimulate uterine contractions. The relative risk with carbetocin versus oxytocin was 1.01 (95% confidence interval 0.95 to 1.06).",
+      chartLimit: "For the second primary outcome, blood loss of at least 1,000 mL, rates were 1.51% with carbetocin and 1.45% with oxytocin. The confidence interval for relative risk extended beyond the prespecified noninferiority margin.",
+    },
+    title: "Blood loss or additional medication after vaginal birth",
+    caption: "Women with blood loss of at least 500 mL or use of additional uterotonic medication. Carbetocin met the noninferiority criterion for this combined outcome.",
+    unit: "%", decimals: 1, scaleEnd: 20,
+    groups: [["Heat-stable carbetocin", 14.5], ["Oxytocin", 14.4, "comparator"]],
+  },
+  glucagon: {
+    claim: "pmid-26681725", pmid: "26681725", trial: "Glucagon crossover trial", control: "Route comparison",
+    table: { label: "Full study · Crossover results", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4722945/" },
+    study: {
+      participants: 77, registryId: "NCT01994746",
+      population: "Adults with type 1 diabetes who experienced experimentally induced hypoglycemia at eight clinical centers.",
+      design: "Researchers randomized the order of the two glucagon visits. All 77 participants contributed safety data. The efficacy analysis included the 75 who completed both visits.",
+      endpoint: "Within 30 minutes, plasma glucose had to reach at least 70 mg/dL or rise at least 20 mg/dL from its lowest level.",
+      chartLimit: "The bars count visits meeting the threshold. Mean time to recovery was 16 minutes with intranasal glucagon and 13 minutes with intramuscular glucagon.",
+    },
+    title: "Glucose recovery within 30 minutes",
+    caption: "The same 75 adults completed both visits. Glucose met the recovery criterion at 74 of 75 intranasal visits and all 75 intramuscular visits.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["Intranasal glucagon", 98.7], ["Intramuscular glucagon", 100, "comparator"]],
   },
   tesamorelin: {
     claim: "pmid-20554713", pmid: "20554713", trial: "Tesamorelin pooled analysis",
@@ -593,6 +639,9 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("linaclotide", "linaclotide", "Chronic constipation", "12 weeks", "linaclotide"),
+  study("oxytocin", "champion", "Vaginal birth", "After delivery", "oxytocin"),
+  study("glucagon", "glucagon", "Type 1 diabetes", "30 minutes", "glucagon"),
   study("tesamorelin", "tesamorelin", "HIV with excess abdominal fat", "26 weeks", "tesamorelin"),
   study("desmopressin", "desmopressin", "Women with nocturnal polyuria", "12 weeks", "desmopressin"),
   study("ipamorelin", "ipamorelin", "Bowel resection", "Up to 7 days", "ipamorelin"),

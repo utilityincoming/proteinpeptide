@@ -1140,8 +1140,8 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "ipamorelin",
-    "lanreotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "palifermin", "pasireotide",
+    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "ipamorelin",
+    "lanreotide", "linaclotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide",
   ]);
   for (const record of plotted) {
@@ -1173,7 +1173,7 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
   for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
-      ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B"].includes(chart.trial) ? 2 : 1);
+      ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B", "Linaclotide trials 303 and 01"].includes(chart.trial) ? 2 : 1);
     for (const [, value] of chart.groups) {
       assert.ok(Math.abs(value) <= Math.abs(chart.scaleEnd), chart.trial);
     }
@@ -1182,6 +1182,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["21830967", 1276], ["29949473", 29645], ["26681725", 77],
     ["20554713", 806], ["31397969", 190], ["25331030", 117],
     ["25011946", 627], ["24443830", 177], ["28097355", 1023],
     ["29902542", 167], ["17108343", 1432], ["39814420", 1106],
@@ -1343,7 +1344,9 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     "death-cardiovascular": ["CHOIR"],
     mortality: ["TESTS"],
     "parenteral-support": ["STEPS"],
-    "bowel-response": ["Plecanatide phase 3"],
+    "bowel-response": ["Linaclotide trials 303 and 01", "Plecanatide phase 3"],
+    "postpartum-bleeding": ["CHAMPION"],
+    "glucose-recovery": ["Glucagon crossover trial"],
     "ovarian-failure": ["POEMS/S0230"],
     stroke: ["TREAT"],
     acromegaly: ["Acromegaly trial"],
@@ -1516,4 +1519,25 @@ test("pooled CT changes and nonsignificant comparisons preserve their measures",
   assert.equal(meal.unit, " hours");
   assert.match(meal.caption, /Median.*not statistically significant/);
   assert.deepEqual(meal.groups.map(([, value]) => value), [25.3, 32.6]);
+});
+
+test("linaclotide rates pair each study arm with its registry denominator", () => {
+  const chart = profileLayout(getCompound("linaclotide")!).chart!;
+  assert.deepEqual(chart.study.registries, [
+    { label: "Trial 303", id: "NCT00730015" }, { label: "Trial 01", id: "NCT00765882" },
+  ]);
+  assert.deepEqual(chart.groups.map(([, n]) => n),
+    [46 / 217, 42 / 216, 7 / 209, 34 / 213, 43 / 202, 13 / 215].map(n => Number((n * 100).toFixed(1))));
+});
+
+test("CHAMPION and glucagon keep active comparators and distinct primary outcomes", () => {
+  const birth = profileLayout(getCompound("oxytocin")!).chart!;
+  assert.equal(birth.comparator, "Head-to-head");
+  assert.deepEqual(birth.groups.map(([, n]) => n), [14.5, 14.4]);
+  assert.match(birth.caption, /500 mL or/);
+  assert.match(birth.study.chartLimit, /1,000 mL/);
+  const crossover = profileLayout(getCompound("glucagon")!).chart!;
+  assert.equal(crossover.comparator, "Route comparison");
+  assert.match(crossover.caption, /74 of 75 intranasal visits/);
+  assert.deepEqual(crossover.groups.map(([, n]) => n), [98.7, 100]);
 });

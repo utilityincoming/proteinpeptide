@@ -67,6 +67,11 @@ export default async function TrialPage({ params }: Props) {
               ["Comparison", chart.study.design], ["Duration or follow-up", chart.duration], ["Endpoint", chart.study.endpoint]].map(([term, value]) =>
               <div key={term} className="py-3"><dt className="font-semibold">{term}</dt><dd className="text-ink-soft">{value}</dd></div>)}
           </dl>
+          {chart.study.registries?.map(({ id, label }) => (
+            <div key={id}><a data-primary-source="" className={link} href={`https://clinicaltrials.gov/study/${id}#results`}>
+              {label} results · {id}
+            </a></div>
+          ))}
           {chart.study.registryId && <a data-primary-source="" className={link} href={`https://clinicaltrials.gov/study/${chart.study.registryId}`}>Trial registry · {chart.study.registryId}</a>}
         </section>
       </div>
