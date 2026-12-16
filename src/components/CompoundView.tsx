@@ -83,7 +83,10 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
         </div>
       </div>
-      <RecordNavigation />
+      <RecordNavigation
+        structureFirst={lead !== "clinical"}
+        findingId={finding ? (layout.chart ? "clinical-chart" : "evidence-summary") : undefined}
+      />
 
       <div id="overview" className="mx-auto max-w-5xl scroll-mt-36 px-5 pt-5 sm:px-8 sm:pt-7">
         <div className={lead === "identity" ? "mx-auto max-w-2xl" : "grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-6"}>
