@@ -2,7 +2,7 @@ import { clinicalComparisons } from "./ClinicalStudyComparison";
 import { StudyDetails, TrialChart } from "./TrialChart";
 import Link from "next/link";
 import type { Claim, Compound } from "@/lib/compound";
-import { CLASS_META, SUBSTANCE_KIND_LABEL } from "@/lib/compound";
+import { CLASS_META, MARKET_META, PART_META, SUBSTANCE_KIND_LABEL } from "@/lib/compound";
 import { classPath } from "@/lib/class-hubs";
 import { molecularData } from "@/lib/molecular-data";
 import type { profileLayout } from "@/lib/profile-layout";
@@ -13,19 +13,49 @@ import { evidenceDate } from "@/lib/evidence-copy";
 
 type Layout = ReturnType<typeof profileLayout>;
 
+export function MolecularFacts({ compound, molecular, compact = false }: {
+  compound: Compound;
+  molecular: ReturnType<typeof molecularData>;
+  compact?: boolean;
+}) {
+  const { count, precursorCount } = molecular;
+  return (
+    <dl className={`mt-4 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule font-sans [overflow-wrap:anywhere] [&>div]:bg-paper [&>div]:px-4 [&>div]:py-3 [&_dt]:text-sm [&_dt]:text-muted [&_dd]:mt-1 [&_dd]:font-semibold [&_dd]:text-ink ${compact ? "" : "sm:grid-cols-2"}`}>
+      <div>
+        <dt>Residue count</dt>
+        <dd className="tabular-nums">
+          {count === undefined ? "Not yet recorded" : `${count} residues`}
+          {precursorCount !== undefined && (
+            <span className="block text-sm font-normal text-ink-soft">Registry precursor · {precursorCount} residues</span>
+          )}
+        </dd>
+      </div>
+      <div>
+        <dt>Molecular class</dt>
+        <dd><Link prefetch={false} href={classPath(compound.molecularClass)} className="text-nitrogen underline underline-offset-4">
+          {CLASS_META[compound.molecularClass].label}
+        </Link></dd>
+      </div>
+      <div>
+        <dt>Catalog status</dt>
+        <dd>{MARKET_META[compound.market].label}</dd>
+      </div>
+      <div>
+        <dt>{compact ? "Type" : "Filing category"}</dt>
+        <dd>{compact ? SUBSTANCE_KIND_LABEL[compound.kind] : PART_META[compound.part].label}</dd>
+      </div>
+    </dl>
+  );
+}
+
 export function ProfileDetails({ compound, layout }: { compound: Compound; layout: Layout }) {
-  const { count } = molecularData(compound);
   if (layout.lead === "identity") return null;
   return (
     <aside className="min-w-0 rounded-xl border border-rule bg-paper-raised p-5 font-sans text-base sm:p-6">
       {layout.lead === "clinical" && (
         <>
           <h2 className="font-serif text-2xl">Molecular identity</h2>
-          <dl className="mt-2 divide-y divide-rule text-ink-soft [&>div]:flex [&>div]:justify-between [&>div]:gap-3 [&>div]:py-2.5 [&_dd]:text-right [&_dd]:font-semibold">
-            <div><dt>Type</dt><dd>{SUBSTANCE_KIND_LABEL[compound.kind]}</dd></div>
-            <div><dt>Residues</dt><dd>{count ?? "Not recorded"}</dd></div>
-            <div><dt>Class</dt><dd><Link prefetch={false} href={classPath(compound.molecularClass)} className="text-nitrogen hover:underline">{CLASS_META[compound.molecularClass].label}</Link></dd></div>
-          </dl>
+          <MolecularFacts compound={compound} molecular={molecularData(compound)} compact />
           <a href="#architecture" className="inline-block py-2 font-semibold text-nitrogen hover:underline">Explore structure →</a>
         </>
       )}

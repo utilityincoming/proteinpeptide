@@ -15,6 +15,12 @@ try {
       ["semaglutide", "clinical-chart", "architecture"],
     ]) {
       await page.goto(url + slug);
+      const facts = page.locator("dl").filter({ has: page.getByText("Residue count", { exact: true }) });
+      assert.equal(await facts.count(), first === "architecture" ? 1 : 2);
+      const values = await facts.evaluateAll(lists => lists.map(list =>
+        [...list.querySelectorAll("dd")].slice(0, 3).map(item => item.textContent)));
+      for (const row of values) assert.deepEqual(row, values[0]);
+      assert.ok(await facts.evaluateAll(lists => lists.every(list => list.scrollWidth <= list.clientWidth)));
       const card = page.locator('section[aria-labelledby="summary-title"]');
       const claim = card.getByRole("link", { name: /^View claim/ });
       const target = await claim.getAttribute("href");
@@ -67,6 +73,9 @@ try {
       await page.reload();
       await checkCurrent("sources");
     }
+    await page.goto(url + "igf-1-des");
+    const count = page.locator("#architecture dt").filter({ hasText: "Residue count" });
+    assert.match(await count.locator("../dd").innerText(), /^Not yet recorded/);
     await page.close();
     console.log(`Passed at ${width}px`);
   }
