@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
-import { findClinical, type ClinicalClaim } from "@/lib/clinical-research";
+import { chartEndpoints, findClinical, type ClinicalClaim } from "@/lib/clinical-research";
 
 const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-2 font-normal sm:px-3";
-const empty = { q: "", compound: "", source: "", year: "", chart: "" };
+const empty = { q: "", compound: "", source: "", year: "", chart: "", endpoint: "" };
 
 export function Research({ rows }: { rows: ClinicalClaim[] }) {
   const params = useSearchParams();
@@ -14,6 +14,7 @@ export function Research({ rows }: { rows: ClinicalClaim[] }) {
   const sources = [...new Set(rows.map(r => r.source))].sort();
   const years = [...new Set(rows.map(r => r.date.slice(0, 4)).filter(Boolean))].sort().reverse();
   const [filters, setFilters] = useState(() => ({
+    endpoint: chartEndpoints.find(group => group.id === params.get("endpoint"))?.id ?? "",
     chart: params.get("chart") === "1" ? "1" : "",
     q: params.get("q") ?? "",
     compound: [...compounds.keys()].find(s => s === params.get("compound")) ?? "",
@@ -52,17 +53,34 @@ export function Research({ rows }: { rows: ClinicalClaim[] }) {
           {years.map(y => <option key={y}>{y}</option>)}
         </select>
       </label>
-      <label className="col-span-full inline-flex min-h-11 items-center gap-2 text-sm">
-        <input type="checkbox" checked={filters.chart === "1"} className="h-4 w-4 accent-nitrogen"
-          onChange={e => update({ chart: e.target.checked ? "1" : "" })} />
-        Has clinical chart
+      <label className="col-span-full min-w-0 sm:col-span-2">Chart endpoint
+        <select className={field} value={filters.endpoint || (filters.chart ? "all" : "")}
+          onChange={event => {
+            const value = event.target.value;
+            update({ chart: value === "all" ? "1" : "", endpoint: value === "all" ? "" : value });
+          }}>
+          <option value="">All claims</option>
+          <option value="all">All clinical charts</option>
+          <optgroup label="Charted outcomes">
+            {chartEndpoints.map(group => <option key={group.id} value={group.id}>{group.label}</option>)}
+          </optgroup>
+        </select>
       </label>
+      <p className="col-span-full self-end text-sm font-normal text-muted sm:col-span-1 sm:pb-1">
+        Choose an endpoint to see only charts that measure that outcome.
+      </p>
     </div>
     <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 font-sans text-sm">
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
       <button className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
-    {!results.length && <p>No matching claims. Try fewer terms or clear a filter.</p>}
+    {!results.length && (
+      <p>No matching claims. {filters.endpoint ? (
+        <button className="min-h-11 text-nitrogen underline" onClick={() => update({ endpoint: "", chart: "1" })}>
+          Try all chart endpoints
+        </button>
+      ) : "Try fewer terms or clear a filter."}</p>
+    )}
     <ul className="divide-y divide-rule border-t border-rule [overflow-wrap:anywhere]">
       {results.map(r => <li key={r.slug + "/" + r.id} className="grid gap-3 py-5 sm:grid-cols-3">
         <div>
