@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useState } from "react";
+import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { CatalogFilters } from "./CatalogFilters";
 import { CatalogRow } from "./CatalogRow";
 import { useCatalogSearch } from "./useCatalogSearch";
@@ -42,6 +42,7 @@ function CatalogUrlState({ sync }: { sync: (params: URLSearchParams) => void }) 
 }
 
 export function RecordIndex({ parts }: { parts: CatalogParts }) {
+  const input = useRef<HTMLInputElement>(null);
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [interacted, setInteracted] = useState(false);
   const hasAdvanced = Object.entries(filters).some(([key, value]) =>
@@ -74,6 +75,18 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
 
   const count = visible.reduce((sum, part) => sum + part.total, 0);
 
+  const recover = entries && !count && filters.q.trim() &&
+    filterKeys.some(key => key !== "q" && filters[key]);
+  const queryOnly = { ...emptyFilters, q: filters.q };
+  const filtersOnly = { ...filters, q: "" };
+  const queryCount = recover ? searchCatalog(entries, queryOnly).length : 0;
+  const filterCount = recover ? searchCatalog(entries, filtersOnly).length : 0;
+
+  function restore(next: Filters) {
+    update(next);
+    input.current?.focus();
+  }
+
   return (
     <div className="space-y-10">
       <Suspense><CatalogUrlState sync={sync} /></Suspense>
@@ -83,6 +96,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             Search compounds
           </label>
           <input
+            ref={input}
             id="compound-search"
             type="search"
             aria-controls="catalog-results"
@@ -154,9 +168,21 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
         {waiting ? null : visible.length === 0 ? (
           <div className="rounded-xl border border-dashed border-rule px-4 py-5">
             <p className="text-base text-ink">No compounds match.</p>
-            <button type="button" onClick={() => update(emptyFilters)} className="mt-3 min-h-11 text-sm font-semibold text-nitrogen underline">
-              Reset filters
-            </button>
+            <div className="mt-3 flex flex-col items-start text-sm font-semibold text-nitrogen [&>button]:underline">
+              {queryCount > 0 && (
+                <button type="button" onClick={() => restore(queryOnly)} className="min-h-11 text-left">
+                  Keep search and remove filters ({queryCount})
+                </button>
+              )}
+              {filterCount > 0 && (
+                <button type="button" onClick={() => restore(filtersOnly)} className="min-h-11 text-left">
+                  Clear search and keep filters ({filterCount})
+                </button>
+              )}
+              <button type="button" onClick={() => restore(emptyFilters)} className="min-h-11">
+                Reset filters
+              </button>
+            </div>
           </div>
         ) : (
           visible.map((part) => {
