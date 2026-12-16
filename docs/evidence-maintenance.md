@@ -47,3 +47,8 @@ The 2026-12-16 directory release uses published results for SURMOUNT-5 (PMID 403
 - [Linaclotide](https://pubmed.ncbi.nlm.nih.gov/21830967/) reports separate chronic constipation trials. In order of 145 μg, 290 μg and placebo, [303](https://clinicaltrials.gov/study/NCT00730015#results) reports 46/217, 42/216 and 7/209 responders. [01](https://clinicaltrials.gov/study/NCT00765882#results) reports 34/213, 43/202 and 13/215. The registries list groups in different orders.
 - [CHAMPION](https://pubmed.ncbi.nlm.nih.gov/29949473/) compared heat-stable carbetocin with oxytocin. Noninferiority held for the composite outcome only. The second primary outcome used blood loss of at least 1,000 mL alone.
 - [Glucagon crossover study](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722945/) enrolled 77 adults. Only the 75 who completed both visits contributed to the paired efficacy analysis. The chart counts visits meeting the glucose recovery threshold within 30 minutes.
+
+### Sunlight exposure and patient-reported scores
+
+- [Afamelanotide Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4780255/#T2) reports medians over six months in the US and nine months in the EU. Compare within each trial. The article reports 168 randomized across both trials, with 163 in Table 2. The EU placebo median of 0.75 hours in the registry rounds to 0.8 in the paper.
+- [RECONNECT](https://pmc.ncbi.nlm.nih.gov/articles/PMC6819021/) reports differences from placebo. The chart uses the separate main study mean changes on the FSFI desire domain in [301](https://clinicaltrials.gov/study/NCT02333071#results) and [302](https://clinicaltrials.gov/study/NCT02338960#results). Distress is a separate scale where lower scores indicate improvement. Keep the open-label extensions separate.

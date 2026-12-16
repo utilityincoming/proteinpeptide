@@ -15,13 +15,13 @@ export type TrialChart = {
   };
   control?: string;
   table?: { label: string; href: string };
-  unit: " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
+  unit: " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
 };
 
-// Group estimates from the abstract or linked results table, with each comparator after its intervention.
+// Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
   lanreotide: {
@@ -293,6 +293,54 @@ const charts = {
     caption: "Estimated mean HbA1c change at week 24 in percentage points (pp)",
     unit: " pp", decimals: 2, scaleEnd: -2,
     groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
+  },
+  afamelanotide: {
+    claim: "pmid-26132941", pmid: "26132941", trial: "Afamelanotide sunlight trials",
+    table: { label: "Table 2 · Sunlight exposure", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4780255/#T2" },
+    study: {
+      participants: 168,
+      registries: [{ label: "US trial", id: "NCT01605136" }, { label: "EU trial", id: "NCT00979745" }],
+      population: "People with erythropoietic protoporphyria, a condition that can cause severe pain after sunlight exposure.",
+      design: "Two double-blind trials randomized 94 participants in the United States and 74 in the European Union. The primary outcome table includes 89 US and 74 EU participants.",
+      endpoint: "Participants recorded time in direct sunlight without pain. The US study counted hours from 10 a.m. to 6 p.m. over six months. The EU study counted hours from 10 a.m. to 3 p.m. over nine months.",
+      chartLimit: "The observation windows and study durations differed. Compare each group with the placebo group in its own trial.",
+    },
+    title: "Pain-free time in direct sunlight",
+    caption: "Median total hours per participant. The two trials used different daily recording windows and follow-up periods.",
+    unit: " hours", decimals: 1, scaleEnd: 80,
+    groups: [["US · Afamelanotide (6 months)", 69.4], ["US · Placebo (6 months)", 40.8, "comparator"],
+      ["EU · Afamelanotide (9 months)", 6], ["EU · Placebo (9 months)", 0.8, "comparator"]],
+  },
+  bremelanotide: {
+    claim: "pmid-31599840", pmid: "31599840", trial: "RECONNECT",
+    study: {
+      participants: 1267,
+      registries: [{ label: "Study 301", id: "NCT02333071" }, { label: "Study 302", id: "NCT02338960" }],
+      population: "Premenopausal women with hypoactive sexual desire disorder.",
+      design: "Two double-blind phase 3 trials randomized 1,267 women to bremelanotide or placebo for 24 weeks. The paper includes 1,202 women in the efficacy analysis.",
+      endpoint: "The trials measured changes in both desire and related distress. Higher desire scores and lower distress scores indicate improvement. Distress fell by 0.37 points more than placebo in study 301 and 0.29 points more in study 302.",
+      chartLimit: "The bars show mean changes within each group. The paper reports differences versus placebo of 0.30 points in study 301 and 0.42 points in study 302 for desire. The distress measure uses a separate scale.",
+    },
+    title: "Change in sexual desire scores at 24 weeks",
+    caption: "Mean change from baseline on the desire scale of the Female Sexual Function Index. Scores range from 1.2 to 6.",
+    unit: " points", decimals: 2, scaleEnd: 1,
+    groups: [["301 · Bremelanotide", 0.54], ["301 · Placebo", 0.24, "comparator"],
+      ["302 · Bremelanotide", 0.63], ["302 · Placebo", 0.21, "comparator"]],
+  },
+  "interferon-beta": {
+    claim: "pmid-9820297", pmid: "9820297", trial: "PRISMS",
+    table: { label: "Rebif prescribing information · Table 4", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6fcb5d2-8fcd-44fa-a838-b84ee5f44f0f" },
+    study: {
+      participants: 560,
+      population: "People with relapsing-remitting multiple sclerosis at 22 centers in nine countries.",
+      design: "The double-blind trial randomized 189 people to the lower interferon beta-1a group, 184 to the higher group and 187 to placebo. Researchers had clinical data for 533 participants at two years.",
+      endpoint: "Mean number of relapses per participant over two years. Researchers analyzed participants according to their original assignment.",
+      chartLimit: "One person could have several relapses. The average count cannot tell us how many people remained relapse-free.",
+    },
+    title: "Mean relapse count over two years",
+    caption: "Average number of relapses per participant over the full two years. The journal published a correction. See the source note below.",
+    unit: " relapses", decimals: 2, scaleEnd: 3,
+    groups: [["Interferon beta-1a 22 μg", 1.82], ["Interferon beta-1a 44 μg", 1.73], ["Placebo", 2.56, "comparator"]],
   },
   linaclotide: {
     claim: "pmid-21830967", pmid: "21830967", trial: "Linaclotide trials 303 and 01",
@@ -639,6 +687,9 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("afamelanotide", "afamelanotide", "Erythropoietic protoporphyria", "6 and 9 months", "afamelanotide"),
+  study("bremelanotide", "reconnect", "Hypoactive sexual desire disorder", "24 weeks", "bremelanotide"),
+  study("interferon-beta", "prisms", "Relapsing-remitting multiple sclerosis", "24 months", "interferon-beta"),
   study("linaclotide", "linaclotide", "Chronic constipation", "12 weeks", "linaclotide"),
   study("oxytocin", "champion", "Vaginal birth", "After delivery", "oxytocin"),
   study("glucagon", "glucagon", "Type 1 diabetes", "30 minutes", "glucagon"),

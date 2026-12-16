@@ -26,7 +26,7 @@ try {
     await page.goto(url + "?chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
-    assert.equal(await links.count(), 52);
+    assert.equal(await links.count(), 55);
     const studies = page.locator('main a[href$="#clinical-studies"]');
     const pairs = {
       "semaglutide-vs-tirzepatide": ["step-1", "surpass-2", "surmount-5"],
@@ -78,7 +78,7 @@ try {
     await page.waitForURL(url + "?comparison=1");
     assert.equal(await studies.count(), 20);
     await comparison.uncheck();
-    for (const [id, count] of [["cardiovascular", 6], ["weight", 8], ["wound-closure", 2], ["mortality", 1], ["death-cardiovascular", 1], ["vertebral-fractures", 2], ["hba1c", 14], ["pth", 1], ["visceral-fat", 1], ["nocturia", 1], ["solid-meal", 1], ["bowel-response", 2], ["postpartum-bleeding", 1], ["glucose-recovery", 1]]) {
+    for (const [id, count] of [["cardiovascular", 6], ["weight", 8], ["wound-closure", 2], ["mortality", 1], ["death-cardiovascular", 1], ["vertebral-fractures", 2], ["hba1c", 14], ["pth", 1], ["visceral-fat", 1], ["nocturia", 1], ["solid-meal", 1], ["bowel-response", 2], ["postpartum-bleeding", 1], ["glucose-recovery", 1], ["sunlight", 1], ["desire", 1], ["relapses", 1]]) {
       await endpoint.selectOption(id);
       await page.waitForURL(url + "?endpoint=" + id);
       assert.equal(await links.count(), count);

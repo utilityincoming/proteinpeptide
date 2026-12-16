@@ -8,7 +8,11 @@ const notices = new Map<string, Notice>([
   ["27533157", { citation: "JAMA · Incorrect Figures", href: "https://pubmed.ncbi.nlm.nih.gov/28118431/" }],
   ["38330987", { citation: "The Lancet Diabetes & Endocrinology", href: "https://pubmed.ncbi.nlm.nih.gov/41421369/" }],
   ["7984236", { citation: "Nature (1995), 374, p. 479", href: "https://www.nature.com/articles/374479a0" }],
-  ["9820297", { citation: "The Lancet (1999), 353, p. 678" }],
+  ["9820297", {
+    citation: "The Lancet (1999), 353, p. 678",
+    href: "https://doi.org/10.1016/S0140-6736(05)75483-0",
+    detail: "The PubMed abstract and Table 4 of the US prescribing information agree on all three relapse counts. We could not verify what the journal correction changed.",
+  }],
   ["39814420", {
     citation: "BMJ · TESTS trial",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/",

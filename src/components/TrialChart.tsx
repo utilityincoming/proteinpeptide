@@ -49,7 +49,7 @@ export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string })
         ))}
       </dl>
       <div aria-hidden="true" className="mt-2 grid grid-cols-[1fr_auto_1fr] text-sm tabular-nums text-ink-soft">
-        {ticks.map(tick => <span key={tick} className="whitespace-nowrap text-center first:text-left last:text-right">{format(tick)}</span>)}
+        {ticks.map(tick => <span key={tick} className="whitespace-nowrap text-center first:text-left last:text-right">{unit === " relapses" || unit === " points" ? tick : format(tick)}</span>)}
       </div>
       {url && <a data-primary-source="" className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4" href={url}>{chart.trial} results on PubMed</a>}
       {chart.table && (

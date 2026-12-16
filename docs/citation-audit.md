@@ -48,3 +48,9 @@ The production catalog at 1aa5f92 contained 211 claims on 78 profiles and 185 di
 For each added PMID, fetch the MEDLINE record and match the article, authors, scope and dates. Read the DOI from PubmedData/ArticleIdList on the article itself. Reference lists may contain unrelated identifiers. Confirm the DOI through Crossref and the DOI resolver before editing src/lib/pubmed-dois.json. Use null only after confirming that PubMed supplies no DOI. For a new PMC link, check its full-text identifier against the same article and extend the integrity check.
 
 Run npm run check:integrity and the production SEO suite. Keep passage verification dates separate from link checks. Review primary documents and product-specific regulatory decisions separately before changing claims or status.
+
+## PRISMS follow-up · 2026-12-16
+
+[PubMed](https://pubmed.ncbi.nlm.nih.gov/9820297/) cites The Lancet 353(9153), page 678. Crossref identifies the [Department of Error notice](https://doi.org/10.1016/S0140-6736(05)75483-0) on that page. The journal returned HTTP 403, so the correction’s scope remains unresolved. Retain the notice.
+
+[Rebif US prescribing information](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6fcb5d2-8fcd-44fa-a838-b84ee5f44f0f), version 27, Table 4, confirms the same group sizes and mean two-year relapse counts as PubMed. The chart uses 1.82 for 189 participants, 1.73 for 184 and 2.56 for 187 on placebo. The two sources report different percentage reductions. Omit those reductions pending review.

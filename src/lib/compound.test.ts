@@ -1140,7 +1140,7 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "ipamorelin",
+    "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-beta", "ipamorelin",
     "lanreotide", "linaclotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide",
   ]);
@@ -1173,7 +1173,7 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
   for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
-      ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B", "Linaclotide trials 303 and 01"].includes(chart.trial) ? 2 : 1);
+      ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B", "Linaclotide trials 303 and 01", "Afamelanotide sunlight trials", "RECONNECT"].includes(chart.trial) ? 2 : 1);
     for (const [, value] of chart.groups) {
       assert.ok(Math.abs(value) <= Math.abs(chart.scaleEnd), chart.trial);
     }
@@ -1182,6 +1182,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["26132941", 168], ["31599840", 1267], ["9820297", 560],
     ["21830967", 1276], ["29949473", 29645], ["26681725", 77],
     ["20554713", 806], ["31397969", 190], ["25331030", 117],
     ["25011946", 627], ["24443830", 177], ["28097355", 1023],
@@ -1346,6 +1347,9 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     "parenteral-support": ["STEPS"],
     "bowel-response": ["Linaclotide trials 303 and 01", "Plecanatide phase 3"],
     "postpartum-bleeding": ["CHAMPION"],
+    sunlight: ["Afamelanotide sunlight trials"],
+    desire: ["RECONNECT"],
+    relapses: ["PRISMS"],
     "glucose-recovery": ["Glucagon crossover trial"],
     "ovarian-failure": ["POEMS/S0230"],
     stroke: ["TREAT"],
@@ -1540,4 +1544,26 @@ test("CHAMPION and glucagon keep active comparators and distinct primary outcome
   assert.equal(crossover.comparator, "Route comparison");
   assert.match(crossover.caption, /74 of 75 intranasal visits/);
   assert.deepEqual(crossover.groups.map(([, n]) => n), [98.7, 100]);
+});
+
+test("sunlight exposure keeps regional trial durations separate", () => {
+  const chart = profileLayout(getCompound("afamelanotide")!).chart!;
+  assert.deepEqual(chart.groups.map(([, n]) => n), [69.4, 40.8, 6, 0.8]);
+  assert.match(chart.study.endpoint, /6 p\.m\. over six months.*3 p\.m\. over nine months/);
+  assert.deepEqual(chart.study.registries?.map(r => r.id), ["NCT01605136", "NCT00979745"]);
+});
+
+test("RECONNECT plots desire changes by arm and separates distress", () => {
+  const chart = profileLayout(getCompound("bremelanotide")!).chart!;
+  assert.deepEqual(chart.groups.map(([, n]) => n), [0.54, 0.24, 0.63, 0.21]);
+  assert.match(chart.study.endpoint, /Distress fell by 0\.37.*0\.29/);
+  assert.match(chart.study.chartLimit, /0\.30.*0\.42/);
+});
+
+test("PRISMS presents two-year counts alongside its unresolved correction", () => {
+  const chart = profileLayout(getCompound("interferon-beta")!).chart!;
+  assert.equal(chart.unit, " relapses");
+  assert.deepEqual(chart.groups.map(([, n]) => n), [1.82, 1.73, 2.56]);
+  assert.match(chart.table!.href, /dailymed/);
+  assert.match(correctionNotice(chart.pmid)!.detail!, /could not verify/);
 });
