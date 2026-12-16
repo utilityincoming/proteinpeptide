@@ -507,6 +507,58 @@ const topics: Guide[] = [
       { label: "UniProt · human insulin entry", href: "https://www.uniprot.org/uniprotkb/P01308/entry" },
     ],
   },
+  {
+    slug: "blood-cell-protein-modifications",
+    searchDescription: "Compare the N-linked carbohydrate chains on darbepoetin alfa with the polyethylene glycol attached to filgrastim in pegfilgrastim.",
+    title: "Darbepoetin and pegfilgrastim modifications",
+    description: "Darbepoetin alfa and pegfilgrastim illustrate two ways a protein can carry additional material. The labels describe carbohydrate chains in one case and an attached polymer in the other.",
+    question: "What does an amino acid count leave out?",
+    reading: "Darbepoetin alfa has 165 amino acids and five N-linked carbohydrate chains. Recombinant human erythropoietin has three such chains. For pegfilgrastim, the label identifies filgrastim as the protein and polyethylene glycol as the attached polymer. A sequence length counts amino acids alone. To compare whole molecules, check what else each label includes in its description.",
+    pairs: ["darbepoetin-vs-epo", "filgrastim-vs-pegfilgrastim"],
+    sources: [
+      { label: "DailyMed · Aranesp, section 11", href: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0fd36cb9-c4f6-4167-93c9-8530865db3f9&version=161" },
+      { label: "DailyMed · Neulasta, section 11", href: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fdfe5d72-6b80-435a-afa4-c5d74dd852ce&version=161" },
+    ],
+  },
+  {
+    slug: "award-6-noninferiority",
+    searchDescription: "Read the AWARD-6 confidence interval for HbA1c change alongside the noninferiority margin for dulaglutide versus liraglutide.",
+    title: "Dulaglutide and liraglutide in AWARD-6",
+    description: "AWARD-6 compared changes in HbA1c after 26 weeks in people with type 2 diabetes taking metformin. The trial specified how much smaller a reduction with dulaglutide could be and still meet its primary goal.",
+    question: "How could AWARD-6 meet its goal when the confidence interval included zero?",
+    reading: "The estimated difference in HbA1c change, dulaglutide minus liraglutide, was −0.06 percentage points. The 95% confidence interval ran from −0.19 to 0.07. Its upper end fell below the prespecified noninferiority margin of 0.4 percentage points. The interval also included zero, so the trial left open the possibility of no difference between groups.",
+    pairs: ["dulaglutide-vs-liraglutide"],
+    sources: [
+      { label: "Dungan et al. · PMID 25018121", href: "https://pubmed.ncbi.nlm.nih.gov/25018121/" },
+    ],
+  },
+  {
+    slug: "constipation-trial-endpoints",
+    searchDescription: "How linaclotide and plecanatide trials used weekly bowel movement counts to assess response over 12 weeks.",
+    title: "Linaclotide and plecanatide trial endpoints",
+    description: "The linaclotide and plecanatide studies tracked complete spontaneous bowel movements over 12 weeks. Their response rates depend on how investigators combined weekly observations.",
+    question: "How does a weekly count become a trial response?",
+    reading: "In the linaclotide trials, a qualifying week required at least three complete spontaneous bowel movements and at least one more than at baseline. Participants needed nine qualifying weeks out of twelve. The plecanatide study reported the proportion meeting a durable response criterion. Before comparing percentages, check the timing requirements and the placebo response in each study. The trials compared each drug with placebo. None compared the two drugs directly.",
+    pairs: ["linaclotide-vs-plecanatide"],
+    sources: [
+      { label: "Lembo et al. · PMID 21830967", href: "https://pubmed.ncbi.nlm.nih.gov/21830967/" },
+      { label: "Miner et al. · PMID 28169285", href: "https://pubmed.ncbi.nlm.nih.gov/28169285/" },
+    ],
+  },
+  {
+    slug: "reproductive-study-timing",
+    searchDescription: "Compare time to a first period after histrelin implant removal with symptom assessment schedules in leuprolide and nafarelin studies.",
+    title: "Histrelin, leuprolide and nafarelin study timelines",
+    description: "A study can report how long participants waited for an event or when researchers assessed symptoms. These three papers use months, weeks and days to answer different questions.",
+    question: "When does a study duration tell us how long an event took?",
+    reading: "After histrelin implant removal, 26 of 30 girls treated for central precocious puberty reached their first period during follow-up. The average of 12.75 months applies to those 26 girls. In two endometriosis trials, investigators followed pelvic pain over 48 weeks or compared symptom and sign scores at 90 and 180 days. Those schedules alone cannot tell us when participants first felt relief.",
+    pairs: ["histrelin-vs-leuprolide", "leuprolide-vs-nafarelin"],
+    sources: [
+      { label: "Fisher et al. · PMID 24433825", href: "https://pubmed.ncbi.nlm.nih.gov/24433825/" },
+      { label: "Guzick et al. · PMID 21300339", href: "https://pubmed.ncbi.nlm.nih.gov/21300339/" },
+      { label: "Cheng et al. · PMID 16038370", href: "https://pubmed.ncbi.nlm.nih.gov/16038370/" },
+    ],
+  },
 ];
 
 export const guides = topics.map(topic => ({
@@ -523,6 +575,11 @@ export const guides = topics.map(topic => ({
 
 // Guides can share a research question even when they cover different compounds.
 const readingGroups = [
+  ["blood-cell-protein-modifications", "blood-cell-colonies"],
+  ["award-6-noninferiority", "metabolic-trial-design"],
+  ["constipation-trial-endpoints", "endocrine-trial-definitions"],
+  ["reproductive-study-timing", "reproductive-peptides"],
+
   ["ferritin-subunits", "mitochondrial-iron-storage", "iron-binding-capacity"],
   ["adult-hemoglobin", "hemoglobin-and-myoglobin", "muscle-and-brain-globins"],
   ["superoxide-dismutase-locations", "superoxide-and-peroxide"],
