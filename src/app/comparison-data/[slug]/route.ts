@@ -1,5 +1,6 @@
 import type { ComparisonRecord } from "@/components/Comparison";
-import { compounds, getCompound, relatedCompounds } from "@/lib/catalog";
+import { compounds, getCompound } from "@/lib/catalog";
+import { relatedCompounds } from "@/lib/related-compounds";
 import { CLASS_META, MARKET_META, citedClaims, groupClaimsByTier } from "@/lib/compound";
 import { evidenceStatus } from "@/lib/evidence-copy";
 import { molecularData } from "@/lib/molecular-data";

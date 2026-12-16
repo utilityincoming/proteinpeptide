@@ -545,6 +545,7 @@ class ProductionSEO(unittest.TestCase):
             entries = ElementTree.parse(response).getroot()
         # Reuse the metadata requests to audit links in the initial HTML.
         class_comparisons = []
+        record_links = {}
         destinations = set()
         edges = {}
         targets = {}
@@ -654,6 +655,20 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(meta["twitter:title"], meta["og:title"])
                     self.assertTrue(meta["og:image"])
                     self.assertTrue(meta["twitter:image"])
+
+                if path.startswith("/compounds/"):
+                    section = page.html.split('id="related"', 1)[1].split("</section>", 1)[0]
+                    links = re.findall(r'href="(/compounds/[^"#?]+)"', section)
+                    self.assertNotIn(path, links)
+                    self.assertEqual(len(links), len(set(links)))
+                    self.assertLessEqual(len(links), 6)
+                    record_links[path] = links
+
+        records = {path for path in targets if path.startswith("/compounds/")}
+        self.assertEqual(set(record_links), records)
+        self.assertEqual({link for links in record_links.values() for link in links}, records)
+        self.assertIn("/compounds/tirzepatide", record_links["/compounds/semaglutide"][:3])
+        self.assertIn("/compounds/igf-1-lr3", record_links["/compounds/igf-1-des"][:3])
 
         # Each pair belongs to one class and should appear there exactly once.
         self.assertCountEqual(class_comparisons, [p for p in targets if p.startswith("/compare/")])

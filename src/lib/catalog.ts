@@ -1,5 +1,4 @@
 import { referenceProteins } from "./reference-proteins";
-import { comparisonPeers } from "./featured-pairs";
 import { additions, reviewEntry } from "./research";
 import { catalogStubs } from "./catalog-stubs";
 import {
@@ -445,28 +444,6 @@ export function catalogByClass(): {
 
 export function compoundStatus(compound: Compound): "stub" | "monograph" {
   return isStub(compound) ? "stub" : "monograph";
-}
-
-/**
- * Other compounds a reader is likely to want next: same molecular class first,
- * then others in the same catalog part. The compound itself is never returned.
- */
-export function relatedCompounds(compound: Compound, limit = 6): Compound[] {
-  const peers = comparisonPeers(compound.slug);
-  const sameClass = compounds.filter(
-    (entry) => entry.slug !== compound.slug && entry.molecularClass === compound.molecularClass,
-  );
-  sameClass.sort((a, b) => Number(peers.has(b.slug)) - Number(peers.has(a.slug)));
-  if (sameClass.length >= limit) return sameClass.slice(0, limit);
-
-  const seen = new Set(sameClass.map((entry) => entry.slug));
-  const samePart = compounds.filter(
-    (entry) =>
-      entry.slug !== compound.slug &&
-      entry.part === compound.part &&
-      !seen.has(entry.slug),
-  );
-  return [...sameClass, ...samePart].slice(0, limit);
 }
 
 export function catalogByPart(): {

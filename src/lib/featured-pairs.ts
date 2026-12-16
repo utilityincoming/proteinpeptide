@@ -4717,10 +4717,3 @@ export const featuredPairs: Record<string, {
     citations: ["pmid-37366315", "semaglutide-step1"],
   },
 };
-
-export function comparisonPeers(slug: string) {
-  return new Set(Object.keys(featuredPairs)
-    .map(pair => pair.split("-vs-"))
-    .filter(pair => pair.includes(slug))
-    .flat());
-}
