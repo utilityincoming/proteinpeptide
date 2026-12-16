@@ -1,3 +1,4 @@
+import { joinIdentifiers } from "./search-text";
 import type { CatalogPart, SubstanceKind, EvidenceTier, MarketLabel, MolecularClass } from "./compound";
 
 export type SearchEntry = {
@@ -35,7 +36,7 @@ export function readFilters(params: URLSearchParams): Filters {
 }
 
 export function searchCatalog(entries: SearchEntry[], filters: Filters): SearchEntry[] {
-  const terms = filters.q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const terms = joinIdentifiers(filters.q.toLowerCase()).trim().split(/\s+/).filter(Boolean);
   return entries.filter((entry) =>
     (!filters.tier || entry.tiers.some((tier) => tier === filters.tier)) &&
     (!filters.market || entry.market === filters.market) &&
@@ -48,6 +49,7 @@ export function searchCatalog(entries: SearchEntry[], filters: Filters): SearchE
     (!filters.cited || entry.verified) &&
     (!filters.chart || entry.hasChart) &&
     terms.every((term) => entry.text.includes(term) ||
+      (/\d/.test(term) && joinIdentifiers(entry.text).includes(term)) ||
       entry.sequences.some((sequence) => sequence.includes(term.replace(/-/g, "")) && /[a-z]/.test(term))),
   );
 }

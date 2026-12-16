@@ -1347,3 +1347,20 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   assert.deepEqual(findClinical(rows, { ...selected, year: "2020" }), []);
   assert.deepEqual(findClinical(rows, { ...selected, source: "FDA" }), []);
 });
+
+test("numbered compound labels stay together across search and comparison routes", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const catalog: SearchEntry[] = await catalogSearch().json();
+  for (const query of ["GHRP 6", "GHRP-6", "GHRP‑6", "ghrp6"]) {
+    const result = paletteResults(entries, query, false);
+    assert.equal(result.destination?.href, "/compounds/ghrp-6", query);
+    assert.equal(result.groups[0].items[0].name, "GHRP-6");
+    assert.ok(!jumpResults(entries, query, false).some(e => e.href === "/compounds/ghrp-2"));
+    const slugs = searchCatalog(catalog, { ...emptyFilters, q: query }).map(e => e.slug);
+    assert.ok(slugs.includes("ghrp-6"));
+    assert.ok(!slugs.includes("ghrp-2"));
+  }
+  assert.equal(paletteResults(entries, "GHRP 6 vs GHRP 2", false).destination?.href, "/compare/ghrp-2-vs-ghrp-6");
+  assert.equal(paletteResults(entries, "IGF 1 DES", false).destination?.href, "/compounds/igf-1-des");
+  assert.equal(paletteResults(entries, "GHRP 7", false).destination, undefined);
+});
