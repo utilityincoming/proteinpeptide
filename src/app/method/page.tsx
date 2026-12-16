@@ -54,11 +54,11 @@ export default function MethodPage() {
       <EvidenceTierSpectrum />
       <section id="evidence-tiers" aria-labelledby="evidence-tiers-title" className="mt-10 scroll-mt-24">
         <h2 id="evidence-tiers-title" className="font-serif text-2xl text-ink">Evidence tiers</h2>
-        <p className="mt-2 font-sans text-sm text-muted">The tier identifies the source. A clinical label can describe a product label or a human study. Check the population, comparator and endpoint before applying a result. Animal and cell studies cannot establish a human benefit.</p>
+        <p className="mt-2 text-sm text-muted">The tier identifies the source. A clinical label can describe a product label or a human study. Check the population, comparator and endpoint before applying a result. Animal and cell studies cannot establish a human benefit.</p>
         <ol className="mt-4 space-y-4">
           {EVIDENCE_TIERS.map((tier) => (
             <li key={tier} className="border-b border-rule pb-3">
-              <p className="font-sans text-xs font-semibold tracking-[0.12em] text-ink uppercase">
+              <p className="text-xs font-semibold tracking-[0.12em] text-ink uppercase">
                 {TIER_META[tier].short} · {TIER_META[tier].label}
               </p>
               <p className="mt-1 text-ink-soft">{TIER_META[tier].meaning}</p>
@@ -88,7 +88,7 @@ export default function MethodPage() {
           A catalog label describes the entry as a whole. An evidence tier
           describes the source behind a specific claim.
         </p>
-        <ul className="mt-4 space-y-2 font-sans text-sm text-ink-soft">
+        <ul className="mt-4 space-y-2 text-sm text-ink-soft">
           {Object.values(MARKET_META).map((meta) => (
             <li key={meta.id}>{meta.label}</li>
           ))}

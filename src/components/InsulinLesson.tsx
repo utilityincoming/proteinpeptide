@@ -10,7 +10,7 @@ export function InsulinLesson({ humanSource, lisproSource }: { humanSource: Clai
     <section id="insulin-lesson" aria-labelledby="insulin-lesson-title" className="my-8 scroll-mt-24 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
       <h2 id="insulin-lesson-title" className="font-serif text-2xl text-ink">Find the two reversed residues</h2>
       <p className="mt-2 text-ink-soft">Compare the last six residues of the mature B chains. Which two positions differ?</p>
-      <table className="mt-4 border-collapse text-left font-sans text-sm">
+      <table className="mt-4 border-collapse text-left text-sm">
         <thead>
           <tr>
             <th scope="col" className="pr-2 font-semibold text-muted sm:pr-4">Mature chain</th>
@@ -29,7 +29,7 @@ export function InsulinLesson({ humanSource, lisproSource }: { humanSource: Clai
         </tbody>
       </table>
       <details className="mt-4 rounded-lg border border-rule px-3 py-2">
-        <summary className="min-h-11 cursor-pointer py-3 font-sans font-semibold text-nitrogen">Reveal the positions and check the sources</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Reveal the positions and check the sources</summary>
         <p className="text-ink-soft">B28 and B29 are reversed. Human insulin has proline then lysine (P–K). Insulin lispro has lysine then proline (K–P).</p>
         <div className="my-4 space-y-3">
 
@@ -39,7 +39,7 @@ export function InsulinLesson({ humanSource, lisproSource }: { humanSource: Clai
         </div>
       </details>
       <details className="mt-3 rounded-lg border border-rule px-3 py-2">
-        <summary className="min-h-11 cursor-pointer py-3 font-sans font-semibold text-nitrogen">What can you conclude from the sequence alone?</summary>
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">What can you conclude from the sequence alone?</summary>
         <p className="text-ink-soft">The sequence establishes which residues differ. A comparison of onset, duration, or outcomes requires separate clinical or pharmacology evidence.</p>
       </details>
     </section>
@@ -48,7 +48,7 @@ export function InsulinLesson({ humanSource, lisproSource }: { humanSource: Clai
 
 export function InsulinLessonLink() {
   return (
-    <Link href="/compare/insulin-vs-insulin-lispro#insulin-lesson" className="font-sans text-sm font-semibold text-nitrogen underline underline-offset-2">
+    <Link href="/compare/insulin-vs-insulin-lispro#insulin-lesson" className="text-sm font-semibold text-nitrogen underline underline-offset-2">
       Try the insulin and lispro sequence lesson
     </Link>
   );

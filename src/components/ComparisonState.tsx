@@ -114,7 +114,7 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
   if (ready && !included && selected.length === 1) {
     return <Link href={comparisonHref([...selected, slug])} onClick={() => toggle(slug)}
       aria-label={`Compare ${name} with the selected compound`}
-      className={`inline-flex min-h-11 items-center font-sans text-sm font-semibold ${style}`}>
+      className={`inline-flex min-h-11 items-center text-sm font-semibold ${style}`}>
       + Compare
     </Link>;
   }
@@ -126,7 +126,7 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
       aria-label={`${included ? "Remove from comparison" : label} · ${name}${full ? ", comparison full" : ""}`}
       aria-pressed={included}
       onClick={() => toggle(slug)}
-      className={`min-h-11 shrink-0 font-sans text-sm font-semibold ${style}`}
+      className={`min-h-11 shrink-0 text-sm font-semibold ${style}`}
     >
       {included ? "Remove" : label}
     </button>

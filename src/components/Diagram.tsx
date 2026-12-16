@@ -18,7 +18,7 @@ export function Diagram({
       aria-label={title}
       aria-describedby={descriptionId}
       viewBox={`0 0 300 ${height}`}
-      className="block h-auto w-full max-w-[450px] fill-current font-sans text-ink"
+      className="block h-auto w-full max-w-[450px] fill-current text-ink"
       fontSize="14"
     >
       <title>{title}</title>
@@ -40,7 +40,7 @@ export function Figure({
       <figcaption className="border-b border-rule px-4 py-3 font-serif text-xl text-ink">
         {title}
       </figcaption>
-      <div className="space-y-4 px-4 py-4 font-sans text-sm text-ink-soft">
+      <div className="space-y-4 px-4 py-4 text-sm text-ink-soft">
         {children}
       </div>
     </figure>

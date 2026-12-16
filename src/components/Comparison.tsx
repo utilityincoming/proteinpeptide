@@ -64,7 +64,7 @@ export function Comparison({ records }: { records: Option[] }) {
 
   return (
     <>
-      <div className="my-6 flex flex-wrap items-center gap-x-5 gap-y-2 font-sans">
+      <div className="my-6 flex flex-wrap items-center gap-x-5 gap-y-2">
         <form className="flex flex-wrap items-center gap-2" onSubmit={(event) => {
           event.preventDefault();
           if (!candidate || selected.includes(candidate) || selected.length === 4) return;
@@ -102,13 +102,13 @@ export function Comparison({ records }: { records: Option[] }) {
         <div className="mb-6">
           <AlignmentViewer tracks={withSequence.map(({ name, molecular }) => ({ name, chains: molecular.chains }))} />
           {withoutSequence.length > 0 && (
-            <p className="mt-2 font-sans text-sm text-muted">
+            <p className="mt-2 text-sm text-muted">
               Not aligned (no cited standard-residue sequence): {withoutSequence.map(({ name }) => name).join(", ")}.
             </p>
           )}
         </div>
       )}
-      {selected.length < 2 && <p className="mb-6 font-sans text-muted">Choose at least two compounds to compare.</p>}
+      {selected.length < 2 && <p className="mb-6 text-muted">Choose at least two compounds to compare.</p>}
       <div className="comparison-grid grid gap-3" style={{ "--comparison-columns": Math.max(2, selected.length) } as React.CSSProperties}>
         {selected.map(key => {
           const record = details[key];
@@ -139,7 +139,7 @@ export function Comparison({ records }: { records: Option[] }) {
               <div className="comparison-fields space-y-5 px-4 py-4">
                 <div>
                   <h3 className={heading}>Molecular data and status</h3>
-                  <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 font-sans text-sm [&_dd]:break-words [&_dt]:text-muted">
+                  <dl className="mt-2 grid grid-cols-[auto_minmax(0,1fr)] gap-x-3 gap-y-1 text-sm [&_dd]:break-words [&_dt]:text-muted">
                     <dt>Catalog status</dt><dd>{market}</dd>
                     <dt>Evidence status</dt><dd>{status}</dd>
                     <dt>Category</dt><dd>{category}</dd>
@@ -164,17 +164,17 @@ export function Comparison({ records }: { records: Option[] }) {
                     {claims.map((claim) => (
                       <li key={claim.id} className="space-y-1 border-t border-rule pt-2 text-sm">
 
-                        {claim.placeholder && <p className="font-sans text-stub">Placeholder citation</p>}
+                        {claim.placeholder && <p className="text-stub">Placeholder citation</p>}
                         <p>{claim.text}</p>
                         <ClaimSource claim={claim} />
-                        <Link href={`/compounds/${slug}#claim-${claim.id}`} className="font-sans text-nitrogen underline">Open catalog claim</Link>
+                        <Link href={`/compounds/${slug}#claim-${claim.id}`} className="text-nitrogen underline">Open catalog claim</Link>
                       </li>
                     ))}
                   </ul> : <p className="mt-1 text-sm text-muted">No cited claims</p>}
                 </div>
                 <div>
                   <h3 className={heading}>Nearby catalog records</h3>
-                  {related.length ? <ul className="mt-1 space-y-1 font-sans text-sm">
+                  {related.length ? <ul className="mt-1 space-y-1 text-sm">
                     {related.map((item) => (
                       <li key={item.slug}><Link href={`/compounds/${item.slug}`} className="text-nitrogen underline">{item.name}</Link> · {item.market}</li>
                     ))}

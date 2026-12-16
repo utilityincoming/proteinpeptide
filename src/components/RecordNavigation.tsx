@@ -68,7 +68,7 @@ export function RecordNavigation({ findingId, structureFirst }: Props) {
     </a>
   ));
   return (
-    <nav ref={nav} aria-label="On this record" className="sticky top-[var(--sticky-header-offset,0px)] z-20 border-b border-rule bg-paper-raised font-sans font-semibold">
+    <nav ref={nav} aria-label="On this record" className="sticky top-[var(--sticky-header-offset,0px)] z-20 border-b border-rule bg-paper-raised font-semibold">
       <div className="mx-auto hidden max-w-5xl gap-8 px-8 sm:flex">{links}</div>
       <details className="relative px-5 text-sm sm:hidden"
         onKeyDown={event => {

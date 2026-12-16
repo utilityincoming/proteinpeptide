@@ -44,7 +44,7 @@ export function Explorer() {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
   return (
-    <div className="mt-7 grid items-start gap-6 font-sans text-sm lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="mt-7 grid items-start gap-6 text-sm lg:grid-cols-[17rem_minmax(0,1fr)]">
       <aside aria-label="Filters" className="space-y-4 rounded-xl border border-rule bg-paper-raised p-4">
         <div className="flex items-center justify-between">
           <h2 className="font-serif text-2xl">Filters</h2>

@@ -34,7 +34,7 @@ export default function ClinicalResearch() {
       <p className="mt-3 max-w-3xl text-ink-soft">
         Search {rows.length} <Link className="text-nitrogen underline" href="/method#evidence-tiers">clinical claims</Link> across {new Set(rows.map(r => r.slug)).size} compounds in the catalog.
       </p>
-      <details className="mb-3 max-w-3xl font-sans text-sm text-ink-soft">
+      <details className="mb-3 max-w-3xl text-sm text-ink-soft">
         <summary className="min-h-11 py-3 font-semibold text-nitrogen">How claims and sources relate</summary>
         <p className="pb-3">
           The directory includes human studies and regulatory records. Dates refer to the source.

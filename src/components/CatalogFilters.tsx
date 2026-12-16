@@ -9,7 +9,7 @@ export function CatalogFilters({ filters, update }: {
 }) {
   return (
     <>
-      <div className="mt-2 grid gap-3 font-sans text-sm font-semibold sm:grid-cols-2">
+      <div className="mt-2 grid gap-3 text-sm font-semibold sm:grid-cols-2">
         <label>
           Evidence tier
           <select className={field} value={filters.tier} onChange={(event) => update("tier", event.target.value)}>
@@ -52,7 +52,7 @@ export function CatalogFilters({ filters, update }: {
           <input className={field} type="number" min="0" step="any" value={filters.maxWeight} onChange={(event) => update("maxWeight", event.target.value)} />
         </label>
       </div>
-      <p className="mt-2 font-sans text-xs text-muted">Molar mass and residue filters match records with those values available from cited data.</p>
+      <p className="mt-2 text-xs text-muted">Molar mass and residue filters match records with those values available from cited data.</p>
     </>
   );
 }

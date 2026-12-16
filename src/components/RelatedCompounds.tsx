@@ -25,7 +25,7 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
       <h2 id="related-title" className="font-serif text-2xl text-ink">
         Related compounds
       </h2>
-      <p className="mt-1 font-sans text-sm text-muted">
+      <p className="mt-1 text-sm text-muted">
         Other entries filed under {classLabel.toLowerCase()} and nearby in the catalog.
       </p>
       {compound.molecularClass === "melanocortin" && (
@@ -49,7 +49,7 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
         </nav>
       )}
       {related.length === 0 ? (
-        <p className="mt-4 font-sans text-sm text-muted">No nearby record is filed for this entry.</p>
+        <p className="mt-4 text-sm text-muted">No nearby record is filed for this entry.</p>
       ) : (
       <ul className="mt-4">
         {related.map((entry) => {
@@ -68,7 +68,7 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
                 <span className="min-w-0 font-serif text-lg text-ink transition-colors group-hover:text-nitrogen">
                   {entry.name}
                 </span>
-                <span className="col-start-2 font-sans text-xs tracking-[0.12em] text-ink-soft uppercase sm:col-start-auto sm:text-right">
+                <span className="col-start-2 text-xs tracking-[0.12em] text-ink-soft uppercase sm:col-start-auto sm:text-right">
                   {MARKET_META[entry.market].label}
                   {" · "}
                   {status === "stub"
@@ -110,7 +110,7 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
       )}
       <Link prefetch={false}
         href="/#record"
-        className="mt-4 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
+        className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4"
       >
         Browse the full catalog
       </Link>

@@ -13,7 +13,7 @@ export function JournalCorrection({ claim }: { claim: Claim }) {
   const notice = correctionNotice(studyId(claim));
   if (!notice) return null;
   return (
-    <p className="mt-1 font-sans text-sm text-muted border-l-2 border-rule pl-3">
+    <p className="mt-1 text-sm text-muted border-l-2 border-rule pl-3">
       <strong>Journal correction</strong>{" · "}
       {notice.href ? (
         <a className="text-nitrogen underline underline-offset-2" href={notice.href}>
@@ -33,7 +33,7 @@ export function ClaimSource({ claim }: { claim: Claim }) {
   const pmid = studyId(claim);
 
   return (
-    <div className="space-y-1 font-sans text-sm leading-relaxed text-muted">
+    <div className="space-y-1 text-sm leading-relaxed text-muted">
       <p>
         <TierBadge tier={claim.tier} /> {claim.locator && title}{" "}
         {href ? (

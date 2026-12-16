@@ -45,15 +45,15 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           <Breadcrumbs compound={compound} />
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
-              <p className="font-sans text-xs font-semibold tracking-widest text-reference uppercase">
+              <p className="text-xs font-semibold tracking-widest text-reference uppercase">
                 {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link prefetch={false} href={classPath(compound.molecularClass)} className="hover:underline">{classLabel}</Link> · {MARKET_META[compound.market].label}
               </p>
               <h1 className="mt-1 font-serif text-4xl leading-tight tracking-tight text-ink [overflow-wrap:anywhere] sm:text-[3.25rem]">{compound.name}</h1>
               {compound.aliases.length > 0 && compound.slug !== "insulin" && compound.slug !== "insulin-lispro" && (
-                <p className="mt-1 font-sans text-base text-muted [overflow-wrap:anywhere]">Other catalog search terms · {compound.aliases.join(", ")}</p>
+                <p className="mt-1 text-base text-muted [overflow-wrap:anywhere]">Other catalog search terms · {compound.aliases.join(", ")}</p>
               )}
             </div>
-            <div className="shrink-0 font-sans text-sm lg:text-right">
+            <div className="shrink-0 text-sm lg:text-right">
               <div className="flex flex-wrap items-center gap-2 lg:justify-end">
                 <CompareButton slug={compound.slug} name={compound.name} />
                 {!!sources.length && <a href="#sources" className="inline-flex min-h-11 items-center rounded-lg border border-rule bg-paper-raised px-3 font-semibold text-nitrogen hover:underline">
@@ -64,7 +64,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             </div>
           </div>
           {!stub && (
-            <details className="mt-3 font-sans text-sm text-ink-soft">
+            <details className="mt-3 text-sm text-ink-soft">
               <summary className="cursor-pointer text-nitrogen">Review history and source checks</summary>
               <p className="mt-3">Record review · {compound.lastReviewed}. Each date below applies to the linked passage. The citation lists the source date separately.</p>
               <ul className="my-3 space-y-2">
@@ -105,7 +105,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             {lead !== "identity" && <CompoundSequenceDiagram compound={compound} />}
             {illustration && (
               <>
-                <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
+                <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">
                   Jump to evidence
                 </a>
                 {illustration}
@@ -122,13 +122,13 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                         {cited ? (
                           <a
                             href={`#tier-${tier}`}
-                            className="inline-flex min-h-11 items-center border border-rule bg-paper-raised px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-ink uppercase"
+                            className="inline-flex min-h-11 items-center border border-rule bg-paper-raised px-2 text-[0.65rem] font-semibold tracking-wide text-ink uppercase"
                           >
                             {TIER_META[tier].short}
                           </a>
                         ) : (
                           <span
-                            className="inline-flex min-h-11 items-center border border-dashed border-rule px-2 font-sans text-[0.65rem] font-semibold tracking-wide text-muted uppercase"
+                            className="inline-flex min-h-11 items-center border border-dashed border-rule px-2 text-[0.65rem] font-semibold tracking-wide text-muted uppercase"
                             title={`${TIER_META[tier].label}, none cited`}
                           >
                             {TIER_META[tier].short}
@@ -139,7 +139,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                   })}
                 </ul>
               </div>
-              <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
+              <p className="mt-4 border-l-2 border-rule pl-3 text-sm leading-relaxed text-muted">
                 Each entry lists its source and{" "}
                 <Link prefetch={false} href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
                   evidence tier
@@ -156,7 +156,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                       </h3>
                       <TierBadge tier={group.tier} />
                     </header>
-                    <p className="mt-2 font-sans text-sm text-muted">
+                    <p className="mt-2 text-sm text-muted">
                       {group.meta.meaning}
                     </p>
                     <ul className="mt-4 space-y-6">
@@ -168,7 +168,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                           className="grid scroll-mt-36 gap-2 rounded-lg target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
                         >
                           {claim.placeholder && (
-                              <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 font-sans text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
+                              <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
                                 Placeholder citation
                               </span>
                             )}
@@ -181,7 +181,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                             <a
                               href={`#claim-${claim.id}`}
                               aria-describedby={`claim-text-${claim.id}`}
-                              className="inline-flex min-h-11 items-center rounded-sm font-sans text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen"
+                              className="inline-flex min-h-11 items-center rounded-sm text-sm text-nitrogen underline decoration-nitrogen/40 underline-offset-4 hover:decoration-nitrogen"
                             >
                               Link to this claim
                             </a>
@@ -214,7 +214,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         ) : (
           <section id="claims" className="mt-8 scroll-mt-36 rounded-xl border border-dashed border-stub bg-stub-wash px-4 py-4">
             <h2 className="font-serif text-2xl text-ink">Claims</h2>
-            <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">
+            <p className="mt-2 text-sm leading-relaxed text-ink-soft">
               No claim on this record is shown with a named source. Nothing here is offered as established.
             </p>
           </section>

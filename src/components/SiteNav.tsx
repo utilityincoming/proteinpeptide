@@ -94,7 +94,7 @@ export function SiteNav() {
   const tools = ["/explore", "/molecular-reference", "/clinical-research", "/regulatory"].includes(pathname);
 
   return (
-    <nav ref={nav} aria-label="Main navigation" className="flex items-center font-sans lg:flex-1 lg:gap-8"
+    <nav ref={nav} aria-label="Main navigation" className="flex items-center lg:flex-1 lg:gap-8"
       onClick={event => {
         if (event.target instanceof Element && event.target.closest("a")) setPanel(null);
       }}>

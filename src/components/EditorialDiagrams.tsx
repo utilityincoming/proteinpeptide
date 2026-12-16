@@ -86,7 +86,7 @@ export function GlossaryDiagrams() {
           className="scroll-mt-24 rounded-xl border border-rule bg-paper-raised p-4"
         >
           <dt className="font-serif text-xl">{title}</dt>
-          <dd className="mt-2 space-y-2 font-sans text-ink-soft">
+          <dd className="mt-2 space-y-2 text-ink-soft">
             <Diagram title={title} description={description} height={50}>
               <path
                 d={path}

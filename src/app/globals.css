@@ -77,7 +77,6 @@ body {
     transparent 60%
   );
   color: var(--ink);
-  font-family: var(--font-serif), Georgia, serif;
   text-rendering: optimizeLegibility;
 }
 

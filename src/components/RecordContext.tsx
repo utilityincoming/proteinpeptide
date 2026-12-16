@@ -18,7 +18,7 @@ export function Breadcrumbs({ compound }: { compound: Compound }) {
 
   return (
     <nav aria-label="Breadcrumb" className="mb-3">
-      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
+      <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted">
         {crumbs.map((crumb) => (
           <li key={crumb.href} className="flex items-center gap-x-1.5">
             <Link prefetch={false}
@@ -44,18 +44,18 @@ export function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: b
   return (
     <aside id="sources" className="mt-10 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
       <h2 className="font-serif text-2xl">Sources</h2>
-      <ul className="my-3 divide-y divide-rule font-sans text-sm">
+      <ul className="my-3 divide-y divide-rule text-sm">
         {sources.map(({ key, href, title }) => (
           <li key={key} className="py-2.5 [overflow-wrap:anywhere]">
             {href ? <a href={href} className="text-nitrogen underline underline-offset-2">{title}</a> : title}
           </li>
         ))}
       </ul>
-      <p className="mt-1 font-sans text-sm leading-relaxed text-muted">
+      <p className="mt-1 text-sm leading-relaxed text-muted">
         Cited entries are grouped by evidence tier. Dates distinguish documents from registry lookups.
         {showPlaceholders && " A placeholder citation still needs checking against the original document."}
       </p>
-      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm">
+      <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
         <Link prefetch={false} href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
           How we cite claims
         </Link>

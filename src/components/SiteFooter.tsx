@@ -36,7 +36,7 @@ const linkStyle = "inline-flex min-h-11 items-center py-1 text-ink-soft underlin
 
 export function SiteFooter() {
   return (
-    <footer data-nosnippet="" className="border-t border-rule bg-[#eff4fa] font-sans dark:bg-paper-raised">
+    <footer data-nosnippet="" className="border-t border-rule bg-[#eff4fa] dark:bg-paper-raised">
       <div className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 lg:pt-10">
         <div className="grid gap-7 pb-6 lg:grid-cols-[1fr_2.55fr] lg:gap-12 lg:pb-8">
           <div>

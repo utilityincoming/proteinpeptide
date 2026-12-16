@@ -76,7 +76,7 @@ export default function StoryPage() {
           alt="Three cylindrical Iletin insulin packages with wooden caps and printed Lilly labels."
           className="h-auto w-full rounded-xl border border-rule"
         />
-        <figcaption className="mt-2 font-sans text-sm text-muted">
+        <figcaption className="mt-2 text-sm text-muted">
           Eli Lilly’s Iletin insulin packaging, about 1930. The label names both
           Lilly and the University of Toronto.{" "}
           <a
@@ -112,7 +112,7 @@ export default function StoryPage() {
                 </> : beat.answer}
               </p>
               {beat.year === "1923" && (
-                <p className="mt-2 font-sans text-sm">
+                <p className="mt-2 text-sm">
                   <a
                     href="https://www.sciencehistory.org/education/scientific-biographies/frederick-banting-charles-best-james-collip-and-john-macleod/"
                     className="text-nitrogen underline decoration-nitrogen/30 underline-offset-2 hover:decoration-nitrogen"
@@ -123,7 +123,7 @@ export default function StoryPage() {
               )}
               <div className="mt-4 border-l-2 border-nitrogen/40 bg-paper-raised px-4 py-3">
                 <p className="text-[1.02rem] leading-relaxed text-ink">{beat.text}</p>
-                <footer className="mt-2 font-sans text-sm text-muted">
+                <footer className="mt-2 text-sm text-muted">
                   <a
                     data-primary-source=""
                     href={beat.href}
@@ -147,7 +147,7 @@ export default function StoryPage() {
           a compound is, while a clinical source can describe how it was
           studied or used in people.
         </p>
-        <p className="mt-4 font-sans text-sm">
+        <p className="mt-4 text-sm">
           <Link href="/#record" className="text-ink underline decoration-rule underline-offset-2 hover:decoration-ink">
             Open the record
           </Link>

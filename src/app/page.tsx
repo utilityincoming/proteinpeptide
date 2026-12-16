@@ -73,7 +73,7 @@ export default function HomePage() {
     <div>
       <EditorialJsonLd metadata={metadata} type="CollectionPage" list={itemList("Browse by class",
         featuredClasses.map(([id]) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
-      <section className="home-hero border-b border-rule font-sans">
+      <section className="home-hero border-b border-rule">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">
             <p className="flex items-center gap-2 text-[0.675rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
@@ -106,7 +106,7 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="border-b border-rule bg-paper-raised font-sans">
+      <div className="border-b border-rule bg-paper-raised">
         <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-9">
           <section>
             <div className="flex items-center justify-between gap-2">
@@ -161,7 +161,7 @@ export default function HomePage() {
       <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
         <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
           <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
-          <p className="mb-4 font-sans text-sm text-muted">
+          <p className="mb-4 text-sm text-muted">
             <span className="font-semibold">{EVIDENCE_TIERS.length}</span> evidence tiers defined. Research-use-only entries have a separate catalog section.
           </p>
           <RecordIndex parts={catalogParts} />
@@ -170,10 +170,10 @@ export default function HomePage() {
         <aside aria-label="Catalog reading guides" className="min-w-0 space-y-6">
           <section className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
             <h2 className="font-serif text-xl text-ink">How to read a record</h2>
-            <p className="mt-2 font-sans text-base leading-relaxed text-muted">
+            <p className="mt-2 text-base leading-relaxed text-muted">
               Cited entries show an evidence tier and source. Dates distinguish documents from registry lookups.
             </p>
-            <Link prefetch={false} href="/method" className="mt-3 inline-block font-sans text-sm font-semibold text-nitrogen underline underline-offset-4">
+            <Link prefetch={false} href="/method" className="mt-3 inline-block text-sm font-semibold text-nitrogen underline underline-offset-4">
               Read the evidence method
             </Link>
           </section>

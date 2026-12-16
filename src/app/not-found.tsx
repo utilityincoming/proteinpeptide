@@ -11,7 +11,7 @@ const destinations = [
 export default function NotFound() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
-      <p className="flex items-center gap-2 font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
+      <p className="flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
         <Mark className="h-5 w-5 shrink-0" />
         Error 404
       </p>
@@ -34,7 +34,7 @@ export default function NotFound() {
             <span className="font-serif text-xl text-ink group-hover:text-nitrogen">
               {destination.title}
             </span>
-            <span className="mt-1 block font-sans text-sm leading-relaxed text-muted">
+            <span className="mt-1 block text-sm leading-relaxed text-muted">
               {destination.blurb}
             </span>
           </Link>
@@ -44,7 +44,7 @@ export default function NotFound() {
       <p className="mt-8">
         <Link
           href="/"
-          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 font-sans text-sm font-semibold text-paper transition-colors hover:bg-nitrogen"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-paper transition-colors hover:bg-nitrogen"
         >
           Back to the home page
         </Link>

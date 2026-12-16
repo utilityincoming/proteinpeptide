@@ -13,11 +13,11 @@ export function AttributeTable({ names, rows }: {
   return (
     <div className="mt-4">
       <button type="button" aria-pressed={swapped} onClick={() => setSwapped(!swapped)}
-        className="min-h-11 font-sans text-sm font-semibold text-nitrogen hover:underline">
+        className="min-h-11 text-sm font-semibold text-nitrogen hover:underline">
         Swap table columns ⇄
       </button>
       <div className="overflow-x-auto rounded-xl border border-rule bg-paper-raised">
-        <table aria-label="Compound attributes" className="w-full min-w-[36rem] border-collapse text-left font-sans text-sm">
+        <table aria-label="Compound attributes" className="w-full min-w-[36rem] border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-rule">
               <th scope="col" className="sticky left-0 z-[1] bg-paper-raised px-4 py-3 font-semibold text-muted">
