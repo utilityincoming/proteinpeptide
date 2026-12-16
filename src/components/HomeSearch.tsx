@@ -58,7 +58,7 @@ export function HomeSearch() {
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="hidden shrink-0 text-muted min-[360px]:block">
             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
           </svg>
-          <input ref={input} type="search" name="q" role="combobox" autoComplete="off"
+          <input id="home-search" ref={input} type="search" name="q" role="combobox" autoComplete="off"
             aria-label="Search by name, brand, or trial" placeholder="Name, brand, or trial"
             aria-autocomplete="list" aria-expanded={expanded}
             aria-controls="home-options"
@@ -132,7 +132,7 @@ export function HomeSearch() {
       <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
         Try
         {["Insulin", "Wegovy vs Zepbound"].map(example => (
-          <button key={example} type="button" className="min-h-11 font-semibold text-nitrogen hover:underline"
+          <button key={example} aria-describedby="home-search" type="button" className="min-h-11 font-semibold text-nitrogen hover:underline"
             onClick={() => { update(example); input.current?.focus(); }}>{example}</button>
         ))}
       </div>
