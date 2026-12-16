@@ -101,7 +101,7 @@ class ProductionSEO(unittest.TestCase):
         destinations = set(re.findall(r'<a\b[^>]* href="([^"]+)"', header))
         self.assertTrue({"/", "/#record", "/tools", "/compare", "/basics", "/story",
                          "/glossary", "/method", "/method#evidence-tiers", "/trust",
-                         "/sources"} <= destinations)
+                         "/sources", "/topics"} <= destinations)
         for group in ("Menu", "Learn", "Evidence"):
             self.assertIn(f'aria-controls="nav-{group}"', header)
             self.assertIn(f'id="nav-{group}"', header)
@@ -267,6 +267,19 @@ class ProductionSEO(unittest.TestCase):
             [line.split("](", 1)[1].split(")", 1)[0] for line in topics.splitlines() if line.startswith("- [")],
             [url for url in urls if url.startswith(ORIGIN + "/topics/")],
         )
+        index = Page("/topics")
+        self.assertIn(ORIGIN + "/topics", urls)
+        collection, = [n for n in index.graph if n["@type"] == "CollectionPage"]
+        guide_urls = [url for url in urls if url.startswith(ORIGIN + "/topics/")]
+        self.assertCountEqual([part["@id"] for part in collection["hasPart"]], guide_urls)
+        self.assertCountEqual(
+            [ORIGIN + a["href"] for tag, a in index.tags
+             if tag == "a" and a.get("href", "").startswith("/topics/")],
+            guide_urls,
+        )
+        self.assertIn('id="guide-results"', index.html)
+        self.assertCountEqual([tag for tag, a in index.tags if a.get("aria-controls") == "guide-results"],
+                              ["input", "select"])
         claim_ids = {}
         directory = {a.get("href") for tag, a in Page("/compare").tags if tag == "a"}
         for slug, count in (("glp-1-agonists", 4), ("growth-hormone-secretagogues", 4),
@@ -701,6 +714,7 @@ class ProductionSEO(unittest.TestCase):
         for record in records:
             self.assertTrue(edges[record] & topics, record)
         for path in topics:
+            self.assertIn("/topics", edges[path])
             for record in edges[path] & records:
                 self.assertIn(path, edges[record], (record, path))
             # Fragment links such as the skip link also resolve to this path.

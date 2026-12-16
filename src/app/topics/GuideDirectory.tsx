@@ -1,0 +1,80 @@
+"use client";
+
+import Link from "next/link";
+import { useRef, useState } from "react";
+
+type Group = {
+  area: string;
+  entries: { title: string; question: string; path: string; names: string }[];
+};
+
+function normalize(text: string) {
+  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
+    .replace(/[‐‑–—-]/g, "").trim();
+}
+
+export function GuideDirectory({ groups }: { groups: Group[] }) {
+  const [query, setQuery] = useState("");
+  const [area, setArea] = useState("");
+  const input = useRef<HTMLInputElement>(null);
+  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const results = groups.filter(group => !area || group.area === area).map(group => ({
+    area: group.area,
+    entries: group.entries.filter(entry => {
+      if (!terms.length) return true;
+      const text = normalize([group.area, entry.title, entry.question, entry.names].join(" "));
+      return terms.every(term => text.includes(term));
+    }),
+  })).filter(group => group.entries.length);
+  const count = results.reduce((sum, group) => sum + group.entries.length, 0);
+  const field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-rule bg-paper px-3 text-base font-normal text-ink";
+
+  return (
+    <>
+      <div role="search" aria-label="Evidence guides" className="mt-6 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+        <div className="grid gap-4 text-sm font-semibold sm:grid-cols-[1.5fr_1fr]">
+          <label className="min-w-0">
+            Search guides
+            <input type="search" ref={input} value={query} onChange={event => setQuery(event.target.value)}
+              aria-controls="guide-results" placeholder="Question, compound or alias" className={field} />
+          </label>
+          <label className="min-w-0">
+            Research area
+            <select className={field} value={area} onChange={event => setArea(event.target.value)} aria-controls="guide-results">
+              <option value="">All research areas</option>
+              {groups.map(group => <option key={group.area}>{group.area}</option>)}
+            </select>
+          </label>
+        </div>
+        <div className="mt-2 flex min-h-11 items-center justify-between gap-3 text-sm">
+          <p role="status" className="text-muted">
+            {count ? count + (count === 1 ? " guide" : " guides") : "No matching guides. Try a different search or clear the filters."}
+          </p>
+          {(query || area) && (
+            <button type="button" className="min-h-11 shrink-0 font-semibold text-nitrogen underline underline-offset-4"
+              onClick={() => { setQuery(""); setArea(""); input.current?.focus(); }}>
+              Clear filters
+            </button>
+          )}
+        </div>
+      </div>
+      <div id="guide-results">
+        {results.map(group => (
+          <section key={group.area} className="mt-8">
+            <h2 className="border-b border-rule pb-3 font-serif text-2xl text-ink">{group.area}</h2>
+            <ul className="grid gap-x-8 sm:grid-cols-2">
+              {group.entries.map(entry => (
+                <li key={entry.path} className="border-b border-rule">
+                  <Link href={entry.path} prefetch={false} className="group block min-h-11 py-4">
+                    <span className="font-semibold text-nitrogen underline-offset-4 group-hover:underline">{entry.title}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{entry.question}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

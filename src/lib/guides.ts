@@ -2,7 +2,18 @@ import { getCompound } from "./catalog";
 import { featuredPairs } from "./featured-pairs";
 import { isIndexablePair } from "./compare-pairs";
 
+export const guideAreas = [
+  "Metabolism and insulin",
+  "Growth and tissue repair",
+  "Hormones and reproduction",
+  "Blood and immunity",
+  "Transport and cell biology",
+  "Clinical trial methods",
+  "Peptide identity and evidence",
+] as const;
+
 type Guide = {
+  area: typeof guideAreas[number];
   slug: string;
   title: string;
   searchDescription?: string;
@@ -15,6 +26,7 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    area: "Transport and cell biology",
     slug: "ferritin-subunits",
     title: "Ferritin heavy and light chains",
     description: "A ferritin shell can contain both heavy and light chains. The heavy chain has a site that oxidizes iron. The proportion of each chain varies across tissues.",
@@ -27,6 +39,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Transport and cell biology",
     slug: "mitochondrial-iron-storage",
     title: "Mitochondrial ferritin and the heavy chain",
     description: "Both proteins can oxidize iron. Mitochondrial ferritin forms a shell of identical subunits, while ferritin heavy chains can assemble with light chains.",
@@ -39,6 +52,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Blood and immunity",
     slug: "adult-hemoglobin",
     title: "Alpha and beta chains of hemoglobin A",
     description: "Hemoglobin A contains two alpha chains and two beta chains. Each profile gives the length of one chain in the assembled protein.",
@@ -51,6 +65,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Blood and immunity",
     slug: "hemoglobin-and-myoglobin",
     title: "Hemoglobin and myoglobin",
     description: "Hemoglobin A carries oxygen from the lungs to peripheral tissues. Myoglobin stores oxygen and helps it move within muscle. The comparison below uses the beta chain to represent one part of hemoglobin A.",
@@ -63,6 +78,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Transport and cell biology",
     slug: "superoxide-dismutase-locations",
     title: "Mitochondrial and extracellular superoxide dismutase",
     description: "SOD2 acts in mitochondria. Cells release SOD3 into the extracellular space. The location of a sample matters when interpreting an activity measurement.",
@@ -75,6 +91,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Transport and cell biology",
     slug: "iron-binding-capacity",
     title: "Lactoferrin and serum transferrin",
     description: "Each protein can bind two ferric ions. That figure describes the capacity of one protein molecule. A sample can contain molecules with empty sites.",
@@ -87,6 +104,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Transport and cell biology",
     slug: "albumin-and-vitamin-d",
     title: "Albumin and vitamin D-binding protein",
     description: "The proteins belong to the same gene family. Researchers linked them by comparing sequences, while their best documented roles in blood differ.",
@@ -99,6 +117,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Blood and immunity",
     slug: "muscle-and-brain-globins",
     title: "Myoglobin and neuroglobin",
     description: "Both proteins bind oxygen through heme. Myoglobin has a documented role in oxygen storage in muscle. The neuroglobin record leaves more room for uncertainty about its main role in tissue.",
@@ -111,6 +130,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Transport and cell biology",
     slug: "superoxide-and-peroxide",
     title: "Superoxide dismutase and catalase",
     description: "SOD1 converts superoxide into hydrogen peroxide and oxygen. Catalase can then break down hydrogen peroxide into water and oxygen.",
@@ -123,6 +143,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Blood and immunity",
     slug: "cardiac-troponin-subunits",
     title: "Cardiac troponin I and T",
     description: "Troponin I provides the inhibitory component of the muscle regulatory complex. Troponin T binds tropomyosin. The letters identify different proteins within the same complex.",
@@ -135,6 +156,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Transport and cell biology",
     slug: "apolipoproteins",
     title: "ApoA-I and ApoE",
     description: "ApoA-I helps tissues release cholesterol for transport back to the liver. ApoE travels with lipid particles and helps move lipids between organs.",
@@ -147,6 +169,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Transport and cell biology",
     slug: "thyroid-hormone-carriers",
     title: "Thyroxine-binding globulin and transthyretin",
     description: "Thyroxine-binding globulin, often shortened to TBG, is a major serum carrier. Transthyretin also binds thyroid hormone and appears under the name prealbumin in older papers.",
@@ -159,6 +182,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Blood and immunity",
     slug: "blood-cell-colonies",
     title: "GM-CSF and interleukin-3",
     description: "The GM-CSF study counted colonies that developed from human progenitor cells. The early IL-3 study identified genetic material from a different population of cells, stimulated lymphocytes.",
@@ -171,6 +195,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Growth and tissue repair",
     slug: "nt3-and-nt4",
     title: "Neurotrophin-3 and neurotrophin-4",
     description: "The 1990 paper by Kaisho and colleagues used NGF-2 for the factor now indexed as neurotrophin-3. Neurotrophin-4 belongs to a separate gene record.",
@@ -183,6 +208,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Growth and tissue repair",
     slug: "vascular-growth-factor-isoforms",
     title: "Placenta growth factor and VEGF-B",
     description: "One gene can give rise to several protein forms. In studies of vascular growth factors, a name without the form can leave the reader unsure which sequence or binding result applies.",
@@ -195,6 +221,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Growth and tissue repair",
     slug: "igf-binding-proteins",
     title: "IGFBP-1 and IGFBP-3",
     description: "IGFBP-1 and IGFBP-3 bind insulin-like growth factors. A paper measuring one of these binding proteins answers a different question from a paper measuring IGF-1 itself.",
@@ -207,6 +234,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Growth and tissue repair",
     slug: "acidic-and-basic-fgf",
     title: "Acidic and basic fibroblast growth factors",
     description: "Acidic FGF is FGF1. Basic FGF is FGF2. These older names appear in studies of different genes and their protein products.",
@@ -219,6 +247,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Metabolism and insulin",
     slug: "glucose-uptake-and-tolerance",
     title: "FGF21 and resistin",
     description: "A cell study can measure how much glucose enters fat cells. A glucose tolerance study follows the response of a whole organism over time.",
@@ -231,6 +260,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Hormones and reproduction",
     slug: "amh-and-shbg",
     title: "Anti-Müllerian hormone and SHBG",
     description: "Anti-Müllerian hormone signals through a receptor. Sex hormone-binding globulin carries steroid hormones in blood. Both appear in reproductive research, where their abbreviations can obscure the different roles.",
@@ -243,6 +273,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Hormones and reproduction",
     slug: "renin-and-angiotensinogen",
     title: "Renin and angiotensinogen",
     description: "Renin is the enzyme. Angiotensinogen is the larger protein on which it acts. The released peptide comes from the beginning of the angiotensinogen chain.",
@@ -255,6 +286,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Metabolism and insulin",
     slug: "adipokines",
     title: "Leptin and adiponectin",
     description: "Leptin connects energy balance to signaling through LEPR. Adiponectin acts through ADIPOR1 and ADIPOR2 and helps regulate insulin sensitivity.",
@@ -267,6 +299,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Blood and immunity",
     slug: "blood-cell-development",
     title: "KIT ligand and thrombopoietin",
     description: "KIT ligand supports stem cell maintenance. Thrombopoietin acts on cells committed to the megakaryocyte lineage, which produces platelets.",
@@ -279,6 +312,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Growth and tissue repair",
     slug: "neurotrophins",
     title: "BDNF and nerve growth factor",
     description: "A precursor includes regions that the mature protein lacks. The choice of form changes the length even when two papers cite the same gene.",
@@ -291,6 +325,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Hormones and reproduction",
     slug: "reproductive-hormone-precursors",
     title: "Prolactin and relaxin-1",
     description: "Human prolactin has one annotated mature chain. The human relaxin-1 record identifies two chains separated by a stretch of precursor sequence.",
@@ -303,6 +338,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Hormones and reproduction",
     slug: "phosphate-hormones",
     title: "FGF23 and parathyroid hormone",
     description: "FGF23 reduces phosphate transport in kidney tubules. Parathyroid hormone acts on bone and kidney and helps regulate both calcium and phosphate.",
@@ -315,6 +351,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Growth and tissue repair",
     slug: "growth-factors",
     title: "Growth factors and follistatin",
     description: "Compare IGF-1 and Long R3 IGF-I, then examine the evidence for EGF, follistatin, becaplermin and palifermin.",
@@ -323,6 +360,7 @@ const topics: Guide[] = [
     pairs: ["igf-1-vs-igf-1-lr3", "egf-vs-follistatin", "becaplermin-vs-egf", "becaplermin-vs-palifermin"],
   },
   {
+    area: "Hormones and reproduction",
     slug: "reproductive-peptides",
     title: "Reproductive peptides",
     description: "Compare cetrorelix, ganirelix, kisspeptin-10 and oxytocin by study design, hormone measurements and obstetric outcomes.",
@@ -331,6 +369,7 @@ const topics: Guide[] = [
     pairs: ["cetrorelix-vs-ganirelix", "ganirelix-vs-kisspeptin-10", "kisspeptin-10-vs-oxytocin"],
   },
   {
+    area: "Blood and immunity",
     slug: "immune-signaling",
     title: "Interferons and immune signaling peptides",
     description: "Compare interferon alfa-2b and beta-1a trial endpoints, then review human evidence for LL-37 and thymosin alpha-1.",
@@ -339,6 +378,7 @@ const topics: Guide[] = [
     pairs: ["interferon-alfa-vs-interferon-beta", "ll-37-vs-thymosin-alpha-1"],
   },
   {
+    area: "Metabolism and insulin",
     slug: "insulin-analogs",
     title: "Human insulin and insulin analog sequences",
     description: "Compare insulin lispro, aspart and glargine with human insulin, then examine the direct comparison of degludec and glargine in DEVOTE.",
@@ -347,6 +387,7 @@ const topics: Guide[] = [
     pairs: ["insulin-vs-insulin-lispro", "insulin-vs-insulin-aspart", "insulin-aspart-vs-insulin-lispro", "insulin-vs-insulin-glargine", "insulin-degludec-vs-insulin-glargine"],
   },
   {
+    area: "Hormones and reproduction",
     slug: "melanocortin-agonists",
     title: "Melanocortin agonists",
     description: "Compare Melanotan II, bremelanotide, afamelanotide and setmelanotide by terminal chemistry, ring structure and clinical endpoints.",
@@ -355,6 +396,7 @@ const topics: Guide[] = [
     pairs: ["bremelanotide-vs-melanotan-ii", "afamelanotide-vs-setmelanotide", "afamelanotide-vs-bremelanotide", "bremelanotide-vs-setmelanotide"],
   },
   {
+    area: "Transport and cell biology",
     slug: "mitochondrial-peptides",
     title: "Mitochondrial peptides",
     description: "Compare Humanin, MOTS-c and SHLP2 in human exercise studies, mouse research and cell experiments.",
@@ -363,6 +405,7 @@ const topics: Guide[] = [
     pairs: ["humanin-vs-shlp2", "humanin-vs-mots-c", "mots-c-vs-shlp2"],
   },
   {
+    area: "Metabolism and insulin",
     slug: "glp-1-agonists",
     title: "GLP-1 agonists and related peptides in trials",
     searchDescription: "Which trials directly compared semaglutide and tirzepatide? See how the comparator, endpoint and follow-up differ across five metabolic peptides.",
@@ -372,6 +415,7 @@ const topics: Guide[] = [
     pairs: ["semaglutide-vs-tirzepatide", "semaglutide-vs-survodutide", "mazdutide-vs-semaglutide", "retatrutide-vs-semaglutide"],
   },
   {
+    area: "Growth and tissue repair",
     slug: "growth-hormone-secretagogues",
     title: "Growth hormone secretagogues in clinical studies",
     searchDescription: "What did studies of GHRP-2, GHRP-6, hexarelin, ipamorelin and CJC-1295 measure? Compare study populations, peak hormone levels and response duration.",
@@ -381,6 +425,7 @@ const topics: Guide[] = [
     pairs: ["ghrp-2-vs-ghrp-6", "ghrp-6-vs-hexarelin", "cjc-1295-vs-ghrp-6", "ghrp-6-vs-ipamorelin"],
   },
   {
+    area: "Growth and tissue repair",
     slug: "research-peptides",
     title: "Research peptides and tissue repair",
     description: "Compare BPC-157, TB-500 and GHK-Cu evidence from molecular identification, fibroblast assays and human studies.",
@@ -389,6 +434,7 @@ const topics: Guide[] = [
     pairs: ["bpc-157-vs-tb-500", "ghk-cu-vs-tb-500", "bpc-157-vs-ghk-cu"],
   },
   {
+    area: "Metabolism and insulin",
     slug: "insulin-trial-endpoints",
     title: "Insulin analog trial endpoints",
     description: "The pump study tracked episodes of unexplained hyperglycemia and suspected infusion set blockages. The detemir and glargine trial followed HbA1c over 52 weeks.",
@@ -397,6 +443,7 @@ const topics: Guide[] = [
     pairs: ["insulin-aspart-vs-insulin-glulisine", "insulin-detemir-vs-insulin-glargine"],
   },
   {
+    area: "Metabolism and insulin",
     slug: "incretin-sequences",
     title: "Modified incretin peptide sequences",
     description: "Compare the backbone residues and lipid attachment sites of retatrutide, tirzepatide, mazdutide and survodutide.",
@@ -405,6 +452,7 @@ const topics: Guide[] = [
     pairs: ["retatrutide-vs-tirzepatide", "mazdutide-vs-survodutide"],
   },
   {
+    area: "Metabolism and insulin",
     slug: "metabolic-trial-design",
     title: "Comparing placebo groups across metabolic trials",
     description: "Two cardiovascular trials and two weight studies illustrate how the choice of comparator and the handling of treatment interruptions shape a result.",
@@ -413,6 +461,7 @@ const topics: Guide[] = [
     pairs: ["exenatide-vs-lixisenatide", "cagrilintide-vs-semaglutide"],
   },
   {
+    area: "Growth and tissue repair",
     slug: "growth-hormone-sequences",
     title: "GHRH and GHRP peptide sequences",
     description: "Compare the shared backbone of sermorelin and tesamorelin, the spacing of residues in GHRP-2 and ipamorelin, and the terminal modification in CJC-1295.",
@@ -421,6 +470,7 @@ const topics: Guide[] = [
     pairs: ["sermorelin-vs-tesamorelin", "ghrp-2-vs-ipamorelin", "cjc-1295-vs-ipamorelin"],
   },
   {
+    area: "Growth and tissue repair",
     slug: "fragments-and-variants",
     title: "Growth hormone fragments and IGF variants",
     description: "Trace the findings for human growth hormone, fragment 176–191 and two IGF-I variants to the molecule and species each study examined.",
@@ -429,6 +479,7 @@ const topics: Guide[] = [
     pairs: ["hgh-vs-hgh-fragment-176-191", "igf-1-des-vs-igf-1-lr3"],
   },
   {
+    area: "Hormones and reproduction",
     slug: "endocrine-trial-definitions",
     title: "Endocrine trial definitions",
     description: "Three comparisons examine how investigators defined ovarian outcomes, selected tumor or hormone measurements and chose a fracture comparator.",
@@ -437,6 +488,7 @@ const topics: Guide[] = [
     pairs: ["goserelin-vs-triptorelin", "lanreotide-vs-pasireotide", "abaloparatide-vs-teriparatide"],
   },
   {
+    area: "Metabolism and insulin",
     slug: "insulin-time-action",
     title: "Insulin onset, peak and duration",
     searchDescription: "Compare the Humalog and Lantus labels to see why peak insulin concentration and peak glucose lowering can occur at different times.",
@@ -450,6 +502,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Growth and tissue repair",
     slug: "ghrh-vs-ghrp",
     title: "GHRH analogs vs GHRPs",
     searchDescription: "Why are GHRH analogs and GHRPs both called growth hormone secretagogues? Compare the terminology and the evidence from laboratory studies.",
@@ -463,6 +516,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Peptide identity and evidence",
     slug: "peptide-half-life",
     title: "Peptide half-life and duration of effect",
     question: "Does a prolonged hormone response reveal a peptide’s half-life?",
@@ -474,6 +528,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Peptide identity and evidence",
     slug: "fragment-vs-analog",
     title: "Fragments and analogs",
     question: "Can a peptide be both a fragment and an analog?",
@@ -485,6 +540,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Peptide identity and evidence",
     slug: "research-use-only",
     title: "Research use only across jurisdictions",
     question: "Does “research use only” have the same meaning in every country?",
@@ -497,6 +553,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Peptide identity and evidence",
     slug: "reading-registry-records",
     title: "Reading a peptide registry record",
     question: "What does a registry identifier actually identify?",
@@ -508,6 +565,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Blood and immunity",
     slug: "blood-cell-protein-modifications",
     searchDescription: "Compare the N-linked carbohydrate chains on darbepoetin alfa with the polyethylene glycol attached to filgrastim in pegfilgrastim.",
     title: "Darbepoetin and pegfilgrastim modifications",
@@ -521,6 +579,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Metabolism and insulin",
     slug: "award-6-noninferiority",
     searchDescription: "Read the AWARD-6 confidence interval for HbA1c change alongside the noninferiority margin for dulaglutide versus liraglutide.",
     title: "Dulaglutide and liraglutide in AWARD-6",
@@ -533,6 +592,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Clinical trial methods",
     slug: "constipation-trial-endpoints",
     searchDescription: "How linaclotide and plecanatide trials used weekly bowel movement counts to assess response over 12 weeks.",
     title: "Linaclotide and plecanatide trial endpoints",
@@ -546,6 +606,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Hormones and reproduction",
     slug: "reproductive-study-timing",
     searchDescription: "Compare time to a first period after histrelin implant removal with symptom assessment schedules in leuprolide and nafarelin studies.",
     title: "Histrelin, leuprolide and nafarelin study timelines",
@@ -560,6 +621,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Clinical trial methods",
     slug: "promid-and-clarinet",
     title: "Octreotide and lanreotide in PROMID and CLARINET",
     description: "PROMID measured time to tumor progression. CLARINET counted progression or death. The trials also enrolled different groups of patients.",
@@ -572,6 +634,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Metabolism and insulin",
     slug: "glucagon-crossover-trial",
     title: "Glucagon and insulin in a crossover trial",
     description: "In a study of 75 adults with type 1 diabetes, insulin and glucagon served different purposes. The investigators compared two ways of giving glucagon.",
@@ -583,6 +646,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Clinical trial methods",
     slug: "weekly-trial-measures",
     title: "Weekly measures in linaclotide and teduglutide trials",
     description: "The linaclotide studies counted qualifying weeks. The teduglutide study measured a weekly volume of fluid and assessed change at two visits.",
@@ -595,6 +659,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Hormones and reproduction",
     slug: "fractures-and-hormone-endpoints",
     title: "Calcitonin and etelcalcetide trial endpoints",
     description: "The PROOF trial counted new vertebral fractures. Two etelcalcetide trials counted participants whose parathyroid hormone levels fell past a threshold.",
@@ -607,6 +672,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Clinical trial methods",
     slug: "predictors-and-outcomes",
     title: "Cosyntropin testing and desmopressin trial outcomes",
     description: "One study asked whether a cortisol test could predict a treatment response. Another measured how long participants slept before waking to urinate.",
@@ -619,6 +685,7 @@ const topics: Guide[] = [
     ],
   },
   {
+    area: "Peptide identity and evidence",
     slug: "peptide-sequence-identity",
     title: "Sequence identity in DSIP, Epitalon and AOD-9604",
     description: "DSIP and Epitalon illustrate why residue order matters. AOD-9604 and growth hormone fragment 176–191 show what a length comparison can miss.",
