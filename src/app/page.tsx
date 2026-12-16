@@ -88,9 +88,16 @@ export default function HomePage() {
             </p>
             <HomeSearch />
           </div>
-          <figure className="hidden lg:block">
+          <figure className="mx-auto w-full max-w-[704px]">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
               <picture>
+                {["avif", "webp", "png"].map(format => (
+                  <source key={format} media="(width < 64rem)" type={`image/${format}`}
+                    width={840} height={448}
+                    sizes="(min-width: 768px) 704px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+                    srcSet={[335, 420, 640, 704, 840].map(width =>
+                      `/figures/insulin-mobile-${width}.${format} ${width}w`).join(", ")} />
+                ))}
                 <source type="image/avif" srcSet={heroSources("avif")} sizes="418px" />
                 <source type="image/webp" srcSet={heroSources("webp")} sizes="418px" />
                 <img src="/figures/insulin-3i40.png" srcSet={heroSources("png")} sizes="418px"
@@ -99,8 +106,8 @@ export default function HomePage() {
               </picture>
             </div>
             <figcaption className="mt-2 text-center text-base text-muted">
-              <a href="#molecular-figure" className="mr-4 font-semibold text-nitrogen hover:underline">Insulin backbone →</a>
-              <a href="https://www.rcsb.org/structure/3I40" className="hover:underline">PDB 3I40</a>
+              <a href="#molecular-figure" className="mr-4 inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">Insulin backbone →</a>
+              <a href="https://www.rcsb.org/structure/3I40" className="inline-flex min-h-11 items-center hover:underline">PDB 3I40</a>
             </figcaption>
           </figure>
         </div>
