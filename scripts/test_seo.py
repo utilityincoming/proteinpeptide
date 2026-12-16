@@ -402,6 +402,8 @@ class ProductionSEO(unittest.TestCase):
 
     def test_trial_charts(self):
         for slug, trial, pmid, values in (
+            ("abaloparatide", "ACTIVE", "27533157", ["0.6%", "4.2%"]),
+            ("calcitonin", "PROOF", "10996576", ["17.8%", "25.9%"]),
             ("plecanatide", "CIC3", "28169285", ["21.0%", "19.5%", "10.2%"]),
             ("goserelin", "POEMS", "25738668", ["8%", "22%"]),
             ("teriparatide", "Vertebral fracture trial", "11346808", ["5%", "4%", "14%"]),

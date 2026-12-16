@@ -18,9 +18,37 @@ export type TrialChart = {
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
 };
 
-// Group estimates from each abstract's Results, with the comparator last.
+// Group estimates from the study reports, with the comparator last.
 // Negative changes share a direction. Never mix directions on a magnitude axis.
 const charts: Record<string, TrialChart & { pmid: string; claim: string }> = {
+  abaloparatide: {
+    claim: "pmid-27533157", pmid: "27533157", trial: "ACTIVE",
+    study: {
+      participants: 2463, registryId: "NCT01343004",
+      population: "Postmenopausal women with osteoporosis.",
+      design: "Researchers randomly assigned 2,463 women to abaloparatide, placebo or open-label teriparatide. The primary comparison blinded participants and investigators to abaloparatide or placebo.",
+      endpoint: "Researchers compared spine X-rays before and after treatment to identify new vertebral fractures over 18 months.",
+      chartLimit: "The primary analysis required evaluable X-rays at both assessments. The open-label teriparatide group fell outside this comparison.",
+    },
+    title: "New vertebral fractures in ACTIVE",
+    caption: "The trial registry reports new vertebral fractures in 4 of 690 women on abaloparatide and 30 of 711 on placebo. The bars show percentages calculated from these counts.",
+    unit: "%", decimals: 1, scaleEnd: 6,
+    groups: [["Abaloparatide", 0.6], ["Placebo", 4.2, "comparator"]],
+  },
+  calcitonin: {
+    claim: "pmid-10996576", pmid: "10996576", trial: "PROOF",
+    study: {
+      participants: 1255,
+      population: "Postmenopausal women with established osteoporosis.",
+      design: "The five-year double-blind trial randomly assigned women to three nasal salmon calcitonin groups or placebo. All groups received calcium and vitamin D.",
+      endpoint: "Spine X-rays showed whether a woman developed a new vertebral fracture. The primary comparison paired the 200 IU group with placebo.",
+      chartLimit: "Follow-up varied. Only 511 women completed five years. Neither the 100 IU nor the 400 IU group differed significantly from placebo for this outcome.",
+    },
+    title: "New vertebral fractures in PROOF",
+    caption: "The bars show percentages calculated from the primary comparison counts. Follow-up varied, so these percentages do not estimate risk at a fixed five-year point.",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["Nasal salmon calcitonin 200 IU", 17.8], ["Placebo", 25.9, "comparator"]],
+  },
   plecanatide: {
     claim: "pmid-28169285", pmid: "28169285", trial: "CIC3",
     study: {

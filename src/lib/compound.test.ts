@@ -1140,7 +1140,7 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "dulaglutide", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glulisine",
+    "abaloparatide", "calcitonin", "dulaglutide", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glulisine",
     "lanreotide", "liraglutide", "lixisenatide", "octreotide", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "semaglutide", "teriparatide", "tirzepatide",
   ]);
@@ -1181,6 +1181,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["27533157", 2463], ["10996576", 1255],
     ["28169285", 1394], ["11346808", 1637], ["25738668", 257],
     ["25014687", 204], ["15602019", 212], ["15718314", 928],
     ["19704057", 85], ["24423324", 358], ["1711156", 211], ["28605603", 7637],
@@ -1330,7 +1331,7 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     weight: ["STEP 1"],
     acromegaly: ["Acromegaly trial"],
     "constipation-response": ["CIC3"],
-    "vertebral-fractures": ["Vertebral fracture trial"],
+    "vertebral-fractures": ["ACTIVE", "PROOF", "Vertebral fracture trial"],
     "ovarian-failure": ["POEMS"],
     "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
     "oral-mucositis": ["Transplant trial"],
@@ -1393,7 +1394,9 @@ test("guide links target the named trial on the corresponding compound profile",
   });
   assert.equal(new Set(links).size, links.length);
   assert.deepEqual(links.sort(), [
+    "endocrine-trial-definitions/ACTIVE",
     "endocrine-trial-definitions/CLARINET",
+    "fractures-and-hormone-endpoints/PROOF",
     "glp-1-agonists/STEP 1",
     "glp-1-agonists/SURPASS-2",
     "insulin-analogs/DEVOTE",
@@ -1416,5 +1419,18 @@ test("CIC3 and POEMS percentages follow the registry analysis groups in chart or
   assert.match(poems.caption, /135/);
   assert.deepEqual(poems.groups.map(([label, value]) => [label, value]), [
     ["Goserelin plus chemotherapy", 8], ["Chemotherapy alone", 22],
+  ]);
+});
+
+test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
+  const active = profileLayout(getCompound("abaloparatide")!).chart!;
+  const proof = profileLayout(getCompound("calcitonin")!).chart!;
+  const percent = (events: number, total: number) => Number((100 * events / total).toFixed(1));
+  assert.equal(active.study.registryId, "NCT01343004");
+  assert.deepEqual(active.groups, [
+    ["Abaloparatide", percent(4, 690)], ["Placebo", percent(30, 711), "comparator"],
+  ]);
+  assert.deepEqual(proof.groups, [
+    ["Nasal salmon calcitonin 200 IU", percent(51, 287)], ["Placebo", percent(70, 270), "comparator"],
   ]);
 });
