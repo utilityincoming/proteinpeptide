@@ -110,6 +110,7 @@ export default function TrustPage() {
         <h2 className="font-serif text-2xl">Publication history</h2>
         <p className="mt-2 text-sm text-muted">Selected catalog changes by edition date. Individual records list their own review dates.</p>
         <ul className="mt-4 space-y-3">
+          <li>2026-12-16 · Added eight trial charts, including <Link className={linkStyle} href="/trials/poems-s0230">POEMS/S0230</Link> and <Link className={linkStyle} href="/trials/treat">TREAT</Link>. The PROOF and TREAT charts show percentages calculated from published counts.</li>
           <li>2026-12-16 · Added <Link className={linkStyle} href="/trials/surmount-5">SURMOUNT-5</Link> to
             the semaglutide and tirzepatide records. The <Link className={linkStyle} href="/clinical-research">clinical directory</Link> now
             links each chart to a trial record and distinguishes trial duration from median follow-up.</li>

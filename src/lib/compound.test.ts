@@ -1140,9 +1140,9 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "dulaglutide", "exenatide", "filgrastim", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
+    "becaplermin", "calcitonin", "darbepoetin", "dulaglutide", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
     "lanreotide", "liraglutide", "lixisenatide", "octreotide", "palifermin", "pasireotide",
-    "pegfilgrastim", "semaglutide", "tirzepatide",
+    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "teduglutide", "teriparatide", "tirzepatide",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
@@ -1182,6 +1182,8 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["9589248", 382], ["10996576", 1255], ["11346808", 1637], ["22982184", 86],
+    ["28169285", 1394], ["37366315", 338], ["25738668", 257], ["19880844", 4038],
     ["40353578", 751], ["25018121", 599], ["23698396", 634],
     ["25014687", 204], ["15602019", 212], ["15718314", 928],
     ["19704057", 85], ["24423324", 358], ["1711156", 211], ["28605603", 7637],
@@ -1308,7 +1310,7 @@ test("chart search understands trial spacing and keeps study numbers separate fr
   for (const term of ["STEP1", "STEP-1", "Wegovy 68 weeks"]) {
     assert.deepEqual(trials(term), ["STEP 1"]);
   }
-  assert.deepEqual(trials("weight change"), ["STEP 1", "SURMOUNT-5"]);
+  assert.deepEqual(trials("weight change").sort(), ["Retatrutide phase 2", "STEP 1", "SURMOUNT-5"]);
   assert.deepEqual(trials("SURPASS 2"), ["SURPASS-2"]);
   assert.deepEqual(trials("HbA1c 40 weeks"), ["SURPASS-2"]);
   for (const term of ["STEP 2", "STEP 68", "SURPASS 40", "3356718", "Wegovy vs Zepbound"]) {
@@ -1327,7 +1329,13 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   const expected = {
     cardiovascular: ["DEVOTE", "ELIXA", "EXSCEL", "LEADER", "REWIND"],
     hba1c: ["52-week trial", "AWARD-6", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
-    weight: ["STEP 1", "SURMOUNT-5"],
+    weight: ["Retatrutide phase 2", "STEP 1", "SURMOUNT-5"],
+    "vertebral-fractures": ["Fracture prevention trial", "PROOF"],
+    "wound-closure": ["Diabetic ulcer trial"],
+    "parenteral-support": ["STEPS"],
+    "bowel-response": ["Plecanatide phase 3"],
+    "ovarian-failure": ["POEMS/S0230"],
+    stroke: ["TREAT"],
     acromegaly: ["Acromegaly trial"],
     "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
     "oral-mucositis": ["Transplant trial"],
@@ -1413,4 +1421,20 @@ test("trial filters include every checked intervention and exclude background th
   }
   assert.deepEqual(findClinical(rows, { ...base, q: "27222510", compound: "insulin-glargine" }), []);
   assert.deepEqual(findClinical(rows, { ...base, q: "24423324", compound: "igf-1" }), []);
+});
+
+test("trial charts preserve control arms, time points and reported denominators", () => {
+  const chart = (slug: string) => trialIndex.find(t => t.slug === slug)!;
+  const poems = chart("poems-s0230");
+  assert.equal(profileLayout(getCompound("retatrutide")!).lead, "structure");
+  assert.equal(poems.comparator, "Chemotherapy alone");
+  assert.equal(poems.groups[1][0], poems.comparator);
+  assert.match(poems.caption, /135/);
+  assert.equal(chart("retatrutide-phase-2").duration, "48 weeks");
+  assert.match(chart("retatrutide-phase-2").title, /24 weeks/);
+  assert.equal(chart("steps").unit, " L/week");
+  for (const [slug, counts] of [["proof", [[51, 287], [70, 270]]], ["treat", [[101, 2012], [53, 2026]]]] as const) {
+    assert.deepEqual(chart(slug).groups.map(([, value]) => value),
+      counts.map(([events, total]) => Number((100 * events / total).toFixed(1))));
+  }
 });

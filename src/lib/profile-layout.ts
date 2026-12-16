@@ -11,7 +11,7 @@ export function profileLayout(compound: Compound) {
     : study && compound.market !== "reference" && compound.market !== "research_use_only"
       ? "clinical" : "structure";
 
-  const studies = lead === "clinical" ? trialsFor(compound.slug, clinical) : [];
+  const studies = trialsFor(compound.slug, clinical);
   const trial = studies[0];
   return {
     studies,

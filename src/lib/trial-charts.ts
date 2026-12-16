@@ -12,7 +12,8 @@ export type TrialChart = {
     chartLimit: string;
     registryId?: string;
   };
-  unit: "%" | " pp" | " months";
+  control?: string;
+  unit: " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
@@ -291,19 +292,141 @@ const charts = {
     unit: " pp", decimals: 2, scaleEnd: -2,
     groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
   },
+  becaplermin: {
+    claim: "pmid-9589248", pmid: "9589248", trial: "Diabetic ulcer trial",
+    study: {
+      participants: 382,
+      population: "People with diabetes and neuropathic lower limb ulcers lasting at least eight weeks.",
+      design: "The double-blind phase 3 trial randomly assigned participants to two strengths of becaplermin gel or placebo gel. All groups received standardized wound care.",
+      endpoint: "Percentage of participants whose ulcer closed completely within 20 weeks.",
+      chartLimit: "The abstract reports closure rates for the higher strength and placebo. The chart omits the lower strength.",
+    },
+    title: "Complete wound closure within 20 weeks",
+    caption: "Participants whose ulcer closed completely during treatment.",
+    unit: "%", decimals: 0, scaleEnd: 60,
+    groups: [["Becaplermin gel (higher strength)", 50], ["Placebo gel", 35, "comparator"]],
+  },
+  calcitonin: {
+    claim: "pmid-10996576", pmid: "10996576", trial: "PROOF",
+    study: {
+      participants: 1255,
+      population: "Postmenopausal women with established osteoporosis.",
+      design: "The double-blind trial randomly assigned women to three nasal salmon calcitonin groups or placebo. All groups received calcium and vitamin D.",
+      endpoint: "Spine X-rays identified new vertebral fractures. The primary comparison involved the middle dose and placebo.",
+      chartLimit: "Only 511 women completed five years. The other two doses showed no statistically significant difference from placebo.",
+    },
+    title: "New vertebral fractures during follow-up",
+    caption: "Percentages calculated from the reported counts in the primary comparison (51 of 287 and 70 of 270).",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["Nasal salmon calcitonin (middle dose)", 17.8], ["Placebo", 25.9, "comparator"]],
+  },
+  teriparatide: {
+    claim: "pmid-11346808", pmid: "11346808", trial: "Fracture prevention trial",
+    study: {
+      participants: 1637,
+      population: "Postmenopausal women with prior vertebral fractures.",
+      design: "Researchers randomly assigned women to two groups receiving parathyroid hormone (1–34) or to placebo.",
+      endpoint: "Researchers compared spine X-rays at enrollment and study end to identify new vertebral fractures.",
+      chartLimit: "The two active groups had similar fracture outcomes. Side effects were more common in the higher dose group.",
+    },
+    title: "New vertebral fractures during follow-up",
+    caption: "Women with a new vertebral fracture over a median observation period of 21 months.",
+    unit: "%", decimals: 0, scaleEnd: 20,
+    groups: [["Teriparatide (lower dose)", 5], ["Teriparatide (higher dose)", 4], ["Placebo", 14, "comparator"]],
+  },
+  teduglutide: {
+    claim: "pmid-22982184", pmid: "22982184", trial: "STEPS",
+    study: {
+      participants: 86, registryId: "NCT00798967",
+      population: "People with short bowel syndrome and intestinal failure who needed intravenous fluid or nutrition support.",
+      design: "The trial compared 43 participants receiving teduglutide with 43 receiving placebo over 24 weeks.",
+      endpoint: "The chart shows mean volume change. The primary response criterion required a reduction of more than 20% in weekly parenteral support volume at both weeks 20 and 24.",
+      chartLimit: "Participants could meet the response threshold while still needing intravenous support.",
+    },
+    title: "Reduced need for parenteral support",
+    caption: "Mean reduction in weekly parenteral support volume from baseline to week 24 in liters per week.",
+    unit: " L/week", decimals: 1, scaleEnd: 6,
+    groups: [["Teduglutide", 4.4], ["Placebo", 2.3, "comparator"]],
+  },
+  plecanatide: {
+    claim: "pmid-28169285", pmid: "28169285", trial: "Plecanatide phase 3",
+    study: {
+      participants: 1394, registryId: "NCT01982240",
+      population: "People with chronic idiopathic constipation.",
+      design: "The double-blind trial randomly assigned participants to two plecanatide groups or placebo. Participants kept electronic diaries.",
+      endpoint: "The primary endpoint measured how many participants met the trial’s sustained response criterion for complete spontaneous bowel movements.",
+      chartLimit: "The trial tracked symptoms during 12 weeks of treatment. The chart cannot show whether the response persisted after treatment ended.",
+    },
+    title: "Sustained bowel response over 12 weeks",
+    caption: "Percentage meeting the trial’s durable response criterion.",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["Plecanatide (lower dose)", 21], ["Plecanatide (higher dose)", 19.5], ["Placebo", 10.2, "comparator"]],
+  },
+  retatrutide: {
+    claim: "pmid-37366315", pmid: "37366315", trial: "Retatrutide phase 2",
+    study: {
+      participants: 338, registryId: "NCT04881760",
+      population: "Adults with obesity or with overweight and at least one weight-related condition.",
+      design: "The double-blind trial randomly assigned adults to six retatrutide groups or placebo for 48 weeks.",
+      endpoint: "The primary endpoint measured percentage change in body weight from baseline to week 24. The researchers also measured change at week 48.",
+      chartLimit: "The two middle estimates each combine groups with different starting doses. Researchers reported more gastrointestinal side effects at higher doses.",
+    },
+    title: "Weight change at 24 weeks",
+    caption: "Estimated mean change in body weight at the primary endpoint, halfway through the 48-week trial.",
+    unit: "%", decimals: 1, scaleEnd: -20,
+    groups: [["Retatrutide 1 mg", -7.2], ["Retatrutide 4 mg (combined)", -12.9], ["Retatrutide 8 mg (combined)", -17.3],
+      ["Retatrutide 12 mg", -17.5], ["Placebo", -1.6, "comparator"]],
+  },
+  goserelin: {
+    claim: "pmid-25738668", pmid: "25738668", trial: "POEMS/S0230",
+    study: {
+      participants: 257, registryId: "NCT00068601",
+      population: "Premenopausal women with operable hormone receptor-negative breast cancer.",
+      design: "Researchers randomly assigned 257 women to chemotherapy with or without goserelin. Of 218 eligible women, 135 had complete primary endpoint data.",
+      endpoint: "At two years, ovarian failure required six months without periods and a follicle-stimulating hormone level in the postmenopausal range.",
+      chartLimit: "Missing follow-up data limit interpretation. The percentages describe only women with complete endpoint data.",
+    },
+    control: "Chemotherapy alone",
+    title: "Ovarian failure at two years",
+    caption: "Rates among the 135 women with complete primary endpoint data.",
+    unit: "%", decimals: 0, scaleEnd: 30,
+    groups: [["Goserelin plus chemotherapy", 8], ["Chemotherapy alone", 22, "comparator"]],
+  },
+  darbepoetin: {
+    claim: "pmid-19880844", pmid: "19880844", trial: "TREAT",
+    study: {
+      participants: 4038, registryId: "NCT00093015",
+      population: "People with diabetes, chronic kidney disease and anemia who were off dialysis.",
+      design: "Researchers randomly assigned 2,012 people to darbepoetin alfa and 2,026 to placebo. The placebo group could receive rescue darbepoetin alfa for severe anemia.",
+      endpoint: "The chart shows fatal or nonfatal stroke. Neither of the two primary composite outcomes differed significantly between groups.",
+      chartLimit: "These percentages use raw event counts. The published hazard ratio of 1.92 (95% confidence interval 1.38 to 2.68) also accounts for time to stroke.",
+    },
+    title: "Fatal or nonfatal stroke during follow-up",
+    caption: "Participants with a stroke, calculated from the reported counts (101 of 2,012 and 53 of 2,026).",
+    unit: "%", decimals: 1, scaleEnd: 6,
+    groups: [["Darbepoetin alfa", 5.0], ["Placebo", 2.6, "comparator"]],
+  },
 } satisfies Record<string, TrialChart & { pmid: string; claim: string }>;
 
 // A shared publication may also describe biomarkers and background treatments.
 // Only attach charts to records for the interventions compared in the trial.
 function study(key: keyof typeof charts, slug: string, population: string, duration: string, ...arms: string[]) {
   const chart: TrialChart & { pmid: string; claim: string } = charts[key];
-  const comparator = arms.length > 1 ? "Head-to-head" : "Placebo-controlled";
+  const comparator = chart.control ?? (arms.length > 1 ? "Head-to-head" : "Placebo-controlled");
   return { ...chart, primary: key, slug, path: `/trials/${slug}`, population, duration, comparator, arms };
 }
 
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("becaplermin", "diabetic-ulcer", "Diabetic ulcers", "Up to 20 weeks", "becaplermin"),
+  study("calcitonin", "proof", "Postmenopausal osteoporosis", "5 years", "calcitonin"),
+  study("teriparatide", "fracture-prevention", "Postmenopausal osteoporosis", "Median 21 months", "teriparatide"),
+  study("teduglutide", "steps", "Short bowel syndrome", "24 weeks", "teduglutide"),
+  study("plecanatide", "plecanatide-phase-3", "Chronic idiopathic constipation", "12 weeks", "plecanatide"),
+  study("retatrutide", "retatrutide-phase-2", "Overweight or obesity", "48 weeks", "retatrutide"),
+  study("goserelin", "poems-s0230", oncology, "24 months", "goserelin"),
+  study("darbepoetin", "treat", "Diabetes with kidney disease and anemia", "Duration unspecified in abstract", "darbepoetin"),
   study("lanreotide", "clarinet", oncology, "24 months", "lanreotide"),
   study("palifermin", "transplant", oncology, "28 days", "palifermin"),
   study("pegfilgrastim", "docetaxel", oncology, "During chemotherapy", "pegfilgrastim"),

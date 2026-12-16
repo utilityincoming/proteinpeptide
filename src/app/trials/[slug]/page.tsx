@@ -25,7 +25,9 @@ function trialRecord(slug: string) {
     return { record, finding: study.finding };
   });
   const names = records.map(({ record }) => record.name);
-  if (names.length === 1) names.push("placebo");
+  if (chart.control) {
+    names.splice(0, names.length, ...chart.groups.map(([label]) => label));
+  } else if (names.length === 1) names.push("placebo");
   const comparison = names.join(" vs ");
   const metadata = pageMetadata(`${chart.trial} · ${comparison}`,
     `${chart.trial} compared ${names.join(" and ")}. See the study population, ${chart.title.toLowerCase()}, follow-up and limitations.`, chart.path);
