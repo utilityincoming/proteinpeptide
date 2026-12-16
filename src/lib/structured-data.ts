@@ -1,3 +1,4 @@
+import { itemList } from "./item-list";
 import { comparisonDescription } from "./comparison-evidence";
 import { comparisonModified, latestReview } from "./compare-pairs";
 import { editorial } from "./editorial";
@@ -173,6 +174,9 @@ export function compoundJsonLd(compound: Compound, comparison?: Compound) {
       {
         "@type": "Article", "@id": `${url}#article`, headline: name,
         mainEntityOfPage: { "@id": url }, about, ...details,
+        mentions: itemList("Compared compounds", [compound, comparison].map(record => ({
+          title: record.name, path: `/compounds/${record.slug}`,
+        }))),
       },
       {
         "@type": "MedicalWebPage", "@id": url, url, name,

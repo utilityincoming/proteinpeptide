@@ -1,3 +1,4 @@
+import { itemList } from "@/lib/item-list";
 import Link from "next/link";
 import { clinicalComparisons } from "@/components/ClinicalStudyComparison";
 import { ToolJsonLd } from "@/components/ToolJsonLd";
@@ -29,7 +30,9 @@ export default function ComparePage() {
   return (
     <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
       <ToolNav current="/compare" />
-      <ToolJsonLd metadata={metadata} />
+      <ToolJsonLd metadata={metadata} list={itemList("Clinical comparisons", studies.map(({ first, second, slugs }) => ({
+        title: `${first.name} vs ${second.name}`, path: `/compare/${slugs}`,
+      })))} />
       <h1 className="font-serif text-4xl text-ink">Compare compounds</h1>
       <Comparison records={records} />
       <section id="clinical-comparisons" aria-labelledby="clinical-title" className="mt-8 scroll-mt-24">

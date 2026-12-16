@@ -1,3 +1,4 @@
+import { itemList } from "@/lib/item-list";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import Image from "next/image";
@@ -63,7 +64,8 @@ const catalogParts = catalogByPart().map(({ meta, classes }) => {
 export default function HomePage() {
   return (
     <div>
-      <EditorialJsonLd metadata={metadata} type="CollectionPage" />
+      <EditorialJsonLd metadata={metadata} type="CollectionPage" list={itemList("Browse by class",
+        featuredClasses.map(([id]) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
       <section className="home-hero border-b border-rule font-sans">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
           <div className="min-w-0">

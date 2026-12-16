@@ -1,3 +1,4 @@
+import type { itemList } from "@/lib/item-list";
 import { contentDates } from "@/lib/content-dates";
 import { absoluteUrl, type pageMetadata } from "@/lib/site";
 
@@ -5,7 +6,7 @@ type Props = {
   metadata: ReturnType<typeof pageMetadata>;
 } & (
   | { type: "FAQPage"; entries: readonly { question: string; answer: string }[] }
-  | { type: "CollectionPage"; parts?: string[] }
+  | { type: "CollectionPage"; parts?: string[]; list?: ReturnType<typeof itemList> }
   | { type: "WebPage" }
 );
 
@@ -27,6 +28,7 @@ export function EditorialJsonLd(props: Props) {
     publisher: { "@id": absoluteUrl("/#organization") },
     isPartOf: { "@id": absoluteUrl("/#website") },
     ...(breadcrumb && { breadcrumb: { "@id": breadcrumb["@id"] } }),
+    ...(props.type === "CollectionPage" && { mainEntity: props.list }),
     ...(props.type === "CollectionPage" && props.parts && {
       hasPart: props.parts.map(part => ({ "@id": absoluteUrl(part) })),
     }),
