@@ -26,7 +26,7 @@ try {
     await page.goto(url + "?chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
-    assert.equal(await links.count(), 15);
+    assert.equal(await links.count(), 18);
     const studies = page.locator('main a[href$="#clinical-studies"]');
     const pairs = [
       "semaglutide-vs-tirzepatide", "dulaglutide-vs-liraglutide", "exenatide-vs-lixisenatide",
