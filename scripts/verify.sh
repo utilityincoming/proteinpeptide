@@ -1,6 +1,13 @@
 #!/usr/bin/env bash
-# Run after dependency installation. Keep the production build for deployment.
+# Run after installing dependencies. Use the standard Next.js server output.
 set -euo pipefail
+
+# Hosting adapters can move prerendered HTML out of .next before checks
+# can read it. Scope this to verification, leaving the deploy build untouched.
+unset NEXT_ADAPTER_PATH
+# Next.js uses preview hostnames for social images. Test production URLs
+# against metadataBase, then let the deploy build use its own preview host.
+unset VERCEL_BRANCH_URL VERCEL_URL
 
 npm run lint
 npm run typecheck

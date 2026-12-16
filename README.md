@@ -54,7 +54,7 @@ npm run build      # Production Next.js build
 npm start          # Serve the production build on port 3847
 ```
 
-GitHub Actions runs CI on pull requests and pushes to `main`. Vercel preview builds independently run `npm run verify` after installing dependencies. This includes the integrity check through `prebuild`, the voice audit and the HTTP suite against a temporary local server. Production deployments retain `npm run build`.
+GitHub Actions runs CI on pull requests and pushes to `main`. Vercel preview builds independently run `npm run verify` after installing dependencies. This includes the integrity check through `prebuild`, the voice audit and the HTTP suite against a temporary local server with the production metadata origin. Previews then rebuild with the Vercel adapter for deployment. Production deployments retain a single `npm run build`.
 
 If Actions fails with zero steps, inspect the job annotation before changing code. A billing or spending limit error requires the account owner to review GitHub billing. After resolving it, rerun the failed job. A successful preview does not change the GitHub check status.
 
