@@ -385,7 +385,7 @@ class ProductionSEO(unittest.TestCase):
     def test_research_discovery(self):
         block = Page("/").html.split('id="research-discovery"', 1)[1].split("</div>", 1)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"', block), [
-            "/clinical-research?chart=1", "/compare#clinical-comparisons", "/tools",
+            "/clinical-research?chart=1", "/compare#clinical-comparisons", "/topics", "/tools",
         ])
 
     def test_trial_charts(self):

@@ -34,6 +34,7 @@ const featuredClasses = [
 const researchLinks = [
   ["Clinical charts", "Browse trial results", "/clinical-research?chart=1", "M1 4H20M1 12H13M1 20H24"],
   ["Compare studies", "See trials side by side", "/compare#clinical-comparisons", "M2 2H10V22H2ZM15 2H23V22H15Z"],
+  ["Evidence guides", "Browse by topic", "/topics", "M13 6Q8 2 2 4V21Q8 19 13 23Q18 19 24 21V4Q18 2 13 6V23"],
   ["Research tools", "Search and explore data", "/tools", "M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L24 24"],
 ] as const;
 
@@ -139,9 +140,9 @@ export default function HomePage() {
               <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Explore the evidence</h2>
               <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↓</a>
             </div>
-            <div id="research-discovery" className="my-3 grid divide-y divide-rule rounded-xl border border-rule bg-paper md:grid-cols-3 md:divide-x md:divide-y-0">
+            <div id="research-discovery" className="my-3 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
               {researchLinks.map(([label, description, href, path]) => (
-                <Link key={href} href={href} prefetch={false} className="group flex items-center gap-3 p-4 text-nitrogen hover:bg-nitrogen/5 lg:p-5">
+                <Link key={href} href={href} prefetch={false} className="group flex min-h-11 items-center gap-3 bg-paper p-4 text-nitrogen hover:bg-nitrogen-wash focus-visible:-outline-offset-4">
                   <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" className="size-6 shrink-0 text-reference">
                     <path d={path} />
                   </svg>
