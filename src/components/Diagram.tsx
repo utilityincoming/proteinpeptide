@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 
 export function Diagram({
   title,
@@ -11,16 +11,18 @@ export function Diagram({
   height: number;
   children: ReactNode;
 }) {
+  const descriptionId = useId();
   return (
     <svg
       role="img"
       aria-label={title}
+      aria-describedby={descriptionId}
       viewBox={`0 0 300 ${height}`}
       className="block h-auto w-full max-w-[450px] fill-current font-sans text-ink"
       fontSize="14"
     >
       <title>{title}</title>
-      <desc>{description}</desc>
+      <desc id={descriptionId}>{description}</desc>
       {children}
     </svg>
   );

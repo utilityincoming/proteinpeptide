@@ -155,3 +155,11 @@ div:has(> label > .sequence-zoom:checked) > div > .sequence-viewport > svg {
   width: 600px;
   max-width: none;
 }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0s !important;
+    animation-duration: 0s !important;
+  }
+}

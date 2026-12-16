@@ -1,3 +1,4 @@
+import { RecordNavigation } from "./RecordNavigation";
 import { GuideLinks } from "@/components/GuideLinks";
 import { CompoundSequenceDiagram } from "@/components/StructuralDiagrams";
 import { ClaimSource } from "./ClaimSource";
@@ -82,18 +83,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
         </div>
       </div>
-      <nav aria-label="On this record" className="sticky top-[var(--site-header-height,0px)] z-20 border-b border-rule bg-paper-raised/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-5xl justify-between gap-2 px-5 font-sans text-sm font-semibold sm:justify-start sm:gap-8 sm:px-8 sm:text-base">
-          {[
-            ["#overview", "Overview"],
-            ["#architecture", "Structure"],
-            ["#claims", "Evidence"],
-            ["#related", "Related"],
-          ].map(([href, label]) => (
-            <a key={href} href={href} className="inline-flex min-h-12 items-center text-nitrogen underline-offset-8 hover:underline">{label}</a>
-          ))}
-        </div>
-      </nav>
+      <RecordNavigation />
 
       <div id="overview" className="mx-auto max-w-5xl scroll-mt-36 px-5 pt-5 sm:px-8 sm:pt-7">
         <div className={lead === "identity" ? "mx-auto max-w-2xl" : "grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-6"}>
