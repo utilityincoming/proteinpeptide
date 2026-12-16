@@ -6,6 +6,7 @@ import { InsulinFigure } from "@/components/InsulinFigure";
 import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
 import { molecularData } from "@/lib/molecular-data";
+import { brandedTitle } from "@/lib/site";
 import { compoundDescription } from "@/lib/compound-description";
 import { hasVerifiedClaims } from "@/lib/compound";
 
@@ -34,7 +35,7 @@ export async function generateMetadata({
   const path = `/compounds/${compound.slug}`;
   return {
     title: {
-      absolute: `${compound.name} — ${topic} | Protein Peptide`,
+      absolute: brandedTitle(`${compound.name} — ${topic}`, " | Protein Peptide"),
     },
     description,
     robots: hasVisibleClaims ? { index: true, follow: true } : { index: false, follow: true },

@@ -8,7 +8,7 @@ import { TierBadge } from "@/components/TierBadge";
 
 export const metadata = pageMetadata(
   "Illustrated glossary",
-  "Illustrated definitions of residue, peptide bond, termini, helix, sheet, D-residues, cyclic peptides, alignment terms, and evidence tier in the Protein Peptide catalog.",
+  "Explore illustrated definitions of peptide bonds, residues, termini, helices and sheets. Learn how to read sequence alignments and evidence tiers.",
   "/glossary",
 );
 

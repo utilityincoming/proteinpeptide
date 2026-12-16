@@ -2,6 +2,7 @@
 import json
 import re
 import unittest
+from html import unescape
 from html.parser import HTMLParser
 from http.client import HTTPConnection
 from urllib.parse import parse_qs, unquote, urljoin, urlsplit
@@ -721,11 +722,13 @@ class ProductionSEO(unittest.TestCase):
                 self.assertNotEqual(meta["og:title"], "Protein Peptide")
                 title, = re.findall(r"<title>(.*?)</title>", page.html.partition("</head>")[0])
                 self.assertTrue(title.strip())
-                self.assertNotIn(title, titles)
-                titles.add(title)
+                self.assertLessEqual(len(unescape(title)), 60, title)
+                self.assertLessEqual(len(meta["description"]), 160, meta["description"])
+                self.assertNotIn(unescape(title).casefold(), titles)
+                titles.add(unescape(title).casefold())
                 self.assertTrue(meta["description"])
-                self.assertNotIn(meta["description"], descriptions)
-                descriptions.add(meta["description"])
+                self.assertNotIn(meta["description"].casefold(), descriptions)
+                descriptions.add(meta["description"].casefold())
                 if path.startswith(("/compare/", "/compounds/")):
                     medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                     entities = [n for n in page.graph if n.get("@id", "").endswith("#entity")]

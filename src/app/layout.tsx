@@ -7,7 +7,7 @@ import { ComparisonProvider, ComparisonTray } from "@/components/ComparisonState
 import { Mark } from "@/components/Mark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
-import { SITE_URL } from "@/lib/site";
+import { titleSuffix, SITE_URL } from "@/lib/site";
 import { siteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
@@ -64,7 +64,7 @@ const description =
 export const metadata: Metadata = {
   title: {
     default: "Protein Peptide",
-    template: "%s · Protein Peptide",
+    template: `%s${titleSuffix}`,
   },
   description,
   metadataBase: new URL(SITE_URL),
