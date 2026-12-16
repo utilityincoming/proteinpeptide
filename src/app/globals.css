@@ -7,6 +7,7 @@
   --muted: #50647a;
   --rule: #d4dfea;
   --paper-raised: #ffffff;
+  --footer-wash: #eff4fa;
 
   /* Nitrogen peptide complex accents. Teal is the reference residue carried
      over from the mark; nitrogen blue is the amine the backbone turns on. */
@@ -31,6 +32,7 @@
     color-scheme: dark;
     --paper: #111a29;
     --paper-raised: #182437;
+    --footer-wash: var(--paper-raised);
     --ink: #e7edf6;
     --ink-soft: #c3d1e3;
     --muted: #9eafc5;
@@ -54,6 +56,7 @@
   --font-serif: var(--font-serif), "Source Serif 4", Georgia, serif;
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
+  --color-footer-wash: var(--footer-wash);
   --color-ink: var(--ink);
   --color-ink-soft: var(--ink-soft);
   --color-muted: var(--muted);
