@@ -21,7 +21,7 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
   const classLabel = CLASS_META[compound.molecularClass].label;
 
   return (
-    <section id="related" aria-labelledby="related-title" className="mt-14 scroll-mt-36 border-t border-rule pt-8">
+    <section id="related" aria-labelledby="related-title" className="mt-14 scroll-mt-36 max-sm:[html:not(:has(:target))_&]:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_920px] border-t border-rule pt-8">
       <h2 id="related-title" className="font-serif text-2xl text-ink">
         Related compounds
       </h2>

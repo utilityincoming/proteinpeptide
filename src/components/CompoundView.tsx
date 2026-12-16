@@ -38,6 +38,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const structure = <StructuralIdentityBlock compound={compound} />;
 
   return (
+    // Keep offscreen sections measured during fragment jumps so their offsets stay stable.
     <article data-research-compound={compound.slug} data-profile-layout={lead} className="pb-12">
       <CompoundJsonLd compound={compound} />
       <div className="home-hero border-b border-rule">
@@ -165,7 +166,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                           key={claim.id}
                           id={`claim-${claim.id}`}
                           tabIndex={-1}
-                          className="grid scroll-mt-36 gap-2 rounded-lg target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
+                          className="grid scroll-mt-36 gap-2 rounded-lg max-sm:[html:not(:has(:target))_&]:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_320px] target:bg-nitrogen-wash target:outline-4 target:outline-offset-4 target:outline-nitrogen-wash"
                         >
                           {claim.placeholder && (
                               <span className="border border-dashed border-stub bg-stub-wash px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-wide text-stub uppercase">
