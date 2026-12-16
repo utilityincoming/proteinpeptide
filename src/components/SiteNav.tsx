@@ -111,7 +111,7 @@ export function SiteNav() {
         <Link prefetch={false} href="/tools" aria-current={pathname === "/tools" ? "page" : tools ? "location" : undefined} className={primary}>
           <span className="lg:hidden">Research tools</span><span className="hidden lg:inline">Tools</span>
         </Link>
-        <div className="lg:hidden"><CompareNav /></div>
+        <CompareNav className={primary + " justify-between gap-2 lg:order-last"} />
         {groups.map(({ name, links }) => (
           <div key={name} className="relative" onBlur={event => {
             if (panel === name && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setPanel(null);
@@ -131,7 +131,6 @@ export function SiteNav() {
             </div>
           </div>
         ))}
-        <div className="hidden lg:block"><CompareNav /></div>
       </div>
       <CatalogPalette />
     </nav>

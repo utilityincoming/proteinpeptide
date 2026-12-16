@@ -83,7 +83,7 @@ export function useComparison() {
   return useContext(Context);
 }
 
-export function CompareNav() {
+export function CompareNav({ className }: { className: string }) {
   const pathname = usePathname();
   const current = pathname === "/compare" || pathname.startsWith("/compare/");
   const { selected } = useComparison();
@@ -92,7 +92,7 @@ export function CompareNav() {
       href={comparisonHref(selected)}
       aria-current={current ? "page" : undefined}
       prefetch={false}
-      className="flex min-h-12 items-center justify-between gap-2 px-5 font-semibold text-nitrogen hover:underline aria-[current=page]:underline lg:min-h-11 lg:px-0"
+      className={className}
     >
       <span>Compare<span className="lg:hidden"> compounds</span></span>
       {selected.length > 0 && (
