@@ -17,6 +17,7 @@ export default function Classes() {
         {hubs.map(({ meta, compounds }) => (
           <li className="border-b border-rule py-4" key={meta.id}>
             <Link
+              prefetch={false}
               href={classPath(meta.id)}
               className="font-serif text-2xl text-nitrogen underline"
             >
