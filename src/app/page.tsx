@@ -165,7 +165,8 @@ export default function HomePage() {
 
       <ProteinPeptideGuide />
 
-      <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 sm:px-8 lg:grid-cols-[minmax(0,1fr)_17rem]">
+      {/* Reserve the collapsed catalog height while mobile browsers skip offscreen layout. */}
+      <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 max-lg:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_4340px] sm:px-8 sm:max-lg:[contain-intrinsic-height:auto_3400px] lg:grid-cols-[minmax(0,1fr)_17rem]">
         <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
           <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
           <p className="mb-4 text-sm text-muted">
