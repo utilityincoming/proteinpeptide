@@ -13,28 +13,35 @@ export function TrialChart({ chart, url }: { chart: Chart; url: string }) {
   return (
     <figure className="mt-5 font-sans text-sm" data-trial={chart.trial} aria-describedby={captionId}>
       <figcaption id={captionId} className="font-semibold leading-relaxed">{chart.caption}</figcaption>
+      {negative && (
+        <p className="mt-1 text-ink-soft">Bars extend left from zero to show decreases from baseline.</p>
+      )}
       <dl>
         {chart.groups.map(([label, value, role]) => (
-          <div key={label} className="mt-4 grid grid-cols-[1fr_auto] items-end gap-x-3 gap-y-1.5">
-            <dt className="leading-snug">
-              {label}
-              {role && <span className="ml-1.5 inline-block text-xs text-muted">Comparator</span>}
+          <div key={label} className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2">
+            <dt className="flex items-start gap-2 leading-6 text-ink">
+              <span aria-hidden="true" className={`mt-2 size-2.5 shrink-0 rounded-sm ${role ? "bg-muted" : "bg-nitrogen"}`} />
+              <span className="flex flex-wrap items-center gap-x-2 gap-y-1 [overflow-wrap:anywhere]">
+                <span>{label}</span>
+                {role && <span className="rounded border border-rule bg-paper px-1.5 text-xs font-medium leading-5 text-ink-soft">Comparator</span>}
+              </span>
             </dt>
             <dd>
-              <strong className="shrink-0 tabular-nums">
+              <strong className="whitespace-nowrap text-base tabular-nums text-ink">
                 {format(value, unit === " months" ? undefined : decimals)}
               </strong>
             </dd>
-            <dd aria-hidden="true" className="relative col-span-2 h-3 overflow-hidden rounded-sm bg-rule">
+            <dd aria-hidden="true" className="relative col-span-2 h-3.5 overflow-hidden rounded-sm bg-rule">
               <div className={`h-full ${negative ? "ml-auto" : ""} ${role ? "bg-muted" : "bg-nitrogen"}`}
                 style={{ width: `${100 * value / scaleEnd}%` }} />
+              <div className={`absolute inset-y-0 w-px bg-ink ${negative ? "right-0" : "left-0"}`} />
               <div className="absolute inset-y-0 left-1/2 w-px bg-paper-raised" />
             </dd>
           </div>
         ))}
       </dl>
-      <div aria-hidden="true" className="mt-1.5 grid grid-cols-3 text-xs tabular-nums text-muted">
-        {ticks.map(tick => <span key={tick} className="text-center first:text-left last:text-right">{format(tick)}</span>)}
+      <div aria-hidden="true" className="mt-2 grid grid-cols-[1fr_auto_1fr] text-sm tabular-nums text-ink-soft">
+        {ticks.map(tick => <span key={tick} className="whitespace-nowrap text-center first:text-left last:text-right">{format(tick)}</span>)}
       </div>
       <a className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4" href={url}>{chart.trial} results on PubMed</a>
     </figure>
