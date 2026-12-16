@@ -26,3 +26,9 @@ export function evidenceSummary(compound: Compound): string {
     return `${tier}${claim.placeholder ? " placeholder" : ""} · ${evidenceDate(claim)}`;
   }))].join(". ");
 }
+
+const participantFormat = new Intl.NumberFormat("en-US");
+
+export function participantCount(count: number) {
+  return participantFormat.format(count);
+}

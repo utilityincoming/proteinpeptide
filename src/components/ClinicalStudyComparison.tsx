@@ -1,3 +1,4 @@
+import { participantCount } from "@/lib/evidence-copy";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import Link from "next/link";
 import type { Compound } from "@/lib/compound";
@@ -99,7 +100,7 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
     ["Comparison", ...pair.arms],
     ["Population", ...trials.map(({ chart }) => (
       <div key={chart.pmid}>
-        <span className="mb-1 block font-semibold text-ink">{chart.study.participants.toLocaleString("en-US")} participants</span>
+        <span className="mb-1 block font-semibold text-ink">{participantCount(chart.study.participants)} participants</span>
         {chart.study.population}
       </div>
     ))],
