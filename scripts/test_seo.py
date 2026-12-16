@@ -353,6 +353,16 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn(route, links)
                     self.assertIn(path, [a.get("href") for tag, a in Page(route).tags if tag == "a"])
 
+    def test_history_milestones(self):
+        story = Page("/story").html
+        for path, year in [("/compounds/insulin", "1923"), ("/compounds/oxytocin", "1955"),
+                           ("/glossary", "1958")]:
+            target = f"milestone-{year}"
+            section = story.split(f'id="{target}"', 1)[1].split("</li>", 1)[0]
+            question = re.search(r"<h2[^>]*>(.*?)</h2>", section)[1]
+            main = Page(path).html.split("<main", 1)[1].split("</main>", 1)[0]
+            self.assertRegex(main, rf'href="/story#{target}"[^>]*>{re.escape(question)}</a>')
+
     def test_history_and_crawler_routes(self):
         connection = HTTPConnection("127.0.0.1", 3951, timeout=15)
         try:
