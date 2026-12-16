@@ -53,6 +53,10 @@ export default function ComparePage() {
             </li>
           ))}
         </ul>
+        <Link href="/clinical-research?comparison=1" prefetch={false}
+          className="mt-2 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen hover:underline">
+          Search these studies by endpoint, compound or year →
+        </Link>
       </section>
       <GuideLinks />
       <FeaturedComparisons />

@@ -11,6 +11,18 @@ try {
     page.setDefaultTimeout(7000);
     const endpoint = page.getByRole("combobox", { name: "Chart endpoint" });
     const links = page.locator('main a[href$="#clinical-chart"]');
+    await page.goto(new URL("/compare#clinical-comparisons", url).href);
+    await page.getByRole("link", { name: /Search these studies by endpoint/ }).click();
+    await page.waitForURL(url + "?comparison=1");
+    await page.getByText("5 matching comparisons", { exact: true }).waitFor();
+    assert.equal(await links.count(), 10);
+    await endpoint.selectOption("weight");
+    await page.getByText("1 matching comparison", { exact: true }).waitFor();
+    await endpoint.selectOption("oral-mucositis");
+    await page.getByText("0 matching comparisons", { exact: true }).waitFor();
+    await page.getByRole("link", { name: /Browse all clinical comparisons/ }).click();
+    await page.waitForURL("**/compare#clinical-comparisons");
+    await page.locator("#clinical-comparisons").waitFor();
     await page.goto(url + "?chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
