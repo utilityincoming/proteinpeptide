@@ -101,7 +101,7 @@ export function Explorer() {
         ))}
         <p className="text-xs leading-relaxed text-muted">Ranges exclude missing values. Equal bounds match an exact value.</p>
       </aside>
-      <section id="matches" tabIndex={-1} className="min-w-0 scroll-mt-[calc(var(--site-header-height,9rem)+1rem)]" aria-label="Results">
+      <section id="matches" tabIndex={-1} className="min-w-0 scroll-mt-[calc(var(--sticky-header-offset,9rem)+1rem)]" aria-label="Results">
         <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-rule pb-3">
           <h2 role="status" className="font-serif text-2xl">{error ? "Catalog unavailable" : !entries ? "Loading…" : issue || (rows.length + " of " + entries.length + " compounds")}</h2>
           <select aria-label="Sort results" className={field + " sm:w-auto"} value={params.get("sort") ?? "name"} onChange={e => update("sort", e.target.value)}>

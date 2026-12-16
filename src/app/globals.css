@@ -113,7 +113,7 @@ body {
 }
 
 .comparison-heading {
-  top: calc(var(--site-header-height, 9rem) - 1px);
+  top: calc(var(--sticky-header-offset, 9rem) - 1px);
 }
 
 @media (width >= 1024px) {

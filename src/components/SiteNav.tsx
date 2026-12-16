@@ -31,18 +31,30 @@ export function SiteNav() {
   useEffect(() => {
     const header = document.getElementById("site-header");
     if (!header) return;
-    const observer = new ResizeObserver(() => {
-      document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
-    });
+    const root = document.documentElement.style;
+    const measure = () => {
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      root.setProperty("--sticky-header-offset", height + "px");
+      if (panel === "Menu") root.setProperty("--site-header-height", height + "px");
+      else root.removeProperty("--site-header-height");
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(header);
+    window.addEventListener("resize", measure);
+    window.addEventListener("orientationchange", measure);
     const desktop = window.matchMedia("(min-width: 64rem)");
     const close = () => setPanel(null);
     desktop.addEventListener("change", close);
     return () => {
       observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("orientationchange", measure);
+      root.removeProperty("--site-header-height");
+      root.removeProperty("--sticky-header-offset");
       desktop.removeEventListener("change", close);
     };
-  }, []);
+  }, [panel]);
 
   useEffect(() => {
     if (!panel) return;
