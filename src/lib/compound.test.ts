@@ -1140,15 +1140,15 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "becaplermin", "calcitonin", "darbepoetin", "dulaglutide", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
-    "lanreotide", "liraglutide", "lixisenatide", "octreotide", "palifermin", "pasireotide",
-    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "teduglutide", "teriparatide", "tirzepatide",
+    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "dulaglutide", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
+    "lanreotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "palifermin", "pasireotide",
+    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tirzepatide",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
       assert.equal(finding.id, chart.claim);
       const signs = new Set(chart.groups.map(([, n]) => Math.sign(n)));
-      assert.equal(signs.size, 1);
+      assert.equal(signs.size, chart.pmid === "38092790" ? 2 : 1);
       assert.ok(!signs.has(0));
       for (const change of [{ url: undefined }, { checkedOn: undefined }, { limitation: undefined }, { placeholder: true }]) {
         const claims = record.claims.map(c => c.id === finding.id ? { ...c, ...change } : c);
@@ -1173,15 +1173,16 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
   for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
-      chart.trial === "GetGoal Duo-2" ? 2 : 1);
+      ["GetGoal Duo-2", "Cagrilintide phase 2"].includes(chart.trial) ? 2 : 1);
     for (const [, value] of chart.groups) {
-      assert.ok(value / chart.scaleEnd > 0 && value / chart.scaleEnd <= 1, chart.trial);
+      assert.ok(Math.abs(value) <= Math.abs(chart.scaleEnd), chart.trial);
     }
   }
 });
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["34798060", 706], ["38330987", 387], ["38092790", 248],
     ["9589248", 382], ["10996576", 1255], ["11346808", 1637], ["22982184", 86],
     ["28169285", 1394], ["37366315", 338], ["25738668", 257], ["19880844", 4038],
     ["40353578", 751], ["25018121", 599], ["23698396", 634],
@@ -1310,7 +1311,7 @@ test("chart search understands trial spacing and keeps study numbers separate fr
   for (const term of ["STEP1", "STEP-1", "Wegovy 68 weeks"]) {
     assert.deepEqual(trials(term), ["STEP 1"]);
   }
-  assert.deepEqual(trials("weight change").sort(), ["Retatrutide phase 2", "STEP 1", "SURMOUNT-5"]);
+  assert.deepEqual(trials("weight change").sort(), ["Cagrilintide phase 2", "Mazdutide phase 2", "Retatrutide phase 2", "STEP 1", "SURMOUNT-5", "Survodutide phase 2"]);
   assert.deepEqual(trials("SURPASS 2"), ["SURPASS-2"]);
   assert.deepEqual(trials("HbA1c 40 weeks"), ["SURPASS-2"]);
   for (const term of ["STEP 2", "STEP 68", "SURPASS 40", "3356718", "Wegovy vs Zepbound"]) {
@@ -1329,7 +1330,7 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   const expected = {
     cardiovascular: ["DEVOTE", "ELIXA", "EXSCEL", "LEADER", "REWIND"],
     hba1c: ["52-week trial", "AWARD-6", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
-    weight: ["Retatrutide phase 2", "STEP 1", "SURMOUNT-5"],
+    weight: ["Cagrilintide phase 2", "Mazdutide phase 2", "Retatrutide phase 2", "STEP 1", "SURMOUNT-5", "Survodutide phase 2"],
     "vertebral-fractures": ["Fracture prevention trial", "PROOF"],
     "wound-closure": ["Diabetic ulcer trial"],
     "parenteral-support": ["STEPS"],
@@ -1437,4 +1438,16 @@ test("trial charts preserve control arms, time points and reported denominators"
     assert.deepEqual(chart(slug).groups.map(([, value]) => value),
       counts.map(([events, total]) => Number((100 * events / total).toFixed(1))));
   }
+});
+
+test("phase 2 weight results preserve analysis groups and the placebo gain", () => {
+  const study = (name: string) => trialIndex.find(t => t.slug === name + "-phase-2")!;
+  const values = (name: string) => study(name).groups.map(([, value]) => value);
+  assert.deepEqual(values("mazdutide"), [-6.7, -10.4, -11.3, 1]);
+  assert.deepEqual(values("survodutide"), [-6.2, -12.5, -13.2, -14.9, -2.8]);
+  assert.deepEqual(values("cagrilintide"), [-10.8, -9, -3]);
+  assert.match(study("cagrilintide").caption, /assuming adherence/);
+  assert.deepEqual(study("cagrilintide").arms, ["cagrilintide", "liraglutide"]);
+  assert.equal(study("cagrilintide").comparator, "Active and placebo controls");
+  assert.equal(study("survodutide").study.registryId, "NCT04667377");
 });

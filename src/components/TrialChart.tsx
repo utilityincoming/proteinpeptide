@@ -6,16 +6,22 @@ type ChartSeries = Pick<Chart, "trial" | "caption" | "groups" | "scaleEnd" | "un
 export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string }) {
   const { scaleEnd, unit, decimals } = chart;
   const captionId = `trial-caption-${chart.trial.toLowerCase().replaceAll(" ", "-")}`;
-  const negative = scaleEnd < 0;
-  const ticks = negative ? [scaleEnd, scaleEnd / 2, 0] : [0, scaleEnd / 2, scaleEnd];
+  const limit = Math.abs(scaleEnd);
+  const start = chart.groups.some(([, value]) => value < 0) ? -limit : 0;
+  const end = start === 0 || chart.groups.some(([, value]) => value > 0) ? limit : 0;
+  const mixed = start < 0 && end > 0;
+  const ticks = [start, (start + end) / 2, end];
+  const position = (value: number) => 100 * (value - start) / (end - start);
   function format(value: number, precision?: number) {
-    return (precision === undefined ? String(value) : value.toFixed(precision)).replace("-", "−") + unit;
+    return (mixed && value > 0 ? "+" : "") + (precision === undefined ? String(value) : value.toFixed(precision)).replace("-", "−") + unit;
   }
 
   return (
     <figure className="mt-5 text-sm" data-trial={chart.trial} aria-describedby={captionId}>
       <figcaption id={captionId} className="font-semibold leading-relaxed">{chart.caption}</figcaption>
-      {negative && (
+      {mixed ? (
+        <p className="mt-1 text-ink-soft">Bars left of zero show decreases. Bars to the right show increases.</p>
+      ) : start < 0 && (
         <p className="mt-1 text-ink-soft">Bars extend left from zero to show decreases from baseline.</p>
       )}
       <dl>
@@ -34,10 +40,10 @@ export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string })
               </strong>
             </dd>
             <dd aria-hidden="true" className="relative col-span-2 h-3.5 overflow-hidden rounded-sm bg-rule">
-              <div className={`h-full ${negative ? "ml-auto" : ""} ${role ? "bg-muted" : "bg-nitrogen"}`}
-                style={{ width: `${100 * value / scaleEnd}%` }} />
-              <div className={`absolute inset-y-0 w-px bg-ink ${negative ? "right-0" : "left-0"}`} />
-              <div className="absolute inset-y-0 left-1/2 w-px bg-paper-raised" />
+              <div className={`absolute top-0 h-full ${role ? "bg-muted" : "bg-nitrogen"}`}
+                style={{ left: `${position(Math.min(0, value))}%`, width: `${100 * Math.abs(value) / (end - start)}%` }} />
+              <div className={`absolute inset-y-0 w-px bg-ink ${mixed ? "left-1/2" : start < 0 ? "right-0" : "left-0"}`} />
+              {!mixed && <div className="absolute inset-y-0 left-1/2 w-px bg-paper-raised" />}
             </dd>
           </div>
         ))}

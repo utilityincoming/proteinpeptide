@@ -23,3 +23,9 @@ Run `npm run --silent check:trials` to produce the weekly trial-coverage artifac
 For a new trial, check the intervention arms, population, measurement time, endpoint and units against the publication. Record each distinct outcome with its own limitation. Compare the registry and paper, check corrections, and add only the compounds being compared to the intervention list. Confirm each cited claim passes the source and passage checks. A clean report cannot establish that every relevant publication has been found.
 
 The 2026-12-16 directory release uses published results for SURMOUNT-5 (PMID 40353578), AWARD-6 (PMID 25018121) and GetGoal-X (PMID 23698396). GetGoal-X enrolled 318 and 316 participants in the two arms. The AWARD-6 record carries the catalog’s outstanding journal correction notice.
+
+### Phase 2 weight changes
+
+- [Cagrilintide](https://pubmed.ncbi.nlm.nih.gov/34798060/) uses the paper’s week 26 estimates assuming adherence. The chart includes the highest cagrilintide group, liraglutide and pooled placebo. The [registry](https://clinicaltrials.gov/study/NCT03856047#results) also reports descriptive means from a different analysis. Keep these separate.
+- [Survodutide](https://pubmed.ncbi.nlm.nih.gov/38330987/) uses the planned-treatment analysis. All five estimates match the [registry primary outcome](https://clinicaltrials.gov/study/NCT04667377#results) to one decimal place. Keep the [correction notice](https://pubmed.ncbi.nlm.nih.gov/41421369/) visible until its scope is confirmed.
+- [Mazdutide](https://pubmed.ncbi.nlm.nih.gov/38092790/) uses the 24-week interim analysis. The placebo mean increased 1.0%. Verify both directions from the same zero with the browser chart check.

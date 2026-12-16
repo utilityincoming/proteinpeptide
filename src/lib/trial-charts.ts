@@ -20,7 +20,7 @@ export type TrialChart = {
 };
 
 // Group estimates from each abstract's Results, with the comparator last.
-// Negative changes share a direction. Never mix directions on a magnitude axis.
+// For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
   lanreotide: {
     claim: "pmid-25014687", pmid: "25014687", trial: "CLARINET",
@@ -362,6 +362,50 @@ const charts = {
     unit: "%", decimals: 1, scaleEnd: 30,
     groups: [["Plecanatide (lower dose)", 21], ["Plecanatide (higher dose)", 19.5], ["Placebo", 10.2, "comparator"]],
   },
+  cagrilintide: {
+    claim: "pmid-34798060", pmid: "34798060", trial: "Cagrilintide phase 2",
+    control: "Active and placebo controls",
+    study: {
+      participants: 706, registryId: "NCT03856047",
+      population: "Adults without diabetes who had obesity or had overweight with high blood pressure or abnormal blood lipid levels.",
+      design: "Researchers randomly assigned participants to five cagrilintide groups, liraglutide or matching placebo. The study followed 26 weeks of treatment with six weeks off treatment.",
+      endpoint: "Mean percentage change in body weight from baseline to week 26, assuming participants followed their assigned treatment.",
+      chartLimit: "The abstract gives the range across all five cagrilintide groups and singles out the highest dose for comparison with liraglutide. The chart shows that comparison and pooled placebo.",
+    },
+    title: "Weight change at 26 weeks",
+    caption: "Estimated mean change assuming adherence. The chart shows one of five cagrilintide groups.",
+    unit: "%", decimals: 1, scaleEnd: -12,
+    groups: [["Cagrilintide 4.5 mg", -10.8], ["Liraglutide 3 mg", -9, "comparator"], ["Pooled placebo", -3, "comparator"]],
+  },
+  survodutide: {
+    claim: "pmid-38330987", pmid: "38330987", trial: "Survodutide phase 2",
+    study: {
+      participants: 387, registryId: "NCT04667377",
+      population: "Adults aged 18 to 75 without diabetes and with a body mass index of at least 27 kg/m².",
+      design: "The double-blind trial randomly assigned participants to four survodutide groups or placebo. Of 387 enrolled participants, 386 started treatment.",
+      endpoint: "The primary analysis compared mean percentage change in body weight from baseline to week 46 by the group assigned at randomization.",
+      chartLimit: "The analysis included participants who started treatment and had data for at least one efficacy endpoint. Some participants received a different dose during maintenance.",
+    },
+    title: "Weight change at 46 weeks",
+    caption: "Mean change by assigned group. Of 386 participants who started treatment, 233 completed 46 weeks.",
+    unit: "%", decimals: 1, scaleEnd: -16,
+    groups: [["Survodutide 0.6 mg", -6.2], ["Survodutide 2.4 mg", -12.5], ["Survodutide 3.6 mg", -13.2],
+      ["Survodutide 4.8 mg", -14.9], ["Placebo", -2.8, "comparator"]],
+  },
+  mazdutide: {
+    claim: "pmid-38092790", pmid: "38092790", trial: "Mazdutide phase 2",
+    study: {
+      participants: 248, registryId: "NCT04904913",
+      population: "Adults in China with obesity or with overweight and excessive appetite or a weight-related condition.",
+      design: "In this double-blind trial at 20 hospitals, researchers randomly assigned participants to three mazdutide groups or matching placebo.",
+      endpoint: "The primary endpoint measured percentage change in body weight from baseline to week 24.",
+      chartLimit: "This interim analysis covers the first part of a two-part trial. It excludes the separate higher-dose group and cannot show whether the changes lasted beyond week 24.",
+    },
+    title: "Weight change at 24 weeks",
+    caption: "Mean change from baseline. The placebo group gained weight on average.",
+    unit: "%", decimals: 1, scaleEnd: 12,
+    groups: [["Mazdutide 3 mg", -6.7], ["Mazdutide 4.5 mg", -10.4], ["Mazdutide 6 mg", -11.3], ["Placebo", 1, "comparator"]],
+  },
   retatrutide: {
     claim: "pmid-37366315", pmid: "37366315", trial: "Retatrutide phase 2",
     study: {
@@ -424,6 +468,9 @@ export const trials = [
   study("teriparatide", "fracture-prevention", "Postmenopausal osteoporosis", "Median 21 months", "teriparatide"),
   study("teduglutide", "steps", "Short bowel syndrome", "24 weeks", "teduglutide"),
   study("plecanatide", "plecanatide-phase-3", "Chronic idiopathic constipation", "12 weeks", "plecanatide"),
+  study("cagrilintide", "cagrilintide-phase-2", "Overweight or obesity without diabetes", "26 weeks", "cagrilintide", "liraglutide"),
+  study("survodutide", "survodutide-phase-2", "Overweight or obesity without diabetes", "46 weeks", "survodutide"),
+  study("mazdutide", "mazdutide-phase-2", "Overweight or obesity", "24 weeks", "mazdutide"),
   study("retatrutide", "retatrutide-phase-2", "Overweight or obesity", "48 weeks", "retatrutide"),
   study("goserelin", "poems-s0230", oncology, "24 months", "goserelin"),
   study("darbepoetin", "treat", "Diabetes with kidney disease and anemia", "Duration unspecified in abstract", "darbepoetin"),

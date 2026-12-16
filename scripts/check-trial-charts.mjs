@@ -20,15 +20,16 @@ try {
         const ticks = [...figure.querySelectorAll(":scope > div[aria-hidden] span")];
         const number = node => parseFloat(node.textContent.replace("−", "-"));
         const [start, mid, end] = ticks.map(number);
-        if (mid !== (start + end) / 2 || (start !== 0 && end !== 0)) errors.push("scale");
+        if (mid !== (start + end) / 2 || (start !== 0 && mid !== 0 && end !== 0)) errors.push("scale");
         if (figure.scrollWidth > figure.clientWidth) errors.push("overflow");
         for (const row of figure.querySelectorAll("dl > div")) {
           const bar = row.querySelector("dd[aria-hidden] > div");
           const track = bar.parentElement.getBoundingClientRect();
           const fill = bar.getBoundingClientRect();
           const value = number(row.querySelector("strong"));
-          const origin = end === 0 ? fill.right - track.right : fill.left - track.left;
-          if (Math.abs(origin) > 1 || Math.abs(fill.width - track.width * value / (start || end)) > 1)
+          const zero = track.left - track.width * start / (end - start);
+          const origin = value < 0 ? fill.right : fill.left;
+          if (Math.abs(origin - zero) > 1 || Math.abs(fill.width - track.width * Math.abs(value) / (end - start)) > 1)
             errors.push("bar geometry");
           if (getComputedStyle(row.querySelector("dt > span")).backgroundColor !== getComputedStyle(bar).backgroundColor)
             errors.push("legend");

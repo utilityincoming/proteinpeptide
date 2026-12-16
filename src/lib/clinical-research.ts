@@ -8,7 +8,7 @@ import { provenance } from "./provenance";
 export const chartEndpoints = [
   { id: "cardiovascular", label: "Cardiovascular events", pmids: ["28605603", "31189511", "28910237", "26630143", "27295427"] },
   { id: "hba1c", label: "Glucose control (HbA1c)", pmids: ["18204830", "27222510", "34170647", "25018121", "23698396"] },
-  { id: "weight", label: "Weight change", pmids: ["33567185", "40353578", "37366315"] },
+  { id: "weight", label: "Weight change", pmids: ["33567185", "40353578", "37366315", "34798060", "38330987", "38092790"] },
   { id: "vertebral-fractures", label: "New vertebral fractures", pmids: ["10996576", "11346808"] },
   { id: "wound-closure", label: "Complete wound closure", pmids: ["9589248"] },
   { id: "parenteral-support", label: "Parenteral support volume", pmids: ["22982184"] },
