@@ -52,8 +52,8 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-sans), "Source Sans 3", "Segoe UI", sans-serif;
-  --font-serif: var(--font-serif), "Source Serif 4", Georgia, serif;
+  --font-sans: var(--source-sans), var(--source-sans-ext), "Source Sans 3", "Segoe UI", sans-serif;
+  --font-serif: var(--source-serif), var(--source-serif-ext), "Source Serif 4", Georgia, serif;
   --color-paper: var(--paper);
   --color-paper-raised: var(--paper-raised);
   --color-footer-wash: var(--footer-wash);
