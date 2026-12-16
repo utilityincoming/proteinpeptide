@@ -94,6 +94,28 @@ try {
     await page.goto(url + "?endpoint=unknown&chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
+    const chips = page.getByRole("group", { name: "Active filters" }).getByRole("button");
+    await chips.first().click();
+    assert.equal(await endpoint.inputValue(), "");
+    const query = new URLSearchParams({
+      q: "34170647", compound: "tirzepatide", source: "PubMed", year: "2021",
+      endpoint: "hba1c", comparison: "1",
+    });
+    await page.goto(url + "?" + query);
+    await chips.first().waitFor();
+    assert.equal(await chips.count(), 6);
+    assert.equal(await links.count(), 1);
+    for (const key of [...query.keys()]) {
+      await chips.first().press("Enter");
+      query.delete(key);
+      assert.deepEqual(Object.fromEntries(new URL(page.url()).searchParams), Object.fromEntries(query));
+      const focused = query.size ? chips.first() : page.getByRole("button", { name: "Reset filters" });
+      assert.ok(await focused.evaluate(node => node === document.activeElement));
+    }
+    assert.equal(await chips.count(), 0);
+    await search.fill("a".repeat(200));
+    await chips.first().waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.close();
     console.log(`Passed at ${width}px`);
   }
