@@ -1,3 +1,4 @@
+import { trialMetadata } from "@/lib/trial-metadata";
 import { guideCharts } from "@/lib/guide-charts";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -30,8 +31,8 @@ function trialRecord(slug: string) {
     names.splice(0, names.length, ...chart.groups.map(([label]) => label));
   } else if (names.length === 1) names.push("placebo");
   const comparison = names.join(" vs ");
-  const metadata = pageMetadata(`${chart.trial} · ${comparison}`,
-    `${chart.trial} compared ${names.join(" and ")}. See the study population, ${chart.title.toLowerCase()}, follow-up and limitations.`, chart.path);
+  const { title, description } = trialMetadata[slug];
+  const metadata = { ...pageMetadata(title, description, chart.path), title: { absolute: title } };
   return { chart, comparison, records, metadata };
 }
 
@@ -47,7 +48,7 @@ export default async function TrialPage({ params }: Props) {
   const related = trials.filter(other => other !== chart && other.arms.some(arm => chart.arms.includes(arm)));
   return (
     <article className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-10">
-      <EditorialJsonLd type="WebPage" metadata={metadata} />
+      <EditorialJsonLd type="Article" metadata={metadata} citation={finding.url!} />
       <Link className={link} href="/clinical-research">← Clinical research directory</Link>
       <p className="mt-5 text-sm font-semibold tracking-wider text-reference uppercase">Clinical trial · {chart.comparator}</p>
       <h1 className="mt-2 font-serif text-4xl tracking-tight sm:text-5xl">{chart.trial}</h1>
