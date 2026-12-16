@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { chartEndpoints, findClinical, type ClinicalClaim } from "@/lib/clinical-research";
 
 const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-2 font-normal sm:px-3";
@@ -69,6 +69,20 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
   const results = filters.endpoint
     ? charts.filter(row => row.chart?.endpoint === filters.endpoint)
     : filters.chart ? charts : eligible;
+  const resetButton = useRef<HTMLButtonElement>(null);
+  const active = [
+    { key: "q", label: filters.q && `Search “${filters.q}”`, clear: { q: "" } },
+    { key: "compound", label: compounds.get(filters.compound), clear: { compound: "" } },
+    { key: "source", label: filters.source, clear: { source: "" } },
+    { key: "year", label: filters.year, clear: { year: "" } },
+    {
+      key: "endpoint",
+      label: chartEndpoints.find(group => group.id === filters.endpoint)?.label
+        ?? (filters.chart && "All clinical charts"),
+      clear: { chart: "", endpoint: "" },
+    },
+    { key: "comparison", label: filters.comparison && "With comparisons", clear: { comparison: "" } },
+  ].filter(item => item.label);
   const count = new Set(results.map(r => r.key)).size;
   return <>
     <div className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-rule bg-paper-raised p-4 font-sans text-base font-semibold sm:grid-cols-3">
@@ -118,10 +132,26 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
         Only studies with comparisons
       </label>
     </div>
+    {active.length > 0 && (
+      <div role="group" aria-label="Active filters" className="mt-3 flex flex-wrap gap-2 font-sans text-sm">
+        {active.map(({ key, label, clear }) => (
+          <button key={key} type="button" aria-label={`Remove ${label} filter`}
+            className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-nitrogen-wash px-3 text-nitrogen hover:underline"
+            onClick={({ currentTarget }) => {
+              const adjacent = currentTarget.nextElementSibling ?? currentTarget.previousElementSibling;
+              (adjacent instanceof HTMLButtonElement ? adjacent : resetButton.current)?.focus();
+              update(clear);
+            }}>
+            <span className="truncate">{label}</span>
+            <span aria-hidden="true" className="text-lg">×</span>
+          </button>
+        ))}
+      </div>
+    )}
     <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 font-sans text-sm">
       {query && <CopySearchLink key={query} query={query} />}
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
-      <button className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
+      <button ref={resetButton} className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
     {!results.length && (
       <p>No matching claims. {filters.comparison && findClinical(base, filters).length ? (
