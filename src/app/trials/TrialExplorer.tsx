@@ -63,7 +63,7 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
   const q = normalizeSearch(query).replace(/^pmid:?\s*(?=\d)/, "");
   const results = rows.flatMap(row => {
     if (facets.some(key => filters[key] && filters[key] !== row[key])) return [];
-    const ids = [row.pmid, ...row.ids.map(id => id.toLowerCase())];
+    const ids = [row.pmid, ...row.ids.map(normalizeSearch)];
     const title = normalizeSearch(row.name + " " + row.compounds);
     const text = normalizeSearch([title, row.terms, row.population, row.focus, row.endpoint, ...ids].join(" "));
     if (/^(nct)?\d{6,}$/.test(q) ? !ids.includes(q) : !q.split(" ").every(word => text.includes(word))) return [];
@@ -138,7 +138,9 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
             <p className="mb-4 mt-4 flex-1 border-t border-rule pt-3 text-ink-soft"><span className="font-semibold text-reference">Results reported</span> · {row.focus}</p>
             <div className="flex flex-wrap gap-x-4 text-sm text-nitrogen underline underline-offset-4">
               <a className="inline-flex min-h-11 items-center" href={`https://pubmed.ncbi.nlm.nih.gov/${row.pmid}/`}>PMID {row.pmid}</a>
-              {row.ids.map(id => <a key={id} className="inline-flex min-h-11 items-center" href={`https://clinicaltrials.gov/study/${id}`}>{id}</a>)}
+              {row.ids.map(id => <a key={id} className="inline-flex min-h-11 items-center" href={id.startsWith("NCT")
+                ? `https://clinicaltrials.gov/study/${id}`
+                : `https://www.clinicaltrialsregister.eu/ctr-search/trial/${id}/results`}>{id}</a>)}
             </div>
           </li>
         ))}

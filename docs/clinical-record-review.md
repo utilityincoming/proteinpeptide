@@ -17,6 +17,18 @@ Two profiles now have trial charts. The other 28 retain narrative evidence. [Sou
 - The cetrorelix registry matches the arms and enrollment but cites the paper as background. Verify group denominators before charting. For tesamorelin, NCT00435136 resolves to [NCT00123253](https://clinicaltrials.gov/study/NCT00123253) and [NCT00608023](https://clinicaltrials.gov/study/NCT00608023) covers an extension. Avoid counting three primary cohorts.
 - For CJC-1295, NCT00267527 concerns a different population. For MOTS-c use [Figure 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/) for the human observations. For kisspeptin use the [separate experiments](https://pmc.ncbi.nlm.nih.gov/articles/PMC3380939/) without summing their samples.
 
+## Disposition of the 36 original profiles
+
+| Status | Profiles | Reason |
+|---|---|---|
+| Published | LL-37, insulin | Two chart decisions above |
+| Ready to normalize | Setmelanotide, triptorelin | Separate drafts from the earlier review |
+| Duplicate publications | Semax, SHLP2, resistin, ganirelix | Preserve each attribution and reuse the publication context |
+| Narrative evidence | Adiponectin, cosyntropin, FGF21, FGF23, follistatin, humanin, leptin, MOTS-c | Marker, test or endogenous measurement. A treatment chart requires a different study |
+| Narrative evidence | BPC-157, histrelin, IGF-1, sermorelin | Uncontrolled observations, regulatory evidence or a marker in another intervention’s trial |
+| Further verification needed for charts | AOD-9604, cetrorelix, CJC-1295, epitalon, GHK-Cu, leuprolide, nafarelin, Selank | Confirm per-arm samples, analysis populations and estimates at a defined time point |
+| Further verification needed for charts | DSIP, GHRP-2, GHRP-6, hexarelin, HGH, interferon alfa, kisspeptin-10, melanotan II | Resolve repeated measurements, subgroup estimates or time-to-event reporting before comparing groups |
+
 ## Source inventory
 
 Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. The two earlier [drafts](clinical-drafts.json) remain separate. The sample column describes the publication unless otherwise specified.

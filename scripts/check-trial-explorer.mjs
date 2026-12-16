@@ -21,6 +21,11 @@ try {
   for (const width of [375, 390, 430, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await search.fill("2018-000536-10");
+    assert.equal(await links.count(), 1);
+    assert.equal(await links.first().getAttribute("href"), "/trials/heal-ll-37");
+    assert.equal(await page.getByRole("link", { name: "2018-000536-10" }).getAttribute("href"),
+      "https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-000536-10/results");
     await search.fill("GLP-1");
     assert.ok(await page.locator('h2 a[href="/trials/step-1"]').count());
     await page.getByRole("combobox", { name: "Phase", exact: true }).selectOption({ label: "Phase 3" });
