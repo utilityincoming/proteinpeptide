@@ -37,7 +37,10 @@ export function GET() {
       name: chart.trial,
       href: chart.path,
       label: "Clinical chart",
-      terms: records.flatMap(r => [r.name, ...r.aliases]).join(" "),
+      terms: [
+        ...records.flatMap(r => [r.name, ...r.aliases]), chart.population,
+        chart.study.registryId, ...(chart.study.registries ?? []).map(registry => registry.id),
+      ].join(" "),
       study: { compound: records.map(r => r.name).join(" vs "), endpoint: chart.title, pmid: chart.pmid },
     });
   }
@@ -55,6 +58,16 @@ export function GET() {
       label: "Comparison",
       terms: CLASS_META[p.first.molecularClass].label,
     });
+  for (const [href, name, terms] of [
+    ["/basics", "Protein and peptide basics", "amino acids chains"],
+    ["/glossary", "Illustrated glossary", "definitions terminology"],
+    ["/story", "Research history", "timeline"],
+    ["/method", "Evidence method", "evidence tiers citations"],
+    ["/sources", "Citation sources", "references"],
+    ["/trust", "Editorial standards", "corrections"],
+  ]) {
+    entries.push({ href, name, terms, label: "Reference page" });
+  }
   for (const guide of guides) {
     entries.push({
       name: guide.title,

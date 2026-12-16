@@ -79,6 +79,7 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
 }
 
 function category(entry: JumpEntry) {
+  if (entry.label === "Reference page") return "Reference pages";
   if (entry.study) return "Clinical charts";
   if (entry.question) return "Evidence guides";
   if (entry.href.startsWith("/compare/")) return "Comparisons";
