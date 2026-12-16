@@ -9,3 +9,9 @@ Run `npm run --silent check:freshness` for today's UTC report. Append `-- 2027-1
 - **PubChem failures** require checking the service response and linked CID. Retry transient network failures. Investigate differences against the source before changing any claim. See [the fifth review](phase-12-coverage.md#fifth-review-december-14-2026) for coverage and the local command.
 
 Open the claim and compare its wording with the exact passage and version. Record a new check date only after completing that comparison. Update the record review date as appropriate and submit any changes for review. Neither a successful link request nor a property match renews a passage check or establishes medical approval.
+
+## Clinical comparison coverage
+
+During each comparison review, list the population, endpoint and follow-up implied by the page and its search aliases. Search PubMed and ClinicalTrials.gov for both compounds together and check for newly published results, corrections and retractions. Distinguish direct trials from common comparators. Check that each relevant head-to-head publication appears on both compound records, in clinical search and on the comparison with the right endpoint and units. Record gaps even when every existing passage has a check date.
+
+On 2026-12-16 the semaglutide and tirzepatide review added [SURMOUNT-5](https://pubmed.ncbi.nlm.nih.gov/40353578/) for weight change at 72 weeks. The abstract and [NCT05822830](https://clinicaltrials.gov/study/NCT05822830) identify the primary outcome. The chart uses the published estimates. SURPASS-2 covers HbA1c at 40 weeks. STEP 1 provides placebo context. The regression test checks coverage of those two direct endpoints. It cannot detect future publications.

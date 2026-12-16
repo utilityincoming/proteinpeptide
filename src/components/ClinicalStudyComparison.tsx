@@ -9,9 +9,14 @@ import { profileLayout } from "@/lib/profile-layout";
 export const studyComparisons = {
   "semaglutide-vs-tirzepatide": {
     focus: "Weight loss and glucose control",
+    separateStudy: {
+      endpoint: "weight", name: "SURMOUNT-5", pmid: "40353578", weeks: 72, registry: "NCT05822830",
+      groups: [["Tirzepatide", -20.2], ["Semaglutide", -13.7, "comparator"]],
+    },
     pmids: ["33567185", "34170647"],
-    intro: <>Of these two trials, only <strong>SURPASS-2</strong> directly compared the drugs.
-      Its primary endpoint was change in HbA1c, a measure of blood sugar control. STEP 1 studied weight loss.</>,
+    intro: <>Of the two trials in the table, only <strong>SURPASS-2</strong> directly compared the drugs.
+      Its primary endpoint was change in HbA1c, a measure of blood sugar control. The mean decline was greater in each tirzepatide group than in the semaglutide group.
+      STEP 1 compared semaglutide with placebo for weight loss. See the <a className="text-nitrogen underline" href="#direct-weight">SURMOUNT-5 weight comparison</a> below.</>,
     designs: ["Placebo-controlled", "Head-to-head"],
     arms: ["Semaglutide vs placebo. Both groups received lifestyle support.",
       "Three tirzepatide groups vs one semaglutide group."],
@@ -23,7 +28,7 @@ export const studyComparisons = {
   "dulaglutide-vs-liraglutide": {
     focus: "Cardiovascular outcomes and AWARD-6",
     separateStudy: {
-      name: "AWARD-6", pmid: "25018121", weeks: 26,
+      endpoint: "hba1c", name: "AWARD-6", pmid: "25018121", weeks: 26,
       groups: [["Dulaglutide", -1.42], ["Liraglutide", -1.36, "comparator"]],
     },
     pmids: ["31189511", "27295427"],
@@ -41,7 +46,7 @@ export const studyComparisons = {
   "exenatide-vs-lixisenatide": {
     focus: "Cardiovascular outcomes and GetGoal-X",
     separateStudy: {
-      name: "GetGoal-X", pmid: "23698396", weeks: 24,
+      endpoint: "hba1c", name: "GetGoal-X", pmid: "23698396", weeks: 24,
       groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
     },
     pmids: ["28910237", "26630143"],
@@ -104,6 +109,7 @@ export function checkedStudyPair(first: Compound, second: Compound) {
   const headToHead = separate && shared?.[0] && shared[1] &&
     shared[0].text === shared[1].text && shared[0].limitation === shared[1].limitation
     ? { ...separate, claim: shared[0] } : null;
+  if (separate && !headToHead) return null;
   return { pair, trials, context, headToHead };
 }
 
@@ -118,6 +124,8 @@ export function clinicalComparisons(pairs = indexableComparisonPairs()) {
 
 export function ClinicalStudyComparison({ studies }: { studies: NonNullable<ReturnType<typeof checkedStudyPair>> }) {
   const { pair, trials, context, headToHead } = studies;
+  const weight = headToHead?.endpoint === "weight";
+  const directId = weight ? "direct-weight" : "direct-hba1c";
   const rows = [
     ["Comparison", ...trials.map(({ chart, design }, index) => (
       <div key={chart.pmid}>
@@ -190,24 +198,31 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
         </table>
       </div>
       {headToHead && (
-        <aside aria-labelledby="direct-hba1c" className="mt-5 rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
-          <h3 id="direct-hba1c" className="scroll-mt-24 font-serif text-2xl">
-            {headToHead.name} · Direct comparison of HbA1c
+        <aside aria-labelledby={directId} className="mt-5 rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
+          <h3 id={directId} className="scroll-mt-24 font-serif text-2xl">
+            {headToHead.name} · Direct comparison of {weight ? "weight change" : "HbA1c"}
           </h3>
           <p className="mt-2 leading-relaxed">{headToHead.claim.text}</p>
           <TrialChart chart={{
             trial: headToHead.name,
-            caption: `Estimated mean HbA1c change at week ${headToHead.weeks} in percentage points (pp)`,
+            caption: weight ? `Estimated mean change in body weight from baseline at week ${headToHead.weeks}` : `Estimated mean HbA1c change at week ${headToHead.weeks} in percentage points (pp)`,
             groups: headToHead.groups,
-            unit: " pp", decimals: 2, scaleEnd: -2,
+            unit: weight ? "%" : " pp", decimals: weight ? 1 : 2, scaleEnd: weight ? -24 : -2,
           }} />
           <p className="mt-3 border-l-2 border-reference pl-3 leading-relaxed text-ink-soft">
-            {headToHead.claim.limitation} This separate trial cannot establish which drug prevents more cardiovascular events.
+            {headToHead.claim.limitation}
+            {!weight && " This separate trial cannot establish which drug prevents more cardiovascular events."}
           </p>
           <a className="mt-2 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4"
             href={headToHead.claim.locator?.url ?? headToHead.claim.url}>
             {headToHead.claim.source}
           </a>
+          {"registry" in headToHead && (
+            <a href={`https://clinicaltrials.gov/study/${headToHead.registry}`}
+              className="flex min-h-11 items-center text-sm text-nitrogen underline">
+              Trial registration · {headToHead.registry}
+            </a>
+          )}
           <JournalCorrection claim={headToHead.claim} />
         </aside>
       )}

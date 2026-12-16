@@ -411,12 +411,12 @@ const topics: Guide[] = [
   {
     area: "Metabolism and insulin",
     slug: "glp-1-agonists",
-    trials: ["STEP 1", "SURPASS-2"],
+    trials: ["STEP 1", "SURPASS-2", "SURMOUNT-5"],
     title: "GLP-1 agonists and related peptides in trials",
     searchDescription: "Which trials directly compared semaglutide and tirzepatide? See how the comparator, endpoint and follow-up differ across five metabolic peptides.",
     description: "Compare semaglutide, tirzepatide, retatrutide, mazdutide and survodutide by trial comparator, endpoint and follow-up.",
     question: "Which trials allow a direct comparison?",
-    reading: "Start with the comparator. In the first example both records point to the same trial. For the weight studies, check who received placebo and when investigators measured weight. A matching percentage across trials can conceal different follow-up periods and analysis methods.",
+    reading: "SURMOUNT-5 directly compared weight change with tirzepatide and semaglutide at 72 weeks. For the placebo-controlled studies, check who received placebo and when investigators measured weight. A matching percentage across trials can conceal different follow-up periods and analysis methods.",
     pairs: ["semaglutide-vs-tirzepatide", "semaglutide-vs-survodutide", "mazdutide-vs-semaglutide", "retatrutide-vs-semaglutide"],
   },
   {

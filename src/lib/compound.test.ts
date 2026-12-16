@@ -1111,8 +1111,8 @@ test("profile leads respect record status and keep cited findings available", ()
   assert.equal(layout.lead, "clinical");
   assert.equal(layout.finding?.id, "semaglutide-step1");
   assert.match(layout.finding!.text, /−14\.9% at 68 weeks, compared with −2\.4%/);
-  assert.equal(layout.sources.length, 6);
-  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 4);
+  assert.equal(layout.sources.length, 7);
+  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 5);
   const labels = molecularData(sema).residueLabels!;
   assert.equal(labels.length, 31);
   assert.equal(labels[1], "Aib");
@@ -1377,6 +1377,20 @@ test("guide discovery includes research areas and only trials discussed in each 
   }
   assert.deepEqual(paths("DEVOTE"), ["/topics/insulin-analogs"]);
   assert.deepEqual(paths("SURPASS 2"), ["/topics/glp-1-agonists"]);
+  assert.deepEqual(paths("SURMOUNT 5"), ["/topics/glp-1-agonists"]);
   assert.deepEqual(paths("STEP 68"), []);
   assert.deepEqual(paths("SURPASS 40"), []);
+});
+
+test("semaglutide and tirzepatide cover both direct endpoints with checked passages", () => {
+  const pair = featuredPairs["semaglutide-vs-tirzepatide"];
+  assert.deepEqual(pair.citations, ["pmid-40353578", "pmid-40353578"]);
+  for (const [pmid, endpoint] of [["40353578", "SURMOUNT-5"], ["34170647", "SURPASS-2"]]) {
+    const rows = clinicalClaims(compounds).filter(row => row.id === `pmid-${pmid}`);
+    assert.deepEqual(rows.map(row => row.slug).sort(), ["semaglutide", "tirzepatide"]);
+    for (const row of rows) {
+      assert.ok(row.text.includes(endpoint));
+      assert.ok(getCompound(row.slug)?.claims.find(c => c.id === row.id)?.checkedOn);
+    }
+  }
 });

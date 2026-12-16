@@ -760,6 +760,8 @@ class ProductionSEO(unittest.TestCase):
     def test_step_and_surpass_comparison(self):
         page = Page("/compare/semaglutide-vs-tirzepatide")
         section = page.html.split('id="clinical-studies"', 1)[1].split("</section>", 1)[0]
+        for term in ("SURMOUNT-5", "40353578", "NCT05822830", "week 72", "−20.2%", "−13.7%"):
+            self.assertIn(term, section)
         self.assertIn("only <strong>SURPASS-2</strong> directly compared", section)
         self.assertLess(section.index("Placebo-controlled"), section.index("Head-to-head"))
         rows = re.findall(r"<tbody>(.*?)</tbody>", section, re.S)

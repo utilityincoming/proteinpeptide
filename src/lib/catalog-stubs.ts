@@ -1194,7 +1194,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   {
     slug: "tirzepatide",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "Tirzepatide",
     aliases: ["Mounjaro", "Zepbound"],
     kind: "peptide",
