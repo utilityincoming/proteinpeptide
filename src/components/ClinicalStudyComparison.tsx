@@ -4,6 +4,7 @@ import { profileLayout } from "@/lib/profile-layout";
 
 export const studyComparisons = {
   "semaglutide-vs-tirzepatide": {
+    focus: "Weight loss and glucose control",
     pmids: ["33567185", "34170647"],
     intro: <>Of these two trials, only <strong>SURPASS-2</strong> directly compared the drugs.
       Its primary endpoint was change in HbA1c, a measure of blood sugar control. STEP 1 studied weight loss.</>,
@@ -16,6 +17,7 @@ export const studyComparisons = {
       "Participants and investigators knew the assignments. The HbA1c result cannot establish which drug leads to more weight loss in people without diabetes."],
   },
   "dulaglutide-vs-liraglutide": {
+    focus: "Cardiovascular outcomes and AWARD-6",
     pmids: ["31189511", "27295427"],
     intro: <>REWIND and LEADER each compared one drug with placebo. Differences in cardiovascular risk and follow-up prevent a direct ranking of the drugs.
       <strong> AWARD-6</strong> compared them directly on HbA1c at 26 weeks.</>,
@@ -28,11 +30,47 @@ export const studyComparisons = {
     limits: ["The percentages cover the full follow-up period. They cannot be read as annual event rates.",
       "The combined endpoint alone cannot establish the effect on each type of event."],
   },
+  "exenatide-vs-lixisenatide": {
+    focus: "Cardiovascular outcomes and GetGoal-X",
+    pmids: ["28910237", "26630143"],
+    intro: <>EXSCEL and ELIXA compared each drug with placebo in different populations. <strong>GetGoal-X</strong> directly compared the drugs on HbA1c over 24 weeks. It cannot establish which drug prevents more cardiovascular events.</>,
+    designs: ["Placebo-controlled", "Placebo-controlled"],
+    arms: ["Extended-release exenatide vs placebo alongside usual care.", "Lixisenatide vs placebo alongside usual care."],
+    duration: ["Median follow-up", "3.2 years", "25 months"],
+    endpoints: ["First cardiovascular death, nonfatal heart attack or nonfatal stroke.",
+      "Cardiovascular death, heart attack, stroke or hospitalization for unstable angina."],
+    limits: ["The trial did not establish superiority over placebo. The result concerns extended-release exenatide.",
+      "ELIXA included hospitalization for unstable angina in its endpoint. EXSCEL did not."],
+  },
+  "insulin-degludec-vs-insulin-detemir": {
+    focus: "Cardiovascular safety and glucose control",
+    pmids: ["28605603", "18204830"],
+    intro: <>Both trials used <strong>insulin glargine</strong> as a comparator. Neither directly compared degludec with detemir, and the trials measured different outcomes.</>,
+    designs: ["Double-blind", "Open-label"],
+    arms: ["Insulin degludec vs insulin glargine U100.", "Insulin detemir vs insulin glargine alongside oral diabetes medicines."],
+    duration: ["Assessment period", "Event-driven follow-up for cardiovascular events. Researchers also assessed HbA1c at 24 months.", "52 weeks"],
+    endpoints: ["Time to the first major cardiovascular event, including cardiovascular death, nonfatal heart attack or nonfatal stroke.",
+      "HbA1c at week 52, a measure of blood sugar control."],
+    limits: ["Degludec met the noninferiority criterion. The trial did not establish superiority over glargine.",
+      "The difference in HbA1c was not statistically significant. This endpoint cannot establish cardiovascular safety."],
+  },
+  "octreotide-vs-pasireotide": {
+    focus: "Tumor progression and acromegaly control",
+    pmids: ["19704057", "24423324"],
+    intro: <>Only the <strong>acromegaly trial</strong> directly compared the two drugs. PROMID studied tumor progression in a different population and did not include pasireotide.</>,
+    designs: ["Placebo-controlled", "Head-to-head"],
+    arms: ["Long-acting octreotide vs placebo.", "Long-acting pasireotide vs long-acting octreotide."],
+    duration: ["Assessment period", "Until tumor progression or death. The interim analysis included 67 progressions.", "12 months"],
+    endpoints: ["Time to tumor progression.", "Proportion with both normal IGF-1 and growth hormone below 2.5 μg/L at month 12."],
+    limits: ["Only 16 deaths had occurred. The interim analysis could not establish a survival benefit.",
+      "Hormone control cannot establish an effect on tumor progression. Participants had no previous medical therapy for acromegaly."],
+  },
 } as const;
 
-type StudyPair = typeof studyComparisons[keyof typeof studyComparisons];
-
-export function ClinicalStudyComparison({ first, second, pair }: { first: Compound; second: Compound; pair: StudyPair }) {
+export function checkedStudyPair(first: Compound, second: Compound) {
+  const key = `${first.slug}-vs-${second.slug}`;
+  const pair = studyComparisons[key as keyof typeof studyComparisons];
+  if (!pair) return null;
   const left = profileLayout(first).chart;
   const right = profileLayout(second).chart;
   // Keep study-specific descriptions paired with their checked publications.
@@ -42,6 +80,11 @@ export function ClinicalStudyComparison({ first, second, pair }: { first: Compou
     { record: first, chart: left, design: pair.designs[0] },
     { record: second, chart: right, design: pair.designs[1] },
   ];
+  return { pair, trials };
+}
+
+export function ClinicalStudyComparison({ studies }: { studies: NonNullable<ReturnType<typeof checkedStudyPair>> }) {
+  const { pair, trials } = studies;
   const rows = [
     ["Comparison", ...pair.arms],
     ["Population", ...trials.map(({ chart }) => (
@@ -51,7 +94,7 @@ export function ClinicalStudyComparison({ first, second, pair }: { first: Compou
       </div>
     ))],
     pair.duration,
-    ["Primary endpoints", pair.endpoints[0], pair.endpoints[1] ?? right.study.endpoint],
+    ["Primary endpoints", pair.endpoints[0], pair.endpoints[1] ?? trials[1].chart.study.endpoint],
     ["Limitations", ...pair.limits],
   ] as const;
 

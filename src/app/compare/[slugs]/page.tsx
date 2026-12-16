@@ -1,6 +1,6 @@
 import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
-import { ClinicalStudyComparison, studyComparisons } from "@/components/ClinicalStudyComparison";
+import { ClinicalStudyComparison, checkedStudyPair } from "@/components/ClinicalStudyComparison";
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
 import { ComparisonOpen } from "@/components/ResearchAnalytics";
@@ -138,7 +138,7 @@ export default async function ComparePairPage({
   const claimsA = citedClaims(compoundA);
   const claimsB = citedClaims(compoundB);
 
-  const studies = studyComparisons[slugs as keyof typeof studyComparisons];
+  const studies = checkedStudyPair(compoundA, compoundB);
   const insulinSource = claimsA.find(({ id }) => id === "insulin-uniprot");
   const lisproSource = claimsB.find(({ id }) => id === "insulin-lispro-identity");
 
@@ -235,7 +235,7 @@ export default async function ComparePairPage({
         {compoundA.name} vs {compoundB.name}
       </h1>
       <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
-      {studies ? <ClinicalStudyComparison pair={studies} first={compoundA} second={compoundB} /> : <GuideLinks pair={slugs} />}
+      {studies ? <ClinicalStudyComparison studies={studies} /> : <GuideLinks pair={slugs} />}
       <PairSummary first={compoundA} second={compoundB} />
       {studies && <GuideLinks pair={slugs} />}
       <ComparisonVisualDiff first={compoundA} second={compoundB} />
