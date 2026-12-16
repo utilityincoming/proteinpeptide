@@ -42,7 +42,7 @@ export function Breadcrumbs({ compound }: { compound: Compound }) {
 
 export function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: boolean; sources: ReturnType<typeof profileLayout>["sources"] }) {
   return (
-    <aside id="sources" className="mt-10 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+    <aside id="sources" className="mt-10 scroll-mt-36 max-sm:[html:not(:has(:target))_&]:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_380px] rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
       <h2 className="font-serif text-2xl">Sources</h2>
       <ul className="my-3 divide-y divide-rule text-sm">
         {sources.map(({ key, href, title }) => (
