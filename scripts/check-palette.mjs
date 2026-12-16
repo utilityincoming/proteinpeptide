@@ -40,6 +40,22 @@ try {
     assert.equal(await input.getAttribute("aria-activedescendant"), "palette-option-0");
     await page.keyboard.press("Escape");
     await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label") === "Search catalog");
+    // A near match must never navigate on Enter until explicitly selected.
+    for (const prefix of ["palette", "home"]) {
+      if (prefix === "palette") await button.click();
+      else await page.goto("http://127.0.0.1:3951/", { waitUntil: "networkidle" });
+      const field = prefix === "palette" ? input : page.getByRole("combobox", { name: "Search by name or brand" });
+      await field.fill("ozempci");
+      const option = page.locator(`#${prefix}-option-0`);
+      await option.waitFor();
+      assert.match(await option.innerText(), /Semaglutide/);
+      assert.match(await option.innerText(), /Ozempic/);
+      await field.press("Enter");
+      assert.equal(await field.evaluate(element => element === document.activeElement), true);
+      await field.press("ArrowDown");
+      await field.press("Enter");
+      await page.waitForURL("**/compounds/semaglutide");
+    }
     await page.close();
     console.log(`Passed at ${width}px via ${shortcut ?? "click"}`);
   }

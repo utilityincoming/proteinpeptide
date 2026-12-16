@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { paletteResults } from "@/lib/quick-jump";
@@ -15,7 +16,7 @@ export function HomeSearch() {
   const [filter, setFilter] = useState("");
   const [limit, setLimit] = useState(8);
   const { entries, error, retry } = useQuickJump(open);
-  const { groups, shared, categories, destination, total } = paletteResults(
+  const { groups, shared, categories, destination, total, suggested } = paletteResults(
     query.trim() ? entries ?? [] : [], query, false, { filter, limit },
   );
   const items = groups.flatMap(group => group.items);
@@ -101,12 +102,19 @@ export function HomeSearch() {
             )}
             <p role="status" className="px-2 py-1 text-sm text-muted">
               {error ? "Search unavailable." : !entries ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
+                : suggested ? "No matches. Choose a spelling suggestion below."
                 : !items.length ? "No matches. Try a compound or brand name." : items.length < total
                   ? `Showing ${items.length} of ${total} results`
                   : `${total} result${total === 1 ? "" : "s"}`}
             </p>
             {error && <button type="button" className="min-h-11 px-2 text-nitrogen underline" onClick={retry}>Retry</button>}
             <SearchOptions key={JSON.stringify([query, filter])} prefix="home" groups={groups} active={active} onChoose={close} />
+            {entries && !total && (
+              <Link href={`/?q=${encodeURIComponent(query.trim())}#record`} prefetch={false} onClick={close}
+                className="inline-flex min-h-11 items-center px-2 text-sm font-semibold text-nitrogen underline">
+                Search the full catalog and claims →
+              </Link>
+            )}
             {items.length < total && (
               <button type="button" className="min-h-11 w-full text-sm font-semibold text-nitrogen hover:underline"
                 onClick={() => {

@@ -24,7 +24,8 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
 
   function matchRank(name: string, term: string) {
     if (name === term || aliases.get(name)?.includes(term)) return 0;
-    if (name.includes(term)) return 1;
+    if (name.startsWith(term) || (term.length >= 3 && aliases.get(name)?.some(alias => alias.startsWith(term)))) return 1;
+    if (name.includes(term)) return 2;
     return Infinity;
   }
 
@@ -55,7 +56,7 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
       if (score !== undefined) return score;
       return name.startsWith(normalized) ? 4 : 5;
     }
-    if (name.startsWith(normalized)) return 1;
+    if (name.startsWith(normalized) || entry.aliases?.some(alias => normalize(alias).startsWith(normalized))) return 1;
     return entry.question ? 3 : 2;
   }
   return matches.sort((a, b) => rank(a) - rank(b));
@@ -76,6 +77,30 @@ function sharedCompound(entries: JumpEntry[], sides: string[]) {
   ));
   // An ambiguous or partial alias cannot establish a shared identity.
   if (left.length === 1 && right.length === 1 && left[0] === right[0]) return left[0];
+}
+
+// Allow one missing, extra, substituted or transposed letter. Keep identifiers
+// and multi-word queries out of spelling suggestions.
+function oneEditApart(a: string, b: string): boolean {
+  if (Math.abs(a.length - b.length) > 1 || a === b) return false;
+  let i = 0;
+  while (a[i] === b[i]) i++;
+  if (a.length !== b.length) {
+    return a.length > b.length ? a.slice(i + 1) === b.slice(i) : b.slice(i + 1) === a.slice(i);
+  }
+  return a.slice(i + 1) === b.slice(i + 1) ||
+    (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+}
+
+function spellingSuggestions(entries: JumpEntry[], query: string) {
+  const word = /^[a-z]{6,32}$/;
+  if (!word.test(query)) return [];
+  const close = (name: string) => word.test(name.toLowerCase()) && oneEditApart(query, name.toLowerCase());
+  return entries.flatMap(entry => {
+    if (!entry.href.startsWith("/compounds/")) return [];
+    const matchedAliases = entry.aliases?.filter(close);
+    return close(entry.name) || matchedAliases?.length ? [{ ...entry, matchedAliases }] : [];
+  }).slice(0, 3);
 }
 
 export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: boolean,
@@ -111,5 +136,8 @@ export function paletteResults(entries: JumpEntry[], query: string, guidesOnly: 
         sides.some(side => normalize(alias).includes(side))),
     })),
   })).filter(group => group.items.length);
-  return { groups, shared, total: filtered.length, categories, destination };
+  const suggestions = !results.length && !guidesOnly && !filter
+    ? spellingSuggestions(entries, query.trim().toLowerCase()) : [];
+  if (suggestions.length) groups.push({ title: "Did you mean?", items: suggestions });
+  return { groups, shared, total: filtered.length, categories, destination, suggested: suggestions.length > 0 };
 }
