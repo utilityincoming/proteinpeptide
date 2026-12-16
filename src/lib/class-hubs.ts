@@ -9,6 +9,24 @@ import {
 } from "./compound";
 import { molecularData } from "./molecular-data";
 
+const searchDescriptions: Record<MolecularClass, string> = {
+  growth_hormone_family: "Explore growth hormone, IGF-1, secretagogues and somatostatin analogs by their roles in the growth hormone axis.",
+  metabolic: "Compare insulin, glucagon and incretin peptides. Review chain structure, molecular mass and cited findings for native hormones and analogs.",
+  hematopoietic: "Compare blood cell growth factors, including erythropoietin and G-CSF, and see how they relate to red blood cells and neutrophils.",
+  growth_factors: "Explore EGF, fibroblast growth factors and follistatin. Compare how these proteins influence growth and signaling between cells.",
+  immunomodulators: "Compare interferon alfa and interferon beta, two type I interferons involved in the cellular response to infection.",
+  reproductive: "Explore GnRH agonists and antagonists, kisspeptin and oxytocin. Compare their roles in reproductive signaling and the outcomes studied.",
+  endocrine: "Browse peptide hormones involved in signaling across the gut, skeleton and kidneys, including calcitonin, teriparatide and related compounds.",
+  melanocortin: "Compare melanocortin peptides such as afamelanotide and bremelanotide by sequence, receptor selectivity and cited evidence.",
+  transferrins: "Compare lactoferrin and serum transferrin, two iron-binding proteins. Review human chain lengths and sources for each record.",
+  albumin_family: "Compare serum albumin and vitamin D-binding protein. Explore shared sequence features, mature chain boundaries and transport roles.",
+  globins: "Explore how hemoglobin, myoglobin and neuroglobin differ. Compare oxygen transport in blood with oxygen storage in muscle.",
+  antioxidant_enzymes: "Compare catalase and three superoxide dismutases. Trace which enzymes act on superoxide and which break down hydrogen peroxide.",
+  cardiac_troponins: "Compare cardiac troponin I and T. See how inhibition and tropomyosin binding contribute to the function of the cardiac troponin complex.",
+  ferritins: "Compare ferritin heavy and light chains with mitochondrial ferritin. Explore the proteins that form iron storage shells.",
+  named: "Browse BPC-157, Epitalon, GHK-Cu and other peptides by name. Check each record for its molecular identity and supporting evidence.",
+};
+
 const overview: Record<MolecularClass, string> = {
   growth_hormone_family:
     "This class collects molecules associated with the growth hormone axis, from pituitary growth hormone to insulin-like growth factor and peptides associated with hormone release. Somatostatin analogs and growth hormone secretagogues occupy different positions in that system. Membership describes the biological axis and does not establish a common sequence or receptor.",
@@ -52,6 +70,7 @@ export const hubs = catalogByClass()
     ...group,
     slug: group.meta.id.replaceAll("_", "-"),
     overview: overview[group.meta.id],
+    searchDescription: searchDescriptions[group.meta.id],
   }));
 
 export function classRow(compound: Compound) {

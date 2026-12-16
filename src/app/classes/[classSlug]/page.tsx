@@ -18,7 +18,7 @@ async function load({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const h = await load(props);
-  return pageMetadata(h.meta.label, h.overview, classPath(h.meta.id));
+  return pageMetadata(h.meta.label, h.searchDescription, classPath(h.meta.id));
 }
 export default async function ClassPage(props: Props) {
   const h = await load(props);
@@ -35,7 +35,7 @@ export default async function ClassPage(props: Props) {
         "@id": url,
         url,
         name: h.meta.label,
-        description: h.overview,
+        description: h.searchDescription,
         inLanguage: "en",
         dateModified: contentDates[classPath(h.meta.id)],
         publisher: { "@id": absoluteUrl("/#organization") },

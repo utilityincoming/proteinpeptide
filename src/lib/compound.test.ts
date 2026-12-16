@@ -486,6 +486,7 @@ test("every indexable comparison has a distinct question, answer and search desc
     const description = comparisonDescription(first, second);
     assert.ok(description.includes(first.name) && description.includes(second.name), slugs);
     assert.ok(description.includes(pair.question), slugs);
+    if (description.length > 160) assert.ok(description.endsWith(pair.question), slugs);
     const question = pair.question.trim().toLowerCase().replace(/\s+/g, " ");
     assert.ok(!questions.has(question), `${slugs} repeats the question from ${questions.get(question)}`);
     questions.set(question, slugs);

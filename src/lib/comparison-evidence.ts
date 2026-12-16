@@ -159,7 +159,11 @@ export function comparisonFinding(record: Compound) {
 
 export function comparisonDescription(a: Compound, b: Compound) {
   const pair = featuredPairs[`${a.slug}-vs-${b.slug}`];
-  if (pair) return `${a.name} vs ${b.name}. ${pair.question} Review both cited records and their evidence tiers.`;
+  if (pair) {
+    const question = `${a.name} vs ${b.name}. ${pair.question}`;
+    const description = `${question} Review both cited records and their evidence tiers.`;
+    return description.length <= 160 ? description : question;
+  }
   const first = comparisonFinding(a);
   const second = comparisonFinding(b);
   if (!first || !second) return `Compare the cited records for ${a.name} and ${b.name}.`;
