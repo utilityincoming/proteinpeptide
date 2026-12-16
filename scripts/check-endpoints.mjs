@@ -15,6 +15,18 @@ try {
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
     assert.equal(await links.count(), 15);
+    const studies = page.locator('main a[href$="#clinical-studies"]');
+    const pairs = [
+      "semaglutide-vs-tirzepatide", "dulaglutide-vs-liraglutide", "exenatide-vs-lixisenatide",
+      "insulin-degludec-vs-insulin-detemir", "octreotide-vs-pasireotide",
+    ];
+    const actual = await studies.evaluateAll(nodes => nodes.map(node => [
+      node.closest("li").querySelector('a[href$="#clinical-chart"]').pathname,
+      node.getAttribute("href"),
+    ]));
+    assert.deepEqual(actual.sort(), pairs.flatMap(pair => pair.split("-vs-").map(slug =>
+      ["/compounds/" + slug, "/compare/" + pair + "#clinical-studies"]
+    )).sort());
     for (const [id, count] of [["cardiovascular", 5], ["weight", 1], ["hba1c", 3]]) {
       await endpoint.selectOption(id);
       await page.waitForURL(url + "?endpoint=" + id);
@@ -36,6 +48,12 @@ try {
     await page.waitForURL(url);
     assert.equal(await endpoint.inputValue(), "");
     assert.equal(await search.inputValue(), "");
+    await search.fill("34170647");
+    await page.waitForURL("**/*q=34170647*");
+    assert.equal(await studies.count(), 1);
+    await studies.click();
+    await page.locator("#clinical-studies").waitFor();
+    assert.ok(page.url().endsWith("/compare/semaglutide-vs-tirzepatide#clinical-studies"));
     await page.goto(url + "?endpoint=unknown&chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");

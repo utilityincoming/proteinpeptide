@@ -1,3 +1,4 @@
+import { clinicalComparisons } from "@/components/ClinicalStudyComparison";
 import { ToolJsonLd } from "@/components/ToolJsonLd";
 import { ToolNav } from "@/components/ResearchTools";
 import Link from "next/link";
@@ -14,7 +15,17 @@ export const metadata = pageMetadata(
 );
 
 export default function ClinicalResearch() {
-  const rows = clinicalClaims(compounds);
+  const studies = clinicalComparisons();
+  const rows = clinicalClaims(compounds).map(row => ({
+    ...row,
+    comparisons: row.chart ? studies
+      .filter(({ trials }) => trials.some(({ record, chart }) =>
+        record.slug === row.slug && chart.claim === row.id))
+      .map(({ slugs, first, second }) => ({
+        href: `/compare/${slugs}#clinical-studies`,
+        label: `Compare ${first.name} and ${second.name} studies`,
+      })) : [],
+  }));
   return (
     <div className="mx-auto max-w-5xl px-5 py-5 sm:px-8 sm:py-10">
       <ToolNav current="/clinical-research" />
@@ -30,7 +41,8 @@ export default function ClinicalResearch() {
           One paper can support several claims, as in the records for{" "}
           <Link href="/compounds/semaglutide#claim-pmid-34170647" className="text-nitrogen underline">semaglutide</Link> and{" "}
           <Link href="/compounds/tirzepatide#claim-pmid-34170647" className="text-nitrogen underline">tirzepatide</Link>.
-          A chart link appears only beside the claim it illustrates.
+          A chart link appears only beside the claim it illustrates. Study comparisons show
+          populations, endpoints and limitations side by side. Some trials measured different outcomes.
         </p>
       </details>
       <Suspense fallback={<p>Loading citations…</p>}><Research rows={rows} /></Suspense>

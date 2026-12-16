@@ -40,7 +40,7 @@ export function clinicalClaims(records: Compound[]) {
 
 export type ClinicalClaim = ReturnType<typeof clinicalClaims>[number];
 
-export function findClinical(rows: ClinicalClaim[], filters: { q: string; year: string; source: string; compound: string; chart?: string; endpoint?: string }) {
+export function findClinical<T extends ClinicalClaim>(rows: T[], filters: { q: string; year: string; source: string; compound: string; chart?: string; endpoint?: string }) {
   const terms = filters.q.toLowerCase().split(/\s+/).filter(Boolean);
   return rows.filter(row => {
     if (filters.endpoint && row.chart?.endpoint !== filters.endpoint) return false;
