@@ -16,7 +16,7 @@ export function TierBadge({ tier }: { tier: EvidenceTier }) {
       title={meta.meaning}
       className={`inline-flex items-baseline gap-1.5 border px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-wide uppercase ${tone[tier]}`}
     >
-      <span aria-hidden className="font-mono tracking-normal">{meta.short}</span>
+      <span aria-hidden className="font-mono lining-nums tabular-nums tracking-normal">{meta.short}</span>
       <span>{meta.label}</span>
     </span>
   );

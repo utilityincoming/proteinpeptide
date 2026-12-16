@@ -95,7 +95,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         </div>
       </div>
       <div className="mx-auto max-w-3xl px-5 sm:px-8">
-        <p id="compound-opening" className={`my-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}>
+        <p id="compound-opening" className={`oldstyle-nums proportional-nums my-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}>
           {opening}
         </p>
         {lead === "clinical" ? structure : finding && <FindingCard finding={finding} chart={layout.chart} />}

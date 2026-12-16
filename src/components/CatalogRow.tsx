@@ -34,7 +34,7 @@ export function CatalogRow({ compound, chartsOnly }: { compound: CatalogEntry; c
           </span>
           {tiers.length === 0 ? "Stub" : (
             <>
-              <span aria-hidden>{tiers.map((tier) => TIER_META[tier].short).join(" · ")}</span>
+              <span aria-hidden className="lining-nums tabular-nums">{tiers.map((tier) => TIER_META[tier].short).join(" · ")}</span>
               <span className="sr-only">Evidence tiers: {tiers.map((tier) => TIER_META[tier].label).join(", ")}</span>
             </>
           )}
