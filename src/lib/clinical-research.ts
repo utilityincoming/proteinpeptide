@@ -10,7 +10,7 @@ export const chartEndpoints = [
   { id: "weight", label: "Weight change", pmids: ["33567185"] },
   { id: "acromegaly", label: "Biochemical control in acromegaly", pmids: ["24423324"] },
   { id: "constipation-response", label: "Durable response in constipation", pmids: ["28169285"] },
-  { id: "vertebral-fractures", label: "New vertebral fractures", pmids: ["11346808"] },
+  { id: "vertebral-fractures", label: "New vertebral fractures", pmids: ["11346808", "27533157", "10996576"] },
   { id: "ovarian-failure", label: "Ovarian failure", pmids: ["25738668"] },
   { id: "febrile-neutropenia", label: "Febrile neutropenia", pmids: ["15718314", "1711156"] },
   { id: "oral-mucositis", label: "Severe oral mucositis", pmids: ["15602019"] },
