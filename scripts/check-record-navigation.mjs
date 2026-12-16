@@ -30,6 +30,30 @@ try {
         return top >= nav.getBoundingClientRect().bottom && top < innerHeight / 2;
       });
       assert.equal(await page.locator("#overview").count(), 1);
+      const checkCurrent = async id => {
+        await page.waitForFunction(expected => {
+          const current = document.querySelectorAll('nav[aria-label="On this record"] a[aria-current="location"]');
+          return current.length === 2 && [...current].every(link => link.hash === "#" + expected);
+        }, id);
+        if (width < 640) {
+          const label = await nav.locator("details a[aria-current]").textContent();
+          assert.ok((await menu.innerText()).includes(label));
+        } else {
+          assert.equal(await nav.locator("a[aria-current]:visible").evaluate(link =>
+            getComputedStyle(link).textDecorationLine), "underline");
+        }
+      };
+      await checkCurrent(first === "architecture" ? second : first);
+      const jumped = page.url();
+      for (const id of [...ids, "claims", first]) {
+        await page.locator("#" + id).evaluate(node =>
+          window.scrollBy({ top: node.getBoundingClientRect().top - 125, behavior: "instant" }));
+        await checkCurrent(id);
+        assert.equal(page.url(), jumped);
+      }
+      await page.goto(url + slug + "#sources");
+      await page.reload();
+      await checkCurrent("sources");
     }
     await page.close();
     console.log(`Passed at ${width}px`);
