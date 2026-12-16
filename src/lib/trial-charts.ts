@@ -15,7 +15,7 @@ export type TrialChart = {
   };
   control?: string;
   table?: { label: string; href: string };
-  unit: " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
+  unit: " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
@@ -24,6 +24,35 @@ export type TrialChart = {
 // Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
+  "ll-37": {
+    claim: "pmid-34687253", pmid: "34687253", trial: "HEAL LL-37",
+    study: {
+      participants: 149,
+      population: "People with hard-to-heal venous leg ulcers in Poland and Sweden.",
+      design: "The double-blind trial randomized 149 people. Of these, 148 received treatment and 144 entered the full analysis set. All groups received compression therapy.",
+      endpoint: "The target ulcer had to close without drainage or a dressing by week 13 and remain closed at a visit two weeks later.",
+      chartLimit: "The bars show estimates from logistic regression accounting for baseline ulcer area. Each group had 13 confirmed closures. The analysis included 46, 48 and 50 people respectively.",
+    },
+    title: "Confirmed venous leg ulcer closure",
+    caption: "Estimated closure rates with 90% confidence intervals of 17.1–38.7%, 15.8–36.4% and 16.4–36.9%, in chart order.",
+    table: { label: "EU trial results · 2018-000536-10", href: "https://www.clinicaltrialsregister.eu/ctr-search/trial/2018-000536-10/results" },
+    unit: "%", decimals: 1, scaleEnd: 40,
+    groups: [["LL-37 0.5 mg/mL", 26.5], ["LL-37 1.6 mg/mL", 24.7], ["Placebo", 25.3, "comparator"]],
+  },
+  insulin: {
+    claim: "pmid-9000704", pmid: "9000704", trial: "Lispro crossover trial",
+    study: {
+      participants: 1008,
+      population: "People with insulin-dependent diabetes at centers in 17 countries.",
+      design: "An open-label trial randomized the order in which participants received insulin lispro and regular human insulin over six months.",
+      endpoint: "Mean number of hypoglycemic episodes per participant per 30 days, including episodes without symptoms.",
+      chartLimit: "The same participants contributed to both treatment periods. A person could experience several episodes. The bars cannot tell us the percentage of people who had one.",
+    },
+    title: "Hypoglycemic episodes per 30 days",
+    caption: "Mean rates during the two treatment periods. Timing relative to meals differed between formulations.",
+    unit: " episodes", decimals: 1, scaleEnd: 8,
+    groups: [["Insulin lispro", 6.4], ["Regular human insulin", 7.2, "comparator"]],
+  },
   abaloparatide: {
     claim: "pmid-27533157", pmid: "27533157", trial: "ACTIVE",
     study: {
@@ -701,6 +730,8 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("ll-37", "heal-ll-37", "Venous leg ulcers", "13 weeks plus confirmation", "ll-37"),
+  study("insulin", "lispro-crossover", "Insulin-dependent diabetes", "6 months", "insulin-lispro", "insulin"),
   study("abaloparatide", "active", "Postmenopausal osteoporosis", "18 months", "abaloparatide"),
   study("afamelanotide", "afamelanotide", "Erythropoietic protoporphyria", "6 and 9 months", "afamelanotide"),
   study("bremelanotide", "reconnect", "Hypoactive sexual desire disorder", "24 weeks", "bremelanotide"),

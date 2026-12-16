@@ -20,6 +20,8 @@ On 2026-12-16 the semaglutide and tirzepatide review added [SURMOUNT-5](https://
 
 Run `npm run --silent check:trials` to produce the weekly trial-coverage artifact locally. For every compound, it lists the number of clinical claims, links to charted trials and source links for claims without charts. Missing checks on a listed intervention or ambiguous endpoint assignments fail the job. Uncharted sources are leads for editorial review. They can include regulatory labels, biomarkers or background treatments that should never inherit a treatment chart.
 
+See the [clinical profile review](clinical-record-review.md) for the December 16 source decisions. Source notes in `src/lib/clinical-review.ts` appear on every clinical claim sharing that ID. Check each linked profile when changing a note. Keep publication samples separate from parent enrollment and verify the actual treatment arms before adding a chart.
+
 For a new trial, check the intervention arms, population, measurement time, endpoint and units against the publication. Record each distinct outcome with its own limitation. Compare the registry and paper, check corrections, and add only the compounds being compared to the intervention list. Confirm each cited claim passes the source and passage checks. A clean report cannot establish that every relevant publication has been found.
 
 The 2026-12-16 directory release uses published results for SURMOUNT-5 (PMID 40353578), AWARD-6 (PMID 25018121) and GetGoal-X (PMID 23698396). GetGoal-X enrolled 318 and 316 participants in the two arms. The AWARD-6 record carries the catalog’s outstanding journal correction notice.

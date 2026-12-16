@@ -1,4 +1,12 @@
 export const trialMetadata: Record<string, { title: string; description: string }> = {
+  "heal-ll-37": {
+    title: "HEAL LL-37 trial of venous leg ulcer closure at 13 weeks",
+    description: "Compare confirmed wound closure in two LL-37 groups and placebo with compression therapy. See how researchers estimated rates for 144 participants.",
+  },
+  "lispro-crossover": {
+    title: "Insulin lispro versus regular insulin and hypoglycemia",
+    description: "Compare hypoglycemic episodes per 30 days with lispro and regular human insulin in a six-month crossover trial. Review meal timing and study limitations.",
+  },
   "active": {
     title: "ACTIVE trial of abaloparatide and vertebral fractures",
     description: "See how the ACTIVE trial measured new vertebral fractures in women with postmenopausal osteoporosis. Explore the results, study design and limitations.",

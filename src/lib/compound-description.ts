@@ -4,6 +4,8 @@ import { evidenceDate, evidenceStatus } from "./evidence-copy";
 
 // Keep search copy separate from the longer introductions readers see on profiles.
 const searchDescriptions: Partial<Record<string, string>> = {
+  "insulin": "Review human insulin’s two-chain structure, the Humulin R indication and rates of hypoglycemia in a crossover trial of insulin lispro and regular human insulin.",
+  "ll-37": "Review the LL-37 peptide sequence and the HEAL trial, which found no significant difference in venous leg ulcer closure between LL-37 and placebo.",
   "tesamorelin": "Review tesamorelin’s 44-residue sequence and distinguish a rat study of diet and antiretroviral therapy from human trials measuring visceral fat.",
   "octreotide": "Octreotide is a cyclic somatostatin analog. Compare the Sandostatin injection label for acromegaly with the PROMID study of metastatic midgut tumors.",
   "epo": "Erythropoietin is a glycoprotein encoded by EPO. Review the epoetin alfa label and the CHOIR trial of hemoglobin targets in chronic kidney disease.",

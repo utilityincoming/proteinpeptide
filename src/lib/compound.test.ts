@@ -1,3 +1,4 @@
+import { clinicalReviews } from "./clinical-review";
 import { trials as trialIndex } from "./trial-charts";
 import sitemap from "../app/sitemap";
 import { hubs } from "./class-hubs";
@@ -59,7 +60,7 @@ test("insulin balances a registry identity with the Humulin R indication", () =>
   const humulin = insulin.claims.find((claim) => claim.id === "insulin-humulin");
   assert.ok(humulin);
   assert.equal(humulin.placeholder, undefined);
-  assert.equal(humulin.date, "2023-06-01");
+  assert.equal(humulin.date, "2023-06-20");
   assert.match(humulin.text, /glycemic control/);
 });
 
@@ -302,9 +303,9 @@ test("display copy keeps registry and placeholder dates distinct", () => {
   const insulin = getCompound("insulin")!;
   const hgh = getCompound("hgh")!;
   const semaglutide = getCompound("semaglutide")!;
-  assert.match(compoundDescription(insulin), /Reference · Registry lookup 2026-11-20/);
+  assert.match(compoundDescription(insulin), /Humulin R.*crossover trial/);
   assert.match(compoundDescription(hgh), /serum IGF-I/);
-  assert.match(compoundDescription(getCompound("ll-37")!), /Research use only/);
+  assert.match(compoundDescription(getCompound("ll-37")!), /HEAL trial/);
   const trial = semaglutide.claims.find(({ id }) => id === "semaglutide-step1")!;
   assert.match(trial.summary ?? "", /STEP 1 reported.*−14.9%/);
   assert.doesNotMatch(trial.summary ?? "", /2\.4 mg/);
@@ -1146,8 +1147,8 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-beta", "ipamorelin",
-    "lanreotide", "linaclotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
+    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-beta", "ipamorelin",
+    "lanreotide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide",
   ]);
   for (const record of plotted) {
@@ -1188,7 +1189,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
-    ["27533157", 2463],
+    ["27533157", 2463], ["34687253", 149], ["9000704", 1008],
     ["26132941", 168], ["31599840", 1267], ["9820297", 560],
     ["21830967", 1276], ["29949473", 29645], ["26681725", 77],
     ["20554713", 806], ["31397969", 190], ["25331030", 117],
@@ -1350,7 +1351,8 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     pth: ["Etelcalcetide trials A and B"],
     hba1c: ["4B", "52-week trial", "AWARD-6", "BEGIN VICTOZA ADD-ON", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
     weight: ["Cagrilintide phase 2", "Mazdutide phase 2", "Retatrutide phase 2", "STEP 1", "SURMOUNT-5", "Survodutide phase 2"],
-    "wound-closure": ["Diabetic ulcer trial", "EGF foot ulcer trial"],
+    "wound-closure": ["Diabetic ulcer trial", "EGF foot ulcer trial", "HEAL LL-37"],
+    hypoglycemia: ["Lispro crossover trial"],
     "death-cardiovascular": ["CHOIR"],
     mortality: ["TESTS"],
     "parenteral-support": ["STEPS"],
@@ -1616,4 +1618,38 @@ test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
   assert.deepEqual(proof.groups, [
     ["Nasal salmon calcitonin 200 IU", percent(51, 287)], ["Placebo", percent(70, 270), "comparator"],
   ]);
+});
+
+test("clinical source reviews cover every original claim on the 30 profiles", () => {
+  const profiles = new Set([
+    "adiponectin", "aod-9604", "bpc-157", "cetrorelix", "cjc-1295", "cosyntropin",
+    "dsip", "epitalon", "fgf21", "fgf23", "follistatin", "ghk-cu", "ghrp-2",
+    "ghrp-6", "hexarelin", "hgh", "histrelin", "humanin", "igf-1", "insulin",
+    "interferon-alfa", "kisspeptin-10", "leptin", "leuprolide", "ll-37",
+    "melanotan-ii", "mots-c", "nafarelin", "selank", "sermorelin",
+  ]);
+  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && row.id !== "pmid-9000704");
+  assert.deepEqual(new Set(rows.map(row => row.slug)), profiles);
+  assert.equal(rows.length, 43);
+  assert.deepEqual(new Set(rows.map(row => row.id)), new Set(Object.keys(clinicalReviews)));
+  for (const row of rows) {
+    const review = clinicalReviews[row.id]!;
+    assert.ok(review.context.trim());
+    if (review.registry) assert.match(review.registry.id, /^NCT\d{8}$/);
+    if (review.kind === "Biomarker" || review.kind === "Regulatory record") assert.equal(row.chart, undefined);
+  }
+  assert.match(clinicalReviews["pmid-21593292"]!.registry!.description, /terminated/);
+});
+
+test("HEAL uses adjusted rates and the lispro crossover reports recurrent episodes", () => {
+  const heal = trialIndex.find(t => t.pmid === "34687253")!;
+  assert.deepEqual(heal.groups.map(g => g[1]), [26.5, 24.7, 25.3]);
+  assert.match(heal.study.design, /149.*148.*144/);
+  assert.match(heal.study.chartLimit, /logistic regression.*46, 48 and 50/);
+  assert.match(heal.table!.href, /2018-000536-10/);
+  const crossover = trialIndex.find(t => t.pmid === "9000704")!;
+  assert.deepEqual(crossover.groups.map(g => g[1]), [6.4, 7.2]);
+  assert.equal(crossover.unit, " episodes");
+  assert.match(crossover.study.endpoint, /per participant per 30 days/);
+  assert.deepEqual(crossover.arms, ["insulin-lispro", "insulin"]);
 });

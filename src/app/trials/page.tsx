@@ -68,7 +68,7 @@ export default function TrialsPage() {
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">How to read phases, endpoints and registry status</summary>
         <p>Phase describes the stage of research. Phase 2 often explores effects and safety. Phase 3 usually tests a larger group. Phase 4 follows approval. An endpoint is the outcome researchers measure, such as weight change at a specific week.</p>
         <p className="mt-2">Each card represents one paper, which may cover several trials. Counts can include participants outside the final analysis. Compare results within a study because populations and follow-up differ.</p>
-        <p className="mt-2">Registry status comes from ClinicalTrials.gov as of December 16, 2026. Phase comes from the registry or PubMed. Unknown means the catalog lacks a confirmed value. The year refers to publication.</p>
+        <p className="mt-2">Registry status comes from ClinicalTrials.gov and the EU Clinical Trials Register as of December 16, 2026. Phase comes from the registry or PubMed. Unknown means the catalog lacks a confirmed value. The year refers to publication.</p>
       </details>
       <TrialExplorer rows={rows} />
     </div>

@@ -21,6 +21,7 @@ import {
  */
 const entries: CatalogEntry[] = [
   {
+    lastReviewed: "2026-12-16",
     slug: "hgh",
     name: "Human growth hormone",
     aliases: ["HGH", "somatotropin", "somatropin", "GH1"],
@@ -45,7 +46,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "igf-1",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "IGF-1",
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
     kind: "protein",
@@ -166,6 +167,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "insulin",
+    lastReviewed: "2026-12-16",
     name: "Insulin",
     aliases: ["human insulin", "INS"],
     kind: "protein",
@@ -173,7 +175,7 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Human insulin is the protein product of INS. Humulin R has a separate Clinical label citation.",
+      "The INS gene encodes human insulin. A six-month crossover trial compared hypoglycemia rates with regular human insulin and insulin lispro.",
     claims: [
       {
         id: "insulin-uniprot",
@@ -197,14 +199,14 @@ const entries: CatalogEntry[] = [
           label: "SPL version 33 · §1 Indications and Usage",
           url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f&version=33#section-1",
         },
-        checkedOn: "2026-11-28",
+        checkedOn: "2026-12-16",
         scope: "Humulin R, U.S. label. Adults and children with diabetes mellitus. Label indication.",
         summary: "The Humulin R label lists glycemic control in adults and children with diabetes mellitus as its indication.",
         tier: "clinical",
         text: "Humulin R is indicated to improve glycemic control in adults and children with diabetes mellitus.",
         source:
-          "DailyMed, Humulin R (insulin human), indications. Label revised June 2023. Purple Book BLA 018780 lists an original approval date of 28 October 1982.",
-        date: "2023-06-01",
+          "DailyMed, Humulin R (insulin human), indications. SPL version 33 effective June 20, 2023. Purple Book BLA 018780 lists an original approval date of 28 October 1982.",
+        date: "2023-06-20",
         url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f",
       },
     ],
@@ -361,7 +363,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "follistatin",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-16",
     name: "Follistatin",
     aliases: ["FST"],
     kind: "protein",
@@ -385,7 +387,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "interferon-alfa",
-    lastReviewed: "2026-12-13",
+    lastReviewed: "2026-12-16",
     name: "Interferon alfa",
     aliases: ["IFN-α", "interferon alpha", "IFNA2"],
     kind: "protein",
