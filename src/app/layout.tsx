@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import Link from "next/link";
 import { ResearchAnalytics } from "@/components/ResearchAnalytics";
 import { Analytics } from "@vercel/analytics/next";
-import { ComparisonProvider } from "@/components/ComparisonState";
+import { ComparisonProvider, ComparisonTray } from "@/components/ComparisonState";
 import { Mark } from "@/components/Mark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
@@ -72,7 +72,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${sansExtended.variable} ${serif.variable} ${serifExtended.variable}`}>
+    <html suppressHydrationWarning lang="en" className={`${sans.variable} ${sansExtended.variable} ${serif.variable} ${serifExtended.variable}`}>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{const theme=localStorage.getItem('pp-theme');if(theme==='dark'||theme==='light')document.documentElement.dataset.theme=theme}catch{}",
+          }}
+        />
+      </head>
       <body className="min-h-screen font-sans lining-nums tabular-nums bg-paper text-ink antialiased">
         <script
           type="application/ld+json"
@@ -91,13 +99,13 @@ export default function RootLayout({
                 href="/"
                 className="inline-flex min-h-11 items-center gap-2 font-serif text-lg tracking-tight whitespace-nowrap text-ink sm:gap-2.5 sm:text-2xl"
               >
-                <Mark className="h-6 w-6 shrink-0 sm:h-7 sm:w-7" />
+                <Mark className="size-7 shrink-0" />
                 Protein Peptide
               </Link>
               <SiteNav />
             </div>
           </header>
-          <main id="content" tabIndex={-1} className="scroll-mt-24">{children}</main>
+          <main id="content" tabIndex={-1} className="scroll-mt-24">{children}<ComparisonTray /></main>
           <SiteFooter />
         </ComparisonProvider>
         <Analytics />

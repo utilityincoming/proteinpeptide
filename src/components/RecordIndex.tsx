@@ -190,7 +190,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                 {part.classes.filter((section) => section.compounds.length > 0).map((section) => (
                   <section
                     key={`${part.meta.id}-${section.meta.id}`}
-                    aria-labelledby={`${part.meta.id}-${section.meta.id}`}
+                    aria-labelledby={`${part.meta.id} ${part.meta.id}-${section.meta.id}`}
                   >
                     <div className="flex items-baseline justify-between gap-4 border-b-2 border-ink pb-1.5">
                       <h4

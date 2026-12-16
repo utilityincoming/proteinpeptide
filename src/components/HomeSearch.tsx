@@ -36,7 +36,7 @@ export function HomeSearch() {
   }
 
   return (
-    <div className="mt-6 max-w-xl" onBlur={event => {
+    <div className="mb-3 max-w-xl sm:order-last sm:mt-6 sm:mb-0" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) close();
     }}>
       <div className="relative">
@@ -131,10 +131,15 @@ export function HomeSearch() {
       </div>
       <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
         Try
-        {["Insulin", "Wegovy vs Zepbound"].map(example => (
+        {["Insulin", "Semaglutide"].map(example => (
           <button key={example} aria-describedby="home-search" type="button" className="min-h-11 font-semibold text-nitrogen hover:underline"
             onClick={() => { update(example); input.current?.focus(); }}>{example}</button>
         ))}
+        <Link href="/compare/semaglutide-vs-tirzepatide" prefetch={false} aria-describedby="home-search"
+          aria-label="Compare Wegovy and Zepbound" aria-labelledby="compare-example"
+          className="inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
+          <span id="compare-example"><span className="sr-only">Compare </span>Wegovy vs Zepbound <span aria-hidden="true">→</span></span>
+        </Link>
       </div>
     </div>
   );

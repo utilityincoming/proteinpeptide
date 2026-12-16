@@ -9,7 +9,7 @@ import { HomeSearch } from "@/components/HomeSearch";
 import { RecordIndex } from "@/components/RecordIndex";
 import { classPath } from "@/lib/class-hubs";
 import { catalogByPart, compounds } from "@/lib/catalog";
-import { CLASS_META, EVIDENCE_TIERS, tiersPresent } from "@/lib/compound";
+import { CLASS_META, EVIDENCE_TIERS, TIER_META, tiersPresent } from "@/lib/compound";
 
 function heroSources(format: string) {
   return [418, 420, 640, 840, 1260].map(width => {
@@ -76,8 +76,9 @@ export default function HomePage() {
         featuredClasses.map(([id]) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
       <section className="home-hero border-b border-rule">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
-          <div className="min-w-0">
-            <p className="flex items-center gap-2 text-[0.675rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
+          <div className="flex min-w-0 flex-col">
+            <HomeSearch />
+            <p className="flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
               <span className="size-2 rounded-full bg-reference" aria-hidden="true" />
               An illustrated reference · {compounds.length} compounds
             </p>
@@ -87,7 +88,7 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
               Find a compound, <Link prefetch={false} href="/compare#clinical-comparisons" className="text-nitrogen underline underline-offset-4">compare studies</Link> and follow the evidence back to its source.
             </p>
-            <HomeSearch />
+            <a href="#record" className="inline-flex min-h-11 w-fit items-center font-semibold text-nitrogen hover:underline sm:order-last">Full catalog ↓</a>
           </div>
           <figure className="mx-auto w-full max-w-[704px]">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
@@ -128,48 +129,30 @@ export default function HomePage() {
                   <svg aria-hidden="true" viewBox="0 0 36 24" className="mb-2 h-6 text-nitrogen group-even:text-reference sm:h-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                     <path d={path} />
                   </svg>
-                  <span className="flex items-center justify-between gap-1 font-semibold sm:text-lg">
-                    {CLASS_META[id].label}<span aria-hidden="true" className="text-nitrogen">→</span>
+                  <span className="flex items-center gap-1 font-semibold sm:text-lg">
+                    {CLASS_META[id].label}<span aria-hidden="true" className="w-5 shrink-0 text-nitrogen">→</span>
                   </span>
                 </Link>
               ))}
             </div>
-          </section>
-          <section className="mt-6 sm:mt-9">
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Explore the evidence</h2>
-              <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↓</a>
-            </div>
-            <div id="research-discovery" className="my-3 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-              {researchLinks.map(([label, description, href, path]) => (
-                <Link key={href} href={href} prefetch={false} className="group flex min-h-11 items-center gap-3 bg-paper p-4 text-nitrogen hover:bg-nitrogen-wash focus-visible:-outline-offset-4">
-                  <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" className="size-6 shrink-0 text-reference">
-                    <path d={path} />
-                  </svg>
-                  <span>
-                    <span className="block font-semibold group-hover:underline">{label}</span>
-                    <span className="block text-sm text-ink-soft">{description}</span>
-                  </span>
-                  <span aria-hidden="true" className="ml-auto">→</span>
-                </Link>
-              ))}
-            </div>
-            {evidenceLinks.map(([category, label, href]) => (
-              <Link key={href} href={href} prefetch={false} className="flex flex-col gap-1 border-b border-rule py-3 font-semibold text-nitrogen last:border-0 hover:underline sm:flex-row sm:items-center sm:gap-5 sm:text-lg">
-                <span className="w-28 text-sm tracking-wide text-reference uppercase">{category}</span>
-                <span>{label} →</span>
-              </Link>
-            ))}
           </section>
         </div>
       </div>
-
-      <ProteinPeptideGuide />
 
       {/* Reserve the collapsed catalog height while mobile browsers skip offscreen layout. */}
       <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 max-lg:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_4340px] sm:px-8 sm:max-lg:[contain-intrinsic-height:auto_3400px] lg:grid-cols-[minmax(0,1fr)_17rem]">
         <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
           <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
+          <details className="mb-2">
+            <summary className="min-h-11 cursor-pointer py-2 font-semibold text-nitrogen">What the tier abbreviations mean</summary>
+            <dl className="space-y-3">
+              {EVIDENCE_TIERS.map(tier => {
+                const { short, label, meaning } = TIER_META[tier];
+                return <div key={tier}><dt className="font-semibold">{short} · {label}</dt><dd>{meaning}</dd></div>;
+              })}
+            </dl>
+            <Link href="/method#evidence-tiers" className="inline-flex min-h-11 items-center text-nitrogen underline">Evidence tiers and method →</Link>
+          </details>
           <p className="mb-4 text-sm text-muted">
             <span className="font-semibold">{EVIDENCE_TIERS.length}</span> evidence tiers defined. Research-use-only entries have a separate catalog section.
           </p>
@@ -203,6 +186,41 @@ export default function HomePage() {
           </Link>
         </aside>
       </div>
+
+      <div className="border-y border-rule bg-paper-raised">
+        <div className="mx-auto max-w-5xl px-5 pb-8 sm:px-8">
+          <section className="mt-6 sm:mt-9">
+            <div className="flex items-center justify-between gap-2">
+              <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Explore the evidence</h2>
+              <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↑</a>
+            </div>
+            {evidenceLinks.map(([category, label, href]) => (
+              <Link key={href} href={href} prefetch={false} className="flex flex-col gap-1 border-b border-rule py-3 font-semibold text-nitrogen last:border-0 hover:underline sm:flex-row sm:items-center sm:gap-5 sm:text-lg">
+                <span className="w-28 text-sm tracking-wide text-reference uppercase">{category}</span>
+                <span>{label} →</span>
+              </Link>
+            ))}
+            <h3 className="mt-7 font-serif text-2xl">Research tools</h3>
+            <div id="research-discovery" className="my-3 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+              {researchLinks.map(([label, description, href, path]) => (
+                <Link key={href} href={href} prefetch={false} className="group flex min-h-11 items-center gap-3 bg-paper p-4 text-nitrogen hover:bg-nitrogen-wash focus-visible:-outline-offset-4">
+                  <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" className="size-6 shrink-0 text-reference">
+                    <path d={path} />
+                  </svg>
+                  <span>
+                    <span className="block font-semibold group-hover:underline">{label}</span>
+                    <span className="block text-sm text-ink-soft">{description}</span>
+                  </span>
+                  <span aria-hidden="true" className="ml-auto">→</span>
+                </Link>
+              ))}
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <ProteinPeptideGuide />
+
     </div>
   );
 }

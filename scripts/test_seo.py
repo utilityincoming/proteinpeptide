@@ -148,6 +148,10 @@ class ProductionSEO(unittest.TestCase):
         self.assertIn(source, [a.get("id") for _, a in Page("/sources").tags])
 
     def test_homepage_discovery(self):
+        html = Page("/").html
+        self.assertLess(html.index('id="home-search"'), html.index("<h1"))
+        self.assertLess(html.index('id="record"'), html.index('id="research-discovery"'))
+        self.assertLess(html.index('id="research-discovery"'), html.index('id="tripeptide"'))
         page = Page("/")
         links = {attrs.get("href") for tag, attrs in page.tags if tag == "a"}
         ids = {attrs.get("id") for _, attrs in page.tags}
