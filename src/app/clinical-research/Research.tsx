@@ -8,7 +8,9 @@ import { chartEndpoints, findClinical, type ClinicalClaim } from "@/lib/clinical
 const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-2 font-normal sm:px-3";
 const empty = { q: "", compound: "", source: "", year: "", chart: "", endpoint: "" };
 
-export function Research({ rows }: { rows: ClinicalClaim[] }) {
+type ResearchRow = ClinicalClaim & { comparisons: { href: string; label: string }[] };
+
+export function Research({ rows }: { rows: ResearchRow[] }) {
   const params = useSearchParams();
   const compounds = new Map(rows.map(r => [r.slug, r.name]));
   const sources = [...new Set(rows.map(r => r.source))].sort();
@@ -99,6 +101,12 @@ export function Research({ rows }: { rows: ClinicalClaim[] }) {
               </span>
             </Link>
           )}
+          {r.comparisons.map(({ href, label }) => (
+            <Link key={href} href={href} prefetch={false}
+              className="mt-1 flex min-h-11 items-center py-2 text-sm font-semibold text-nitrogen underline underline-offset-4">
+              {label} →
+            </Link>
+          ))}
         </div>
         <div className="space-y-3 sm:col-span-2">
           <p>{r.text}</p>
