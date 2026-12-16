@@ -3,16 +3,12 @@
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useState } from "react";
-import dynamic from "next/dynamic";
+import { CatalogFilters } from "./CatalogFilters";
 import { CatalogRow } from "./CatalogRow";
 import { useCatalogSearch } from "./useCatalogSearch";
 import { emptyFilters, filterKeys, readFilters, searchCatalog, type Filters, type SearchEntry } from "@/lib/catalog-search";
 import type { catalogByPart } from "@/lib/catalog";
 import type { Compound, EvidenceTier } from "@/lib/compound";
-
-const CatalogFilters = dynamic(() => import("./CatalogFilters").then(mod => mod.CatalogFilters), {
-  loading: () => <p role="status">Loading filters…</p>,
-});
 
 type Part = ReturnType<typeof catalogByPart>[number];
 export type CatalogEntry = Pick<Compound, "slug" | "name" | "kind" | "market"> & {
@@ -47,7 +43,6 @@ function CatalogUrlState({ sync }: { sync: (params: URLSearchParams) => void }) 
 export function RecordIndex({ parts }: { parts: CatalogParts }) {
   const [filters, setFilters] = useState<Filters>(emptyFilters);
   const [interacted, setInteracted] = useState(false);
-  const [advanced, setAdvanced] = useState(false);
   const hasAdvanced = Object.entries(filters).some(([key, value]) =>
     !["q", "cited", "chart"].includes(key) && value !== "");
   const chartsOnly = filters.chart === "1";
@@ -111,11 +106,9 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             ))}
           </div>
         </div>
-        <details open={hasAdvanced || undefined} onToggle={event => setAdvanced(event.currentTarget.open)}>
-          <summary className="py-2 font-sans text-sm font-semibold text-nitrogen">Advanced filters</summary>
-          {(advanced || hasAdvanced) && (
-            <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
-          )}
+        <details open={hasAdvanced || undefined}>
+          <summary className="min-h-11 py-3 font-sans text-sm font-semibold text-nitrogen">Advanced filters</summary>
+          <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
         </details>
         <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-sm">
           <p role="status" className="text-muted">
