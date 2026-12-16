@@ -632,7 +632,7 @@ const topics: Guide[] = [
     title: "Histrelin, leuprolide and nafarelin study timelines",
     description: "A study can report how long participants waited for an event or when researchers assessed symptoms. These three papers use months, weeks and days to answer different questions.",
     question: "When does a study duration tell us how long an event took?",
-    reading: "After histrelin implant removal, 26 of 30 girls treated for central precocious puberty reached their first period during follow-up. The average of 12.75 months applies to those 26 girls. In two endometriosis trials, investigators followed pelvic pain over 48 weeks or compared symptom and sign scores at 90 and 180 days. Those schedules alone cannot tell us when participants first felt relief.",
+    reading: "After histrelin implant removal, 26 of 30 girls treated for central precocious puberty reached their first period during follow-up. The average of 12.75 months uses the 24 cases with a known month and year. In two endometriosis trials, investigators followed pelvic pain over 48 weeks or compared symptom and sign scores at 90 and 180 days. Those schedules alone cannot tell us when participants first felt relief.",
     pairs: ["histrelin-vs-leuprolide", "leuprolide-vs-nafarelin"],
     sources: [
       { label: "Fisher et al. · PMID 24433825", href: "https://pubmed.ncbi.nlm.nih.gov/24433825/" },

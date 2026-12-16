@@ -15,7 +15,7 @@ export type TrialChart = {
   };
   control?: string;
   table?: { label: string; href: string };
-  unit: " min" | "×" | " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
+  unit: " cm/year" | " μg/dL" | " girls" | " min" | "×" | " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
@@ -29,6 +29,81 @@ type ChartRecord = TrialChart & { claim: string } & (
 );
 
 const charts = {
+  cosyntropin: {
+    claim: "pmid-30256074", pmid: "30256074", trial: "Cosyntropin time-of-day study",
+    control: "Morning test",
+    study: {
+      participants: 13,
+      population: "Healthy adult volunteers.",
+      design: "Each volunteer took a low-dose cosyntropin stimulation test in the morning and again in the afternoon.",
+      endpoint: "Mean serum cortisol concentration 30 minutes after stimulation.",
+      chartLimit: "Baseline concentrations were higher in the morning. The chart shows final concentrations. The increase from baseline was larger in the afternoon.",
+    },
+    title: "Serum cortisol 30 minutes after stimulation",
+    caption: "The same 13 people contributed to both means. The study found no statistically significant difference at 30 minutes.",
+    unit: " μg/dL", decimals: 2, scaleEnd: 25,
+    groups: [["Morning", 21.33, "comparator"], ["Afternoon", 21.08]],
+  },
+  ganirelix: {
+    claim: "pmid-16361296", pmid: "16361296", trial: "Ganirelix insemination study",
+    study: {
+      participants: 203,
+      population: "Women undergoing ovarian stimulation before intrauterine insemination.",
+      design: "Double-blind randomized trial. Both groups received follicle-stimulating hormone.",
+      endpoint: "Percentage with a premature luteinizing hormone (LH) rise to at least 10 IU/L in the assigned cycle.",
+      chartLimit: "One rise in the ganirelix group and six in the placebo group preceded treatment. The analysis excluding these cases used different denominators.",
+    },
+    title: "Premature LH rise during ovarian stimulation",
+    caption: "The intention-to-treat analysis includes the entire cycle, even before the first study treatment (P = 0.003).",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["Ganirelix", 3.9], ["Placebo", 28, "comparator"]],
+  },
+  histrelin: {
+    claim: "pmid-24433825", pmid: "24433825", trial: "Histrelin implant follow-up",
+    control: "Single cohort",
+    study: {
+      participants: 30,
+      population: "Girls treated for central precocious puberty, a subgroup of 71 patients identified in the records.",
+      design: "Retrospective review after implant removal. Each girl contributed one observation at her last follow-up.",
+      endpoint: "Number of girls who had or had not reached menarche by follow-up.",
+      chartLimit: "Only 24 of the 26 girls who reached menarche had a known month and year. Their mean interval was 12.75 months (95% confidence interval 9.6 to 15.9).",
+    },
+    table: { label: "Full results · Time to menarche", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4096830/#S8" },
+    title: "First menstrual period after implant removal",
+    caption: "These counts divide a single group of 30 girls by status at follow-up. Observation times varied.",
+    unit: " girls", decimals: 0, scaleEnd: 30,
+    groups: [["Reached menarche", 26], ["Had not yet reached menarche", 4]],
+  },
+  "igf-1": {
+    claim: "pmid-17192294", pmid: "17192294", trial: "IGF-1 childhood growth study",
+    control: "Within-group baseline",
+    study: {
+      participants: 76,
+      population: "Children with severe IGF-I deficiency due to growth hormone insensitivity.",
+      design: "Predominantly open-label study of recombinant human IGF-I. Investigators followed children for up to 12 years.",
+      endpoint: "Mean height velocity before treatment and during the first treatment year.",
+      chartLimit: "The publication describes 76 children. The registry covers a broader group of 92. Later years had lower growth rates than year one.",
+    },
+    title: "Height velocity during the first year of IGF-I",
+    caption: "The mean growth rate rose from baseline during year one (P < 0.0001). This comparison uses the same cohort across time.",
+    unit: " cm/year", decimals: 1, scaleEnd: 10,
+    groups: [["Baseline", 2.8, "comparator"], ["First year", 8]],
+  },
+  sermorelin: {
+    claim: "pmid-8772599", pmid: "8772599", trial: "Sermorelin childhood growth study",
+    control: "Within-group baseline",
+    study: {
+      participants: 110,
+      population: "Previously untreated prepubertal children with growth hormone deficiency.",
+      design: "Open-label multicenter study of GHRH(1–29). Of 110 treated children, 86 qualified for the efficacy analysis.",
+      endpoint: "Mean annualized height velocity before treatment and at the six- and twelve-month visits.",
+      chartLimit: "The abstract gives no separate sample size for each visit. The six-month value represents an annual rate, not total height gained in six months.",
+    },
+    title: "Height velocity during sermorelin follow-up",
+    caption: "The mean growth rate was highest at the six-month visit. The chart follows one cohort over time.",
+    unit: " cm/year", decimals: 1, scaleEnd: 10,
+    groups: [["Baseline", 4.1, "comparator"], ["Six months", 8], ["Twelve months", 7.2]],
+  },
   "aod-9604": {
     claim: "aod-9604-events", doi: "10.4021/jem157w", articleUrl: "https://jofem.org/index.php/jofem/article/view/157/194",
     trial: "METAOD006",
@@ -1014,6 +1089,11 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("cosyntropin", "cosyntropin-cortisol", "Healthy adults", "30 minutes per test", "cosyntropin"),
+  study("ganirelix", "ganirelix-lh-rise", "Ovarian stimulation", "One stimulation cycle", "ganirelix"),
+  study("histrelin", "histrelin-follow-up", "Central precocious puberty", "Variable follow-up", "histrelin"),
+  study("igf-1", "igf-1-growth", "Severe IGF-I deficiency", "First year", "igf-1"),
+  study("sermorelin", "sermorelin-growth", "Childhood growth hormone deficiency", "12 months", "sermorelin"),
   study("aod-9604", "metaod006", "Obesity", "24 weeks plus follow-up", "aod-9604"),
   study("dsip", "dsip-sleep-onset", "Chronic insomnia", "7 nights", "dsip"),
   study("epitalon", "epitalon-melatonin", "Predominantly night workers", "20 days", "epitalon"),

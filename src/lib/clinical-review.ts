@@ -76,7 +76,7 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
   },
   "pmid-24433825": {
     kind: "Clinical outcome",
-    context: "Researchers identified 71 patients and analyzed 37 girls and six boys. The average interval to first menstruation concerns the 26 of 30 girls with central precocious puberty who reached that milestone during follow-up.",
+    context: "Researchers identified 71 patients. Among 30 girls treated for central precocious puberty, 26 reached menarche. The results section specifies that 24 had a known month and year. Their mean interval was 12.75 months (95% confidence interval 9.6 to 15.9).",
   },
   "pmid-24423324": {
     kind: "Biomarker",

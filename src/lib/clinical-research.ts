@@ -6,13 +6,16 @@ import { provenance } from "./provenance";
 // Classify the plotted outcome by publication. A paper can also support
 // unrelated claims on other records, which must not inherit its chart.
 export const chartEndpoints = [
+  { id: "height-velocity", label: "Height velocity", publicationIds: ["17192294", "8772599"] },
+  { id: "serum-cortisol", label: "Stimulated serum cortisol", publicationIds: ["30256074"] },
+  { id: "menarche", label: "Menarche after implant removal", publicationIds: ["24433825"] },
   { id: "serious-events", label: "Serious adverse events", publicationIds: ["10.4021/jem157w"] },
   { id: "sleep-onset", label: "Time to fall asleep", publicationIds: ["3622582"] },
   { id: "melatonin", label: "Urinary melatonin metabolite", publicationIds: ["33280326"] },
   { id: "ulcer-area", label: "Median ulcer area closure", publicationIds: ["17147644"] },
   { id: "rigidity", label: "Duration of penile rigidity", publicationIds: ["9679884"] },
   { id: "alternative-therapy", label: "Need for alternative therapy", publicationIds: ["9389816"] },
-  { id: "lh-surge", label: "Premature LH surge", publicationIds: ["18054932"] },
+  { id: "lh-surge", label: "Premature LH surge", publicationIds: ["18054932", "16361296"] },
   { id: "adverse-events", label: "Participants reporting adverse events", publicationIds: ["16352683"] },
   { id: "gh-peak", label: "Peak growth hormone concentration", publicationIds: ["9156035"] },
   { id: "bone-mineral", label: "Bone mineral content", publicationIds: ["12679453"] },

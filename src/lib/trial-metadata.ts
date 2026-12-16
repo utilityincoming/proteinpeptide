@@ -1,4 +1,24 @@
 export const trialMetadata: Record<string, { title: string; description: string }> = {
+  "cosyntropin-cortisol": {
+    title: "Cosyntropin and morning versus afternoon cortisol tests",
+    description: "Compare serum cortisol 30 minutes after cosyntropin in 13 healthy adults. See how test timing affected baseline levels and the rise after stimulation.",
+  },
+  "ganirelix-lh-rise": {
+    title: "Ganirelix and premature LH rises before insemination",
+    description: "Compare premature LH rises with ganirelix and placebo in 203 women. See why the published counts include rises before the first study treatment.",
+  },
+  "histrelin-follow-up": {
+    title: "First menstrual period after histrelin implant removal",
+    description: "See how many girls reached menarche after histrelin implant removal for central precocious puberty and why only 24 contributed to the average interval.",
+  },
+  "igf-1-growth": {
+    title: "IGF-1 and growth in children with severe IGF-I deficiency",
+    description: "Review mean height velocity before and during the first year of recombinant IGF-I in children. See why the paper and registry give different sample sizes.",
+  },
+  "sermorelin-growth": {
+    title: "Sermorelin and growth in children with GH deficiency",
+    description: "Compare annualized growth rates before sermorelin and at six and twelve months. See how the 86 children eligible for analysis fit into the full study.",
+  },
   "metaod006": {
     title: "AOD-9604 and serious adverse events in the METAOD006 trial",
     description: "See how many participants reported serious adverse events in each group of the 502-person METAOD006 trial and why these counts cannot establish causation.",

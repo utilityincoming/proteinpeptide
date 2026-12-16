@@ -2,7 +2,7 @@
 
 At 3dfcecd the 30 profiles awaiting review had 43 clinical claim links to 41 distinct sources. We checked 37 PubMed records and abstracts, two archived labels, an FDA approval letter and a journal safety report. PubMed metadata matched the catalog DOIs and returned no correction or retraction links for the reviewed papers. This was a review of the cited evidence. It does not establish that the literature search is exhaustive.
 
-The first pass added trial charts to two profiles. A [deeper review](#deeper-review-of-16-profiles) added five more. The [follow-up review](#follow-up-on-the-eleven-profiles) added charts to five more profiles. The [six remaining profiles in that review](#six-additional-charts) now have charts, leaving 12 of the original 30 with narrative evidence only. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
+The first pass added trial charts to two profiles. A [deeper review](#deeper-review-of-16-profiles) added five more. The [follow-up review](#follow-up-on-the-eleven-profiles) added charts to five more profiles. The [six remaining profiles in that review](#six-additional-charts) received charts in that pass. The [clinical chart audit](#five-profiles-from-the-clinical-chart-audit) then covered the remaining five profiles that lead with clinical evidence. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
 
 ## Chart decisions
 
@@ -55,7 +55,7 @@ Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. Th
 | Leptin | [27150701](https://pubmed.ncbi.nlm.nih.gov/27150701/#abstract) | 2016-05-30 | UMIN000004973 | Unknown | Unknown | Leptin to adiponectin ratio during insulin treatment | 32 | Biomarker |
 | Follistatin | [26652766](https://pubmed.ncbi.nlm.nih.gov/26652766/) | 2015-12-10 | Unknown | Unknown | Unknown | Hepatic follistatin release | Unconfirmed | Biomarker |
 | Triptorelin | [26720025](https://pubmed.ncbi.nlm.nih.gov/26720025/) | 2015-12 | NCT00311636 | III | Completed | Menstrual resumption at five years, post hoc | 281 | Chart |
-| Histrelin | [24433825](https://pubmed.ncbi.nlm.nih.gov/24433825/) | 2014-01-14 | Unknown | Unknown | Unknown | Menarche after implant removal | 43 analyzed, 30 in subgroup | Clinical outcome |
+| Histrelin | [24433825](https://pubmed.ncbi.nlm.nih.gov/24433825/) | 2014-01-14 | Unknown | Unknown | Unknown | Menarche after implant removal | 30 in subgroup, 26 reached menarche, 24 with dates | Clinical outcome |
 | IGF-1 | [24423324](https://pubmed.ncbi.nlm.nih.gov/24423324/#abstract) | 2014-01-13 | [NCT00600886](https://clinicaltrials.gov/study/NCT00600886) | III | Completed | Biochemical control, IGF-1 as marker | 358 | Biomarker |
 | AOD-9604 | [jofem.org](https://jofem.org/index.php/jofem/article/view/157/194) | 2013-04-24 | Unknown | Unknown | Unknown | METAOD005 serum IGF-1 at 12 weeks | 300 randomized, 893 across six trials | Safety analysis |
 | Adiponectin | [23512415](https://pubmed.ncbi.nlm.nih.gov/23512415/#abstract) | 2013-03-19 | Unknown | Unknown | Unknown | Serum adiponectin change | 29 | Biomarker |
@@ -150,7 +150,7 @@ On December 16, 2026 we checked 14 original reports on 11 profiles against relat
 
 ## Six additional charts
 
-The catalog now links 65 studies to 63 profiles. These six charts address specific outcomes. The limitations above still apply to other endpoints and papers.
+That pass brought coverage to 65 studies across 63 profiles. These six charts address specific outcomes. The limitations above still apply to other endpoints and papers.
 
 | Profile | Chart and evidence | Interpretation |
 |---|---|---|
@@ -160,3 +160,15 @@ The catalog now links 65 studies to 63 profiles. These six charts address specif
 | GHK-Cu | [Mulder, abstract](https://pubmed.ncbi.nlm.nih.gov/17147644/). Median plantar ulcer area closure was 98.5% with gel and 60.8% with vehicle. | Display the reported medians with an explicit warning about unavailable participant numbers and timing. Do not infer a healing rate, a patient count or a time to closure. |
 | Melanotan II | [Wessells, abstract](https://pubmed.ncbi.nlm.nih.gov/9679884/). Ten men participated in both crossover periods. Mean duration above 80% penile tip rigidity was 38 versus 3 minutes in six hours. | Keep this physiological endpoint separate from the pigmentation pilot. |
 | Nafarelin | [Hornstein, abstract](https://pubmed.ncbi.nlm.nih.gov/9389816/). After surgery, 15/49 and 25/44 required alternative treatment (31% versus 57%). | Counts cover 93 of 109 women. The six-month treatment period does not define the observation window. This placebo comparison is separate from the danazol trial. |
+
+## Five profiles from the clinical chart audit
+
+The audit now counts 70 charted papers across 68 profiles. No profile that leads with clinical evidence remains uncharted. Eleven profiles with clinical claims still lead with structural information. Another 46 have no clinical claim. These totals describe catalog coverage, not the strength of evidence.
+
+| Profile | Primary source and chart | Interpretation |
+|---|---|---|
+| Sermorelin | [Thorner 1996](https://pubmed.ncbi.nlm.nih.gov/8772599/#abstract) reports mean height velocities of 4.1, 8.0 and 7.2 cm/year at baseline, six months and twelve months. | Of 110 children treated, 86 qualified for efficacy analysis. The paper reports annualized rates. The open-label cohort had no parallel control group. |
+| IGF-1 | [Chernausek 2007](https://pubmed.ncbi.nlm.nih.gov/17192294/#abstract) reports mean height velocity of 2.8 cm/year before treatment and 8.0 during year one. [NCT00571727](https://clinicaltrials.gov/study/NCT00571727) links the paper and lists phase 2/3. | Use the paper’s 76 children. The broader registry enrolled 92. These children had severe IGF-I deficiency due to growth hormone insensitivity, a different population from the sermorelin study. |
+| Histrelin | [Fisher 2014, results](https://pmc.ncbi.nlm.nih.gov/articles/PMC4096830/#S8) identifies 30 girls with central precocious puberty. At follow-up, 26 had reached menarche and four had yet to do so. | The full text clarifies the abstract. Only 24 had a known month and year for the average of 12.75 months. The chart shows status in one subgroup with variable follow-up. |
+| Ganirelix | [Lambalk 2006](https://pubmed.ncbi.nlm.nih.gov/16361296/#abstract) reports premature LH rises in 4/103 and 28/100 women assigned to ganirelix and placebo. | The full-cycle analysis includes one and six rises before treatment, respectively. The [cetrorelix comparison](https://pubmed.ncbi.nlm.nih.gov/16009165/) still lacks verified trigger-day denominators. |
+| Cosyntropin | [Abu-Ahmad 2019](https://pubmed.ncbi.nlm.nih.gov/30256074/#abstract) reports mean serum cortisol of 21.33 and 21.08 μg/dL at 30 minutes in morning and afternoon tests in the same 13 volunteers (P = 0.782). | These are final concentrations. Changes from baseline differed. The separate [pneumonia analysis](https://pubmed.ncbi.nlm.nih.gov/30485501/) tested whether cortisol predicted response to prednisone. |
