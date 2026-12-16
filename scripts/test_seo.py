@@ -92,6 +92,7 @@ class ProductionSEO(unittest.TestCase):
                         with urlopen(LOCAL + path, timeout=10) as response:
                             self.assertEqual(response.headers.get_content_type(),
                                              variant.get("type", "image/png"))
+                            self.assertEqual(response.headers.get("Cache-Control"), "public, max-age=86400")
                             self.assertTrue(response.read(1))
 
     def test_header_navigation(self):

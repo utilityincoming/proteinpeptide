@@ -12,7 +12,17 @@ const nextConfig: NextConfig = {
     return [{ source: "/history", destination: "/story", permanent: true }];
   },
   async headers() {
+    // Unversioned hero files may change, so limit browser reuse to one day.
+    const heroHeaders = [{ key: "Cache-Control", value: "public, max-age=86400" }];
     return [
+      {
+        source: "/figures/insulin-:variant(3i40|mobile)-:width([0-9]+).:format(avif|webp|png)",
+        headers: heroHeaders,
+      },
+      {
+        source: "/figures/insulin-3i40.png",
+        headers: heroHeaders,
+      },
       {
         source: "/(.*)",
         headers: [
