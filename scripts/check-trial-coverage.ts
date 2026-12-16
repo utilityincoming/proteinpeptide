@@ -1,3 +1,4 @@
+import { observations } from "../src/lib/profile-charts";
 // Audit the published projection, including records without clinical evidence.
 import { clinicalReviews } from "../src/lib/clinical-review";
 import { compounds } from "../src/lib/catalog";
@@ -15,11 +16,18 @@ for (const trial of trials) {
   }
   if (matches.length !== trial.arms.length) issues.push(`${trial.trial}: intervention count mismatch`);
 }
+for (const [slug, observation] of Object.entries(observations)) {
+  const matches = rows.filter(row => row.slug === slug && row.chart?.profileOnly);
+  if (matches.length !== 1 || matches[0].chart?.endpoint !== observation.endpoint) {
+    issues.push(`${slug}: missing or mismatched profile chart`);
+  }
+}
 const coverage = compounds.map(({ slug }) => {
   const claims = rows.filter(r => r.slug === slug);
-  const plotted = claims.filter(r => r.chart);
+  const plotted = claims.filter(r => r.chart && !r.chart.profileOnly);
   return {
     slug, clinicalClaims: claims.length,
+    profileCharts: claims.filter(r => r.chart?.profileOnly).map(r => r.chart!.path),
     trialPages: plotted.map(row => row.chart!.path),
     // Uncharted sources may be labels, ancillary findings or non-comparable outcomes.
     uncharted: claims.filter(r => !r.chart).map(row => ({ id: row.id, source: row.href, review: clinicalReviews[row.id] })),
@@ -27,7 +35,7 @@ const coverage = compounds.map(({ slug }) => {
 });
 console.log(JSON.stringify({
   total: coverage.length, clinical: coverage.filter(r => r.clinicalClaims).length,
-  charted: coverage.filter(r => r.trialPages.length).length, trials: trials.length,
+  charted: coverage.filter(r => r.trialPages.length || r.profileCharts.length).length, trials: trials.length,
   issues, coverage,
 }, null, 2));
 if (issues.length) process.exitCode = 1;

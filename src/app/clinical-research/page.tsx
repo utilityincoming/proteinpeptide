@@ -15,13 +15,18 @@ export const metadata = pageMetadata(
   "/clinical-research",
 );
 
-function ChartDirectory() {
+function ChartDirectory({ rows }: { rows: ReturnType<typeof clinicalClaims> }) {
+  const profileCharts = rows.flatMap(({ name, chart }) =>
+    chart?.profileOnly ? [{ name, trial: chart.title, path: chart.path, endpoint: chart.endpoint }] : []);
   const groups = chartEndpoints.map(({ id, label, publicationIds }) => ({
     id, label,
-    studies: trials.filter(chart => publicationIds.includes(chart.publicationId)).map(chart => ({
-      path: chart.path, trial: chart.trial,
-      name: chart.arms.map(slug => compounds.find(c => c.slug === slug)!.name).join(" vs "),
-    })).sort((a, b) => a.name.localeCompare(b.name, "en")),
+    studies: [
+      ...profileCharts.filter(chart => chart.endpoint === id),
+      ...trials.filter(chart => publicationIds.includes(chart.publicationId)).map(chart => ({
+        path: chart.path, trial: chart.trial,
+        name: chart.arms.map(slug => compounds.find(c => c.slug === slug)!.name).join(" vs "),
+      })),
+    ].sort((a, b) => a.name.localeCompare(b.name, "en")),
   })).filter(group => group.studies.length).sort((a, b) => a.label.localeCompare(b.label, "en"));
   const count = groups.reduce((total, group) => total + group.studies.length, 0);
   if (!count) return null;
@@ -80,11 +85,11 @@ export default function ClinicalResearch() {
           One paper can support several claims, as in the records for{" "}
           <Link href="/compounds/semaglutide#claim-pmid-34170647" className="text-nitrogen underline">semaglutide</Link> and{" "}
           <Link href="/compounds/tirzepatide#claim-pmid-34170647" className="text-nitrogen underline">tirzepatide</Link>.
-          A chart link appears only beside the claim it illustrates. Study comparisons show
+          A chart link appears only beside the claim it illustrates. Profile charts include measurements of naturally occurring proteins and peptides. Study comparisons show
           populations, endpoints and limitations side by side. Some trials measured different outcomes.
         </p>
       </details>
-      <ChartDirectory />
+      <ChartDirectory rows={rows} />
       <Suspense fallback={<p>Loading citations…</p>}><Research rows={rows} /></Suspense>
     </div>
   );

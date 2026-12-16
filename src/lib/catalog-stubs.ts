@@ -768,7 +768,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "insulin-aspart",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Insulin aspart",
     aliases: ["NovoLog"],
     kind: "protein",
@@ -788,7 +788,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   {
     slug: "insulin-glargine",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Insulin glargine",
     aliases: ["Lantus"],
     kind: "protein",
@@ -814,7 +814,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "insulin-detemir",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Insulin detemir",
     aliases: ["Levemir"],
     kind: "protein",
@@ -1053,7 +1053,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     overview:
       "The Victoza label describes approved uses. The LEADER trial measured cardiovascular events in patients with type 2 diabetes at high cardiovascular risk.",
     claims: [
@@ -1136,7 +1136,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   {
     slug: "exenatide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Exenatide",
     aliases: ["Byetta", "Bydureon"],
     kind: "peptide",
@@ -1207,7 +1207,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "glucagon",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Glucagon",
     kind: "peptide",
     molecularClass: "metabolic",
@@ -1372,7 +1372,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "teriparatide",
-    lastReviewed: "2026-12-15",
+    lastReviewed: "2026-12-16",
     name: "Teriparatide",
     aliases: ["Forteo"],
     kind: "peptide",

@@ -76,7 +76,7 @@ export function ProfileDetails({ compound, layout }: { compound: Compound; layou
   );
 }
 
-export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout["chart"] }) {
+export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout["displayChart"] }) {
   const { href } = provenance(finding);
   return (
     <section id={chart ? "clinical-chart" : "evidence-summary"} tabIndex={-1} aria-labelledby="summary-title" className="min-w-0 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
@@ -107,7 +107,7 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
         <JournalCorrection claim={finding} />
       </div>
       {chart && <StudyDetails study={chart.study} />}
-      {chart && <Link prefetch={false} href={chart.path} className="flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
+      {chart && "arms" in chart && <Link prefetch={false} href={chart.path} className="flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
         Read the {chart.trial} trial record →
       </Link>}
       {chart && guideCharts.filter(link => link.chart === chart).map(({ guide }) => (
@@ -116,7 +116,7 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
           {guide.title}
         </Link>
       ))}
-      {chart && clinicalComparisons()
+      {chart && "arms" in chart && clinicalComparisons()
         .filter(({ trials }) => trials.some(trial => trial.chart === chart))
         .map(({ slugs, first, second }) => (
           <Link key={slugs} href={`/compare/${slugs}#clinical-studies`} prefetch={false}

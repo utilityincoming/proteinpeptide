@@ -26,12 +26,14 @@ try {
     await page.goto(url + "?chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
-    assert.equal(await links.count(), 56);
+    assert.equal(await links.count(), 82);
     const directory = page.locator("#clinical-charts");
     await directory.locator("summary").press("Enter");
     const destinations = locator => locator.evaluateAll(nodes => nodes.map(a => a.href).sort());
-    assert.deepEqual(await destinations(directory.locator("a")), [...new Set(await destinations(links))]);
-    assert.equal(await directory.locator("a").count(), 45);
+    const profiles = page.locator('#clinical-results a[href$="#clinical-chart"]');
+    assert.equal(await profiles.count(), 11);
+    assert.deepEqual(await destinations(directory.locator("a")), [...new Set(await destinations(links.or(profiles)))]);
+    assert.equal(await directory.locator("a").count(), 81);
     await directory.locator("summary").press("Enter");
     const studies = page.locator('main a[href$="#clinical-studies"]');
     const pairs = {
@@ -84,7 +86,7 @@ try {
     await page.waitForURL(url + "?comparison=1");
     assert.equal(await studies.count(), 20);
     await comparison.uncheck();
-    for (const [id, count] of [["cardiovascular", 6], ["weight", 8], ["wound-closure", 2], ["mortality", 1], ["death-cardiovascular", 1], ["vertebral-fractures", 3], ["hba1c", 14], ["pth", 1], ["visceral-fat", 1], ["nocturia", 1], ["solid-meal", 1], ["bowel-response", 2], ["postpartum-bleeding", 1], ["glucose-recovery", 1], ["sunlight", 1], ["desire", 1], ["relapses", 1]]) {
+    for (const [id, count] of [["cardiovascular", 6], ["weight", 8], ["wound-closure", 3], ["mortality", 1], ["death-cardiovascular", 1], ["vertebral-fractures", 3], ["hba1c", 14], ["pth", 1], ["visceral-fat", 1], ["nocturia", 1], ["solid-meal", 1], ["bowel-response", 2], ["postpartum-bleeding", 1], ["glucose-recovery", 1], ["sunlight", 1], ["desire", 1], ["relapses", 1]]) {
       await endpoint.selectOption(id);
       await page.waitForURL(url + "?endpoint=" + id);
       assert.equal(await links.count(), count);

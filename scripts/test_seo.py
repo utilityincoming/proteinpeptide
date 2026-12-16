@@ -438,6 +438,10 @@ class ProductionSEO(unittest.TestCase):
         block, examples = home.split('id="research-discovery"', 1)[1].split("</nav>", 1)
         with urlopen(LOCAL + "/sitemap.xml") as response:
             charts = sum("/trials/" in node.text for node in ElementTree.parse(response).iterfind(".//{*}loc"))
+        directory = Page("/clinical-research").html.split('id="clinical-charts"', 1)[1].split("</details>", 1)[0]
+        profile_links = re.findall(r'href="(/compounds/[^"]+#clinical-chart)"', directory)
+        self.assertEqual(len(set(profile_links)), 11)
+        charts += len(profile_links)
         guides = sum(tag == "a" and attrs.get("href", "").startswith("/topics/")
                      for tag, attrs in Page("/topics").tags)
         text = re.sub(r"<[^>]*>", "", block)
@@ -500,7 +504,7 @@ class ProductionSEO(unittest.TestCase):
                     targets = [tag for tag, attrs in page.tags if attrs.get("id") == "clinical-chart"]
                     self.assertEqual(targets, ["section"])
                     self.assertIn(f'data-trial="{row["chartTrial"]}"', page.html)
-        self.assertNotIn('id="clinical-chart"', Page("/compounds/bpc-157").html)
+        self.assertNotIn('id="clinical-chart"', Page("/compounds/tb-500").html)
 
     def test_study_disclosures(self):
         with urlopen(LOCAL + "/catalog-search") as response:
@@ -515,7 +519,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertNotIn(" open", disclosure.split(">", 1)[0])
                 summary, body = disclosure.split("</summary>", 1)
                 self.assertIn("Study details", summary)
-                if slug == "ghk-cu":
+                if slug in ("ghk-cu", "semax"):
                     self.assertIn("Sample size unavailable in abstract", summary)
                     self.assertNotRegex(summary, r"[0-9,]+ participants")
                 else:
@@ -525,7 +529,7 @@ class ProductionSEO(unittest.TestCase):
                                  ["Population", "Study design", "Endpoint", "Chart limits"])
                 if slug == "insulin-glulisine":
                     self.assertIn("https://clinicaltrials.gov/study/NCT01768559#results", body)
-        self.assertNotIn("Study details", Page("/compounds/bpc-157").html)
+        self.assertNotIn("Study details", Page("/compounds/tb-500").html)
 
     def test_trial_endpoints_and_group_order(self):
         for slug, endpoint, groups in (

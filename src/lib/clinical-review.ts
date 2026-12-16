@@ -108,7 +108,7 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
   },
   "pmid-21593292": {
     kind: "Biomarker",
-    context: "The paper describes 23 participants with type 1 diabetes and two 16-week insulin periods. Energy expenditure was the primary outcome. Leptin and resistin were secondary measurements. The registry lists the trial as terminated.",
+    context: "The paper describes 23 participants with type 1 diabetes and two 16-week insulin periods. Energy expenditure was the primary outcome. Adiponectin, leptin and resistin were secondary measurements. The registry lists the trial as terminated.",
     registry: { id: "NCT00509925", description: "Phase 4, terminated" },
   },
   "pmid-21300339": {

@@ -15,7 +15,7 @@ export type TrialChart = {
   };
   control?: string;
   table?: { label: string; href: string };
-  unit: " cm/year" | " μg/dL" | " girls" | " min" | "×" | " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
+  unit: " pg/mL" | " ng/mL" | " people" | " cm/year" | " μg/dL" | " girls" | " min" | "×" | " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];

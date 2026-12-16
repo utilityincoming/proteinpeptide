@@ -119,7 +119,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
         </label>
       ))}
       <p className="col-span-full text-sm font-normal text-muted">
-        Population, comparator and follow-up filters cover charted trials. Counts refer to claims. Two compounds can cite one trial.
+        Population, comparator and follow-up filters cover charted studies. Counts refer to claims. Two compounds can cite one trial.
       </p>
       <label className="col-span-full flex min-h-11 cursor-pointer items-center gap-2 self-end text-sm sm:col-span-1">
         <input type="checkbox" className="size-4 shrink-0 accent-nitrogen"
@@ -182,7 +182,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
                 <path d="M1 3h10M1 8h14M1 13h7" />
               </svg>
               <span>
-                View {r.chart.trial} trial<span className="sr-only"> for {r.name}</span> →
+                View {r.chart.profileOnly ? "profile chart" : r.chart.trial + " trial"}<span className="sr-only"> for {r.name}</span> →
                 <span className="block font-normal text-ink-soft">{r.chart.title}</span>
               </span>
             </Link>

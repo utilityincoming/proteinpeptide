@@ -163,7 +163,7 @@ That pass brought coverage to 65 studies across 63 profiles. These six charts ad
 
 ## Five profiles from the clinical chart audit
 
-The audit now counts 70 charted papers across 68 profiles. No profile that leads with clinical evidence remains uncharted. Eleven profiles with clinical claims still lead with structural information. Another 46 have no clinical claim. These totals describe catalog coverage, not the strength of evidence.
+After this pass the audit counted 70 charted papers across 68 profiles. No profile that leads with clinical evidence remains uncharted. Eleven profiles with clinical claims still needed a separate review of their measurements. Another 46 have no clinical claim. These totals describe catalog coverage, not the strength of evidence.
 
 | Profile | Primary source and chart | Interpretation |
 |---|---|---|
@@ -172,3 +172,19 @@ The audit now counts 70 charted papers across 68 profiles. No profile that leads
 | Histrelin | [Fisher 2014, results](https://pmc.ncbi.nlm.nih.gov/articles/PMC4096830/#S8) identifies 30 girls with central precocious puberty. At follow-up, 26 had reached menarche and four had yet to do so. | The full text clarifies the abstract. Only 24 had a known month and year for the average of 12.75 months. The chart shows status in one subgroup with variable follow-up. |
 | Ganirelix | [Lambalk 2006](https://pubmed.ncbi.nlm.nih.gov/16361296/#abstract) reports premature LH rises in 4/103 and 28/100 women assigned to ganirelix and placebo. | The full-cycle analysis includes one and six rises before treatment, respectively. The [cetrorelix comparison](https://pubmed.ncbi.nlm.nih.gov/16009165/) still lacks verified trigger-day denominators. |
 | Cosyntropin | [Abu-Ahmad 2019](https://pubmed.ncbi.nlm.nih.gov/30256074/#abstract) reports mean serum cortisol of 21.33 and 21.08 μg/dL at 30 minutes in morning and afternoon tests in the same 13 volunteers (P = 0.782). | These are final concentrations. Changes from baseline differed. The separate [pneumonia analysis](https://pubmed.ncbi.nlm.nih.gov/30485501/) tested whether cortisol predicted response to prednisone. |
+
+## Eleven profiles that lead with structural information
+
+After this review all 79 profiles with clinical claims have a chart. The clinical directory links to 70 trial pages and 11 profile charts. The latter draw on nine publications. Three measurements come from one crossover study. The trial index continues to list interventions separately. A chart alone gives no indication of clinical effectiveness or regulatory status.
+
+| Profile | Primary source | Scope of the chart |
+|---|---|---|
+| Adiponectin, leptin and resistin | [Zachariah, Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3120205/#T2) | The same 23 people used NPH and detemir for 16 weeks each. Fasting means in ng/mL were 13,650.2 and 13,680.4 for adiponectin, 10.83 and 9.45 for leptin, and 9.46 and 11.83 for resistin. The [ratio study](https://pubmed.ncbi.nlm.nih.gov/27150701/) and [aspart comparison](https://pubmed.ncbi.nlm.nih.gov/23512415/) concern different cohorts. |
+| FGF21 | [Samms, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC9291413/#T1) | Total fasting FGF21 at baseline and three years in 21 conventional and 25 triple therapy participants. Keep bioactive FGF21, [glucagon stimulation](https://pubmed.ncbi.nlm.nih.gov/38631460/) and the [case report](https://pubmed.ncbi.nlm.nih.gov/27212224/) separate. |
+| FGF23 | [Baroncelli, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC10965647/#Tab1) | Mean intact plasma FGF23 in four healthy developmental groups totaling 282 people. The [biopsy study](https://pubmed.ncbi.nlm.nih.gov/33618074/) measured expression in bone. |
+| Follistatin | [Ayaz, Table 3](https://pmc.ncbi.nlm.nih.gov/articles/PMC11788494/#jcsm13692-tbl-0003) | Baseline and 12 weeks in older adults, 31 completers per group. The [liver secretion study](https://pubmed.ncbi.nlm.nih.gov/26652766/) addresses a different question. |
+| MOTS-c | [Reynolds, Figure 1d and results](https://pmc.ncbi.nlm.nih.gov/articles/PMC7817689/#Fig1) | Ten men contributed serum measurements. The ratios of 1.6 and 1.5 use pre-exercise values as the reference. Exclude muscle results and mouse experiments. |
+| Humanin | [Cai, abstract](https://pubmed.ncbi.nlm.nih.gov/34525397/) | Admission measurements in three groups totaling 327 inpatients. No causal inference. The [exercise study](https://pmc.ncbi.nlm.nih.gov/articles/PMC7717117/) measured both Humanin and SHLP2 in ten men. |
+| SHLP2 | [Xiao, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC5706922/#T1) | Median serum concentrations in 100 cases and 100 controls selected by biopsy result. These selected groups cannot establish population screening performance. |
+| BPC-157 | [Lee and Padgett, abstract](https://pubmed.ncbi.nlm.nih.gov/34324435/) | Of 17 records, 16 people responded. Four received combination treatment. The remaining 12 reported improvement (11) or no improvement (1) in a retrospective survey without a control group. |
+| Semax | [Ivanikov, abstract](https://pubmed.ncbi.nlm.nih.gov/12459874/) | Reported day-14 ulcer healing percentages for combination treatment and controls. Group sizes and allocation are unavailable. This finding cannot establish an independent effect of Semax or explain the separate [MRI findings](https://pubmed.ncbi.nlm.nih.gov/32342318/). |

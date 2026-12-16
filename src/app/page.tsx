@@ -1,6 +1,6 @@
 import { guides } from "@/lib/guides";
 import { guideCharts } from "@/lib/guide-charts";
-import { trials } from "@/lib/trial-charts";
+import { clinicalClaims } from "@/lib/clinical-research";
 import { itemList } from "@/lib/item-list";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
@@ -34,13 +34,13 @@ const featuredClasses = [
   ["globins", "M2 12Q9 -6 17 12T32 12M2 12Q9 30 17 12T32 12"],
 ] as const;
 
-const chartCount = trials.length;
+const chartCount = new Set(clinicalClaims(compounds).flatMap(row => row.chart ? [row.chart.path] : [])).size;
 const featuredStudy = guideCharts.find(({ guide, chart }) =>
   guide.slug === "glp-1-agonists" && chart.trial === "STEP 1"
 );
 
 const researchLinks = [
-  ["Clinical charts", "Browse trial results", "/clinical-research?chart=1", "M1 4H20M1 12H13M1 20H24", chartCount],
+  ["Clinical charts", "Browse study results", "/clinical-research?chart=1", "M1 4H20M1 12H13M1 20H24", chartCount],
   ["Compare studies", "See trials side by side", "/compare#clinical-comparisons", "M2 2H10V22H2ZM15 2H23V22H15Z"],
   ["Evidence guides", "Browse by topic", "/topics", "M13 6Q8 2 2 4V21Q8 19 13 23Q18 19 24 21V4Q18 2 13 6V23", guides.length],
   ["Research tools", "Search and explore data", "/tools", "M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L24 24"],

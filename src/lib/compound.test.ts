@@ -388,7 +388,7 @@ test("review dates, citations and canonical claim links are complete", () => {
       assert.match(a.url ?? "", /^https:\/\//);
       assert.match(a.date, /^\d{4}(-\d{2}(-\d{2})?)?$/, a.id);
       assert.ok(a.date <= c.lastReviewed, a.id);
-      if (a.checkedOn) assert.ok(a.date <= a.checkedOn && a.checkedOn <= c.lastReviewed, a.id);
+      if (a.checkedOn) assert.ok(a.date <= a.checkedOn && a.checkedOn <= c.lastReviewed, c.slug + " " + a.id);
       if (a.sequence) assert.equal(a.tier, "reference");
     }
     const page = compoundJsonLd(c)["@graph"].find(n => n["@type"] === "MedicalWebPage");
@@ -1171,10 +1171,10 @@ test("catalog chart filter follows profile eligibility and intersects with searc
   const entries: SearchEntry[] = await catalogSearch().json();
   const filters = readFilters(new URLSearchParams("chart=1"));
   const matches = searchCatalog(entries, filters);
-  assert.deepEqual(matches.map(e => e.slug), compounds.filter(c => profileLayout(c).chart).map(c => c.slug));
+  assert.deepEqual(matches.map(e => e.slug), compounds.filter(c => profileLayout(c).displayChart).map(c => c.slug));
   assert.equal(readFilters(new URLSearchParams("chart=0")).chart, "");
   assert.deepEqual(searchCatalog(entries, { ...filters, q: "ozempic", cited: "1" }).map(e => e.slug), ["semaglutide"]);
-  assert.deepEqual(searchCatalog(entries, { ...filters, q: "bpc-157" }), []);
+  assert.deepEqual(searchCatalog(entries, { ...filters, q: "tb-500" }), []);
 });
 
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
@@ -1235,11 +1235,11 @@ test("clinical chart links match the profile claim, including shared publication
   const catalogCharts = searchCatalog(entries, { ...emptyFilters, chart: "1" });
   assert.deepEqual([...new Set(chartRows.map(r => r.slug))].sort(), catalogCharts.map(e => e.slug).sort());
   for (const row of chartRows) {
-    const { studies } = profileLayout(getCompound(row.slug)!);
-    const chart = studies.find(s => s.chart.publicationId === row.chart?.publicationId)?.chart;
+    const { studies, observation, displayChart } = profileLayout(getCompound(row.slug)!);
+    const chart = studies.find(s => s.chart.publicationId === row.chart?.publicationId)?.chart ?? observation?.chart;
     assert.equal(row.id, chart!.claim);
     assert.equal(row.chart?.trial, chart!.trial);
-    assert.equal(catalogCharts.find(e => e.slug === row.slug)?.chartTrial, studies[0].chart.trial);
+    assert.equal(catalogCharts.find(e => e.slug === row.slug)?.chartTrial, displayChart!.trial);
   }
   assert.deepEqual(findClinical(rows, { ...filters, q: "34170647" }).map(r => r.slug), ["semaglutide", "tirzepatide"]);
   assert.deepEqual(findClinical(rows, { ...filters, q: "STEP 1", source: "PubMed", year: "2021" })
@@ -1351,6 +1351,11 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
   const filters = { q: "", source: "", year: "", compound: "" };
   const all = findClinical(rows, { ...filters, chart: "1" });
   const expected = {
+    "fasting-hormones": ["Fasting adiponectin across insulin periods", "Fasting leptin across insulin periods", "Fasting resistin across insulin periods", "Fasting total FGF21 over three years"],
+    "blood-levels": ["Intact FGF23 by developmental stage", "Median serum SHLP2 before prostate biopsy", "Serum Humanin at hospital admission"],
+    "exercise-markers": ["Circulating MOTS-c during and after cycling", "Follistatin before and after exercise training"],
+    "knee-survey": ["Knee pain reports in an uncontrolled survey"],
+    "ulcer-healing": ["Ulcer healing in a combination treatment report"],
     cardiovascular: ["DEVOTE", "ELIXA", "EXSCEL", "LEADER", "REWIND"],
     "visceral-fat": ["Tesamorelin pooled analysis"],
     nocturia: ["Desmopressin nocturia trial"],
@@ -1659,7 +1664,7 @@ test("clinical source reviews cover every original claim on the 30 profiles", ()
     "interferon-alfa", "kisspeptin-10", "leptin", "leuprolide", "ll-37",
     "melanotan-ii", "mots-c", "nafarelin", "selank", "sermorelin",
   ]);
-  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && !["pmid-9000704", "pmid-30256074"].includes(row.id) && !followUpClaims.has(row.id));
+  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && !["pmid-9000704", "pmid-30256074", "pmid-39895162", "pmid-37991698", "pmid-34525397"].includes(row.id) && !(row.slug === "adiponectin" && row.id === "pmid-21593292") && !followUpClaims.has(row.id));
   assert.deepEqual(new Set(rows.map(row => row.slug)), profiles);
   assert.equal(rows.length, 43);
   assert.deepEqual(new Set(rows.map(row => row.id)), new Set(Object.keys(clinicalReviews)));
@@ -1667,7 +1672,7 @@ test("clinical source reviews cover every original claim on the 30 profiles", ()
     const review = clinicalReviews[row.id]!;
     assert.ok(review.context.trim());
     if (review.registry) assert.match(review.registry.id, /^NCT\d{8}$/);
-    if (review.kind === "Biomarker" || review.kind === "Regulatory record") assert.equal(row.chart, undefined);
+    if (review.kind === "Biomarker" || review.kind === "Regulatory record") assert.ok(!row.chart || row.chart.profileOnly);
   }
   assert.match(clinicalReviews["pmid-21593292"]!.registry!.description, /terminated/);
 });
@@ -1815,4 +1820,35 @@ test("clinical charts distinguish cohort counts, growth rates and stimulated mea
   assert.equal(study("cosyntropin").finding.id, "pmid-30256074");
   assert.deepEqual(values("cosyntropin"), [21.33, 21.08]);
   assert.equal(study("cosyntropin").chart.unit, " μg/dL");
+});
+
+test("profile charts stay with checked claims and outside the trial intervention index", () => {
+  const estimates: Record<string, number[]> = {
+    "bpc-157": [11, 1], semax: [89.5, 30.8], "mots-c": [1, 1.6, 1.5],
+    humanin: [157.77, 124.22, 67.17], shlp2: [241, 361.5],
+    adiponectin: [13650.2, 13680.4], leptin: [10.83, 9.45], resistin: [9.46, 11.83],
+    fgf21: [492.6, 563.5, 538.9, 331.9], fgf23: [49.7, 34.9, 47.2, 39.4],
+    follistatin: [50.52, 64.79, 50, 48.16],
+  };
+  for (const [slug, values] of Object.entries(estimates)) {
+    const record = getCompound(slug)!;
+    const layout = profileLayout(record);
+    const { chart, finding } = layout.observation!;
+    assert.equal(layout.lead, "structure");
+    assert.equal(layout.chart, undefined);
+    assert.equal(layout.finding, finding);
+    assert.equal(chart.path, "/compounds/" + slug + "#clinical-chart");
+    assert.deepEqual(chart.groups.map(g => g[1]), values, slug);
+    assert.ok(values.every(n => n <= chart.scaleEnd));
+    assert.equal(finding.checkedOn, "2026-12-16");
+    assert.equal(chartEndpoints.find(group => group.publicationIds.includes(chart.pmid))?.id, chart.endpoint);
+    for (const patch of [{ url: undefined }, { checkedOn: undefined }, { limitation: undefined }, { placeholder: true }]) {
+      const claims = record.claims.map(c => c.id === finding.id ? { ...c, ...patch } : c);
+      assert.equal(profileLayout({ ...record, claims }).displayChart, undefined);
+    }
+  }
+  const rows = clinicalClaims(compounds);
+  const markers = rows.filter(row => row.chart?.publicationId === "21593292");
+  assert.deepEqual(markers.map(row => row.slug).sort(), ["adiponectin", "leptin", "resistin"]);
+  assert.equal(rows.find(row => row.slug === "exenatide" && row.id === "pmid-35723225")!.chart, undefined);
 });
