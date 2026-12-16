@@ -44,7 +44,7 @@ try {
     for (const prefix of ["palette", "home"]) {
       if (prefix === "palette") await button.click();
       else await page.goto("http://127.0.0.1:3951/", { waitUntil: "networkidle" });
-      const field = prefix === "palette" ? input : page.getByRole("combobox", { name: "Search by name or brand" });
+      const field = prefix === "palette" ? input : page.getByRole("combobox", { name: "Search by name, brand, or trial" });
       await field.fill("ozempci");
       const option = page.locator(`#${prefix}-option-0`);
       await option.waitFor();
@@ -55,6 +55,19 @@ try {
       await field.press("ArrowDown");
       await field.press("Enter");
       await page.waitForURL("**/compounds/semaglutide");
+    }
+    for (const prefix of ["palette", "home"]) {
+      if (prefix === "palette") await button.click();
+      else await page.goto("http://127.0.0.1:3951/", { waitUntil: "networkidle" });
+      const field = prefix === "palette" ? input : page.getByRole("combobox", { name: "Search by name, brand, or trial" });
+      await field.fill(prefix === "palette" ? "34170647" : "SURPASS 2");
+      const option = page.locator(`#${prefix}-option-0`);
+      await option.filter({ hasText: "SURPASS-2" }).waitFor();
+      assert.match(await option.innerText(), /Tirzepatide/);
+      assert.match(await option.innerText(), /HbA1c change at 40 weeks/);
+      await field.press("Enter");
+      await page.waitForURL("**/compounds/tirzepatide#clinical-chart");
+      await page.locator('#clinical-chart [data-trial="SURPASS-2"]').waitFor();
     }
     await page.close();
     console.log(`Passed at ${width}px via ${shortcut ?? "click"}`);

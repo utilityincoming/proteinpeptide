@@ -7,6 +7,24 @@ function normalize(value: string) {
     .replace(/[‐‑–—-]/g, "").replace(/[?.,]/g, " ").trim().replace(/\s+/g, " ");
 }
 
+function studyMatches(entry: JumpEntry, query: string) {
+  if (!entry.study) return false;
+  const { compound, endpoint, pmid } = entry.study;
+  // An ID is a lookup key. Never match trial numbers against digits in a PMID.
+  const id = query.match(/^(?:pmid:? *)?(\d+)$/);
+  if (id) return id[1] === pmid;
+  // Keep a numbered trial together so “STEP 68” cannot match the 68-week endpoint of STEP 1.
+  const numbered = normalize(entry.name).match(/^([a-z]+) *(\d+)$/);
+  if (numbered) {
+    const requested = query.match(/(?:^| )([a-z]+) *(\d+)(?: |$)/);
+    if (requested?.[1] === numbered[1] && requested[2] !== numbered[2]) return false;
+  }
+  const text = normalize([entry.name, compound, entry.terms, endpoint, entry.label].join(" "));
+  const words = text.replace(/([a-z])(\d)/g, "$1 $2").split(" ");
+  return query.replace(/([a-z])(\d)/g, "$1 $2").split(" ").every(term =>
+    /^\d+$/.test(term) ? words.includes(term) : text.includes(term));
+}
+
 export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boolean) {
   const normalized = normalize(query);
   const terms = normalized.split(" ");
@@ -32,6 +50,7 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
   const matches = entries.filter(entry => {
     if (guidesOnly && !entry.question) return false;
     if (!normalized) return true;
+    if (entry.study) return sides.length === 1 && studyMatches(entry, normalized);
     if (sides.length === 2 && entry.href.startsWith("/compare/")) {
       const [left, right] = normalize(entry.name).split(" vs ");
       const score = Math.min(
@@ -51,6 +70,7 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
   function rank(entry: JumpEntry) {
     const name = normalize(entry.name);
     if (name === normalized || entry.aliases?.some(alias => normalize(alias) === normalized)) return 0;
+    if (entry.study) return name.startsWith(normalized) ? 1 : 2;
     if (entry.href.startsWith("/compare/")) {
       const score = pairRanks.get(entry);
       if (score !== undefined) return score;
@@ -63,6 +83,7 @@ export function jumpResults(entries: JumpEntry[], query: string, guidesOnly: boo
 }
 
 function category(entry: JumpEntry) {
+  if (entry.study) return "Clinical charts";
   if (entry.question) return "Evidence guides";
   if (entry.href.startsWith("/compare/")) return "Comparisons";
   if (entry.href.startsWith("/compounds/")) return "Compounds";
@@ -72,7 +93,7 @@ function category(entry: JumpEntry) {
 function sharedCompound(entries: JumpEntry[], sides: string[]) {
   if (sides.length !== 2) return;
   const [left, right] = sides.map(side => entries.filter(entry =>
-    entry.href.startsWith("/compounds/") &&
+    !entry.study && entry.href.startsWith("/compounds/") &&
     [entry.name, ...(entry.aliases ?? [])].some(name => normalize(name) === side)
   ));
   // An ambiguous or partial alias cannot establish a shared identity.
@@ -97,7 +118,7 @@ function spellingSuggestions(entries: JumpEntry[], query: string) {
   if (!word.test(query)) return [];
   const close = (name: string) => word.test(name.toLowerCase()) && oneEditApart(query, name.toLowerCase());
   return entries.flatMap(entry => {
-    if (!entry.href.startsWith("/compounds/")) return [];
+    if (entry.study || !entry.href.startsWith("/compounds/")) return [];
     const matchedAliases = entry.aliases?.filter(close);
     return close(entry.name) || matchedAliases?.length ? [{ ...entry, matchedAliases }] : [];
   }).slice(0, 3);

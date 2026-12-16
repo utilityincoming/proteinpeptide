@@ -17,7 +17,7 @@ export function SearchOptions({ prefix, groups, active, onChoose }: {
           <div aria-hidden="true" className="border-t border-rule px-2 pt-3 pb-1 text-xs font-semibold tracking-widest text-muted uppercase">{title}</div>
           {items.map(item => {
             const index = visible.indexOf(item);
-            const { href, name, label, question, matchedAliases } = item;
+            const { href, name, label, question, study, matchedAliases } = item;
             return (
               <Link
                 id={`${prefix}-option-${index}`}
@@ -30,7 +30,8 @@ export function SearchOptions({ prefix, groups, active, onChoose }: {
                 onClick={onChoose}
                 className="flex min-h-12 flex-col justify-center rounded-md px-2 py-2 hover:bg-nitrogen-wash hover:text-nitrogen aria-selected:bg-nitrogen-wash aria-selected:text-nitrogen"
               >
-                <span className="font-semibold">{name}</span>
+                <span className="font-semibold">{name}{study && ` · ${study.compound}`}</span>
+                {study && <span className="text-sm text-ink-soft">{study.endpoint} →</span>}
                 {matchedAliases?.length ? <span className="text-sm text-ink-soft">{matchedAliases.join(" · ")}</span> : null}
                 {(question || title === "Compounds") && <span className="text-sm text-muted">{question ?? label}</span>}
               </Link>

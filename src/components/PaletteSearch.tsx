@@ -26,7 +26,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
   const count = total === 1 ? "1 result" : `${total} results`;
   const status = suggested ? "No matches. Choose a spelling suggestion below."
     : !total && guidesOnly ? "No guides found. Clear the guides filter to search all records."
-    : !total ? "No matches. Try a compound or brand name."
+    : !total ? "No matches. Try a compound, brand, or trial name."
     : shared
     ? `Both names refer to ${shared.name}. The catalog compares different compounds. Open the shared record below.`
     : visible.length < total ? `Showing ${visible.length} of ${count}` : count;
@@ -34,7 +34,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
 
   return (
     <>
-      <label htmlFor="palette-search" className="sr-only">Search compounds, classes, comparisons, and guides</label>
+      <label htmlFor="palette-search" className="sr-only">Search compounds, trials, classes, comparisons, and guides</label>
       <input
         id="palette-search"
         aria-describedby={guidesOnly ? undefined : "comparison-hint"}
@@ -64,7 +64,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
         aria-controls={results ? "palette-options" : undefined}
         aria-expanded={visible.length > 0}
         aria-activedescendant={visible[active] ? `palette-option-${active}` : undefined}
-        placeholder={guidesOnly ? "Guide title, question, or compound" : "Compound, class, comparison, or guide"}
+        placeholder={guidesOnly ? "Guide title, question, or compound" : "Compound, trial, comparison, or guide"}
         className="min-h-12 w-full rounded-md border border-muted bg-paper px-3 font-sans"
       />
       {!guidesOnly && (

@@ -59,7 +59,7 @@ export function HomeSearch() {
             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
           </svg>
           <input ref={input} type="search" name="q" role="combobox" autoComplete="off"
-            aria-label="Search by name or brand" placeholder="Name or brand"
+            aria-label="Search by name, brand, or trial" placeholder="Name, brand, or trial"
             aria-autocomplete="list" aria-expanded={expanded && !!items.length}
             aria-controls={expanded ? "home-options" : undefined}
             aria-activedescendant={items[active] ? `home-option-${active}` : undefined}

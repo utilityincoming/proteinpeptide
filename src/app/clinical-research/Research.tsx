@@ -75,7 +75,10 @@ export function Research({ rows }: { rows: ClinicalClaim[] }) {
               <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M1 3h10M1 8h14M1 13h7" />
               </svg>
-              <span>View {r.chart.trial} chart<span className="sr-only"> for {r.name}</span> →</span>
+              <span>
+                View {r.chart.trial} chart<span className="sr-only"> for {r.name}</span> →
+                <span className="block font-normal text-ink-soft">{r.chart.title}</span>
+              </span>
             </Link>
           )}
         </div>
