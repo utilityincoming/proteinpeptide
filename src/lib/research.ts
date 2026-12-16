@@ -58,8 +58,7 @@ const acromegalyTrial = checkedStudy(24423324, "Colao et al., JCEM", "2014-01-13
 
 const cjcHormones = checkedStudy(16352683, "Teichman et al., JCEM", "2005-12-13",
   "In placebo-controlled studies of healthy adults, mean plasma growth hormone rose for at least six days after a single exposure to CJC-1295. Mean plasma IGF-1 rose to 1.5 to 3 times baseline for 9 to 11 days.",
-  "The investigators measured IGF-1 as a marker. These results apply to the long-acting analog studied and cannot establish outcomes for peptides described as “without DAC”.",
-  "2026-12-15");
+  "The investigators measured IGF-1 as a marker. These results apply to the long-acting analog studied and cannot establish outcomes for peptides described as “without DAC”.", "2026-12-16");
 
 const sustain11 = checkedStudy(35546450, "Kellerer et al., Diabetes Obesity and Metabolism, SUSTAIN 11", "2022-06-29",
   "In SUSTAIN 11, 1,748 adults with type 2 diabetes continued optimized insulin glargine and metformin. At 52 weeks, mean HbA1c fell by 1.5 percentage points with added semaglutide and 1.2 points with added insulin aspart.",
@@ -77,12 +76,13 @@ const devote = paper("clinical", 28605603, "Marso et al., NEJM, DEVOTE", "2017-0
   "In DEVOTE, a first major cardiovascular event occurred in 8.5% of participants assigned to insulin degludec and 9.3% assigned to insulin glargine (hazard ratio 0.91, 95% CI 0.78–1.06).",
   "The trial met its prespecified noninferiority criterion in adults with type 2 diabetes at high cardiovascular risk. The confidence interval includes 1, so these results do not establish superiority.");
 
-const connectivityStudy = paper("clinical", 32342318, "Panikratova et al., Doklady Biological Sciences", "2020-04-27",
-  "A resting-state MRI study of 52 healthy participants reported differences in connectivity between the right amygdala and right temporal cortex across Selank, Semax and placebo conditions.");
+const connectivityStudy = checkedStudy(32342318, "Panikratova et al., Doklady Biological Sciences", "2020-04-27",
+  "A resting-state MRI study of 52 healthy participants reported differences in connectivity between the right amygdala and right temporal cortex across Selank, Semax and placebo conditions.",
+  "These scans do not measure changes in anxiety symptoms.", "2026-12-16");
 
-const antagonistTrial = paper("clinical", 16009165, "Wilcox et al., Fertility and Sterility", "2005-07",
+const antagonistTrial = checkedStudy(16009165, "Wilcox et al., Fertility and Sterility", "2005-07",
   "In an open-label randomized trial of 185 participants undergoing ovarian stimulation, investigators observed no premature luteinizing hormone surges in either the cetrorelix or ganirelix group.",
-  "The result applies to the stimulation protocols studied. Zero observed surges in both groups cannot establish equivalent pregnancy rates.");
+  "The result applies to the stimulation protocols studied. Zero observed surges in both groups cannot establish equivalent pregnancy rates.", "2026-12-16");
 
 const detemirTrial = paper("clinical", 18204830, "Rosenstock et al., Diabetologia", "2008-01-16",
   "In a 52-week trial in type 2 diabetes, mean HbA1c fell from 8.6% to 7.2% with insulin detemir and to 7.1% with insulin glargine.",
@@ -198,9 +198,9 @@ const studies: Record<string, Claim[]> = {
   liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn, fgf21GlargineCase],
   dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial, award4, award6],
   "hgh": [
-    paper("clinical", 15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
+    checkedStudy(15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
       "In 24 adolescents with growth hormone deficiency, mean serum IGF-I Z scores fell after growth hormone cessation and remained stable in those continuing replacement.",
-      "The study followed adolescents with established deficiency for one year. The measurement cannot establish a benefit in healthy adults."),
+      "The study followed adolescents with established deficiency for one year. The measurement cannot establish a benefit in healthy adults.", "2026-12-16"),
   ],
   "insulin-glulisine": [
     pumpTrial,
@@ -258,9 +258,9 @@ const studies: Record<string, Claim[]> = {
       "This average describes the observed subgroup. It cannot predict timing for an individual."),
   ],
   "nafarelin": [
-    paper("clinical", 16038370, "Cheng et al., J Chin Med Assoc", "2005-07",
-      "In a randomized study of endometriosis, investigators found no significant difference in total symptom and sign scores between nafarelin and danazol at 90 or 180 days.",
-      "The measured scores do not establish equivalence or describe long-term recurrence."),
+    checkedStudy(16038370, "Cheng et al., J Chin Med Assoc", "2005-07",
+      "In a randomized study of endometriosis, investigators found no significant difference in total symptom severity scores between nafarelin and danazol at 90 or 180 days.",
+      "The measured scores do not establish equivalence or describe long-term recurrence.", "2026-12-16"),
   ],
   "cosyntropin": [
     checkedStudy(30485501, "Blum et al., Clin Endocrinol (Oxf)", "2019-01-09",
@@ -361,10 +361,10 @@ const studies: Record<string, Claim[]> = {
   "dsip": [
     checkedStudy(3622582, "Schneider-Helmert, Eur Neurol", "1987",
       "A double-blind study in 14 middle-aged participants with chronic insomnia reported improved nighttime sleep during DSIP exposure.",
-      "The small sample and short observation period cannot establish sustained improvement in chronic insomnia.", "2026-12-15"),
+      "The small sample and short observation period cannot establish sustained improvement in chronic insomnia.", "2026-12-16"),
     checkedStudy(1299794, "Bes et al., Neuropsychobiology", "1992",
       "In a double-blind study of 16 people with chronic insomnia, sleep recordings showed higher sleep efficiency and shorter time to fall asleep with DSIP than with placebo. Participants reported no change in sleep quality.",
-      "The authors described the effects as weak and partly attributable to a possible chance change in the placebo group. They considered a major short-term benefit unlikely.", "2026-12-15"),
+      "The authors described the effects as weak and partly attributable to a possible chance change in the placebo group. They considered a major short-term benefit unlikely.", "2026-12-16"),
   ],
   cetrorelix: [antagonistTrial],
   ganirelix: [antagonistTrial],
@@ -397,9 +397,9 @@ const studies: Record<string, Claim[]> = {
       "The study measured severe oral mucositis in a specific cancer treatment setting. It cannot establish an effect on skin ulcer closure."),
   ],
   "interferon-alfa": [
-    paper("clinical", 8558223, "Kirkwood et al., Journal of Clinical Oncology, ECOG E1684", "1996-01",
+    checkedStudy(8558223, "Kirkwood et al., Journal of Clinical Oncology, ECOG E1684", "1996-01",
       "In ECOG E1684, participants with resected high-risk melanoma assigned to interferon alfa-2b had longer relapse-free survival than those assigned to observation.",
-      "This historical trial evaluated alfa-2b after surgery. It cannot establish an effect for all IFNA2 preparations or compare current therapies."),
+      "This historical trial evaluated alfa-2b after surgery. It cannot establish an effect for all IFNA2 preparations or compare current therapies.", "2026-12-16"),
   ],
   "interferon-beta": [
     paper("clinical", 9820297, "PRISMS Study Group, The Lancet", "1998-11",
@@ -445,7 +445,7 @@ const studies: Record<string, Claim[]> = {
       "In rat frontal cortex, changes in gene expression one hour after Selank exposure correlated with those after GABA exposure."),
     checkedStudy(18454096, "Zozulia et al., Zhurnal Nevrologii i Psikhiatrii imeni S.S. Korsakova", "2008",
       "A study of 62 patients with generalized anxiety disorder or neurasthenia reported similar changes in anxiety symptoms with Selank (30 patients) and medazepam (32 patients).",
-      "The abstract describes an active comparator. Similar reported changes establish neither equivalence nor the size of any effect relative to placebo.", "2026-12-15"),
+      "The abstract describes an active comparator. Similar reported changes establish neither equivalence nor the size of any effect relative to placebo.", "2026-12-16"),
     connectivityStudy,
   ],
   semax: [
@@ -459,28 +459,28 @@ const studies: Record<string, Claim[]> = {
       "The researchers observed telomere elongation in cultured human fetal fibroblasts exposed to Epithalon."),
     paper("preclinical", 11087911, "Khavinson et al., Mechanisms of Ageing and Development", "2000-12",
       "In a fruit fly experiment, the researchers reported an 11–16% increase in adult lifespan with Epitalon."),
-    paper("clinical", 12195242, "Khavinson et al., Neuro Endocrinology Letters", "2002-08",
+    checkedStudy(12195242, "Khavinson et al., Neuro Endocrinology Letters", "2002-08",
       "A report on the tetrapeptide Ala–Glu–Asp–Gly described clinical improvement in patients with degenerative retinal lesions.",
-      "The abstract gives no patient count, comparator or definition of improvement. The human report did not measure lifespan. The telomere finding comes from cell culture."),
+      "The abstract gives no patient count, comparator or definition of improvement. The human report did not measure lifespan. The telomere finding comes from cell culture.", "2026-12-16"),
   ],
   "kisspeptin-10": [
-    paper("clinical", 22956346, "George et al., Human Reproduction", "2012-09-05",
+    checkedStudy(22956346, "George et al., Human Reproduction", "2012-09-05",
       "The investigators observed an acute increase in luteinizing hormone secretion after kisspeptin-10 in women studied during the follicular phase and in postmenopausal women.",
-      "Responses varied across hormonal contexts. The short observation period cannot establish effects on ovulation or pregnancy."),
+      "Responses varied across hormonal contexts. The short observation period cannot establish effects on ovulation or pregnancy.", "2026-12-16"),
     structure("kisspeptin-10-sequence", 25240297, "H-Tyr-Asn-Trp-Asn-Ser-Phe-Gly-Leu-Arg-Phe-NH2",
       "The ten-residue sequence in PubChem ends in phenylalaninamide."),
     paper("preclinical", 42159865, "Radwańska et al., Pharmacological Reports", "2026-05-20",
       "Kisspeptin-10 increased secretion of decorin in cultured human cardiac fibroblasts."),
-    paper("clinical", 21632807, "George et al., JCEM", "2011-06-01",
+    checkedStudy(21632807, "George et al., JCEM", "2011-06-01",
       "In men, investigators observed a rapid rise in serum luteinizing hormone after exposure to kisspeptin-10.",
-      "A short-term hormone measurement cannot establish a change in fertility or pregnancy outcomes."),
+      "A short-term hormone measurement cannot establish a change in fertility or pregnancy outcomes.", "2026-12-16"),
   ],
   hexarelin: [
     paper("preclinical", 15361691, "Bresciani et al., Neuroendocrinology", "2004-09-10",
       "In the rat study, hexarelin increased pituitary GHS-R1a messenger RNA in normal infant rats. The investigators saw no increase in normal young adult rats."),
-    paper("clinical", 15177700, "Frieboes et al., Psychoneuroendocrinology", "2004-08",
+    checkedStudy(15177700, "Frieboes et al., Psychoneuroendocrinology", "2004-08",
       "In a placebo comparison involving seven healthy young volunteers, growth hormone concentrations rose overnight after hexarelin exposure.",
-      "The study measured overnight hormone secretion. It cannot establish long-term changes in body composition."),
+      "The study measured overnight hormone secretion. It cannot establish long-term changes in body composition.", "2026-12-16"),
   ],
   "bpc-157": [
     paper("preclinical", 21030672, "Chang et al., Journal of Applied Physiology", "2010-10-28",
@@ -513,9 +513,9 @@ const studies: Record<string, Claim[]> = {
   ],
   "ghrp-2": [
     ghrpStudy("GHRP-2"),
-    paper("clinical", 15699539, "Laferrère et al., JCEM", "2005-02",
+    checkedStudy(15699539, "Laferrère et al., JCEM", "2005-02",
       "Seven healthy men consumed an average of 35.9% more at a test meal during GHRP-2 exposure than during saline exposure.",
-      "One test meal in seven participants cannot establish long-term effects on appetite or body weight."),
+      "One test meal in seven participants cannot establish long-term effects on appetite or body weight.", "2026-12-16"),
   ],
   "ghrp-6": [
     {
@@ -526,16 +526,16 @@ const studies: Record<string, Claim[]> = {
       text: "The GSRS name for GHRP-6 specifies D-tryptophan at position 2 and D-phenylalanine at position 5.",
     },
     ghrpStudy("GHRP-6"),
-    paper("clinical", 9509075, "Popovic et al., Clinical Endocrinology", "1998-01",
+    checkedStudy(9509075, "Popovic et al., Clinical Endocrinology", "1998-01",
       "In participants with macroprolactinomas before treatment, the reported mean peak growth hormone response to GHRP-6 was 8 mU/L.",
-      "The investigators measured a short-term hormonal response in a specific pituitary disorder. This result gives no clinical outcome for healthy adults."),
+      "The investigators measured a short-term hormonal response in a specific pituitary disorder. This result gives no clinical outcome for healthy adults.", "2026-12-16"),
   ],
   "melanotan-ii": [
     paper("preclinical", 29812984, "Jain et al., American Journal of Physiology – Endocrinology and Metabolism", "2018-05-29",
       "The transient fall in body temperature seen with Melanotan II in mice was absent in the mast-cell-deficient mice studied."),
-    paper("clinical", 8637402, "Dorr et al., Life Sciences", "1996",
+    checkedStudy(8637402, "Dorr et al., Life Sciences", "1996",
       "In a phase 1 pilot, two of three volunteers showed increased pigmentation by reflectance measurements one week after the study exposures ended.",
-      "Three volunteers and short follow-up cannot establish long-term safety or the frequency of adverse events."),
+      "Three volunteers and short follow-up cannot establish long-term safety or the frequency of adverse events.", "2026-12-16"),
   ],
   "aod-9604": [
     structure("aod-9604-sequence", 71300630,
@@ -546,8 +546,9 @@ const studies: Record<string, Claim[]> = {
     {
       id: "aod-9604-igf", tier: "clinical", source: "Stier et al., Journal of Endocrinology and Metabolism, 3(1–2), 7–15. Issue date.",
       url: "https://jofem.org/index.php/jofem/article/view/157/194", date: "2013-04-24",
-      checkedOn: catalogReview, scope: "Abstract, results",
-      text: "A safety report covering six placebo-controlled AOD-9604 trials reported no effect on serum IGF-1 levels.",
+      checkedOn: "2026-12-16", scope: "METAOD005 results, Table 1",
+      locator: { label: "IGF-1 changes at 12 weeks", url: "https://www.jofem.org/tables/jem157wt.htm#outT1" },
+      text: "In the 12-week METAOD005 trial, researchers found no statistically significant difference in serum IGF-1 changes between AOD-9604 groups and placebo.",
       limitation: "The IGF-1 observation cannot establish weight-loss efficacy or rule out other adverse effects.",
     },
   ],
@@ -810,12 +811,12 @@ export const additions: CatalogEntry[] = [
         "GHK-Cu is a complex of copper(II) with the tripeptide glycyl-L-histidyl-L-lysine."),
       paper("preclinical", 3169264, "Maquart et al., FEBS Letters", "1988-10",
         "GHK-Cu stimulated collagen synthesis in fibroblast cultures."),
-      paper("clinical", 17147644, "Mulder et al., Wound Repair and Regeneration", "1994-10",
+      checkedStudy(17147644, "Mulder et al., Wound Repair and Regeneration", "1994-10",
         "A randomized study of diabetic neuropathic ulcers reported greater median plantar ulcer area closure with a GHK-Cu gel than with vehicle under standardized wound care.",
-        "Median area change does not tell us how many people achieved complete wound closure."),
-      paper("clinical", 16847171, "Miller et al., Archives of Facial Plastic Surgery", "2006-07",
+        "Median area change does not tell us how many people achieved complete wound closure.", "2026-12-16"),
+      checkedStudy(16847171, "Miller et al., Archives of Facial Plastic Surgery", "2006-07",
         "In a randomized study with 13 completers after laser resurfacing, blinded observers found no significant difference in time to resolution of redness with a GHK-Cu skin regimen.",
-        "This small study concerned redness after a specific procedure. The fibroblast finding alone cannot establish a cosmetic effect in people."),
+        "This small study concerned redness after a specific procedure. The fibroblast finding alone cannot establish a cosmetic effect in people.", "2026-12-16"),
     ],
   },
 ];

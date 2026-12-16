@@ -15,7 +15,7 @@ export type TrialChart = {
   };
   control?: string;
   table?: { label: string; href: string };
-  unit: " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
+  unit: " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
@@ -24,6 +24,85 @@ export type TrialChart = {
 // Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.
 // For mixed signs the chart uses the absolute scale limit on both sides of zero.
 const charts = {
+  leuprolide: {
+    claim: "pmid-21300339", pmid: "21300339", trial: "Endometriosis pain trial",
+    control: "Continuous oral contraception",
+    study: {
+      participants: 47,
+      population: "Women with endometriosis-associated pelvic pain at two US centers.",
+      design: "Investigators randomized 21 women to leuprolide with norethindrone acetate and 26 to continuous oral contraception. Forty provided baseline data.",
+      endpoint: "Change from baseline in global pain on a 0–10 numerical rating scale. Participants recorded pain daily. Lower scores indicate less pain.",
+      chartLimit: "At week 48, only 10 and 14 women contributed pain scores. The mixed model found no statistically significant difference between treatments across visits (P = 0.85). That test covers the whole follow-up.",
+    },
+    title: "Change in pain score at week 48",
+    caption: "Model estimates from Table 3. Standard errors were 0.54 points with leuprolide and add-back therapy and 0.59 with oral contraception.",
+    table: { label: "Table 3 · Numerical rating scale", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4271794/#T3" },
+    unit: " points", decimals: 2, scaleEnd: -4,
+    groups: [["Leuprolide plus norethindrone", -3.56], ["Continuous oral contraception", -2.53, "comparator"]],
+  },
+  "ghrp-2": {
+    claim: "pmid-15699539", pmid: "15699539", trial: "GHRP-2 test meal",
+    control: "Saline crossover",
+    study: {
+      participants: 7,
+      population: "Seven healthy lean men who each attended two study visits.",
+      design: "Each man received GHRP-2 and saline on different days at least a week apart. Investigators randomized the order and blinded participants and researchers.",
+      endpoint: "Energy consumed at a buffet lunch per kilogram of body weight. Researchers offered the meal four hours into each visit.",
+      chartLimit: "Each man contributed to both bars. The paper averages individual percentage changes. Dividing the two group means gives a different result.",
+    },
+    title: "Energy intake at one test meal",
+    caption: "Mean intake per kilogram of body weight. Standard errors were 13.0 kJ/kg with GHRP-2 and 10.5 kJ/kg with saline (paired comparison P = 0.008).",
+    table: { label: "Full study · Meal measurements", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC2824650/#S7" },
+    unit: " kJ/kg", decimals: 1, scaleEnd: 160,
+    groups: [["GHRP-2", 136.0], ["Saline", 101.3, "comparator"]],
+  },
+  "ghrp-6": {
+    claim: "pmid-9509075", pmid: "9509075", trial: "GHRP-6 pituitary response study",
+    control: "Within-person stimulation tests",
+    study: {
+      participants: 33,
+      population: "The study included 11 people with macroprolactinomas, nine with microprolactinomas and 13 healthy participants. The chart covers the first 11 only.",
+      design: "Before treatment for their tumors, participants underwent stimulation tests with GHRP-6, growth hormone-releasing hormone (GHRH) and the combination.",
+      endpoint: "Area under the growth hormone concentration curve over 120 minutes. This integrates hormone levels across the test period.",
+      chartLimit: "These are repeated tests in one subgroup. The peak concentration of 8 mU/L after GHRP-6 measures a different quantity. The chart excludes repeat testing after tumor shrinkage.",
+    },
+    title: "Two-hour growth hormone response in 11 patients",
+    caption: "Integrated response before treatment for macroprolactinoma. The three tests involved the same group of patients.",
+    unit: " mU·min/L", decimals: 0, scaleEnd: 1200,
+    groups: [["GHRP-6", 500], ["GHRP-6 plus GHRH", 1100], ["GHRH", 390, "comparator"]],
+  },
+  "kisspeptin-10": {
+    claim: "pmid-21632807", pmid: "21632807", trial: "Kisspeptin-10 acute response study",
+    control: "Within-person baseline",
+    study: {
+      participants: 6,
+      population: "Six healthy men in the acute experiment. The paper also reports separate infusion experiments.",
+      design: "Each volunteer attended multiple visits. This chart follows the condition with the largest observed luteinizing hormone response in the dose-response experiment.",
+      endpoint: "Mean serum luteinizing hormone (LH) concentration before exposure and at the observed peak 30 minutes later.",
+      chartLimit: "The bars represent two measurements in the same men. The selected peak cannot describe the average response across all conditions or how long it lasted.",
+    },
+    title: "Luteinizing hormone at baseline and 30 minutes",
+    caption: "Mean LH in the acute experiment. Standard errors were 0.4 IU/L at baseline and 1.7 IU/L at 30 minutes.",
+    table: { label: "Figure 1A · Acute response", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3380939/#F1" },
+    unit: " IU/L", decimals: 1, scaleEnd: 16,
+    groups: [["Baseline", 4.1, "comparator"], ["30 minutes", 12.4]],
+  },
+  "interferon-alfa": {
+    claim: "pmid-8558223", pmid: "8558223", trial: "ECOG E1684",
+    control: "Observation after surgery",
+    study: {
+      participants: 287,
+      population: "Patients with high-risk melanoma after surgical removal of the tumor.",
+      design: "E1684 randomized 287 people to interferon alfa-2b or observation after surgery. The first report had a median follow-up of 6.9 years.",
+      endpoint: "Median time without relapse or death. The bars use the rounded medians from the original report.",
+      chartLimit: "The later analysis lists 286 patients. The relapse-free survival difference persisted (hazard ratio 0.73, 95% CI 0.56–0.97). The overall survival difference was no longer statistically significant (0.82, 95% CI 0.62–1.08).",
+    },
+    title: "Median relapse-free survival in the original report",
+    caption: "Time in years after surgery. The medians describe the groups and cannot predict an individual’s survival.",
+    table: { label: "Long-term follow-up · Figures 1A and 3A", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC7428054/#F1" },
+    unit: " years", decimals: 1, scaleEnd: 2,
+    groups: [["Interferon alfa-2b", 1.7], ["Observation", 1.0, "comparator"]],
+  },
   setmelanotide: {
     claim: "pmid-33137293", pmid: "33137293", trial: "Setmelanotide POMC and LEPR trials",
     control: "Separate single-arm trials",
@@ -761,6 +840,11 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("leuprolide", "endometriosis-pain", "Endometriosis", "48 weeks", "leuprolide"),
+  study("ghrp-2", "ghrp-2-test-meal", "Healthy men", "Two visits", "ghrp-2"),
+  study("ghrp-6", "ghrp-6-pituitary", "Macroprolactinoma subgroup", "2 hours", "ghrp-6"),
+  study("kisspeptin-10", "kisspeptin-10-lh", "Healthy men", "30 minutes", "kisspeptin-10"),
+  study("interferon-alfa", "ecog-e1684", "Resected high-risk melanoma", "6.9 years median follow-up", "interferon-alfa"),
   study("setmelanotide", "setmelanotide-pomc-lepr", "POMC or LEPR deficiency obesity", "About 1 year", "setmelanotide"),
   study("triptorelin", "promise-gim6", "Premenopausal women with breast cancer", "5 years", "triptorelin"),
   study("ll-37", "heal-ll-37", "Venous leg ulcers", "13 weeks plus confirmation", "ll-37"),

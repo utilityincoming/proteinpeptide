@@ -1147,8 +1147,8 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-beta", "ipamorelin",
-    "lanreotide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
+    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "ghrp-2", "ghrp-6", "glucagon", "goserelin", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-alfa", "interferon-beta", "ipamorelin", "kisspeptin-10",
+    "lanreotide", "leuprolide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "setmelanotide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide", "triptorelin",
   ]);
   for (const record of plotted) {
@@ -1190,6 +1190,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["21300339", 47], ["15699539", 7], ["9509075", 33], ["21632807", 6], ["8558223", 287],
     ["33137293", 21], ["26720025", 281],
     ["27533157", 2463], ["34687253", 149], ["9000704", 1008],
     ["26132941", 168], ["31599840", 1267], ["9820297", 560],
@@ -1369,6 +1370,11 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     "vertebral-fractures": ["ACTIVE", "PROOF", "Vertebral fracture trial"],
     "ovarian-failure": ["POEMS"],
     "menstrual-resumption": ["PROMISE-GIM6"],
+    "pelvic-pain": ["Endometriosis pain trial"],
+    "meal-intake": ["GHRP-2 test meal"],
+    "gh-response": ["GHRP-6 pituitary response study"],
+    "lh-response": ["Kisspeptin-10 acute response study"],
+    "relapse-free": ["ECOG E1684"],
     "weight-response": ["Setmelanotide POMC and LEPR trials"],
     "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
     "oral-mucositis": ["Transplant trial"],
@@ -1674,4 +1680,40 @@ test("PROMISE-GIM6 distinguishes post hoc menstrual resumption from pregnancy", 
   assert.deepEqual(chart.groups, [["Chemotherapy plus triptorelin", 72.6], ["Chemotherapy alone", 64, "comparator"]]);
   assert.match(chart.study.chartLimit, /post hoc.*unadjusted.*1\.28.*age-adjusted.*1\.48/);
   assert.match(finding.limitation!, /pregnancy/);
+});
+
+test("the deeper review accounts for 20 reports across 16 profiles", () => {
+  const reviewed = new Set([
+    "aod-9604", "cetrorelix", "cjc-1295", "dsip", "epitalon", "ghk-cu", "ghrp-2", "ghrp-6",
+    "hexarelin", "hgh", "interferon-alfa", "kisspeptin-10", "leuprolide", "melanotan-ii", "nafarelin", "selank",
+  ]);
+  const reports = clinicalClaims(compounds).filter(r => reviewed.has(r.slug) && r.source !== "DailyMed");
+  assert.deepEqual(new Set(reports.map(r => r.slug)), reviewed);
+  assert.equal(reports.length, 20);
+  assert.equal(reports.filter(r => r.chart).length, 5);
+  for (const row of reports) {
+    const review = clinicalReviews[row.id]!;
+    assert.equal(Boolean(review.chartGap), !row.chart, row.id);
+    assert.equal(getCompound(row.slug)!.claims.find(c => c.id === row.id)!.checkedOn, "2026-12-16");
+  }
+});
+
+test("study charts retain their analysis populations, measurement units and follow-up", () => {
+  const chart = (slug: string) => profileLayout(getCompound(slug)!).chart!;
+  const pain = chart("leuprolide");
+  assert.deepEqual(pain.groups.map(g => g[1]), [-3.56, -2.53]);
+  assert.match(pain.study.chartLimit, /10 and 14.*across visits/);
+  assert.match(pain.table!.href, /PMC4271794\/#T3/);
+  const meal = chart("ghrp-2");
+  assert.equal(meal.unit, " kJ/kg");
+  assert.deepEqual(meal.groups.map(g => g[1]), [136, 101.3]);
+  const response = chart("ghrp-6");
+  assert.equal(response.unit, " mU·min/L");
+  assert.deepEqual(response.groups.map(g => g[1]), [500, 1100, 390]);
+  assert.match(response.study.population, /11 people.*nine.*13/);
+  assert.deepEqual(chart("kisspeptin-10").groups, [["Baseline", 4.1, "comparator"], ["30 minutes", 12.4]]);
+  const melanoma = chart("interferon-alfa");
+  assert.equal(melanoma.unit, " years");
+  assert.deepEqual(melanoma.groups.map(g => g[1]), [1.7, 1]);
+  assert.match(melanoma.study.chartLimit, /0\.73.*no longer statistically significant.*0\.82/);
 });

@@ -1,4 +1,24 @@
 export const trialMetadata: Record<string, { title: string; description: string }> = {
+  "endometriosis-pain": {
+    title: "Leuprolide and oral contraception for endometriosis pain",
+    description: "Compare pain scores at 48 weeks with leuprolide plus add-back therapy and continuous oral contraception. See how missing follow-up limits the findings.",
+  },
+  "ghrp-2-test-meal": {
+    title: "GHRP-2 and energy intake in a crossover meal study",
+    description: "See how researchers measured energy intake during two test meals in seven healthy men and why these observations cannot predict long-term weight change.",
+  },
+  "ghrp-6-pituitary": {
+    title: "GHRP-6 and growth hormone response in macroprolactinoma",
+    description: "Explore three stimulation tests in 11 people with macroprolactinomas. Compare the two-hour growth hormone response with the peak concentration.",
+  },
+  "kisspeptin-10-lh": {
+    title: "Kisspeptin-10 and luteinizing hormone at 30 minutes",
+    description: "Review baseline and peak luteinizing hormone levels in six healthy men and see how this brief experiment differs from longer kisspeptin studies.",
+  },
+  "ecog-e1684": {
+    title: "ECOG E1684 interferon alfa-2b melanoma survival results",
+    description: "Compare median relapse-free survival after melanoma surgery in E1684 and see how the overall survival finding changed with longer follow-up.",
+  },
   "setmelanotide-pomc-lepr": {
     title: "Setmelanotide trials in POMC and LEPR deficiency obesity",
     description: "See how many people lost at least 10% of their starting weight at one year in two small setmelanotide trials and why the cohorts need separate interpretation.",

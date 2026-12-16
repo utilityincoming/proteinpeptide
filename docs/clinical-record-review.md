@@ -2,7 +2,7 @@
 
 At 3dfcecd the 30 profiles awaiting review had 43 clinical claim links to 41 distinct sources. We checked 37 PubMed records and abstracts, two archived labels, an FDA approval letter and a journal safety report. PubMed metadata matched the catalog DOIs and returned no correction or retraction links for the reviewed papers. This was a review of the cited evidence. It does not establish that the literature search is exhaustive.
 
-Two profiles now have trial charts. The other 28 retain narrative evidence. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
+The first pass added trial charts to two profiles. A [deeper review](#deeper-review-of-16-profiles) added five more. The other 23 retain narrative evidence. [Source notes](../src/lib/clinical-review.ts) describe the populations, endpoints and limitations on the profiles and in the uncharted section of `npm run --silent check:trials`. Each row here links to the specific source. Missing registration, phase or status means we could not confirm it. A status describes a registry record as of this review and does not establish the size of a published analysis.
 
 ## Chart decisions
 
@@ -26,8 +26,8 @@ Two profiles now have trial charts. The other 28 retain narrative evidence. [Sou
 | Duplicate publications | Semax, SHLP2, resistin, ganirelix | Preserve each attribution and reuse the publication context |
 | Narrative evidence | Adiponectin, cosyntropin, FGF21, FGF23, follistatin, humanin, leptin, MOTS-c | Marker, test or endogenous measurement. A treatment chart requires a different study |
 | Narrative evidence | BPC-157, histrelin, IGF-1, sermorelin | Uncontrolled observations, regulatory evidence or a marker in another intervention’s trial |
-| Further verification needed for charts | AOD-9604, cetrorelix, CJC-1295, epitalon, GHK-Cu, leuprolide, nafarelin, Selank | Confirm per-arm samples, analysis populations and estimates at a defined time point |
-| Further verification needed for charts | DSIP, GHRP-2, GHRP-6, hexarelin, HGH, interferon alfa, kisspeptin-10, melanotan II | Resolve repeated measurements, subgroup estimates or time-to-event reporting before comparing groups |
+| Published after deeper review | Leuprolide, GHRP-2, GHRP-6, interferon alfa, kisspeptin-10 | Five outcomes with defined analysis groups and units |
+| Awaiting additional evidence | AOD-9604, cetrorelix, CJC-1295, DSIP, epitalon, GHK-Cu, hexarelin, HGH, melanotan II, nafarelin, Selank | See individual gaps below |
 
 ## Source inventory
 
@@ -56,13 +56,13 @@ Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. Th
 | Triptorelin | [26720025](https://pubmed.ncbi.nlm.nih.gov/26720025/) | 2015-12 | NCT00311636 | III | Completed | Menstrual resumption at five years, post hoc | 281 | Chart |
 | Histrelin | [24433825](https://pubmed.ncbi.nlm.nih.gov/24433825/) | 2014-01-14 | Unknown | Unknown | Unknown | Menarche after implant removal | 43 analyzed, 30 in subgroup | Clinical outcome |
 | IGF-1 | [24423324](https://pubmed.ncbi.nlm.nih.gov/24423324/#abstract) | 2014-01-13 | [NCT00600886](https://clinicaltrials.gov/study/NCT00600886) | III | Completed | Biochemical control, IGF-1 as marker | 358 | Biomarker |
-| AOD-9604 | [jofem.org](https://jofem.org/index.php/jofem/article/view/157/194) | 2013-04-24 | Unknown | Unknown | Unknown | Serum IGF-1 in six trials, separate cohorts needed | About 900 across six trials | Safety analysis |
+| AOD-9604 | [jofem.org](https://jofem.org/index.php/jofem/article/view/157/194) | 2013-04-24 | Unknown | Unknown | Unknown | METAOD005 serum IGF-1 at 12 weeks | 300 randomized, 893 across six trials | Safety analysis |
 | Adiponectin | [23512415](https://pubmed.ncbi.nlm.nih.gov/23512415/#abstract) | 2013-03-19 | Unknown | Unknown | Unknown | Serum adiponectin change | 29 | Biomarker |
 | Kisspeptin-10 | [22956346](https://pubmed.ncbi.nlm.nih.gov/22956346/) | 2012-09-05 | Unknown | Unknown | Unknown | Luteinizing hormone response in women | 24 | Physiology |
-| Kisspeptin-10 | [21632807](https://pubmed.ncbi.nlm.nih.gov/21632807/) | 2011-06-01 | Unknown | Unknown | Unknown | Luteinizing hormone response in men | 6 acute, 4 per infusion experiment | Physiology |
+| Kisspeptin-10 | [21632807](https://pubmed.ncbi.nlm.nih.gov/21632807/) | 2011-06-01 | Unknown | Unknown | Unknown | Luteinizing hormone response in men | 6 acute, 4 per infusion experiment | Chart |
 | Leptin | [21593292](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | 2011-05-18 | [NCT00509925](https://clinicaltrials.gov/study/NCT00509925) | IV | Terminated | Leptin and resistin during insulin treatment | 23 | Biomarker |
 | Resistin | [21593292](https://pubmed.ncbi.nlm.nih.gov/21593292/#abstract) | 2011-05-18 | [NCT00509925](https://clinicaltrials.gov/study/NCT00509925) | IV | Terminated | Leptin and resistin during insulin treatment | 23 | Biomarker |
-| Leuprolide | [21300339](https://pubmed.ncbi.nlm.nih.gov/21300339/) | 2011 | Unknown | Unknown | Unknown | Pelvic pain over 48 weeks | 47 randomized, 24 completed | Clinical outcome |
+| Leuprolide | [21300339](https://pubmed.ncbi.nlm.nih.gov/21300339/) | 2011-04 | Unknown | Unknown | Unknown | Pelvic pain over 48 weeks | 47 randomized, 24 completed | Chart |
 | IGF-1 | [20554713](https://pubmed.ncbi.nlm.nih.gov/20554713/#abstract) | 2010-06-16 | See cohort checks | III | Unknown | Visceral fat area with tesamorelin | 806 | Biomarker |
 | Selank | [18454096](https://pubmed.ncbi.nlm.nih.gov/18454096/#abstract) | 2008 | Unknown | Unknown | Unknown | Anxiety symptoms | 62 | Clinical outcome |
 | IGF-1 | [17192294](https://pubmed.ncbi.nlm.nih.gov/17192294/) | 2006-12-27 | [NCT00571727](https://clinicaltrials.gov/study/NCT00571727) | II/III | Completed | Height velocity with recombinant IGF-I | 76 | Clinical outcome |
@@ -72,14 +72,14 @@ Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. Th
 | IGF-1 | [FDA](https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/021839ltr.pdf) | 2005-08-30 | — | — | — | Approval letter, no trial endpoint | — | Regulatory record |
 | Cetrorelix | [16009165](https://pubmed.ncbi.nlm.nih.gov/16009165/) | 2005-07 | [NCT00298025](https://clinicaltrials.gov/study/NCT00298025) | IV | Completed | Premature LH surge | 185 | Clinical outcome |
 | Ganirelix | [16009165](https://pubmed.ncbi.nlm.nih.gov/16009165/) | 2005-07 | [NCT00298025](https://clinicaltrials.gov/study/NCT00298025) | IV | Completed | Premature LH surge | 185 | Clinical outcome |
-| Nafarelin | [16038370](https://pubmed.ncbi.nlm.nih.gov/16038370/) | 2005-07 | Unknown | Unknown | Unknown | Endometriosis symptom and sign scores | 59 | Clinical outcome |
-| GHRP-2 | [15699539](https://pubmed.ncbi.nlm.nih.gov/15699539/) | 2005-02 | Unknown | Unknown | Unknown | Test meal intake | 7 | Physiology |
+| Nafarelin | [16038370](https://pubmed.ncbi.nlm.nih.gov/16038370/) | 2005-07 | Unknown | Unknown | Unknown | Endometriosis symptom severity and laparoscopy scores | 59 | Clinical outcome |
+| GHRP-2 | [15699539](https://pubmed.ncbi.nlm.nih.gov/15699539/) | 2005-02 | Unknown | Unknown | Unknown | Test meal intake | 7 | Chart |
 | Hexarelin | [15177700](https://pubmed.ncbi.nlm.nih.gov/15177700/) | 2004-08 | Unknown | Unknown | Unknown | Overnight growth hormone response | 7 | Physiology |
 | Human growth hormone | [15292323](https://pubmed.ncbi.nlm.nih.gov/15292323/) | 2004-08 | Unknown | Unknown | Unknown | Serum IGF-I after growth hormone cessation | 24 | Biomarker |
 | Epitalon | [12195242](https://pubmed.ncbi.nlm.nih.gov/12195242/) | 2002-08 | Unknown | Unknown | Unknown | Retinal lesions, improvement undefined | Unconfirmed | Clinical outcome |
-| GHRP-6 | [9509075](https://pubmed.ncbi.nlm.nih.gov/9509075/) | 1998-01 | Unknown | Unknown | Unknown | Peak growth hormone response | 11 in subgroup | Physiology |
+| GHRP-6 | [9509075](https://pubmed.ncbi.nlm.nih.gov/9509075/) | 1998-01 | Unknown | Unknown | Unknown | Two-hour growth hormone response | 11 of 33 | Chart |
 | Sermorelin | [8772599](https://pubmed.ncbi.nlm.nih.gov/8772599/#abstract) | 1996-03 | Unknown | Unknown | Unknown | Height velocity | 86 eligible of 110 | Clinical outcome |
-| Interferon alfa | [8558223](https://pubmed.ncbi.nlm.nih.gov/8558223/) | 1996-01 | Unknown | Unknown | Unknown | Relapse-free and overall survival | 287 | Clinical outcome |
+| Interferon alfa | [8558223](https://pubmed.ncbi.nlm.nih.gov/8558223/) | 1996-01 | Unknown | Unknown | Unknown | Relapse-free and overall survival | 287 | Chart |
 | Melanotan II | [8637402](https://pubmed.ncbi.nlm.nih.gov/8637402/) | 1996 | Unknown | I | Unknown | Pigmentation by reflectance | 3 | Physiology |
 | GHK-Cu | [17147644](https://pubmed.ncbi.nlm.nih.gov/17147644/) | 1994-10 | Unknown | Unknown | Unknown | Plantar ulcer area closure | Unconfirmed | Clinical outcome |
 | DSIP | [1299794](https://pubmed.ncbi.nlm.nih.gov/1299794/#abstract) | 1992 | Unknown | Unknown | Unknown | Sleep efficiency and latency | 16 | Clinical outcome |
@@ -89,3 +89,35 @@ Semax, SHLP2, resistin and ganirelix share papers with the reviewed profiles. Th
 
 - **Setmelanotide** — [POMC](https://clinicaltrials.gov/study/NCT02896192#results) and [LEPR](https://clinicaltrials.gov/study/NCT03287960#results) each enrolled 15. Their week 52 primary outcomes use the pivotal cohorts of 10 and 11. The [paper](https://pubmed.ncbi.nlm.nih.gov/33137293/) reports 8/10 and 5/11 as 80% and 45%. The registry gives 45.5% for LEPR. The endpoint counts participants reaching a threshold. Keep it separate from mean percentage weight change and from the withdrawal comparisons.
 - **PROMISE-GIM6** — [NCT00311636](https://clinicaltrials.gov/study/NCT00311636) estimated 280 participants. The [follow-up paper](https://pubmed.ncbi.nlm.nih.gov/26720025/) reports 281 randomized. The five-year estimates concern a post hoc endpoint. Report both unadjusted and age-adjusted hazard ratios and distinguish menstrual resumption from pregnancy.
+
+## Deeper review of 16 profiles
+
+We rechecked 19 PubMed reports and the AOD-9604 journal report on December 16, 2026. The PubMed check found no DOI mismatches or linked corrections or retractions. For the initial reports we used the full texts of the leuprolide, GHRP-2, male kisspeptin and AOD-9604 studies and the indexed abstracts for the other 16. We also reviewed the full E1684 follow-up. Registry searches used intervention and condition or endpoint terms. Unconfirmed links stay unknown. The inventory counts published analyses separately from enrollment.
+
+### Five chart extractions
+
+| Study | Chart data | Interpretation and source |
+|---|---|---|
+| Leuprolide | Week 48 changes of −3.56 and −2.53 points on the 0–10 scale | [Table 3, NRS](https://pmc.ncbi.nlm.nih.gov/articles/PMC4271794/#T3) gives 10 and 14 observations at week 48. The mixed-model comparison across visits gave P = 0.85. The table also contains another pain scale. |
+| GHRP-2 | 136.0 and 101.3 kJ/kg | [Abstract and results](https://pmc.ncbi.nlm.nih.gov/articles/PMC2824650/#S7) give paired measurements for seven men. Use abstract precision. Do not compute the published 35.9% from the ratio of means. |
+| GHRP-6 | Two-hour areas of 500, 1100 and 390 mU·min/L | [Results](https://pubmed.ncbi.nlm.nih.gov/9509075/#abstract) give the integrated responses for GHRP-6, combined stimulation and GHRH in 11 people before treatment. Exclude the other 22 and all repeat tests after treatment. The 8 mU/L peak is a separate measure. |
+| Kisspeptin-10 | Baseline 4.1 and peak 12.4 IU/L | [Abstract and Figure 1A](https://pmc.ncbi.nlm.nih.gov/articles/PMC3380939/#F1) describe six men at the condition with maximal stimulation. The [study in women](https://pubmed.ncbi.nlm.nih.gov/22956346/) reports one-hour integrated responses by hormonal context. Keep it separate. |
+| Interferon alfa | Initial median relapse-free survival of 1.7 and 1.0 years | [Original abstract](https://pubmed.ncbi.nlm.nih.gov/8558223/) uses rounded values. The [follow-up](https://pmc.ncbi.nlm.nih.gov/articles/PMC7428054/) gives 1.72 and 0.98 years in the introduction and lists 286 in Table 2 versus 287 randomized. Figures 1A and 3A distinguish recurrence-free from overall survival. Avoid pooled E1690 estimates. |
+
+### Eleven profiles with unresolved evidence gaps
+
+The source-specific notes also appear in the profiles and the uncharted rows of the coverage report. A missing value indicates a limit of the material reviewed.
+
+| Profile | What needs verification |
+|---|---|
+| AOD-9604 | [Table 1](https://www.jofem.org/tables/jem157wt.htm#outT1) omits analyzed group sizes and prints mmol/L. Confirm units before using these values. [METAOD006](https://jofem.org/index.php/jofem/article/view/157/194) uses nmol/L and reports overall changes for another study with 534 enrolled and 502 randomized. |
+| Cetrorelix | [NCT00298025](https://clinicaltrials.gov/study/NCT00298025) matches the population, endpoint and total but has no results. Obtain the numbers assessed in each group on trigger day. Retain the shared attribution to ganirelix. |
+| CJC-1295 | Obtain separate arm sizes and placebo changes for the 28- and 49-day trials. [NCT00267527](https://clinicaltrials.gov/study/NCT00267527) concerns a different population. |
+| DSIP | Recover sleep efficiency and latency by night and condition. The seven-night report and five-night parallel study have different baselines. |
+| Epitalon | Identify the denominator, retinal outcome, follow-up and control underlying the reported response percentage. |
+| GHK-Cu | Verify plantar ulcer follow-up and arm sizes. For laser resurfacing, distinguish time to redness resolution from satisfaction at 12 weeks. |
+| Hexarelin | Obtain full-night hormone estimates for each condition. First-half sleep measures use a different interval. |
+| HGH | Confirm continued-treatment IGF-I Z scores and visit counts. The cessation series alone cannot quantify a between-group change. |
+| Melanotan II | Check whether separate saline-period reflectance measurements exist. The alternating exposures involved just three men. |
+| Nafarelin | Obtain the mean score changes and numbers assessed by group and visit for the Taiwanese study. [NCT03991520](https://clinicaltrials.gov/study/NCT03991520) studies anakinra. |
+| Selank | Obtain arm-specific anxiety ratings at a defined visit. The separate imaging study in healthy volunteers measures connectivity. |
