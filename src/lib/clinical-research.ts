@@ -6,6 +6,8 @@ import { provenance } from "./provenance";
 // Classify the plotted outcome by publication. A paper can also support
 // unrelated claims on other records, which must not inherit its chart.
 export const chartEndpoints = [
+  { id: "weight-response", label: "At least 10% weight loss", pmids: ["33137293"] },
+  { id: "menstrual-resumption", label: "Menstrual resumption", pmids: ["26720025"] },
   { id: "cardiovascular", label: "Cardiovascular events", pmids: ["28605603", "31189511", "28910237", "26630143", "27295427"] },
   { id: "hba1c", label: "Glucose control (HbA1c)", pmids: ["18204830", "27222510", "34170647", "25018121", "23698396", "25011946", "24443830"] },
   { id: "visceral-fat", label: "Visceral fat area", pmids: ["20554713"] },

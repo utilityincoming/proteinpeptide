@@ -18,6 +18,11 @@ try {
   assert.deepEqual(await links.evaluateAll(nodes => nodes.map(a => a.getAttribute("href")).sort()),
     studies.map(entry => entry.href).sort());
   const search = page.getByRole("searchbox", { name: "Search studies" });
+  for (const [id, slug] of [["NCT02896192", "setmelanotide-pomc-lepr"], ["NCT03287960", "setmelanotide-pomc-lepr"], ["NCT00311636", "promise-gim6"]]) {
+    await search.fill(id);
+    assert.equal(await links.count(), 1);
+    assert.equal(await links.first().getAttribute("href"), `/trials/${slug}`);
+  }
   for (const width of [375, 390, 430, 1280]) {
     await page.setViewportSize({ width, height: 800 });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));

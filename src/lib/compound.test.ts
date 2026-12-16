@@ -1149,7 +1149,7 @@ test("trial charts require a checked matching clinical source and limitation", (
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
     "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-beta", "ipamorelin",
     "lanreotide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
-    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide",
+    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "setmelanotide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide", "triptorelin",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
@@ -1180,6 +1180,7 @@ test("catalog chart filter follows profile eligibility and intersects with searc
 test("trial axes contain all estimates and label comparator groups explicitly", () => {
   for (const chart of trialIndex) {
     assert.equal(chart.groups.filter(([, , role]) => role === "comparator").length,
+      chart.pmid === "33137293" ? 0 :
       ["GetGoal Duo-2", "Cagrilintide phase 2", "Etelcalcetide trials A and B", "Linaclotide trials 303 and 01", "Afamelanotide sunlight trials", "RECONNECT"].includes(chart.trial) ? 2 : 1);
     for (const [, value] of chart.groups) {
       assert.ok(Math.abs(value) <= Math.abs(chart.scaleEnd), chart.trial);
@@ -1189,6 +1190,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["33137293", 21], ["26720025", 281],
     ["27533157", 2463], ["34687253", 149], ["9000704", 1008],
     ["26132941", 168], ["31599840", 1267], ["9820297", 560],
     ["21830967", 1276], ["29949473", 29645], ["26681725", 77],
@@ -1366,6 +1368,8 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     acromegaly: ["Acromegaly trial"],
     "vertebral-fractures": ["ACTIVE", "PROOF", "Vertebral fracture trial"],
     "ovarian-failure": ["POEMS"],
+    "menstrual-resumption": ["PROMISE-GIM6"],
+    "weight-response": ["Setmelanotide POMC and LEPR trials"],
     "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
     "oral-mucositis": ["Transplant trial"],
     "progression-free-survival": ["CLARINET"],
@@ -1652,4 +1656,22 @@ test("HEAL uses adjusted rates and the lispro crossover reports recurrent episod
   assert.equal(crossover.unit, " episodes");
   assert.match(crossover.study.endpoint, /per participant per 30 days/);
   assert.deepEqual(crossover.arms, ["insulin-lispro", "insulin"]);
+});
+
+test("the one-year weight threshold keeps each pivotal cohort separate", () => {
+  const chart = profileLayout(getCompound("setmelanotide")!).chart!;
+  assert.equal(chart.comparator, "Separate single-arm trials");
+  assert.deepEqual(chart.groups, [["POMC deficiency", 80], ["LEPR deficiency", 45]]);
+  assert.match(chart.caption, /8 of 10.*5 of 11/);
+  assert.deepEqual(chart.study.registries, [
+    { label: "POMC", id: "NCT02896192" }, { label: "LEPR", id: "NCT03287960" },
+  ]);
+});
+
+test("PROMISE-GIM6 distinguishes post hoc menstrual resumption from pregnancy", () => {
+  const { chart, finding } = profileLayout(getCompound("triptorelin")!).studies[0];
+  assert.equal(chart.study.registryId, "NCT00311636");
+  assert.deepEqual(chart.groups, [["Chemotherapy plus triptorelin", 72.6], ["Chemotherapy alone", 64, "comparator"]]);
+  assert.match(chart.study.chartLimit, /post hoc.*unadjusted.*1\.28.*age-adjusted.*1\.48/);
+  assert.match(finding.limitation!, /pregnancy/);
 });

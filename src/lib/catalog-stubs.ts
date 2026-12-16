@@ -1265,7 +1265,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "triptorelin",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Triptorelin",
     aliases: ["Trelstar"],
     kind: "peptide",
@@ -1441,7 +1441,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   stub({
     slug: "setmelanotide",
-    lastReviewed: "2026-12-14",
+    lastReviewed: "2026-12-16",
     name: "Setmelanotide",
     aliases: ["Imcivree"],
     kind: "peptide",

@@ -248,9 +248,9 @@ const studies: Record<string, Claim[]> = {
       "Missing endpoint data limit interpretation. The definition combined menstrual history and follicle-stimulating hormone levels and did not measure pregnancy."),
   ],
   "triptorelin": [
-    paper("clinical", 26720025, "Lambertini et al., JAMA", "2015-12",
+    checkedStudy(26720025, "Lambertini et al., JAMA", "2015-12",
       "Among premenopausal women with breast cancer, estimated cumulative menstrual resumption at five years was 72.6% with triptorelin plus chemotherapy and 64.0% with chemotherapy alone.",
-      "Menstrual resumption and pregnancy are separate outcomes. The trial found no statistically significant difference in pregnancy rates."),
+      "Menstrual resumption and pregnancy are separate outcomes. The trial found no statistically significant difference in pregnancy rates.", "2026-12-16"),
   ],
   "histrelin": [
     paper("clinical", 24433825, "Fisher et al., J Pediatr", "2014-01-14",
@@ -651,9 +651,9 @@ const studies: Record<string, Claim[]> = {
       "Bremelanotide contains an Asp2–Lys7 lactam ring and ends in a free carboxyl group."),
   ],
   setmelanotide: [
-    paper("clinical", 33137293, "Clément et al., The Lancet Diabetes & Endocrinology", "2020-10-30",
-      "At about one year, eight participants in the POMC trial and five in the LEPR trial reached the prespecified threshold of at least 10% weight loss from baseline.",
-      "The primary analysis in these small, single-arm trials concerned specific genetic forms of severe obesity. It cannot estimate an effect in the general population."),
+    checkedStudy(33137293, "Clément et al., The Lancet Diabetes & Endocrinology", "2020-10-30",
+      "At about one year, 8 of 10 participants in the POMC trial and 5 of 11 in the LEPR trial reached the prespecified threshold of at least 10% weight loss from baseline.",
+      "The primary analysis in these small, single-arm trials concerned specific genetic forms of severe obesity. It cannot estimate an effect in the general population.", "2026-12-16"),
     structure("setmelanotide-sequence", 11993702, "Ac-Arg-Cys-D-Ala-His-D-Phe-Arg-Trp-Cys-NH2",
       "A disulfide bridge links Cys2 and Cys8 in setmelanotide."),
   ],

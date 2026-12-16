@@ -16,6 +16,8 @@ export const metadata = pageMetadata(
 
 // Additional search vocabulary for interventions, separate from reported outcomes.
 const mechanisms: Record<string, string> = {
+  setmelanotide: "MC4R melanocortin 4 receptor agonist",
+  triptorelin: "GnRH agonist ovarian suppression",
   semaglutide: "GLP-1 receptor agonist incretin",
   tirzepatide: "GIP GLP-1 receptor agonist incretin",
   retatrutide: "GIP GLP-1 glucagon receptor agonist incretin",
