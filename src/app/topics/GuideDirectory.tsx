@@ -12,10 +12,12 @@ type Group = {
 
 // Keep the full directory in the static HTML while reading filters on the client.
 function GuideUrlState({ sync }: { sync: (query: string, area: string) => void }) {
-  const params = useSearchParams();
+  const urlParams = useSearchParams();
   useEffect(() => {
+    // Router transitions can lag behind typing. Read the latest history entry.
+    const params = new URLSearchParams(window.location.search);
     sync(params.get("q") ?? "", params.get("area") ?? "");
-  }, [params, sync]);
+  }, [urlParams, sync]);
   return null;
 }
 

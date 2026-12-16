@@ -36,7 +36,8 @@ function visibleParts(parts: CatalogParts, entries: SearchEntry[], expanded: str
 
 function CatalogUrlState({ sync }: { sync: (params: URLSearchParams) => void }) {
   const urlParams = useSearchParams();
-  useEffect(() => { sync(new URLSearchParams(urlParams.toString())); }, [urlParams, sync]);
+  // Router transitions can lag behind typing. Read the latest history entry.
+  useEffect(() => { sync(new URLSearchParams(window.location.search)); }, [urlParams, sync]);
   return null;
 }
 
