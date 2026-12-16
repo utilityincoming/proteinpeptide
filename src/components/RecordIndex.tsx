@@ -224,13 +224,12 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                       <button type="button" onClick={retry} className="min-h-11 text-nitrogen underline">Retry loading this part</button>
                     ) : <p role="status">Loading all records…</p>
                   ) : (
-                    <a
-                      href={`#${part.meta.id}`}
+                    <button type="button" aria-controls="catalog-results"
                       onClick={() => setExpanded((current) => [...current, part.meta.id])}
                       className="inline-flex min-h-11 items-center font-sans font-semibold text-nitrogen underline"
                     >
                       View all {part.total} records in {part.meta.label}
-                    </a>
+                    </button>
                   )
                 )}
               </div>
