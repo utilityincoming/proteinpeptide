@@ -94,7 +94,7 @@ export function CompareNav({ className }: { className: string }) {
       prefetch={false}
       className={className}
     >
-      <span>Compare<span className="lg:hidden"> compounds</span></span>
+      <span>Compare{" "}<span className="lg:hidden">compounds</span></span>
       {selected.length > 0 && (
         <span className="rounded-full bg-nitrogen-wash px-2 py-0.5 text-sm">
           {selected.length}<span className="lg:sr-only"> selected</span>
