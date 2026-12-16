@@ -304,6 +304,10 @@ class ProductionSEO(unittest.TestCase):
                             ("neurotrophins", 1),
                             ("reproductive-hormone-precursors", 1),
                             ("phosphate-hormones", 1),
+                            ("blood-cell-protein-modifications", 2),
+                            ("award-6-noninferiority", 1),
+                            ("constipation-trial-endpoints", 1),
+                            ("reproductive-study-timing", 2),
                             ("fragment-vs-analog", 2),
                             ("research-use-only", 2),
                             ("reading-registry-records", 2)):
