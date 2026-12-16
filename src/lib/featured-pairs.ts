@@ -4546,7 +4546,8 @@ export const featuredPairs: Record<string, {
     citations: ["pmid-16009165", "pmid-22956346"],
   },
   "kisspeptin-10-vs-oxytocin": {
-    question: "What did the human studies measure?",
+    edited: "2026-12-16",
+    question: "Did either study measure the chance of conception?",
     answer: "The kisspeptin-10 study measured an acute luteinizing hormone response. The oxytocin trial assessed postpartum blood loss and additional uterotonic use after vaginal birth. Neither endpoint measures the chance of conception.",
     citations: ["pmid-22956346", "pmid-29949473"],
   },
@@ -4632,7 +4633,8 @@ export const featuredPairs: Record<string, {
     citations: ["ghrp-6-sequence", "hexarelin-pubchem"],
   },
   "epitalon-vs-mots-c": {
-    question: "What did the human studies measure?",
+    edited: "2026-12-16",
+    question: "Did either study test whether Epitalon or MOTS-c extends human lifespan?",
     answer: "The Epitalon report concerned retinal disease. The MOTS-c study measured the body’s own peptide after exercise. Neither study tested whether the peptide extends human lifespan.",
     citations: ["pmid-12195242", "pmid-33473109"],
   },
