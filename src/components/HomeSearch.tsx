@@ -60,10 +60,10 @@ export function HomeSearch() {
           </svg>
           <input ref={input} type="search" name="q" role="combobox" autoComplete="off"
             aria-label="Search by name, brand, or trial" placeholder="Name, brand, or trial"
-            aria-autocomplete="list" aria-expanded={expanded && !!items.length}
-            aria-controls={expanded ? "home-options" : undefined}
+            aria-autocomplete="list" aria-expanded={expanded}
+            aria-controls="home-options"
             aria-activedescendant={items[active] ? `home-option-${active}` : undefined}
-            className="min-h-11 min-w-0 flex-1 text-base placeholder:text-muted focus-visible:outline-none! sm:text-lg"
+            className="min-h-11 min-w-0 flex-1 text-base placeholder:text-muted sm:text-lg"
             value={query} onFocus={() => setOpen(true)} onChange={event => update(event.target.value)}
             onKeyDown={event => {
               if (event.key === "Escape" && expanded) {
@@ -80,6 +80,7 @@ export function HomeSearch() {
             }} />
           <button className="min-h-11 rounded-lg bg-nitrogen px-3 font-semibold text-paper-raised hover:underline sm:px-6">Search</button>
         </form>
+        {!expanded && <div id="home-options" role="listbox" aria-label="Catalog results" hidden />}
         {expanded && (
           <div className="absolute inset-x-0 top-full z-30 mt-2 rounded-xl border border-rule bg-paper-raised p-2 shadow-lg"
             onMouseDown={event => {
