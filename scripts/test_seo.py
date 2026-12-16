@@ -388,6 +388,18 @@ class ProductionSEO(unittest.TestCase):
             "/clinical-research?chart=1", "/compare#clinical-comparisons", "/topics", "/tools",
         ])
 
+    def test_comparison_guide_preview(self):
+        nav = Page("/compare").html.split('<nav aria-label="Evidence guides"', 1)[1].split("</nav>", 1)[0]
+        preview, more = nav.split("<details", 1)
+        self.assertIn('href="/topics"', preview)
+        self.assertNotIn("open", more.split(">", 1)[0])
+        self.assertEqual(len(re.findall(r'href="/topics/', preview)), 3)
+        self.assertCountEqual(
+            re.findall(r'href="(/topics/[^"]+)"', nav),
+            [a["href"] for tag, a in Page("/topics").tags
+             if tag == "a" and a.get("href", "").startswith("/topics/")],
+        )
+
     def test_trial_charts(self):
         for slug, trial, pmid, values in (
             ("lanreotide", "CLARINET", "25014687", ["65.1%", "33.0%"]),
