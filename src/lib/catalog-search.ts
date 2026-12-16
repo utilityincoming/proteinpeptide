@@ -22,10 +22,13 @@ export type SearchEntry = {
 
 export const emptyFilters = { q: "", tier: "", market: "", category: "", minWeight: "", maxWeight: "", residues: "", minResidues: "", maxResidues: "", cited: "", chart: "" };
 export type Filters = typeof emptyFilters;
-export const filterKeys = Object.keys(emptyFilters) as (keyof Filters)[];
+export const filterKeys = Object.keys(emptyFilters).filter(
+  (key): key is keyof Filters => Object.hasOwn(emptyFilters, key),
+);
 
 export function readFilters(params: URLSearchParams): Filters {
-  const filters = Object.fromEntries(filterKeys.map((key) => [key, params.get(key) ?? ""])) as Filters;
+  const filters = { ...emptyFilters };
+  for (const key of filterKeys) filters[key] = params.get(key) ?? "";
   filters.cited = filters.cited === "1" ? "1" : "";
   filters.chart = filters.chart === "1" ? "1" : "";
   return filters;
