@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useSyncExternalStore } from "react";
+import { CopySearchLink } from "@/components/CopySearchLink";
 import { normalizeSearch } from "@/lib/search-text";
 
 const facets = ["phase", "status", "endpoint", "year"] as const;
@@ -13,10 +14,52 @@ type Row = typeof empty & {
 
 const field = "mt-1 min-h-12 w-full min-w-0 rounded-lg border border-muted bg-paper-raised px-3 text-base font-normal text-ink";
 
+const sorts = ["Relevance", "Newest", "Phase", "Alphabetical"];
+const prefix = "#search=";
+
+// Fragments keep searches out of server requests and preserve static rendering.
+function subscribe(onChange: () => void) {
+  window.addEventListener("hashchange", onChange);
+  window.addEventListener("popstate", onChange);
+  window.addEventListener("trialsearch", onChange);
+  return () => {
+    window.removeEventListener("hashchange", onChange);
+    window.removeEventListener("popstate", onChange);
+    window.removeEventListener("trialsearch", onChange);
+  };
+}
+
+function fragment() {
+  return location.hash.startsWith(prefix) ? location.hash.slice(prefix.length) : "";
+}
+
+function serialize(state: typeof empty & { q: string; sort: string }) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(state)) {
+    if (value && !(key === "sort" && value === sorts[0])) params.set(key, value);
+  }
+  return params.size ? prefix + params.toString() : "";
+}
+
 export function TrialExplorer({ rows }: { rows: Row[] }) {
-  const [query, setQuery] = useState("");
-  const [filters, setFilters] = useState(empty);
-  const [sort, setSort] = useState("Relevance");
+  const hash = useSyncExternalStore(subscribe, fragment, () => "");
+  const params = new URLSearchParams(hash);
+  const query = params.get("q") ?? "";
+  const sort = sorts.find(value => value === params.get("sort")) ?? sorts[0];
+  const filters = { ...empty };
+  for (const key of facets) {
+    const value = params.get(key);
+    if (value && rows.some(row => row[key] === value)) filters[key] = value;
+  }
+  const state = { q: query, ...filters, sort };
+  const suffix = serialize(state);
+  function update(change: Partial<typeof state>) {
+    const next = serialize({ ...state, ...change });
+    history.replaceState(null, "", location.pathname + location.search + next);
+    // replaceState doesn't emit hashchange.
+    window.dispatchEvent(new Event("trialsearch"));
+  }
+
   const q = normalizeSearch(query).replace(/^pmid:?\s*(?=\d)/, "");
   const results = rows.flatMap(row => {
     if (facets.some(key => filters[key] && filters[key] !== row[key])) return [];
@@ -34,8 +77,7 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
   });
 
   function clear() {
-    setQuery("");
-    setFilters(empty);
+    update({ ...empty, q: "" });
     document.getElementById("trial-query")?.focus();
   }
 
@@ -44,7 +86,7 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
       <section aria-label="Search and filter studies" className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-6">
         <label className="block font-semibold">Search studies
           <input id="trial-query" type="search" className={field + " placeholder:text-muted"} value={query}
-            placeholder="Try GLP-1, STEP 1 or a PMID" onChange={e => setQuery(e.target.value)} />
+            placeholder="Try GLP-1, STEP 1 or a PMID" onChange={e => update({ q: e.target.value })} />
         </label>
         <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-[1fr_1fr_2fr_1fr]">
           {facets.map(key => {
@@ -53,7 +95,7 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
             return (
               <label key={key} className={`min-w-0 text-sm font-semibold ${key === "endpoint" ? "col-span-2 sm:col-span-1" : ""}`}>
                 {{ phase: "Phase", status: "Registry status", endpoint: "Endpoint", year: "Year" }[key]}
-                <select className={field} value={filters[key]} onChange={e => setFilters({ ...filters, [key]: e.target.value })}>
+                <select className={field} value={filters[key]} onChange={e => update({ [key]: e.target.value })}>
                   <option value="">All</option>
                   {values.map(v => <option key={v}>{v}</option>)}
                 </select>
@@ -65,10 +107,11 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
       </section>
       <div className="my-4 flex flex-wrap items-center gap-x-5 gap-y-1">
         <p role="status" className="mr-auto font-semibold">{results.length} of {rows.length} reports</p>
+        {suffix && <CopySearchLink key={suffix} suffix={suffix} />}
         <button type="button" onClick={clear} className="hidden min-h-11 font-semibold text-nitrogen underline sm:block">Clear filters</button>
         <label className="text-sm text-ink-soft">Sort by{" "}
-          <select className="min-h-11 bg-paper font-semibold text-ink" value={sort} onChange={e => setSort(e.target.value)}>
-            {["Relevance", "Newest", "Phase", "Alphabetical"].map(v => <option key={v}>{v}</option>)}
+          <select className="min-h-11 bg-paper font-semibold text-ink" value={sort} onChange={e => update({ sort: e.target.value })}>
+            {sorts.map(v => <option key={v}>{v}</option>)}
           </select>
         </label>
       </div>

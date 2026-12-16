@@ -29,8 +29,26 @@ try {
     await page.getByRole("combobox", { name: "Year", exact: true }).selectOption({ label: "2021" });
     assert.equal(await links.count(), 1);
     assert.equal(await links.first().getAttribute("href"), "/trials/step-1");
+    if (width === 375) {
+      const sort = page.getByRole("combobox", { name: "Sort by" });
+      await sort.selectOption("Newest");
+      const shared = page.url();
+      assert.equal(new URL(shared).search, "");
+      assert.ok(shared.includes("#search=q=GLP-1&"));
+      await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+      await page.getByRole("button", { name: "Copy search link" }).click();
+      await page.getByText("Link copied").waitFor();
+      assert.equal(await page.evaluate(() => navigator.clipboard.readText()), shared);
+      await page.reload();
+      await page.waitForFunction(() => document.querySelector("#trial-query")?.value === "GLP-1");
+      assert.equal(await links.count(), 1);
+      assert.equal(await sort.inputValue(), "Newest");
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      await sort.selectOption("Relevance");
+    }
     await search.fill("zzzzzzz");
     await page.getByRole("button", { name: "Show all studies" }).click();
+    assert.equal(new URL(page.url()).hash, "");
     assert.ok(await search.evaluate(el => el === document.activeElement));
     assert.equal(await links.count(), studies.length);
   }
@@ -48,6 +66,18 @@ try {
   await links.first().focus();
   await page.keyboard.press("Enter");
   await page.waitForURL("**/trials/step-1");
+  await page.goBack();
+  await page.waitForFunction(() => document.querySelector("#trial-query")?.value === "NCT03548935");
+  assert.equal(await links.count(), 1);
+  await page.goto("http://127.0.0.1:3951/trials#search=phase=invalid&sort=invalid");
+  await page.waitForFunction(total => document.querySelectorAll("main h2 a").length === total, studies.length);
+  assert.equal(await page.getByRole("combobox", { name: "Sort by" }).inputValue(), "Relevance");
+  await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { value: undefined }));
+  await search.fill("A & B + C");
+  await page.getByRole("button", { name: "Copy search link" }).click();
+  assert.equal(await page.getByLabel("Search link", { exact: true }).inputValue(), page.url());
+  await page.reload();
+  await page.waitForFunction(() => document.querySelector("#trial-query")?.value === "A & B + C");
   assert.deepEqual(errors, []);
 } finally {
   await browser.close();

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { CopySearchLink } from "@/components/CopySearchLink";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
 import { chartEndpoints, findClinical, type ClinicalClaim } from "@/lib/clinical-research";
@@ -13,33 +14,6 @@ const empty = { population: "", comparator: "", duration: "", q: "", compound: "
 
 function searchQuery(filters: typeof empty) {
   return new URLSearchParams(Object.entries(filters).filter(([, value]) => value)).toString();
-}
-
-function CopySearchLink({ query }: { query: string }) {
-  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
-  const [manual, setManual] = useState("");
-  async function copy() {
-    const link = location.origin + location.pathname + "?" + query;
-    try {
-      await navigator.clipboard.writeText(link);
-      setStatus("copied");
-    } catch {
-      setManual(link);
-      setStatus("manual");
-    }
-  }
-  return (
-    <div className="flex min-w-0 flex-wrap items-center gap-x-2">
-      <button type="button" className="min-h-11 text-nitrogen underline" onClick={copy}>
-        Copy search link
-      </button>
-      <span role="status">{status === "copied" ? "Link copied" : status === "manual" ? "Copy manually" : ""}</span>
-      {status === "manual" && (
-        <input readOnly aria-label="Search link" value={manual} onFocus={event => event.target.select()}
-          className={field} />
-      )}
-    </div>
-  );
 }
 
 type ResearchRow = ClinicalClaim & { comparisons: { href: string; label: string }[] };
@@ -171,7 +145,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
       </div>
     )}
     <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 text-sm">
-      {query && <CopySearchLink key={query} query={query} />}
+      {query && <CopySearchLink key={query} suffix={"?" + query} />}
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
       <button ref={resetButton} className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
