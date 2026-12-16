@@ -1147,9 +1147,9 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "ghrp-2", "ghrp-6", "glucagon", "goserelin", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-alfa", "interferon-beta", "ipamorelin", "kisspeptin-10",
+    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "cetrorelix", "cjc-1295", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "ghrp-2", "ghrp-6", "glucagon", "goserelin", "hexarelin", "hgh", "insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-alfa", "interferon-beta", "ipamorelin", "kisspeptin-10",
     "lanreotide", "leuprolide", "linaclotide", "liraglutide", "lixisenatide", "ll-37", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
-    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "setmelanotide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide", "triptorelin",
+    "pegfilgrastim", "plecanatide", "retatrutide", "selank", "semaglutide", "setmelanotide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide", "triptorelin",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
@@ -1190,6 +1190,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["18054932", 61], ["16352683", 42], ["9156035", 8], ["12679453", 24], ["26356395", 70],
     ["21300339", 47], ["15699539", 7], ["9509075", 33], ["21632807", 6], ["8558223", 287],
     ["33137293", 21], ["26720025", 281],
     ["27533157", 2463], ["34687253", 149], ["9000704", 1008],
@@ -1370,6 +1371,11 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     "vertebral-fractures": ["ACTIVE", "PROOF", "Vertebral fracture trial"],
     "ovarian-failure": ["POEMS"],
     "menstrual-resumption": ["PROMISE-GIM6"],
+    "lh-surge": ["Cetrorelix LH surge trial"],
+    "adverse-events": ["CJC-1295 safety study 1"],
+    "gh-peak": ["Hexarelin day and night study"],
+    "bone-mineral": ["Growth hormone and bone mineral study"],
+    "scale-response": ["Selank add-on study"],
     "pelvic-pain": ["Endometriosis pain trial"],
     "meal-intake": ["GHRP-2 test meal"],
     "gh-response": ["GHRP-6 pituitary response study"],
@@ -1630,6 +1636,9 @@ test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
   ]);
 });
 
+// The two historical audits predate these additional reports.
+const followUpClaims = new Set(["aod-9604-events", "pmid-18054932", "cjc-study-one-events", "pmid-9156035", "pmid-12679453", "pmid-26356395"]);
+
 test("clinical source reviews cover every original claim on the 30 profiles", () => {
   const profiles = new Set([
     "adiponectin", "aod-9604", "bpc-157", "cetrorelix", "cjc-1295", "cosyntropin",
@@ -1638,7 +1647,7 @@ test("clinical source reviews cover every original claim on the 30 profiles", ()
     "interferon-alfa", "kisspeptin-10", "leptin", "leuprolide", "ll-37",
     "melanotan-ii", "mots-c", "nafarelin", "selank", "sermorelin",
   ]);
-  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && row.id !== "pmid-9000704");
+  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && row.id !== "pmid-9000704" && !followUpClaims.has(row.id));
   assert.deepEqual(new Set(rows.map(row => row.slug)), profiles);
   assert.equal(rows.length, 43);
   assert.deepEqual(new Set(rows.map(row => row.id)), new Set(Object.keys(clinicalReviews)));
@@ -1687,7 +1696,7 @@ test("the deeper review accounts for 20 reports across 16 profiles", () => {
     "aod-9604", "cetrorelix", "cjc-1295", "dsip", "epitalon", "ghk-cu", "ghrp-2", "ghrp-6",
     "hexarelin", "hgh", "interferon-alfa", "kisspeptin-10", "leuprolide", "melanotan-ii", "nafarelin", "selank",
   ]);
-  const reports = clinicalClaims(compounds).filter(r => reviewed.has(r.slug) && r.source !== "DailyMed");
+  const reports = clinicalClaims(compounds).filter(r => reviewed.has(r.slug) && r.source !== "DailyMed" && !followUpClaims.has(r.id));
   assert.deepEqual(new Set(reports.map(r => r.slug)), reviewed);
   assert.equal(reports.length, 20);
   assert.equal(reports.filter(r => r.chart).length, 5);
@@ -1716,4 +1725,40 @@ test("study charts retain their analysis populations, measurement units and foll
   assert.equal(melanoma.unit, " years");
   assert.deepEqual(melanoma.groups.map(g => g[1]), [1.7, 1]);
   assert.match(melanoma.study.chartLimit, /0\.73.*no longer statistically significant.*0\.82/);
+});
+
+test("follow-up evidence covers all eleven profiles while retaining the original gaps", () => {
+  const profiles = new Set([
+    "aod-9604", "cetrorelix", "cjc-1295", "dsip", "epitalon", "ghk-cu",
+    "hexarelin", "hgh", "melanotan-ii", "nafarelin", "selank",
+  ]);
+  const rows = clinicalClaims(compounds).filter(r => profiles.has(r.slug));
+  const original = rows.filter(r => !followUpClaims.has(r.id));
+  assert.equal(original.length, 14);
+  assert.deepEqual(new Set(original.map(r => r.slug)), profiles);
+  for (const row of original) {
+    const review = clinicalReviews[row.id]!;
+    assert.ok(review.chartGap && review.followUp?.note && review.followUp.label, row.id);
+    assert.equal(new URL(review.followUp.href).protocol, "https:");
+    assert.equal(row.chart, undefined);
+  }
+  const added = rows.filter(r => followUpClaims.has(r.id));
+  assert.deepEqual(new Set(added.map(row => row.id)), followUpClaims);
+  assert.equal(added.filter(row => row.chart).length, 5);
+  assert.match(added.find(row => row.id === "aod-9604-events")!.text, /18 of 502.*8 of 125.*3 of 127.*1 of 125.*6 of 125/);
+  assert.match(clinicalReviews["pmid-16038370"]!.followUp!.note, /22 of 29.*19 of 30/);
+});
+
+test("new charts preserve condition, denominator, timing and units", () => {
+  const chart = (slug: string) => profileLayout(getCompound(slug)!).chart!;
+  const cetrorelix = chart("cetrorelix");
+  assert.deepEqual(cetrorelix.groups.map(g => g[1]), [6 / 31, 13 / 30].map(n => Math.round(n * 1000) / 10));
+  assert.deepEqual(chart("cjc-1295").groups.map(g => g[1]), [33 / 35, 2 / 7].map(n => Math.round(n * 100)));
+  assert.equal(chart("cjc-1295").claim, "cjc-study-one-events");
+  assert.equal(profileLayout(getCompound("igf-1")!).chart, undefined);
+  assert.equal(chart("hexarelin").unit, " μg/L");
+  assert.deepEqual(chart("hexarelin").groups.map(g => g[1]), [61.2, 58.2]);
+  assert.deepEqual(chart("hgh").groups.map(g => g[1]), [6, 2.4]);
+  assert.equal(chart("selank").duration, "14 days");
+  assert.deepEqual(chart("selank").groups.map(g => g[1]), [40, 23]);
 });

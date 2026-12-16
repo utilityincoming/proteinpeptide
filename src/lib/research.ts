@@ -198,6 +198,9 @@ const studies: Record<string, Claim[]> = {
   liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn, fgf21GlargineCase],
   dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial, award4, award6],
   "hgh": [
+    checkedStudy(12679453, "Drake et al., JCEM", "2003-04",
+      "After one year, median whole-body bone mineral content increased by 6.0% with continued growth hormone and 2.4% after stopping. The difference between groups was not statistically significant (P = 0.074).",
+      "The study measured bone mineral content in adolescents with severe growth hormone deficiency. It did not measure fracture prevention.", "2026-12-16"),
     checkedStudy(15292323, "Carroll et al., J Clin Endocrinol Metab", "2004-08",
       "In 24 adolescents with growth hormone deficiency, mean serum IGF-I Z scores fell after growth hormone cessation and remained stable in those continuing replacement.",
       "The study followed adolescents with established deficiency for one year. The measurement cannot establish a benefit in healthy adults.", "2026-12-16"),
@@ -366,7 +369,12 @@ const studies: Record<string, Claim[]> = {
       "In a double-blind study of 16 people with chronic insomnia, sleep recordings showed higher sleep efficiency and shorter time to fall asleep with DSIP than with placebo. Participants reported no change in sleep quality.",
       "The authors described the effects as weak and partly attributable to a possible chance change in the placebo group. They considered a major short-term benefit unlikely.", "2026-12-16"),
   ],
-  cetrorelix: [antagonistTrial],
+  cetrorelix: [
+    antagonistTrial,
+    checkedStudy(18054932, "Lee et al., Fertility and Sterility", "2007-12-11",
+      "In a randomized ovarian stimulation study, 6 of 31 patients with added cetrorelix and 13 of 30 without it had a premature luteinizing hormone surge.",
+      "This study used letrozole and gonadotropins in both groups. It cannot establish a difference between cetrorelix and ganirelix.", "2026-12-16"),
+  ],
   ganirelix: [antagonistTrial],
   "igf-1": [
     paper("clinical", 17192294, "Chernausek et al., JCEM", "2006-12-27",
@@ -441,6 +449,9 @@ const studies: Record<string, Claim[]> = {
       "A subgroup finding in larger ulcers requires confirmation in a trial designed to test that question.", "2026-12-16"),
   ],
   selank: [
+    checkedStudy(26356395, "Medvedev et al., Zhurnal Nevrologii i Psikhiatrii imeni S.S. Korsakova", "2015",
+      "At day 14, 40% of participants receiving Selank plus phenazepam and 23% receiving phenazepam alone met the study’s response criterion. The difference was not statistically significant (P = 0.14).",
+      "This open study tested Selank as an addition to phenazepam. It cannot establish the effect of Selank alone.", "2026-12-16"),
     paper("preclinical", 26924987, "Volkova et al., Frontiers in Pharmacology", "2016-02-18",
       "In rat frontal cortex, changes in gene expression one hour after Selank exposure correlated with those after GABA exposure."),
     checkedStudy(18454096, "Zozulia et al., Zhurnal Nevrologii i Psikhiatrii imeni S.S. Korsakova", "2008",
@@ -476,6 +487,9 @@ const studies: Record<string, Claim[]> = {
       "A short-term hormone measurement cannot establish a change in fertility or pregnancy outcomes.", "2026-12-16"),
   ],
   hexarelin: [
+    checkedStudy(9156035, "Loche et al., Clinical Endocrinology", "1997-03",
+      "In eight men, mean peak growth hormone concentrations after hexarelin did not differ significantly between morning testing and testing during sleep.",
+      "This two-hour test measured hormone release. It cannot show whether sleep quality changed.", "2026-12-16"),
     paper("preclinical", 15361691, "Bresciani et al., Neuroendocrinology", "2004-09-10",
       "In the rat study, hexarelin increased pituitary GHS-R1a messenger RNA in normal infant rats. The investigators saw no increase in normal young adult rats."),
     checkedStudy(15177700, "Frieboes et al., Psychoneuroendocrinology", "2004-08",
@@ -503,6 +517,15 @@ const studies: Record<string, Claim[]> = {
     paper("preclinical", 15817669, "Jetté et al., Endocrinology", "2005-04-07",
       "In rats, the two-hour area under the growth hormone curve was four times as large with CJC-1295 as with human GRF(1–29)."),
     cjcHormones,
+    {
+      id: "cjc-study-one-events", tier: "clinical", date: "2005-12-13",
+      source: "Teichman et al., JCEM. PMID 16352683. Counts from the FDA briefing document, December 2024, p. 36.",
+      url: "https://pubmed.ncbi.nlm.nih.gov/16352683/",
+      locator: { label: "FDA review · Study 1 adverse events, p. 36", url: "https://www.fda.gov/media/183819/download#page=40" },
+      checkedOn: "2026-12-16", scope: "Study 1 safety population, FDA briefing pp. 33 and 36–37",
+      text: "The FDA review of the first CJC-1295 trial reports adverse events in 33 of 35 participants receiving CJC-1295 and two of seven receiving placebo.",
+      limitation: "The study combined several exposure levels and had a small placebo group. An event during follow-up does not establish that the study drug caused it.",
+    },
   ],
   ipamorelin: [
     paper("preclinical", 9849822, "Raun et al., European Journal of Endocrinology", "1998-11",
@@ -543,6 +566,15 @@ const studies: Record<string, Claim[]> = {
       "The AOD-9604 structure contains an intrachain disulfide bridge between Cys7 and Cys14."),
     paper("preclinical", 11713213, "Heffernan et al., Endocrinology", "2001-12",
       "Heffernan and colleagues reported reduced body fat in obese mice exposed to AOD-9604."),
+    {
+      id: "aod-9604-events", tier: "clinical", date: "2013-04-24",
+      source: "Stier et al., Journal of Endocrinology and Metabolism. METAOD006, Table 2.",
+      url: "https://jofem.org/index.php/jofem/article/view/157/194",
+      locator: { label: "Table 2 · Serious adverse events", url: "https://www.jofem.org/tables/jem157wt.htm#outT2" },
+      scope: "METAOD006, 24-week study, results and Table 2", checkedOn: "2026-12-16",
+      text: "In METAOD006, 18 of 502 participants reported at least one serious adverse event. Table 2 lists 8 of 125 in the placebo group and 3 of 127, 1 of 125 and 6 of 125 in the three AOD-9604 groups in table order.",
+      limitation: "These counts describe participants who reported events. They cannot establish causation or a difference in safety between groups.",
+    },
     {
       id: "aod-9604-igf", tier: "clinical", source: "Stier et al., Journal of Endocrinology and Metabolism, 3(1–2), 7–15. Issue date.",
       url: "https://jofem.org/index.php/jofem/article/view/157/194", date: "2013-04-24",
