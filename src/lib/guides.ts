@@ -21,6 +21,7 @@ type Guide = {
   question: string;
   reading: string;
   pairs: string[];
+  trials?: string[];
   sources?: { label: string; href: string }[];
 };
 
@@ -362,6 +363,7 @@ const topics: Guide[] = [
   {
     area: "Hormones and reproduction",
     slug: "reproductive-peptides",
+    trials: ["CHAMPION"],
     title: "Reproductive peptides",
     description: "Compare cetrorelix, ganirelix, kisspeptin-10 and oxytocin by study design, hormone measurements and obstetric outcomes.",
     question: "What counts as a reproductive outcome?",
@@ -371,6 +373,7 @@ const topics: Guide[] = [
   {
     area: "Blood and immunity",
     slug: "immune-signaling",
+    trials: ["PRISMS"],
     title: "Interferons and immune signaling peptides",
     description: "Compare interferon alfa-2b and beta-1a trial endpoints, then review human evidence for LL-37 and thymosin alpha-1.",
     question: "How does the definition of an event change the comparison?",
@@ -380,6 +383,7 @@ const topics: Guide[] = [
   {
     area: "Metabolism and insulin",
     slug: "insulin-analogs",
+    trials: ["DEVOTE"],
     title: "Human insulin and insulin analog sequences",
     description: "Compare insulin lispro, aspart and glargine with human insulin, then examine the direct comparison of degludec and glargine in DEVOTE.",
     question: "Where does a sequence comparison end?",
@@ -407,6 +411,7 @@ const topics: Guide[] = [
   {
     area: "Metabolism and insulin",
     slug: "glp-1-agonists",
+    trials: ["STEP 1", "SURPASS-2"],
     title: "GLP-1 agonists and related peptides in trials",
     searchDescription: "Which trials directly compared semaglutide and tirzepatide? See how the comparator, endpoint and follow-up differ across five metabolic peptides.",
     description: "Compare semaglutide, tirzepatide, retatrutide, mazdutide and survodutide by trial comparator, endpoint and follow-up.",
@@ -454,6 +459,7 @@ const topics: Guide[] = [
   {
     area: "Metabolism and insulin",
     slug: "metabolic-trial-design",
+    trials: ["STEP 1", "ELIXA"],
     title: "Comparing placebo groups across metabolic trials",
     description: "Two cardiovascular trials and two weight studies illustrate how the choice of comparator and the handling of treatment interruptions shape a result.",
     question: "What does a shared placebo comparator establish?",
@@ -481,6 +487,7 @@ const topics: Guide[] = [
   {
     area: "Hormones and reproduction",
     slug: "endocrine-trial-definitions",
+    trials: ["ACTIVE", "CLARINET"],
     title: "Endocrine trial definitions",
     description: "Three comparisons examine how investigators defined ovarian outcomes, selected tumor or hormone measurements and chose a fracture comparator.",
     question: "How does the trial design change the meaning of an outcome?",
@@ -581,6 +588,7 @@ const topics: Guide[] = [
   {
     area: "Metabolism and insulin",
     slug: "award-6-noninferiority",
+    trials: ["AWARD-6"],
     searchDescription: "Read the AWARD-6 confidence interval for HbA1c change alongside the noninferiority margin for dulaglutide versus liraglutide.",
     title: "Dulaglutide and liraglutide in AWARD-6",
     description: "AWARD-6 compared changes in HbA1c after 26 weeks in people with type 2 diabetes taking metformin. The trial specified how much smaller a reduction with dulaglutide could be and still meet its primary goal.",
@@ -623,6 +631,7 @@ const topics: Guide[] = [
   {
     area: "Clinical trial methods",
     slug: "promid-and-clarinet",
+    trials: ["PROMID", "CLARINET"],
     title: "Octreotide and lanreotide in PROMID and CLARINET",
     description: "PROMID measured time to tumor progression. CLARINET counted progression or death. The trials also enrolled different groups of patients.",
     question: "Why can’t the CLARINET hazard ratio tell us how many months patients gained in PROMID?",
@@ -661,6 +670,7 @@ const topics: Guide[] = [
   {
     area: "Hormones and reproduction",
     slug: "fractures-and-hormone-endpoints",
+    trials: ["PROOF"],
     title: "Calcitonin and etelcalcetide trial endpoints",
     description: "The PROOF trial counted new vertebral fractures. Two etelcalcetide trials counted participants whose parathyroid hormone levels fell past a threshold.",
     question: "What does each percentage count in a fracture or hormone study?",
@@ -712,6 +722,14 @@ export const guides = topics.map(topic => ({
     return { key, first, second };
   }),
 }));
+
+// Only include trials discussed in the guide or its embedded comparisons.
+export function guideSearchTerms(guide: typeof guides[number]) {
+  const names = guide.comparisons.flatMap(({ first, second }) =>
+    [first, second].flatMap(record => [record.name, ...record.aliases])
+  );
+  return [...new Set([guide.area, ...(guide.trials ?? []), ...names])].join(" ");
+}
 
 // Guides can share a research question even when they cover different compounds.
 const readingGroups = [

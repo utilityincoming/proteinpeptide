@@ -1,28 +1,24 @@
 "use client";
 
+import { normalizeSearch } from "@/lib/search-text";
 import Link from "next/link";
 import { useRef, useState } from "react";
 
 type Group = {
   area: string;
-  entries: { title: string; question: string; path: string; names: string }[];
+  entries: { title: string; question: string; path: string; terms: string }[];
 };
-
-function normalize(text: string) {
-  return text.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase()
-    .replace(/[‐‑–—-]/g, "").trim();
-}
 
 export function GuideDirectory({ groups }: { groups: Group[] }) {
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
   const input = useRef<HTMLInputElement>(null);
-  const terms = normalize(query).split(/\s+/).filter(Boolean);
+  const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
   const results = groups.filter(group => !area || group.area === area).map(group => ({
     area: group.area,
     entries: group.entries.filter(entry => {
       if (!terms.length) return true;
-      const text = normalize([group.area, entry.title, entry.question, entry.names].join(" "));
+      const text = normalizeSearch([entry.title, entry.question, entry.terms].join(" "));
       return terms.every(term => text.includes(term));
     }),
   })).filter(group => group.entries.length);

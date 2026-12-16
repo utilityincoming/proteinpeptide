@@ -1364,3 +1364,19 @@ test("numbered compound labels stay together across search and comparison routes
   assert.equal(paletteResults(entries, "IGF 1 DES", false).destination?.href, "/compounds/igf-1-des");
   assert.equal(paletteResults(entries, "GHRP 7", false).destination, undefined);
 });
+
+test("guide discovery includes research areas and only trials discussed in each guide", async () => {
+  const entries: JumpEntry[] = await quickJump().json();
+  const paths = (query: string) => jumpResults(entries, query, true).map(e => e.href).sort();
+  for (const area of new Set(guides.map(guide => guide.area))) {
+    assert.deepEqual(paths(area), guides.filter(g => g.area === area).map(g => g.path).sort());
+  }
+  for (const query of ["STEP 1", "step1", "STEP-1"]) {
+    assert.deepEqual(paths(query), ["/topics/glp-1-agonists", "/topics/metabolic-trial-design"]);
+    assert.equal(paletteResults(entries, query, false).destination?.href, "/compounds/semaglutide#clinical-chart");
+  }
+  assert.deepEqual(paths("DEVOTE"), ["/topics/insulin-analogs"]);
+  assert.deepEqual(paths("SURPASS 2"), ["/topics/glp-1-agonists"]);
+  assert.deepEqual(paths("STEP 68"), []);
+  assert.deepEqual(paths("SURPASS 40"), []);
+});
