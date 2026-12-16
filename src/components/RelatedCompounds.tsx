@@ -1,16 +1,19 @@
+import { featuredPairs } from "@/lib/featured-pairs";
 import Link from "next/link";
 import { CompareButton } from "./ComparisonState";
 import { KindMark } from "@/components/HomeFigures";
 import { compoundsInClass, compoundStatus, relatedCompounds } from "@/lib/catalog";
 import { CLASS_META, MARKET_META, TIER_META, tiersPresent, type Compound } from "@/lib/compound";
-import { isIndexablePair } from "@/lib/compare-pairs";
+import { comparisonPair, isIndexablePair } from "@/lib/compare-pairs";
 
 function comparisonPath(a: Compound, b: Compound) {
-  return `/compare/${[a.slug, b.slug].sort().join("-vs-")}`;
+  return `/compare/${comparisonPair(a, b).slugs}`;
 }
 
 export function RelatedCompounds({ compound }: { compound: Compound }) {
   const related = relatedCompounds(compound);
+  const questions = related.map(entry => comparisonPair(compound, entry))
+    .filter(pair => pair.tier === "core").slice(0, 2);
   const shown = new Set(related.map(entry => entry.slug));
   const additional = compoundsInClass(compound.molecularClass)
     .filter(entry => !shown.has(entry.slug) && isIndexablePair(compound, entry))
@@ -29,6 +32,21 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
         <a className="mt-3 inline-block text-nitrogen underline" href="https://melanocortin.com/system">
           The melanocortin system · Melanocortin Science
         </a>
+      )}
+      {questions.length > 0 && (
+        <nav aria-label="Related comparisons" className="mt-4 rounded-xl border border-rule bg-paper p-4">
+          <h3 className="font-semibold">Related comparisons</h3>
+          <ul className="divide-y divide-rule">
+            {questions.map(({ slugs, first, second }) => (
+              <li key={slugs}>
+                <Link href={`/compare/${slugs}`} prefetch={false} className="block py-3 text-nitrogen hover:underline">
+                  <span className="block text-sm text-muted">{first.name} vs {second.name}</span>
+                  {featuredPairs[slugs].question}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       )}
       {related.length === 0 ? (
         <p className="mt-4 font-sans text-sm text-muted">No nearby record is filed for this entry.</p>
