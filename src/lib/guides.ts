@@ -559,6 +559,79 @@ const topics: Guide[] = [
       { label: "Cheng et al. · PMID 16038370", href: "https://pubmed.ncbi.nlm.nih.gov/16038370/" },
     ],
   },
+  {
+    slug: "promid-and-clarinet",
+    title: "Octreotide and lanreotide in PROMID and CLARINET",
+    description: "PROMID measured time to tumor progression. CLARINET counted progression or death. The trials also enrolled different groups of patients.",
+    question: "Why can’t the CLARINET hazard ratio tell us how many months patients gained in PROMID?",
+    reading: "In PROMID, patients with metastatic midgut neuroendocrine tumors had a median time to progression of 14.3 months with octreotide LAR and 6 months with placebo. CLARINET enrolled patients with nonfunctioning neuroendocrine tumors from several sites. Its hazard ratio of 0.47 compares the rate of progression or death with lanreotide versus placebo among patients still at risk over time. That ratio has no unit of time. Neither trial compared the two drugs directly.",
+    pairs: ["lanreotide-vs-octreotide"],
+    sources: [
+      { label: "Rinke et al. · PMID 19704057", href: "https://pubmed.ncbi.nlm.nih.gov/19704057/" },
+      { label: "Caplin et al. · PMID 25014687", href: "https://pubmed.ncbi.nlm.nih.gov/25014687/" },
+    ],
+  },
+  {
+    slug: "glucagon-crossover-trial",
+    title: "Glucagon and insulin in a crossover trial",
+    description: "In a study of 75 adults with type 1 diabetes, insulin and glucagon served different purposes. The investigators compared two ways of giving glucagon.",
+    question: "Which comparison did the researchers randomize?",
+    reading: "Insulin induced the low blood glucose that researchers studied. Each participant received intranasal glucagon at one visit and intramuscular glucagon at another. Randomization determined the order. The investigators counted recovery within 30 minutes if glucose reached 70 mg/dL or rose at least 20 mg/dL from its lowest point. The result describes recovery under the study conditions. It cannot establish how often people recover during emergencies outside the study.",
+    pairs: ["glucagon-vs-insulin"],
+    sources: [
+      { label: "Rickels et al. · PMID 26681725", href: "https://pubmed.ncbi.nlm.nih.gov/26681725/" },
+    ],
+  },
+  {
+    slug: "weekly-trial-measures",
+    title: "Weekly measures in linaclotide and teduglutide trials",
+    description: "The linaclotide studies counted qualifying weeks. The teduglutide study measured a weekly volume of fluid and assessed change at two visits.",
+    question: "What does a week measure in each trial?",
+    reading: "In chronic constipation, the linaclotide trials required participants to meet a bowel movement goal in at least nine of twelve weeks. In short bowel syndrome with intestinal failure, the teduglutide trial tracked parenteral support, the fluid and nutrition patients received through a vein. A response required a reduction of more than 20% in support volume from baseline at both week 20 and week 24. A single measurement at week 24 cannot establish that a participant met both requirements.",
+    pairs: ["linaclotide-vs-teduglutide"],
+    sources: [
+      { label: "Lembo et al. · PMID 21830967", href: "https://pubmed.ncbi.nlm.nih.gov/21830967/" },
+      { label: "Jeppesen et al. · PMID 22982184", href: "https://pubmed.ncbi.nlm.nih.gov/22982184/" },
+    ],
+  },
+  {
+    slug: "fractures-and-hormone-endpoints",
+    title: "Calcitonin and etelcalcetide trial endpoints",
+    description: "The PROOF trial counted new vertebral fractures. Two etelcalcetide trials counted participants whose parathyroid hormone levels fell past a threshold.",
+    question: "What does each percentage count in a fracture or hormone study?",
+    reading: "In one PROOF comparison, 51 of 287 women in a salmon calcitonin group and 70 of 270 in the placebo group had new vertebral fractures. In the etelcalcetide trials, patients receiving hemodialysis qualified as responders if their mean parathyroid hormone level during weeks 20 to 27 fell more than 30% from baseline. The 30% defines the change required for one person to qualify. It gives no estimate of how many fractures occurred.",
+    pairs: ["calcitonin-vs-etelcalcetide"],
+    sources: [
+      { label: "Chesnut et al. · PMID 10996576", href: "https://pubmed.ncbi.nlm.nih.gov/10996576/" },
+      { label: "Block et al. · PMID 28097355", href: "https://pubmed.ncbi.nlm.nih.gov/28097355/" },
+    ],
+  },
+  {
+    slug: "predictors-and-outcomes",
+    title: "Cosyntropin testing and desmopressin trial outcomes",
+    description: "One study asked whether a cortisol test could predict a treatment response. Another measured how long participants slept before waking to urinate.",
+    question: "How does a predictor differ from an outcome?",
+    reading: "In patients with pneumonia, investigators asked whether the effect of prednisone on time to clinical stability varied with cortisol response to cosyntropin. They found no evidence of that interaction. In a Japanese trial of women with nocturia, researchers compared desmopressin with placebo. The time to first awakening to urinate increased significantly, while the difference in the number of nighttime trips did not reach statistical significance. Even within one trial, the answer depends on the outcome.",
+    pairs: ["cosyntropin-vs-desmopressin"],
+    sources: [
+      { label: "Blum et al. · PMID 30485501", href: "https://pubmed.ncbi.nlm.nih.gov/30485501/" },
+      { label: "Yamaguchi et al. · PMID 31397969", href: "https://pubmed.ncbi.nlm.nih.gov/31397969/" },
+    ],
+  },
+  {
+    slug: "peptide-sequence-identity",
+    title: "Sequence identity in DSIP, Epitalon and AOD-9604",
+    description: "DSIP and Epitalon illustrate why residue order matters. AOD-9604 and growth hormone fragment 176–191 show what a length comparison can miss.",
+    question: "Can two peptides share amino acids or a chain length and still differ?",
+    reading: "DSIP contains all four amino acid types in Epitalon, but they never occur together in the same order. For the growth hormone comparison, start with the mature chain in UniProt. The natural segment from positions 176 through 191 and AOD-9604 each contain 16 residues. The first residue differs. These records support a comparison of molecular identity. They cannot establish whether the peptides have similar effects in people.",
+    pairs: ["dsip-vs-epitalon", "aod-9604-vs-hgh-fragment-176-191"],
+    sources: [
+      { label: "PubChem · DSIP, CID 68816", href: "https://pubchem.ncbi.nlm.nih.gov/compound/68816" },
+      { label: "PubChem · Epitalon, CID 219042", href: "https://pubchem.ncbi.nlm.nih.gov/compound/219042" },
+      { label: "PubChem · AOD-9604, CID 71300630", href: "https://pubchem.ncbi.nlm.nih.gov/compound/71300630" },
+      { label: "UniProt · human growth hormone, P01241", href: "https://www.uniprot.org/uniprotkb/P01241/entry" },
+    ],
+  },
 ];
 
 export const guides = topics.map(topic => ({
@@ -575,6 +648,12 @@ export const guides = topics.map(topic => ({
 
 // Guides can share a research question even when they cover different compounds.
 const readingGroups = [
+  ["promid-and-clarinet", "endocrine-trial-definitions"],
+  ["glucagon-crossover-trial", "insulin-trial-endpoints"],
+  ["weekly-trial-measures", "constipation-trial-endpoints"],
+  ["fractures-and-hormone-endpoints", "phosphate-hormones"],
+  ["predictors-and-outcomes", "endocrine-trial-definitions"],
+  ["peptide-sequence-identity", "reading-registry-records"],
   ["blood-cell-protein-modifications", "blood-cell-colonies"],
   ["award-6-noninferiority", "metabolic-trial-design"],
   ["constipation-trial-endpoints", "endocrine-trial-definitions"],

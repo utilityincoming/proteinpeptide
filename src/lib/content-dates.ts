@@ -3,6 +3,12 @@ import { compounds } from "./catalog";
 // Git author dates of copy changes, including embedded guides and listings.
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
+  "/topics/promid-and-clarinet": "2026-12-16",
+  "/topics/glucagon-crossover-trial": "2026-12-16",
+  "/topics/weekly-trial-measures": "2026-12-16",
+  "/topics/fractures-and-hormone-endpoints": "2026-12-16",
+  "/topics/predictors-and-outcomes": "2026-12-16",
+  "/topics/peptide-sequence-identity": "2026-12-16",
   "/topics/blood-cell-protein-modifications": "2026-12-16",
   "/topics/award-6-noninferiority": "2026-12-16",
   "/topics/constipation-trial-endpoints": "2026-12-16",
