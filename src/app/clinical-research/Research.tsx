@@ -174,7 +174,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
         </button>
       ) : "Try fewer terms or clear a filter."}</p>
     )}
-    <ul className="divide-y divide-rule border-t border-rule [overflow-wrap:anywhere]">
+    <ul id="clinical-results" className="divide-y divide-rule border-t border-rule [overflow-wrap:anywhere]">
       {results.map(r => <li key={r.slug + "/" + r.id} className="grid gap-3 py-5 sm:grid-cols-3">
         <div>
           <h2 className="font-serif text-2xl text-ink">{r.name}</h2>
