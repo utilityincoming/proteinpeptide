@@ -266,6 +266,7 @@ function ClinicalContext({ id }: { id: string }) {
     <details className="rounded-lg bg-nitrogen-wash px-3 text-sm leading-relaxed text-ink">
       <summary className="cursor-pointer py-3 font-semibold">Source context · {kind}</summary>
       <p className="pb-3">{context}</p>
+      {review.chartGap && <p className="pb-3"><strong className="block">Limits on charting this result</strong>{review.chartGap}</p>}
       {registry && (
         <a className="inline-block pb-3 text-nitrogen underline underline-offset-4" href={`https://clinicaltrials.gov/study/${registry.id}`}>
           {registry.id} · {registry.description} (December 16, 2026)
