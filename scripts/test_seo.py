@@ -362,6 +362,16 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn(route, links)
                     self.assertIn(path, [a.get("href") for tag, a in Page(route).tags if tag == "a"])
 
+    def test_history_milestones(self):
+        story = Page("/story").html
+        for path, year in [("/compounds/insulin", "1923"), ("/compounds/oxytocin", "1955"),
+                           ("/glossary", "1958")]:
+            target = f"milestone-{year}"
+            section = story.split(f'id="{target}"', 1)[1].split("</li>", 1)[0]
+            question = re.search(r"<h2[^>]*>(.*?)</h2>", section)[1]
+            main = Page(path).html.split("<main", 1)[1].split("</main>", 1)[0]
+            self.assertRegex(main, rf'href="/story#{target}"[^>]*>{re.escape(question)}</a>')
+
     def test_history_and_crawler_routes(self):
         connection = HTTPConnection("127.0.0.1", 3951, timeout=15)
         try:
@@ -392,7 +402,16 @@ class ProductionSEO(unittest.TestCase):
                          {ORIGIN + "/compounds/" + c["slug"] for c in catalog if c["verified"]})
 
     def test_research_discovery(self):
-        block = Page("/").html.split('id="research-discovery"', 1)[1].split("</div>", 1)[0]
+        home = Page("/").html
+        block, examples = home.split('id="research-discovery"', 1)[1].split("</nav>", 1)
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            charts = sum("/trials/" in node.text for node in ElementTree.parse(response).iterfind(".//{*}loc"))
+        guides = sum(tag == "a" and attrs.get("href", "").startswith("/topics/")
+                     for tag, attrs in Page("/topics").tags)
+        text = re.sub(r"<[^>]*>", "", block)
+        self.assertIn(f"Clinical charts ({charts})", text)
+        self.assertIn(f"Evidence guides ({guides})", text)
+        self.assertIn('href="/compounds/semaglutide#clinical-chart"', examples.split("</section>", 1)[0])
         self.assertEqual(re.findall(r'href="([^"]+)"', block), [
             "/clinical-research?chart=1", "/compare#clinical-comparisons", "/topics", "/tools",
         ])
@@ -411,6 +430,11 @@ class ProductionSEO(unittest.TestCase):
 
     def test_trial_charts(self):
         for slug, trial, pmid, values in (
+            ("abaloparatide", "ACTIVE", "27533157", ["0.6%", "4.2%"]),
+            ("calcitonin", "PROOF", "10996576", ["17.8%", "25.9%"]),
+            ("plecanatide", "CIC3", "28169285", ["21.0%", "19.5%", "10.2%"]),
+            ("goserelin", "POEMS", "25738668", ["8%", "22%"]),
+            ("teriparatide", "Vertebral fracture trial", "11346808", ["5%", "4%", "14%"]),
             ("lanreotide", "CLARINET", "25014687", ["65.1%", "33.0%"]),
             ("palifermin", "Transplant trial", "15602019", ["63%", "98%"]),
             ("pegfilgrastim", "Docetaxel trial", "15718314", ["1%", "17%"]),

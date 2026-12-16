@@ -6,6 +6,7 @@ import { correctionNotice } from "./correction-notices";
 import { GET as quickJump, type JumpEntry } from "../app/quick-jump/route";
 import { jumpResults, paletteResults } from "./quick-jump";
 import { guides } from "./guides";
+import { guideCharts } from "./guide-charts";
 import { passageReport } from "./passage-review";
 import { GET as comparisonData } from "../app/comparison-data/[slug]/route";
 import { chartEndpoints, clinicalClaims, findClinical } from "./clinical-research";
@@ -475,7 +476,8 @@ test("mitochondrial sequences and clinical comparisons retain their study contex
   }
 });
 
-test("every indexable comparison has a distinct answer and search description", () => {
+test("every indexable comparison has a distinct question, answer and search description", () => {
+  const questions = new Map<string, string>();
   const answers = new Set<string>();
   const descriptions = new Set<string>();
   for (const { first, second, slugs } of indexableComparisonPairs()) {
@@ -485,6 +487,10 @@ test("every indexable comparison has a distinct answer and search description", 
     const description = comparisonDescription(first, second);
     assert.ok(description.includes(first.name) && description.includes(second.name), slugs);
     assert.ok(description.includes(pair.question), slugs);
+    if (description.length > 160) assert.ok(description.endsWith(pair.question), slugs);
+    const question = pair.question.trim().toLowerCase().replace(/\s+/g, " ");
+    assert.ok(!questions.has(question), `${slugs} repeats the question from ${questions.get(question)}`);
+    questions.set(question, slugs);
     assert.ok(!answers.has(pair.answer.trim()), slugs);
     assert.ok(!descriptions.has(description), slugs);
     answers.add(pair.answer.trim());
@@ -1140,7 +1146,7 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-beta", "ipamorelin",
+    "abaloparatide", "afamelanotide", "becaplermin", "bremelanotide", "cagrilintide", "calcitonin", "darbepoetin", "desmopressin", "dulaglutide", "egf", "epo", "etelcalcetide", "exenatide", "filgrastim", "glucagon", "goserelin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro", "interferon-beta", "ipamorelin",
     "lanreotide", "linaclotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "oxytocin", "palifermin", "pasireotide",
     "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tesamorelin", "thymosin-alpha-1", "tirzepatide",
   ]);
@@ -1182,6 +1188,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["27533157", 2463],
     ["26132941", 168], ["31599840", 1267], ["9820297", 560],
     ["21830967", 1276], ["29949473", 29645], ["26681725", 77],
     ["20554713", 806], ["31397969", 190], ["25331030", 117],
@@ -1340,20 +1347,20 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     pth: ["Etelcalcetide trials A and B"],
     hba1c: ["4B", "52-week trial", "AWARD-6", "BEGIN VICTOZA ADD-ON", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
     weight: ["Cagrilintide phase 2", "Mazdutide phase 2", "Retatrutide phase 2", "STEP 1", "SURMOUNT-5", "Survodutide phase 2"],
-    "vertebral-fractures": ["Fracture prevention trial", "PROOF"],
     "wound-closure": ["Diabetic ulcer trial", "EGF foot ulcer trial"],
     "death-cardiovascular": ["CHOIR"],
     mortality: ["TESTS"],
     "parenteral-support": ["STEPS"],
-    "bowel-response": ["Linaclotide trials 303 and 01", "Plecanatide phase 3"],
+    "bowel-response": ["CIC3", "Linaclotide trials 303 and 01"],
     "postpartum-bleeding": ["CHAMPION"],
     sunlight: ["Afamelanotide sunlight trials"],
     desire: ["RECONNECT"],
     relapses: ["PRISMS"],
     "glucose-recovery": ["Glucagon crossover trial"],
-    "ovarian-failure": ["POEMS/S0230"],
     stroke: ["TREAT"],
     acromegaly: ["Acromegaly trial"],
+    "vertebral-fractures": ["ACTIVE", "PROOF", "Vertebral fracture trial"],
+    "ovarian-failure": ["POEMS"],
     "febrile-neutropenia": ["Docetaxel trial", "G-CSF trial"],
     "oral-mucositis": ["Transplant trial"],
     "progression-free-survival": ["CLARINET"],
@@ -1566,4 +1573,44 @@ test("PRISMS presents two-year counts alongside its unresolved correction", () =
   assert.deepEqual(chart.groups.map(([, n]) => n), [1.82, 1.73, 2.56]);
   assert.match(chart.table!.href, /dailymed/);
   assert.match(correctionNotice(chart.pmid)!.detail!, /could not verify/);
+});
+
+test("each named guide trial links once to its chart or dedicated trial page", () => {
+  const links = guideCharts.map(({ guide, record, chart, href }) => {
+    const layout = profileLayout(record);
+    assert.ok(layout.studies.some(study => study.chart === chart));
+    assert.equal(href, layout.chart === chart ? `/compounds/${record.slug}#clinical-chart` : chart.path);
+    return [guide.slug, chart.trial].join("/");
+  });
+  assert.equal(new Set(links).size, links.length);
+  assert.deepEqual(links.sort(), guides.flatMap(guide =>
+    (guide.trials ?? []).map(name => [guide.slug, name].join("/"))).sort());
+});
+
+test("CIC3 and POEMS percentages follow the registry analysis groups in chart order", () => {
+  const cic = profileLayout(getCompound("plecanatide")!).chart!;
+  const poems = profileLayout(getCompound("goserelin")!).chart!;
+  assert.equal(cic.study.registryId, "NCT01982240");
+  assert.equal(poems.study.registryId, "NCT00068601");
+  assert.deepEqual(cic.groups.map(([label, value]) => [label, value]), [
+    ["Plecanatide 3 mg", 21], ["Plecanatide 6 mg", 19.5], ["Placebo", 10.2],
+  ]);
+  assert.match(cic.caption, /1,346/);
+  assert.match(poems.caption, /135/);
+  assert.deepEqual(poems.groups.map(([label, value]) => [label, value]), [
+    ["Goserelin plus chemotherapy", 8], ["Chemotherapy alone", 22],
+  ]);
+});
+
+test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
+  const active = profileLayout(getCompound("abaloparatide")!).chart!;
+  const proof = profileLayout(getCompound("calcitonin")!).chart!;
+  const percent = (events: number, total: number) => Number((100 * events / total).toFixed(1));
+  assert.equal(active.study.registryId, "NCT01343004");
+  assert.deepEqual(active.groups, [
+    ["Abaloparatide", percent(4, 690)], ["Placebo", percent(30, 711), "comparator"],
+  ]);
+  assert.deepEqual(proof.groups, [
+    ["Nasal salmon calcitonin 200 IU", percent(51, 287)], ["Placebo", percent(70, 270), "comparator"],
+  ]);
 });

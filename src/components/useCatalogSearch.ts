@@ -46,3 +46,14 @@ function useSearchData<T>(enabled: boolean, path: string, cache: {request?: Prom
 
   return { entries, error, retry };
 }
+
+// Keep each input mounted while its suggestion code and index load in parallel.
+export function usePaletteTools(enabled: boolean) {
+  const [tools, setTools] = useState<typeof import("./palette-tools")>();
+  const [loadFailed, setLoadFailed] = useState(false);
+  useEffect(() => {
+    if (!enabled || tools) return;
+    import("./palette-tools").then(setTools, () => setLoadFailed(true));
+  }, [enabled, tools]);
+  return { tools, loadFailed };
+}

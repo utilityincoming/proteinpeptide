@@ -1,3 +1,4 @@
+import { guideCharts } from "@/lib/guide-charts";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClaimSource } from "@/components/ClaimSource";
@@ -86,6 +87,9 @@ export default async function TrialPage({ params }: Props) {
         ))}
         <p className="mt-3 text-sm text-muted">Trial page updated {contentDates[chart.path]} · <Link className="underline" href="/trust#contributors">Editorial credits</Link></p>
       </section>
+      {guideCharts.filter(item => item.chart === chart).map(({ guide }) => (
+        <p key={guide.slug}><Link href={guide.path} className={link}>{guide.title}</Link></p>
+      ))}
       {related.length > 0 && <section className="mt-8">
         <h2 className="font-serif text-2xl">Other trials involving these compounds</h2>
         <p className="mt-2 text-ink-soft">These are separate studies. Differences in populations, endpoints and follow-up can affect the results.</p>

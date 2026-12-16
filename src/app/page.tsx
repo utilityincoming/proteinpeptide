@@ -1,3 +1,6 @@
+import { guides } from "@/lib/guides";
+import { guideCharts } from "@/lib/guide-charts";
+import { trials } from "@/lib/trial-charts";
 import { itemList } from "@/lib/item-list";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
@@ -31,14 +34,24 @@ const featuredClasses = [
   ["globins", "M2 12Q9 -6 17 12T32 12M2 12Q9 30 17 12T32 12"],
 ] as const;
 
+const chartCount = trials.length;
+const featuredStudy = guideCharts.find(({ guide, chart }) =>
+  guide.slug === "glp-1-agonists" && chart.trial === "STEP 1"
+);
+
 const researchLinks = [
-  ["Clinical charts", "Browse trial results", "/clinical-research?chart=1", "M1 4H20M1 12H13M1 20H24"],
+  ["Clinical charts", "Browse trial results", "/clinical-research?chart=1", "M1 4H20M1 12H13M1 20H24", chartCount],
   ["Compare studies", "See trials side by side", "/compare#clinical-comparisons", "M2 2H10V22H2ZM15 2H23V22H15Z"],
-  ["Evidence guides", "Browse by topic", "/topics", "M13 6Q8 2 2 4V21Q8 19 13 23Q18 19 24 21V4Q18 2 13 6V23"],
+  ["Evidence guides", "Browse by topic", "/topics", "M13 6Q8 2 2 4V21Q8 19 13 23Q18 19 24 21V4Q18 2 13 6V23", guides.length],
   ["Research tools", "Search and explore data", "/tools", "M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L24 24"],
 ] as const;
 
 const evidenceLinks = [
+  ...(featuredStudy ? [[
+    "Chart",
+    `${featuredStudy.chart.trial} · ${featuredStudy.chart.title}`,
+    `/compounds/${featuredStudy.record.slug}#clinical-chart`,
+  ] as const] : []),
   ["Comparison", "Semaglutide vs Tirzepatide", "/compare/semaglutide-vs-tirzepatide"],
   ["Guide", "GLP-1 agonists and related peptides in trials", "/topics/glp-1-agonists"],
   ["Basics", "What makes a peptide different from a protein?", "/basics"],
@@ -194,27 +207,28 @@ export default function HomePage() {
               <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Explore the evidence</h2>
               <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↑</a>
             </div>
-            {evidenceLinks.map(([category, label, href]) => (
-              <Link key={href} href={href} prefetch={false} className="flex flex-col gap-1 border-b border-rule py-3 font-semibold text-nitrogen last:border-0 hover:underline sm:flex-row sm:items-center sm:gap-5 sm:text-lg">
-                <span className="w-28 text-sm tracking-wide text-reference uppercase">{category}</span>
-                <span>{label} →</span>
-              </Link>
-            ))}
-            <h3 className="mt-7 font-serif text-2xl">Research tools</h3>
-            <div id="research-discovery" className="my-3 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
-              {researchLinks.map(([label, description, href, path]) => (
+            <nav aria-label="Research shortcuts" id="research-discovery" className="my-3 grid gap-px overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2 lg:grid-cols-4">
+              {researchLinks.map(([label, description, href, path, count]) => (
                 <Link key={href} href={href} prefetch={false} className="group flex min-h-11 items-center gap-3 bg-paper p-4 text-nitrogen hover:bg-nitrogen-wash focus-visible:-outline-offset-4">
                   <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" className="size-6 shrink-0 text-reference">
                     <path d={path} />
                   </svg>
                   <span>
-                    <span className="block font-semibold group-hover:underline">{label}</span>
+                    <span className="block font-semibold group-hover:underline">
+                      {label}{count !== undefined && <span className="tabular-nums"> ({count})</span>}
+                    </span>
                     <span className="block text-sm text-ink-soft">{description}</span>
                   </span>
                   <span aria-hidden="true" className="ml-auto">→</span>
                 </Link>
               ))}
-            </div>
+            </nav>
+            {evidenceLinks.map(([category, label, href]) => (
+              <Link key={href} href={href} prefetch={false} className="flex min-h-11 flex-col gap-1 border-b border-rule py-3 font-semibold text-nitrogen last:border-0 hover:underline sm:flex-row sm:items-center sm:gap-5 sm:text-lg">
+                <span className="w-28 text-sm tracking-wide text-reference uppercase">{category}</span>
+                <span>{label} →</span>
+              </Link>
+            ))}
           </section>
         </div>
       </div>

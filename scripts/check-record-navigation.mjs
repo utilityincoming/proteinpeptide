@@ -11,7 +11,7 @@ try {
     page.setDefaultTimeout(5000);
     for (const [slug, first, second] of [
       ["dsip", "architecture", "evidence-summary"],
-      ["goserelin", "evidence-summary", "architecture"],
+      ["triptorelin", "evidence-summary", "architecture"],
       ["semaglutide", "clinical-chart", "architecture"],
     ]) {
       await page.goto(url + slug);

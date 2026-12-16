@@ -10,7 +10,7 @@ try {
     const page = await browser.newPage({ viewport: { width, height: 900 } });
     page.setDefaultTimeout(7000);
     const endpoint = page.getByRole("combobox", { name: "Chart endpoint" });
-    const links = page.locator('main li div a[href^="/trials/"]');
+    const links = page.locator('#clinical-results a[href^="/trials/"]');
     await page.goto(new URL("/compare#clinical-comparisons", url).href);
     await page.getByRole("link", { name: /Search these studies by endpoint/ }).click();
     await page.waitForURL(url + "?comparison=1");
@@ -26,7 +26,13 @@ try {
     await page.goto(url + "?chart=1");
     await endpoint.waitFor();
     assert.equal(await endpoint.inputValue(), "all");
-    assert.equal(await links.count(), 55);
+    assert.equal(await links.count(), 56);
+    const directory = page.locator("#clinical-charts");
+    await directory.locator("summary").press("Enter");
+    const destinations = locator => locator.evaluateAll(nodes => nodes.map(a => a.href).sort());
+    assert.deepEqual(await destinations(directory.locator("a")), [...new Set(await destinations(links))]);
+    assert.equal(await directory.locator("a").count(), 45);
+    await directory.locator("summary").press("Enter");
     const studies = page.locator('main a[href$="#clinical-studies"]');
     const pairs = {
       "semaglutide-vs-tirzepatide": ["step-1", "surpass-2", "surmount-5"],
@@ -78,7 +84,7 @@ try {
     await page.waitForURL(url + "?comparison=1");
     assert.equal(await studies.count(), 20);
     await comparison.uncheck();
-    for (const [id, count] of [["cardiovascular", 6], ["weight", 8], ["wound-closure", 2], ["mortality", 1], ["death-cardiovascular", 1], ["vertebral-fractures", 2], ["hba1c", 14], ["pth", 1], ["visceral-fat", 1], ["nocturia", 1], ["solid-meal", 1], ["bowel-response", 2], ["postpartum-bleeding", 1], ["glucose-recovery", 1], ["sunlight", 1], ["desire", 1], ["relapses", 1]]) {
+    for (const [id, count] of [["cardiovascular", 6], ["weight", 8], ["wound-closure", 2], ["mortality", 1], ["death-cardiovascular", 1], ["vertebral-fractures", 3], ["hba1c", 14], ["pth", 1], ["visceral-fat", 1], ["nocturia", 1], ["solid-meal", 1], ["bowel-response", 2], ["postpartum-bleeding", 1], ["glucose-recovery", 1], ["sunlight", 1], ["desire", 1], ["relapses", 1]]) {
       await endpoint.selectOption(id);
       await page.waitForURL(url + "?endpoint=" + id);
       assert.equal(await links.count(), count);

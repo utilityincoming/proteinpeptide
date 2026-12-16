@@ -46,6 +46,7 @@ type ResearchRow = ClinicalClaim & { comparisons: { href: string; label: string 
 
 export function Research({ rows }: { rows: ResearchRow[] }) {
   const params = useSearchParams();
+  const endpoint = params.get("endpoint");
   const compounds = new Map(rows.map(r => [r.slug, r.name]));
   const sources = [...new Set(rows.map(r => r.source))].sort();
   const years = [...new Set(rows.map(r => r.date.slice(0, 4)).filter(Boolean))].sort().reverse();
@@ -54,7 +55,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
   }));
   const initial = (key: typeof facets[number][0]) => options.find(o => o.key === key)?.values.find(v => v === params.get(key)) ?? "";
   const [filters, setFilters] = useState(() => ({
-    endpoint: chartEndpoints.find(group => group.id === params.get("endpoint"))?.id ?? "",
+    endpoint: chartEndpoints.find(group => group.id === (endpoint === "constipation-response" ? "bowel-response" : endpoint))?.id ?? "",
     chart: params.get("chart") === "1" ? "1" : "",
     comparison: params.get("comparison") === "1" ? "1" : "",
     q: params.get("q") ?? "",
@@ -194,7 +195,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
         </button>
       ) : "Try fewer terms or clear a filter."}</p>
     )}
-    <ul className="divide-y divide-rule border-t border-rule [overflow-wrap:anywhere]">
+    <ul id="clinical-results" className="divide-y divide-rule border-t border-rule [overflow-wrap:anywhere]">
       {results.map(r => <li key={r.slug + "/" + r.id} className="grid gap-3 py-5 sm:grid-cols-3">
         <div>
           <h2 className="font-serif text-2xl text-ink">{r.name}</h2>

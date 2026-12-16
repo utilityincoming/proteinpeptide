@@ -35,6 +35,11 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const classLabel = CLASS_META[compound.molecularClass].label;
   const opening = compoundOpening(compound);
   const layout = profileLayout(compound);
+  const milestone = compound.slug === "insulin"
+    ? { year: "1923", question: "Who contributed to the discovery of insulin?" }
+    : compound.slug === "oxytocin"
+      ? { year: "1955", question: "Who first synthesized oxytocin?" }
+      : null;
   const { finding, lead, sources } = layout;
   const structure = <StructuralIdentityBlock compound={compound} />;
 
@@ -238,6 +243,12 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         )}
 
         <TrustFooter sources={layout.sources} showPlaceholders={showPlaceholders} />
+        {milestone && (
+          <Link href={`/story#milestone-${milestone.year}`} prefetch={false}
+            className="mt-4 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
+            {milestone.question}
+          </Link>
+        )}
         <GuideLinks slug={compound.slug} />
         <RelatedCompounds compound={compound} />
       </div>

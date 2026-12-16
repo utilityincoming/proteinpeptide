@@ -5,7 +5,7 @@ import { ToolNav } from "@/components/ResearchTools";
 import Link from "next/link";
 import { Suspense } from "react";
 import { compounds } from "@/lib/catalog";
-import { clinicalClaims } from "@/lib/clinical-research";
+import { chartEndpoints, clinicalClaims } from "@/lib/clinical-research";
 import { pageMetadata } from "@/lib/site";
 import { Research } from "./Research";
 
@@ -14,6 +14,44 @@ export const metadata = pageMetadata(
   "Search cited human studies and regulatory clinical records by trial, compound, finding, PMID, source and year. Follow each claim to its original citation.",
   "/clinical-research",
 );
+
+function ChartDirectory() {
+  const groups = chartEndpoints.map(({ id, label, pmids }) => ({
+    id, label,
+    studies: trials.filter(chart => pmids.includes(chart.pmid)).map(chart => ({
+      path: chart.path, trial: chart.trial,
+      name: chart.arms.map(slug => compounds.find(c => c.slug === slug)!.name).join(" vs "),
+    })).sort((a, b) => a.name.localeCompare(b.name, "en")),
+  })).filter(group => group.studies.length).sort((a, b) => a.label.localeCompare(b.label, "en"));
+  const count = groups.reduce((total, group) => total + group.studies.length, 0);
+  if (!count) return null;
+
+  return (
+    <details id="clinical-charts" className="mb-5 rounded-xl border border-rule bg-paper-raised text-sm">
+      <summary className="min-h-11 cursor-pointer rounded-xl px-4 py-3 font-semibold text-nitrogen">
+        Browse all {count} clinical charts by endpoint
+      </summary>
+      <nav aria-label="Clinical charts by endpoint" className="border-t border-rule px-4 pt-4 sm:columns-2 sm:gap-8">
+        {groups.map(({ id, label, studies }) => (
+          <section key={id} className="break-inside-avoid pb-4">
+            <h2 className="border-b border-rule pb-2 font-serif text-lg text-ink">{label}</h2>
+            <ul>
+              {studies.map(({ path, name, trial }) => (
+                <li key={path}>
+                  <Link href={path} prefetch={false}
+                    className="flex min-h-11 flex-wrap items-center justify-between gap-x-3 py-2 text-nitrogen hover:underline">
+                    <span className="font-semibold underline underline-offset-4">{name}</span>
+                    <span className="text-ink-soft">{trial}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </nav>
+    </details>
+  );
+}
 
 export default function ClinicalResearch() {
   const studies = clinicalComparisons();
@@ -46,16 +84,7 @@ export default function ClinicalResearch() {
           populations, endpoints and limitations side by side. Some trials measured different outcomes.
         </p>
       </details>
-      <details className="mb-5 rounded-xl border border-rule bg-paper-raised px-4">
-        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Browse all {trials.length} trial records</summary>
-        <ul className="grid gap-x-5 pb-3 sm:grid-cols-2 lg:grid-cols-3">
-          {[...trials].sort((a,b) => a.trial.localeCompare(b.trial, "en")).map(chart => (
-            <li key={chart.pmid}><Link prefetch={false} href={chart.path} className="block min-h-11 border-t border-rule py-2 text-nitrogen hover:underline">
-              {chart.trial}<span className="block text-sm text-muted">{chart.title}</span>
-            </Link></li>
-          ))}
-        </ul>
-      </details>
+      <ChartDirectory />
       <Suspense fallback={<p>Loading citations…</p>}><Research rows={rows} /></Suspense>
     </div>
   );

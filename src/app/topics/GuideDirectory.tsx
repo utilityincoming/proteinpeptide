@@ -42,7 +42,7 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
   }
 
   const terms = normalizeSearch(query).split(/\s+/).filter(Boolean);
-  const results = groups.filter(group => !area || group.area === area).map(group => ({
+  const matches = groups.map(group => ({
     area: group.area,
     entries: group.entries.filter(entry => {
       if (!terms.length) return true;
@@ -50,6 +50,7 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
       return terms.every(term => text.includes(term));
     }),
   })).filter(group => group.entries.length);
+  const results = matches.filter(group => !area || group.area === area);
   const count = results.reduce((sum, group) => sum + group.entries.length, 0);
   const field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-rule bg-paper px-3 text-base font-normal text-ink";
 
@@ -82,6 +83,12 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
             </button>
           )}
         </div>
+        {!count && area && matches.length > 0 && (
+          <button type="button" className="min-h-11 text-left text-sm font-semibold text-nitrogen underline underline-offset-4"
+            onClick={() => { update(query, ""); input.current?.focus(); }}>
+            Search all research areas ({matches.reduce((sum, group) => sum + group.entries.length, 0)})
+          </button>
+        )}
       </div>
       <div id="guide-results">
         {results.map(group => (
