@@ -43,6 +43,57 @@ class Page(HTMLParser):
 
 
 class ProductionSEO(unittest.TestCase):
+    def test_homepage_controls(self):
+        page = Page("/")
+        header = page.html.split('<header id="site-header"', 1)[1].split("</header>", 1)[0]
+        self.assertEqual(header.count('href="/compare"'), 1)
+        by_id = {a["id"]: a for _, a in page.tags if "id" in a}
+        search = by_id["home-search"]
+        self.assertEqual(search["role"], "combobox")
+        self.assertEqual(search["aria-expanded"], "false")
+        options = by_id[search["aria-controls"]]
+        self.assertEqual(options["role"], "listbox")
+        self.assertIn("hidden", options)
+        buttons = [a for tag, a in page.tags if tag == "button"]
+        self.assertGreaterEqual(sum(a.get("aria-describedby") == "home-search" for a in buttons), 2)
+        self.assertIn("catalog-results", by_id)
+        self.assertEqual(sum(a.get("aria-controls") == "catalog-results" for a in buttons), 3)
+        filters = next(group for group in re.findall(r"<fieldset\b.*?</fieldset>", page.html, re.S)
+                       if "Catalog filters" in group)
+        self.assertRegex(filters, r"<legend[^>]*>Catalog filters</legend>")
+        checks = re.findall(r'<input[^>]*type="checkbox"[^>]*>', filters)
+        self.assertEqual(len(checks), 2)
+        for check in checks:
+            self.assertIn('aria-controls="catalog-results"', check)
+        advanced = page.html.split("Advanced filters</summary>", 1)[1].split("</details>", 1)[0]
+        self.assertIn("<select", advanced)
+        self.assertIn('value="clinical"', advanced)
+        self.assertRegex(page.html, r'<p[^>]*role="status"[^>]*>\d+ compounds</p>')
+
+    def test_responsive_hero(self):
+        page = Page("/")
+        hero = next(a for tag, a in page.tags if tag == "img" and "insulin" in a.get("src", ""))
+        self.assertEqual(hero["loading"], "eager")
+        self.assertEqual(hero["fetchpriority"], "high")
+        self.assertTrue(hero["src"].endswith(".png"))
+        sources = [a for tag, a in page.tags if tag == "source" and "insulin" in a.get("srcset", "")]
+        for mobile in (False, True):
+            variants = [a for a in sources if bool(a.get("media")) == mobile]
+            self.assertEqual([a["type"] for a in variants],
+                             ["image/avif", "image/webp"] + (["image/png"] if mobile else []))
+            widths = {"335w", "704w"} if mobile else {"420w", "640w", "840w", "1260w"}
+            for variant in variants if mobile else variants + [hero]:
+                self.assertTrue(variant["sizes"])
+                candidates = [item.split() for item in variant["srcset"].split(",")]
+                self.assertTrue(widths <= {width for _, width in candidates})
+                for path, width in candidates:
+                    with self.subTest(path=path, width=width):
+                        self.assertTrue(path.startswith("/figures/"))
+                        with urlopen(LOCAL + path, timeout=10) as response:
+                            self.assertEqual(response.headers.get_content_type(),
+                                             variant.get("type", "image/png"))
+                            self.assertTrue(response.read(1))
+
     def test_header_navigation(self):
         page = Page("/compounds/semaglutide")
         header = page.html.split('<header id="site-header"', 1)[1].split("</header>", 1)[0]
