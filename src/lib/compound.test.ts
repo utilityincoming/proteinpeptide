@@ -1138,7 +1138,8 @@ test("trial charts require a checked matching clinical source and limitation", (
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
     "dulaglutide", "exenatide", "filgrastim", "insulin-degludec", "insulin-detemir", "insulin-glulisine",
-    "liraglutide", "lixisenatide", "octreotide", "pasireotide", "semaglutide", "tirzepatide",
+    "lanreotide", "liraglutide", "lixisenatide", "octreotide", "palifermin", "pasireotide",
+    "pegfilgrastim", "semaglutide", "tirzepatide",
   ]);
   for (const record of plotted) {
     const { chart, finding } = profileLayout(record);
@@ -1177,6 +1178,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["25014687", 204], ["15602019", 212], ["15718314", 928],
     ["19704057", 85], ["24423324", 358], ["1711156", 211], ["28605603", 7637],
     ["18204830", 582], ["27222510", 894], ["31189511", 9901], ["28910237", 14752],
     ["26630143", 6068], ["33567185", 1961], ["34170647", 1879], ["27295427", 9340],

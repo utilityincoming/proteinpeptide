@@ -292,8 +292,17 @@ class ProductionSEO(unittest.TestCase):
         self.assertEqual({u for u in urls if "/compounds/" in u},
                          {ORIGIN + "/compounds/" + c["slug"] for c in catalog if c["verified"]})
 
+    def test_research_discovery(self):
+        block = Page("/").html.split('id="research-discovery"', 1)[1].split("</div>", 1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', block), [
+            "/clinical-research?chart=1", "/compare#clinical-comparisons", "/tools",
+        ])
+
     def test_trial_charts(self):
         for slug, trial, pmid, values in (
+            ("lanreotide", "CLARINET", "25014687", ["65.1%", "33.0%"]),
+            ("palifermin", "Transplant trial", "15602019", ["63%", "98%"]),
+            ("pegfilgrastim", "Docetaxel trial", "15718314", ["1%", "17%"]),
             ("octreotide", "PROMID", "19704057", ["14.3 months", "6 months"]),
             ("pasireotide", "Acromegaly trial", "24423324", ["31.3%", "19.2%"]),
             ("filgrastim", "G-CSF trial", "1711156", ["40%", "77%"]),
@@ -349,6 +358,9 @@ class ProductionSEO(unittest.TestCase):
 
     def test_trial_endpoints_and_group_order(self):
         for slug, endpoint, groups in (
+            ("lanreotide", "alive without tumor progression at 24 months", ["Lanreotide", "Placebo"]),
+            ("palifermin", "grade 3 or 4 oral mucositis within 28 days", ["Palifermin", "Placebo"]),
+            ("pegfilgrastim", "febrile neutropenia during docetaxel", ["Pegfilgrastim", "Placebo"]),
             ("octreotide", "Median time to tumor progression", ["Long-acting octreotide", "Placebo"]),
             ("pasireotide", "normal IGF-1 and growth hormone below 2.5 μg/L",
              ["Long-acting pasireotide", "Long-acting octreotide"]),
@@ -670,6 +682,8 @@ class ProductionSEO(unittest.TestCase):
                 self.assertLess(rows[2].index(left), rows[2].index(right))
                 for slug, pmid in zip(pair.split("-vs-"), (a, b), strict=True):
                     self.assertIn(f"/compounds/{slug}#clinical-chart", section)
+                    card = Page("/compounds/" + slug).html.split('id="clinical-chart"', 1)[1].split("</section>", 1)[0]
+                    self.assertIn(f'href="/compare/{pair}#clinical-studies"', card)
                     self.assertIn(f"https://pubmed.ncbi.nlm.nih.gov/{pmid}/", section)
 
     def test_comparison_cards(self):

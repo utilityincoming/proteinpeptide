@@ -1,3 +1,4 @@
+import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import Link from "next/link";
 import type { Compound } from "@/lib/compound";
 import { profileLayout } from "@/lib/profile-layout";
@@ -81,6 +82,15 @@ export function checkedStudyPair(first: Compound, second: Compound) {
     { record: second, chart: right, design: pair.designs[1] },
   ];
   return { pair, trials };
+}
+
+export function clinicalComparisons(pairs = indexableComparisonPairs()) {
+  return Object.keys(studyComparisons).flatMap(key => {
+    const match = pairs.find(p => p.slugs === key);
+    if (!match) return [];
+    const data = checkedStudyPair(match.first, match.second);
+    return data ? [{ ...match, ...data }] : [];
+  });
 }
 
 export function ClinicalStudyComparison({ studies }: { studies: NonNullable<ReturnType<typeof checkedStudyPair>> }) {

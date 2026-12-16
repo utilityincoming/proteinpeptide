@@ -23,6 +23,12 @@ const featuredClasses = [
   ["globins", "M2 12Q9 -6 17 12T32 12M2 12Q9 30 17 12T32 12"],
 ] as const;
 
+const researchLinks = [
+  ["Clinical charts", "Browse trial results", "/clinical-research?chart=1", "M1 4H20M1 12H13M1 20H24"],
+  ["Compare studies", "See trials side by side", "/compare#clinical-comparisons", "M2 2H10V22H2ZM15 2H23V22H15Z"],
+  ["Research tools", "Search and explore data", "/tools", "M18 10A8 8 0 1 1 2 10A8 8 0 1 1 18 10M16 16L24 24"],
+] as const;
+
 const evidenceLinks = [
   ["Comparison", "Semaglutide vs Tirzepatide", "/compare/semaglutide-vs-tirzepatide"],
   ["Guide", "GLP-1 agonists and related peptides in trials", "/topics/glp-1-agonists"],
@@ -111,6 +117,20 @@ export default function HomePage() {
             <div className="flex items-center justify-between gap-2">
               <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Explore the evidence</h2>
               <a href="#record" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">Full catalog ↓</a>
+            </div>
+            <div id="research-discovery" className="my-3 grid divide-y divide-rule rounded-xl border border-rule bg-paper md:grid-cols-3 md:divide-x md:divide-y-0">
+              {researchLinks.map(([label, description, href, path]) => (
+                <Link key={href} href={href} prefetch={false} className="group flex items-center gap-3 p-4 text-nitrogen hover:bg-nitrogen/5 lg:p-5">
+                  <svg aria-hidden="true" viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="2" className="size-6 shrink-0 text-reference">
+                    <path d={path} />
+                  </svg>
+                  <span>
+                    <span className="block font-semibold group-hover:underline">{label}</span>
+                    <span className="block text-sm text-ink-soft">{description}</span>
+                  </span>
+                  <span aria-hidden="true" className="ml-auto">→</span>
+                </Link>
+              ))}
             </div>
             {evidenceLinks.map(([category, label, href]) => (
               <Link key={href} href={href} prefetch={false} className="flex flex-col gap-1 border-b border-rule py-3 font-semibold text-nitrogen last:border-0 hover:underline sm:flex-row sm:items-center sm:gap-5 sm:text-lg">

@@ -1,3 +1,4 @@
+import { clinicalComparisons } from "./ClinicalStudyComparison";
 import { StudyDetails, TrialChart } from "./TrialChart";
 import Link from "next/link";
 import type { Claim, Compound } from "@/lib/compound";
@@ -62,6 +63,14 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
         </div>
       )}
       {chart && <StudyDetails study={chart.study} />}
+      {chart && clinicalComparisons()
+        .filter(({ trials }) => trials.some(trial => trial.chart === chart))
+        .map(({ slugs, first, second }) => (
+          <Link key={slugs} href={`/compare/${slugs}#clinical-studies`} prefetch={false}
+            className="mt-2 inline-flex min-h-11 items-center font-sans font-semibold text-nitrogen hover:underline">
+            Compare {first.name} and {second.name} studies →
+          </Link>
+        ))}
       <p className="mt-4 font-sans text-sm text-muted">
         <a className="text-nitrogen underline" href={`#claim-${finding.id}`}>{finding.source}</a>{" "}
         {evidenceDate(finding)}
