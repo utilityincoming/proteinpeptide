@@ -13,6 +13,7 @@ const groups = [
     ["/glossary", "Illustrated glossary"],
   ] },
   { name: "Evidence", links: [
+    ["/topics", "Evidence guides"],
     ["/method", "Evidence method"],
     ["/method#evidence-tiers", "Evidence tiers"],
     ["/sources", "Citation sources"],

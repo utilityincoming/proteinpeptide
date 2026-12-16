@@ -19,6 +19,7 @@ export function GET() {
     `- [Molecular reference](${absoluteUrl("/molecular-reference")}): Look up cited molar masses and inspect sequence positions`,
     `- [U.S. regulatory status explorer](${absoluteUrl("/regulatory")}): Browse catalog labels and linked FDA and DailyMed citations`,
     `- [Clinical research directory](${absoluteUrl("/clinical-research")}): Search cited clinical claims by compound, source and year`,
+    `- [Evidence guides](${absoluteUrl("/topics")}): Search by research area, question or compound`,
     `- [Method](${absoluteUrl("/method")}): Evidence tiers, primary-source criteria, and review methodology`,
     `- [Editorial standards and trust](${absoluteUrl("/trust")}): Evidence labels, citation standards, and medical disclaimer`,
     `- [Glossary](${absoluteUrl("/glossary")}): Peptide, protein, and pharmacology terminology`,

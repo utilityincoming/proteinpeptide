@@ -3,6 +3,7 @@ import { compounds } from "./catalog";
 // Git author dates of copy changes, including embedded guides and listings.
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
+  "/topics": "2026-12-16",
   "/topics/promid-and-clarinet": "2026-12-16",
   "/topics/glucagon-crossover-trial": "2026-12-16",
   "/topics/weekly-trial-measures": "2026-12-16",

@@ -17,7 +17,12 @@ export function GuideLinks({ slug, category, pair }: { slug?: string; category?:
   if (!matches.length) return null;
   return (
     <nav aria-label="Evidence guides" className="my-6 border-t border-rule pt-4">
-      <h2 className="font-serif text-2xl">Evidence guides</h2>
+      <div className="flex flex-wrap items-center justify-between gap-x-4">
+        <h2 className="font-serif text-2xl">Evidence guides</h2>
+        <Link prefetch={false} href="/topics" className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">
+          Browse all guides
+        </Link>
+      </div>
       <ul className="mt-2 space-y-2 text-sm">
         {matches.map(g => (
           <li key={g.slug}>

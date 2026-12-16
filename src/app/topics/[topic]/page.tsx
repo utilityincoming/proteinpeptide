@@ -44,7 +44,7 @@ export default async function TopicPage(props: Props) {
       {
         "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
         itemListElement: [
-          ["Home", absoluteUrl("/")], ["Compare compounds", absoluteUrl("/compare")], [guide.title, url],
+          ["Home", absoluteUrl("/")], ["Evidence guides", absoluteUrl("/topics")], [guide.title, url],
         ].map(([name, item], i) => ({ "@type": "ListItem", position: i + 1, name, item })),
       },
     ],
@@ -55,7 +55,10 @@ export default async function TopicPage(props: Props) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify(graph).replace(/</g, "\\u003c"),
       }} />
-      <Link href="/compare" className="text-sm text-nitrogen underline">Compare compounds</Link>
+      <div className="flex flex-wrap gap-x-5 text-sm text-nitrogen underline-offset-4">
+        <Link href="/topics" className="inline-flex min-h-11 items-center underline">All evidence guides</Link>
+        <Link href="/compare" className="inline-flex min-h-11 items-center underline">Compare compounds</Link>
+      </div>
       <h1 className="mt-3 font-serif text-4xl">{guide.sources ? guide.question : guide.title}</h1>
       <p className="mt-4 leading-relaxed text-ink-soft">{guide.description}</p>
       {!guide.sources && <h2 className="mt-8 font-serif text-2xl">{guide.question}</h2>}
