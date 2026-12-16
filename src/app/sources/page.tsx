@@ -60,7 +60,7 @@ export default function Sources() {
             className="mt-6 scroll-mt-28 border-t border-rule pt-4"
           >
             <h2 className="font-serif text-xl">{g.title}</h2>
-            <div className="my-2 flex flex-wrap gap-x-4 font-sans text-sm text-nitrogen underline">
+            <div className="my-2 flex flex-wrap gap-x-4 text-sm text-nitrogen underline">
               {g.href && <a href={g.href}>Open source</a>}
               {g.doi && <a className="break-all" href={`https://doi.org/${g.doi}`}>DOI {g.doi}</a>}
             </div>

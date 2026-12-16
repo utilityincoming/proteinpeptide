@@ -26,7 +26,7 @@ export function ComparisonDirectory({ groups }: { groups: Group[] }) {
   return (
     <section className="mt-10 max-w-4xl border-t border-rule pt-6" aria-labelledby="browse-pairs">
       <h2 id="browse-pairs" className="mb-4 font-serif text-3xl text-ink">Browse comparisons by molecular class</h2>
-      <div className="mb-4 flex flex-wrap items-end gap-3 font-sans noscript-hide">
+      <div className="mb-4 flex flex-wrap items-end gap-3 noscript-hide">
         <label className="grid w-full max-w-sm gap-1 text-sm font-semibold text-ink">
           Filter pairs by compound name
           <input type="search" value={query} onChange={(event) => setQuery(event.target.value)}
@@ -37,7 +37,7 @@ export function ComparisonDirectory({ groups }: { groups: Group[] }) {
       {visible.map(({ id, label, description, entries }) => (
         <details key={`${id}-${filtering}`} open={filtering || undefined} className="border-b border-rule">
           <summary className="cursor-pointer py-3 font-serif text-xl text-ink">
-            {label} <span className="ml-2 font-sans text-sm text-muted">{entries.length} {entries.length === 1 ? "pair" : "pairs"}</span>
+            {label} <span className="ml-2 text-sm text-muted">{entries.length} {entries.length === 1 ? "pair" : "pairs"}</span>
           </summary>
           <p className="mb-2 text-sm text-muted">{description}</p>
           <ul className="grid pb-4 sm:grid-cols-2 sm:gap-x-6">

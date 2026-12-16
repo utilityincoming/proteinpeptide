@@ -83,7 +83,7 @@ export function useComparison() {
   return useContext(Context);
 }
 
-export function CompareNav() {
+export function CompareNav({ className }: { className: string }) {
   const pathname = usePathname();
   const current = pathname === "/compare" || pathname.startsWith("/compare/");
   const { selected } = useComparison();
@@ -92,9 +92,9 @@ export function CompareNav() {
       href={comparisonHref(selected)}
       aria-current={current ? "page" : undefined}
       prefetch={false}
-      className="flex min-h-12 items-center justify-between gap-2 px-5 font-semibold text-nitrogen hover:underline aria-[current=page]:underline lg:min-h-11 lg:px-0"
+      className={className}
     >
-      <span>Compare<span className="lg:hidden"> compounds</span></span>
+      <span>Compare{" "}<span className="lg:hidden">compounds</span></span>
       {selected.length > 0 && (
         <span className="rounded-full bg-nitrogen-wash px-2 py-0.5 text-sm">
           {selected.length}<span className="lg:sr-only"> selected</span>
@@ -114,7 +114,7 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
   if (ready && !included && selected.length === 1) {
     return <Link href={comparisonHref([...selected, slug])} onClick={() => toggle(slug)}
       aria-label={`Compare ${name} with the selected compound`}
-      className={`inline-flex min-h-11 items-center font-sans text-sm font-semibold ${style}`}>
+      className={`inline-flex min-h-11 items-center text-sm font-semibold ${style}`}>
       + Compare
     </Link>;
   }
@@ -126,7 +126,7 @@ export function CompareButton({ slug, name, compact = false }: { slug: string; n
       aria-label={`${included ? "Remove from comparison" : label} · ${name}${full ? ", comparison full" : ""}`}
       aria-pressed={included}
       onClick={() => toggle(slug)}
-      className={`min-h-11 shrink-0 font-sans text-sm font-semibold ${style}`}
+      className={`min-h-11 shrink-0 text-sm font-semibold ${style}`}
     >
       {included ? "Remove" : label}
     </button>

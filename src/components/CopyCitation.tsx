@@ -27,7 +27,7 @@ export function CopyCitation({
   }
 
   return (
-    <div className="flex min-w-0 flex-wrap items-center gap-x-2 font-sans text-sm">
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2 text-sm">
       <button
         type="button"
         onClick={copyCitation}

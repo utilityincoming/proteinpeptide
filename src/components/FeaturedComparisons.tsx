@@ -22,7 +22,7 @@ export function FeaturedComparisons() {
       <h2 className="font-serif text-2xl">Selected comparisons</h2>
       <ul className="mt-3 grid gap-x-6 gap-y-3 sm:grid-cols-2">
         {pairs.map(({ pair, a, b }) => (
-          <li key={pair} className="font-sans text-sm">
+          <li key={pair} className="text-sm">
             <Link className="text-nitrogen underline" href={`/compare/${pair}`} prefetch={false}>
               {a.name} vs {b.name}
             </Link>
@@ -50,7 +50,7 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
               <h3 className="font-semibold">{record.name} · {topic}</h3>
               <p className="mt-1 leading-relaxed text-ink-soft">{claim.summary ?? claim.text}</p>
               {claim.limitation && <p className="mt-1 text-sm text-muted">{claim.limitation}</p>}
-              <p className="mt-2 font-sans text-sm text-muted">
+              <p className="mt-2 text-sm text-muted">
                 <TierBadge tier={claim.tier} />{" "}
                 <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${claim.id}`}>
                   {claim.source}
@@ -75,7 +75,7 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
     <section className="mt-6 border-l-2 border-reference pl-4">
       <h2 className="font-serif text-2xl">{pair.question}</h2>
       <p className="mt-2 leading-relaxed text-ink-soft">{pair.answer}</p>
-      <ul className="mt-3 space-y-2 font-sans text-sm text-muted">
+      <ul className="mt-3 space-y-2 text-sm text-muted">
         {[first, second].map((record, index) => {
           const claim = record.claims.find(c => c.id === pair.citations[index] && !c.placeholder);
           if (!claim) throw new Error(`Missing comparison citation for ${record.slug}`);

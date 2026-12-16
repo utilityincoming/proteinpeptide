@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Source_Sans_3, Source_Serif_4 } from "next/font/google";
+import localFont from "next/font/local";
 import Link from "next/link";
 import { ResearchAnalytics } from "@/components/ResearchAnalytics";
 import { Analytics } from "@vercel/analytics/next";
@@ -11,17 +11,31 @@ import { SITE_URL } from "@/lib/site";
 import { siteJsonLd } from "@/lib/structured-data";
 import "./globals.css";
 
-const sans = Source_Sans_3({
-  subsets: ["latin"],
-  variable: "--font-sans",
-  display: "swap",
+// Google Fonts WOFF2 subsets. Keep extended glyphs available on demand.
+const sans = localFont({
+  src: "./fonts/source-sans-3-latin.woff2",
+  weight: "200 900",
+  variable: "--source-sans",
+  adjustFontFallback: false,
 });
-
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--font-serif",
+const sansExtended = localFont({
+  src: "./fonts/source-sans-3-latin-ext.woff2",
+  weight: "200 900",
+  variable: "--source-sans-ext",
+  preload: false,
+});
+const serif = localFont({
+  src: "./fonts/source-serif-4-latin.woff2",
   weight: "400",
-  display: "swap",
+  variable: "--source-serif",
+  adjustFontFallback: false,
+});
+const serifExtended = localFont({
+  src: "./fonts/source-serif-4-latin-ext.woff2",
+  weight: "400",
+  variable: "--source-serif-ext",
+  adjustFontFallback: "Times New Roman",
+  preload: false,
 });
 
 export const viewport: Viewport = {
@@ -58,8 +72,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
-      <body className="min-h-screen bg-paper text-ink antialiased">
+    <html lang="en" className={`${sans.variable} ${sansExtended.variable} ${serif.variable} ${serifExtended.variable}`}>
+      <body className="min-h-screen font-sans lining-nums tabular-nums bg-paper text-ink antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(siteJsonLd()) }}

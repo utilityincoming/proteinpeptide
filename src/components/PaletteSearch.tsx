@@ -65,21 +65,21 @@ export default function PaletteSearch({ entries, error, retry, close }: {
         aria-expanded={visible.length > 0}
         aria-activedescendant={visible[active] ? `palette-option-${active}` : undefined}
         placeholder={guidesOnly ? "Guide title, question, or compound" : "Compound, trial, comparison, or guide"}
-        className="min-h-12 w-full rounded-md border border-muted bg-paper px-3 font-sans"
+        className="min-h-12 w-full rounded-md border border-muted bg-paper px-3"
       />
       {!guidesOnly && (
         <p id="comparison-hint" className="mt-2 text-sm text-muted">
           Use “vs” between names or brands. Results compare compounds.
         </p>
       )}
-      <label className="flex min-h-11 items-center gap-2 font-sans text-sm">
+      <label className="flex min-h-11 items-center gap-2 text-sm">
         <input type="checkbox" checked={guidesOnly} onChange={event => {
           setGuidesOnly(event.target.checked);
           setActive(-1);
         }} />
         Evidence guides only
       </label>
-      <p role="status" className="mt-2 font-sans text-sm text-muted">
+      <p role="status" className="mt-2 text-sm text-muted">
         {loadFailed ? "Suggestions unavailable. Reload the page to try again."
           : error ? "Search could not load." : results ? status : "Loading search…"}
       </p>
@@ -88,7 +88,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
         <tools.SearchOptions key={JSON.stringify([query, guidesOnly])} prefix="palette" groups={groups}
           active={active} onChoose={close} />
       )}
-      {!guidesOnly && !shared && <Link prefetch={false} href={fullSearch} onClick={close} className="inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline">
+      {!guidesOnly && !shared && <Link prefetch={false} href={fullSearch} onClick={close} className="inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline">
         Open catalog filters
       </Link>}
     </>

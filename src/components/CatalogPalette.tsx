@@ -72,7 +72,7 @@ export function CatalogPalette() {
       >
         <div className="flex items-center justify-between gap-3">
           <h2 id="palette-title" className="font-serif text-2xl">Search the catalog</h2>
-          <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 px-2 font-sans text-sm text-nitrogen">Close</button>
+          <button type="button" onClick={() => dialog.current?.close()} className="min-h-11 px-2 text-sm text-nitrogen">Close</button>
         </div>
         <PaletteSearch entries={entries} error={error} retry={retry} close={() => dialog.current?.close()} />
       </dialog>}

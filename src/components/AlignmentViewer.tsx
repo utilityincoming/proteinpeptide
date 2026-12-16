@@ -94,12 +94,12 @@ export function AlignmentViewer({ tracks: input }: { tracks: Track[] }) {
   return (
     <section aria-labelledby={`${id}-title`} className="mt-8 rounded-xl border border-rule bg-paper-raised p-4">
       <h2 id={`${id}-title`} className="font-serif text-2xl text-ink">Residue alignment</h2>
-      <p className="mt-1 font-sans text-sm text-muted">
+      <p className="mt-1 text-sm text-muted">
         Each compound is aligned to {reference} (the reference) with a global alignment (match +2, mismatch −1, gap −2), chain by chain in recorded order.
         Chains are never aligned across a boundary. {conserved} of {aligned} columns are conserved across all {tracks.length}.
       </p>
       <div className="mt-3 overflow-x-auto">
-        <table className="w-full min-w-[30rem] border-collapse text-left font-sans text-sm">
+        <table className="w-full min-w-[30rem] border-collapse text-left text-sm">
           <caption className="sr-only">Alignment counts against {reference}</caption>
           <thead>
             <tr className="border-b border-rule text-muted">
@@ -127,15 +127,15 @@ export function AlignmentViewer({ tracks: input }: { tracks: Track[] }) {
           </tbody>
         </table>
       </div>
-      <label className="mt-3 flex min-h-11 items-center gap-2 font-sans text-sm">
+      <label className="mt-3 flex min-h-11 items-center gap-2 text-sm">
         <input type="checkbox" className="size-5" checked={differencesOnly} onChange={(event) => setDifferencesOnly(event.target.checked)} />
         Show differing columns and boundaries only
       </label>
-      <p id={`${id}-help`} className="font-sans text-xs text-muted">
+      <p id={`${id}-help`} className="text-xs text-muted">
         Focus the alignment, then use ← → to move, Home/End for the ends, N / Shift+N for the next or previous differing column.
       </p>
       <div className="mt-2 flex gap-2 rounded-md border border-rule p-2">
-        <ol aria-hidden className="shrink-0 font-sans text-xs leading-5 text-muted">
+        <ol aria-hidden className="shrink-0 text-xs leading-5 text-muted">
           {tracks.map(({ name }) => <li key={name} className="max-w-[9rem] truncate">{name}</li>)}
         </ol>
         <div
@@ -168,7 +168,7 @@ export function AlignmentViewer({ tracks: input }: { tracks: Track[] }) {
           ))}
         </div>
       </div>
-      <p aria-live="polite" className="mt-2 min-h-10 font-sans text-sm text-ink">
+      <p aria-live="polite" className="mt-2 min-h-10 text-sm text-ink">
         {current && describe(current.column, current.index, tracks)}
       </p>
     </section>

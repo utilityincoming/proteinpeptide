@@ -134,7 +134,7 @@ export default async function ComparePairPage({
       <ComparisonOpen pair={slugs} />
       <CompoundJsonLd compound={compoundA} comparison={compoundB} />
       <nav aria-label="Breadcrumb" className="mb-3">
-        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
+        <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-xs text-muted">
           <li>
             <Link href="/" className="underline decoration-rule underline-offset-2 hover:text-nitrogen">
               Home
@@ -171,7 +171,7 @@ export default async function ComparePairPage({
         <input type="hidden" name="compounds" value={`${compoundA.slug},${compoundB.slug}`} />
         <button
           type="submit"
-          className="inline-flex min-h-11 cursor-pointer items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
+          className="inline-flex min-h-11 cursor-pointer items-center text-sm font-semibold text-nitrogen underline underline-offset-4"
         >
           Edit compared compounds
         </button>
@@ -186,7 +186,7 @@ export default async function ComparePairPage({
           Structural and evidence divergence
         </h2>
         <p>{evidenceSummary}</p>
-        <dl className="grid gap-x-4 gap-y-2 font-sans text-sm sm:grid-cols-[auto_1fr]">
+        <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
           <dt className="text-muted">Tiers only on {compoundA.name}</dt>
           <dd>{tierOnlyA.map((tier) => TIER_META[tier].short).join(", ") || "None"}</dd>
           <dt className="text-muted">Tiers only on {compoundB.name}</dt>
@@ -205,7 +205,7 @@ export default async function ComparePairPage({
       {molA.chains.length > 0 && molB.chains.length > 0 ? (
         <AlignmentViewer tracks={[{ name: compoundA.name, chains: molA.chains }, { name: compoundB.name, chains: molB.chains }]} />
       ) : (
-        <p className="mt-8 font-sans text-sm text-muted">
+        <p className="mt-8 text-sm text-muted">
           Residue alignment needs a cited standard-residue sequence on both records.
           {molA.chains.length === 0 && ` ${compoundA.name} has none.`}
           {molB.chains.length === 0 && ` ${compoundB.name} has none.`}

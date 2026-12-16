@@ -60,7 +60,7 @@ export default function BasicsPage() {
     {concepts.map(({ question, answer, figure, detail }) => (
       <section key={question} id={question === "What is a disulfide bridge?" ? "disulfide-bridge" : undefined} className="mt-8 scroll-mt-28 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
         <h2 className="font-serif text-2xl text-ink">{question}</h2>
-        <p className="mt-3 font-sans text-base leading-relaxed text-ink-soft">{answer}</p>
+        <p className="mt-3 text-base leading-relaxed text-ink-soft">{answer}</p>
         {figure}
         {detail && <p className="mt-4 text-sm leading-relaxed text-muted">{detail}</p>}
       </section>

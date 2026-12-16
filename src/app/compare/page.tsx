@@ -45,9 +45,9 @@ export default function ComparePage() {
                 className="group grid grid-cols-[1fr_auto] items-center gap-x-3 gap-y-1 px-4 py-4 hover:bg-nitrogen-wash sm:grid-cols-[1.3fr_1fr_auto] sm:px-5">
                 <span>
                   <span className="block font-serif text-xl text-nitrogen group-hover:underline">{first.name} vs {second.name}</span>
-                  <span className="font-sans text-sm text-ink-soft">{pair.focus}</span>
+                  <span className="text-sm text-ink-soft">{pair.focus}</span>
                 </span>
-                <span className="col-start-1 font-sans text-sm font-semibold text-reference sm:col-start-auto">
+                <span className="col-start-1 text-sm font-semibold text-reference sm:col-start-auto">
                   {trials.map(t => t.chart.trial).join(" · ")}
                   <span data-study-context="" className="mt-1 block font-normal text-ink">{context}</span>
                 </span>
@@ -57,7 +57,7 @@ export default function ComparePage() {
           ))}
         </ul>
         <Link href="/clinical-research?comparison=1" prefetch={false}
-          className="mt-2 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen hover:underline">
+          className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen hover:underline">
           Search these studies by endpoint, compound or year →
         </Link>
       </section>

@@ -44,7 +44,7 @@ export function Explorer() {
     setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
   return (
-    <div className="mt-7 grid items-start gap-6 font-sans text-sm lg:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="mt-7 grid items-start gap-6 text-sm lg:grid-cols-[17rem_minmax(0,1fr)]">
       <aside aria-label="Filters" className="space-y-4 rounded-xl border border-rule bg-paper-raised p-4">
         <div className="flex items-center justify-between">
           <h2 className="font-serif text-2xl">Filters</h2>
@@ -101,7 +101,7 @@ export function Explorer() {
         ))}
         <p className="text-xs leading-relaxed text-muted">Ranges exclude missing values. Equal bounds match an exact value.</p>
       </aside>
-      <section id="matches" tabIndex={-1} className="min-w-0 scroll-mt-[calc(var(--site-header-height,9rem)+1rem)]" aria-label="Results">
+      <section id="matches" tabIndex={-1} className="min-w-0 scroll-mt-[calc(var(--sticky-header-offset,9rem)+1rem)]" aria-label="Results">
         <div className="flex flex-wrap items-center justify-between gap-x-4 border-b border-rule pb-3">
           <h2 role="status" className="font-serif text-2xl">{error ? "Catalog unavailable" : !entries ? "Loading…" : issue || (rows.length + " of " + entries.length + " compounds")}</h2>
           <select aria-label="Sort results" className={field + " sm:w-auto"} value={params.get("sort") ?? "name"} onChange={e => update("sort", e.target.value)}>

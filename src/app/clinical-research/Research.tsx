@@ -86,7 +86,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
   const comparisonCount = new Set(results.flatMap(row => row.comparisons.map(link => link.href))).size;
   const count = new Set(results.map(r => r.key)).size;
   return <>
-    <div className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-rule bg-paper-raised p-4 font-sans text-base font-semibold sm:grid-cols-3">
+    <div className="grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl border border-rule bg-paper-raised p-4 text-base font-semibold sm:grid-cols-3">
       <label className="col-span-full">Search trials, findings, names or PMID
         <input type="search" className={field} value={filters.q} onChange={e => update({ q: e.target.value })} />
       </label>
@@ -134,7 +134,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
       </label>
     </div>
     {active.length > 0 && (
-      <div role="group" aria-label="Active filters" className="mt-3 flex flex-wrap gap-2 font-sans text-sm">
+      <div role="group" aria-label="Active filters" className="mt-3 flex flex-wrap gap-2 text-sm">
         {active.map(({ key, label, clear }) => (
           <button key={key} type="button" aria-label={`Remove ${label} filter`}
             className="inline-flex min-h-11 max-w-full items-center gap-2 rounded-full bg-nitrogen-wash px-3 text-nitrogen hover:underline"
@@ -149,13 +149,13 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
         ))}
       </div>
     )}
-    <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 font-sans text-sm">
+    <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 text-sm">
       {query && <CopySearchLink key={query} query={query} />}
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
       <button ref={resetButton} className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
     {filters.comparison && (
-      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 font-sans text-sm">
+      <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 text-sm">
         <span role="status">{comparisonCount} matching {comparisonCount === 1 ? "comparison" : "comparisons"}</span>
         <Link href="/compare#clinical-comparisons" prefetch={false}
           className="inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">

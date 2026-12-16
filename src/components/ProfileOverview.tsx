@@ -20,7 +20,7 @@ export function MolecularFacts({ compound, molecular, compact = false }: {
 }) {
   const { count, precursorCount } = molecular;
   return (
-    <dl className={`mt-4 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule font-sans [overflow-wrap:anywhere] [&>div]:bg-paper [&>div]:px-4 [&>div]:py-3 [&_dt]:text-sm [&_dt]:text-muted [&_dd]:mt-1 [&_dd]:font-semibold [&_dd]:text-ink ${compact ? "" : "sm:grid-cols-2"}`}>
+    <dl className={`mt-4 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule [overflow-wrap:anywhere] [&>div]:bg-paper [&>div]:px-4 [&>div]:py-3 [&_dt]:text-sm [&_dt]:text-muted [&_dd]:mt-1 [&_dd]:font-semibold [&_dd]:text-ink ${compact ? "" : "sm:grid-cols-2"}`}>
       <div>
         <dt>Residue count</dt>
         <dd className="tabular-nums">
@@ -51,7 +51,7 @@ export function MolecularFacts({ compound, molecular, compact = false }: {
 export function ProfileDetails({ compound, layout }: { compound: Compound; layout: Layout }) {
   if (layout.lead === "identity") return null;
   return (
-    <aside className="min-w-0 rounded-xl border border-rule bg-paper-raised p-5 font-sans text-base sm:p-6">
+    <aside className="min-w-0 rounded-xl border border-rule bg-paper-raised p-5 text-base sm:p-6">
       {layout.lead === "clinical" && (
         <>
           <h2 className="font-serif text-2xl">Molecular identity</h2>
@@ -79,7 +79,7 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
   const { href } = provenance(finding);
   return (
     <section id={chart ? "clinical-chart" : "evidence-summary"} tabIndex={-1} aria-labelledby="summary-title" className="min-w-0 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
-      <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
         <TierBadge tier={finding.tier} />
         <a href={`#claim-${finding.id}`} className="inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
           View claim{chart && <span className="sr-only"> for {chart.trial}</span>} →</a>
@@ -90,12 +90,12 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
       <p className="mt-3 max-w-prose text-[1.075rem] leading-relaxed text-ink">{finding.highlight ?? finding.summary ?? finding.text}</p>
       {chart && finding.url && <TrialChart chart={chart} url={finding.url} />}
       {finding.limitation && (
-        <div className="mt-5 rounded-r-lg border-l-4 border-reference bg-reference/5 px-4 py-3 font-sans text-base text-ink-soft">
+        <div className="mt-5 rounded-r-lg border-l-4 border-reference bg-reference/5 px-4 py-3 text-base text-ink-soft">
           <h3 className="font-semibold text-reference">Limits of the evidence</h3>
           <p className="mt-1 leading-relaxed">{finding.limitation}</p>
         </div>
       )}
-      <div className="mt-5 border-t border-rule pt-4 font-sans text-sm leading-relaxed [overflow-wrap:anywhere]">
+      <div className="mt-5 border-t border-rule pt-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
         <h3 className="font-semibold text-ink">Source</h3>
         <p className="mt-1">
           {href ? (
@@ -110,7 +110,7 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
         .filter(({ trials }) => trials.some(trial => trial.chart === chart))
         .map(({ slugs, first, second }) => (
           <Link key={slugs} href={`/compare/${slugs}#clinical-studies`} prefetch={false}
-            className="mt-2 inline-flex min-h-11 items-center font-sans font-semibold text-nitrogen hover:underline">
+            className="mt-2 inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
             Compare {first.name} and {second.name} studies →
           </Link>
         ))}
@@ -120,7 +120,7 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
 
 export function ResidueGrid({ tokens }: { tokens: string[] }) {
   return (
-    <ol aria-label="Residues in sequence order" className="grid grid-cols-6 gap-1 font-sans sm:grid-cols-8 sm:gap-1.5">
+    <ol aria-label="Residues in sequence order" className="grid grid-cols-6 gap-1 sm:grid-cols-8 sm:gap-1.5">
       {tokens.map((token, index) => (
         <li key={index} className={`rounded-md px-0.5 py-1 text-center font-semibold [overflow-wrap:anywhere] bg-nitrogen-wash text-nitrogen ${token.length > 8 ? "col-span-3" : token.length > 3 ? "col-span-2" : ""}`}>
           <span className="block text-xs font-normal text-muted">{index + 1}</span>{token}

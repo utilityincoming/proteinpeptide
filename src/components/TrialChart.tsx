@@ -13,7 +13,7 @@ export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string })
   }
 
   return (
-    <figure className="mt-5 font-sans text-sm" data-trial={chart.trial} aria-describedby={captionId}>
+    <figure className="mt-5 text-sm" data-trial={chart.trial} aria-describedby={captionId}>
       <figcaption id={captionId} className="font-semibold leading-relaxed">{chart.caption}</figcaption>
       {negative && (
         <p className="mt-1 text-ink-soft">Bars extend left from zero to show decreases from baseline.</p>
@@ -59,7 +59,7 @@ export function StudyDetails({ study }: { study: Chart["study"] }) {
   ];
 
   return (
-    <details className="group/study mt-4 rounded-lg border border-rule font-sans">
+    <details className="group/study mt-4 rounded-lg border border-rule">
       <summary className="flex min-h-12 list-none items-center justify-between gap-2 rounded-lg bg-nitrogen-wash px-4 py-3 text-nitrogen hover:underline [&::-webkit-details-marker]:hidden">
         <span className="flex flex-wrap items-baseline gap-x-3">
           <span className="text-base font-semibold">Study details</span>

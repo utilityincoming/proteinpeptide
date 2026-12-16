@@ -131,7 +131,7 @@ export function ComparisonVisualDiff({
         if (!partner) return null;
         return (
           <div key={chain.name} className="space-y-2">
-            <label className="flex min-h-11 items-center gap-2 font-sans text-sm text-ink-soft">
+            <label className="flex min-h-11 items-center gap-2 text-sm text-ink-soft">
               <input type="checkbox" className="sequence-zoom" />
               Enlarge {chain.name.toLowerCase()} tracks
             </label>

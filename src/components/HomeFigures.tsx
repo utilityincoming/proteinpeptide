@@ -29,8 +29,8 @@ export function PeptideBackbone() {
   return (
     <figure id="tripeptide" tabIndex={-1} className="scroll-mt-24 overflow-hidden rounded-2xl border border-rule bg-paper-raised text-ink-soft shadow-[0_18px_40px_-25px_#344d71]">
       <figcaption className="border-b border-rule px-4 py-4 sm:px-6">
-        <h2 className="font-serif text-xl text-ink">Tripeptide backbone</h2>
-        <p className="mt-1 font-sans text-sm">Three residues linked by two peptide bonds</p>
+        <h3 className="font-serif text-xl text-ink">Tripeptide backbone</h3>
+        <p className="mt-1 text-sm">Three residues linked by two peptide bonds</p>
       </figcaption>
       <div className="backbone-grid bg-nitrogen-wash/40 px-2 py-4 sm:px-4">
         <svg
@@ -106,7 +106,7 @@ export function PeptideBackbone() {
           </g>
         </svg>
       </div>
-      <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-rule px-4 py-4 font-sans text-sm sm:px-6">
+      <ul className="flex flex-wrap gap-x-5 gap-y-2 border-t border-rule px-4 py-4 text-sm sm:px-6">
         <li className="flex items-center gap-2">
           <span aria-hidden className="size-2.5 rounded-full border border-nitrogen bg-[#93bdf8]" />
           Nitrogen
@@ -132,13 +132,13 @@ export function PeptideBackbone() {
 export function TierScale() {
   return (
     <figure>
-      <figcaption className="font-sans text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
+      <figcaption className="text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
         Evidence tiers
       </figcaption>
       <ol className="mt-4 space-y-2.5">
         {EVIDENCE_TIERS.map((tier) => (
           <li key={tier} className="grid grid-cols-[5rem_1fr] items-center gap-3">
-            <span aria-hidden className="font-sans text-sm font-medium text-ink">{TIER_META[tier].short}</span>
+            <span aria-hidden className="text-sm font-medium text-ink">{TIER_META[tier].short}</span>
             <span className="sr-only">{TIER_META[tier].label}, weight {WEIGHT[tier]}</span>
             <span aria-hidden className="block h-2.5 rounded-full bg-rule/60">
               <span
@@ -152,7 +152,7 @@ export function TierScale() {
           </li>
         ))}
       </ol>
-      <p className="mt-3 font-sans text-xs leading-relaxed text-muted">
+      <p className="mt-3 text-xs leading-relaxed text-muted">
         Bar length shows the weight assigned to each type of evidence by the schema.
       </p>
     </figure>
@@ -165,8 +165,8 @@ export function EvidenceDateFigure() {
       <figcaption className="font-serif text-xl text-ink">
         Evidence tier and source date
       </figcaption>
-      <table className="mt-4 w-full table-fixed border-collapse text-center font-sans text-sm leading-snug text-ink">
-        <caption className="mb-2 text-left font-sans text-sm text-muted">Two example claims</caption>
+      <table className="mt-4 w-full table-fixed border-collapse text-center text-sm leading-snug text-ink">
+        <caption className="mb-2 text-left text-sm text-muted">Two example claims</caption>
         <thead>
           <tr>
             <th scope="col" className="w-1/2 border-b border-rule pb-2 text-left font-semibold">Evidence tier</th>
@@ -187,7 +187,7 @@ export function EvidenceDateFigure() {
           </tr>
         </tbody>
       </table>
-      <p className="mt-2 font-sans text-sm leading-relaxed text-ink-soft">
+      <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         Source dates are recorded separately from evidence tiers.
       </p>
     </figure>

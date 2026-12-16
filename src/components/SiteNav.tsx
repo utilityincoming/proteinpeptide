@@ -31,18 +31,30 @@ export function SiteNav() {
   useEffect(() => {
     const header = document.getElementById("site-header");
     if (!header) return;
-    const observer = new ResizeObserver(() => {
-      document.documentElement.style.setProperty("--site-header-height", `${header.offsetHeight}px`);
-    });
+    const root = document.documentElement.style;
+    const measure = () => {
+      const height = Math.ceil(header.getBoundingClientRect().height);
+      root.setProperty("--sticky-header-offset", height + "px");
+      if (panel === "Menu") root.setProperty("--site-header-height", height + "px");
+      else root.removeProperty("--site-header-height");
+    };
+    measure();
+    const observer = new ResizeObserver(measure);
     observer.observe(header);
+    window.addEventListener("resize", measure);
+    window.addEventListener("orientationchange", measure);
     const desktop = window.matchMedia("(min-width: 64rem)");
     const close = () => setPanel(null);
     desktop.addEventListener("change", close);
     return () => {
       observer.disconnect();
+      window.removeEventListener("resize", measure);
+      window.removeEventListener("orientationchange", measure);
+      root.removeProperty("--site-header-height");
+      root.removeProperty("--sticky-header-offset");
       desktop.removeEventListener("change", close);
     };
-  }, []);
+  }, [panel]);
 
   useEffect(() => {
     if (!panel) return;
@@ -82,7 +94,7 @@ export function SiteNav() {
   const tools = ["/explore", "/molecular-reference", "/clinical-research", "/regulatory"].includes(pathname);
 
   return (
-    <nav ref={nav} aria-label="Main navigation" className="flex items-center font-sans lg:flex-1 lg:gap-8"
+    <nav ref={nav} aria-label="Main navigation" className="flex items-center lg:flex-1 lg:gap-8"
       onClick={event => {
         if (event.target instanceof Element && event.target.closest("a")) setPanel(null);
       }}>
@@ -99,7 +111,7 @@ export function SiteNav() {
         <Link prefetch={false} href="/tools" aria-current={pathname === "/tools" ? "page" : tools ? "location" : undefined} className={primary}>
           <span className="lg:hidden">Research tools</span><span className="hidden lg:inline">Tools</span>
         </Link>
-        <div className="lg:hidden"><CompareNav /></div>
+        <CompareNav className={primary + " justify-between gap-2 lg:order-last"} />
         {groups.map(({ name, links }) => (
           <div key={name} className="relative" onBlur={event => {
             if (panel === name && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setPanel(null);
@@ -119,7 +131,6 @@ export function SiteNav() {
             </div>
           </div>
         ))}
-        <div className="hidden lg:block"><CompareNav /></div>
       </div>
       <CatalogPalette />
     </nav>

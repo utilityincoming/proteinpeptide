@@ -139,15 +139,15 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
   return (
     <section id="clinical-studies" aria-labelledby="study-comparison-title" className="mt-7 scroll-mt-24">
       <h2 id="study-comparison-title" className="font-serif text-3xl">Clinical trials side by side</h2>
-      <p data-study-context="" className="mt-3 inline-block rounded-lg bg-nitrogen-wash px-3 py-2 font-sans text-sm font-semibold text-ink">
+      <p data-study-context="" className="mt-3 inline-block rounded-lg bg-nitrogen-wash px-3 py-2 text-sm font-semibold text-ink">
         {context}
       </p>
       <p className="mt-2 leading-relaxed text-ink-soft">
         {pair.intro}
       </p>
       <div className="mt-4 -mx-2 rounded-xl border sm:mx-0 border-rule bg-paper-raised">
-        <table aria-labelledby="study-comparison-title" className="w-full table-fixed border-separate border-spacing-0 text-left font-sans text-sm leading-relaxed text-ink-soft [overflow-wrap:anywhere] sm:text-base">
-          <thead className="sticky top-[var(--site-header-height,0px)] z-10">
+        <table aria-labelledby="study-comparison-title" className="w-full table-fixed border-separate border-spacing-0 text-left text-sm leading-relaxed text-ink-soft [overflow-wrap:anywhere] sm:text-base">
+          <thead className="sticky top-[var(--sticky-header-offset,0px)] z-10">
             <tr>
               {trials.map(({ record, chart }) => (
                 <th key={chart.pmid} scope="col" className="border-b-2 border-rule bg-paper-raised px-2.5 py-3 align-top first:rounded-tl-xl last:rounded-tr-xl last:border-l sm:px-5 sm:py-4">
@@ -204,7 +204,7 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
           <p className="mt-3 border-l-2 border-reference pl-3 leading-relaxed text-ink-soft">
             {headToHead.claim.limitation} This separate trial cannot establish which drug prevents more cardiovascular events.
           </p>
-          <a className="mt-2 inline-flex min-h-11 items-center font-sans text-sm text-nitrogen underline underline-offset-4"
+          <a className="mt-2 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4"
             href={headToHead.claim.locator?.url ?? headToHead.claim.url}>
             {headToHead.claim.source}
           </a>

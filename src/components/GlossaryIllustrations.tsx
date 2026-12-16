@@ -20,7 +20,7 @@ type Entry = {
 
 function Art({ title, description, children }: { title: string; description: string; children: ReactNode }) {
   return (
-    <svg role="img" aria-label={title} viewBox="0 0 320 170" className="block h-auto w-full font-sans" fontSize="11">
+    <svg role="img" aria-label={title} viewBox="0 0 320 170" className="block h-auto w-full" fontSize="11">
       <title>{title}</title>
       <desc>{description}</desc>
       {children}
@@ -223,9 +223,9 @@ export function GlossaryIllustrations() {
       {entries.map(({ id, term, definition, description, caption, drawing }) => (
         <div key={id} id={id} className="scroll-mt-24 rounded-xl border border-rule bg-paper-raised p-4">
           <Art title={term} description={description}>{drawing}</Art>
-          <p className="mt-2 font-sans text-xs uppercase tracking-wide text-muted">{caption}</p>
+          <p className="mt-2 text-xs uppercase tracking-wide text-muted">{caption}</p>
           <dt className="mt-1 font-serif text-xl text-ink">{term}</dt>
-          <dd className="mt-1 font-sans text-base leading-relaxed text-ink-soft">{definition}</dd>
+          <dd className="mt-1 text-base leading-relaxed text-ink-soft">{definition}</dd>
         </div>
       ))}
     </dl>

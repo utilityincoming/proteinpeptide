@@ -62,7 +62,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
         ) : null}
       </div>
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[40rem] text-left font-sans text-sm">
+        <table className="w-full min-w-[40rem] text-left text-sm">
           <caption className="sr-only">
             Compound records in this molecular class
           </caption>
