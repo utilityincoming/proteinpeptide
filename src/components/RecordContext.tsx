@@ -21,7 +21,7 @@ export function Breadcrumbs({ compound }: { compound: Compound }) {
       <ol className="flex flex-wrap items-center gap-x-1.5 gap-y-1 font-sans text-xs text-muted">
         {crumbs.map((crumb) => (
           <li key={crumb.href} className="flex items-center gap-x-1.5">
-            <Link
+            <Link prefetch={false}
               href={crumb.href}
               className="underline decoration-rule underline-offset-2 hover:text-nitrogen hover:decoration-nitrogen"
             >
@@ -56,13 +56,13 @@ export function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: b
         {showPlaceholders && " A placeholder citation still needs checking against the original document."}
       </p>
       <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 font-sans text-sm">
-        <Link href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
+        <Link prefetch={false} href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
           How we cite claims
         </Link>
         <a href="https://americanpeptide.org/standards/evidence-tier/0.1.1" className="font-semibold text-nitrogen underline underline-offset-4">
           Evidence Tier Schema 0.1.1
         </a>
-        <Link href="/trust" className="font-semibold text-nitrogen underline underline-offset-4">
+        <Link prefetch={false} href="/trust" className="font-semibold text-nitrogen underline underline-offset-4">
           Editorial standards
         </Link>
       </p>

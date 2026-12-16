@@ -68,7 +68,7 @@ export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
             Molecular class
           </dt>
-          <dd className="mt-1 font-sans text-sm text-ink"><Link href={classPath(compound.molecularClass)} className="text-nitrogen underline">{classLabel}</Link></dd>
+          <dd className="mt-1 font-sans text-sm text-ink"><Link prefetch={false} href={classPath(compound.molecularClass)} className="text-nitrogen underline">{classLabel}</Link></dd>
         </div>
         <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">
@@ -85,13 +85,13 @@ export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
         {isStub(compound) && <div>
           <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Other records in this class</dt>
           <dd><ul>{compoundsInClass(compound.molecularClass).filter((entry) => entry.slug !== compound.slug).map((entry) => (
-            <li key={entry.slug}><Link href={`/compounds/${entry.slug}`} className="text-nitrogen underline">{entry.name}</Link></li>
+            <li key={entry.slug}><Link prefetch={false} href={`/compounds/${entry.slug}`} className="text-nitrogen underline">{entry.name}</Link></li>
           ))}</ul></dd>
         </div>}
         {compound.slug.startsWith("insulin-") && molecular.chains.length > 0 && (
           <div className="text-sm">
             <dt className="font-sans text-xs font-semibold tracking-wider text-muted uppercase">Parent sequence</dt>
-            <dd><Link className="text-nitrogen underline" href="/compounds/insulin#claim-insulin-uniprot">
+            <dd><Link prefetch={false} className="text-nitrogen underline" href="/compounds/insulin#claim-insulin-uniprot">
               REF · UniProtKB P01308 · Mature insulin chains
             </Link></dd>
           </div>

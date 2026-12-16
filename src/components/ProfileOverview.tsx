@@ -23,7 +23,7 @@ export function ProfileDetails({ compound, layout }: { compound: Compound; layou
           <dl className="mt-2 divide-y divide-rule text-ink-soft [&>div]:flex [&>div]:justify-between [&>div]:gap-3 [&>div]:py-2.5 [&_dd]:text-right [&_dd]:font-semibold">
             <div><dt>Type</dt><dd>{SUBSTANCE_KIND_LABEL[compound.kind]}</dd></div>
             <div><dt>Residues</dt><dd>{count ?? "Not recorded"}</dd></div>
-            <div><dt>Class</dt><dd><Link href={classPath(compound.molecularClass)} className="text-nitrogen hover:underline">{CLASS_META[compound.molecularClass].label}</Link></dd></div>
+            <div><dt>Class</dt><dd><Link prefetch={false} href={classPath(compound.molecularClass)} className="text-nitrogen hover:underline">{CLASS_META[compound.molecularClass].label}</Link></dd></div>
           </dl>
           <a href="#architecture" className="inline-block py-2 font-semibold text-nitrogen hover:underline">Explore structure →</a>
         </>
@@ -37,7 +37,7 @@ export function ProfileDetails({ compound, layout }: { compound: Compound; layou
               <span className="text-sm font-normal text-ink-soft">{claims.length} {claims.length === 1 ? "claim" : "claims"} →</span>
             </a>
           ))}
-          <Link className="mt-4 inline-block text-sm font-semibold text-nitrogen hover:underline" href="/method#evidence-tiers">How to read the tiers →</Link>
+          <Link prefetch={false} className="mt-4 inline-block text-sm font-semibold text-nitrogen hover:underline" href="/method#evidence-tiers">How to read the tiers →</Link>
         </>
       )}
     </aside>

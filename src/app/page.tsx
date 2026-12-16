@@ -77,7 +77,7 @@ export default function HomePage() {
               Protein and peptide <span className="block text-nitrogen">catalog</span>
             </h1>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
-              Find a compound, compare studies and follow the evidence back to its source.
+              Find a compound, <Link prefetch={false} href="/compare#clinical-comparisons" className="text-nitrogen underline underline-offset-4">compare studies</Link> and follow the evidence back to its source.
             </p>
             <HomeSearch />
           </div>

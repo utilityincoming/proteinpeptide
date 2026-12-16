@@ -90,7 +90,7 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
           </ul>
         </details>
       )}
-      <Link
+      <Link prefetch={false}
         href="/#record"
         className="mt-4 inline-flex min-h-11 items-center font-sans text-sm font-semibold text-nitrogen underline underline-offset-4"
       >

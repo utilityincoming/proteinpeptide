@@ -46,7 +46,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <p className="font-sans text-xs font-semibold tracking-widest text-reference uppercase">
-                {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link href={classPath(compound.molecularClass)} className="hover:underline">{classLabel}</Link> · {MARKET_META[compound.market].label}
+                {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link prefetch={false} href={classPath(compound.molecularClass)} className="hover:underline">{classLabel}</Link> · {MARKET_META[compound.market].label}
               </p>
               <h1 className="mt-1 font-serif text-4xl leading-tight tracking-tight text-ink [overflow-wrap:anywhere] sm:text-[3.25rem]">{compound.name}</h1>
               {compound.aliases.length > 0 && compound.slug !== "insulin" && compound.slug !== "insulin-lispro" && (
@@ -74,9 +74,9 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
               </ul>
               <p>{visibleClaims.length - checks.length} citations without a recorded passage check.</p>
               <p className="mt-3">
-                <Link className="underline" href="/method#regulatory">How to read regulatory status</Link>
-                {" · "}<Link className="underline" href="/trust#passage-checks">What a passage check means</Link>
-                {" · "}<Link className="underline" href="/trust#corrections">Corrections policy</Link>
+                <Link prefetch={false} className="underline" href="/method#regulatory">How to read regulatory status</Link>
+                {" · "}<Link prefetch={false} className="underline" href="/trust#passage-checks">What a passage check means</Link>
+                {" · "}<Link prefetch={false} className="underline" href="/trust#corrections">Corrections policy</Link>
               </p>
             </details>
           )}
@@ -138,7 +138,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
               </div>
               <p className="mt-4 border-l-2 border-rule pl-3 font-sans text-sm leading-relaxed text-muted">
                 Each entry lists its source and{" "}
-                <Link href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
+                <Link prefetch={false} href="/glossary#evidence-tier" className="text-nitrogen underline underline-offset-2">
                   evidence tier
                 </Link>{" "}
                 with a document date, registry lookup date, or an explicit date status.
