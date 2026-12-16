@@ -12,7 +12,7 @@ const notices = new Map<string, Notice>([
   ["39814420", {
     citation: "BMJ · TESTS trial",
     href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/",
-    detail: "PubMed and the archived article agree on the mortality rates but report different hazard ratios. We omit the hazard ratio pending verification.",
+    detail: "The BMJ corrected the 28-day mortality hazard ratio to 0.97 (95% confidence interval 0.76 to 1.24). The PubMed abstract still lists the earlier estimate.",
   }],
 ]);
 

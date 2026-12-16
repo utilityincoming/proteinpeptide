@@ -1027,7 +1027,7 @@ test("correction notices distinguish unresolved papers from reviewed studies", (
   for (const id of ["22397653", "25018121", "7984236", "9820297"]) {
     assert.ok(correctionNotice(id)?.citation);
   }
-  assert.match(correctionNotice("39814420")?.detail ?? "", /different hazard ratios/);
+  assert.match(correctionNotice("39814420")?.detail ?? "", /0\.97 .*0\.76 to 1\.24/);
   for (const id of [undefined, "38095657", "37786396", "11371646", "28118431"]) {
     assert.equal(correctionNotice(id), undefined);
   }
@@ -1140,9 +1140,9 @@ test("identity profiles omit findings and ignore placeholder studies", () => {
 test("trial charts require a checked matching clinical source and limitation", () => {
   const plotted = compounds.filter(c => profileLayout(c).chart);
   assert.deepEqual(plotted.map(c => c.slug).sort(), [
-    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "dulaglutide", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
+    "becaplermin", "cagrilintide", "calcitonin", "darbepoetin", "dulaglutide", "egf", "epo", "exenatide", "filgrastim", "goserelin", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine",
     "lanreotide", "liraglutide", "lixisenatide", "mazdutide", "octreotide", "palifermin", "pasireotide",
-    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "tirzepatide",
+    "pegfilgrastim", "plecanatide", "retatrutide", "semaglutide", "survodutide", "teduglutide", "teriparatide", "thymosin-alpha-1", "tirzepatide",
   ]);
   for (const record of plotted) {
     for (const { chart, finding } of profileLayout(record).studies) {
@@ -1182,6 +1182,7 @@ test("trial axes contain all estimates and label comparator groups explicitly", 
 
 test("study details keep total participants distinct from analysis and arm counts", () => {
   const totals = new Map([
+    ["29902542", 167], ["17108343", 1432], ["39814420", 1106],
     ["34798060", 706], ["38330987", 387], ["38092790", 248],
     ["9589248", 382], ["10996576", 1255], ["11346808", 1637], ["22982184", 86],
     ["28169285", 1394], ["37366315", 338], ["25738668", 257], ["19880844", 4038],
@@ -1332,7 +1333,9 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
     hba1c: ["52-week trial", "AWARD-6", "GetGoal Duo-2", "GetGoal-X", "SURPASS-2"],
     weight: ["Cagrilintide phase 2", "Mazdutide phase 2", "Retatrutide phase 2", "STEP 1", "SURMOUNT-5", "Survodutide phase 2"],
     "vertebral-fractures": ["Fracture prevention trial", "PROOF"],
-    "wound-closure": ["Diabetic ulcer trial"],
+    "wound-closure": ["Diabetic ulcer trial", "EGF foot ulcer trial"],
+    "death-cardiovascular": ["CHOIR"],
+    mortality: ["TESTS"],
     "parenteral-support": ["STEPS"],
     "bowel-response": ["Plecanatide phase 3"],
     "ovarian-failure": ["POEMS/S0230"],
@@ -1450,4 +1453,20 @@ test("phase 2 weight results preserve analysis groups and the placebo gain", () 
   assert.deepEqual(study("cagrilintide").arms, ["cagrilintide", "liraglutide"]);
   assert.equal(study("cagrilintide").comparator, "Active and placebo controls");
   assert.equal(study("survodutide").study.registryId, "NCT04667377");
+});
+
+test("wound healing, hemoglobin targets and sepsis retain their analysis units", () => {
+  const chart = (slug: string) => trialIndex.find(t => t.slug === slug)!;
+  const choir = chart("choir");
+  assert.equal(choir.unit, " events");
+  assert.equal(choir.comparator, "Hemoglobin targets");
+  assert.deepEqual(choir.groups.map(([, n]) => n), [125, 97]);
+  const egf = chart("egf-foot-ulcer");
+  assert.equal(egf.duration, "Up to 12 weeks");
+  assert.deepEqual(egf.groups.map(([, n]) => n), [73.2, 50.6]);
+  const tests = chart("tests");
+  assert.match(tests.study.design, /1,089/);
+  assert.match(tests.caption, /no clear survival benefit/);
+  assert.deepEqual(tests.groups.map(([, n]) => n),
+    [127 / 542, 132 / 547].map(n => Number((100 * n).toFixed(1))));
 });

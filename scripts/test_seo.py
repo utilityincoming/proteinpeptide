@@ -215,7 +215,12 @@ class ProductionSEO(unittest.TestCase):
                 links = [a.get("href") for tag, a in page.tags if tag == "a"]
                 self.assertIn("https://pubmed.ncbi.nlm.nih.gov/28118431/", links)
                 self.assertIn("whether this correction affects the cited finding", page.html)
-        self.assertIn("report different hazard ratios", Page("/compounds/thymosin-alpha-1").html)
+        for path in ("/compounds/thymosin-alpha-1", "/trials/tests"):
+            html = Page(path).html
+            self.assertIn("0.97 (95% confidence interval 0.76 to 1.24)", html)
+            self.assertIn("PMC12123687", html)
+        self.assertIn("Higher target (13.5 g/dL) vs Lower target (11.3 g/dL)", Page("/trials/choir").html)
+        self.assertIn("Saline placebo spray", Page("/trials/egf-foot-ulcer").html)
         self.assertNotIn("Journal correction", Page("/compounds/insulin-lispro").html)
 
     def test_passage_disclosure(self):

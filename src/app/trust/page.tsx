@@ -110,6 +110,7 @@ export default function TrustPage() {
         <h2 className="font-serif text-2xl">Publication history</h2>
         <p className="mt-2 text-sm text-muted">Selected catalog changes by edition date. Individual records list their own review dates.</p>
         <ul className="mt-4 space-y-3">
+          <li>2026-12-16 · Added the EGF foot ulcer trial, CHOIR and <Link className={linkStyle} href="/trials/tests">TESTS</Link>. The TESTS citation now gives the BMJ’s corrected estimate for 28-day mortality.</li>
           <li>2026-12-16 · Added phase 2 <Link className={linkStyle} href="/clinical-research?endpoint=weight">weight change charts</Link> for cagrilintide, mazdutide and survodutide. The mazdutide chart shows weight gain and loss on opposite sides of zero.</li>
           <li>2026-12-16 · Added eight trial charts, including <Link className={linkStyle} href="/trials/poems-s0230">POEMS/S0230</Link> and <Link className={linkStyle} href="/trials/treat">TREAT</Link>. The PROOF and TREAT charts show percentages calculated from published counts.</li>
           <li>2026-12-16 · Added <Link className={linkStyle} href="/trials/surmount-5">SURMOUNT-5</Link> to

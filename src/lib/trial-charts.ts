@@ -13,7 +13,7 @@ export type TrialChart = {
     registryId?: string;
   };
   control?: string;
-  unit: " L/week" | "%" | " pp" | " months";
+  unit: " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
   groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
@@ -292,6 +292,49 @@ const charts = {
     unit: " pp", decimals: 2, scaleEnd: -2,
     groups: [["Lixisenatide", -0.79], ["Exenatide", -0.96, "comparator"]],
   },
+  egf: {
+    claim: "pmid-29902542", pmid: "29902542", trial: "EGF foot ulcer trial",
+    study: {
+      participants: 167,
+      population: "Adults with chronic diabetic foot ulcers at six medical centers.",
+      design: "The double-blind phase 3 trial randomly assigned 82 adults to topical recombinant human EGF spray and 85 to saline spray. Both groups received routine wound care.",
+      endpoint: "Percentage of participants whose foot ulcer healed completely during up to 12 weeks of treatment.",
+      chartLimit: "The percentages describe complete healing. The researchers separately measured the time it took for an ulcer to shrink by half.",
+    },
+    title: "Complete foot ulcer healing within 12 weeks",
+    caption: "Participants whose ulcers healed completely with routine wound care and the assigned spray.",
+    unit: "%", decimals: 1, scaleEnd: 100,
+    groups: [["Topical EGF spray", 73.2], ["Saline placebo spray", 50.6, "comparator"]],
+  },
+  epo: {
+    claim: "pmid-17108343", pmid: "17108343", trial: "CHOIR",
+    control: "Hemoglobin targets",
+    study: {
+      participants: 1432, registryId: "NCT00211120",
+      population: "People with chronic kidney disease and anemia.",
+      design: "This open-label trial randomly assigned 715 participants to the higher hemoglobin target and 717 to the lower target. Both groups received epoetin alfa.",
+      endpoint: "The primary outcome combined death, heart attack, stroke and hospitalization for heart failure without renal replacement therapy.",
+      chartLimit: "The bars show event counts. The reported hazard ratio also accounts for the time until an event occurred. The combined outcome cannot show how each component differed.",
+    },
+    title: "Deaths and cardiovascular events in CHOIR",
+    caption: "Primary outcome events by hemoglobin target over a median study duration of 16 months.",
+    unit: " events", decimals: 0, scaleEnd: 150,
+    groups: [["Higher target (13.5 g/dL)", 125], ["Lower target (11.3 g/dL)", 97, "comparator"]],
+  },
+  "thymosin-alpha-1": {
+    claim: "pmid-39814420", pmid: "39814420", trial: "TESTS",
+    study: {
+      participants: 1106, registryId: "NCT02867267",
+      population: "Adults aged 18 to 85 with sepsis at 22 centers in China.",
+      design: "The double-blind phase 3 trial randomly assigned 1,106 adults to thymosin alpha-1 or placebo. The analysis included 1,089 participants who received at least one dose.",
+      endpoint: "Death from any cause within 28 days of randomization. There were 127 deaths among 542 participants receiving thymosin alpha-1 and 132 among 547 receiving placebo.",
+      chartLimit: "The confidence interval for the corrected hazard ratio includes 1. The data remain compatible with both lower and higher mortality.",
+    },
+    title: "28-day mortality in adults with sepsis",
+    caption: "Deaths from any cause by day 28. The trial found no clear survival benefit.",
+    unit: "%", decimals: 1, scaleEnd: 30,
+    groups: [["Thymosin alpha-1", 23.4], ["Placebo", 24.1, "comparator"]],
+  },
   becaplermin: {
     claim: "pmid-9589248", pmid: "9589248", trial: "Diabetic ulcer trial",
     study: {
@@ -463,6 +506,9 @@ function study(key: keyof typeof charts, slug: string, population: string, durat
 const diabetes = "Type 2 diabetes";
 const oncology = "Cancer";
 export const trials = [
+  study("egf", "egf-foot-ulcer", "Diabetic ulcers", "Up to 12 weeks", "egf"),
+  study("epo", "choir", "Chronic kidney disease and anemia", "Median 16 months", "epo"),
+  study("thymosin-alpha-1", "tests", "Sepsis", "28 days", "thymosin-alpha-1"),
   study("becaplermin", "diabetic-ulcer", "Diabetic ulcers", "Up to 20 weeks", "becaplermin"),
   study("calcitonin", "proof", "Postmenopausal osteoporosis", "5 years", "calcitonin"),
   study("teriparatide", "fracture-prevention", "Postmenopausal osteoporosis", "Median 21 months", "teriparatide"),
