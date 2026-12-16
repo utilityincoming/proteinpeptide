@@ -8,6 +8,37 @@ import { chartEndpoints, findClinical, type ClinicalClaim } from "@/lib/clinical
 const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-2 font-normal sm:px-3";
 const empty = { q: "", compound: "", source: "", year: "", chart: "", endpoint: "", comparison: "" };
 
+function searchQuery(filters: typeof empty) {
+  return new URLSearchParams(Object.entries(filters).filter(([, value]) => value)).toString();
+}
+
+function CopySearchLink({ query }: { query: string }) {
+  const [status, setStatus] = useState<"idle" | "copied" | "manual">("idle");
+  const [manual, setManual] = useState("");
+  async function copy() {
+    const link = location.origin + location.pathname + "?" + query;
+    try {
+      await navigator.clipboard.writeText(link);
+      setStatus("copied");
+    } catch {
+      setManual(link);
+      setStatus("manual");
+    }
+  }
+  return (
+    <div className="flex min-w-0 flex-wrap items-center gap-x-2">
+      <button type="button" className="min-h-11 text-nitrogen underline" onClick={copy}>
+        Copy search link
+      </button>
+      <span role="status">{status === "copied" ? "Link copied" : status === "manual" ? "Copy manually" : ""}</span>
+      {status === "manual" && (
+        <input readOnly aria-label="Search link" value={manual} onFocus={event => event.target.select()}
+          className={field} />
+      )}
+    </div>
+  );
+}
+
 type ResearchRow = ClinicalClaim & { comparisons: { href: string; label: string }[] };
 
 export function Research({ rows }: { rows: ResearchRow[] }) {
@@ -24,10 +55,11 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
     source: sources.find(s => s === params.get("source")) ?? "",
     year: years.find(y => y === params.get("year")) ?? "",
   }));
+  const query = searchQuery(filters);
   function update(change: Partial<typeof empty>) {
     const next = { ...filters, ...change };
     setFilters(next);
-    const search = new URLSearchParams(Object.entries(next).filter(([, value]) => value)).toString();
+    const search = searchQuery(next);
     window.history.replaceState(null, "", location.pathname + (search ? "?" + search : ""));
   }
   // Count alternatives before applying the current endpoint selection.
@@ -87,6 +119,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
       </label>
     </div>
     <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 font-sans text-sm">
+      {query && <CopySearchLink key={query} query={query} />}
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
       <button className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
