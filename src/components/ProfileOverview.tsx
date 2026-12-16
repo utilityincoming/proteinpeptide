@@ -8,6 +8,7 @@ import { molecularData } from "@/lib/molecular-data";
 import type { profileLayout } from "@/lib/profile-layout";
 import { JournalCorrection } from "./ClaimSource";
 import { TierBadge } from "./TierBadge";
+import { provenance } from "@/lib/provenance";
 import { evidenceDate } from "@/lib/evidence-copy";
 
 type Layout = ReturnType<typeof profileLayout>;
@@ -45,23 +46,35 @@ export function ProfileDetails({ compound, layout }: { compound: Compound; layou
 }
 
 export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout["chart"] }) {
+  const { href } = provenance(finding);
   return (
     <section id={chart ? "clinical-chart" : "evidence-summary"} tabIndex={-1} aria-labelledby="summary-title" className="min-w-0 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-5 sm:p-6">
-      <div className="flex items-center justify-between gap-2 font-sans text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-2 font-sans text-sm">
         <TierBadge tier={finding.tier} />
-        <a href={`#claim-${finding.id}`} className="font-semibold text-nitrogen hover:underline">{chart?.trial ?? "View claim"} →</a>
+        <a href={`#claim-${finding.id}`} className="inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
+          View claim{chart && <span className="sr-only"> for {chart.trial}</span>} →</a>
       </div>
       <h2 id="summary-title" className="mt-3 font-serif text-2xl leading-tight sm:text-[1.7rem]">
         {chart ? <><span className="sr-only">Evidence summary · </span>{chart.title}</> : "Evidence summary"}
       </h2>
-      <p className="mt-3 leading-relaxed text-ink-soft">{finding.highlight ?? finding.summary ?? finding.text}</p>
+      <p className="mt-3 max-w-prose text-[1.075rem] leading-relaxed text-ink">{finding.highlight ?? finding.summary ?? finding.text}</p>
       {chart && finding.url && <TrialChart chart={chart} url={finding.url} />}
       {finding.limitation && (
-        <div className="mt-4 border-l-2 border-reference bg-reference/5 px-4 py-3 font-sans text-base text-ink-soft">
+        <div className="mt-5 rounded-r-lg border-l-4 border-reference bg-reference/5 px-4 py-3 font-sans text-base text-ink-soft">
           <h3 className="font-semibold text-reference">Limits of the evidence</h3>
-          <p>{finding.limitation}</p>
+          <p className="mt-1 leading-relaxed">{finding.limitation}</p>
         </div>
       )}
+      <div className="mt-5 border-t border-rule pt-4 font-sans text-sm leading-relaxed [overflow-wrap:anywhere]">
+        <h3 className="font-semibold text-ink">Source</h3>
+        <p className="mt-1">
+          {href ? (
+            <a className="text-nitrogen underline underline-offset-4" href={href}>{finding.source}</a>
+          ) : finding.source}
+        </p>
+        <p className="mt-1 text-muted">{evidenceDate(finding)}</p>
+        <JournalCorrection claim={finding} />
+      </div>
       {chart && <StudyDetails study={chart.study} />}
       {chart && clinicalComparisons()
         .filter(({ trials }) => trials.some(trial => trial.chart === chart))
@@ -71,11 +84,6 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
             Compare {first.name} and {second.name} studies →
           </Link>
         ))}
-      <p className="mt-4 font-sans text-sm text-muted">
-        <a className="text-nitrogen underline" href={`#claim-${finding.id}`}>{finding.source}</a>{" "}
-        {evidenceDate(finding)}
-      </p>
-      <JournalCorrection claim={finding} />
     </section>
   );
 }
