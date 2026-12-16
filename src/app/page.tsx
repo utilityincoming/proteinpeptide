@@ -159,7 +159,7 @@ export default function HomePage() {
           <RecordIndex parts={catalogParts} />
         </section>
 
-        <aside aria-label="Catalog reading guides" className="min-w-0 space-y-6">
+        <aside aria-label="Catalog reading guides" className="max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_1050px] min-w-0 space-y-6">
           <section className="rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
             <h2 className="font-serif text-xl text-ink">How to read a record</h2>
             <p className="mt-2 text-base leading-relaxed text-muted">
@@ -187,7 +187,7 @@ export default function HomePage() {
         </aside>
       </div>
 
-      <div className="border-y border-rule bg-paper-raised">
+      <div className="border-y border-rule bg-paper-raised max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_750px]">
         <div className="mx-auto max-w-5xl px-5 pb-8 sm:px-8">
           <section className="mt-6 sm:mt-9">
             <div className="flex items-center justify-between gap-2">
@@ -219,7 +219,9 @@ export default function HomePage() {
         </div>
       </div>
 
-      <ProteinPeptideGuide />
+      <div className="max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_2400px]">
+        <ProteinPeptideGuide />
+      </div>
 
     </div>
   );

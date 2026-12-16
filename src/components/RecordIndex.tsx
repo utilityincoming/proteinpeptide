@@ -150,7 +150,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
         )}
       </div>
 
-      <div id="catalog-results" className="space-y-10">
+      <div id="catalog-results" className="space-y-10 max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_2500px]">
         {waiting ? null : visible.length === 0 ? (
           <div className="rounded-xl border border-dashed border-rule px-4 py-5">
             <p className="text-base text-ink">No compounds match.</p>
