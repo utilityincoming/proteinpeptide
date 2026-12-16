@@ -46,6 +46,7 @@ The dev server listens on `http://localhost:3847`.
 ### Checks
 
 ```bash
+npm run verify     # Full suite including build and HTTP tests (Bash, curl, Python 3.10+, port 3951)
 npm run lint       # ESLint
 npm run typecheck  # tsc --noEmit
 npm test           # tsx --test src/lib/compound.test.ts
@@ -53,7 +54,9 @@ npm run build      # Production Next.js build
 npm start          # Serve the production build on port 3847
 ```
 
-GitHub Actions CI (`.github/workflows/ci.yml`) runs all four checks on pushes to `main` and pull requests.
+GitHub Actions runs CI on pull requests and pushes to `main`. Vercel preview builds independently run `npm run verify` after installing dependencies. This includes the integrity check through `prebuild`, the voice audit and the HTTP suite against a temporary local server. Production deployments retain `npm run build`.
+
+If Actions fails with zero steps, inspect the job annotation before changing code. A billing or spending limit error requires the account owner to review GitHub billing. After resolving it, rerun the failed job. A successful preview does not change the GitHub check status.
 
 To audit comparison pages after a build, run `python3 scripts/audit_comparisons.py > comparison-review.csv`. See [the audit method](COMPARISON-AUDIT.md) for interpretation.
 
