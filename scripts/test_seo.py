@@ -70,7 +70,10 @@ class ProductionSEO(unittest.TestCase):
                     self.assertTrue(meta[prefix + ":image"].startswith("https://"))
                 article, = [n for n in page.graph if n["@type"] == "Article"]
                 self.assertEqual(article["headline"], title)
-                self.assertRegex(article["citation"], r"^https://pubmed\.ncbi\.nlm\.nih\.gov/\d+/$")
+                if url.endswith("/trials/metaod006"):
+                    self.assertEqual(article["citation"], "https://jofem.org/index.php/jofem/article/view/157/194")
+                else:
+                    self.assertRegex(article["citation"], r"^https://pubmed\.ncbi\.nlm\.nih\.gov/\d+/$")
 
     def test_homepage_controls(self):
         page = Page("/")
@@ -512,7 +515,11 @@ class ProductionSEO(unittest.TestCase):
                 self.assertNotIn(" open", disclosure.split(">", 1)[0])
                 summary, body = disclosure.split("</summary>", 1)
                 self.assertIn("Study details", summary)
-                self.assertRegex(summary, r"[0-9,]+ participants")
+                if slug == "ghk-cu":
+                    self.assertIn("Sample size unavailable in abstract", summary)
+                    self.assertNotRegex(summary, r"[0-9,]+ participants")
+                else:
+                    self.assertRegex(summary, r"[0-9,]+ participants")
                 body = body.split("</details>", 1)[0]
                 self.assertEqual(re.findall(r"<dt[^>]*>([^<]+)</dt>", body),
                                  ["Population", "Study design", "Endpoint", "Chart limits"])

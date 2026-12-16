@@ -78,8 +78,8 @@ export default function ClinicalResearch() {
         <p className="pb-3">
           The directory includes human studies and regulatory records. Dates refer to the source.
           One paper can support several claims, as in the records for{" "}
-          <Link href="/compounds/semaglutide#claim-publicationId-34170647" className="text-nitrogen underline">semaglutide</Link> and{" "}
-          <Link href="/compounds/tirzepatide#claim-publicationId-34170647" className="text-nitrogen underline">tirzepatide</Link>.
+          <Link href="/compounds/semaglutide#claim-pmid-34170647" className="text-nitrogen underline">semaglutide</Link> and{" "}
+          <Link href="/compounds/tirzepatide#claim-pmid-34170647" className="text-nitrogen underline">tirzepatide</Link>.
           A chart link appears only beside the claim it illustrates. Study comparisons show
           populations, endpoints and limitations side by side. Some trials measured different outcomes.
         </p>
