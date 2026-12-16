@@ -86,7 +86,13 @@ body {
 :focus-visible {
   outline: 2px solid var(--nitrogen);
   outline-offset: 3px;
-  scroll-margin-block-start: 6rem;
+}
+
+/* Focused fragments keep their section-specific sticky navigation clearance. */
+@layer base {
+  :focus-visible {
+    @apply scroll-mt-24;
+  }
 }
 
 @media (width < 640px) {
