@@ -23,5 +23,5 @@ export function Cited({ children, disclaimer = false }: { children: ReactNode; d
 }
 
 export function EmptyMark() {
-  return <Mark size={40} tone="mono" className="shrink-0 text-rule" />;
+  return <Mark size={40} className="shrink-0 text-rule" />;
 }
