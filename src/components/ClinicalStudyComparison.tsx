@@ -203,7 +203,7 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
           </p>
           <a className="mt-2 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4"
             data-primary-source="" href={headToHead.claim.locator?.url ?? headToHead.claim.url}>
-            {headToHead.claim.source}
+            <Cited>{headToHead.claim.source}</Cited>
           </a>
           {headToHead.chart.study.registryId && (
             <a href={`https://clinicaltrials.gov/study/${headToHead.chart.study.registryId}`}

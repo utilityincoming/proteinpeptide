@@ -15,12 +15,12 @@ export function JournalCorrection({ claim }: { claim: Claim }) {
   if (!notice) return null;
   return (
     <p className="mt-1 text-sm text-muted border-l-2 border-rule pl-3">
-      <strong>Journal correction</strong>{" · "}
+      <Cited><strong>Journal correction</strong>{" · "}
       {notice.href ? (
         <a className="text-nitrogen underline underline-offset-2" href={notice.href}>
           {notice.citation}
         </a>
-      ) : notice.citation}
+      ) : notice.citation}</Cited>
       <span className="block">
         {notice.detail ?? "We have not yet verified whether this correction affects the cited finding."}
       </span>

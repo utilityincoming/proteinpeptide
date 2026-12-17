@@ -214,15 +214,27 @@ html:has([aria-controls="nav-Menu"][aria-expanded="true"]) {
   .brand-lockup svg { min-width: 6mm; min-height: 6mm; }
 }
 
-.bracketed > svg {
-  display: inline-block;
+.bracketed {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.4em;
   vertical-align: middle;
+}
+
+.bracketed > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.bracketed > svg {
+  flex: none;
   color: var(--rule);
 }
 
-.bracketed > svg:first-child { margin-right: 4px; }
-.bracketed > svg:last-child { margin-left: 4px; }
-footer .bracketed > svg { color: var(--muted); }
-li:has(> .claim-source):is(:hover, :focus-within) > .claim-source .bracketed > svg {
+.bracketed.disclaimer > svg { color: var(--muted); }
+
+:is(li:not(:has(ul)), .claim-source, p):is(:hover, :focus-within) .bracketed:not(.disclaimer) > svg,
+.bracketed:not(.disclaimer):is(:hover, :focus-within) > svg {
   color: var(--reference);
 }

@@ -1,3 +1,4 @@
+import { Cited } from "@/components/Cited";
 import { JournalCorrection } from "./ClaimSource";
 import { comparisonFinding } from "@/lib/comparison-evidence";
 import Link from "next/link";
@@ -51,10 +52,10 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
               <p className="mt-1 leading-relaxed text-ink-soft">{claim.summary ?? claim.text}</p>
               {claim.limitation && <p className="mt-1 text-sm text-muted">{claim.limitation}</p>}
               <p className="mt-2 text-sm text-muted">
-                <TierBadge tier={claim.tier} />{" "}
+                <Cited><TierBadge tier={claim.tier} />{" "}
                 <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${claim.id}`}>
                   {claim.source}
-                </Link>{" "}{evidenceDate(claim)}
+                </Link>{" "}{evidenceDate(claim)}</Cited>
               </p>
               <JournalCorrection claim={claim} />
               {identity && (
@@ -81,10 +82,10 @@ export function PairSummary({ first, second }: { first: Compound; second: Compou
           if (!claim) throw new Error(`Missing comparison citation for ${record.slug}`);
           return (
             <li key={record.slug}>
-              <TierBadge tier={claim.tier} />{" "}
+              <Cited><TierBadge tier={claim.tier} />{" "}
               <Link className="text-nitrogen underline" href={`/compounds/${record.slug}#claim-${claim.id}`}>
                 {record.name} · {claim.source.replace(/\. Registry lookup\.$/, "")}
-              </Link>{" "}{evidenceDate(claim)}
+              </Link>{" "}{evidenceDate(claim)}</Cited>
               {(index === 0 || pair.citations[0] !== claim.id) && <JournalCorrection claim={claim} />}
             </li>
           );
