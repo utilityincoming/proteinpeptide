@@ -16,7 +16,6 @@ export default function Theme() {
   return (
     <button
       className="grid size-11 shrink-0 place-items-center rounded-lg hover:bg-nitrogen-wash"
-      title={label}
       aria-label={label}
       onClick={() => {
         if (next === "system") delete document.documentElement.dataset.theme;

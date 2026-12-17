@@ -95,7 +95,7 @@ export default function HomePage() {
               <span className="size-2 rounded-full bg-reference" aria-hidden="true" />
               An illustrated reference · {compounds.length} compounds
             </p>
-            <h1 className="mt-3 font-serif text-[clamp(1.75rem,8.7vw,3.25rem)] leading-[1.08] tracking-tight text-ink">
+            <h1 className="max-sm:order-first mt-3 font-serif text-[clamp(1.75rem,8.7vw,3.25rem)] leading-[1.08] tracking-tight text-ink">
               Protein and peptide <span className="block text-nitrogen">catalog</span>
             </h1>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">

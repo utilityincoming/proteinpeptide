@@ -37,10 +37,10 @@ export function HomeSearch() {
   }
 
   return (
-    <div className="mb-3 max-w-xl sm:order-last sm:mt-6 sm:mb-0" onBlur={event => {
+    <div className="max-sm:contents mb-3 max-w-xl sm:order-last sm:mt-6 sm:mb-0" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) close();
     }}>
-      <div className="relative">
+      <div className="relative max-sm:order-first">
         <form role="search" aria-label="Find a compound" action="/#record" method="get"
           onSubmit={event => {
             if (!query.trim() || error || loadFailed) return;
@@ -133,7 +133,7 @@ export function HomeSearch() {
           </div>
         )}
       </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
+      <div className="max-sm:mb-3 mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
         Try
         {["Insulin", "Semaglutide"].map(example => (
           <button key={example} aria-describedby="home-search" type="button" className="min-h-11 font-semibold text-nitrogen hover:underline"

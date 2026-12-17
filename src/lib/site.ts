@@ -18,7 +18,7 @@ export function pageMetadata(title: string, description: string, url: string) {
     url: "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "Protein and peptide reference catalog. The human insulin backbone is shown in blue and green.",
+    alt: "Protein Peptide wordmark with evidence bracket. Protein and peptide catalog, 125 compounds.",
   }];
   return {
     title: { absolute: url === "/" ? title : brandedTitle(title) },

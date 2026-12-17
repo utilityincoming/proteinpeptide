@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import { socialCard, socialCardSize } from "@/components/SocialCard";
 
-export const alt = "Protein and peptide reference catalog. The human insulin backbone is shown in blue and green.";
+export const alt = "Protein Peptide wordmark with evidence bracket. Protein and peptide catalog, 125 compounds.";
 export const size = socialCardSize;
 export const contentType = "image/png";
 
