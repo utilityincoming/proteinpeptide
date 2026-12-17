@@ -4,6 +4,10 @@ At c613565, 46 profiles lacked a cited clinical finding. We searched PubMed by n
 
 The 42 new findings draw on 38 distinct papers. PubMed records matched the recorded DOIs where available and the editorial check flagged no papers. The 36 charts include null comparisons, measurements during treatment and genotype counts. A measured protein need not be the intervention. Shared papers can supply more than one endpoint. The profiles retain their structure-first layout and the trial index stays separate.
 
+## Limits on the identity claims · 2026-12-17
+
+The four profiles below still have no qualifying human result, so no clinical sentence was added. The identity claims now state that limit in place: the somatotropin fragment sequence, the 83-residue Long R3 deposit, the bovine des(1–3) sequence, and the mass-spectrometry identification of Ac-LKKTETQ. The existing rat, guinea pig, tracer, and fibroblast sentences already said they do not establish a human outcome.
+
 ## Four profiles without a qualifying result
 
 - **hGH fragment 176–191**. [The cell study](https://pubmed.ncbi.nlm.nih.gov/35783198/) provides no patient endpoint. AOD-9604 is a distinct analogue.
