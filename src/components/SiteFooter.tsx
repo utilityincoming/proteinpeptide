@@ -1,6 +1,6 @@
 import { CopyrightYear } from "./CopyrightYear";
 import Link from "next/link";
-import { Mark } from "@/components/Mark";
+import { Lockup } from "@/components/Mark";
 
 const groups = [
   {
@@ -40,10 +40,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 lg:pt-10">
         <div className="grid gap-7 pb-6 lg:grid-cols-[1fr_2.55fr] lg:gap-12 lg:pb-8">
           <div>
-            <Link prefetch={false} href="/" className="inline-flex min-h-11 items-center gap-2.5 font-serif text-[1.625rem] tracking-tight text-ink hover:text-nitrogen">
-              <Mark className="size-7 shrink-0" />
-              Protein Peptide
-            </Link>
+            <Lockup />
             <p className="mt-2 max-w-md text-balance text-base leading-relaxed text-ink-soft">
               An illustrated guide to proteins, peptides and the evidence behind them.
             </p>
