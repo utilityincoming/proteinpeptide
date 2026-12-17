@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0 --port 3847",
     "check:integrity": "NODE_ENV=production tsx scripts/check-integrity.mjs",
+    "check:cards": "tsx scripts/check-cards.ts",
     "check:freshness": "NODE_ENV=production tsx scripts/check-freshness.ts",
     "check:voice": "node scripts/check-voice.mjs",
     "prebuild": "npm run check:integrity",
@@ -23,6 +24,7 @@
   },
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
+    "fontkit": "^2.0.4",
     "next": "16.5.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -33,6 +35,7 @@
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
+    "@types/fontkit": "^2.0.9",
     "@types/node": "^24.19.5",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19",

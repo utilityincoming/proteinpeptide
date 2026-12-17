@@ -3,7 +3,7 @@ import { getCompound } from "@/lib/catalog";
 import { recordCard } from "@/components/RecordCard";
 import { socialCardSize } from "@/components/SocialCard";
 
-export const alt = "Paired structural measurements and evidence";
+export const alt = "Molecular comparison of two catalog records";
 export const size = socialCardSize;
 export const contentType = "image/png";
 export default async function Image({

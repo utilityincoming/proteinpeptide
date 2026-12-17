@@ -14,11 +14,12 @@ export function brandedTitle(title: string, suffix = titleSuffix) {
 }
 
 export function pageMetadata(title: string, description: string, url: string) {
+  const customCard = /^\/(topics|classes)\/[^/]+$/.test(url) || url === "/story" || url === "/glossary";
   const images = [{
-    url: "/opengraph-image",
+    url: customCard ? `${url}/opengraph-image` : "/opengraph-image",
     width: 1200,
     height: 630,
-    alt: "Protein Peptide wordmark with evidence bracket. Protein and peptide catalog, 125 compounds.",
+    alt: customCard ? title : "Protein Peptide wordmark with evidence bracket. Protein and peptide catalog, 125 compounds.",
   }];
   return {
     title: { absolute: url === "/" ? title : brandedTitle(title) },
