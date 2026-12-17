@@ -29,6 +29,7 @@ const groups = [
       { href: "/method#evidence-tiers", label: "Evidence tiers" },
       { href: "/sources", label: "Citation sources" },
       { href: "/trust", label: "Editorial standards" },
+      { href: "/brand", label: "Brand guidelines" },
     ],
   },
 ] as const;
