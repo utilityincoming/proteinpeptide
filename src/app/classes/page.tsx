@@ -1,3 +1,4 @@
+import { ClassIcon } from "@/components/ClassIcon";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import Link from "next/link";
@@ -21,6 +22,7 @@ export default function Classes() {
               href={classPath(meta.id)}
               className="font-serif text-2xl text-nitrogen underline"
             >
+              <ClassIcon class={meta.id} size={16} className="mr-2 inline-block align-middle text-reference" />
               {meta.label}
             </Link>{" "}
             · {compounds.length} records
