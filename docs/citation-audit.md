@@ -19,19 +19,19 @@ The [BMJ abstract deposited with Crossref](https://api.crossref.org/works/10.113
 
 The [JAMA notice](https://jamanetwork.com/journals/jama/fullarticle/2598747) of 24 January 2017 says Figure 3C, a Kaplan–Meier plot of major osteoporotic fractures, had data markers cut off one month early, and that the online supplement’s eFigure 2 legend now states a geometric mean of a ratio. The catalog claim states only that both active arms had fewer new morphometric vertebral fractures than placebo. The chart uses the trial registry’s new vertebral fracture counts. Neither uses Figure 3C. The notice stays on the profile so a reader can see what the correction changed.
 
-## Five notices awaiting full-text review
+## Pasireotide and survodutide notices · 2026-12-17
 
-The indexed abstracts support the cited cortisol change, AWARD-6 HbA1c estimates, planned-treatment weight changes, mouse phenotype and PRISMS relapse counts. This check does not establish what those corrections changed. Review dates remain unchanged.
+The [NEJM notice](https://www.nejm.org/doi/10.1056/NEJMx120051) of 23 August 2012 changes the Figure 1 legend and the discussion. The printed count of 61 patients with at least a 50% reduction in urinary free cortisol becomes 50 of 103 patients with either a normal level or at least a 50% reduction at month 6. The pasireotide sentence uses the median change of about 50% by month 2. It does not use that count.
 
-The shared citation component displays a notice for each of these papers and a separate explanation for TESTS. When a correction is resolved, record the passage comparison here and update the original PMID in `src/lib/correction-notices.ts` and its tests. PubMed will continue reporting the relation after review.
+The [survodutide notice](https://www.thelancet.com/journals/landia/article/PIIS2213-8587(25)00399-7/fulltext) of 17 December 2025 says row 11 of Table 3 should read 32 (10%) in the survodutide total column. The sentence and chart use the planned-treatment weight changes at 46 weeks. They do not use that row. Both notices stay on the profiles.
 
-The [ACTIVE notice](https://doi.org/10.1001/jama.2016.20139) identifies incorrect figures. The [survodutide notice](https://doi.org/10.1016/S2213-8587(25)00399-7) links to the weight trial. Neither record supplied the text needed to assess the endpoints. The Nature page for the leptin correction requires subscription access.
+## Three notices still without the correction text
+
+The Lancet page for AWARD-6 and the Nature page for the leptin note did not return the correction text. The PRISMS Department of Error page likewise did not. The catalog sentences use the published HbA1c estimates, the abstract’s description of the mouse phenotype, and the relapse counts that match Table 4 of the US prescribing information. Those sentences were left unchanged. Review dates remain unchanged.
 
 | Paper PMID | Profile slugs | Correction PMID or journal reference |
 | --- | --- | --- |
-| [22397653](https://pubmed.ncbi.nlm.nih.gov/22397653/) | pasireotide | N Engl J Med. 2012 Aug 23;367(8):780 |
 | [25018121](https://pubmed.ncbi.nlm.nih.gov/25018121/) | dulaglutide, liraglutide | Lancet. 2014 Oct 11:384(9951):1348 |
-| [38330987](https://pubmed.ncbi.nlm.nih.gov/38330987/) | survodutide | [41421369](https://pubmed.ncbi.nlm.nih.gov/41421369/) |
 | [7984236](https://pubmed.ncbi.nlm.nih.gov/7984236/) | leptin | [Nature 374, 479 (1995)](https://www.nature.com/articles/374479a0) |
 | [9820297](https://pubmed.ncbi.nlm.nih.gov/9820297/) | interferon-beta | Lancet 1999 Feb 20;353(9153):678 |
 

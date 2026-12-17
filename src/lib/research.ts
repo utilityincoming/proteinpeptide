@@ -374,6 +374,7 @@ const studies: Record<string, Claim[]> = {
       sequence: "Phe-Leu-Arg-Ile-Val-Gln-Cys-Arg-Ser-Val-Glu-Gly-Ser-Cys-Gly-Phe",
       text:
         "Residues 176–191 of mature human somatotropin (UniProtKB P01241, 191-residue mature chain) are Phe-Leu-Arg-Ile-Val-Gln-Cys-Arg-Ser-Val-Glu-Gly-Ser-Cys-Gly-Phe. PubChem records this fragment as CID 16131230, titled Somatotropin (176-191); its formula C78H123N23O22S2 corresponds to the oxidized form carrying the intramolecular disulfide between the two cysteines, which pair as Cys182–Cys189 in the native protein.",
+      limitation: "The registry sequence identifies the fragment. It records no human outcome, and it does not describe the modified analog AOD-9604.",
       source: "UniProtKB P01241 (SOMA_HUMAN). Registry lookup.",
       url: "https://www.uniprot.org/uniprotkb/P01241/entry",
       checkedOn: catalogReview,
@@ -541,7 +542,8 @@ const studies: Record<string, Claim[]> = {
   ],
   "tb-500": [
     paper("preclinical", 22962027, "Esposito et al., Drug Testing and Analysis", "2012-09-07",
-      "Mass spectrometry identified Ac-LKKTETQ, the N-acetylated fragment corresponding to residues 17–23 of human thymosin β4, in the tested TB-500 formulation."),
+      "Mass spectrometry identified Ac-LKKTETQ, the N-acetylated fragment corresponding to residues 17–23 of human thymosin β4, in the tested TB-500 formulation.",
+      "Identifying the fragment in a tested formulation records no human healing outcome."),
     paper("preclinical", 38382158, "Rahaman et al., Journal of Chromatography B", "2024-02-07",
       "In a fibroblast wound assay, only the metabolite Ac-LKKTE showed significant activity relative to the control.",
       "The result concerns a metabolite in cell culture. It gives no human healing outcome for the intact seven-residue fragment."),
