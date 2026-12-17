@@ -13,6 +13,15 @@ type Study = {
   };
 };
 
+const brainFerritin = {
+  pmid: "17275395", source: "Koziorowski et al., Parkinsonism Relat Disord", year: "2007",
+  limitation: "The study compared 10 Parkinson’s disease cases, 6 incidental Lewy body cases and 20 controls. These measurements apply to one brain region. They cannot establish causation or predict serum ferritin.",
+};
+
+const brainMeasurement = {
+  population: "Parkinson’s disease and incidental Lewy bodies", participants: 36, unit: " ng/mg", decimals: 1,
+} as const;
+
 export const humanStudies: Readonly<Record<string, Study>> = {
   "kit-ligand": {
     pmid: "35023029",
@@ -403,18 +412,20 @@ export const humanStudies: Readonly<Record<string, Study>> = {
     },
   },
   "ferritin-heavy": {
-    pmid: "25599955",
-    source: "Ruscitti et al., Autoimmun Rev",
-    year: "2015",
-    text: "In 21 patients with adult-onset Still disease and macrophage activation syndrome, investigators reported increased heavy-chain ferritin expression in marrow and liver tissue. Nine underwent liver biopsy.",
-    limitation: "Tissue staining and serum ferritin measure different things. The abstract gives no numerical expression values for the groups.",
+    ...brainFerritin,
+    text: "In substantia nigra tissue, the Parkinson’s disease group had a higher reported heavy-chain ferritin concentration than the incidental Lewy body and control groups.",
+    chart: {
+      ...brainMeasurement, title: "Heavy-chain ferritin in the substantia nigra", scaleEnd: 600,
+      groups: [["Parkinson’s disease", 534.2], ["Incidental Lewy bodies", 336.9], ["Controls", 374.8]],
+    },
   },
   "ferritin-light": {
-    pmid: "25599955",
-    source: "Ruscitti et al., Autoimmun Rev",
-    year: "2015",
-    text: "Researchers examining bone marrow from 21 patients with adult-onset Still disease and macrophage activation syndrome reported an imbalance between heavy and light ferritin chains.",
-    limitation: "The abstract gives no separate numerical estimate for the light chain. Total serum ferritin cannot supply that value.",
+    ...brainFerritin,
+    text: "In substantia nigra tissue, the Parkinson’s disease and incidental Lewy body groups both had lower reported light-chain ferritin concentrations than controls.",
+    chart: {
+      ...brainMeasurement, title: "Light-chain ferritin in the substantia nigra", scaleEnd: 100,
+      groups: [["Parkinson’s disease", 52.5], ["Incidental Lewy bodies", 50.6], ["Controls", 97.9]],
+    },
   },
   "mitochondrial-ferritin": {
     pmid: "12406866",
@@ -480,6 +491,20 @@ export const humanStudies: Readonly<Record<string, Study>> = {
 };
 
 export const additionalStudies: Readonly<Record<string, Study>> = {
+  "ferritin-heavy": {
+    pmid: "25599955",
+    source: "Ruscitti et al., Autoimmun Rev",
+    year: "2015",
+    text: "In 21 patients with adult-onset Still disease and macrophage activation syndrome, investigators reported increased heavy-chain ferritin expression in marrow and liver tissue. Nine underwent liver biopsy.",
+    limitation: "Tissue staining and serum ferritin measure different things. The abstract gives no numerical expression values for the groups.",
+  },
+  "ferritin-light": {
+    pmid: "25599955",
+    source: "Ruscitti et al., Autoimmun Rev",
+    year: "2015",
+    text: "Researchers examining bone marrow from 21 patients with adult-onset Still disease and macrophage activation syndrome reported an imbalance between heavy and light ferritin chains.",
+    limitation: "The abstract gives no separate numerical estimate for the light chain. Total serum ferritin cannot supply that value.",
+  },
   "relaxin-1": {
     pmid: "38739617",
     source: "Rais et al., J Proteome Res",

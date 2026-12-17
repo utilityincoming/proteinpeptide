@@ -74,3 +74,21 @@ The follow-up retains the original findings above. A targeted PubMed search with
 For heavy and light ferritin we reviewed [skin](https://pmc.ncbi.nlm.nih.gov/articles/PMC5011370/), [lymph node](https://pmc.ncbi.nlm.nih.gov/articles/PMC4750598/) and [marrow](https://pmc.ncbi.nlm.nih.gov/articles/PMC5758371/) studies. We could not verify paired chain-specific numerical estimates in the text or tables. We avoided reading approximate values from plotted images.
 
 A narrower PubMed clinical trial search using patient or volunteer terms for hGH fragment 176–191, LR3 IGF-I, des(1–3) IGF-I and TB-500 found no qualifying results. The [TB-500 search hit](https://pubmed.ncbi.nlm.nih.gov/33318598/) concerned tuberculosis and a count of 500 patients. This screen cannot rule out unindexed studies.
+
+## Six remaining profiles after PR #221
+
+A broader PubMed search included H- and L-ferritin, isoferritins, subunits and tissue studies. [Koziorowski et al.](https://pubmed.ncbi.nlm.nih.gov/17275395/) measured both chains by ELISA in the substantia nigra. The two charts share the same 36 cases and controls. The abstract reports the following values in ng/mg. It does not specify the dispersion statistic.
+
+| Chain | Parkinson’s disease (10) | Incidental Lewy bodies (6) | Controls (20) |
+| --- | --- | --- | --- |
+| Heavy | 534.2 ± 223.1 | 336.9 ± 87.7 | 374.8 ± 169.3 |
+| Light | 52.5 ± 26.0 | 50.6 ± 11.5 | 97.9 ± 54.9 |
+
+The earlier marrow findings remain separate. Neither chart estimates serum ferritin or a treatment effect. All 121 profiles with human findings now have a chart.
+
+We also screened reports outside clinical trial indexing, including case reports, human specimens and analytical studies. The four remaining profiles link to the specific evidence limit.
+
+- [TB-500](https://pmc.ncbi.nlm.nih.gov/articles/PMC13661421/) was one component of a combined treatment in three nerve injury cases. The report provides no isolated TB-500 outcome and cannot confirm equivalence to the catalog fragment.
+- [Long R3 IGF-I](https://pubmed.ncbi.nlm.nih.gov/33587816/) and des(1–3) IGF-I were tested for detection after administration in rats.
+- [Human urinary IGF-I](https://pubmed.ncbi.nlm.nih.gov/7536201/) measurements grouped N-terminal truncations together. The percentage cannot be assigned to des(1–3) IGF-I.
+- [hGH fragment 176–191](https://pubmed.ncbi.nlm.nih.gov/35783198/) was tested in a breast cancer cell line. The human origin of the cells does not establish patient evidence.

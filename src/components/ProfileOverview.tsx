@@ -49,8 +49,28 @@ export function MolecularFacts({ compound, molecular, compact = false }: {
   );
 }
 
+const evidenceGaps: Record<string, { pmid: string; reason: string }> = {
+  "hgh-fragment-176-191": {
+    pmid: "35783198",
+    reason: "Researchers tested the fragment in human breast cancer cells grown in a laboratory. The study provides no patient outcomes.",
+  },
+  "igf-1-lr3": {
+    pmid: "33587816",
+    reason: "Researchers studied how to detect Long R3 IGF-I after administration in rats. The results cannot establish an effect in people.",
+  },
+  "igf-1-des": {
+    pmid: "7536201",
+    reason: "A human urine study estimated the combined amount of several shortened forms of IGF-I. It gives no separate estimate for des(1–3) IGF-I.",
+  },
+  "tb-500": {
+    pmid: "42876687",
+    reason: "Three patients with nerve injuries received several treatments together. Their recovery cannot be attributed to TB-500 alone.",
+  },
+};
+
 export function ProfileDetails({ compound, layout }: { compound: Compound; layout: Layout }) {
   if (layout.lead === "identity") return null;
+  const gap = evidenceGaps[compound.slug];
   return (
     <aside className="min-w-0 rounded-xl border border-rule bg-paper-raised p-5 text-base sm:p-6">
       {layout.lead === "clinical" && (
@@ -71,6 +91,14 @@ export function ProfileDetails({ compound, layout }: { compound: Compound; layou
           ))}
           <Link prefetch={false} className="mt-4 inline-block text-sm font-semibold text-nitrogen hover:underline" href="/method#evidence-tiers">How to read the tiers →</Link>
         </>
+      )}
+      {gap && !layout.tiers.some(({ tier }) => tier === "clinical") && (
+        <div className="mt-4 border-t border-rule pt-4">
+          <h3 className="font-semibold">Why there’s no human outcome chart</h3>
+          <p className="mt-2 text-sm leading-relaxed">{gap.reason}</p>
+          <a className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4"
+            href={`https://pubmed.ncbi.nlm.nih.gov/${gap.pmid}/`}>Read the study on PubMed · {gap.pmid}</a>
+        </div>
       )}
     </aside>
   );

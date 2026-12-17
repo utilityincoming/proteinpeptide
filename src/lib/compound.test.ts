@@ -1355,6 +1355,8 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
       "Angiotensinogen across stages of liver disease",
       "Average serum albumin during prolonged seizures",
       "Cardiac troponin I at admission for ketoacidosis",
+      "Heavy-chain ferritin in the substantia nigra",
+      "Light-chain ferritin in the substantia nigra",
       "Mean serum FGF1 by cirrhosis stage",
       "Mean serum FGF2 during mania",
       "Mean serum GM-CSF before follow-up",
@@ -1895,7 +1897,7 @@ test("profile charts stay with checked claims and outside the trial intervention
 
 test("human protein measurements stay scoped to the measured protein and sample", () => {
   assert.equal(Object.keys(humanStudies).length, 42);
-  assert.equal(Object.values(humanStudies).filter(s => s.chart).length, 40);
+  assert.equal(Object.values(humanStudies).filter(s => s.chart).length, 42);
   for (const [slug, study] of Object.entries(humanStudies)) {
     const record = getCompound(slug)!;
     const layout = profileLayout(record);
