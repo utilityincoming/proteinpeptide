@@ -1355,16 +1355,19 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
       "Angiotensinogen across stages of liver disease",
       "Average serum albumin during prolonged seizures",
       "Cardiac troponin I at admission for ketoacidosis",
+      "Mean serum FGF1 by cirrhosis stage",
       "Mean serum FGF2 during mania",
       "Mean serum GM-CSF before follow-up",
       "Mean serum copper-zinc SOD activity",
       "Mean serum extracellular SOD in type 2 diabetes",
       "Mean serum nerve growth factor during mania",
+      "Mean serum relaxin-1 immunoassay readings",
       "Mean serum transferrin in respiratory failure",
       "Median direct renin concentration during atenolol use",
       "Median plasma high-sensitivity cardiac troponin T",
       "Median plasma lactoferrin in pediatric sepsis",
       "Median serum prolactin at diagnosis",
+      "Mitochondrial ferritin staining ranges in erythroblasts",
       "Myoglobin at admission for ketoacidosis",
       "Placental growth factor by kidney function",
       "Plasma ApoE relative to total protein",
@@ -1381,6 +1384,7 @@ test("each chart belongs to exactly one outcome and filters preserve claim scope
       "Serum apolipoprotein A-I in Friedreich ataxia",
       "Serum interleukin-3 in major depression",
       "Serum neurotrophin-3 by depression status",
+      "Serum neurotrophin-4 in anorexia nervosa",
       "Serum parathyroid hormone at hospital admission",
       "Serum stem cell factor",
       "Serum thrombopoietin on the first day of life",
@@ -1891,7 +1895,7 @@ test("profile charts stay with checked claims and outside the trial intervention
 
 test("human protein measurements stay scoped to the measured protein and sample", () => {
   assert.equal(Object.keys(humanStudies).length, 42);
-  assert.equal(Object.values(humanStudies).filter(s => s.chart).length, 36);
+  assert.equal(Object.values(humanStudies).filter(s => s.chart).length, 40);
   for (const [slug, study] of Object.entries(humanStudies)) {
     const record = getCompound(slug)!;
     const layout = profileLayout(record);
@@ -1908,4 +1912,19 @@ test("human protein measurements stay scoped to the measured protein and sample"
   assert.deepEqual(humanStudies["nt-3"].chart!.groups.map(g => g[1]), [133.31, 56.04]);
   assert.equal(humanStudies.myoglobin.chart!.unit, " μg/dL");
   assert.equal(humanStudies["cardiac-troponin-i"].chart!.unit, " ng/dL");
+});
+
+test("follow-up charts retain prior evidence and preserve observed range endpoints", () => {
+  for (const [slug, previous, current] of [
+    ["relaxin-1", "38739617", "31231242"],
+    ["nt-4", "25076171", "23221923"],
+    ["fgf1", "33715934", "35070009"],
+  ]) {
+    const record = getCompound(slug)!;
+    assert.ok(record.claims.some(c => c.id === "pmid-" + previous));
+    assert.equal(profileLayout(record).finding?.id, "pmid-" + current);
+  }
+  const ranges = humanStudies["mitochondrial-ferritin"].chart!;
+  assert.equal(ranges.unit, "%");
+  assert.deepEqual(ranges.groups.map(([, high, , low]) => [low, high]), [[0, 10], [82, 90], [36, 84]]);
 });

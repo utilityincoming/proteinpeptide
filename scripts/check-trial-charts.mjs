@@ -30,10 +30,12 @@ try {
           const bar = row.querySelector("dd[aria-hidden] > div");
           const track = bar.parentElement.getBoundingClientRect();
           const fill = bar.getBoundingClientRect();
-          const value = number(row.querySelector("strong"));
-          const zero = track.left - track.width * start / (end - start);
+          const bounds = row.querySelector("strong").textContent.split("–").map(s => parseFloat(s.replace("−", "-")));
+          const value = bounds.at(-1);
+          const low = bounds.length === 2 ? bounds[0] : 0;
+          const zero = track.left + track.width * (low - start) / (end - start);
           const origin = value < 0 ? fill.right : fill.left;
-          if (Math.abs(origin - zero) > 1 || Math.abs(fill.width - track.width * Math.abs(value) / (end - start)) > 1)
+          if (Math.abs(origin - zero) > 1 || Math.abs(fill.width - track.width * Math.abs(value - low) / (end - start)) > 1)
             errors.push("bar geometry");
           if (getComputedStyle(row.querySelector("dt > span")).backgroundColor !== getComputedStyle(bar).backgroundColor)
             errors.push("legend");

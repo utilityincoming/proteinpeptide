@@ -70,11 +70,16 @@ export const humanStudies: Readonly<Record<string, Study>> = {
     },
   },
   "relaxin-1": {
-    pmid: "38739617",
-    source: "Rais et al., J Proteome Res",
-    year: "2024",
-    text: "Researchers could not detect endogenous prorelaxin-1 or mature relaxin-1 in the human serum or seminal plasma samples they tested using targeted mass spectrometry.",
-    limitation: "A result below assay detection does not establish absence. The maternal serum concentrations in the paper refer to relaxin-2.",
+    pmid: "31231242",
+    source: "Simon et al., Front Physiol",
+    year: "2019",
+    text: "A serum immunoassay gave higher mean relaxin-1 readings in 47 people awaiting heart transplantation for ischemic heart failure than in healthy controls.",
+    limitation: "The methods list 36 controls. Antibodies can bind other targets, so these readings depend on assay specificity. A later mass spectrometry study (PMID 38739617) could not detect relaxin-1 in its samples.",
+    chart: {
+      title: "Mean serum relaxin-1 immunoassay readings", population: "Ischemic heart failure", participants: 83,
+      unit: " pg/mL", decimals: 0, scaleEnd: 800, groups: [["Heart failure", 702], ["Healthy controls", 44]],
+      table: { label: "Full text · Study population and assay", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC6558211/" },
+    },
   },
   "parathyroid-hormone": {
     pmid: "16902309",
@@ -110,11 +115,17 @@ export const humanStudies: Readonly<Record<string, Study>> = {
     },
   },
   fgf1: {
-    pmid: "33715934",
-    source: "Aydin Köker et al., Arch Pediatr",
+    pmid: "35070009",
+    source: "Sak et al., World J Hepatol",
     year: "2021",
-    text: "Researchers measured serum FGF1 in 46 children with infantile hemangioma and 45 controls. The observed difference was not statistically significant.",
-    limitation: "The abstract gives no group estimates for FGF1. The numerical results for VEGF-A and IGF-2 concern different proteins.",
+    text: "Mean serum FGF1 differed across 17 healthy controls and two groups with alcohol-related cirrhosis (overall P = 0.01).",
+    limitation: "Researchers pooled Child-Pugh classes A and B (37 patients) and studied class C separately (32 patients). The groups represent different people. Values varied widely within class C.",
+    chart: {
+      title: "Mean serum FGF1 by cirrhosis stage", population: "Alcohol-related cirrhosis", participants: 86,
+      unit: " pg/mL", decimals: 2, scaleEnd: 200,
+      groups: [["Healthy controls", 37.94], ["Child-Pugh A and B", 144.77], ["Child-Pugh C", 164.52]],
+      table: { label: "Table 2 · Serum markers", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC8727211/#T2" },
+    },
   },
   fgf2: {
     pmid: "24793757",
@@ -249,11 +260,15 @@ export const humanStudies: Readonly<Record<string, Study>> = {
     },
   },
   "nt-4": {
-    pmid: "25076171",
-    source: "Barbosa et al., Braz J Psychiatry",
-    year: "2014",
-    text: "Researchers found lower plasma NT-4/5 during mania in 22 people with bipolar I disorder compared with 25 controls. The study also included 18 people in remission.",
-    limitation: "The abstract gives no group concentrations. These plasma results may not generalize to serum.",
+    pmid: "23221923",
+    source: "Dmitrzak-Weglarz et al., Neuropsychobiology",
+    year: "2013",
+    text: "Among Polish adolescent girls, serum neurotrophin-4 was lower in 60 patients with anorexia nervosa than in 45 healthy controls (P = 0.004).",
+    limitation: "The paper reports 34.7 ± 72.5 and 58.4 ± 135.8 pg/mL. The bars show the central values. The restriction subtype overlaps the patient group and is omitted.",
+    chart: {
+      title: "Serum neurotrophin-4 in anorexia nervosa", population: "Adolescent girls", participants: 105,
+      unit: " pg/mL", decimals: 1, scaleEnd: 70, groups: [["Anorexia nervosa", 34.7], ["Healthy controls", 58.4]],
+    },
   },
   plgf: {
     pmid: "21401353",
@@ -406,7 +421,16 @@ export const humanStudies: Readonly<Record<string, Study>> = {
     source: "Cazzola et al., Blood",
     year: "2003",
     text: "Mitochondrial ferritin staining appeared in 82–90% of erythroblasts in X-linked sideroblastic anemia and 36–84% in refractory anemia with ring sideroblasts.",
-    limitation: "These are ranges for stained cells. They cannot be interpreted as percentages of patients with anemia.",
+    limitation: "The bars span observed percentages of stained cells across individuals. The groups included 11 controls, 3 X-linked cases and 13 refractory cases with ring sideroblasts. Twelve other participants are omitted.",
+    chart: {
+      title: "Mitochondrial ferritin staining ranges in erythroblasts", population: "Sideroblastic anemia", participants: 39,
+      unit: "%", decimals: 0, scaleEnd: 100,
+      groups: [
+        ["Healthy controls", 10, undefined, 0],
+        ["X-linked sideroblastic anemia", 90, undefined, 82],
+        ["Refractory anemia with ring sideroblasts", 84, undefined, 36],
+      ],
+    },
   },
   "hemoglobin-alpha": {
     pmid: "34951342",
@@ -452,6 +476,30 @@ export const humanStudies: Readonly<Record<string, Study>> = {
       title: "Mean serum extracellular SOD in type 2 diabetes", population: "Type 2 diabetes", participants: 297,
       unit: " ng/mL", decimals: 1, scaleEnd: 100, groups: [["Type 2 diabetes", 99.3], ["Controls", 68.4]],
     },
+  },
+};
+
+export const additionalStudies: Readonly<Record<string, Study>> = {
+  "relaxin-1": {
+    pmid: "38739617",
+    source: "Rais et al., J Proteome Res",
+    year: "2024",
+    text: "Researchers could not detect endogenous prorelaxin-1 or mature relaxin-1 in the human serum or seminal plasma samples they tested using targeted mass spectrometry.",
+    limitation: "A result below assay detection does not establish absence. The maternal serum concentrations in the paper refer to relaxin-2.",
+  },
+  fgf1: {
+    pmid: "33715934",
+    source: "Aydin Köker et al., Arch Pediatr",
+    year: "2021",
+    text: "Researchers measured serum FGF1 in 46 children with infantile hemangioma and 45 controls. The observed difference was not statistically significant.",
+    limitation: "The abstract gives no group estimates for FGF1. The numerical results for VEGF-A and IGF-2 concern different proteins.",
+  },
+  "nt-4": {
+    pmid: "25076171",
+    source: "Barbosa et al., Braz J Psychiatry",
+    year: "2014",
+    text: "Researchers found lower plasma NT-4/5 during mania in 22 people with bipolar I disorder compared with 25 controls. The study also included 18 people in remission.",
+    limitation: "The abstract gives no group concentrations. These plasma results may not generalize to serum.",
   },
 };
 

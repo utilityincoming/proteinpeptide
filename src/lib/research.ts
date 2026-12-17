@@ -1,4 +1,4 @@
-import { humanClaim, humanStudies } from "./human-studies";
+import { additionalStudies, humanClaim, humanStudies } from "./human-studies";
 import type { CatalogEntry, Claim, Compound } from "./compound";
 
 // Fixed date of the catalog metadata audit. A review does not mark every
@@ -902,6 +902,8 @@ export const additions: CatalogEntry[] = [
 export function reviewEntry(entry: CatalogEntry): Compound {
   const extra = studies[entry.slug] ?? [];
   const claims = [...entry.claims, ...extra];
+  const additional = additionalStudies[entry.slug];
+  if (additional) claims.push(humanClaim(additional));
   const study = humanStudies[entry.slug];
   if (study) return { ...entry, claims: [...claims, humanClaim(study)], lastReviewed: "2026-12-16" };
   return { ...entry, claims, lastReviewed: entry.lastReviewed ?? catalogReview };
