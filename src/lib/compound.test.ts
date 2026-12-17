@@ -1029,6 +1029,7 @@ test("DSIP comparisons distinguish recorded sleep from subjective sleep quality"
 
 test("correction notices distinguish unresolved papers from reviewed studies", () => {
   assert.equal(correctionNotice("27533157")?.href, "https://pubmed.ncbi.nlm.nih.gov/28118431/");
+  assert.match(correctionNotice("27533157")?.detail ?? "", /Figure 3C/);
   assert.equal(correctionNotice("38330987")?.href, "https://pubmed.ncbi.nlm.nih.gov/41421369/");
   for (const id of ["22397653", "25018121", "7984236", "9820297"]) {
     assert.ok(correctionNotice(id)?.citation);

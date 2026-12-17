@@ -5,7 +5,11 @@ type Notice = { citation: string; href?: string; detail?: string };
 const notices = new Map<string, Notice>([
   ["22397653", { citation: "New England Journal of Medicine (2012), 367, p. 780" }],
   ["25018121", { citation: "The Lancet (2014), 384, p. 1348" }],
-  ["27533157", { citation: "JAMA · Incorrect Figures", href: "https://pubmed.ncbi.nlm.nih.gov/28118431/" }],
+  ["27533157", {
+    citation: "JAMA · Incorrect Figures",
+    href: "https://pubmed.ncbi.nlm.nih.gov/28118431/",
+    detail: "The 24 January 2017 notice extends the Figure 3C Kaplan–Meier markers for major osteoporotic fractures, which had stopped one month early, and corrects the supplement eFigure 2 legend to a geometric mean of a ratio. The catalog sentence and chart use new morphometric vertebral fracture counts, not that figure.",
+  }],
   ["38330987", { citation: "The Lancet Diabetes & Endocrinology", href: "https://pubmed.ncbi.nlm.nih.gov/41421369/" }],
   ["7984236", { citation: "Nature (1995), 374, p. 479", href: "https://www.nature.com/articles/374479a0" }],
   ["9820297", {
