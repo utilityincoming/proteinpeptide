@@ -15,9 +15,13 @@ We read five of the eleven notices and checked the corresponding study passages 
 
 The [BMJ abstract deposited with Crossref](https://api.crossref.org/works/10.1136/bmj-2024-082583) also reports 0.97 (0.76–1.24) for TESTS. On 2026-12-16 we verified the “Survival data” section of the [BMJ correction](https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/). It explicitly replaces 0.99 (0.77–1.27) with 0.97 (0.76–1.24) for 28-day mortality after follow-up data were recovered for nine participants. The citation notice now reports the corrected estimate.
 
-## Six notices awaiting full-text review
+## ACTIVE figure notice · 2026-12-17
 
-The indexed abstracts support the cited cortisol change, AWARD-6 HbA1c estimates, ACTIVE fracture comparison, planned-treatment weight changes, mouse phenotype and PRISMS relapse counts. This check does not establish what the corrections changed. Review dates remain unchanged.
+The [JAMA notice](https://jamanetwork.com/journals/jama/fullarticle/2598747) of 24 January 2017 says Figure 3C, a Kaplan–Meier plot of major osteoporotic fractures, had data markers cut off one month early, and that the online supplement’s eFigure 2 legend now states a geometric mean of a ratio. The catalog claim states only that both active arms had fewer new morphometric vertebral fractures than placebo. The chart uses the trial registry’s new vertebral fracture counts. Neither uses Figure 3C. The notice stays on the profile so a reader can see what the correction changed.
+
+## Five notices awaiting full-text review
+
+The indexed abstracts support the cited cortisol change, AWARD-6 HbA1c estimates, planned-treatment weight changes, mouse phenotype and PRISMS relapse counts. This check does not establish what those corrections changed. Review dates remain unchanged.
 
 The shared citation component displays a notice for each of these papers and a separate explanation for TESTS. When a correction is resolved, record the passage comparison here and update the original PMID in `src/lib/correction-notices.ts` and its tests. PubMed will continue reporting the relation after review.
 
@@ -27,7 +31,6 @@ The [ACTIVE notice](https://doi.org/10.1001/jama.2016.20139) identifies incorrec
 | --- | --- | --- |
 | [22397653](https://pubmed.ncbi.nlm.nih.gov/22397653/) | pasireotide | N Engl J Med. 2012 Aug 23;367(8):780 |
 | [25018121](https://pubmed.ncbi.nlm.nih.gov/25018121/) | dulaglutide, liraglutide | Lancet. 2014 Oct 11:384(9951):1348 |
-| [27533157](https://pubmed.ncbi.nlm.nih.gov/27533157/) | abaloparatide, teriparatide | [28118431](https://pubmed.ncbi.nlm.nih.gov/28118431/) |
 | [38330987](https://pubmed.ncbi.nlm.nih.gov/38330987/) | survodutide | [41421369](https://pubmed.ncbi.nlm.nih.gov/41421369/) |
 | [7984236](https://pubmed.ncbi.nlm.nih.gov/7984236/) | leptin | [Nature 374, 479 (1995)](https://www.nature.com/articles/374479a0) |
 | [9820297](https://pubmed.ncbi.nlm.nih.gov/9820297/) | interferon-beta | Lancet 1999 Feb 20;353(9153):678 |
