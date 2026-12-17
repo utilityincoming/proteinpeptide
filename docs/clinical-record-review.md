@@ -188,3 +188,7 @@ After this review all 79 profiles with clinical claims have a chart. The clinica
 | SHLP2 | [Xiao, Table 1](https://pmc.ncbi.nlm.nih.gov/articles/PMC5706922/#T1) | Median serum concentrations in 100 cases and 100 controls selected by biopsy result. These selected groups cannot establish population screening performance. |
 | BPC-157 | [Lee and Padgett, abstract](https://pubmed.ncbi.nlm.nih.gov/34324435/) | Of 17 records, 16 people responded. Four received combination treatment. The remaining 12 reported improvement (11) or no improvement (1) in a retrospective survey without a control group. |
 | Semax | [Ivanikov, abstract](https://pubmed.ncbi.nlm.nih.gov/12459874/) | Reported day-14 ulcer healing percentages for combination treatment and controls. Group sizes and allocation are unavailable. This finding cannot establish an independent effect of Semax or explain the separate [MRI findings](https://pubmed.ncbi.nlm.nih.gov/32342318/). |
+
+## Review of the 46 profiles without clinical claims
+
+The [human evidence review](human-evidence-review.md) records 36 new charts, six text findings and four unresolved profiles.

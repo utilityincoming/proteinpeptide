@@ -440,7 +440,7 @@ class ProductionSEO(unittest.TestCase):
             charts = sum("/trials/" in node.text for node in ElementTree.parse(response).iterfind(".//{*}loc"))
         directory = Page("/clinical-research").html.split('id="clinical-charts"', 1)[1].split("</details>", 1)[0]
         profile_links = re.findall(r'href="(/compounds/[^"]+#clinical-chart)"', directory)
-        self.assertEqual(len(set(profile_links)), 11)
+        self.assertEqual(len(set(profile_links)), 47)
         charts += len(profile_links)
         guides = sum(tag == "a" and attrs.get("href", "").startswith("/topics/")
                      for tag, attrs in Page("/topics").tags)
@@ -519,7 +519,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertNotIn(" open", disclosure.split(">", 1)[0])
                 summary, body = disclosure.split("</summary>", 1)
                 self.assertIn("Study details", summary)
-                if slug in ("ghk-cu", "semax"):
+                if slug in ("ghk-cu", "semax", "sod1", "tbg"):
                     self.assertIn("Sample size unavailable in abstract", summary)
                     self.assertNotRegex(summary, r"[0-9,]+ participants")
                 else:

@@ -59,7 +59,8 @@ export function compoundDescription(compound: Compound): string {
     }
     const subjects = claims.some(c => c.tier === "clinical")
       ? "human and preclinical studies" : "preclinical studies";
-    return `${compound.name} · ${filing}. Review the ${count}-residue sequence, structural features and findings from ${subjects}, with sources and study limits.`;
+    const description = `${compound.name} · ${filing}. Review the ${count}-residue sequence, structural features and findings from ${subjects}, with sources and study limits.`;
+    return description.length > 160 ? description.replace("structural features", "structure") : description;
   }
   const lead = `${compound.name} · ${filing}. ${evidenceStatus(compound)}.`;
   const first = claims.find((claim) => !claim.placeholder);
