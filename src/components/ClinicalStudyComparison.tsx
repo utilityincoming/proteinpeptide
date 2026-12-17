@@ -1,3 +1,4 @@
+import { Cited } from "@/components/Cited";
 import { TrialChart } from "./TrialChart";
 import { JournalCorrection } from "./ClaimSource";
 import { participantCount } from "@/lib/evidence-copy";
@@ -150,7 +151,7 @@ export function ClinicalStudyComparison({ studies }: { studies: NonNullable<Retu
             <tr>
               {trials.map(({ record, chart }) => (
                 <th key={chart.publicationId} scope="col" className="border-b-2 border-rule bg-paper-raised px-2.5 py-3 align-top first:rounded-tl-xl last:rounded-tr-xl last:border-l sm:px-5 sm:py-4">
-                  <span className="block font-serif text-base font-normal leading-tight text-ink sm:text-2xl">{record.name}</span>
+                  <span className="block font-serif text-base font-normal leading-tight text-ink sm:text-2xl"><Cited>{record.name}</Cited></span>
                   <span className="mt-1 block text-sm font-semibold leading-snug text-reference">{chart.trial}</span>
                 </th>
               ))}

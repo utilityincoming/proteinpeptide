@@ -1,5 +1,6 @@
 "use client";
 
+import { Cited } from "@/components/Cited";
 import { useState, type ReactNode } from "react";
 
 type Cells = Record<"a" | "b", ReactNode>;
@@ -24,7 +25,7 @@ export function AttributeTable({ names, rows }: {
                 Attribute
               </th>
               {columns.map(key => (
-                <th key={key} scope="col" className="px-4 py-3 font-serif text-lg text-ink">{names[key]}</th>
+                <th key={key} scope="col" className="px-4 py-3 font-serif text-lg text-ink"><Cited>{names[key]}</Cited></th>
               ))}
             </tr>
           </thead>

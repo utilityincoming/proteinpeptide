@@ -1,10 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
-import Link from "next/link";
 import { ResearchAnalytics } from "@/components/ResearchAnalytics";
 import { Analytics } from "@vercel/analytics/next";
 import { ComparisonProvider, ComparisonTray } from "@/components/ComparisonState";
-import { Mark } from "@/components/Mark";
+import { Lockup } from "@/components/Mark";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteNav } from "@/components/SiteNav";
 import { titleSuffix, SITE_URL } from "@/lib/site";
@@ -105,13 +104,7 @@ export default function RootLayout({
           </a>
           <header id="site-header" className="sticky top-0 z-40 border-b border-rule bg-paper-raised">
             <div data-nosnippet="" className="mx-auto flex min-h-16 w-full max-w-5xl items-center justify-between gap-1 px-4 sm:gap-6 sm:px-8 lg:min-h-[74px]">
-              <Link prefetch={false}
-                href="/"
-                className="inline-flex min-h-11 items-center gap-2 font-serif text-lg tracking-tight whitespace-nowrap text-ink sm:gap-2.5 sm:text-2xl"
-              >
-                <Mark className="size-7 shrink-0" />
-                Protein Peptide
-              </Link>
+              <Lockup />
               <SiteNav />
             </div>
           </header>

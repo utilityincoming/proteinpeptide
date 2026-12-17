@@ -197,3 +197,32 @@ div:has(> label > .sequence-zoom:checked) > div > .sequence-viewport > svg {
 html:has([aria-controls="nav-Menu"][aria-expanded="true"]) {
   overflow: hidden;
 }
+
+.brand-lockup {
+  font-size: 22px;
+  gap: 11.2px;
+  padding: 14px;
+  margin-inline-start: -14px;
+  line-height: 28px;
+}
+
+.brand-lockup span {
+  text-box: trim-both cap alphabetic;
+}
+
+@media print {
+  .brand-lockup svg { min-width: 6mm; min-height: 6mm; }
+}
+
+.bracketed > svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--rule);
+}
+
+.bracketed > svg:first-child { margin-right: 4px; }
+.bracketed > svg:last-child { margin-left: 4px; }
+footer .bracketed > svg { color: var(--muted); }
+li:has(> .claim-source):is(:hover, :focus-within) > .claim-source .bracketed > svg {
+  color: var(--reference);
+}

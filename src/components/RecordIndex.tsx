@@ -1,5 +1,7 @@
 "use client";
 
+import { Mark } from "./Mark";
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { Suspense, useCallback, useEffect, useRef, useState } from "react";
@@ -167,6 +169,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
       <div id="catalog-results" className="space-y-10 max-lg:[content-visibility:auto] max-lg:[contain-intrinsic-height:auto_2500px]">
         {waiting ? null : visible.length === 0 ? (
           <div className="rounded-xl border border-dashed border-rule px-4 py-5">
+            <EmptyMark />
             <p className="text-base text-ink">No compounds match.</p>
             <div className="mt-3 flex flex-col items-start text-sm font-semibold text-nitrogen [&>button]:underline">
               {queryCount > 0 && (
@@ -196,6 +199,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                     tabIndex={-1}
                     className="scroll-mt-24 font-serif text-3xl text-ink"
                   >
+                    <Mark size={12} tone="mono" className="mr-2 inline-block align-[0.13em] text-reference" />
                     {part.meta.label}
                   </h3>
                   <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">

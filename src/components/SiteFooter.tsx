@@ -1,6 +1,7 @@
+import { Cited } from "@/components/Cited";
 import { CopyrightYear } from "./CopyrightYear";
 import Link from "next/link";
-import { Mark } from "@/components/Mark";
+import { Lockup } from "@/components/Mark";
 
 const groups = [
   {
@@ -40,10 +41,7 @@ export function SiteFooter() {
       <div className="mx-auto max-w-5xl px-5 pt-8 sm:px-8 lg:pt-10">
         <div className="grid gap-7 pb-6 lg:grid-cols-[1fr_2.55fr] lg:gap-12 lg:pb-8">
           <div>
-            <Link prefetch={false} href="/" className="inline-flex min-h-11 items-center gap-2.5 font-serif text-[1.625rem] tracking-tight text-ink hover:text-nitrogen">
-              <Mark className="size-7 shrink-0" />
-              Protein Peptide
-            </Link>
+            <Lockup />
             <p className="mt-2 max-w-md text-balance text-base leading-relaxed text-ink-soft">
               An illustrated guide to proteins, peptides and the evidence behind them.
             </p>
@@ -66,7 +64,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="border-y border-rule py-4 text-sm leading-relaxed text-muted">
-          For reference and education. The catalog does not provide medical advice.
+          <Cited disclaimer>For reference and education. The catalog does not provide medical advice.</Cited>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-6 py-3 text-sm">
           <span className="text-muted">© <CopyrightYear buildYear={new Date().getUTCFullYear()} /> Protein Peptide</span>

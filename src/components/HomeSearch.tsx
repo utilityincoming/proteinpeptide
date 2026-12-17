@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
@@ -102,6 +103,7 @@ export function HomeSearch() {
               </select>
             )}
             <p role="status" className="px-2 py-1 text-sm text-muted">
+              {!loadFailed && !error && results && !shared && !items.length && <EmptyMark />}
               {loadFailed ? "Suggestions unavailable. Reload the page to try again."
                 : error ? "Search unavailable." : !results ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
                 : suggested ? "No matches. Choose a spelling suggestion below."

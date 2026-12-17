@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { CopySearchLink } from "@/components/CopySearchLink";
 import { useSearchParams } from "next/navigation";
@@ -159,7 +160,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
       </div>
     )}
     {!results.length && (
-      <p>No matching claims. {filters.comparison && findClinical(base, filters).length ? (
+      <p><EmptyMark />No matching claims. {filters.comparison && findClinical(base, filters).length ? (
         <button className="min-h-11 text-nitrogen underline" onClick={() => update({ comparison: "" })}>
           Include studies without comparisons
         </button>
