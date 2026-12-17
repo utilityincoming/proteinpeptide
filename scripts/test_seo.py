@@ -440,7 +440,7 @@ class ProductionSEO(unittest.TestCase):
             charts = sum("/trials/" in node.text for node in ElementTree.parse(response).iterfind(".//{*}loc"))
         directory = Page("/clinical-research").html.split('id="clinical-charts"', 1)[1].split("</details>", 1)[0]
         profile_links = re.findall(r'href="(/compounds/[^"]+#clinical-chart)"', directory)
-        self.assertEqual(len(set(profile_links)), 51)
+        self.assertEqual(len(set(profile_links)), 53)
         charts += len(profile_links)
         guides = sum(tag == "a" and attrs.get("href", "").startswith("/topics/")
                      for tag, attrs in Page("/topics").tags)
@@ -565,6 +565,22 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(endpoint, figure)
                 self.assertIn(follow_up, figure)
                 self.assertLess(figure.index(group), figure.index("Placebo"))
+
+    def test_ferritin_chains_and_evidence_gaps(self):
+        for chain, values in (("heavy", ("534.2", "336.9", "374.8")),
+                              ("light", ("52.5", "50.6", "97.9"))):
+            page = Page("/compounds/ferritin-" + chain)
+            chart = page.html.split('id="clinical-chart"', 1)[1].split("</figure>", 1)[0]
+            for value in values:
+                self.assertIn(value + " ng/mg", chart)
+            self.assertIn("17275395", chart)
+            self.assertIn("25599955", page.html)
+        for slug, pmid in (("igf-1-des", "7536201"), ("igf-1-lr3", "33587816"),
+                           ("tb-500", "42876687"), ("hgh-fragment-176-191", "35783198")):
+            page = Page("/compounds/" + slug)
+            self.assertIn(f'href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/"', page.html)
+            self.assertNotIn('id="clinical-chart"', page.html)
+            self.assertNotIn('id="tier-clinical"', page.html)
 
     def test_adaptive_profiles(self):
         for slug, lead in (("semaglutide", "clinical"), ("bpc-157", "structure"),
