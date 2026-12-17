@@ -1,12 +1,12 @@
 import { EVIDENCE_TIERS, TIER_META, type EvidenceTier, type SubstanceKind } from "@/lib/compound";
 
-const WEIGHT: Record<EvidenceTier, number> = {
-  reference: 60,
-  clinical: 50,
-  preclinical: 40,
-  third_party: 30,
-  vendor_reported: 20,
-  community: 10,
+const TICKS: Record<EvidenceTier, number> = {
+  reference: 3,
+  clinical: 3,
+  preclinical: 2,
+  third_party: 2,
+  vendor_reported: 1,
+  community: 1,
 };
 
 const INK: Record<EvidenceTier, string> = {
@@ -86,7 +86,7 @@ export function PeptideBackbone() {
                   )}
                   {kind === "C" && (
                     <>
-                      <path d={`M${x - 3} ${y} V${branchY} M${x + 3} ${y} V${branchY}`} stroke="var(--reference)" strokeWidth="1.8" />
+                      <path d={`M${x - 3} ${y} V${branchY} M${x + 3} ${y} V${branchY}`} className="stroke-reference" strokeWidth="1.8" />
                       <circle cx={x} cy={branchY} r="14" fill="url(#oxygen-node)" />
                       <text x={x} y={branchY} fill="#101d32">O</text>
                     </>
@@ -140,14 +140,10 @@ export function TierScale() {
           <li key={tier} className="grid grid-cols-[5rem_1fr] items-center gap-3">
             <span aria-hidden className="text-sm font-medium text-ink">{TIER_META[tier].short}</span>
             <span className="sr-only">{TIER_META[tier].label}</span>
-            <span aria-hidden className="block h-2.5 rounded-full bg-rule/60">
-              <span
-                className="block h-2.5 rounded-full"
-                style={{
-                  width: `${(WEIGHT[tier] / 60) * 100}%`,
-                  background: INK[tier],
-                }}
-              />
+            <span aria-hidden className="flex gap-[3px]" style={{ color: INK[tier] }}>
+              {Array.from({ length: TICKS[tier] }, (_, i) => (
+                <span key={i} className="h-[3px] w-[6px] rounded-full bg-current" />
+              ))}
             </span>
           </li>
         ))}

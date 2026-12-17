@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useSyncExternalStore } from "react";
 import { CopySearchLink } from "@/components/CopySearchLink";
@@ -117,7 +118,7 @@ export function TrialExplorer({ rows }: { rows: Row[] }) {
       </div>
       {!results.length && (
         <div className="border-y border-rule py-12 text-center">
-          <h2 className="font-serif text-2xl">No studies match these filters</h2>
+          <EmptyMark /><h2 className="font-serif text-2xl">No studies match these filters</h2>
           <p className="mt-2 text-ink-soft">Try a shorter name or remove a filter.</p>
           <button type="button" className="mt-3 min-h-11 font-semibold text-nitrogen underline" onClick={clear}>Show all studies</button>
         </div>

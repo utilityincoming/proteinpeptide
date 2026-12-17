@@ -213,3 +213,16 @@ html:has([aria-controls="nav-Menu"][aria-expanded="true"]) {
 @media print {
   .brand-lockup svg { min-width: 6mm; min-height: 6mm; }
 }
+
+.bracketed > svg {
+  display: inline-block;
+  vertical-align: middle;
+  color: var(--rule);
+}
+
+.bracketed > svg:first-child { margin-right: 4px; }
+.bracketed > svg:last-child { margin-left: 4px; }
+footer .bracketed > svg { color: var(--muted); }
+li:has(> .claim-source):is(:hover, :focus-within) > .claim-source .bracketed > svg {
+  color: var(--reference);
+}

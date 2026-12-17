@@ -1,3 +1,4 @@
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -76,6 +77,7 @@ export default function PaletteSearch({ entries, error, retry, close }: {
         Evidence guides only
       </label>
       <p role="status" className="mt-2 text-sm text-muted">
+        {!loadFailed && !error && results && !total && <EmptyMark />}
         {loadFailed ? "Suggestions unavailable. Reload the page to try again."
           : error ? "Search could not load." : results ? status : "Loading search…"}
       </p>

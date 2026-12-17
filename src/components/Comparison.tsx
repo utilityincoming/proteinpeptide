@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { comparisonHref, useComparison } from "./ComparisonState";
@@ -108,7 +109,7 @@ export function Comparison({ records }: { records: Option[] }) {
           )}
         </div>
       )}
-      {selected.length < 2 && <p className="mb-6 text-muted">Choose at least two compounds to compare.</p>}
+      {selected.length < 2 && <p className="mb-6 text-muted"><EmptyMark />Choose at least two compounds to compare.</p>}
       <div className="comparison-grid grid gap-3" style={{ "--comparison-columns": Math.max(2, selected.length) } as React.CSSProperties}>
         {selected.map(key => {
           const record = details[key];

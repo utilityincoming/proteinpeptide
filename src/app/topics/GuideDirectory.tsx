@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyMark } from "@/components/Cited";
 import { normalizeSearch } from "@/lib/search-text";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
@@ -74,6 +75,7 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
         </div>
         <div className="mt-2 flex min-h-11 items-center justify-between gap-3 text-sm">
           <p role="status" className="text-muted">
+            {!count && <EmptyMark />}
             {count ? count + (count === 1 ? " guide" : " guides") : "No matching guides. Try a different search or clear the filters."}
           </p>
           {(query || area) && (

@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useState } from "react";
 import type { classRow } from "@/lib/class-hubs";
@@ -116,7 +117,7 @@ export function ClassTable({ rows }: { rows: Row[] }) {
       </div>
       {!visible.length && (
         <div className="border border-dashed border-rule px-4 py-4">
-          <p role="status">No records match this filter.</p>
+          <p role="status"><EmptyMark />No records match this filter.</p>
           <button type="button" onClick={() => setQuery("")} className="mt-2 min-h-11 font-semibold text-nitrogen underline">
             Reset filters
           </button>

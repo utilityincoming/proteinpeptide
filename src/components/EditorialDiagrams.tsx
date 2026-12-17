@@ -9,7 +9,7 @@ export function EvidenceTierSpectrum() {
         description="Reference and Clinical are in a solid frame, Preclinical and Third party in a dashed frame, Vendor reported and Community in a double frame."
         height={48}
       >
-        {["var(--nitrogen)", "var(--reference)", "var(--muted)"].map(
+        {["stroke-nitrogen", "stroke-reference", "stroke-muted"].map(
           (stroke, i) => (
             <g key={stroke}>
               <rect
@@ -18,7 +18,7 @@ export function EvidenceTierSpectrum() {
                 width="96"
                 height="38"
                 fill="none"
-                stroke={stroke}
+                className={stroke}
                 strokeWidth="2"
                 strokeDasharray={i === 1 ? "5 3" : undefined}
               />
@@ -29,7 +29,7 @@ export function EvidenceTierSpectrum() {
                   width="88"
                   height="30"
                   fill="none"
-                  stroke={stroke}
+                  className={stroke}
                 />
               )}
             </g>

@@ -1,5 +1,6 @@
 "use client";
 
+import { EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -124,7 +125,7 @@ export function Explorer() {
           {selected.length >= 2 && <Link className="rounded-full bg-ink px-4 py-3 font-semibold text-paper" href={comparisonHref(selected)}>Compare selected</Link>}
         </div>}
         {error && <button className={action} onClick={retry}>Retry loading catalog</button>}
-        {entries && !issue && !rows.length && <p className="py-6">No matches. Try a wider range or remove a filter.</p>}
+        {entries && !issue && !rows.length && <p className="py-6"><EmptyMark />No matches. Try a wider range or remove a filter.</p>}
         <ul className="divide-y divide-rule">
           {rows.map(r => (
             <li key={r.slug} className="flex flex-wrap items-center justify-between gap-3 py-4">

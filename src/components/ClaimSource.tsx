@@ -1,3 +1,4 @@
+import { Cited } from "@/components/Cited";
 import { correctionNotice } from "@/lib/correction-notices";
 import Link from "next/link";
 import { TierBadge } from "./TierBadge";
@@ -33,29 +34,31 @@ export function ClaimSource({ claim }: { claim: Claim }) {
   const pmid = studyId(claim);
 
   return (
-    <div className="space-y-1 text-sm leading-relaxed text-muted">
+    <div className="claim-source space-y-1 text-sm leading-relaxed text-muted">
       <p>
-        <TierBadge tier={claim.tier} /> {claim.locator && title}{" "}
-        {href ? (
-          <a
-            data-primary-source={
-              !claim.placeholder &&
-              ["clinical", "preclinical", "reference"].includes(claim.tier)
-                ? ""
-                : undefined
-            }
-            href={href}
-            className="text-nitrogen underline underline-offset-2"
-          >
-            {label}
-          </a>
-        ) : (
-          label
-        )}
-        {pmid && (
-          <> · <a data-primary-source="" className="text-nitrogen underline underline-offset-2"
-            href={`https://europepmc.org/article/MED/${pmid}`}>Europe PMC abstract</a></>
-        )}
+        <Cited>
+          <TierBadge tier={claim.tier} /> {claim.locator && title}{" "}
+          {href ? (
+            <a
+              data-primary-source={
+                !claim.placeholder &&
+                ["clinical", "preclinical", "reference"].includes(claim.tier)
+                  ? ""
+                  : undefined
+              }
+              href={href}
+              className="text-nitrogen underline underline-offset-2"
+            >
+              {label}
+            </a>
+          ) : (
+            label
+          )}
+          {pmid && (
+            <> · <a data-primary-source="" className="text-nitrogen underline underline-offset-2"
+              href={`https://europepmc.org/article/MED/${pmid}`}>Europe PMC abstract</a></>
+          )}
+        </Cited>
       </p>
       <JournalCorrection claim={claim} />
       <p className="text-xs">

@@ -27,7 +27,7 @@ export function LengthTracks({ records }: { records: Compound[] }) {
               width={(294 * count) / max}
               height="9"
               rx="2"
-              fill={i === 0 ? "var(--nitrogen)" : "var(--reference)"}
+              className={i === 0 ? "fill-nitrogen" : "fill-reference"}
             />
           )}
         </g>
@@ -93,7 +93,7 @@ export function ResidueTrack({
         <path
           d={`M${(bridge[0] - 0.5) * step} 28 v-12 q0 -10 10 -10 H${(bridge[1] - 0.5) * step - 10} q10 0 10 10 v12`}
           fill="none"
-          stroke="var(--reference)"
+          className="stroke-reference"
           strokeWidth="2"
           strokeDasharray="5 2"
         />
@@ -124,7 +124,7 @@ export function ResidueTrack({
                 height="20"
                 rx="2"
                 fill="none"
-                stroke="var(--reference)"
+                className="stroke-reference"
               />
             )}
             <text

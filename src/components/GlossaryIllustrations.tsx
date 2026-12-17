@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { INSULIN_CHAINS, LISPRO_CHAINS, OXYTOCIN_RESIDUES } from "@/lib/molecular-data";
 
 const N = "var(--nitrogen)";
-const REF = "var(--reference)";
 const INK = "var(--ink-soft)";
 const MUTED = "var(--muted)";
 const PAPER = "var(--paper-raised)";
@@ -43,7 +42,7 @@ function Termini() {
       <path d="M140 90 L175 70" stroke={N} strokeWidth="5" />
       <circle cx="40" cy="90" r="21" fill={PAPER} stroke={N} strokeWidth="2" />
       <text x="40" y="94" textAnchor="middle" style={label}>H₃N⁺</text>
-      <circle cx="280" cy="70" r="21" fill={PAPER} stroke={REF} strokeWidth="2" />
+      <circle cx="280" cy="70" r="21" fill={PAPER} className="stroke-reference" strokeWidth="2" />
       <text x="280" y="74" textAnchor="middle" style={label}>COO⁻</text>
       <text x="40" y="128" textAnchor="middle" style={note}>N-terminus</text>
       <text x="280" y="108" textAnchor="middle" style={note}>C-terminus</text>
@@ -58,7 +57,7 @@ function Helix() {
     <>
       <path d="M40 120 Q60 40 80 120 Q100 40 120 120 Q140 40 160 120 Q180 40 200 120 Q220 40 240 120 Q260 40 280 120"
         fill="none" stroke={N} strokeWidth="7" strokeLinecap="round" />
-      <g stroke={REF} strokeDasharray="3 3" strokeWidth="1.5">
+      <g className="stroke-reference" strokeDasharray="3 3" strokeWidth="1.5">
         <path d="M60 80 H100" /><path d="M140 80 H180" /><path d="M220 80 H260" />
       </g>
       <text x="160" y="152" textAnchor="middle" style={note}>About 3.6 residues per turn · backbone H-bonds dashed</text>
@@ -77,7 +76,7 @@ function Sheet() {
       <g stroke={N} strokeWidth="12" markerEnd="url(#gl-strand)">
         <path d="M50 45 H250" /><path d="M270 85 H70" /><path d="M50 125 H250" />
       </g>
-      <g stroke={REF} strokeDasharray="3 3" strokeWidth="1.5">
+      <g className="stroke-reference" strokeDasharray="3 3" strokeWidth="1.5">
         {[90, 150, 210].map((x) => <path key={x} d={`M${x} 52 V78 M${x} 92 V118`} />)}
       </g>
       <text x="160" y="160" textAnchor="middle" style={note}>Antiparallel strands · arrows point N → C</text>
@@ -98,7 +97,8 @@ function Alignment() {
         const gap = c >= 5;
         return (
           <text key={`${r}-${c}`} x={45 + c * 34} y={60 + r * 30} textAnchor="middle" fontFamily="ui-monospace, monospace" fontSize="14"
-            style={{ fill: swapped ? "var(--amber)" : gap && residue !== "-" ? REF : "var(--ink)", fontWeight: swapped || gap ? 700 : 400 }}>
+            className={swapped ? "fill-amber" : gap && residue !== "-" ? "fill-reference" : "fill-ink"}
+            style={{ fontWeight: swapped || gap ? 700 : 400 }}>
             {residue === "-" ? "–" : residue}
           </text>
         );
@@ -152,7 +152,7 @@ function Cyclic() {
         const cys = index === 0 || index === 5;
         return (
           <g key={index}>
-            <circle cx={x} cy={y} r="15" fill={PAPER} stroke={cys ? REF : INK} strokeWidth="2" />
+            <circle cx={x} cy={y} r="15" fill={PAPER} className={cys ? "stroke-reference" : "stroke-ink-soft"} strokeWidth="2" />
             <text x={x} y={y + 4} textAnchor="middle" style={label}>{one[codes[index]]}{cys ? index + 1 : ""}</text>
           </g>
         );

@@ -1,3 +1,4 @@
+import { Cited } from "@/components/Cited";
 import { CLASS_META, EVIDENCE_TIERS, TIER_META, citedClaims, type Compound } from "@/lib/compound";
 import { getCompound } from "@/lib/catalog";
 import { molecularData } from "@/lib/molecular-data";
@@ -38,7 +39,7 @@ export function CompoundSequenceDiagram({ compound }: { compound: Compound }) {
             >
               <path
                 d="M18 31 Q18 8 40 8 H256 Q278 8 278 31"
-                stroke="var(--reference)"
+                className="stroke-reference"
                 strokeWidth="2"
                 strokeDasharray="5 2"
                 fill="none"
@@ -70,7 +71,7 @@ export function CompoundSequenceDiagram({ compound }: { compound: Compound }) {
                   (290 * c.sequence.length) /
                   Math.max(...chains.map((x) => x.sequence.length))
                 }
-                fill={i ? "var(--reference)" : "var(--nitrogen)"}
+                className={i ? "fill-reference" : "fill-nitrogen"}
               />
             </g>
           ))}
@@ -179,7 +180,7 @@ export function ComparisonVisualDiff({
             <th scope="col">Tier</th>
             {[first, second].map((c) => (
               <th key={c.slug} scope="col">
-                {c.name}
+                <Cited>{c.name}</Cited>
               </th>
             ))}
           </tr>

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mark } from "@/components/Mark";
+import { EmptyMark } from "@/components/Cited";
 
 const destinations = [
   { href: "/#record", title: "Compound catalog", blurb: "Search proteins and peptides by name or brand." },
@@ -12,7 +12,7 @@ export default function NotFound() {
   return (
     <div className="mx-auto w-full max-w-3xl px-5 py-16 sm:px-8 sm:py-20">
       <p className="flex items-center gap-2 text-[0.7rem] font-semibold tracking-[0.16em] text-muted uppercase">
-        <Mark size={20} className="h-5 w-5 shrink-0" />
+        <EmptyMark />
         Error 404
       </p>
       <h1 className="mt-3 font-serif text-4xl leading-tight text-ink sm:text-5xl">

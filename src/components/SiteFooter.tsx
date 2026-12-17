@@ -1,3 +1,4 @@
+import { Cited } from "@/components/Cited";
 import { CopyrightYear } from "./CopyrightYear";
 import Link from "next/link";
 import { Lockup } from "@/components/Mark";
@@ -63,7 +64,7 @@ export function SiteFooter() {
           </nav>
         </div>
         <p className="border-y border-rule py-4 text-sm leading-relaxed text-muted">
-          For reference and education. The catalog does not provide medical advice.
+          <Cited disclaimer>For reference and education. The catalog does not provide medical advice.</Cited>
         </p>
         <div className="flex flex-wrap items-center justify-between gap-x-6 py-3 text-sm">
           <span className="text-muted">© <CopyrightYear buildYear={new Date().getUTCFullYear()} /> Protein Peptide</span>
