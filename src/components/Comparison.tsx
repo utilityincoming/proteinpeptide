@@ -1,6 +1,6 @@
 "use client";
 
-import { EmptyMark } from "@/components/Cited";
+import { Cited, EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { comparisonHref, useComparison } from "./ComparisonState";
@@ -133,8 +133,8 @@ export function Comparison({ records }: { records: Option[] }) {
           const { slug, name, market, status, category, molecular, claims, related } = record;
           return (
             <article data-research-compound={slug} key={slug} className="comparison-card min-w-0 rounded-xl border border-rule bg-paper-raised">
-              <header className="comparison-heading sticky z-10 flex flex-wrap items-center justify-between gap-x-2 rounded-t-xl border-b border-rule bg-paper-raised px-4 py-2 lg:static">
-                <h2 className="font-serif text-xl"><Link href={`/compounds/${slug}`} className="hover:text-nitrogen">{name}</Link></h2>
+              <header className="comparison-heading sticky z-10 flex flex-wrap items-center justify-between gap-x-2 rounded-t-xl border-b border-rule bg-paper-raised px-4 py-2">
+                <h2 className="font-serif text-xl"><Link href={`/compounds/${slug}`} className="hover:text-nitrogen"><Cited>{name}</Cited></Link></h2>
                 <button type="button" aria-label={`Remove ${name} from comparison`} onClick={() => toggle(slug)} className="min-h-11 text-sm text-nitrogen underline">Remove</button>
               </header>
               <div className="comparison-fields space-y-5 px-4 py-4">

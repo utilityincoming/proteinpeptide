@@ -1,3 +1,4 @@
+import { Cited } from "@/components/Cited";
 import { guideCharts } from "@/lib/guide-charts";
 import { clinicalComparisons } from "./ClinicalStudyComparison";
 import { StudyDetails, TrialChart } from "./TrialChart";
@@ -127,9 +128,9 @@ export function FindingCard({ finding, chart }: { finding: Claim; chart?: Layout
       <div className="mt-5 border-t border-rule pt-4 text-sm leading-relaxed [overflow-wrap:anywhere]">
         <h3 className="font-semibold text-ink">Source</h3>
         <p className="mt-1">
-          {href ? (
+          <Cited>{href ? (
             <a className="text-nitrogen underline underline-offset-4" href={href}>{finding.source}</a>
-          ) : finding.source}
+          ) : finding.source}</Cited>
         </p>
         <p className="mt-1 text-muted">{evidenceDate(finding)}</p>
         <JournalCorrection claim={finding} />

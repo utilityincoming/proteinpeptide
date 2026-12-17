@@ -1,3 +1,4 @@
+import { ClassIcon } from "@/components/ClassIcon";
 import { contentDates } from "@/lib/content-dates";
 import { GuideLinks } from "@/components/GuideLinks";
 import Link from "next/link";
@@ -72,6 +73,7 @@ export default async function ClassPage(props: Props) {
       <Link href="/classes" className="text-sm text-nitrogen underline">
         Molecular classes
       </Link>
+      <ClassIcon class={h.meta.id} size={40} className="mt-5 text-reference" />
       <h1 className="mt-3 font-serif text-4xl">{h.meta.label}</h1>
       <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
         {h.overview}

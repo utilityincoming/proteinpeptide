@@ -1,3 +1,4 @@
+import { Cited } from "@/components/Cited";
 import Link from "next/link";
 import { CLASS_META, PART_META, type Compound } from "@/lib/compound";
 import { classPath } from "@/lib/class-hubs";
@@ -47,7 +48,7 @@ export function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: b
       <ul className="my-3 divide-y divide-rule text-sm">
         {sources.map(({ key, href, title }) => (
           <li key={key} className="py-2.5 [overflow-wrap:anywhere]">
-            {href ? <a href={href} className="text-nitrogen underline underline-offset-2">{title}</a> : title}
+            <Cited>{href ? <a href={href} className="text-nitrogen underline underline-offset-2">{title}</a> : title}</Cited>
           </li>
         ))}
       </ul>

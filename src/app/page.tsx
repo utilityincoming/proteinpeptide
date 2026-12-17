@@ -1,3 +1,4 @@
+import { ClassIcon } from "@/components/ClassIcon";
 import { guides } from "@/lib/guides";
 import { guideCharts } from "@/lib/guide-charts";
 import { clinicalClaims } from "@/lib/clinical-research";
@@ -27,12 +28,7 @@ export const metadata = pageMetadata(
   "/",
 );
 
-const featuredClasses = [
-  ["metabolic", "M2 17L11 5L23 20L34 6"],
-  ["growth_factors", "M3 20L16 11L29 20M16 11V3"],
-  ["endocrine", "M3 12L10 3H22L30 12L22 21H10Z"],
-  ["globins", "M2 12Q9 -6 17 12T32 12M2 12Q9 30 17 12T32 12"],
-] as const;
+const featuredClasses = ["metabolic", "growth_factors", "endocrine", "globins"] as const;
 
 const chartCount = new Set(clinicalClaims(compounds).flatMap(row => row.chart ? [row.chart.path] : [])).size;
 const featuredStudy = guideCharts.find(({ guide, chart }) =>
@@ -86,7 +82,7 @@ export default function HomePage() {
   return (
     <div>
       <EditorialJsonLd metadata={metadata} type="CollectionPage" list={itemList("Browse by class",
-        featuredClasses.map(([id]) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
+        featuredClasses.map((id) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
       <section className="home-hero border-b border-rule">
         <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
           <div className="flex min-w-0 flex-col">
@@ -95,7 +91,7 @@ export default function HomePage() {
               <span className="size-2 rounded-full bg-reference" aria-hidden="true" />
               An illustrated reference · {compounds.length} compounds
             </p>
-            <h1 className="mt-3 font-serif text-[clamp(1.75rem,8.7vw,3.25rem)] leading-[1.08] tracking-tight text-ink">
+            <h1 className="max-sm:order-first mt-3 font-serif text-[clamp(1.75rem,8.7vw,3.25rem)] leading-[1.08] tracking-tight text-ink">
               Protein and peptide <span className="block text-nitrogen">catalog</span>
             </h1>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
@@ -136,12 +132,10 @@ export default function HomePage() {
               <Link prefetch={false} href="/classes" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">All classes →</Link>
             </div>
             <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
-              {featuredClasses.map(([id, path]) => (
+              {featuredClasses.map((id) => (
                 <Link key={id} prefetch={false} href={classPath(id)}
                   className="group rounded-xl border border-rule bg-paper p-3 hover:border-nitrogen sm:p-4">
-                  <svg aria-hidden="true" viewBox="0 0 36 24" className="mb-2 h-6 text-nitrogen group-even:text-reference sm:h-8" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                    <path d={path} />
-                  </svg>
+                  <ClassIcon class={id} size={24} className="mb-2 w-auto text-nitrogen group-even:text-reference sm:h-8" />
                   <span className="flex items-center gap-1 font-semibold sm:text-lg">
                     {CLASS_META[id].label}<span aria-hidden="true" className="w-5 shrink-0 text-nitrogen">→</span>
                   </span>

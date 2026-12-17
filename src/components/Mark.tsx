@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const variants = {
-  16: { width: 2.2, accent: 2.8, paths: ["M6 2.5H3.5v11H6", "M8.5 8h4.5"] },
+  16: { width: 2.2, accent: 2.8, paths: ["M6 2.5H3.5v11H6", "M8.5 8h5"] },
   24: { width: 1.8, accent: 2.4, paths: ["M9 3.5H5.5v17H9", "M12.5 8h7", "M12.5 12h5", "M12.5 16h7"] },
   32: { width: 2.2, accent: 2.8, paths: ["M12 4H7.5v24H12", "M16 10h9", "M16 16h6", "M16 22h9"] },
 };
@@ -31,7 +31,7 @@ export function Mark({ size = 28, className, tone = "theme" }: MarkProps) {
 export function Lockup() {
   return (
     <Link prefetch={false} href="/" className="brand-lockup inline-flex items-center font-serif tracking-tight whitespace-nowrap text-ink">
-      <Mark className="shrink-0" />
+      <Mark tone="ink" className="shrink-0 stroke-ink" />
       <span>Protein Peptide</span>
     </Link>
   );

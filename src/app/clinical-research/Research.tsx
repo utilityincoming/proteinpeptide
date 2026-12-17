@@ -1,6 +1,6 @@
 "use client";
 
-import { EmptyMark } from "@/components/Cited";
+import { Cited, EmptyMark } from "@/components/Cited";
 import Link from "next/link";
 import { CopySearchLink } from "@/components/CopySearchLink";
 import { useSearchParams } from "next/navigation";
@@ -174,7 +174,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
       {results.map(r => <li key={r.slug + "/" + r.id} className="grid gap-3 py-5 sm:grid-cols-3">
         <div>
           <h2 className="font-serif text-2xl text-ink">{r.name}</h2>
-          <p className="mt-1 text-sm text-muted">{r.source} · {r.date}</p>
+          <p className="mt-1 text-sm text-muted"><Cited>{r.source} · {r.date}</Cited></p>
           {r.scope && <p className="text-sm text-muted">{r.scope}</p>}
           {r.chart && (
             <Link href={r.chart.path} prefetch={false}
@@ -199,7 +199,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
         <div className="space-y-3 sm:col-span-2">
           <p>{r.text}</p>
           {r.limitation && <p className="text-sm text-ink-soft">{r.limitation}</p>}
-          <p className="text-sm">{r.href ? <a data-primary-source="" className="underline" href={r.href}>{r.citation}</a> : r.citation}</p>
+          <p className="text-sm"><Cited>{r.href ? <a data-primary-source="" className="underline" href={r.href}>{r.citation}</a> : r.citation}</Cited></p>
           <Link className="inline-block text-nitrogen underline" prefetch={false} href={"/compounds/" + r.slug + "#claim-" + r.id}>View claim in {r.name} record</Link>
         </div>
       </li>)}

@@ -1,5 +1,6 @@
 "use client";
 
+import { Cited } from "@/components/Cited";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -58,7 +59,7 @@ export function Directory({ records }: { records: RegulatoryRecord[] }) {
           {!r.documents.length && <p className="text-muted">No FDA or DailyMed citation linked in this record.</p>}
           {r.documents.map(d => <div key={d.id}>
             <p className="text-sm text-muted">{d.kind} · Source date {d.date}</p>
-            <a className="underline" href={d.url}>{d.source}</a>{" "}
+            <Cited><a className="underline" href={d.url}>{d.source}</a></Cited>{" "}
             <Link prefetch={false} className="text-nitrogen underline" href={"/compounds/" + r.slug + "#claim-" + d.id}>Read claim</Link>
           </div>)}
         </div>

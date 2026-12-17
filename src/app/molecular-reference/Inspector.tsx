@@ -1,5 +1,6 @@
 "use client";
 
+import { Cited } from "@/components/Cited";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
@@ -11,7 +12,7 @@ type Entry = ReturnType<typeof molecularRecord>;
 function Citation({ source }: { source?: EvidenceSource }) {
   if (!source) return null;
   return <p className="mt-2 text-sm text-muted">
-    <a className="text-nitrogen underline" href={source.url}>{source.source}</a> · {source.tier} · {evidenceDate(source)}
+    <Cited><a className="text-nitrogen underline" href={source.url}>{source.source}</a> · {source.tier} · {evidenceDate(source)}</Cited>
   </p>;
 }
 
