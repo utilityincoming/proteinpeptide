@@ -31,9 +31,9 @@ try {
     await directory.locator("summary").press("Enter");
     const destinations = locator => locator.evaluateAll(nodes => nodes.map(a => a.href).sort());
     const profiles = page.locator('#clinical-results a[href$="#clinical-chart"]');
-    assert.equal(await profiles.count(), 47);
+    assert.equal(await profiles.count(), 51);
     assert.deepEqual(await destinations(directory.locator("a")), [...new Set(await destinations(links.or(profiles)))]);
-    assert.equal(await directory.locator("a").count(), 117);
+    assert.equal(await directory.locator("a").count(), 121);
     await directory.locator("summary").press("Enter");
     const studies = page.locator('main a[href$="#clinical-studies"]');
     const pairs = {

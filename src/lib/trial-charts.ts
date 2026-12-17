@@ -18,7 +18,7 @@ export type TrialChart = {
   unit: " AU" | " nmol/L" | " μg/mg" | " μg/mL" | " U/L" | " U/mL" | " mU/L" | " g/dL" | " ng/dL" | " mg/dL" | " ng/L" | " pg/mL" | " ng/mL" | " people" | " cm/year" | " μg/dL" | " girls" | " min" | "×" | " μg/L" | " kJ/kg" | " IU/L" | " mU·min/L" | " years" | " episodes" | " points" | " relapses" | " cm²" | " voids" | " hours" | " events" | " L/week" | "%" | " pp" | " months";
   decimals: number;
   scaleEnd: number;
-  groups: readonly (readonly [label: string, value: number, role?: "comparator"])[];
+  groups: readonly (readonly [label: string, value: number, role?: "comparator", rangeStart?: number])[];
 };
 
 // Group estimates from the abstract, linked table or trial registry, with each comparator after its intervention.

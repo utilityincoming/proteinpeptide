@@ -59,3 +59,18 @@ The [study records](../src/lib/human-studies.ts) give group values, units and in
 | Hemoglobin beta chain | [37782073](https://pubmed.ncbi.nlm.nih.gov/37782073/) | Beta-globin variants in a hospital series |
 | Superoxide dismutase 2 | [28649515](https://pubmed.ncbi.nlm.nih.gov/28649515/) | Mitochondrial SOD in skeletal muscle |
 | Superoxide dismutase 3 | [12663605](https://pubmed.ncbi.nlm.nih.gov/12663605/) | Mean serum extracellular SOD in type 2 diabetes |
+
+## Follow-up after PR #220
+
+The follow-up retains the original findings above. A targeted PubMed search with serum units and patient terms and a review of available full texts yielded four charts. The catalog now has 119 profiles with charts, two with human findings in text only and four without a qualifying human finding.
+
+| Profile | Source and decision |
+| --- | --- |
+| Relaxin-1 | [Simon et al.](https://pmc.ncbi.nlm.nih.gov/articles/PMC6558211/) report serum immunoassay means of 702 and 44 pg/mL in the abstract. Statistical methods specify 47 patients and 36 controls despite the ambiguous figure caption. The later mass spectrometry study raises specificity concerns. |
+| FGF1 | [Sak et al., Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC8727211/#T2) report means of 37.94, 144.77 and 164.52 pg/mL for controls, pooled Child-Pugh A and B, and class C. These are independent groups. |
+| Neurotrophin-4 | [Dmitrzak-Weglarz et al.](https://pubmed.ncbi.nlm.nih.gov/23221923/) report 34.7 and 58.4 pg/mL in serum. The restriction subtype overlaps the full patient group. The previous plasma study remains separate. |
+| Mitochondrial ferritin | [Cazzola et al.](https://pubmed.ncbi.nlm.nih.gov/12406866/) give ranges of stained cell percentages. Each bar spans the two published endpoints. No midpoint or confidence interval was inferred. |
+
+For heavy and light ferritin we reviewed [skin](https://pmc.ncbi.nlm.nih.gov/articles/PMC5011370/), [lymph node](https://pmc.ncbi.nlm.nih.gov/articles/PMC4750598/) and [marrow](https://pmc.ncbi.nlm.nih.gov/articles/PMC5758371/) studies. We could not verify paired chain-specific numerical estimates in the text or tables. We avoided reading approximate values from plotted images.
+
+A narrower PubMed clinical trial search using patient or volunteer terms for hGH fragment 176–191, LR3 IGF-I, des(1–3) IGF-I and TB-500 found no qualifying results. The [TB-500 search hit](https://pubmed.ncbi.nlm.nih.gov/33318598/) concerned tuberculosis and a count of 500 patients. This screen cannot rule out unindexed studies.

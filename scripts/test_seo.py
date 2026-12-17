@@ -440,7 +440,7 @@ class ProductionSEO(unittest.TestCase):
             charts = sum("/trials/" in node.text for node in ElementTree.parse(response).iterfind(".//{*}loc"))
         directory = Page("/clinical-research").html.split('id="clinical-charts"', 1)[1].split("</details>", 1)[0]
         profile_links = re.findall(r'href="(/compounds/[^"]+#clinical-chart)"', directory)
-        self.assertEqual(len(set(profile_links)), 47)
+        self.assertEqual(len(set(profile_links)), 51)
         charts += len(profile_links)
         guides = sum(tag == "a" and attrs.get("href", "").startswith("/topics/")
                      for tag, attrs in Page("/topics").tags)

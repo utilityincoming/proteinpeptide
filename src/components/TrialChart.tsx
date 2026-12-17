@@ -25,7 +25,7 @@ export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string })
         <p className="mt-1 text-ink-soft">Bars extend left from zero to show decreases from baseline.</p>
       )}
       <dl>
-        {chart.groups.map(([label, value, role]) => (
+        {chart.groups.map(([label, value, role, low]) => (
           <div key={label} className="mt-5 grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-3 gap-y-2">
             <dt className="flex items-start gap-2 leading-6 text-ink">
               <span aria-hidden="true" className={`mt-2 size-2.5 shrink-0 rounded-sm ${role ? "bg-muted" : "bg-nitrogen"}`} />
@@ -36,12 +36,12 @@ export function TrialChart({ chart, url }: { chart: ChartSeries; url?: string })
             </dt>
             <dd>
               <strong className="whitespace-nowrap text-base tabular-nums text-ink">
-                {format(value, unit === " months" ? undefined : decimals)}
+                {low !== undefined && format(low, decimals) + "–"}{format(value, unit === " months" ? undefined : decimals)}
               </strong>
             </dd>
             <dd aria-hidden="true" className="relative col-span-2 h-3.5 overflow-hidden rounded-sm bg-rule">
               <div className={`absolute top-0 h-full ${role ? "bg-muted" : "bg-nitrogen"}`}
-                style={{ left: `${position(Math.min(0, value))}%`, width: `${100 * Math.abs(value) / (end - start)}%` }} />
+                style={{ left: `${position(low ?? Math.min(0, value))}%`, width: `${100 * Math.abs(value - (low ?? 0)) / (end - start)}%` }} />
               <div className={`absolute inset-y-0 w-px bg-ink ${mixed ? "left-1/2" : start < 0 ? "right-0" : "left-0"}`} />
               {!mixed && <div className="absolute inset-y-0 left-1/2 w-px bg-paper-raised" />}
             </dd>
