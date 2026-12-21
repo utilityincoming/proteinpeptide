@@ -22,7 +22,7 @@ function GuideUrlState({ sync }: { sync: (query: string, area: string) => void }
   return null;
 }
 
-export function GuideDirectory({ groups }: { groups: Group[] }) {
+export function GuideDirectory({ groups, featuredPaths }: { groups: Group[]; featuredPaths?: string[] }) {
   const [query, setQuery] = useState("");
   const [area, setArea] = useState("");
   const input = useRef<HTMLInputElement>(null);
@@ -52,7 +52,10 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
     }),
   })).filter(group => group.entries.length);
   const results = matches.filter(group => !area || group.area === area);
-  const count = results.reduce((sum, group) => sum + group.entries.length, 0);
+  const preview = featuredPaths && !terms.length && !area;
+  const visible = new Set(preview ? featuredPaths : results.flatMap(group => group.entries.map(entry => entry.path)));
+  const count = visible.size;
+  const Heading = featuredPaths ? "h3" : "h2";
   const field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-rule bg-paper px-3 text-base font-normal text-ink";
 
   return (
@@ -76,7 +79,7 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
         <div className="mt-2 flex min-h-11 items-center justify-between gap-3 text-sm">
           <p role="status" className="text-muted">
             {!count && <EmptyMark />}
-            {count ? count + (count === 1 ? " guide" : " guides") : "No matching guides. Try a different search or clear the filters."}
+            {preview ? `${count} featured guides` : count ? count + (count === 1 ? " guide" : " guides") : "No matching guides. Try a different search or clear the filters."}
           </p>
           {(query || area) && (
             <button type="button" className="min-h-11 shrink-0 font-semibold text-nitrogen underline underline-offset-4"
@@ -93,12 +96,12 @@ export function GuideDirectory({ groups }: { groups: Group[] }) {
         )}
       </div>
       <div id="guide-results">
-        {results.map(group => (
-          <section key={group.area} className="mt-8">
-            <h2 className="border-b border-rule pb-3 font-serif text-2xl text-ink">{group.area}</h2>
+        {(featuredPaths ? groups : results).map(group => (
+          <section key={group.area} hidden={!group.entries.some(entry => visible.has(entry.path))} className={featuredPaths ? "mt-5" : "mt-8"}>
+            <Heading className="border-b border-rule pb-3 font-serif text-2xl text-ink">{group.area}</Heading>
             <ul className="grid gap-x-8 sm:grid-cols-2">
               {group.entries.map(entry => (
-                <li key={entry.path} className="border-b border-rule">
+                <li key={entry.path} hidden={!visible.has(entry.path)} className="border-b border-rule">
                   <Link href={entry.path} prefetch={false} className="group block min-h-11 py-4">
                     <span className="font-semibold text-nitrogen underline-offset-4 group-hover:underline">{entry.title}</span>
                     <span className="mt-1 block text-sm leading-relaxed text-ink-soft">{entry.question}</span>

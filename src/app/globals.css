@@ -206,6 +206,13 @@ html:has([aria-controls="nav-Menu"][aria-expanded="true"]) {
   line-height: 28px;
 }
 
+/* Leave room for all three header controls on narrow screens. */
+@media screen and (width < 375px) {
+  #site-header .brand-lockup {
+    zoom: 0.72;
+  }
+}
+
 .brand-lockup span {
   text-box: trim-both cap alphabetic;
 }

@@ -1,5 +1,5 @@
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
-import { guideAreas, guides, guideSearchTerms } from "@/lib/guides";
+import { guideGroups } from "@/lib/guides";
 import { pageMetadata } from "@/lib/site";
 import { GuideDirectory } from "./GuideDirectory";
 
@@ -10,14 +10,7 @@ export const metadata = pageMetadata(
 );
 
 export default function TopicsPage() {
-  const groups = guideAreas.map(area => ({
-    area,
-    entries: guides.filter(guide => guide.area === area)
-      .sort((a, b) => a.title.localeCompare(b.title, "en"))
-      .map(guide => ({
-        title: guide.title, question: guide.question, path: guide.path, terms: guideSearchTerms(guide),
-      })),
-  }));
+  const groups = guideGroups();
 
   return (
     <article className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12">

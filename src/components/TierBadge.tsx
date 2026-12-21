@@ -9,15 +9,15 @@ const tone: Record<EvidenceTier, string> = {
   community: "border-amber text-amber bg-amber/10",
 };
 
-export function TierBadge({ tier }: { tier: EvidenceTier }) {
+export function TierBadge({ tier, compact = false }: { tier: EvidenceTier; compact?: boolean }) {
   const meta = TIER_META[tier];
   return (
     <span
-      title={meta.meaning}
+      title={compact ? `${meta.label} · ${meta.meaning}` : meta.meaning}
       className={`inline-flex items-baseline gap-1.5 border px-1.5 py-0.5 text-[0.7rem] font-semibold tracking-wide uppercase ${tone[tier]}`}
     >
       <span aria-hidden className="font-mono lining-nums tabular-nums tracking-normal">{meta.short}</span>
-      <span>{meta.label}</span>
+      <span className={compact ? "sr-only" : undefined}>{meta.label}</span>
     </span>
   );
 }

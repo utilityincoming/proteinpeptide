@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { guideAreas, guides } from "@/lib/guides";
+import { featuredGuideSlugs, guideAreas, guides } from "@/lib/guides";
 
 export function GuideLinks({ slug, category, pair }: { slug?: string; category?: string; pair?: string }) {
   const matches = guides.filter(g => g.comparisons.some(({ first, second, key }) =>
@@ -37,11 +37,9 @@ export function GuideLinks({ slug, category, pair }: { slug?: string; category?:
   );
 }
 
-const featured = new Set(["insulin-trial-endpoints", "metabolic-trial-design", "fragment-vs-analog"]);
-
 function ComparisonGuides() {
-  const preview = guides.filter(guide => featured.has(guide.slug));
-  const remaining = guides.filter(guide => !featured.has(guide.slug));
+  const preview = guides.filter(guide => featuredGuideSlugs.has(guide.slug));
+  const remaining = guides.filter(guide => !featuredGuideSlugs.has(guide.slug));
 
   return (
     <>

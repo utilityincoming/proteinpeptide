@@ -743,6 +743,19 @@ export function guideSearchTerms(guide: typeof guides[number]) {
   return [...new Set([guide.area, ...(guide.trials ?? []), ...names])].join(" ");
 }
 
+export const featuredGuideSlugs = new Set(["insulin-trial-endpoints", "metabolic-trial-design", "fragment-vs-analog"]);
+
+export function guideGroups() {
+  return guideAreas.map(area => ({
+    area,
+    entries: guides.filter(guide => guide.area === area)
+      .sort((a, b) => a.title.localeCompare(b.title, "en"))
+      .map(guide => ({
+        title: guide.title, question: guide.question, path: guide.path, terms: guideSearchTerms(guide),
+      })),
+  }));
+}
+
 // Guides can share a research question even when they cover different compounds.
 const readingGroups = [
   ["promid-and-clarinet", "endocrine-trial-definitions"],

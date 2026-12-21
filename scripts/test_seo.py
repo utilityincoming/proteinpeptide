@@ -452,6 +452,54 @@ class ProductionSEO(unittest.TestCase):
             "/clinical-research?chart=1", "/compare#clinical-comparisons", "/topics", "/tools",
         ])
 
+    def test_basics_directory_and_terms(self):
+        page = Page("/basics")
+
+        def guide_links(document):
+            return [attrs["href"] for tag, attrs in document.tags
+                    if tag == "a" and attrs.get("href", "").startswith("/topics/")]
+
+        self.assertCountEqual(guide_links(page), guide_links(Page("/topics")))
+        terms, = [node for node in page.graph if node["@type"] == "DefinedTermSet"]
+        self.assertCountEqual([term["name"] for term in terms["hasDefinedTerm"]], [
+            "Amino acid", "Peptide bond", "Oligopeptide", "Polypeptide", "Protein",
+            "N-terminus", "C-terminus", "Disulfide bridge", "Post-translational modification",
+            "Tertiary structure",
+        ])
+        sections = [attrs["id"] for tag, attrs in page.tags if tag == "section" and "id" in attrs]
+        for term in terms["hasDefinedTerm"]:
+            self.assertEqual(term["@type"], "DefinedTerm")
+            self.assertIn(term["url"], [ORIGIN + "/basics#" + section for section in sections])
+            self.assertIn('href="#' + urlsplit(term["url"]).fragment + '"', page.html)
+        crumbs, = [node for node in page.graph if node["@type"] == "BreadcrumbList"]
+        self.assertEqual([item["name"] for item in crumbs["itemListElement"]],
+                         ["Home", "Learn", "Protein and peptide basics"])
+        faq, = [node for node in page.graph if node["@type"] == "FAQPage"]
+        self.assertEqual(len(faq["mainEntity"]), 7)
+        for question in faq["mainEntity"]:
+            self.assertIn(">" + question["name"] + "</h2>", page.html)
+            self.assertIn(">" + question["acceptedAnswer"]["text"] + "</p>", page.html)
+
+    def test_basics_catalog_links(self):
+        page = Page("/basics")
+        links = [urlsplit(a["href"]) for tag, a in page.tags if tag == "a" and "href" in a]
+        filters = [parse_qs(link.query) for link in links if link.path == "/" and link.fragment == "record" and link.query]
+        self.assertCountEqual(filters, [
+            {"maxResidues": ["10"]}, {"minResidues": ["11"], "maxResidues": ["50"]}, {"minResidues": ["51"]},
+        ])
+        for link in links:
+            if link.path.startswith("/compounds/") and link.fragment:
+                self.assertIn(link.fragment, [a.get("id") for _, a in Page(link.path).tags], link.path)
+        with urlopen(LOCAL + "/catalog-search") as response:
+            records = {record["slug"]: record for record in json.load(response)}
+        scale = page.html.split('id="chain-length"', 1)[1].split("</figure>", 1)[0]
+        scale = unescape(re.sub(r"<[^>]*>", "", scale))
+        for slug in ("oxytocin", "exenatide", "insulin", "hgh"):
+            record = records[slug]
+            self.assertIn(str(record["count"]) + " residues", scale)
+            if "weight" in record:
+                self.assertIn(f'{record["weight"]:,} g/mol', scale)
+
     def test_comparison_guide_preview(self):
         nav = Page("/compare").html.split('<nav aria-label="Evidence guides"', 1)[1].split("</nav>", 1)[0]
         preview, more = nav.split("<details", 1)

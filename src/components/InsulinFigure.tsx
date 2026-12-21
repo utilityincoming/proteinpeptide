@@ -5,7 +5,7 @@ import Link from "next/link";
 import { INSULIN_CHAINS, insulinSequenceSource } from "@/lib/molecular-data";
 import { evidenceDate } from "@/lib/evidence-copy";
 
-export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
+export function InsulinFigure({ inRecord = false, showStatus = false }: { inRecord?: boolean; showStatus?: boolean }) {
   return (
     <figure id="molecular-figure" tabIndex={-1} className="mt-6 scroll-mt-24 overflow-hidden rounded-xl border border-rule bg-paper">
       <figcaption className="px-5 pt-5 sm:px-6">
@@ -48,7 +48,7 @@ export function InsulinFigure({ inRecord = false }: { inRecord?: boolean }) {
         {inRecord ? (
           <Link href="/basics" className="text-nitrogen underline underline-offset-4">Compare insulin and oxytocin</Link>
         ) : (
-          <MonographLink slug="insulin" fragment="#molecular-figure">Read the insulin record</MonographLink>
+          <MonographLink showStatus={showStatus} slug="insulin" fragment="#molecular-figure">Read the insulin record</MonographLink>
         )}.
       </p>
     </figure>

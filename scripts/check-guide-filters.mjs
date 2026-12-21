@@ -32,6 +32,21 @@ try {
   assert.equal(page.url(), start);
   assert.equal(await links.count(), total);
   assert(await search.evaluate(input => input === document.activeElement));
+
+  await page.goto(new URL("/basics#evidence-guides", start).href, { waitUntil: "networkidle" });
+  const visible = page.locator("#guide-results a:visible");
+  assert.equal(await links.count(), total);
+  assert.equal(await visible.count(), 3);
+  await area.selectOption({ label: selected });
+  await search.fill("DEVOTE");
+  assert.equal(await visible.count(), 1);
+  assert.equal(await visible.getAttribute("href"), "/topics/insulin-analogs");
+  await search.fill("no-matching-topic");
+  assert.equal(await visible.count(), 0);
+  assert.equal(await links.count(), total);
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  assert.equal(await visible.count(), 3);
+  assert(await search.evaluate(input => input === document.activeElement));
 } finally {
   await browser.close();
 }
