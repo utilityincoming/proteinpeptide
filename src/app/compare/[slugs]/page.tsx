@@ -1,3 +1,4 @@
+import { classPath, classTitles } from "@/lib/class-hubs";
 import { brandedTitle } from "@/lib/site";
 import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
@@ -14,14 +15,9 @@ import { notFound } from "next/navigation";
 import { getCompound } from "@/lib/catalog";
 import { indexableComparisonPairs, isIndexablePair, siblingPairs } from "@/lib/compare-pairs";
 import {
-  CLASS_META,
-  MARKET_META,
-  PART_META,
-  SUBSTANCE_KIND_LABEL,
   TIER_META,
   citedClaims,
   tiersPresent,
-  type Compound,
 } from "@/lib/compound";
 import { molecularData } from "@/lib/molecular-data";
 import { AlignmentViewer } from "@/components/AlignmentViewer";
@@ -49,15 +45,6 @@ export function generateStaticParams() {
   return indexableComparisonPairs().map(({ slugs }) => ({ slugs }));
 }
 
-function comparisonLede(compoundA: Compound, compoundB: Compound,
-  molA = molecularData(compoundA), molB = molecularData(compoundB)) {
-  const classA = CLASS_META[compoundA.molecularClass].label;
-  const classB = CLASS_META[compoundB.molecularClass].label;
-  return molA.count !== undefined && molB.count !== undefined
-      ? `${compoundA.name} spans ${molA.count} residues (${molA.weight !== undefined ? `${molA.weight} g/mol` : "weight not recorded"}), whereas ${compoundB.name} spans ${molB.count} residues (${molB.weight !== undefined ? `${molB.weight} g/mol` : "weight not recorded"}).`
-      : `${compoundA.name} (${SUBSTANCE_KIND_LABEL[compoundA.kind].toLowerCase()}, ${molA.count !== undefined ? `${molA.count} residues` : "residue count not recorded"}) and ${compoundB.name} (${SUBSTANCE_KIND_LABEL[compoundB.kind].toLowerCase()}, ${molB.count !== undefined ? `${molB.count} residues` : "residue count not recorded"}) are filed under ${classA === classB ? classA : `${classA} and ${classB}`}.`;
-}
-
 export async function generateMetadata({
   params,
 }: {
@@ -80,11 +67,11 @@ export async function generateMetadata({
     : compoundB.slug === "vegf-b" ? `${compoundA.name} vs VEGF-B`
     : compoundA.slug === "bdnf" ? `BDNF vs ${compoundB.name}`
     : fullTitle;
-  const description = comparisonLede(compoundA, compoundB);
+  const description = comparisonDescription(compoundA, compoundB);
   const url = `/compare/${first}-vs-${second}`;
   return {
     title: { absolute: title },
-    description: comparisonDescription(compoundA, compoundB),
+    description,
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: url },
     openGraph: { type: "article", title, description, url },
@@ -115,15 +102,6 @@ export default async function ComparePairPage({
   const studies = checkedStudyPair(compoundA, compoundB);
   const insulinSource = claimsA.find(({ id }) => id === "insulin-uniprot");
   const lisproSource = claimsB.find(({ id }) => id === "insulin-lispro-identity");
-
-  const highestTierA = tiersA[0] ? TIER_META[tiersA[0]].label : "None";
-  const highestTierB = tiersB[0] ? TIER_META[tiersB[0]].label : "None";
-  const classA = CLASS_META[compoundA.molecularClass].label;
-  const classB = CLASS_META[compoundB.molecularClass].label;
-
-  const residueSummary = comparisonLede(compoundA, compoundB, molA, molB);
-
-  const evidenceSummary = `${compoundA.name} is cataloged as ${MARKET_META[compoundA.market].label} (${PART_META[compoundA.part].label}) with ${claimsA.length} cited ${claimsA.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierA}), while ${compoundB.name} is cataloged as ${MARKET_META[compoundB.market].label} (${PART_META[compoundB.part].label}) with ${claimsB.length} cited ${claimsB.length === 1 ? "claim" : "claims"} (highest tier: ${highestTierB}).`;
 
   const core = isIndexablePair(compoundA, compoundB);
   const siblings = core ? siblingPairs(compoundA, compoundB) : [];
@@ -162,13 +140,15 @@ export default async function ComparePairPage({
       <h1 className="font-serif text-4xl leading-tight text-ink">
         {compoundA.name} vs {compoundB.name}
       </h1>
-      <p className="mt-3 leading-relaxed text-ink-soft">{residueSummary}</p>
-      <p className="mt-2 text-sm text-muted">
-        {classA === classB
-          ? `Both records belong to the ${classA} class. A shared class does not imply equivalent effects.`
-          : `This custom comparison spans two classes, ${classA} and ${classB}.`}
-      </p>
       <PairSummary first={compoundA} second={compoundB} />
+      {core && (
+        <p className="mt-4 text-sm leading-relaxed text-muted">
+          A shared class does not imply equivalent effects.{" "}
+          <Link href={classPath(compoundA.molecularClass)} prefetch={false} className="text-nitrogen underline underline-offset-4">
+            {classTitles[compoundA.molecularClass]}
+          </Link>
+        </p>
+      )}
       {studies && <ClinicalStudyComparison studies={studies} />}
       {core && <GuideLinks pair={slugs} />}
       {core && <ComparisonVisualDiff first={compoundA} second={compoundB} />}
@@ -190,9 +170,12 @@ export default async function ComparePairPage({
 
       <section aria-labelledby="structural-comparison" className="mt-8 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
         <h2 id="structural-comparison" className="font-serif text-2xl text-ink">
-          Structural and evidence divergence
+          Which sources do these records share?
         </h2>
-        <p>{evidenceSummary}</p>
+        <p>
+          The <Link href="/method#evidence-tiers" className="text-nitrogen underline underline-offset-4">evidence tiers</Link>{" "}
+          describe the source of each claim. A shared citation can cover different outcomes for each compound.
+        </p>
         <dl className="grid gap-x-4 gap-y-2 text-sm sm:grid-cols-[auto_1fr]">
           <dt className="text-muted">Tiers only on {compoundA.name}</dt>
           <dd>{tierOnlyA.map((tier) => TIER_META[tier].short).join(", ") || "None"}</dd>
@@ -205,7 +188,7 @@ export default async function ComparePairPage({
           <dt className="text-muted">Sources only on {compoundB.name}</dt>
           <dd>{onlyB.length ? onlyB.map(([, title]) => title).join("; ") : "None"}</dd>
           <dt className="text-muted">Placeholder citations</dt>
-          <dd>{compoundA.name}: {placeholders(claimsA)} · {compoundB.name}: {placeholders(claimsB)} (excluded from source divergence)</dd>
+          <dd>{compoundA.name}: {placeholders(claimsA)} · {compoundB.name}: {placeholders(claimsB)} (excluded from the source comparison)</dd>
         </dl>
       </section>
 

@@ -54,8 +54,8 @@ export function siblingPairs(first: Compound, second: Compound) {
 }
 
 // Advance only for substantive changes shared by comparison pages.
-// 050d95c and 0d85aaa added guide links and revised target attribution.
-const comparisonContentDate = "2026-12-13";
+// Lead with the cited answer and explain source types without ranking them.
+const comparisonContentDate = "2026-12-21";
 
 export function comparisonModified(first: Compound, second: Compound) {
   const reviewed = latestReview(first, second);

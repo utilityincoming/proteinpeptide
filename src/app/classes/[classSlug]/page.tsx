@@ -4,7 +4,7 @@ import { GuideLinks } from "@/components/GuideLinks";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ClassTable } from "@/components/ClassTable";
-import { classPath, classRow, hubs } from "@/lib/class-hubs";
+import { classPath, classRow, classTitles, hubs } from "@/lib/class-hubs";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
@@ -19,7 +19,7 @@ async function load({ params }: Props) {
 }
 export async function generateMetadata(props: Props) {
   const h = await load(props);
-  return pageMetadata(h.meta.label, h.searchDescription, classPath(h.meta.id));
+  return pageMetadata(classTitles[h.meta.id], h.searchDescription, classPath(h.meta.id));
 }
 export default async function ClassPage(props: Props) {
   const h = await load(props);
@@ -35,7 +35,7 @@ export default async function ClassPage(props: Props) {
         "@type": "CollectionPage",
         "@id": url,
         url,
-        name: h.meta.label,
+        name: classTitles[h.meta.id],
         description: h.searchDescription,
         inLanguage: "en",
         dateModified: contentDates[classPath(h.meta.id)],
@@ -74,7 +74,7 @@ export default async function ClassPage(props: Props) {
         Molecular classes
       </Link>
       <ClassIcon class={h.meta.id} size={40} className="mt-5 text-reference" />
-      <h1 className="mt-3 font-serif text-4xl">{h.meta.label}</h1>
+      <h1 className="mt-3 font-serif text-4xl">{classTitles[h.meta.id]}</h1>
       <p className="mt-4 max-w-3xl leading-relaxed text-ink-soft">
         {h.overview}
       </p>

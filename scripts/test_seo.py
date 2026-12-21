@@ -826,6 +826,11 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(medical["image"], meta["og:image"].split("?")[0])
                     self.assertEqual(medical["dateModified"], entry.findtext("{*}lastmod"))
                 if path.startswith("/compare/"):
+                    self.assertEqual(meta["og:description"], meta["description"])
+                    self.assertEqual(meta["twitter:description"], meta["description"])
+                    self.assertTrue(any(href.startswith("/classes/") for href in edges[path]))
+                    self.assertNotIn("Highest evidence tier", page.html)
+                    self.assertNotIn("weight not recorded", page.html)
                     article, = [n for n in page.graph if n["@type"] == "Article"]
                     for key in ("publisher", "description", "image", "inLanguage"):
                         self.assertEqual(article[key], medical[key])
@@ -837,7 +842,10 @@ class ProductionSEO(unittest.TestCase):
                     self.assertTrue(meta["og:image"])
                     self.assertTrue(meta["twitter:image"])
 
+                if path.startswith("/classes/"):
+                    self.assertIn(">" + meta["og:title"] + "</h1>", unescape(page.html))
                 if path.startswith("/compounds/"):
+                    self.assertGreaterEqual(len(meta["description"]), 100)
                     section = page.html.split('id="related"', 1)[1].split("</section>", 1)[0]
                     links = re.findall(r'href="(/compounds/[^"#?]+)"', section)
                     self.assertNotIn(path, links)
@@ -976,7 +984,9 @@ class ProductionSEO(unittest.TestCase):
         self.assertEqual(meta["og:type"], "article")
         for key in ("og:title", "twitter:title"):
             self.assertEqual(meta[key], "Insulin vs Liraglutide · Protein Peptide")
-        self.assertIn(">" + meta["og:description"] + "</p>", page.html)
+        self.assertIn("?", meta["og:description"])
+        self.assertIn('href="/classes/metabolic"', page.html)
+        self.assertIn('href="/method#evidence-tiers"', page.html)
 
     def test_comparison_indexation(self):
         with urlopen(LOCAL + "/sitemap.xml", timeout=15) as response:
@@ -1073,7 +1083,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(article["about"], medical["about"])
                     for key in ("publisher", "description", "image", "inLanguage"):
                         self.assertEqual(article[key], medical[key])
-                    self.assertEqual(article["dateModified"], max("2026-12-13", medical["lastReviewed"]))
+                    self.assertEqual(article["dateModified"], max("2026-12-21", medical["lastReviewed"]))
 
 
 if __name__ == "__main__":

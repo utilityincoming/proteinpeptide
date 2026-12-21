@@ -9,6 +9,24 @@ import {
 } from "./compound";
 import { molecularData } from "./molecular-data";
 
+export const classTitles: Record<MolecularClass, string> = {
+  growth_hormone_family: "Growth hormone, IGF-1 and related peptides",
+  metabolic: "Metabolic peptides and proteins: insulin, GLP-1 and glucagon",
+  hematopoietic: "Blood cell growth factors: erythropoietin and G-CSF",
+  growth_factors: "Growth factors: EGF, FGFs and related proteins",
+  immunomodulators: "Type I interferons: interferon alfa and beta",
+  reproductive: "Reproductive hormones and GnRH analogs",
+  endocrine: "Endocrine peptides and hormone analogs",
+  melanocortin: "Melanocortin peptides and receptor selectivity",
+  transferrins: "Iron-binding proteins: lactoferrin and transferrin",
+  albumin_family: "Serum albumin and vitamin D-binding protein",
+  globins: "Globins: hemoglobin, myoglobin and neuroglobin",
+  antioxidant_enzymes: "Antioxidant enzymes: catalase and superoxide dismutases",
+  cardiac_troponins: "Cardiac troponin I and T in muscle contraction",
+  ferritins: "Ferritin heavy and light chains and mitochondrial ferritin",
+  named: "Peptides by name: BPC-157, Epitalon and GHK-Cu",
+};
+
 const searchDescriptions: Record<MolecularClass, string> = {
   growth_hormone_family: "Explore growth hormone, IGF-1, secretagogues and somatostatin analogs by their roles in the growth hormone axis.",
   metabolic: "Compare insulin, glucagon and incretin peptides. Review chain structure, molecular mass and cited findings for native hormones and analogs.",

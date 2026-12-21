@@ -42,8 +42,6 @@ export function PairAttributes({ compoundA, compoundB }: { compoundA: Compound; 
   const molB = molecularData(compoundB);
   const tiersA = tiersPresent(compoundA);
   const tiersB = tiersPresent(compoundB);
-  const highestTierA = tiersA[0] ? TIER_META[tiersA[0]].label : "None";
-  const highestTierB = tiersB[0] ? TIER_META[tiersB[0]].label : "None";
   const classA = CLASS_META[compoundA.molecularClass].label;
   const classB = CLASS_META[compoundB.molecularClass].label;
 
@@ -63,9 +61,9 @@ export function PairAttributes({ compoundA, compoundB }: { compoundA: Compound; 
         : "Needs a cited count on both records",
     },
     {
-      label: "Highest evidence tier",
-      a: highestTierA,
-      b: highestTierB,
+      label: "Cited claims",
+      a: citedClaims(compoundA).length,
+      b: citedClaims(compoundB).length,
     },
     {
       label: "Molar mass",
