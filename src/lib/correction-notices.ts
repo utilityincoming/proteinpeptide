@@ -6,7 +6,7 @@ const notices = new Map<string, Notice>([
   ["22397653", {
     citation: "New England Journal of Medicine (2012), 367, p. 780",
     href: "https://www.nejm.org/doi/10.1056/NEJMx120051",
-    detail: "The 23 August 2012 notice changes the Figure 1 legend and the discussion from 61 patients with at least a 50% reduction in urinary free cortisol to 50 of 103 patients with either a normal level or at least a 50% reduction at month 6. The catalog sentence uses the median change by month 2, not that count.",
+    detail: "The 23 August 2012 notice corrected the Figure 1 legend and the discussion. The paper originally reported that 61 patients had at least a 50% reduction in urinary free cortisol. At month 6, 50 of 103 patients had either a normal level or a reduction of at least 50%. The catalog reports the median change by month 2.",
   }],
   ["25018121", {
     citation: "The Lancet (2014), 384, p. 1348",

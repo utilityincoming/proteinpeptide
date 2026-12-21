@@ -20,7 +20,7 @@ export function JournalCorrection({ claim }: { claim: Claim }) {
         <a className="text-nitrogen underline underline-offset-2" href={notice.href}>
           {notice.citation}
         </a>
-      ) : notice.citation}</Cited>
+      ) : notice.citation}</Cited>{" "}
       <span className="block">
         {notice.detail ?? "We have not yet verified whether this correction affects the cited finding."}
       </span>

@@ -50,6 +50,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/tools": "2026-12-13",
   "/method": "2026-12-13", // 4a28c3c
   "/trust": "2026-12-16",
+  "/brand": "2026-12-16", // 59f76ad
   "/glossary": "2026-12-13", // dbaac4c
   "/story": "2026-12-01", // 50fe117
   "/sources": "2026-12-13", // f702ab7

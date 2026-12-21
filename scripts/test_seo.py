@@ -148,7 +148,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertCountEqual(links, [
             "/", "/#record", "/classes", "/basics", "/glossary", "/explore",
             "/compare", "/clinical-research", "/molecular-reference", "/method",
-            "/method#evidence-tiers", "/sources", "/trust", "/story",
+            "/method#evidence-tiers", "/sources", "/trust", "/brand", "/story",
             "/trust#publication-history", "#content",
         ])
         for href in links:
@@ -246,7 +246,14 @@ class ProductionSEO(unittest.TestCase):
                 page = Page(path)
                 links = [a.get("href") for tag, a in page.tags if tag == "a"]
                 self.assertIn("https://pubmed.ncbi.nlm.nih.gov/28118431/", links)
-                self.assertIn("whether this correction affects the cited finding", page.html)
+                self.assertIn("Figure 3C Kaplan–Meier markers", page.html)
+                self.assertIn("new morphometric vertebral fracture counts", page.html)
+                self.assertNotIn("whether this correction affects the cited finding", page.html)
+        pasireotide = Page("/compounds/pasireotide")
+        self.assertIn("https://www.nejm.org/doi/10.1056/NEJMx120051",
+                      [a.get("href") for tag, a in pasireotide.tags if tag == "a"])
+        self.assertIn("At month 6, 50 of 103 patients", pasireotide.html)
+        self.assertIn("median change by month 2", pasireotide.html)
         for path in ("/compounds/thymosin-alpha-1", "/trials/tests"):
             html = Page(path).html
             self.assertIn("0.97 (95% confidence interval 0.76 to 1.24)", html)

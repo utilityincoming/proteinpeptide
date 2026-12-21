@@ -1,3 +1,4 @@
+import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { Mark, Lockup } from "@/components/Mark";
 import { Cited, EmptyMark } from "@/components/Cited";
 import { ClassIcon } from "@/components/ClassIcon";
@@ -40,6 +41,7 @@ const caption = "text-xs font-semibold uppercase tracking-[.12em] text-muted";
 export default function Brand() {
   return (
     <article className="mx-auto max-w-5xl px-5 pb-8 sm:px-8">
+      <EditorialJsonLd metadata={metadata} type="WebPage" />
       <header className="grid items-center gap-8 py-12 md:grid-cols-[1.3fr_1fr] md:py-16">
         <div>
           <p className="mb-4 text-sm font-semibold uppercase tracking-[.12em] text-reference">Brand guidelines</p>
