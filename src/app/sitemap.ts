@@ -1,3 +1,4 @@
+import { profileModified } from "@/lib/profile-lessons";
 import { trials } from "@/lib/trial-charts";
 import { guides } from "@/lib/guides";
 import type { MetadataRoute } from "next";
@@ -19,7 +20,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       return { url: absoluteUrl(path), lastModified };
     }),
     ...compounds.filter(hasVerifiedClaims).map(c => ({
-      url: absoluteUrl(`/compounds/${c.slug}`), lastModified: c.lastReviewed,
+      url: absoluteUrl(`/compounds/${c.slug}`), lastModified: profileModified(c),
     })),
     ...indexableComparisonPairs().map(pair => ({
       url: absoluteUrl(`/compare/${pair.slugs}`), lastModified: comparisonModified(pair.first, pair.second),

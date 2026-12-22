@@ -9,6 +9,7 @@ import {
   citedClaims,
   type Compound,
 } from "./compound";
+import { profileModified } from "./profile-lessons";
 import { compoundDescription } from "./compound-description";
 import { molecularData } from "./molecular-data";
 import { provenance } from "./provenance";
@@ -116,7 +117,7 @@ function compoundNodes(compound: Compound) {
     publisher: { "@id": absoluteUrl("/#organization") },
     publishingPrinciples: absoluteUrl("/trust"),
     lastReviewed: compound.lastReviewed,
-    dateModified: compound.lastReviewed,
+    dateModified: profileModified(compound),
     ...editorial,
     breadcrumb: { "@id": `${pageUrl}#breadcrumb` },
     ethicsPolicy: absoluteUrl("/trust"),
