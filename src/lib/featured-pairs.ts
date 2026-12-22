@@ -2,6 +2,8 @@
 // comparison cannot silently drift away from the underlying monographs.
 export const featuredPairs: Record<string, {
   edited?: string;
+  title?: string;
+  shortAnswer?: string;
   question: string;
   answer: string;
   citations: [string, string];
@@ -859,9 +861,11 @@ export const featuredPairs: Record<string, {
     citations: ["pmid-16352683", "pmid-22397653"],
   },
   "hgh-vs-igf-1-lr3": {
-    edited: "2026-12-15",
-    question: "Does Long R3 IGF-I have a longer chain than mature human growth hormone?",
-    answer: "No. The Long R3 IGF-I polymer in PDB entry 3LRI contains 83 residues. UniProt maps mature human growth hormone to positions 27–217 of its precursor, a chain of 191 residues.",
+    edited: "2026-12-22",
+    title: "HGH vs IGF-1 LR3 — chain lengths and numbering",
+    question: "How long are the two chains?",
+    shortAnswer: "Mature HGH has 191 amino acids. Long R3 IGF-I has 83 in PDB entry 3LRI.",
+    answer: "Mature human growth hormone has 191 amino acids. UniProt numbers them 27–217 because it starts counting at the beginning of the precursor. PDB entry 3LRI lists 83 amino acids for Long R3 IGF-I (IGF-1 LR3).",
     citations: ["hgh-uniprot-identity", "igf-1-lr3-identity"],
   },
   "hgh-vs-igfbp-1": {
@@ -3391,9 +3395,11 @@ export const featuredPairs: Record<string, {
     citations: ["insulin-uniprot", "pmid-21457066"],
   },
   "insulin-aspart-vs-insulin-degludec": {
-    edited: "2026-12-14",
-    question: "Is finding no HbA1c difference the same as meeting a noninferiority criterion?",
-    answer: "The aspart pump study found no difference in endpoint HbA1c across three analogs. That observation alone cannot establish equivalence. DEVOTE tested a prespecified noninferiority criterion for cardiovascular events and found that degludec met it against glargine. The criterion applies to that particular comparison and outcome.",
+    edited: "2026-12-22",
+    title: "Insulin aspart vs insulin degludec — trial comparators",
+    question: "Did these trials compare the two directly?",
+    shortAnswer: "No. The pump study measured HbA1c. DEVOTE tracked cardiovascular events.",
+    answer: "No. The pump study compared aspart, lispro and glulisine. It found no difference in HbA1c at the end of the study. That finding alone cannot establish equivalence. In DEVOTE, degludec met the prespecified criterion for noninferiority to glargine for major cardiovascular events. Neither trial tested degludec against aspart.",
     citations: ["pmid-21457066", "pmid-28605603"],
   },
   "insulin-degludec-vs-insulin-glulisine": {
@@ -4027,9 +4033,11 @@ export const featuredPairs: Record<string, {
     citations: ["pmid-21457066", "pmid-9000704"],
   },
   "insulin-degludec-vs-insulin-lispro": {
-    edited: "2026-12-14",
-    question: "How do the studies count repeated events in one participant?",
-    answer: "DEVOTE reported the percentage of participants who experienced a first major cardiovascular event. The lispro trial reported the average number of hypoglycemic episodes per 30 days, including episodes with and without symptoms. One participant could contribute several episodes to that average but only one first event to the DEVOTE measure.",
+    edited: "2026-12-22",
+    title: "Insulin degludec vs insulin lispro — outcomes measured",
+    question: "What counted as an event in each trial?",
+    shortAnswer: "The trials tracked cardiovascular events and low blood sugar, respectively.",
+    answer: "DEVOTE counted participants who had a first major cardiovascular event. The lispro trial reported the average number of hypoglycemic episodes per 30 days, including episodes with and without symptoms. One person could contribute several episodes to that average. These measures cannot rank the two insulins against each other.",
     citations: ["pmid-28605603", "pmid-9000704"],
   },
   "dulaglutide-vs-mazdutide": {
@@ -4506,8 +4514,11 @@ export const featuredPairs: Record<string, {
     citations: ["pmid-25014687", "pmid-22397653"],
   },
   "hgh-vs-hgh-fragment-176-191": {
-    question: "Can the fragment study explain the human growth hormone findings?",
-    answer: "The human study tracked serum IGF-I after growth hormone continuation or cessation in adolescents with deficiency. The synthetic fragment study reported a brief blood glucose rise in rats. The molecule, species and endpoint all differ.",
+    edited: "2026-12-22",
+    title: "HGH vs hGH fragment 176–191 — 191 vs 16 amino acids",
+    question: "Is HGH fragment 176–191 the same as HGH?",
+    shortAnswer: "It contains the last 16 amino acids of the 191-residue hormone.",
+    answer: "No. The fragment contains only the last 16 amino acids of mature human growth hormone. The human study tracked serum IGF-I in adolescents who continued or stopped growth hormone. The fragment study found a brief rise in blood glucose in rats. Those results cannot tell us how the fragment affects people.",
     citations: ["pmid-15292323", "pmid-645904"],
   },
   "igf-1-des-vs-igf-1-lr3": {

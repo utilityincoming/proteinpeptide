@@ -270,6 +270,30 @@ class ProductionSEO(unittest.TestCase):
         record = Page("/compounds/insulin")
         self.assertIn("/trust#passage-checks", [a.get("href") for tag, a in record.tags if tag == "a"])
 
+    def test_growth_hormone_and_insulin_paths(self):
+        fragment = "/compare/hgh-vs-hgh-fragment-176-191"
+        for path, target in [
+            ("/", fragment), ("/", "/topics/insulin-analogs"),
+            ("/compounds/hgh", fragment), ("/compounds/hgh-fragment-176-191", fragment),
+            ("/compare/ghrp-6-vs-hgh-fragment-176-191", fragment),
+            ("/compare/hgh-vs-igf-1-lr3", "/compare/igf-1-vs-igf-1-lr3"),
+            ("/compare/insulin-aspart-vs-insulin-degludec", "/compare/insulin-degludec-vs-insulin-glargine"),
+        ]:
+            with self.subTest(path=path):
+                self.assertIn(target, [a.get("href") for tag, a in Page(path).tags if tag == "a"])
+        page = Page(fragment)
+        self.assertIn("191 − 176 + 1 = 16", page.html)
+        self.assertIn("Is HGH fragment 176–191 the same as HGH?", page.html)
+        for path, phrase in [
+            (fragment, "last 16 amino acids"),
+            ("/compare/hgh-vs-igf-1-lr3", "191 amino acids"),
+            ("/compare/insulin-aspart-vs-insulin-degludec", "DEVOTE"),
+            ("/compare/insulin-degludec-vs-insulin-lispro", "low blood sugar"),
+        ]:
+            description, = [a["content"] for tag, a in Page(path).tags
+                            if tag == "meta" and a.get("name") == "description"]
+            self.assertIn(phrase, description)
+
     def test_editorial_history(self):
         sources = Page("/sources")
         links = {a.get("href") for tag, a in sources.tags if tag == "a"}

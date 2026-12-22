@@ -71,6 +71,19 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
               <p className="mt-2 text-muted">Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time></p>
             </div>
           </div>
+          {compound.slug === "hgh" && (
+            <p className="mt-4 max-w-prose leading-relaxed text-ink-soft">
+              Mature human growth hormone (HGH) contains <a href="#claim-hgh-uniprot-identity" className="text-nitrogen underline underline-offset-4">191 amino acids</a>.
+              UniProt counts from the start of the precursor, so the mature chain runs from 27 to 217.
+              The numbering in <Link href="/compare/hgh-vs-hgh-fragment-176-191" className="text-nitrogen underline underline-offset-4">HGH fragment 176–191</Link> starts at the first amino acid of the mature chain.
+            </p>
+          )}
+          {compound.slug === "hgh-fragment-176-191" && (
+            <p className="mt-4 max-w-prose leading-relaxed text-ink-soft">
+              The <a href="#claim-hgh-fragment-176-191-sequence" className="text-nitrogen underline underline-offset-4">16 amino acids in this fragment</a> form the end of the mature hormone.{" "}
+              <Link href="/compare/hgh-vs-hgh-fragment-176-191" className="text-nitrogen underline underline-offset-4">Compare the fragment with full-length HGH</Link>.
+            </p>
+          )}
           {!stub && (
             <details className="mt-3 text-sm text-ink-soft">
               <summary className="cursor-pointer text-nitrogen">Review history and source checks</summary>

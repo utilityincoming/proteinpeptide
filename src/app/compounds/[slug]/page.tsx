@@ -32,16 +32,17 @@ export async function generateMetadata({
   const hasVisibleClaims = hasVerifiedClaims(compound);
   const description = compoundDescription(compound);
   const topic = molecularData(compound).sequenceSource ? "Sequence and evidence" : "Identity and evidence";
+  const specificTitle = slug === "hgh" ? "Human growth hormone (HGH) — 191 amino acids and IGF-I" : undefined;
   const path = `/compounds/${compound.slug}`;
   return {
     title: {
-      absolute: brandedTitle(`${compound.name} — ${topic}`, " | Protein Peptide"),
+      absolute: specificTitle ?? brandedTitle(`${compound.name} — ${topic}`, " | Protein Peptide"),
     },
     description,
     robots: hasVisibleClaims ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: path },
     openGraph: {
-      title: `${compound.name} · Protein Peptide`,
+      title: specificTitle ?? `${compound.name} · Protein Peptide`,
       description,
       url: path,
       type: "article",

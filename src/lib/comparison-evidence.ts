@@ -162,7 +162,8 @@ export function comparisonDescription(a: Compound, b: Compound) {
   const pair = featuredPairs[`${a.slug}-vs-${b.slug}`];
   if (pair) {
     const question = `${a.name} vs ${b.name}. ${pair.question}`;
-    const description = `${question} Review both cited records and their evidence tiers.`;
+    const detail = pair.shortAnswer ?? "Review both cited records and their evidence tiers.";
+    const description = `${question} ${detail}`;
     return description.length <= 160 ? description : question;
   }
   const first = comparisonFinding(a);

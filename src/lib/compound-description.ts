@@ -9,7 +9,7 @@ const searchDescriptions: Partial<Record<string, string>> = {
   "bpc-157": "BPC-157 · Research use only. A knee pain survey had no placebo group. See why self-reported pain changes cannot establish tendon repair.",
   "ghk-cu": "GHK-Cu · Research use only. Compare collagen synthesis in cell cultures with changes in ulcer area and redness after laser resurfacing in human studies.",
   "tb-500": "TB-500 · Research use only. See how researchers identified a thymosin fragment and which metabolite they tested in a fibroblast wound assay.",
-  "hgh": "Human growth hormone has 191 residues. Review the mature somatotropin chain and changes in serum IGF-I in adolescents with growth hormone deficiency.",
+  "hgh": "Human growth hormone (HGH) has 191 amino acids. Locate fragment 176–191 on the mature chain and see how a study measured serum IGF-I in adolescents.",
   "insulin-aspart": "How does insulin aspart differ from human insulin at B28? Compare HbA1c measurements in an insulin pump study and the SUSTAIN 11 trial.",
   "insulin-glulisine": "Insulin glulisine was compared with aspart and lispro in a pump study. See how researchers distinguished HbA1c from suspected infusion set blockages.",
   "insulin-glargine": "Review the Lantus label for insulin glargine and compare two trial endpoints, cardiovascular events in DEVOTE and HbA1c at 52 weeks in a detemir trial.",

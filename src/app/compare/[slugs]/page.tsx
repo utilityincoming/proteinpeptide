@@ -1,5 +1,6 @@
 import { classPath, classTitles } from "@/lib/class-hubs";
 import { brandedTitle } from "@/lib/site";
+import { featuredPairs } from "@/lib/featured-pairs";
 import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
 import { ClinicalStudyComparison, checkedStudyPair } from "@/components/ClinicalStudyComparison";
@@ -63,10 +64,10 @@ export async function generateMetadata({
   const fullTitle = `${compoundA.name} vs ${compoundB.name}`;
   // Keep both full names when possible. Prefer one established abbreviation
   // over clipping a distinguishing factor number or isoform.
-  const title = fullTitle.length <= 60 ? brandedTitle(fullTitle)
+  const title = featuredPairs[`${first}-vs-${second}`]?.title ?? (fullTitle.length <= 60 ? brandedTitle(fullTitle)
     : compoundB.slug === "vegf-b" ? `${compoundA.name} vs VEGF-B`
     : compoundA.slug === "bdnf" ? `BDNF vs ${compoundB.name}`
-    : fullTitle;
+    : fullTitle);
   const description = comparisonDescription(compoundA, compoundB);
   const url = `/compare/${first}-vs-${second}`;
   return {
@@ -77,6 +78,43 @@ export async function generateMetadata({
     openGraph: { type: "article", title, description, url },
     twitter: { title, description },
   };
+}
+
+const fragmentPair = "hgh-vs-hgh-fragment-176-191";
+const fragmentLink = ["Full-length HGH vs fragment 176–191", fragmentPair] as const;
+const trialLink = ["Degludec vs glargine in DEVOTE", "insulin-degludec-vs-insulin-glargine"] as const;
+
+const relatedQuestions: Record<string, readonly (readonly [string, string])[]> = {
+  [fragmentPair]: [["HGH vs IGF-1 LR3", "hgh-vs-igf-1-lr3"]],
+  "ghrp-6-vs-hgh-fragment-176-191": [fragmentLink],
+  "aod-9604-vs-hgh-fragment-176-191": [fragmentLink],
+  "hgh-fragment-176-191-vs-igf-1-lr3": [fragmentLink],
+  "hgh-vs-igf-1-lr3": [
+    ["HGH vs IGF-1", "hgh-vs-igf-1"],
+    ["IGF-1 vs Long R3 IGF-I", "igf-1-vs-igf-1-lr3"],
+    fragmentLink,
+  ],
+  "insulin-aspart-vs-insulin-degludec": [
+    trialLink, ["Aspart vs lispro at B28", "insulin-aspart-vs-insulin-lispro"],
+  ],
+  "insulin-degludec-vs-insulin-lispro": [
+    trialLink, ["Human insulin vs lispro", "insulin-vs-insulin-lispro"],
+  ],
+};
+
+function ComparisonContext({ pair }: { pair: string }) {
+  const links = relatedQuestions[pair];
+  if (!links) return null;
+  return (
+    <nav aria-label="Other questions" className="mt-3 flex flex-wrap gap-x-5 text-sm">
+      {links.map(([label, key]) => (
+        <Link key={key} prefetch={false} href={`/compare/${key}`}
+          className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
+          {label}
+        </Link>
+      ))}
+    </nav>
+  );
 }
 
 export default async function ComparePairPage({
@@ -141,6 +179,22 @@ export default async function ComparePairPage({
         {compoundA.name} vs {compoundB.name}
       </h1>
       <PairSummary first={compoundA} second={compoundB} />
+      {slugs === fragmentPair && molA.count && molB.count && (
+        <figure className="mt-5 rounded-xl border border-rule bg-paper-raised p-4">
+          <figcaption className="font-semibold">Where the fragment fits in mature HGH</figcaption>
+          <div aria-hidden="true" className="my-3 flex h-3 justify-end overflow-hidden rounded-full bg-rule">
+            <span className="bg-nitrogen" style={{ width: `${100 * molB.count / molA.count}%` }} />
+          </div>
+          <div className="flex flex-wrap justify-between gap-2 text-sm text-nitrogen underline underline-offset-4">
+            <Link href="/compounds/hgh#claim-hgh-uniprot-identity">Full chain · positions 1–{molA.count}</Link>
+            <Link href="/compounds/hgh-fragment-176-191#claim-hgh-fragment-176-191-sequence">
+              Fragment · positions {molA.count - molB.count + 1}–{molA.count}
+            </Link>
+          </div>
+          <p className="mt-3 text-sm text-muted">The darker segment starts at position 176. Count both ends to get 191 − 176 + 1 = 16 amino acids.</p>
+        </figure>
+      )}
+      <ComparisonContext pair={slugs} />
       {core && (
         <p className="mt-4 text-sm leading-relaxed text-muted">
           A shared class does not imply equivalent effects.{" "}

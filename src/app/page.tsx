@@ -50,6 +50,8 @@ const evidenceLinks = [
   ] as const] : []),
   ["Comparison", "Semaglutide vs Tirzepatide", "/compare/semaglutide-vs-tirzepatide"],
   ["Guide", "GLP-1 agonists and related peptides in trials", "/topics/glp-1-agonists"],
+  ["Comparison", "How does HGH differ from fragment 176–191?", "/compare/hgh-vs-hgh-fragment-176-191"],
+  ["Guide", "Human insulin and insulin analog sequences", "/topics/insulin-analogs"],
   ["Basics", "What makes a peptide different from a protein?", "/basics"],
 ] as const;
 
