@@ -270,6 +270,44 @@ class ProductionSEO(unittest.TestCase):
         record = Page("/compounds/insulin")
         self.assertIn("/trust#passage-checks", [a.get("href") for tag, a in record.tags if tag == "a"])
 
+    def test_profile_lessons(self):
+        for slug, pmid, source, example in [
+            ("triptorelin", "26720025", "compound/25074470", "72.6%"),
+            ("insulin-degludec", "28605603", "compound/118984462", "325 of 3,818"),
+            ("bpc-157", "34324435", "compound/9941957", "11 of 12 people"),
+            ("insulin-aspart", "35546450", "compound/16132418", "0.29 points"),
+            ("pasireotide", "24423324", "setid=a0aad470", "31.3% met both"),
+            ("hgh", "12679453", "P01241/entry", "6.0% increase"),
+            ("insulin", "9000704", "P01308/entry", "two keyboards"),
+            ("egf", "29902542", "P01133/entry", "saltwater spray"),
+            ("epo", "17108343", "P01588/entry", "125 events"),
+            ("interferon-alfa", "8558223", "PMC7428054", "Longer follow-up"),
+            ("filgrastim", "1711156", "P09919/entry", "207 people"),
+            ("tirzepatide", "34170647", "setid=0818426a", "2.01, 2.24 and 2.30"),
+            ("darbepoetin", "19880844", "setid=0fd36cb9", "101 people"),
+            ("hexarelin", "15177700", "compound/6918297", "stage 4"),
+            ("ipamorelin", "25331030", "compound/9831659", "7.3 hours"),
+            ("lanreotide", "25014687", "setid=6e4a41fd", "65.1%"),
+            ("insulin-lispro", "9000704", "setid=c8ecbd7a", "32 by 5 gives 6.4"),
+            ("dulaglutide", "31189511", "setid=463050bd", "594 of 4,949"),
+            ("igf-1", "17192294", "P05019/entry", "5.2 centimeters per year"),
+            ("igf-1-lr3", "7561636", "structure/3LRI", "20% to 30%"),
+            ("dsip", "1299794", "compound/68816", "25 extra minutes"),
+            ("liraglutide", "27295427", "setid=1d18f106", "19 fewer people per 1,000"),
+            ("insulin-glargine", "16230722", "setid=3a97c40f", "1.11 percentage points"),
+        ]:
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                self.assertIn('href="#lesson"', page.html)
+                lesson = page.html.split('id="lesson"', 1)[1].split("</section>", 1)[0]
+                self.assertIn(source, lesson)
+                self.assertIn(f'https://pubmed.ncbi.nlm.nih.gov/{pmid}/', lesson)
+                self.assertIn(f'href="#claim-pmid-{pmid}"', lesson)
+                self.assertIn(example, lesson)
+                self.assertEqual(lesson.count('name="lesson-choice"'), 2)
+                self.assertIn("Put it in your own words", lesson)
+        self.assertNotIn('href="#lesson"', Page("/compounds/oxytocin").html)
+
     def test_growth_hormone_and_insulin_paths(self):
         fragment = "/compare/hgh-vs-hgh-fragment-176-191"
         for path, target in [
@@ -683,7 +721,12 @@ class ProductionSEO(unittest.TestCase):
                 page = Page("/compounds/" + slug)
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
-                self.assertEqual(medical["dateModified"], medical["lastReviewed"])
+                # A lesson edit changes the page without renewing the clinical review.
+                if slug == "bpc-157":
+                    self.assertEqual(medical["lastReviewed"], "2026-12-16")
+                    self.assertEqual(medical["dateModified"], "2026-12-22")
+                else:
+                    self.assertEqual(medical["dateModified"], medical["lastReviewed"])
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
                 self.assertEqual("tier-clinical" in ids, slug != "tb-500")

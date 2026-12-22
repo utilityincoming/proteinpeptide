@@ -5,12 +5,14 @@ import { useEffect, useMemo, useRef, useState } from "react";
 type Props = {
   findingId?: "clinical-chart" | "evidence-summary";
   structureFirst: boolean;
+  hasLesson: boolean;
 };
 
-function recordSections({ findingId, structureFirst }: Props) {
+function recordSections({ findingId, structureFirst, hasLesson }: Props) {
   const structure = ["architecture", "Structure"];
   const finding = findingId ? [findingId, findingId === "clinical-chart" ? "Study chart" : "Summary"] : null;
   return [
+    ...(hasLesson ? [["lesson", "Lesson"]] : []),
     ...(finding ? (structureFirst ? [structure, finding] : [finding, structure]) : [structure]),
     ["claims", "Evidence"],
     ["sources", "Sources"],
@@ -18,8 +20,8 @@ function recordSections({ findingId, structureFirst }: Props) {
   ];
 }
 
-export function RecordNavigation({ findingId, structureFirst }: Props) {
-  const sections = useMemo(() => recordSections({ findingId, structureFirst }), [findingId, structureFirst]);
+export function RecordNavigation({ findingId, structureFirst, hasLesson }: Props) {
+  const sections = useMemo(() => recordSections({ findingId, structureFirst, hasLesson }), [findingId, structureFirst, hasLesson]);
   const nav = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState("");
 
@@ -69,7 +71,7 @@ export function RecordNavigation({ findingId, structureFirst }: Props) {
   ));
   return (
     <nav ref={nav} aria-label="On this record" className="sticky top-[var(--sticky-header-offset,0px)] z-20 border-b border-rule bg-paper-raised font-semibold">
-      <div className="mx-auto hidden max-w-5xl gap-8 px-8 sm:flex">{links}</div>
+      <div className="mx-auto hidden max-w-5xl gap-4 px-8 sm:flex sm:text-sm md:gap-8 md:text-base">{links}</div>
       <details className="relative px-5 text-sm sm:hidden"
         onKeyDown={event => {
           if (event.key === "Escape") {

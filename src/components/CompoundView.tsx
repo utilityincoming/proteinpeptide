@@ -1,5 +1,7 @@
 import { clinicalReviews } from "@/lib/clinical-review";
 import { TrialChart } from "./TrialChart";
+import { ProfileLesson } from "./ProfileLesson";
+import { profileLessons } from "@/lib/profile-lessons";
 import { RecordNavigation } from "./RecordNavigation";
 import { GuideLinks } from "@/components/GuideLinks";
 import { CompoundSequenceDiagram } from "@/components/StructuralDiagrams";
@@ -105,11 +107,13 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         </div>
       </div>
       <RecordNavigation
+        hasLesson={!!profileLessons[compound.slug]}
         structureFirst={lead !== "clinical"}
         findingId={finding ? (layout.displayChart ? "clinical-chart" : "evidence-summary") : undefined}
       />
 
       <div id="overview" className="mx-auto max-w-5xl scroll-mt-36 px-5 pt-5 sm:px-8 sm:pt-7">
+        <ProfileLesson compound={compound} />
         <div className={lead === "identity" ? "mx-auto max-w-2xl" : "grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-6"}>
           {lead === "clinical" && finding ? <FindingCard finding={finding} chart={layout.displayChart} /> : structure}
           <ProfileDetails compound={compound} layout={layout} />
