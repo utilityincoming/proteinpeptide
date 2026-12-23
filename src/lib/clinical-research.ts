@@ -1,5 +1,7 @@
 import { humanStudies } from "./human-studies";
 import { citedClaims, type Compound } from "./compound";
+import { toCsv } from "./csv";
+import { absoluteUrl } from "./site";
 import { normalizeSearch } from "./search-text";
 import { profileLayout } from "./profile-layout";
 import { provenance } from "./provenance";
@@ -92,6 +94,14 @@ export function clinicalClaims(records: Compound[]) {
 }
 
 export type ClinicalClaim = ReturnType<typeof clinicalClaims>[number];
+
+export function clinicalCsv(rows: readonly ClinicalClaim[]) {
+  return toCsv([
+    ["Compound", "Claim", "Limitation", "Trial", "Chart outcome", "Source", "Source URL", "Source date", "Scope", "Claim link"],
+    ...rows.map(row => [row.name, row.text, row.limitation, row.chart?.trial, row.chart?.title, row.citation, row.href,
+      row.date, row.scope, absoluteUrl(`/compounds/${row.slug}#claim-${row.id}`)]),
+  ]);
+}
 
 export function findClinical<T extends ClinicalClaim>(rows: T[], filters: { q: string; year: string; source: string; compound: string; chart?: string; endpoint?: string; population?: string; comparator?: string; duration?: string }) {
   const terms = normalizeSearch(filters.q).split(/\s+/).filter(Boolean);

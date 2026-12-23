@@ -5,7 +5,8 @@ import Link from "next/link";
 import { CopySearchLink } from "@/components/CopySearchLink";
 import { useSearchParams } from "next/navigation";
 import { useRef, useState } from "react";
-import { chartEndpoints, findClinical, type ClinicalClaim } from "@/lib/clinical-research";
+import { chartEndpoints, findClinical, clinicalCsv, type ClinicalClaim } from "@/lib/clinical-research";
+import { downloadCsv } from "@/components/download-csv";
 
 const field = "mt-1 block min-h-11 w-full rounded-lg border border-rule bg-paper-raised px-2 font-normal sm:px-3";
 const facets = [
@@ -148,6 +149,8 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
     <div className="my-2 flex flex-wrap items-center justify-between gap-x-2 text-sm">
       {query && <CopySearchLink key={query} suffix={"?" + query} />}
       <p role="status">{results.length} {results.length === 1 ? "claim" : "claims"} · {count} {count === 1 ? "source" : "sources"}</p>
+      <button className="min-h-11 text-nitrogen underline disabled:text-muted" disabled={!results.length}
+        onClick={() => downloadCsv("clinical-claims.csv", clinicalCsv(results))}>Export CSV</button>
       <button ref={resetButton} className="min-h-11 text-nitrogen underline" onClick={() => update(empty)}>Reset filters</button>
     </div>
     {filters.comparison && (
@@ -171,7 +174,7 @@ export function Research({ rows }: { rows: ResearchRow[] }) {
       ) : "Try fewer terms or clear a filter."}</p>
     )}
     <ul id="clinical-results" className="divide-y divide-rule border-t border-rule [overflow-wrap:anywhere]">
-      {results.map(r => <li key={r.slug + "/" + r.id} className="grid gap-3 py-5 sm:grid-cols-3">
+      {results.map(r => <li key={r.slug + "/" + r.id} id={"claim-" + r.slug + "-" + r.id} className="scroll-mt-36 grid gap-3 py-5 sm:grid-cols-3">
         <div>
           <h2 className="font-serif text-2xl text-ink">{r.name}</h2>
           <p className="mt-1 text-sm text-muted"><Cited>{r.source} · {r.date}</Cited></p>

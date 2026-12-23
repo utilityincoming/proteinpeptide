@@ -1,4 +1,6 @@
+import { EvidenceChangelog } from "@/components/EvidenceChangelog";
 import { contentDates } from "@/lib/content-dates";
+import { guideChangelog } from "@/lib/methodology";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PairSummary } from "@/components/FeaturedComparisons";
@@ -109,6 +111,7 @@ export default async function TopicPage(props: Props) {
           ))}
         </ul>
       </nav>
+      <EvidenceChangelog entries={guideChangelog(guide)} />
       <p className="mt-10 text-sm">
         <Link className="text-nitrogen underline" href="/method">How evidence tiers and source dates work</Link>
       </p>

@@ -45,6 +45,7 @@ export async function generateMetadata({
       title: specificTitle ?? `${compound.name} · Protein Peptide`,
       description,
       url: path,
+      siteName: "Protein Peptide",
       type: "article",
     },
   };

@@ -10,6 +10,9 @@ import type { Claim } from "@/lib/compound";
 import type { molecularData } from "@/lib/molecular-data";
 import { SourceNote } from "./SourceNote";
 import { AlignmentViewer } from "./AlignmentViewer";
+import { ComparisonTable } from "./ComparisonTable";
+import { EvidenceExport } from "./EvidenceExport";
+import type { ComparisonProfile } from "@/lib/comparison-rows";
 
 export type ComparisonRecord = {
   slug: string;
@@ -18,6 +21,7 @@ export type ComparisonRecord = {
   category: string;
   status: string;
   molecular: ReturnType<typeof molecularData>;
+  profile: ComparisonProfile;
   claims: Claim[];
   related: { name: string; slug: string; market: string }[];
 };
@@ -99,6 +103,7 @@ export function Comparison({ records }: { records: Option[] }) {
         <Link href="/#record" className="text-sm text-nitrogen underline">Browse catalog</Link>
       </div>
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
+      {chosen.length >= 2 && <div className="mb-6"><ComparisonTable profiles={chosen.map(({ profile }) => profile)} /></div>}
       {withSequence.length >= 2 && (
         <div className="mb-6">
           <AlignmentViewer tracks={withSequence.map(({ name, molecular }) => ({ name, chains: molecular.chains }))} />
@@ -172,6 +177,7 @@ export function Comparison({ records }: { records: Option[] }) {
                       </li>
                     ))}
                   </ul> : <p className="mt-1 text-sm text-muted">No cited claims</p>}
+                  <EvidenceExport slug={slug} name={name} />
                 </div>
                 <div>
                   <h3 className={heading}>Nearby catalog records</h3>

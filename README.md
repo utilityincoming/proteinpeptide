@@ -10,7 +10,7 @@ Every factual claim on a compound page carries a provenance tier and a named sou
 
 Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`, following [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
 
-The catalog tracks **78** entries across proteins, U.S. peptide product records and research-use-only peptides. All 78 have at least one named, dated citation. The [catalog audit](CATALOG-AUDIT.md) documents the review scope and counts.
+The catalog covers proteins, U.S. peptide product records and research-use-only peptides. The [evidence data audit](docs/evidence-audit.md) lists current counts for records, tiers, dates and molecular details. The [content gap report](docs/content-gap-report.md) lists missing tiers, stale lookups and editorial candidates. The [catalog audit](CATALOG-AUDIT.md) documents the original review scope.
 
 ### Editing records
 
@@ -27,10 +27,19 @@ The public build omits placeholder citations. Keep `NEXT_PUBLIC_SHOW_PLACEHOLDER
 - `/history` — Permanent redirect to the canonical history at `/story`
 - `/compare` — Side-by-side compound and sequence alignment comparison
 - `/topics/[topic]` — Evidence guides assembled from canonical comparisons in `src/lib/guides.ts`. Each pair uses the same cited answer on the guide and comparison page.
-- `/compare/[a]-vs-[b]` — Pair view with residue delta, highest tiers, tier/source divergence, and a keyboard-navigable residue alignment (matches, substitutions, insertions, deletions, chain boundaries; ←/→, Home/End, N/Shift+N)
+- `/compare/[a]-vs-[b]` — Pair view with a side-by-side table (class, status, highest tier, residues, mass, endpoints, caveats), evidence downloads and a keyboard-navigable residue alignment (matches, substitutions, insertions, deletions, chain boundaries; ←/→, Home/End, N/Shift+N)
+- `/compounds/[slug]/evidence.json`, `/compounds/[slug]/evidence.csv` — Cited claims with their permanent claim links. Served with `noindex`.
 - `/method`, `/trust`, `/glossary`, `/story` — Evidence methodology, disclosures, terminology, and historical background
 - `/catalog-search` — Static JSON index consumed by catalog search
 - `/llms.txt`, `/sitemap.xml`, `/robots.txt` — Machine-readable catalog index and crawler metadata
+
+### Filtered URLs
+
+Filter parameters produce near-duplicate pages. `src/lib/facets.ts` lists each one and `next.config.ts` answers it with `X-Robots-Tag: noindex, follow`. The canonical stays on the clean page. Leave these URLs out of `robots.txt`, since a blocked crawler never sees the header. Add any new filter parameter to that file. A unit test checks the catalog filters.
+
+### Changelogs and method version
+
+`src/lib/methodology.ts` holds the tier schema and catalog export versions. Record and guide changelogs are built from `checkedOn`, `lastReviewed` and `src/lib/content-dates.ts`. They never describe an edit without a recorded date.
 
 ## Run locally
 
@@ -49,7 +58,9 @@ The dev server listens on `http://localhost:3847`.
 npm run verify     # Full suite including build and HTTP tests (Bash, curl, Python 3.10+, port 3951)
 npm run lint       # ESLint
 npm run typecheck  # tsc --noEmit
-npm test           # tsx --test src/lib/compound.test.ts
+npm test           # Catalog, evidence audit and voice unit tests
+npm run check:evidence   # Citations, tiers, status flags, dates and caveats
+npm run report:evidence  # Rewrite the two evidence reports in docs/
 npm run build      # Production Next.js build
 npm start          # Serve the production build on port 3847
 ```

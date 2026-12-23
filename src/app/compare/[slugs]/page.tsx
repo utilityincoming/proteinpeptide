@@ -7,7 +7,9 @@ import { ClinicalStudyComparison, checkedStudyPair } from "@/components/Clinical
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
 import { ComparisonOpen } from "@/components/ResearchAnalytics";
-import { PairAttributes } from "@/components/PairAttributes";
+import { ComparisonTable } from "@/components/ComparisonTable";
+import { EvidenceExport } from "@/components/EvidenceExport";
+import { comparisonProfile } from "@/lib/comparison-profile";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { InsulinLesson } from "@/components/InsulinLesson";
 import type { Metadata } from "next";
@@ -75,8 +77,8 @@ export async function generateMetadata({
     description,
     robots: indexable ? { index: true, follow: true } : { index: false, follow: true },
     alternates: { canonical: url },
-    openGraph: { type: "article", title, description, url },
-    twitter: { title, description },
+    openGraph: { type: "article", siteName: "Protein Peptide", title, description, url },
+    twitter: { card: "summary_large_image", title, description },
   };
 }
 
@@ -218,7 +220,9 @@ export default async function ComparePairPage({
         </button>
       </form>
 
-      <PairAttributes compoundA={compoundA} compoundB={compoundB} />
+      <ComparisonTable profiles={[comparisonProfile(compoundA), comparisonProfile(compoundB)]} />
+      <EvidenceExport slug={compoundA.slug} name={compoundA.name} />
+      <EvidenceExport slug={compoundB.slug} name={compoundB.name} />
 
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
 

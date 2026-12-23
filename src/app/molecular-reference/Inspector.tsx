@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { molarMass, type molecularRecord } from "@/lib/molecular-reference";
+import { MASS_BASIS_META } from "@/lib/mass-basis";
 import { evidenceDate, type EvidenceSource } from "@/lib/evidence-copy";
 
 type Entry = ReturnType<typeof molecularRecord>;
@@ -65,6 +66,7 @@ export function Inspector({ records }: { records: Entry[] }) {
             <output className="my-2 block font-serif text-3xl">{molarMass(record.weight, kg)}</output>
             <button className="min-h-11 text-nitrogen underline" onClick={() => setKg(!kg)}>Show in {kg ? "g/mol" : "kg/mol"}</button>
             <Citation source={record.weightSource} />
+            <p className="mt-2 text-sm text-ink-soft"><strong>{MASS_BASIS_META[record.massBasis].label}</strong> · {MASS_BASIS_META[record.massBasis].meaning}</p>
           </>}
           {record.formula && <p className="mt-3 font-mono">Formula {record.formula}</p>}
           {record.formula && record.formulaSource?.url !== record.weightSource?.url && <Citation source={record.formulaSource} />}

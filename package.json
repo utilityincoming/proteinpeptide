@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "next dev --hostname 0.0.0.0 --port 3847",
     "check:integrity": "NODE_ENV=production tsx scripts/check-integrity.mjs",
+    "check:evidence": "tsx scripts/validate-evidence.ts",
+    "report:evidence": "tsx scripts/evidence-reports.ts",
     "check:cards": "tsx scripts/check-cards.ts",
     "check:freshness": "NODE_ENV=production tsx scripts/check-freshness.ts",
     "check:voice": "node scripts/check-voice.mjs",
@@ -17,7 +19,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify": "bash scripts/verify.sh",
-    "test": "tsx --test src/lib/compound.test.ts && node --test scripts/check-voice.test.mjs",
+    "test": "tsx --test src/lib/compound.test.ts src/lib/evidence-audit.test.ts && node --test scripts/check-voice.test.mjs",
     "audit:charts": "NODE_ENV=production tsx scripts/audit-charts.ts",
     "audit:comparisons": "NODE_ENV=production tsx scripts/audit-comparisons.ts",
     "check:trials": "NODE_ENV=production tsx scripts/check-trial-coverage.ts"
