@@ -272,6 +272,12 @@ class ProductionSEO(unittest.TestCase):
 
     def test_profile_lessons(self):
         for slug, pmid, source, example in [
+            ("cetrorelix", "16009165", "compound/25074887", "zero early LH surges"),
+            ("epitalon", "33280326", "compound/219042", "70% increase"),
+            ("thymosin-alpha-1", "39814420", "compound/16130571", "0.77 to 1.27"),
+            ("ghrp-2", "15699539", "compound/6918245", "35.9% more"),
+            ("semaglutide", "35546450", "compound/56843331", "insulin glargine and metformin"),
+            ("teduglutide", "22982184", "compound/16139605", "27 of 43 people"),
             ("triptorelin", "26720025", "compound/25074470", "72.6%"),
             ("insulin-degludec", "28605603", "compound/118984462", "325 of 3,818"),
             ("bpc-157", "34324435", "compound/9941957", "11 of 12 people"),
@@ -722,9 +728,9 @@ class ProductionSEO(unittest.TestCase):
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
                 # A lesson edit changes the page without renewing the clinical review.
-                if slug == "bpc-157":
+                if slug in ("bpc-157", "semaglutide"):
                     self.assertEqual(medical["lastReviewed"], "2026-12-16")
-                    self.assertEqual(medical["dateModified"], "2026-12-22")
+                    self.assertEqual(medical["dateModified"], "2026-12-22" if slug == "bpc-157" else "2026-12-23")
                 else:
                     self.assertEqual(medical["dateModified"], medical["lastReviewed"])
                 self.assertIn("Evidence summary", page.html)
