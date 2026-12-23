@@ -3,6 +3,8 @@ import Link from "next/link";
 import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import { EVIDENCE_TIERS, MARKET_META, TIER_META } from "@/lib/compound";
+import { MASS_BASES, MASS_BASIS_META } from "@/lib/mass-basis";
+import { methodology } from "@/lib/methodology";
 
 export const metadata = pageMetadata(
   "How we cite claims",
@@ -21,7 +23,7 @@ export default function MethodPage() {
         Each cited claim identifies its source and evidence tier. Dates distinguish documents, registry lookups, and unverified dates. A stub is a record awaiting its first cited claim.
       </p>
       <a href="/catalog.json" download className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline">
-        Download the compound catalog (JSON, schema version 1)
+        Download the compound catalog (JSON, schema version {methodology.catalogSchema})
       </a>
 
       <section className="mt-10">
@@ -80,6 +82,31 @@ export default function MethodPage() {
           Discontinued marketing can have several causes. Check the agency decision before
           attributing a withdrawal to safety. Research use describes the catalog grouping
           and gives no assurance of safety or authorization for human use.
+        </p>
+      </section>
+      <section id="molar-mass" className="mt-10 scroll-mt-24">
+        <h2 className="font-serif text-2xl text-ink">What a molar mass covers</h2>
+        <p className="mt-3 leading-relaxed">
+          A residue count covers the amino acid chain. It leaves out attached lipids, sugars and polymers.
+          The cited mass can include them. An assembled protein can hold several copies of the chain on record.
+        </p>
+        <p className="mt-3 leading-relaxed">
+          Where a record has both values, the catalog adds up the recorded amino acids and compares the total with the cited mass.
+        </p>
+        <dl className="mt-4 space-y-3">
+          {MASS_BASES.map(basis => (
+            <div key={basis}>
+              <dt className="font-semibold">{MASS_BASIS_META[basis].label}</dt>
+              <dd className="text-ink-soft">{MASS_BASIS_META[basis].meaning}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+      <section id="version" className="mt-10 scroll-mt-24">
+        <h2 className="font-serif text-2xl text-ink">Method version</h2>
+        <p className="mt-3 leading-relaxed">
+          Records and guides use Evidence Tier Schema {methodology.tierSchema}. The catalog download uses format {methodology.catalogSchema}.
+          A new schema number means the tier rules changed. Each changelog lists review and check dates already held in the catalog.
         </p>
       </section>
       <section className="mt-10">

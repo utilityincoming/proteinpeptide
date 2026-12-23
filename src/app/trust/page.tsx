@@ -110,6 +110,8 @@ export default function TrustPage() {
         <h2 className="font-serif text-2xl">Publication history</h2>
         <p className="mt-2 text-sm text-muted">Selected catalog changes by edition date. Individual records list their own review dates.</p>
         <ul className="mt-4 space-y-3">
+          <li>2026-12-23 · Rebuilt the comparison table and added evidence downloads to every record. Records and guides now list their
+            dates and <Link className={linkStyle} href="/method#version">method version</Link>. No cited claim changed.</li>
           <li>2026-12-16 · Added the afamelanotide trials, RECONNECT and <Link className={linkStyle} href="/trials/prisms">PRISMS</Link>. The PRISMS chart links to the prescribing information that confirms the relapse counts.</li>
           <li>2026-12-16 · Added CHAMPION, the glucagon crossover trial and both <Link className={linkStyle} href="/trials/linaclotide">linaclotide trials</Link> with links to their separate results.</li>
           <li>2026-12-16 · Added pooled tesamorelin data and trial results for ipamorelin and <Link className={linkStyle} href="/trials/desmopressin">desmopressin</Link>. The desmopressin chart links to the table with both groups’ results.</li>

@@ -12,6 +12,7 @@ unset VERCEL_BRANCH_URL VERCEL_URL
 npm run lint
 npm run typecheck
 npm test
+npm run check:evidence
 python3 -B -m unittest discover -s scripts -p test_pubmed.py
 npm run build
 npm run check:voice

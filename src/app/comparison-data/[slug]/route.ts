@@ -1,5 +1,6 @@
 import type { ComparisonRecord } from "@/components/Comparison";
 import { compounds, getCompound } from "@/lib/catalog";
+import { comparisonProfile } from "@/lib/comparison-profile";
 import { relatedCompounds } from "@/lib/related-compounds";
 import { CLASS_META, MARKET_META, citedClaims, groupClaimsByTier } from "@/lib/compound";
 import { evidenceStatus } from "@/lib/evidence-copy";
@@ -23,6 +24,7 @@ export async function GET(_request: Request, context: { params: Promise<{ slug: 
     category: CLASS_META[compound.molecularClass].label,
     status: evidenceStatus(compound),
     molecular: molecularData(compound),
+    profile: comparisonProfile(compound),
     claims: groupClaimsByTier(citedClaims(compound)).slice(0, 3).map(({ claims }) => {
       const { summary, text, ...claim } = claims[claims.length - 1];
       return { ...claim, text: summary ?? text };

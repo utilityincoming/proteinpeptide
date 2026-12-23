@@ -6,9 +6,11 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { comparisonHref, useComparison } from "@/components/ComparisonState";
 import { useCatalogSearch } from "@/components/useCatalogSearch";
+import { downloadCsv } from "@/components/download-csv";
 import { TierBadge } from "@/components/TierBadge";
 import { CLASS_META, EVIDENCE_TIERS, MARKET_META, TIER_META } from "@/lib/compound";
 import { explore, explorerCsv } from "@/lib/explorer";
+import { MASS_BASES, MASS_BASIS_META } from "@/lib/mass-basis";
 
 const field = "mt-1 block min-h-11 w-full min-w-0 rounded-md border border-muted/60 bg-paper-raised px-2 text-base font-normal text-ink";
 const action = "min-h-11 font-semibold text-nitrogen underline underline-offset-4";
@@ -36,13 +38,6 @@ export function Explorer() {
     setParams(next);
     setCopy("");
     window.history.replaceState(null, "", next.size ? "/explore?" + next : "/explore");
-  }
-  function download() {
-    const link = document.createElement("a");
-    link.href = URL.createObjectURL(new Blob([explorerCsv(rows)], { type: "text/csv;charset=utf-8" }));
-    link.download = "protein-peptide.csv";
-    link.click();
-    setTimeout(() => URL.revokeObjectURL(link.href), 1000);
   }
   return (
     <div className="mt-7 grid items-start gap-6 text-sm lg:grid-cols-[17rem_minmax(0,1fr)]">
@@ -75,6 +70,7 @@ export function Explorer() {
           ["kind", "Type", { protein: "Protein", peptide: "Peptide" }],
           ["category", "Class", Object.fromEntries(Object.values(CLASS_META).map(c => [c.id, c.label]))],
           ["market", "Catalog status", Object.fromEntries(Object.values(MARKET_META).map(m => [m.id, m.label]))],
+          ["massBasis", "What the mass covers", Object.fromEntries(MASS_BASES.map(id => [id, MASS_BASIS_META[id].label]))],
         ] as const).map(([key, label, options]) => (
           <label className="block font-semibold" key={key}>{label}
             <select aria-label={label} className={field} value={params.get(key) ?? ""} onChange={e => update(key, e.target.value)}>
@@ -113,7 +109,7 @@ export function Explorer() {
               try { await navigator.clipboard.writeText(location.href); setCopy("Link copied"); }
               catch { setCopy("Copy the address from your browser"); }
             }}>Copy filter link</button>
-            <button className={action + " disabled:text-muted"} disabled={!rows.length} onClick={download}>Export CSV</button>
+            <button className={action + " disabled:text-muted"} disabled={!rows.length} onClick={() => downloadCsv("protein-peptide.csv", explorerCsv(rows))}>Export CSV</button>
             <span role="status">{copy}</span>
           </div>
         </div>
@@ -138,6 +134,7 @@ export function Explorer() {
               <div className="w-36 tabular-nums">
                 <p>{r.count == null ? "Count unavailable" : r.count + " residues"}</p>
                 <p className="text-muted">{r.weight == null ? "Mass unavailable" : r.weight + " g/mol"}</p>
+                {r.weight != null && <p className="text-xs text-muted">{MASS_BASIS_META[r.massBasis].label}</p>}
               </div>
               <label className="flex min-h-11 items-center gap-2 text-nitrogen">
                 <input type="checkbox" className="size-4 accent-nitrogen" aria-label={"Compare " + r.name} checked={selected.includes(r.slug)}

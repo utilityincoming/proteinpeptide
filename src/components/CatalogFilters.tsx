@@ -1,10 +1,13 @@
-import type { Filters } from "@/lib/catalog-search";
+import type { Filters, hiddenByRange } from "@/lib/catalog-search";
 import { CLASS_META, EVIDENCE_TIERS, MARKET_META, TIER_META } from "@/lib/compound";
+import { MASS_BASES, MASS_BASIS_META, type MassBasis } from "@/lib/mass-basis";
+import Link from "next/link";
 
 const field = "mt-1 block min-h-11 w-full rounded-md border border-muted/60 bg-paper-raised px-2 font-normal text-ink";
 
-export function CatalogFilters({ filters, update }: {
+export function CatalogFilters({ filters, hidden, update }: {
   filters: Filters;
+  hidden?: ReturnType<typeof hiddenByRange>;
   update: (key: keyof Filters, value: string) => void;
 }) {
   return (
@@ -51,8 +54,25 @@ export function CatalogFilters({ filters, update }: {
           Maximum molar mass (g/mol)
           <input className={field} type="number" min="0" step="any" value={filters.maxWeight} onChange={(event) => update("maxWeight", event.target.value)} />
         </label>
+        <label>
+          What the mass covers
+          <select className={field} value={filters.massBasis} onChange={(event) => update("massBasis", event.target.value)}>
+            <option value="">Any</option>
+            {MASS_BASES.map(basis => <option key={basis} value={basis}>{MASS_BASIS_META[basis].label}</option>)}
+          </select>
+        </label>
       </div>
-      <p className="mt-2 text-xs text-muted">Molar mass and residue filters match records with those values available from cited data.</p>
+      <p className="mt-2 text-sm text-muted">
+        {MASS_BASES.includes(filters.massBasis as MassBasis) ? MASS_BASIS_META[filters.massBasis as MassBasis].meaning
+          : "Residue counts cover the amino acid chain. A cited mass can also include attached groups."}{" "}
+        <Link href="/method#molar-mass" prefetch={false} className="text-nitrogen underline underline-offset-4">What a molar mass covers</Link>
+      </p>
+      {hidden && (hidden.mass > 0 || hidden.count > 0) && (
+        <ul className="mt-1 text-sm text-muted">
+          {hidden.mass > 0 && <li>{hidden.mass} {hidden.mass === 1 ? "record has" : "records have"} no cited mass, so this range hides {hidden.mass === 1 ? "it" : "them"}.</li>}
+          {hidden.count > 0 && <li>{hidden.count} {hidden.count === 1 ? "record has" : "records have"} no cited residue count, so this range hides {hidden.count === 1 ? "it" : "them"}.</li>}
+        </ul>
+      )}
     </>
   );
 }

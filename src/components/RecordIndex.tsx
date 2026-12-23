@@ -8,7 +8,7 @@ import { Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { CatalogFilters } from "./CatalogFilters";
 import { CatalogRow } from "./CatalogRow";
 import { useCatalogSearch } from "./useCatalogSearch";
-import { emptyFilters, filterKeys, readFilters, searchCatalog, type Filters, type SearchEntry } from "@/lib/catalog-search";
+import { emptyFilters, filterKeys, hiddenByRange, readFilters, searchCatalog, type Filters, type SearchEntry } from "@/lib/catalog-search";
 import type { catalogByPart } from "@/lib/catalog";
 import type { Compound, EvidenceTier } from "@/lib/compound";
 
@@ -126,7 +126,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
         </div>
         <details open={hasAdvanced || undefined}>
           <summary className="min-h-11 py-3 text-sm font-semibold text-nitrogen">Advanced filters</summary>
-          <CatalogFilters filters={filters} update={(key, value) => update({ ...filters, [key]: value })} />
+          <CatalogFilters filters={filters} hidden={entries && active ? hiddenByRange(entries, filters) : undefined} update={(key, value) => update({ ...filters, [key]: value })} />
         </details>
         <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
           <p role="status" className="text-muted">

@@ -54,8 +54,8 @@ export function siblingPairs(first: Compound, second: Compound) {
 }
 
 // Advance only for substantive changes shared by comparison pages.
-// Lead with the cited answer and explain source types without ranking them.
-const comparisonContentDate = "2026-12-21";
+// Show the attribute differences, trial endpoints and evidence caveats side by side.
+const comparisonContentDate = "2026-12-23";
 
 export function comparisonModified(first: Compound, second: Compound) {
   const reviewed = latestReview(first, second);

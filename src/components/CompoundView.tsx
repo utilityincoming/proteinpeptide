@@ -12,7 +12,10 @@ import { CompareButton } from "./ComparisonState";
 import { CopyCitation } from "@/components/CopyCitation";
 import { TierBadge } from "@/components/TierBadge";
 import { CLASS_META, EVIDENCE_TIERS, MARKET_META, SUBSTANCE_KIND_LABEL, TIER_META, citedClaims, groupClaimsByTier, isStub, type Compound } from "@/lib/compound";
-import { evidenceDate } from "@/lib/evidence-copy";
+import { claimCitation, claimPath } from "@/lib/evidence-export";
+import { methodology, recordChangelog } from "@/lib/methodology";
+import { EvidenceChangelog } from "./EvidenceChangelog";
+import { EvidenceExport } from "./EvidenceExport";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { classPath } from "@/lib/class-hubs";
 import { compoundOpening } from "@/lib/compound-opening";
@@ -71,6 +74,9 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                 </a>}
               </div>
               <p className="mt-2 text-muted">Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time></p>
+              <a href="#evidence-changelog" className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
+                Changelog · Tier schema {methodology.tierSchema}
+              </a>
             </div>
           </div>
           {compound.slug === "hgh" && (
@@ -186,6 +192,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                 </Link>{" "}
                 with a document date, registry lookup date, or an explicit date status.
               </p>
+              <EvidenceExport slug={compound.slug} name={compound.name} />
 
               <ol className="mt-8 space-y-10">
                 {groups.map((group) => (
@@ -228,20 +235,8 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
                             </a>
                             <CopyCitation
                               describedBy={`claim-text-${claim.id}`}
-                              claimPath={`/compounds/${compound.slug}#claim-${claim.id}`}
-                              citation={[
-                                `Protein Peptide · ${compound.name}`,
-                                claim.summary ?? claim.text,
-                                claim.sequence,
-                                `Evidence tier: ${TIER_META[claim.tier].label}`,
-                                evidenceDate(claim),
-                                `Source: ${claim.source}`,
-                                claim.locator?.label,
-                                claim.locator?.url ?? claim.url,
-                                claim.checkedOn ? `Source passage checked ${claim.checkedOn}` : undefined,
-                                claim.scope ? `Scope · ${claim.scope}` : undefined,
-                                claim.placeholder ? "Citation status: Placeholder, pending verification." : undefined,
-                              ].filter(Boolean).join("\n")}
+                              claimPath={claimPath(compound, claim)}
+                              citation={claimCitation(compound, claim)}
                             />
                           </div>
                         </li>
@@ -262,6 +257,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         )}
 
         <TrustFooter sources={layout.sources} showPlaceholders={showPlaceholders} />
+        <EvidenceChangelog entries={recordChangelog(compound)} />
         {milestone && (
           <Link href={`/story#milestone-${milestone.year}`} prefetch={false}
             className="mt-4 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">

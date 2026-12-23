@@ -1,5 +1,7 @@
 import { readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
 import { CLASS_META, EVIDENCE_TIERS, MARKET_META, TIER_META } from "./compound";
+import { toCsv } from "./csv";
+import { MASS_BASIS_META } from "./mass-basis";
 import { absoluteUrl } from "./site";
 
 export function explore(entries: SearchEntry[], params: URLSearchParams) {
@@ -41,9 +43,8 @@ export function explore(entries: SearchEntry[], params: URLSearchParams) {
 export function explorerCsv(rows: SearchEntry[]) {
   const data = rows.map(r => [
     r.name, r.kind, CLASS_META[r.category].label, MARKET_META[r.market].label,
-    r.tiers.map(t => TIER_META[t].short).join(" "), r.count ?? "", r.weight ?? "",
+    r.tiers.map(t => TIER_META[t].short).join(" "), r.count ?? "", r.weight ?? "", MASS_BASIS_META[r.massBasis].label,
     absoluteUrl("/compounds/" + r.slug),
   ]);
-  return [["Compound", "Kind", "Class", "Catalog status", "Cited tiers", "Residues", "Molar mass (g/mol)", "Record"], ...data]
-    .map(row => row.map(cell => '"' + String(cell).replaceAll('"', '""') + '"').join(",")).join("\r\n");
+  return toCsv([["Compound", "Kind", "Class", "Catalog status", "Cited tiers", "Residues", "Molar mass (g/mol)", "Mass covers", "Record"], ...data]);
 }

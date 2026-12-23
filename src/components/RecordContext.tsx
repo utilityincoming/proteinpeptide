@@ -3,6 +3,7 @@ import Link from "next/link";
 import { CLASS_META, PART_META, type Compound } from "@/lib/compound";
 import { classPath } from "@/lib/class-hubs";
 
+import { methodology } from "@/lib/methodology";
 import { profileLayout } from "@/lib/profile-layout";
 
 type Crumb = { label: string; href: string };
@@ -60,8 +61,8 @@ export function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: b
         <Link prefetch={false} href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
           How we cite claims
         </Link>
-        <a href="https://americanpeptide.org/standards/evidence-tier/0.1.1" className="font-semibold text-nitrogen underline underline-offset-4">
-          Evidence Tier Schema 0.1.1
+        <a href={methodology.tierSchemaUrl} className="font-semibold text-nitrogen underline underline-offset-4">
+          Evidence Tier Schema {methodology.tierSchema}
         </a>
         <Link prefetch={false} href="/trust" className="font-semibold text-nitrogen underline underline-offset-4">
           Editorial standards

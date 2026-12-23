@@ -884,6 +884,9 @@ class ProductionSEO(unittest.TestCase):
                         edges[path].add(destination)
                 self.assertEqual(meta["og:url"].rstrip("/"), url.rstrip("/"))
                 self.assertNotEqual(meta["og:title"], "Protein Peptide")
+                self.assertEqual(meta["og:site_name"], "Protein Peptide")
+                self.assertTrue(meta["og:type"])
+                self.assertEqual(meta["twitter:card"], "summary_large_image")
                 title, = re.findall(r"<title>(.*?)</title>", page.html.partition("</head>")[0])
                 self.assertTrue(title.strip())
                 self.assertLessEqual(len(unescape(title)), 60, title)
@@ -911,7 +914,10 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(meta["og:description"], meta["description"])
                     self.assertEqual(meta["twitter:description"], meta["description"])
                     self.assertTrue(any(href.startswith("/classes/") for href in edges[path]))
-                    self.assertNotIn("Highest evidence tier", page.html)
+                    # The tier row names a source type. Keep that caveat beside it.
+                    table = page.html.split('id="attributes"', 1)[1].split("</section>", 1)[0]
+                    self.assertIn("Highest evidence tier", table)
+                    self.assertIn("The highest tier says nothing about how well a compound works.", table)
                     self.assertNotIn("weight not recorded", page.html)
                     article, = [n for n in page.graph if n["@type"] == "Article"]
                     for key in ("publisher", "description", "image", "inLanguage"):
@@ -1089,6 +1095,49 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn(f'href="/compounds/{slug}"', page.html)
                 self.assertNotIn(ORIGIN + "/compare/" + second + "-vs-insulin", urls)
 
+    def test_filtered_urls_stay_out_of_search(self):
+        for path, query in (("/", "tier=clinical"), ("/", "q=insulin"), ("/", "massBasis=chain&maxWeight=1000"),
+                            ("/explore", "kind=protein&sort=mass"), ("/compare", "compounds=insulin,hgh"),
+                            ("/clinical-research", "chart=1"), ("/regulatory", "market=approved"),
+                            ("/topics", "area=Blood+and+immunity"), ("/molecular-reference", "compound=insulin")):
+            with self.subTest(path=path, query=query):
+                page = Page(path + "?" + query)
+                self.assertEqual(page.robots_headers, ["noindex, follow"])
+                canonical, = [a["href"] for tag, a in page.tags if tag == "link" and a.get("rel") == "canonical"]
+                self.assertEqual(canonical, ORIGIN if path == "/" else ORIGIN + path)
+                self.assertEqual(Page(path).robots_headers, [])
+        # Campaign parameters rely on the canonical alone.
+        self.assertEqual(Page("/?utm_source=newsletter").robots_headers, [])
+
+    def test_evidence_exports_and_changelogs(self):
+        for slug in ("insulin", "bpc-157"):
+            page = Page("/compounds/" + slug)
+            downloads = {a["href"] for tag, a in page.tags if tag == "a" and "download" in a}
+            self.assertEqual(downloads, {f"/compounds/{slug}/evidence.{kind}" for kind in ("csv", "json")})
+            with urlopen(LOCAL + f"/compounds/{slug}/evidence.json") as response:
+                self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex")
+                data = json.load(response)
+            ids = {a.get("id") for _, a in page.tags}
+            for claim in data["claims"]:
+                self.assertIn(urlsplit(claim["claimUrl"]).fragment, ids)
+            with urlopen(LOCAL + f"/compounds/{slug}/evidence.csv") as response:
+                self.assertEqual(response.headers.get_content_type(), "text/csv")
+                self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex")
+        for path in ("/compounds/insulin", "/topics/insulin-analogs"):
+            page = Page(path)
+            self.assertIn("evidence-changelog", [a.get("id") for _, a in page.tags])
+            self.assertIn("Tier schema", page.html)
+            self.assertIn("/method#version", [a.get("href") for tag, a in page.tags if tag == "a"])
+
+    def test_comparison_table(self):
+        html = Page("/compare/semaglutide-vs-tirzepatide").html
+        for row in ("class", "status", "highest-tier", "residues", "sequence", "mass-basis", "endpoints", "caveats"):
+            self.assertIn(f'id="attribute-{row}"', html)
+        endpoints = html.split('id="attribute-endpoints"', 1)[1].split("</tr>", 1)[0]
+        self.assertIn("STEP 1", endpoints)
+        self.assertIn("SURPASS-2", endpoints)
+        self.assertIn("Differs", endpoints)
+
     def test_shared_editor_urls(self):
         for comma in (",", "%2C"):
             path = f"/compare?compounds=ghrp-2{comma}pasireotide"
@@ -1165,7 +1214,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(article["about"], medical["about"])
                     for key in ("publisher", "description", "image", "inLanguage"):
                         self.assertEqual(article[key], medical[key])
-                    self.assertEqual(article["dateModified"], max("2026-12-21", medical["lastReviewed"]))
+                    self.assertEqual(article["dateModified"], max("2026-12-23", medical["lastReviewed"]))
 
 
 if __name__ == "__main__":

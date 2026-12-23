@@ -10,6 +10,12 @@ Run `npm run --silent check:freshness` for today's UTC report. Append `-- 2027-1
 
 Open the claim and compare its wording with the exact passage and version. Record a new check date only after completing that comparison. Update the record review date as appropriate and submit any changes for review. Neither a successful link request nor a property match renews a passage check or establishes medical approval.
 
+## Evidence rules and gap report
+
+`npm run check:evidence` checks every filed claim for a citation URL and identifier, a known tier, a valid date and a caveat where VEN or COMM sits beside CLIN or PRE. It also checks status against catalog part. CI fails on an error. Warnings list editorial leads, including registry lookups older than 180 days. Append `-- --verbose` for every warning, `-- --json` for data or `-- 2027-12-14` for a later date.
+
+After changing records, run `npm run report:evidence` to refresh the [evidence data audit](evidence-audit.md) and the [content gap report](content-gap-report.md).
+
 ## Clinical comparison coverage
 
 During each comparison review, list the population, endpoint and follow-up implied by the page and its search aliases. Search PubMed and ClinicalTrials.gov for both compounds together and check for newly published results, corrections and retractions. Distinguish direct trials from common comparators. Check that each relevant head-to-head publication appears on both compound records, in clinical search and on the comparison with the right endpoint and units. Record gaps even when every existing passage has a check date.

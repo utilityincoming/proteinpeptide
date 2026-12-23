@@ -1,5 +1,6 @@
 import type { NextConfig } from "next";
 import { compounds } from "./src/lib/catalog";
+import { facetHeaders } from "./src/lib/facets";
 
 const nextConfig: NextConfig = {
   // Inline the public manifest once in the cacheable comparison client bundle.
@@ -15,6 +16,10 @@ const nextConfig: NextConfig = {
     // Unversioned hero files may change, so limit browser reuse to one day.
     const heroHeaders = [{ key: "Cache-Control", value: "public, max-age=86400" }];
     return [
+      ...facetHeaders(),
+      ...["/catalog-search", "/quick-jump"].map(source => ({
+        source, headers: [{ key: "X-Robots-Tag", value: "noindex" }],
+      })),
       {
         source: "/figures/insulin-:variant(3i40|mobile)-:width([0-9]+).:format(avif|webp|png)",
         headers: heroHeaders,
