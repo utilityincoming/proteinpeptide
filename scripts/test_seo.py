@@ -272,6 +272,15 @@ class ProductionSEO(unittest.TestCase):
 
     def test_profile_lessons(self):
         for slug, pmid, source, example in [
+            ("lixisenatide", "27222510", "compound/90472060", "8.5% to 7.9%"),
+            ("octreotide", "19704057", "setid=4e2c9856", "14.3 months"),
+            ("oxytocin", "29949473", "setid=969d5b35", "14.4% met"),
+            ("follistatin", "39895162", "P19883/entry", "31 people"),
+            ("hgh-fragment-176-191", "645904", "compound/16131230", "15 + 1 = 16"),
+            ("insulin-detemir", "18204830", "compound/16137271", "52% of participants"),
+            ("interferon-beta", "9820297", "75483-0", "1.82 and 1.73"),
+            ("leuprolide", "21300339", "PMC4271794/#T3", "23 of the 47"),
+            ("semax", "32342318", "compound/9811102", "52 healthy volunteers"),
             ("cetrorelix", "16009165", "compound/25074887", "zero early LH surges"),
             ("epitalon", "33280326", "compound/219042", "70% increase"),
             ("thymosin-alpha-1", "39814420", "compound/16130571", "0.77 to 1.27"),
@@ -312,7 +321,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(example, lesson)
                 self.assertEqual(lesson.count('name="lesson-choice"'), 2)
                 self.assertIn("Put it in your own words", lesson)
-        self.assertNotIn('href="#lesson"', Page("/compounds/oxytocin").html)
+        self.assertNotIn('href="#lesson"', Page("/compounds/calcitonin").html)
 
     def test_growth_hormone_and_insulin_paths(self):
         fragment = "/compare/hgh-vs-hgh-fragment-176-191"
