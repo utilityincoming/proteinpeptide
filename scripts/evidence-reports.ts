@@ -91,7 +91,8 @@ ${table(["Molecular detail", "Records"], [
 
 ${warnings.size ? [...warnings].map(([code, list]) => `### ${code} (${list.length})\n\n${list.map(({ at, message }) => `- \`${at}\` · ${message}`).join("\n")}`).join("\n\n") : "No errors or warnings."}
 
-The \`status-source\` list does not question the filed status. It marks records where a reader cannot check that status from a cited label or FDA document.
+${issues.some(issue => issue.code === "status-source") ? "The \`status-source\` list does not question the filed status. It marks records where a reader cannot check that status from a cited label or FDA document."
+  : "Every approved or discontinued record cites a DailyMed label or an FDA document."}
 
 ## Metadata the schema does not hold
 
