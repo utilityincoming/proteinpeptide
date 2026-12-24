@@ -80,6 +80,7 @@ export const contentDates: Readonly<Record<string, string>> = {
 
   // cc2c857 added six guides and their questions to these directories.
   "/basics": "2026-12-13",
+  "/complete-proteins": "2026-12-24",
   "/compare": "2026-12-16",
   "/classes/growth-hormone-family": "2026-12-21",
   "/classes/metabolic": "2026-12-21",

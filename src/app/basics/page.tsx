@@ -115,7 +115,10 @@ export default function BasicsPage() {
         {detail && <p className="mt-4 text-sm leading-relaxed text-muted">{detail}</p>}
       </section>
     ))}
-    <Link href="/glossary" className="mt-5 inline-flex min-h-11 items-center text-nitrogen underline">Explore the illustrated glossary</Link>
+    <p className="mt-5 flex flex-wrap gap-x-5">
+      <Link href="/glossary" className="inline-flex min-h-11 items-center text-nitrogen underline">Explore the illustrated glossary</Link>
+      <Link href="/complete-proteins" className="inline-flex min-h-11 items-center text-nitrogen underline">Read the complete-proteins primer</Link>
+    </p>
     <section id="evidence-guides" tabIndex={-1} className="mt-6 scroll-mt-28 border-t border-rule pt-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <h2 className="font-serif text-3xl text-ink">Evidence guides</h2>

@@ -62,6 +62,7 @@ export function GET() {
   for (const [href, name, terms] of [
     ["/trials", "Trial Explorer", "clinical trials studies endpoints"],
     ["/basics", "Protein and peptide basics", "amino acids chains"],
+    ["/complete-proteins", "Complete proteins and macro math", "atwater diaas pdcaas amino acids"],
     ["/glossary", "Illustrated glossary", "definitions terminology"],
     ["/story", "Research history", "timeline"],
     ["/method", "Evidence method", "evidence tiers citations"],
