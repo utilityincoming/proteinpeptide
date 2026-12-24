@@ -22,6 +22,7 @@ export function GET() {
     `- [Evidence guides](${absoluteUrl("/topics")}): Search by research area, question or compound`,
     `- [Method](${absoluteUrl("/method")}): Evidence tiers, primary-source criteria, and review methodology`,
     `- [Editorial standards and trust](${absoluteUrl("/trust")}): Evidence labels, citation standards, and medical disclaimer`,
+    `- [Complete proteins](${absoluteUrl("/complete-proteins")}): Atwater kilocalories, amino acids, PDCAAS, DIAAS, and peptides`,
     `- [Glossary](${absoluteUrl("/glossary")}): Peptide, protein, and pharmacology terminology`,
     `- [History](${absoluteUrl("/story")}): From insulin discovery to peptide synthesis`,
     `- [Compare](${absoluteUrl("/compare")}): Side-by-side compound comparison`,

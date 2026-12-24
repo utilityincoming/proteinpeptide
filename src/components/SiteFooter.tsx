@@ -10,6 +10,7 @@ const groups = [
       { href: "/#record", label: "Compound catalog" },
       { href: "/classes", label: "Molecular classes" },
       { href: "/basics", label: "Protein & peptide basics" },
+      { href: "/complete-proteins", label: "Complete proteins" },
       { href: "/glossary", label: "Illustrated glossary" },
     ],
   },

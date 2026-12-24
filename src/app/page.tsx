@@ -53,6 +53,7 @@ const evidenceLinks = [
   ["Comparison", "How does HGH differ from fragment 176–191?", "/compare/hgh-vs-hgh-fragment-176-191"],
   ["Guide", "Human insulin and insulin analog sequences", "/topics/insulin-analogs"],
   ["Basics", "What makes a peptide different from a protein?", "/basics"],
+  ["Nutrition", "Complete proteins, macro math, and peptides", "/complete-proteins"],
 ] as const;
 
 const previewSize = 4;

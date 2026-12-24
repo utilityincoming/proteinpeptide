@@ -10,6 +10,7 @@ import { CatalogPalette } from "./CatalogPalette";
 const groups = [
   { name: "Learn", links: [
     ["/basics", "Protein and peptide basics"],
+    ["/complete-proteins", "Complete proteins and macro math"],
     ["/story", "Research history"],
     ["/glossary", "Illustrated glossary"],
   ] },

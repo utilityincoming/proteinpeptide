@@ -131,7 +131,7 @@ class ProductionSEO(unittest.TestCase):
         page = Page("/compounds/semaglutide")
         header = page.html.split('<header id="site-header"', 1)[1].split("</header>", 1)[0]
         destinations = set(re.findall(r'<a\b[^>]* href="([^"]+)"', header))
-        self.assertTrue({"/", "/#record", "/tools", "/compare", "/basics", "/story",
+        self.assertTrue({"/", "/#record", "/tools", "/compare", "/basics", "/complete-proteins", "/story",
                          "/glossary", "/method", "/method#evidence-tiers", "/trust",
                          "/sources", "/topics"} <= destinations)
         for group in ("Menu", "Learn", "Evidence"):
@@ -146,7 +146,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertRegex(footer.replace("<!-- -->", ""), r"© [0-9]{4} Protein Peptide")
         links = re.findall(r'<a\b[^>]* href="([^"]+)"', footer)
         self.assertCountEqual(links, [
-            "/", "/#record", "/classes", "/basics", "/glossary", "/explore",
+            "/", "/#record", "/classes", "/basics", "/complete-proteins", "/glossary", "/explore",
             "/compare", "/clinical-research", "/molecular-reference", "/method",
             "/method#evidence-tiers", "/sources", "/trust", "/brand", "/story",
             "/trust#publication-history", "#content",
@@ -780,7 +780,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn('href="/compounds/' + source + '"', row)
 
     def test_editorial_graphs(self):
-        for path in ("/", "/classes", "/glossary", "/method", "/trust", "/basics", "/story"):
+        for path in ("/", "/classes", "/glossary", "/method", "/trust", "/basics", "/story", "/complete-proteins"):
             with self.subTest(path=path):
                 page = Page(path)
                 node, = [n for n in page.graph if n.get("@id") == ORIGIN + path]
@@ -792,7 +792,7 @@ class ProductionSEO(unittest.TestCase):
                         self.assertTrue(question["name"].strip())
                         self.assertEqual(question["acceptedAnswer"]["@type"], "Answer")
                         self.assertTrue(question["acceptedAnswer"]["text"].strip())
-                elif path in ("/method", "/trust"):
+                elif path in ("/method", "/trust", "/complete-proteins"):
                     self.assertEqual(node["@type"], "WebPage")
                 else:
                     self.assertEqual(node["@type"], "CollectionPage")

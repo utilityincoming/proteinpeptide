@@ -19,7 +19,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify": "bash scripts/verify.sh",
-    "test": "tsx --test src/lib/compound.test.ts src/lib/evidence-audit.test.ts && node --test scripts/check-voice.test.mjs",
+    "test": "tsx --test src/lib/compound.test.ts src/lib/evidence-audit.test.ts src/lib/nutrition.test.ts && node --test scripts/check-voice.test.mjs",
     "audit:charts": "NODE_ENV=production tsx scripts/audit-charts.ts",
     "audit:comparisons": "NODE_ENV=production tsx scripts/audit-comparisons.ts",
     "check:trials": "NODE_ENV=production tsx scripts/check-trial-coverage.ts"

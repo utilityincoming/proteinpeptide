@@ -29,7 +29,7 @@ The public build omits placeholder citations. Keep `NEXT_PUBLIC_SHOW_PLACEHOLDER
 - `/topics/[topic]` — Evidence guides assembled from canonical comparisons in `src/lib/guides.ts`. Each pair uses the same cited answer on the guide and comparison page.
 - `/compare/[a]-vs-[b]` — Pair view with a side-by-side table (class, status, highest tier, residues, mass, endpoints, caveats), evidence downloads and a keyboard-navigable residue alignment (matches, substitutions, insertions, deletions, chain boundaries; ←/→, Home/End, N/Shift+N)
 - `/compounds/[slug]/evidence.json`, `/compounds/[slug]/evidence.csv` — Cited claims with their permanent claim links. Served with `noindex`.
-- `/method`, `/trust`, `/glossary`, `/story` — Evidence methodology, disclosures, terminology, and historical background
+- `/method`, `/trust`, `/glossary`, `/story`, `/complete-proteins` — Evidence methodology, disclosures, terminology, historical background, and the complete-proteins primer
 - `/catalog-search` — Static JSON index consumed by catalog search
 - `/llms.txt`, `/sitemap.xml`, `/robots.txt` — Machine-readable catalog index and crawler metadata
 
