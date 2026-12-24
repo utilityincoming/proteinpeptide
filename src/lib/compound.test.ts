@@ -1,3 +1,4 @@
+import { regulatoryClaims } from "./regulatory-claims";
 import { humanStudies } from "./human-studies";
 import { clinicalReviews } from "./clinical-review";
 import { trials as trialIndex } from "./trial-charts";
@@ -677,7 +678,11 @@ test("molecular reference retains cited counts, chain boundaries and modificatio
 
 test("regulatory filters distinguish catalog labels from linked documents", () => {
   const rows = compounds.map(regulatoryRecord);
-  assert.ok(filterRegulatory(rows, " SEMAGLUTIDE ", "approved", "none").length);
+  assert.ok(filterRegulatory(rows, " SEMAGLUTIDE ", "approved", "DailyMed").length);
+  assert.ok(filterRegulatory(rows, " LEPTIN ", "reference", "none").length);
+  // A reader can check every filed U.S. status against a linked document.
+  for (const market of ["approved", "discontinued"]) assert.deepEqual(filterRegulatory(rows, "", market, "none"), []);
+  assert.deepEqual(filterRegulatory(rows, "sermorelin", "discontinued", "FDA").map(r => r.slug), ["sermorelin"]);
   assert.deepEqual(filterRegulatory(rows, "021839", "approved", "FDA").map(r => r.slug), ["igf-1"]);
   assert.equal(filterRegulatory(rows, "021839", "", "DailyMed").length, 0);
   assert.ok(filterRegulatory(rows, "tesamorelin", "", "DailyMed").length);
@@ -1120,8 +1125,8 @@ test("profile leads respect record status and keep cited findings available", ()
   assert.equal(layout.lead, "clinical");
   assert.equal(layout.finding?.id, "semaglutide-step1");
   assert.match(layout.finding!.text, /−14\.9% at 68 weeks, compared with −2\.4%/);
-  assert.equal(layout.sources.length, 7);
-  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 5);
+  assert.equal(layout.sources.length, 8);
+  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 6);
   const labels = molecularData(sema).residueLabels!;
   assert.equal(labels.length, 31);
   assert.equal(labels[1], "Aib");
@@ -1700,6 +1705,9 @@ test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
 // The two historical audits predate these additional reports.
 const followUpClaims = new Set(["pmid-33280326", "pmid-9679884", "pmid-9389816", "aod-9604-events", "pmid-18054932", "cjc-study-one-events", "pmid-9156035", "pmid-12679453", "pmid-26356395"]);
 
+// Labels added later to document status. They sit outside both study reviews.
+const labelClaims = new Set(Object.values(regulatoryClaims).map(claim => claim!.id));
+
 test("clinical source reviews cover every original claim on the 30 profiles", () => {
   const profiles = new Set([
     "adiponectin", "aod-9604", "bpc-157", "cetrorelix", "cjc-1295", "cosyntropin",
@@ -1708,7 +1716,7 @@ test("clinical source reviews cover every original claim on the 30 profiles", ()
     "interferon-alfa", "kisspeptin-10", "leptin", "leuprolide", "ll-37",
     "melanotan-ii", "mots-c", "nafarelin", "selank", "sermorelin",
   ]);
-  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && !["pmid-9000704", "pmid-30256074", "pmid-39895162", "pmid-37991698", "pmid-34525397"].includes(row.id) && !(row.slug === "adiponectin" && row.id === "pmid-21593292") && !followUpClaims.has(row.id));
+  const rows = clinicalClaims(compounds).filter(row => profiles.has(row.slug) && !["pmid-9000704", "pmid-30256074", "pmid-39895162", "pmid-37991698", "pmid-34525397"].includes(row.id) && !(row.slug === "adiponectin" && row.id === "pmid-21593292") && !followUpClaims.has(row.id) && !labelClaims.has(row.id));
   assert.deepEqual(new Set(rows.map(row => row.slug)), profiles);
   assert.equal(rows.length, 43);
   assert.deepEqual(new Set(rows.map(row => row.id)), new Set(Object.keys(clinicalReviews)));
@@ -1793,7 +1801,7 @@ test("follow-up evidence covers all eleven profiles while retaining the original
     "aod-9604", "cetrorelix", "cjc-1295", "dsip", "epitalon", "ghk-cu",
     "hexarelin", "hgh", "melanotan-ii", "nafarelin", "selank",
   ]);
-  const rows = clinicalClaims(compounds).filter(r => profiles.has(r.slug));
+  const rows = clinicalClaims(compounds).filter(r => profiles.has(r.slug) && !labelClaims.has(r.id));
   const original = rows.filter(r => !followUpClaims.has(r.id));
   assert.equal(original.length, 14);
   assert.deepEqual(new Set(original.map(r => r.slug)), profiles);

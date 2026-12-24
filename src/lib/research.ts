@@ -1,3 +1,4 @@
+import { regulatoryClaims, regulatoryReview } from "./regulatory-claims";
 import { additionalStudies, humanClaim, humanStudies } from "./human-studies";
 import type { CatalogEntry, Claim, Compound } from "./compound";
 
@@ -904,9 +905,11 @@ export const additions: CatalogEntry[] = [
 export function reviewEntry(entry: CatalogEntry): Compound {
   const extra = studies[entry.slug] ?? [];
   const claims = [...entry.claims, ...extra];
+  const regulatory = regulatoryClaims[entry.slug];
   const additional = additionalStudies[entry.slug];
   if (additional) claims.push(humanClaim(additional));
   const study = humanStudies[entry.slug];
-  if (study) return { ...entry, claims: [...claims, humanClaim(study)], lastReviewed: "2026-12-16" };
-  return { ...entry, claims, lastReviewed: entry.lastReviewed ?? catalogReview };
+  if (study) claims.push(humanClaim(study));
+  if (regulatory) claims.push(regulatory);
+  return { ...entry, claims, lastReviewed: regulatory ? regulatoryReview : study ? "2026-12-16" : entry.lastReviewed ?? catalogReview };
 }

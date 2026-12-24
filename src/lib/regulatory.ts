@@ -7,7 +7,7 @@ export function regulatoryRecord(record: Compound) {
     const url = claim.locator?.url ?? claim.url;
     if (!url) return [];
     const host = new URL(url).hostname;
-    const kind = host === "www.accessdata.fda.gov" ? "FDA"
+    const kind = ["www.accessdata.fda.gov", "www.federalregister.gov"].includes(host) ? "FDA"
       : host === "dailymed.nlm.nih.gov" ? "DailyMed" : null;
     if (!kind) return [];
     return [{ kind, url, source: claim.source, id: claim.id, date: claim.date }];

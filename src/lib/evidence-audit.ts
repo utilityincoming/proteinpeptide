@@ -37,6 +37,8 @@ export function claimIdentifier(claim: Pick<Claim, "source" | "url" | "locator">
     ["PDB", /(?:rcsb\.org\/structure\/|files\.rcsb\.org\/\S*?\/)([0-9A-Za-z]{4})\b/],
     ["GSRS", /gsrs\.ncats\.nih\.gov\/\S*?([0-9a-f]{8}-[0-9a-f-]{27})/],
     ["DailyMed", /dailymed\.nlm\.nih\.gov\/\S*?setid=([0-9a-f-]{36})/],
+    ["Federal Register", /federalregister\.gov\/documents\/\d{4}\/\d{2}\/\d{2}\/([\w-]+?)\//],
+    ["FDA application", /\b((?:NDA|BLA)\d{6})\b/],
     ["FDA application", /accessdata\.fda\.gov\/\S*?\/(\d{6})/],
     // The Journal of Endocrinology and Metabolism uses article paths.
     ["Article", /jofem\.org\/index\.php\/jofem\/article\/view\/(\d+)/],
@@ -48,7 +50,7 @@ export function claimIdentifier(claim: Pick<Claim, "source" | "url" | "locator">
 }
 
 export const isRegistryLookup = (claim: Pick<Claim, "source">) => /registry lookup/i.test(claim.source);
-const isRegulatory = (claim: Claim) => /\b(?:dailymed\.nlm\.nih\.gov|accessdata\.fda\.gov)\b/.test(`${claim.url} ${claim.locator?.url}`);
+const isRegulatory = (claim: Claim) => /\b(?:dailymed\.nlm\.nih\.gov|accessdata\.fda\.gov|federalregister\.gov)\b/.test(`${claim.url} ${claim.locator?.url}`);
 
 const allowed: Record<CatalogPart, { kind: SubstanceKind; markets: readonly MarketLabel[] }> = {
   proteins: { kind: "protein", markets: ["approved", "discontinued", "reference"] },

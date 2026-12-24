@@ -36,6 +36,7 @@ const claimCodes = (change: Partial<Claim>, severity = "error") => codes({ claim
 
 test("the filed catalog passes every evidence rule", () => {
   assert.deepEqual(auditRecords(compounds, asOf).filter(issue => issue.severity === "error"), []);
+  assert.deepEqual(auditRecords(compounds, asOf).filter(issue => issue.code === "status-source"), []);
   assert.deepEqual(codes({}), []);
 });
 
@@ -49,6 +50,8 @@ test("citations need a secure URL and a recognized identifier", () => {
     ["Paper", "https://doi.org/10.1000/abc.12", "DOI 10.1000/abc.12"],
     ["UniProtKB P01308", "https://www.uniprot.org/uniprotkb/P01308/entry", "UniProt P01308"],
     ["PubChem CID 219042. Registry lookup.", "https://pubchem.ncbi.nlm.nih.gov/compound/219042", "PubChem CID 219042"],
+    ["FDA notice", "https://www.federalregister.gov/documents/2013/03/04/2013-04827/determination", "Federal Register 2013-04827"],
+    ["openFDA, BLA 103132", "https://api.fda.gov/drug/drugsfda.json?search=application_number:BLA103132", "FDA application BLA103132"],
   ]) assert.equal(claimIdentifier({ source, url }), expected);
   for (const item of compounds.flatMap(citedClaims)) assert.ok(claimIdentifier(item), item.id);
 });
