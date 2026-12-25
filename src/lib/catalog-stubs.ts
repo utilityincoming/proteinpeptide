@@ -5,14 +5,14 @@ const REFERENCE_MONOGRAPHS: Record<string, { overview: string; claim: Claim }> =
     overview:
       "Insulin aspart · HbA1c in an insulin pump crossover trial.",
     claim: {
-      id: "insulin-aspart-pubchem",
-      checkedOn: "2026-12-14",
-      scope: "PubChem CID, molecular formula and molecular weight",
+      id: "insulin-aspart-mass",
+      checkedOn: "2026-12-25",
+      scope: "Section 11, empirical formula and molecular weight. The label prints the letter O in O79 as a zero.",
       tier: "reference",
-      text: "Recorded in PubChem as CID 16132418, molecular formula C256H387N65O79S6, molecular weight 5832 g/mol.",
-      source: "PubChem CID 16132418. Registry lookup.",
-      date: "2026-11-24",
-      url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
+      text: "The NovoLog label gives insulin aspart the molecular formula C256H381N65O79S6, molecular weight 5825.8 g/mol.",
+      source: "DailyMed, NovoLog (insulin aspart), section 11. SPL version 34. BLA 020986.",
+      date: "2023-02-28",
+      url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=3a1e73a2-3009-40d0-876c-b4cb2be56fc5&version=34",
     },
   },
   "insulin-glulisine": {
@@ -770,7 +770,7 @@ export const catalogStubs: CatalogEntry[] = [
   },
   stub({
     slug: "insulin-aspart",
-    lastReviewed: "2026-12-16",
+    lastReviewed: "2026-12-25",
     name: "Insulin aspart",
     aliases: ["NovoLog"],
     kind: "protein",

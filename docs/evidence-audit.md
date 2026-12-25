@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 236 | approved 17, reference 49 |
+| Proteins | 66 | 237 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 138 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 105 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 150 | 125 |
+| REF | 151 | 125 |
 | CLIN | 249 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -35,9 +35,9 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
-| Registry lookup | 118 | 2026-11-20 | 2026-12-23 |
-| Publication or label | 361 | 1978-05 | 2026-12-01 |
-| Passage check | 479 | 2026-11-28 | 2026-12-25 |
+| Registry lookup | 118 | 2026-11-20 | 2026-12-25 |
+| Publication or label | 362 | 1978-05 | 2026-12-01 |
+| Passage check | 480 | 2026-11-28 | 2026-12-25 |
 
 | Molecular detail | Records |
 | --- | --- |
@@ -46,16 +46,14 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Sequence that can be aligned | 24 |
 | Precursor length only | 4 |
 | Molar mass | 47 |
-| Mass basis · Unmodified chain | 8 |
-| Mass basis · Modified compound | 15 |
+| Mass basis · Unmodified chain | 7 |
+| Mass basis · Modified compound | 16 |
 | Mass basis · Mass without a chain to check | 24 |
 | Mass basis · No cited mass | 78 |
 
 ## Findings
 
-### warning · mass-disulfide (1)
-
-- `insulin-aspart` · Cited mass 5832 matches 2 separate chains (5831.6) with no disulfide bonds
+No errors or warnings.
 
 Every approved or discontinued record cites a DailyMed label or an FDA document.
 
@@ -87,7 +85,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Follistatin](https://proteinpeptide.com/compounds/follistatin) | reference | REF, CLIN | 3 | 2026-11-20 | 2026-12-16 | none | none |
 | [Interferon alfa](https://proteinpeptide.com/compounds/interferon-alfa) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-23 | none | none |
 | [Insulin lispro](https://proteinpeptide.com/compounds/insulin-lispro) | approved | REF, CLIN | 6 | none | 2026-12-16 | 51 | none |
-| [Insulin aspart](https://proteinpeptide.com/compounds/insulin-aspart) | approved | REF, CLIN | 8 | 2026-11-24 | 2026-12-23 | 51 | 5832 |
+| [Insulin aspart](https://proteinpeptide.com/compounds/insulin-aspart) | approved | REF, CLIN | 9 | 2026-12-12 | 2026-12-25 | 51 | 5825.8 |
 | [Insulin glulisine](https://proteinpeptide.com/compounds/insulin-glulisine) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-23 | none | 5823 |
 | [Insulin glargine](https://proteinpeptide.com/compounds/insulin-glargine) | approved | REF, CLIN | 11 | none | 2026-12-16 | 53 | none |
 | [Insulin detemir](https://proteinpeptide.com/compounds/insulin-detemir) | approved | REF, CLIN | 8 | 2026-11-24 | 2026-12-23 | none | 5917 |
