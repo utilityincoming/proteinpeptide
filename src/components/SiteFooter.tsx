@@ -28,6 +28,7 @@ const groups = [
     links: [
       { href: "/method", label: "Evidence methodology" },
       { href: "/method#evidence-tiers", label: "Evidence tiers" },
+      { href: "/null-results", label: "Conflicts and null results" },
       { href: "/sources", label: "Citation sources" },
       { href: "/trust", label: "Editorial standards" },
       { href: "/brand", label: "Brand guidelines" },

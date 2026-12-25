@@ -133,7 +133,7 @@ class ProductionSEO(unittest.TestCase):
         destinations = set(re.findall(r'<a\b[^>]* href="([^"]+)"', header))
         self.assertTrue({"/", "/#record", "/tools", "/compare", "/basics", "/complete-proteins", "/story",
                          "/glossary", "/method", "/method#evidence-tiers", "/trust",
-                         "/sources", "/topics"} <= destinations)
+                         "/sources", "/topics", "/null-results"} <= destinations)
         for group in ("Menu", "Learn", "Evidence"):
             self.assertIn(f'aria-controls="nav-{group}"', header)
             self.assertIn(f'id="nav-{group}"', header)
@@ -148,7 +148,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertCountEqual(links, [
             "/", "/#record", "/classes", "/basics", "/complete-proteins", "/glossary", "/explore",
             "/compare", "/clinical-research", "/molecular-reference", "/method",
-            "/method#evidence-tiers", "/sources", "/trust", "/brand", "/story",
+            "/method#evidence-tiers", "/sources", "/null-results", "/trust", "/brand", "/story",
             "/trust#publication-history", "#content",
         ])
         for href in links:
@@ -714,6 +714,17 @@ class ProductionSEO(unittest.TestCase):
             self.assertNotIn('id="clinical-chart"', page.html)
             self.assertNotIn('id="tier-clinical"', page.html)
 
+    def test_null_results(self):
+        page = Page("/null-results")
+        links = {a.get("href") for tag, a in page.tags if tag == "a"}
+        for slug, pmid in (("thymosin-alpha-1", "23327199"), ("thymosin-alpha-1", "39814420"),
+                           ("darbepoetin", "19880844"), ("exenatide", "28910237"),
+                           ("ipamorelin", "25331030"), ("ll-37", "34687253"),
+                           ("desmopressin", "31397969"), ("ghk-cu", "16847171")):
+            self.assertIn(f"/compounds/{slug}#claim-pmid-{pmid}", links)
+        self.assertIn("Journal correction", page.html)
+        self.assertIn("Corrected hazard ratio 0.97", page.html)
+
     def test_mass_caveats_are_visible(self):
         for slug, claim, note in (("insulin-aspart", "insulin-aspart-pubchem", "takes its mass from the label"),
                                   ("leuprolide", "leuprolide-identity", "describe the free base")):
@@ -787,7 +798,7 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn('href="/compounds/' + source + '"', row)
 
     def test_editorial_graphs(self):
-        for path in ("/", "/classes", "/glossary", "/method", "/trust", "/basics", "/story", "/complete-proteins"):
+        for path in ("/", "/classes", "/glossary", "/method", "/trust", "/basics", "/story", "/complete-proteins", "/null-results"):
             with self.subTest(path=path):
                 page = Page(path)
                 node, = [n for n in page.graph if n.get("@id") == ORIGIN + path]
@@ -799,7 +810,7 @@ class ProductionSEO(unittest.TestCase):
                         self.assertTrue(question["name"].strip())
                         self.assertEqual(question["acceptedAnswer"]["@type"], "Answer")
                         self.assertTrue(question["acceptedAnswer"]["text"].strip())
-                elif path in ("/method", "/trust", "/complete-proteins"):
+                elif path in ("/method", "/trust", "/complete-proteins", "/null-results"):
                     self.assertEqual(node["@type"], "WebPage")
                 else:
                     self.assertEqual(node["@type"], "CollectionPage")

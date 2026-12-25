@@ -65,6 +65,7 @@ export function GET() {
     ["/complete-proteins", "Complete proteins and macro math", "atwater diaas pdcaas amino acids"],
     ["/glossary", "Illustrated glossary", "definitions terminology"],
     ["/story", "Research history", "timeline"],
+    ["/null-results", "Evidence conflicts and null results", "negative trials no difference failed endpoint"],
     ["/method", "Evidence method", "evidence tiers citations"],
     ["/sources", "Citation sources", "references"],
     ["/trust", "Editorial standards", "corrections"],
