@@ -209,7 +209,27 @@ const studies: Record<string, Claim[]> = {
   ],
   leptin: [basalInsulinRatio, detemirMarkers],
   resistin: [detemirMarkers],
-  liraglutide: [cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn, fgf21GlargineCase],
+  liraglutide: [
+    {
+      id: "liraglutide-identity", tier: "reference", date: "2026-08-11", checkedOn: "2026-12-25",
+      source: "NCATS GSRS, liraglutide, UNII 839I73S42A. Record last edited.",
+      url: "https://gsrs.ncats.nih.gov/api/v1/substances/ffb2caed-281a-46db-acd9-06944dcec5e6?view=full",
+      scope: "Protein subunit 1 and its structural modification",
+      sequence: "His-Ala-Glu-Gly-Thr-Phe-Thr-Ser-Asp-Val-Ser-Ser-Tyr-Leu-Glu-Gly-Gln-Ala-Ala-Lys-Glu-Phe-Ile-Ala-Trp-Leu-Val-Arg-Gly-Arg-Gly",
+      text: "Liraglutide carries a palmitoyl group through a glutamic acid linker on Lys20 of the 31-residue chain (Lys26 in GLP-1 numbering).",
+    },
+    cagrilintideTrial, award6, lead5, beginAddOn, detemirAddOn, fgf21GlargineCase,
+  ],
+  leuprolide: [
+    {
+      id: "leuprolide-identity", tier: "reference", date: "2026-08-11", checkedOn: "2026-12-25",
+      source: "NCATS GSRS, leuprolide, UNII EFY6W0M8TG. Record last edited.",
+      url: "https://gsrs.ncats.nih.gov/api/v1/substances/105f0ac9-a55c-4d1e-bdae-9f01145a039a?view=full",
+      scope: "Structure, molecular formula, molecular weight and systematic name",
+      text: "Recorded in GSRS under UNII EFY6W0M8TG, molecular formula C59H84N16O12, molecular weight 1209.4 g/mol. The systematic name places D-leucine at position 6 and ends in an N-ethyl prolinamide.",
+      limitation: "The formula and mass describe the free base. The Lupron Depot label covers leuprolide acetate.",
+    },
+  ],
   dulaglutide: [retatrutideDiabetesTrial, mazdutideDiabetesTrial, award4, award6],
   "hgh": [
     checkedStudy(12679453, "Drake et al., JCEM", "2003-04",
@@ -627,6 +647,14 @@ const studies: Record<string, Claim[]> = {
     },
   ],
   "igf-1-des": [
+    {
+      id: "igf-1-des-sequence", tier: "reference", date: "2026-08-11", checkedOn: "2026-12-25",
+      source: "NCATS GSRS, des(1-3) human insulin-like growth factor I, UNII AG0WVP88OA. Record last edited.",
+      url: "https://gsrs.ncats.nih.gov/api/v1/substances/d94210ec-820f-4b69-9146-cac8b8054256?view=full",
+      scope: "Protein subunit 1 and disulfide links",
+      sequence: "Thr-Leu-Cys-Gly-Ala-Glu-Leu-Val-Asp-Ala-Leu-Gln-Phe-Val-Cys-Gly-Asp-Arg-Gly-Phe-Tyr-Phe-Asn-Lys-Pro-Thr-Gly-Tyr-Gly-Ser-Ser-Ser-Arg-Arg-Ala-Pro-Gln-Thr-Gly-Ile-Val-Asp-Glu-Cys-Cys-Phe-Arg-Ser-Cys-Asp-Leu-Arg-Arg-Leu-Glu-Met-Tyr-Cys-Ala-Pro-Leu-Lys-Pro-Ala-Lys-Ser-Ala",
+      text: "GSRS lists a 67-residue human chain beginning Thr-Leu-Cys, with disulfide bridges linking cysteines 3–45, 15–58 and 44–49.",
+    },
     paper("preclinical", 2005410, "Ballard et al., Journal of Endocrinology", "1991-02",
       "In rats, labeled des(1–3)IGF-I cleared from plasma more rapidly than labeled IGF-I or IGF-II.",
       "Tracer clearance in rats cannot establish human growth effects or a comparison with Long R3 IGF-I."),

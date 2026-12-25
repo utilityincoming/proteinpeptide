@@ -1331,9 +1331,9 @@ export const featuredPairs: Record<string, {
     citations: ["pmid-20554713", "pmid-20554713"],
   },
   "igf-1-des-vs-sermorelin": {
-    edited: "2026-12-14",
+    edited: "2026-12-25",
     question: "Do the numbers in these two fragment names count residues that remain?",
-    answer: "In des(1–3)IGF-I, the numbers identify the missing starting residues Gly-Pro-Glu. Sequencing of the bovine colostrum variant established that absence. In GHRH(1–29), the numbers identify the segment retained in sermorelin. The deletion alone supplies no verified total for the IGF-I variant.",
+    answer: "In des(1–3)IGF-I, the numbers identify the missing starting residues Gly-Pro-Glu. Sequencing of the bovine colostrum variant established that absence. In GHRH(1–29), the numbers identify the segment retained in sermorelin.",
     citations: ["igf-1-des-identity", "sermorelin-sequence"],
   },
   "igf-1-des-vs-tesamorelin": {

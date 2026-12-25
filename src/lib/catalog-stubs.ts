@@ -1055,7 +1055,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "metabolic",
     part: "prescribed_peptides",
     market: "approved",
-    lastReviewed: "2026-12-16",
+    lastReviewed: "2026-12-25",
     overview:
       "The Victoza label describes approved uses. The LEADER trial measured cardiovascular events in patients with type 2 diabetes at high cardiovascular risk.",
     claims: [
@@ -1063,7 +1063,6 @@ export const catalogStubs: CatalogEntry[] = [
         id: "liraglutide-victoza",
         checkedOn: "2026-12-13",
         scope: "Victoza section 1, including limitations of use",
-        highlight: "The Victoza label lists glycemic control in people aged 10 years and older with type 2 diabetes alongside diet and exercise.",
         limitation: "The indication alone cannot quantify the change in HbA1c relative to another GLP-1 analog.",
         summary: "The Victoza label lists glycemic control alongside diet and exercise in people aged 10 years and older with type 2 diabetes. It also lists reduction of major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease. The label excludes type 1 diabetes.",
         tier: "clinical",
@@ -1224,7 +1223,7 @@ export const catalogStubs: CatalogEntry[] = [
     molecularClass: "reproductive",
     part: "prescribed_peptides",
     market: "approved",
-    lastReviewed: "2026-12-16",
+    lastReviewed: "2026-12-25",
     overview:
       "The Lupron Depot 3.75 mg label lists indications. A separate trial studied pelvic pain with a different depot formulation and hormonal add-back.",
     claims: [
@@ -1232,7 +1231,6 @@ export const catalogStubs: CatalogEntry[] = [
         id: "leuprolide-lupron-375",
         checkedOn: "2026-12-13",
         scope: "Lupron Depot 3.75 mg sections 1.1 and 1.2",
-        highlight: "The Lupron Depot label lists management of endometriosis, including pain and lesions.",
         limitation: "The indication alone cannot establish how often pain recurs after treatment ends.",
         summary: "The Lupron Depot 3.75 mg label lists management of endometriosis, including pain and lesions. A separate indication covers preoperative hematologic improvement with iron in women with anemia due to uterine leiomyomata for whom three months of hormonal suppression is deemed necessary.",
         tier: "clinical",
@@ -1551,6 +1549,7 @@ export const catalogStubs: CatalogEntry[] = [
   }),
   research({
     slug: "igf-1-des",
+    lastReviewed: "2026-12-25",
     name: "IGF-1 DES",
     kind: "peptide",
     molecularClass: "growth_hormone_family",

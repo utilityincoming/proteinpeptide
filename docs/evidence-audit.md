@@ -1,6 +1,6 @@
 # Evidence data audit
 
-Generated 2026-12-23 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file.
+Generated 2026-12-25 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file.
 
 Run `npm run check:evidence` for the rules alone. An error fails the command and CI. A warning is an editorial lead.
 
@@ -19,12 +19,12 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
 | Proteins | 66 | 236 | approved 17, reference 49 |
-| U.S. peptide product records | 32 | 136 | approved 31, discontinued 1 |
-| Research-use-only peptides | 27 | 104 | research use only 27 |
+| U.S. peptide product records | 32 | 138 | approved 31, discontinued 1 |
+| Research-use-only peptides | 27 | 105 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 147 | 122 |
+| REF | 150 | 125 |
 | CLIN | 249 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,20 +36,20 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 118 | 2026-11-20 | 2026-12-23 |
-| Publication or label | 358 | 1978-05 | 2026-12-01 |
-| Passage check | 476 | 2026-11-28 | 2026-12-23 |
+| Publication or label | 361 | 1978-05 | 2026-12-01 |
+| Passage check | 479 | 2026-11-28 | 2026-12-25 |
 
 | Molecular detail | Records |
 | --- | --- |
-| Residue count | 91 |
-| Residue notation | 34 |
-| Sequence that can be aligned | 22 |
+| Residue count | 93 |
+| Residue notation | 36 |
+| Sequence that can be aligned | 24 |
 | Precursor length only | 4 |
-| Molar mass | 46 |
+| Molar mass | 47 |
 | Mass basis · Unmodified chain | 8 |
 | Mass basis · Modified compound | 15 |
-| Mass basis · Mass without a chain to check | 23 |
-| Mass basis · No cited mass | 79 |
+| Mass basis · Mass without a chain to check | 24 |
+| Mass basis · No cited mass | 78 |
 
 ## Findings
 
@@ -100,13 +100,13 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Lanreotide](https://proteinpeptide.com/compounds/lanreotide) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-14 | 8 | 1096.3 |
 | [Pasireotide](https://proteinpeptide.com/compounds/pasireotide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-15 | 6 | 1047.2 |
 | [Sermorelin](https://proteinpeptide.com/compounds/sermorelin) | discontinued | REF, CLIN, PRE | 5 | 2026-11-24 | 2026-12-23 | 29 | 3357.9 |
-| [Liraglutide](https://proteinpeptide.com/compounds/liraglutide) | approved | CLIN | 8 | none | 2026-12-16 | none | none |
+| [Liraglutide](https://proteinpeptide.com/compounds/liraglutide) | approved | REF, CLIN | 9 | none | 2026-12-25 | 31 | none |
 | [Dulaglutide](https://proteinpeptide.com/compounds/dulaglutide) | approved | REF, CLIN | 7 | none | 2026-12-14 | none | none |
 | [Exenatide](https://proteinpeptide.com/compounds/exenatide) | approved | REF, CLIN | 8 | 2026-11-24 | 2026-12-16 | 39 | 4187 |
 | [Lixisenatide](https://proteinpeptide.com/compounds/lixisenatide) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-23 | none | 4858 |
 | [Tirzepatide](https://proteinpeptide.com/compounds/tirzepatide) | approved | REF, CLIN, PRE | 7 | 2026-12-12 | 2026-12-16 | 39 | none |
 | [Glucagon](https://proteinpeptide.com/compounds/glucagon) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-23 | none | 3482.7 |
-| [Leuprolide](https://proteinpeptide.com/compounds/leuprolide) | approved | CLIN | 2 | none | 2026-12-16 | none | none |
+| [Leuprolide](https://proteinpeptide.com/compounds/leuprolide) | approved | REF, CLIN | 3 | none | 2026-12-25 | none | 1209.4 |
 | [Goserelin](https://proteinpeptide.com/compounds/goserelin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 1269.4 |
 | [Triptorelin](https://proteinpeptide.com/compounds/triptorelin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 1311.4 |
 | [Histrelin](https://proteinpeptide.com/compounds/histrelin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 1323.5 |
@@ -134,7 +134,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [AOD-9604](https://proteinpeptide.com/compounds/aod-9604) | research use only | REF, CLIN, PRE | 5 | 2026-11-23 | 2026-12-16 | 16 | 1815.1 |
 | [hGH fragment 176–191](https://proteinpeptide.com/compounds/hgh-fragment-176-191) | research use only | REF, PRE | 3 | 2026-11-23 | 2026-12-14 | 16 | 1799.1 |
 | [IGF-1 LR3](https://proteinpeptide.com/compounds/igf-1-lr3) | research use only | REF, PRE | 4 | none | 2026-12-12 | 83 | none |
-| [IGF-1 DES](https://proteinpeptide.com/compounds/igf-1-des) | research use only | PRE | 2 | none | 2026-12-12 | none | none |
+| [IGF-1 DES](https://proteinpeptide.com/compounds/igf-1-des) | research use only | REF, PRE | 3 | none | 2026-12-25 | 67 | none |
 | [Kisspeptin-10](https://proteinpeptide.com/compounds/kisspeptin-10) | research use only | REF, CLIN, PRE | 5 | 2026-11-23 | 2026-12-16 | 10 | 1302.4 |
 | [Melanotan II](https://proteinpeptide.com/compounds/melanotan-ii) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-16 | 7 | 1024.2 |
 | [BPC-157](https://proteinpeptide.com/compounds/bpc-157) | research use only | REF, CLIN, PRE | 3 | 2026-11-23 | 2026-12-16 | 15 | 1419.5 |

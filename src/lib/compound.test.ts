@@ -223,7 +223,7 @@ test("research-use-only peptides are reference monographs with a registry identi
   assert.match(bpc?.claims[0].text ?? "", /sequence recorded there is Gly-Glu-Pro/);
 
   const des = getCompound("igf-1-des")!;
-  assert.deepEqual(tiersPresent(des), ["preclinical"]);
+  assert.deepEqual(tiersPresent(des), ["reference", "preclinical"]);
   assert.equal(des.claims[0].placeholder, undefined);
   assert.match(des.claims[0].text, /bovine colostrum/);
   assert.equal(des.claims[0].url, "https://pubmed.ncbi.nlm.nih.gov/3390164/");
@@ -552,16 +552,33 @@ test("catalog export preserves claim fields, tier order and published sequences"
 
 test("identity observations preserve tier and distinguish precursors from record counts", async () => {
   const des = getCompound("igf-1-des")!;
-  assert.deepEqual(identitySources(des).map(c => [c.id, c.tier]), [["igf-1-des-identity", "preclinical"]]);
+  assert.deepEqual(identitySources(des).map(c => [c.id, c.tier]), [
+    ["igf-1-des-identity", "preclinical"], ["igf-1-des-sequence", "reference"],
+  ]);
   const data = await exportCatalog().json();
   const row = (slug: string) => data.compounds.find((c: { slug: string }) => c.slug === slug);
-  assert.equal(row(des.slug).residueCount, null);
-  assert.deepEqual(row(des.slug).identitySources, ["igf-1-des-identity"]);
+  assert.equal(row(des.slug).residueCount, 67);
+  assert.deepEqual(row(des.slug).identitySources, ["igf-1-des-identity", "igf-1-des-sequence"]);
   assert.equal(row("darbepoetin").residueCount, 165);
   for (const [slug, count] of Object.entries({ palifermin: 194, becaplermin: 241, "interferon-beta": 187 })) {
     assert.equal(row(slug).precursorCount, count);
     assert.equal(row(slug).residueCount, null);
   }
+});
+
+test("GSRS identities close the last reference gaps", () => {
+  for (const record of compounds) assert.ok(tiersPresent(record).includes("reference"), record.slug);
+  const des = molecularData(getCompound("igf-1-des")!);
+  // The human chain matches UniProt P05019 positions 52–118.
+  assert.equal(des.tokens?.join(""), "TLCGAELVDALQFVCGDRGFYFNKPTGYGSSSRRAPQTGIVDECCFRSCDLRRLEMYCAPLKPAKSA");
+  for (const [a, b] of [[3, 45], [15, 58], [44, 49]]) assert.equal(des.tokens![a - 1] + des.tokens![b - 1], "CC");
+  const liraglutide = molecularData(getCompound("liraglutide")!);
+  assert.equal(liraglutide.count, 31);
+  assert.equal(liraglutide.residueLabels?.[19], "Lys");
+  const leuprolide = molecularData(getCompound("leuprolide")!);
+  assert.equal(leuprolide.formula, "C59H84N16O12");
+  assert.equal(leuprolide.weight, 1209.4);
+  assert.match(leuprolide.weightSource?.url ?? "", /gsrs\.ncats/);
 });
 
 test("each sourced record has a summary and new highlights cite its strongest tier", () => {
@@ -663,7 +680,7 @@ test("molecular reference retains cited counts, chain boundaries and modificatio
   const entry = (slug: string) => molecularRecord(getCompound(slug)!);
   assert.deepEqual(entry("insulin").strands.map(s => s.residues.length), [21, 30]);
   assert.equal(entry("ghrp-2").strands[0].residues[1], "D-2-Nal");
-  assert.equal(entry("igf-1-des").count, undefined);
+  assert.equal(entry("igf-1-des").count, 67);
   assert.equal(entry("insulin").weight, undefined);
   assert.equal(molarMass(1419.5, true), "1.4195 kg/mol");
   assert.equal(molarMass(1419.5, false), "1,419.5 g/mol");
@@ -823,7 +840,7 @@ test("UniProt precursor lengths remain separate from mature chain annotations", 
   assert.match(compoundOpening(egf), /membrane precursor/);
   assert.match(egf.claims.find(c => c.id === "egf-uniprot")!.text, /971–1023/);
   assert.equal(molecularData(getCompound("igf-1")!).count, 70);
-  assert.equal(molecularData(getCompound("igf-1-des")!).count, undefined);
+  assert.equal(molecularData(getCompound("igf-1-des")!).count, 67);
 });
 
 test("PubChem property claims agree with linked IDs and displayed molecular values", () => {
@@ -1135,7 +1152,7 @@ test("profile leads respect record status and keep cited findings available", ()
   assert.equal(research.lead, "structure");
   assert.equal(research.finding?.tier, "clinical");
   assert.equal(profileLayout(getCompound("ferritin-heavy")!).lead, "structure");
-  assert.equal(molecularData(getCompound("igf-1-des")!).count, undefined);
+  assert.equal(molecularData(getCompound("igf-1-des")!).count, 67);
 });
 
 test("identity profiles omit findings and ignore placeholder studies", () => {
