@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { guideGroups } from "@/lib/guides";
 import { pageMetadata } from "@/lib/site";
@@ -18,7 +19,8 @@ export default function TopicsPage() {
         parts={groups.flatMap(group => group.entries.map(entry => entry.path))} />
       <h1 className="font-serif text-4xl text-ink">Evidence guides</h1>
       <p className="mt-3 max-w-2xl leading-relaxed text-ink-soft">
-        Each guide starts with a research question. Follow the comparisons to the studies and reference records behind each claim.
+        Each guide starts with a research question. Follow the comparisons to the studies and reference records behind each claim. See also{" "}
+        <Link href="/null-results" className="text-nitrogen underline underline-offset-4">evidence conflicts and null results</Link>.
       </p>
       <GuideDirectory groups={groups} />
     </article>

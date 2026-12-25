@@ -14,7 +14,7 @@ function pageType(path: string) {
   if (path.startsWith("/compare/")) return "pair";
   if (path === "/compare") return "selector";
   if (path === "/") return "catalog";
-  return ["/basics", "/complete-proteins", "/story", "/method", "/glossary", "/trust"].includes(path) ? path.slice(1) : "other";
+  return ["/basics", "/complete-proteins", "/null-results", "/story", "/method", "/glossary", "/trust"].includes(path) ? path.slice(1) : "other";
 }
 
 function save(current: Visit) {

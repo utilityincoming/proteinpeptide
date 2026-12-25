@@ -38,7 +38,7 @@ The oldest lookups come due first:
 
 ## c. Candidates for an "Evidence Conflicts & Null Results" module
 
-These come from the wording of filed claims. An editor should read each paper before writing the module.
+These come from the wording of filed claims. The single-compound entries for thymosin alpha-1, darbepoetin, exenatide, desmopressin, ipamorelin, LL-37 and GHK-Cu are published at [/null-results](https://proteinpeptide.com/null-results). An editor should read each remaining paper before adding it.
 
 - **Two sepsis trials of thymosin alpha-1.** ETASS reported a lower death rate with an interval that crosses 1. The TESTS trial found almost no difference. [Thymosin alpha-1 · pmid-23327199](https://proteinpeptide.com/compounds/thymosin-alpha-1#claim-pmid-23327199), [Thymosin alpha-1 · pmid-39814420](https://proteinpeptide.com/compounds/thymosin-alpha-1#claim-pmid-39814420)
 - **Darbepoetin in TREAT.** Neither primary outcome differed significantly. Stroke was more common with darbepoetin. [Darbepoetin alfa · pmid-19880844](https://proteinpeptide.com/compounds/darbepoetin#claim-pmid-19880844)

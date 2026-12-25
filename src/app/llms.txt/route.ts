@@ -20,6 +20,7 @@ export function GET() {
     `- [U.S. regulatory status explorer](${absoluteUrl("/regulatory")}): Browse catalog labels and linked FDA and DailyMed citations`,
     `- [Clinical research directory](${absoluteUrl("/clinical-research")}): Search cited clinical claims by compound, source and year`,
     `- [Evidence guides](${absoluteUrl("/topics")}): Search by research area, question or compound`,
+    `- [Evidence conflicts and null results](${absoluteUrl("/null-results")}): Trials that found no significant difference or that disagree`,
     `- [Method](${absoluteUrl("/method")}): Evidence tiers, primary-source criteria, and review methodology`,
     `- [Editorial standards and trust](${absoluteUrl("/trust")}): Evidence labels, citation standards, and medical disclaimer`,
     `- [Complete proteins](${absoluteUrl("/complete-proteins")}): Atwater kilocalories, amino acids, PDCAAS, DIAAS, and peptides`,

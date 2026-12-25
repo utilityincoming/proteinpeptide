@@ -187,7 +187,7 @@ ${stale.length ? table(["Record", "Oldest lookup"], stale.map(({ compound, oldes
 
 ## c. Candidates for an "Evidence Conflicts & Null Results" module
 
-These come from the wording of filed claims. An editor should read each paper before writing the module.
+These come from the wording of filed claims. The single-compound entries for thymosin alpha-1, darbepoetin, exenatide, desmopressin, ipamorelin, LL-37 and GHK-Cu are published at [/null-results](https://proteinpeptide.com/null-results). An editor should read each remaining paper before adding it.
 
 ${conflicts.map(({ title, note, claims }) => `- **${title}.** ${note} ${claims.map(claimLink).join(", ")}`).join("\n")}
 
