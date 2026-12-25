@@ -714,6 +714,13 @@ class ProductionSEO(unittest.TestCase):
             self.assertNotIn('id="clinical-chart"', page.html)
             self.assertNotIn('id="tier-clinical"', page.html)
 
+    def test_mass_caveats_are_visible(self):
+        for slug, claim, note in (("insulin-aspart", "insulin-aspart-pubchem", "takes its mass from the label"),
+                                  ("leuprolide", "leuprolide-identity", "describe the free base")):
+            with self.subTest(slug=slug):
+                item = Page("/compounds/" + slug).html.split(f'<li id="claim-{claim}"', 1)[1].split("</li>", 1)[0]
+                self.assertIn(note, item)
+
     def test_adaptive_profiles(self):
         for slug, lead in (("semaglutide", "clinical"), ("bpc-157", "structure"),
                            ("ferritin-heavy", "structure"), ("igf-1-des", "structure")):
