@@ -728,6 +728,13 @@ const studies: Record<string, Claim[]> = {
       source: "PubChem CID 16132418. Registry lookup.", url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
       text: "PubChem identifies insulin aspart as the B28-Asp analog of insulin.",
     },
+    {
+      id: "insulin-aspart-pubchem", tier: "reference", date: "2026-12-25", checkedOn: "2026-12-25",
+      source: "PubChem CID 16132418. Registry lookup.", url: "https://pubchem.ncbi.nlm.nih.gov/compound/16132418",
+      scope: "PubChem CID, molecular formula and molecular weight",
+      text: "Recorded in PubChem as CID 16132418, molecular formula C256H387N65O79S6, molecular weight 5832 g/mol.",
+      limitation: "This formula has six more hydrogens than the one on the NovoLog label. The gap equals the hydrogens lost when three disulfide bonds form, so this record takes its mass from the label.",
+    },
   ],
   "insulin-glargine": [
     devote,
@@ -939,5 +946,7 @@ export function reviewEntry(entry: CatalogEntry): Compound {
   const study = humanStudies[entry.slug];
   if (study) claims.push(humanClaim(study));
   if (regulatory) claims.push(regulatory);
-  return { ...entry, claims, lastReviewed: regulatory ? regulatoryReview : study ? "2026-12-16" : entry.lastReviewed ?? catalogReview };
+  const reviewed = regulatory ? regulatoryReview : study ? "2026-12-16" : entry.lastReviewed ?? catalogReview;
+  // A later review of the entry itself outranks the shared review dates.
+  return { ...entry, claims, lastReviewed: entry.lastReviewed && entry.lastReviewed > reviewed ? entry.lastReviewed : reviewed };
 }

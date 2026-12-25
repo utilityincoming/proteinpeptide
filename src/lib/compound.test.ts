@@ -853,6 +853,14 @@ test("PubChem property claims agree with linked IDs and displayed molecular valu
     assert.ok(claim.text.includes("CID " + cid + ","));
     const data = molecularData(record);
     assert.ok(data.weight && data.formula, record.slug);
+    // PubChem lists insulin aspart without its disulfide bonds. The label supplies the mass.
+    if (record.slug === "insulin-aspart") {
+      assert.equal(data.weight, 5825.8);
+      assert.equal(data.formula, "C256H381N65O79S6");
+      assert.match(data.weightSource?.url ?? "", /dailymed/);
+      assert.match(claim.limitation ?? "", /three disulfide bonds/);
+      continue;
+    }
     assert.equal(data.weightSource?.url, claim.url);
     assert.equal(data.formulaSource?.url, claim.url);
   }
