@@ -18,7 +18,7 @@ import { chainMass, massBasis } from "./mass-basis";
 import { guideChangelog, recordChangelog } from "./methodology";
 import { molecularData } from "./molecular-data";
 
-const asOf = "2026-12-23";
+const asOf = "2026-12-25";
 
 const claim: Claim = {
   id: "study", tier: "clinical", text: "A finding.", limitation: "A limit.",

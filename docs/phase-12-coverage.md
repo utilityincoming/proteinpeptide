@@ -16,6 +16,7 @@ The passage checks cover the abstracts indexed in Europe PMC. The existing label
 - Darbepoetin, dulaglutide, octreotide and pegfilgrastim each cite one document and have no recorded passage checks. Prioritize these for label verification and additional sources.
 - Insulin lispro also cites one document. Erythropoietin and filgrastim have multiple sources but no recorded passage checks.
 - Liraglutide and leuprolide still have only clinical citations. IGF-1 DES has only preclinical citations. Keep the residue count unknown until a source explicitly establishes it.
+- Resolved December 25, 2026. All three records now cite GSRS. Its des(1–3) entry lists the 67-residue human chain, which supplies the IGF-1 DES count.
 
 ## Second review
 

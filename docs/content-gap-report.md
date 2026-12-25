@@ -1,6 +1,6 @@
 # Content gap report
 
-Generated 2026-12-23 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file. See the [evidence data audit](evidence-audit.md) for the full inventory.
+Generated 2026-12-25 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file. See the [evidence data audit](evidence-audit.md) for the full inventory.
 
 A gap here means the catalog cites nothing in that tier. It does not mean that no such study exists.
 
@@ -10,10 +10,9 @@ A gap here means the catalog cites nothing in that tier. It does not mean that n
 
 - **Research-use-only peptides** (4): [hGH fragment 176–191](https://proteinpeptide.com/compounds/hgh-fragment-176-191), [IGF-1 LR3](https://proteinpeptide.com/compounds/igf-1-lr3), [IGF-1 DES](https://proteinpeptide.com/compounds/igf-1-des), [TB-500](https://proteinpeptide.com/compounds/tb-500)
 
-### No REF citation (3)
+### No REF citation (0)
 
-- **U.S. peptide product records** (2): [Liraglutide](https://proteinpeptide.com/compounds/liraglutide), [Leuprolide](https://proteinpeptide.com/compounds/leuprolide)
-- **Research-use-only peptides** (1): [IGF-1 DES](https://proteinpeptide.com/compounds/igf-1-des)
+
 
 ### No PRE citation (48)
 
@@ -25,7 +24,7 @@ Start with the REF gaps, which a registry lookup can close. A missing PRE citati
 
 ## b. Records with stale lookup dates
 
-A lookup is stale after 180 days, the threshold `check:freshness` uses for passage checks. **0 of 107 records with a registry lookup are stale on 2026-12-23.** The first reminder falls on 2027-05-19.
+A lookup is stale after 180 days, the threshold `check:freshness` uses for passage checks. **0 of 107 records with a registry lookup are stale on 2026-12-25.** The first reminder falls on 2027-05-19.
 
 The oldest lookups come due first:
 
