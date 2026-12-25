@@ -105,7 +105,7 @@ export function SiteNav() {
           <path d={panel === "Menu" ? "M5 5L19 19M5 19L19 5" : "M3 5H21M3 12H21M3 19H21"} />
         </svg>
       </button>
-      <div id="nav-Menu" className={`${panel === "Menu" ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-var(--sticky-header-offset,4rem))] flex-col overflow-y-auto overscroll-contain border-y border-rule bg-paper-raised py-2 font-semibold shadow-lg lg:static lg:flex lg:max-h-none lg:flex-1 lg:flex-row lg:items-center lg:justify-between lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
+      <div id="nav-Menu" className={`${panel === "Menu" ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-var(--sticky-header-offset,4rem))] flex-col overflow-y-auto overscroll-contain border-y border-rule bg-paper-raised py-2 font-semibold shadow-lg lg:static lg:flex lg:max-h-none lg:flex-1 lg:flex-row lg:items-center lg:gap-7 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
         <Link prefetch={false} href="/#record" aria-current={catalog ? "location" : undefined} className={primary}>
           <span className="lg:hidden">Compound catalog</span><span className="hidden lg:inline">Catalog</span>
         </Link>
