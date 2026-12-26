@@ -6,6 +6,8 @@ import { notFound } from "next/navigation";
 import { ClassTable } from "@/components/ClassTable";
 import { classPath, classRow, classTitles, hubs } from "@/lib/class-hubs";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
+import { comparisonSubgroups, sharedSubgroup } from "@/lib/comparison-index";
+import { getCompound } from "@/lib/catalog";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
 type Props = { params: Promise<{ classSlug: string }> };
@@ -28,6 +30,9 @@ export default async function ClassPage(props: Props) {
   const pairs = indexableComparisonPairs().filter(
     (p) => p.first.molecularClass === h.meta.id,
   );
+  // The metabolic class spans several families. Other classes keep one list.
+  const subgroups = h.meta.id === "metabolic" ? comparisonSubgroups.metabolic! : [];
+  const across = pairs.filter(({ first, second }) => !sharedSubgroup(first.slug, second.slug));
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -88,21 +93,39 @@ export default async function ClassPage(props: Props) {
       {pairs.length > 0 && (
         <section id="comparisons" className="mt-10 scroll-mt-28">
           <h2 className="font-serif text-2xl">Comparisons</h2>
-          <ul className="mt-3 grid gap-2 sm:grid-cols-2">
-            {pairs.map((p) => (
-              <li key={p.slugs}>
-                <Link
-                  prefetch={false}
-                  href={`/compare/${p.slugs}`}
-                  className="text-nitrogen underline"
-                >
-                  {p.first.name} vs {p.second.name}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {subgroups.length ? (
+            <>
+              {subgroups.map(group => (
+                <section key={group.id} aria-labelledby={`subgroup-${group.id}`} className="mt-6">
+                  <h3 id={`subgroup-${group.id}`} className="font-serif text-xl">{group.label}</h3>
+                  <p className="mt-1 text-sm text-muted">{group.members.map(slug => getCompound(slug)!.name).join(", ")}</p>
+                  <PairList pairs={pairs.filter(({ first, second }) => sharedSubgroup(first.slug, second.slug) === group)} />
+                </section>
+              ))}
+              {across.length > 0 && (
+                <section aria-labelledby="subgroup-across" className="mt-6">
+                  <h3 id="subgroup-across" className="font-serif text-xl">Across subgroups</h3>
+                  <PairList pairs={across} />
+                </section>
+              )}
+            </>
+          ) : <PairList pairs={pairs} />}
         </section>
       )}
     </article>
+  );
+}
+
+function PairList({ pairs }: { pairs: ReturnType<typeof indexableComparisonPairs> }) {
+  return (
+    <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+      {pairs.map((p) => (
+        <li key={p.slugs}>
+          <Link prefetch={false} href={`/compare/${p.slugs}`} className="text-nitrogen underline">
+            {p.first.name} vs {p.second.name}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
 }

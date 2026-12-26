@@ -1,6 +1,6 @@
 # Evidence data audit
 
-Generated 2026-12-25 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file.
+Generated 2026-12-26 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file.
 
 Run `npm run check:evidence` for the rules alone. An error fails the command and CI. A warning is an editorial lead.
 

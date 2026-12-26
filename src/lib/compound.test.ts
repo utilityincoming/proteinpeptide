@@ -21,7 +21,8 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
-import { comparisonPair, indexableComparisonPairs, siblingPairs } from "./compare-pairs";
+import { allowedPairs, comparisonSubgroups, excludedPairs, sharedSubgroup } from "./comparison-index";
+import { comparisonPair, indexableComparisonPairs, indexingRule, isIndexablePair, isReviewedPair, qualifyingRule, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -431,7 +432,7 @@ test("priority sequences and study boundaries survive search and rendering", asy
 });
 
 test("each featured answer cites both canonical records", () => {
-  const pairs = new Map(indexableComparisonPairs().map(p => [p.slugs, p]));
+  const pairs = new Map(reviewedComparisonPairs().map(p => [p.slugs, p]));
   for (const [key, { citations }] of Object.entries(featuredPairs)) {
     const pair = pairs.get(key);
     assert.ok(pair, key);
@@ -479,11 +480,11 @@ test("mitochondrial sequences and clinical comparisons retain their study contex
   }
 });
 
-test("every indexable comparison has a distinct question, answer and search description", () => {
+test("every reviewed comparison has a distinct question, answer and search description", () => {
   const questions = new Map<string, string>();
   const answers = new Set<string>();
   const descriptions = new Set<string>();
-  for (const { first, second, slugs } of indexableComparisonPairs()) {
+  for (const { first, second, slugs } of reviewedComparisonPairs()) {
     const pair = featuredPairs[slugs];
     assert.ok(pair?.question.trim() && pair.answer.trim(), slugs);
     assert.ok(comparisonFinding(first) && comparisonFinding(second), slugs);
@@ -600,8 +601,9 @@ test("comparison neighbors stay in class and reach every eligible pair", () => {
   const incoming = new Set<string>();
   for (const { first, second, slugs } of pairs) {
     const neighbors = siblingPairs(first, second);
-    const alone = !pairs.some(p => p.slugs !== slugs && p.first.molecularClass === first.molecularClass);
-    assert.equal(new Set(neighbors.map(n => n.slugs)).size, alone ? 0 : 2);
+    // One neighbor for each compound that appears in another indexable pair.
+    const linked = [first, second].filter(record => pairs.some(p => p.slugs !== slugs && [p.first, p.second].includes(record)));
+    assert.equal(new Set(neighbors.map(n => n.slugs)).size, linked.length, slugs);
     for (const neighbor of neighbors) {
       assert.notEqual(neighbor.slugs, slugs);
       assert.equal(byKey.get(neighbor.slugs)?.first.molecularClass, first.molecularClass);
@@ -610,6 +612,63 @@ test("comparison neighbors stay in class and reach every eligible pair", () => {
   }
   for (const { first, second, slugs } of pairs) {
     if (siblingPairs(first, second).length) assert.ok(incoming.has(slugs), slugs);
+  }
+});
+
+test("each subgroup member belongs to its class and to one subgroup", () => {
+  const seen = new Set<string>();
+  for (const [category, groups] of Object.entries(comparisonSubgroups)) {
+    for (const { id, members } of groups) {
+      assert.ok(members.length > 1, id);
+      for (const slug of members) {
+        assert.equal(getCompound(slug)?.molecularClass, category, slug);
+        assert.ok(!seen.has(slug), slug);
+        seen.add(slug);
+      }
+    }
+  }
+  for (const slug of ["glucagon", "fgf21"]) assert.ok(!seen.has(slug), slug);
+  assert.equal(sharedSubgroup("semaglutide", "tirzepatide")?.id, "incretin-amylin");
+  assert.equal(sharedSubgroup("insulin", "semaglutide"), undefined);
+  assert.equal(sharedSubgroup("glucagon", "fgf21"), undefined);
+});
+
+test("a reviewed pair needs a stated reason to be indexed", () => {
+  const rule = (a: string, b: string) => indexingRule(getCompound(a)!, getCompound(b)!);
+  assert.equal(rule("semaglutide", "tirzepatide"), "subgroup");
+  assert.equal(rule("tirzepatide", "semaglutide"), "subgroup");
+  assert.equal(rule("catalase", "sod1"), "small class");
+  assert.equal(rule("selank", "semax"), "shared study");
+  assert.equal(rule("apoa1", "insulin-lispro"), undefined);
+  assert.equal(rule("insulin", "oxytocin"), undefined);
+  assert.equal(rule("insulin", "insulin"), undefined);
+  assert.ok(isReviewedPair(getCompound("apoa1")!, getCompound("insulin-lispro")!));
+  for (const [slugs, { reason, evidence }] of Object.entries(allowedPairs)) {
+    const [first, second] = slugs.split("-vs-").map(slug => getCompound(slug)!);
+    // An entry that another rule already covers is out of date.
+    assert.equal(indexingRule(first, second), "allowlist", slugs);
+    assert.ok(reason.trim(), slugs);
+    [first, second].forEach((record, i) =>
+      assert.ok(record.claims.some(claim => claim.id === evidence[i] && !claim.placeholder), slugs));
+  }
+  const excluded = excludedPairs.flatMap(({ reason, pairs }) => {
+    assert.ok(reason.trim());
+    return pairs;
+  });
+  assert.equal(new Set(excluded).size, excluded.length);
+  for (const slugs of excluded) {
+    const [first, second] = slugs.split("-vs-").map(slug => getCompound(slug)!);
+    assert.equal(comparisonPair(first, second).slugs, slugs);
+    // An entry that no rule covers is out of date.
+    assert.ok(["subgroup", "shared study"].includes(qualifyingRule(first, second)!), slugs);
+    assert.equal(indexingRule(first, second), undefined, slugs);
+  }
+  // A reviewed page outside the index still leads to indexed neighbors only.
+  for (const { first, second } of reviewedComparisonPairs()) {
+    for (const { slugs } of siblingPairs(first, second)) {
+      const [a, b] = slugs.split("-vs-").map(slug => getCompound(slug)!);
+      assert.ok(isIndexablePair(a, b), slugs);
+    }
   }
 });
 
@@ -1281,7 +1340,7 @@ test("clinical chart links match the profile claim, including shared publication
     .map(e => e.slug), ["octreotide", "pasireotide"]);
 });
 
-test("only reviewed core pairs enter the sitemap and all record and class links resolve", () => {
+test("the sitemap lists exactly the indexable pairs and all record and class links resolve", () => {
   const slugs = new Set(compounds.map(record => record.slug));
   assert.equal(slugs.size, compounds.length);
   const members = hubs.flatMap(hub => hub.compounds.map(record => {
@@ -1290,7 +1349,9 @@ test("only reviewed core pairs enter the sitemap and all record and class links 
   }));
   assert.deepEqual(members.sort(), [...slugs].sort());
   const core = indexableComparisonPairs();
-  assert.ok(core.length <= 797, "Review the sitemap budget when expanding comparison coverage");
+  assert.ok(core.length <= 150, "Review the sitemap budget when expanding comparison coverage");
+  // Leaving search must never remove a page.
+  assert.equal(reviewedComparisonPairs().length, 797);
   const paths = new Set<string>();
   for (const pair of core) {
     assert.equal(pair.tier, "core");
@@ -1304,6 +1365,8 @@ test("only reviewed core pairs enter the sitemap and all record and class links 
   const urls = sitemap().map(entry => new URL(entry.url).pathname);
   assert.equal(urls.length, new Set(urls).size);
   assert.deepEqual(new Set(urls.filter(path => path.startsWith("/compare/"))), paths);
+  assert.ok(paths.has("/compare/semaglutide-vs-tirzepatide"));
+  assert.ok(!paths.has("/compare/apoa1-vs-insulin-lispro"));
   for (const path of urls.filter(path => path.startsWith("/compounds/"))) {
     assert.ok(slugs.has(path.slice("/compounds/".length)));
   }

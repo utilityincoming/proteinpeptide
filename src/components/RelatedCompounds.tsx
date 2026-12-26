@@ -14,7 +14,7 @@ function comparisonPath(a: Compound, b: Compound) {
 export function RelatedCompounds({ compound }: { compound: Compound }) {
   const related = relatedCompounds(compound);
   const questions = related.map(entry => comparisonPair(compound, entry))
-    .filter(pair => pair.tier === "core").slice(0, 2);
+    .filter(({ first, second }) => isIndexablePair(first, second)).slice(0, 2);
   const shown = new Set(related.map(entry => entry.slug));
   const additional = compoundsInClass(compound.molecularClass)
     .filter(entry => !shown.has(entry.slug) && isIndexablePair(compound, entry))

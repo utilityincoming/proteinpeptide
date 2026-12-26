@@ -1,6 +1,6 @@
 import { getCompound } from "./catalog";
 import { featuredPairs } from "./featured-pairs";
-import { isIndexablePair } from "./compare-pairs";
+import { isReviewedPair } from "./compare-pairs";
 
 export const guideAreas = [
   "Metabolism and insulin",
@@ -728,7 +728,7 @@ export const guides = topics.map(topic => ({
   path: `/topics/${topic.slug}`,
   comparisons: topic.pairs.map(key => {
     const [first, second] = key.split("-vs-").map(getCompound);
-    if (!first || !second || !isIndexablePair(first, second) || !featuredPairs[key]) {
+    if (!first || !second || !isReviewedPair(first, second) || !featuredPairs[key]) {
       throw new Error(`Missing guide comparison: ${key}`);
     }
     return { key, first, second };
