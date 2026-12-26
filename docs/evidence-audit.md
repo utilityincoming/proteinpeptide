@@ -74,10 +74,10 @@ These are proposals. No field has been added and no record needs migrating. Each
 | Record | Status | Tiers | Claims | Oldest lookup | Reviewed | Residues | Molar mass (g/mol) |
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | [Human growth hormone](https://proteinpeptide.com/compounds/hgh) | approved | REF, CLIN | 4 | none | 2026-12-23 | 191 | none |
-| [IGF-1](https://proteinpeptide.com/compounds/igf-1) | approved | REF, CLIN | 6 | 2026-11-20 | 2026-12-16 | 70 | none |
+| [IGF-1](https://proteinpeptide.com/compounds/igf-1) | approved | REF, CLIN | 6 | 2026-11-20 | 2026-12-26 | 70 | none |
 | [Tesamorelin](https://proteinpeptide.com/compounds/tesamorelin) | approved | REF, CLIN, PRE | 5 | 2026-12-12 | 2026-12-14 | 44 | none |
 | [Octreotide](https://proteinpeptide.com/compounds/octreotide) | approved | REF, CLIN | 4 | none | 2026-12-15 | none | none |
-| [Insulin](https://proteinpeptide.com/compounds/insulin) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-16 | 51 | none |
+| [Insulin](https://proteinpeptide.com/compounds/insulin) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-26 | 51 | none |
 | [Semaglutide](https://proteinpeptide.com/compounds/semaglutide) | approved | REF, CLIN, PRE | 9 | 2026-12-12 | 2026-12-26 | 31 | none |
 | [Erythropoietin](https://proteinpeptide.com/compounds/epo) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
 | [Filgrastim](https://proteinpeptide.com/compounds/filgrastim) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
