@@ -101,13 +101,13 @@ export default function HomePage() {
               Find a compound, <Link prefetch={false} href="/compare#clinical-comparisons" className="text-nitrogen underline underline-offset-4">compare studies</Link> and follow the evidence back to its source.
             </p>
           </div>
-          <figure className="mx-auto w-full max-w-[480px]">
+          <figure className="mx-auto w-full max-w-[280px] sm:max-w-[360px] lg:max-w-[480px]">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
               <picture>
                 {["avif", "webp", "png"].map(format => (
                   <source key={format} media="(width < 64rem)" type={`image/${format}`}
                     width={840} height={448}
-                    sizes="(min-width: 520px) 480px, calc(100vw - 40px)"
+                    sizes="(min-width: 640px) 360px, 280px"
                     srcSet={[335, 420, 640, 704, 840].map(width =>
                       `/figures/insulin-mobile-${width}.${format} ${width}w`).join(", ")} />
                 ))}

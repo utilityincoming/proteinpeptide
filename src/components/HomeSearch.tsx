@@ -65,7 +65,7 @@ export function HomeSearch({ count }: { count: number }) {
             aria-autocomplete="list" aria-expanded={expanded}
             aria-controls="home-options"
             aria-activedescendant={items[active] ? `home-option-${active}` : undefined}
-            className="peer min-h-11 min-w-0 flex-1 text-base placeholder:text-muted sm:text-lg"
+            className="peer min-h-11 min-w-0 flex-1 text-base outline-hidden! placeholder:text-muted sm:text-lg"
             value={query} onFocus={() => setOpen(true)} onChange={event => update(event.target.value)}
             onKeyDown={event => {
               if (event.key === "Escape" && expanded) {
