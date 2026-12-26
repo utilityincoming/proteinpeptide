@@ -16,6 +16,8 @@ The catalog covers proteins, U.S. peptide product records and research-use-only 
 
 The base entries in `src/lib/catalog.ts` and `src/lib/catalog-stubs.ts` retain their slugs and claim IDs. The additional studies, sequence sources and seven new records are in `src/lib/research.ts`. Use the exported `compounds` or `getCompound` to read the assembled records. A new sequence belongs on its REF claim. Use three-letter notation with explicit termini and D-residues. Check the token count and modified positions in `src/lib/compound.test.ts`. The display and comparisons use `molecularData`.
 
+A compound page can open with a short summary from `src/lib/compound-summaries.ts`. Every factual sentence cites a claim ID on that record, and the build fails if the ID is missing. These pages show the chart, structure and evidence before the lesson. Update `edited` when the text changes.
+
 Record the date at the precision the source supplies. Registry lookups are labeled separately. Set `checkedOn` only for a passage you checked. The fixed catalog audit date is the baseline review date. Set `lastReviewed` on individual entries for subsequent reviews. Keep the original publication, lookup and passage dates intact. A study with a `limitation` supplies the visible evidence summary. For a featured comparison, put its canonical slug pair and the two supporting claim IDs in `src/lib/featured-pairs.ts`.
 
 The public build omits placeholder citations. Keep `NEXT_PUBLIC_SHOW_PLACEHOLDERS` unset in production.
