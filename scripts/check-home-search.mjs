@@ -47,6 +47,30 @@ try {
     console.log(delay, "passed");
     await page.close();
   }
+  // A broad query must show several whole results on a phone without scrolling.
+  for (const width of [320, 375]) {
+    const page = await browser.newPage({ viewport: { width, height: 740 } });
+    page.setDefaultTimeout(7000);
+    await page.goto(process.env.BASE_URL ?? "http://127.0.0.1:3951/", { waitUntil: "networkidle" });
+    await page.locator("#home-search").pressSequentially("insulin");
+    await page.locator("#home-option-0").waitFor();
+    const { whole, top, header, overflow } = await page.evaluate(() => {
+      const list = document.getElementById("home-options").getBoundingClientRect();
+      const bottom = Math.min(list.bottom, innerHeight);
+      return {
+        whole: [...document.querySelectorAll("#home-options [role=option]")]
+          .filter(option => option.getBoundingClientRect().bottom <= bottom).length,
+        top: document.getElementById("home-search").form.getBoundingClientRect().top,
+        header: document.getElementById("site-header").getBoundingClientRect().bottom,
+        overflow: document.documentElement.scrollWidth > innerWidth,
+      };
+    });
+    console.log(`${width}px`, { whole, top });
+    assert.ok(whole >= 5, `${whole} whole results at ${width}px`);
+    assert.ok(top >= header && top < header + 32);
+    assert.equal(overflow, false);
+    await page.close();
+  }
 } finally {
   await browser.close();
 }
