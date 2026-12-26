@@ -2,13 +2,14 @@ import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { editorial } from "@/lib/editorial";
 import { compounds } from "@/lib/catalog";
 import { passageReport, reminderDays } from "@/lib/passage-review";
+import { methodology } from "@/lib/methodology";
 import { pageMetadata } from "@/lib/site";
 import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import Link from "next/link";
 
 export const metadata = pageMetadata(
   "Editorial standards and trust",
-  "How Protein Peptide decides what goes on a page: reference and education only, provenance kept separate from freshness, and placeholders labeled until checked.",
+  "How Protein Peptide decides what goes on a page: reference and education only, provenance kept separate from freshness, and unchecked citations withheld.",
   "/trust",
 );
 
@@ -28,8 +29,8 @@ const principles = [
   },
   {
     id: "placeholders",
-    title: "Unverified citations are labeled, not hidden",
-    body: "Where a quotation has not yet been checked against its original document, the claim is marked as a placeholder and withheld from the public record. The label is removed only once the wording has been confirmed against the source.",
+    title: "Unverified citations are withheld until checked",
+    body: "Peptide and protein science moves quickly, and some citations take time to confirm. Until a citation has been checked against its original document, the catalog marks the claim as a placeholder and withholds it from the public record. The claim appears once its wording has been confirmed against the source.",
   },
   {
     id: "stubs",
@@ -57,7 +58,7 @@ export default function TrustPage() {
         Editorial standards and trust
       </h1>
       <p className="mt-6 text-[1.075rem] leading-relaxed text-ink-soft">
-        These standards explain how the catalog labels cited evidence, placeholders, and records without cited claims.
+        These standards explain how the catalog labels cited evidence, handles unverified citations, and presents records without cited claims.
       </p>
 
       <section id="passage-checks" className="mt-8 scroll-mt-24 rounded-xl border border-rule bg-paper-raised p-5">
@@ -136,12 +137,9 @@ export default function TrustPage() {
         <h2 className="font-serif text-2xl text-ink">The standard behind the tiers</h2>
         <p className="mt-2 text-[1.05rem] leading-relaxed text-ink-soft">
           Evidence tiers follow{" "}
-          <a
-            href="https://americanpeptide.org/standards/evidence-tier/0.1.1"
-            className={linkStyle}
-          >
-            Evidence Tier Schema 0.1.1
-          </a>
+          <Link href="/method#evidence-tiers" className={linkStyle}>
+            Evidence Tier Schema {methodology.tierSchema}
+          </Link>
           . For how each tier is applied to a specific claim, see{" "}
           <Link href="/method" className={linkStyle}>
             how we cite claims

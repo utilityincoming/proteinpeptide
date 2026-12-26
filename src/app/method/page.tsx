@@ -33,10 +33,10 @@ export default function MethodPage() {
           <li>
             An evidence tier from{" "}
             <a
-              href="https://americanpeptide.org/standards/evidence-tier/0.1.1"
+              href="#evidence-tiers"
               className="underline decoration-rule underline-offset-2 hover:decoration-ink"
             >
-              Evidence Tier Schema 0.1.1
+              Evidence Tier Schema {methodology.tierSchema}
             </a>
             .
           </li>
@@ -46,7 +46,8 @@ export default function MethodPage() {
         <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
           Records group claims by evidence tier and list sources from oldest
           to newest within each tier. A placeholder citation still needs to
-          be checked against the original source. Where a study reports only
+          be checked against the original source and stays off the public record
+          until then. Where a study reports only
           a year or a month, the citation keeps that precision. Last reviewed
           dates the catalog entry. A passage check applies only to the individual
           citation that carries it.

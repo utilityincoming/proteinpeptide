@@ -8,7 +8,7 @@ Live at [proteinpeptide.com](https://proteinpeptide.com).
 
 Every factual claim on a compound page carries a provenance tier and a named source, with the source date recorded separately. A 2019 clinical citation outranks a 2024 community report, and both stay on the page. Compounds with no cited claims render as stubs. Each citation shows a derived date-status flag (`checked`, `unchecked`, `undated`, `placeholder`) so placeholder dates are never presented as source dates. Catalog search can filter by residue range and to records with verified (non-placeholder) citations.
 
-Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`, following [Evidence Tier Schema 0.1.1](https://americanpeptide.org/standards/evidence-tier/0.1.1).
+Tiers, strongest provenance first: `reference`, `clinical`, `preclinical`, `third_party`, `vendor_reported`, `community`, following Evidence Tier Schema 0.1.1.
 
 The catalog covers proteins, U.S. peptide product records and research-use-only peptides. The [evidence data audit](docs/evidence-audit.md) lists current counts for records, tiers, dates and molecular details. The [content gap report](docs/content-gap-report.md) lists missing tiers, stale lookups and editorial candidates. The [catalog audit](CATALOG-AUDIT.md) documents the original review scope.
 

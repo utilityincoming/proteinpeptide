@@ -29,11 +29,6 @@ export function RelatedCompounds({ compound }: { compound: Compound }) {
       <p className="mt-1 text-sm text-muted">
         Other entries filed under {classLabel.toLowerCase()} and nearby in the catalog.
       </p>
-      {compound.molecularClass === "melanocortin" && (
-        <a className="mt-3 inline-block text-nitrogen underline" href="https://melanocortin.com/system">
-          The melanocortin system · Melanocortin Science
-        </a>
-      )}
       {questions.length > 0 && (
         <nav aria-label="Related comparisons" className="mt-4 rounded-xl border border-rule bg-paper p-4">
           <h3 className="font-semibold">Related comparisons</h3>
