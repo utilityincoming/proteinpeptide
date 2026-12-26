@@ -24,7 +24,7 @@ const groups = [
   ] },
 ] as const;
 
-const row = "flex min-h-12 items-center px-5 hover:bg-nitrogen-wash hover:text-nitrogen aria-[current]:bg-nitrogen-wash aria-[current]:text-nitrogen aria-[current]:underline underline-offset-4";
+const row = "flex min-h-11 items-center px-5 sm:max-lg:rounded-lg lg:min-h-12 hover:bg-nitrogen-wash hover:text-nitrogen aria-[current]:bg-nitrogen-wash aria-[current]:text-nitrogen aria-[current]:underline underline-offset-4";
 const primary = row + " lg:min-h-11 lg:px-0 lg:hover:bg-transparent lg:aria-[current]:bg-transparent lg:decoration-2 lg:underline-offset-8";
 
 export function SiteNav() {
@@ -105,14 +105,16 @@ export function SiteNav() {
           <path d={panel === "Menu" ? "M5 5L19 19M5 19L19 5" : "M3 5H21M3 12H21M3 19H21"} />
         </svg>
       </button>
-      <div id="nav-Menu" className={`${panel === "Menu" ? "flex" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-var(--sticky-header-offset,4rem))] flex-col overflow-y-auto overscroll-contain border-y border-rule bg-paper-raised py-2 font-semibold shadow-lg lg:static lg:flex lg:max-h-none lg:flex-1 lg:flex-row lg:items-center lg:gap-7 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
-        <Link prefetch={false} href="/#record" aria-current={catalog ? "location" : undefined} className={primary}>
-          <span className="lg:hidden">Compound catalog</span><span className="hidden lg:inline">Catalog</span>
-        </Link>
-        <Link prefetch={false} href="/tools" aria-current={pathname === "/tools" ? "page" : tools ? "location" : undefined} className={primary}>
-          <span className="lg:hidden">Research tools</span><span className="hidden lg:inline">Tools</span>
-        </Link>
-        <CompareNav className={primary + " justify-between gap-2 lg:order-last"} />
+      <div id="nav-Menu" className={`${panel === "Menu" ? "flex sm:max-lg:grid" : "hidden"} absolute inset-x-0 top-full max-h-[calc(100dvh-var(--sticky-header-offset,4rem))] flex-col overflow-y-auto overscroll-contain border-y border-rule bg-paper-raised py-2 font-semibold shadow-lg sm:max-lg:grid-cols-3 sm:max-lg:px-3 sm:max-lg:py-4 lg:static lg:flex lg:max-h-none lg:flex-1 lg:flex-row lg:items-center lg:gap-7 lg:overflow-visible lg:border-0 lg:bg-transparent lg:p-0 lg:shadow-none`}>
+        <div className="lg:contents">
+          <Link prefetch={false} href="/#record" aria-current={catalog ? "location" : undefined} className={primary}>
+            <span className="lg:hidden">Compound catalog</span><span className="hidden lg:inline">Catalog</span>
+          </Link>
+          <Link prefetch={false} href="/tools" aria-current={pathname === "/tools" ? "page" : tools ? "location" : undefined} className={primary}>
+            <span className="lg:hidden">Research tools</span><span className="hidden lg:inline">Tools</span>
+          </Link>
+          <CompareNav className={primary + " justify-between gap-2 lg:order-last"} />
+        </div>
         {groups.map(({ name, links }) => (
           <div key={name} className="relative" onBlur={event => {
             if (panel === name && event.relatedTarget && !event.currentTarget.contains(event.relatedTarget)) setPanel(null);
@@ -124,7 +126,7 @@ export function SiteNav() {
                 <path d="m4 6 4 4 4-4" fill="none" stroke="currentColor" strokeWidth="1.6" />
               </svg>
             </button>
-            <h2 className="mt-2 border-t border-rule px-5 pt-4 pb-1 text-xs tracking-widest text-muted uppercase lg:hidden">{name}</h2>
+            <h2 className="mt-2 border-t border-rule px-5 pt-4 pb-1 text-xs tracking-widest text-muted uppercase sm:mt-0 sm:border-0 sm:pt-2 lg:hidden">{name}</h2>
             <div id={`nav-${name}`} className={`lg:absolute lg:top-full lg:-left-4 lg:w-64 lg:rounded-xl lg:border lg:border-rule lg:bg-paper-raised lg:py-2 lg:shadow-lg ${panel === name ? "" : "lg:hidden"}`}>
               {links.map(([href, label]) => (
                 <Link key={href} prefetch={false} href={href} className={row} aria-current={pathname === href ? "page" : undefined}>{label}</Link>
