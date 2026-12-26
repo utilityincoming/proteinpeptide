@@ -89,7 +89,7 @@ export default function HomePage() {
       <section className="home-hero border-b border-rule">
         <div className="mx-auto grid max-w-5xl items-center gap-6 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
           <div className="flex min-w-0 flex-col">
-            <HomeSearch />
+            <HomeSearch count={compounds.length} />
             <p className="flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
               <span className="size-2 rounded-full bg-reference" aria-hidden="true" />
               An illustrated reference
@@ -100,7 +100,6 @@ export default function HomePage() {
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
               Find a compound, <Link prefetch={false} href="/compare#clinical-comparisons" className="text-nitrogen underline underline-offset-4">compare studies</Link> and follow the evidence back to its source.
             </p>
-            <a href="#record" className="order-last inline-flex min-h-11 w-fit items-center font-semibold text-nitrogen hover:underline">Browse all {compounds.length} compounds ↓</a>
           </div>
           <figure className="mx-auto w-full max-w-[480px]">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
