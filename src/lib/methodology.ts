@@ -1,4 +1,5 @@
 import { citedClaims, type Compound } from "./compound";
+import { summaryEdited } from "./compound-summaries";
 import { contentDates } from "./content-dates";
 import type { guides } from "./guides";
 import { profileLessons } from "./profile-lessons";
@@ -25,6 +26,8 @@ export function recordChangelog(compound: Compound): ChangelogEntry[] {
   entries.push({ date: compound.lastReviewed, text: "Record reviewed" });
   const lesson = profileLessons[compound.slug]?.edited;
   if (lesson) entries.push({ date: lesson, text: "Study lesson edited" });
+  const summary = summaryEdited(compound.slug);
+  if (summary) entries.push({ date: summary, text: "Summary edited" });
   return entries.sort(newestFirst);
 }
 

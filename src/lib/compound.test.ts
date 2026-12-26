@@ -21,6 +21,7 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
+import { checkSummary, compoundSummary, noHumanStudy, summarySentences, summarySlugs } from "./compound-summaries";
 import { allowedPairs, comparisonSubgroups, excludedPairs, sharedSubgroup } from "./comparison-index";
 import { comparisonPair, indexableComparisonPairs, indexingRule, isIndexablePair, isReviewedPair, qualifyingRule, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
@@ -148,6 +149,25 @@ test("HGH and Long R3 counts resolve to the verified structural references", () 
     assert.equal(molecularData(record).count, count);
     assert.equal(molecularData(record).countSource?.url, record.claims.find(c => c.sequence)?.url ?? record.claims[0].locator?.url);
   }
+});
+
+test("page summaries cite filed claims and stay between 80 and 130 words", () => {
+  for (const slug of summarySlugs) {
+    const record = getCompound(slug)!;
+    const sentences = summarySentences(compoundSummary(record)!);
+    const words = sentences.flatMap(sentence => sentence.text.split(/\s+/)).length;
+    assert.ok(words >= 80 && words <= 130, `${slug} has ${words} words`);
+  }
+});
+
+test("a summary fails when its claims are missing or contradict the record", () => {
+  const record = getCompound("semaglutide")!;
+  const summary = compoundSummary(record)!;
+  const about = (text: string) => [{ text, aboutRecord: true as const }];
+  assert.throws(() => checkSummary({ ...record, claims: record.claims.filter(c => c.id !== "semaglutide-wegovy") }, summary), /missing claim semaglutide-wegovy/);
+  assert.throws(() => checkSummary(record, { ...summary, status: about("No label is cited.") }), /regulatory documents/);
+  assert.throws(() => checkSummary(record, { ...summary, humanEvidence: about(noHumanStudy) }), /a human study is on file/);
+  assert.throws(() => checkSummary(record, { ...summary, unknown: [] }), /unknown is empty/);
 });
 
 test("each weight product cites its own label beside the diabetes label", () => {

@@ -19,6 +19,8 @@ import { EvidenceExport } from "./EvidenceExport";
 import { CompoundJsonLd } from "@/components/CompoundJsonLd";
 import { classPath } from "@/lib/class-hubs";
 import { compoundOpening } from "@/lib/compound-opening";
+import { compoundSummary } from "@/lib/compound-summaries";
+import { CompoundSummary } from "./CompoundSummary";
 
 import { profileLayout } from "@/lib/profile-layout";
 import { FindingCard, ProfileDetails } from "./ProfileOverview";
@@ -39,7 +41,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
   const stub = isStub(compound) || visibleClaims.length === 0;
   const groups = groupClaimsByTier(visibleClaims);
   const classLabel = CLASS_META[compound.molecularClass].label;
-  const opening = compoundOpening(compound);
+  const summary = compoundSummary(compound);
   const layout = profileLayout(compound);
   const milestone = compound.slug === "insulin"
     ? { year: "1923", question: "Who contributed to the discovery of insulin?" }
@@ -119,6 +121,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
       />
 
       <div id="overview" className="mx-auto max-w-5xl scroll-mt-36 px-5 pt-5 sm:px-8 sm:pt-7">
+        {summary && <CompoundSummary compound={compound} summary={summary} />}
         <ProfileLesson compound={compound} />
         <div className={lead === "identity" ? "mx-auto max-w-2xl" : "grid items-start gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-6"}>
           {lead === "clinical" && finding ? <FindingCard finding={finding} chart={layout.displayChart} /> : structure}
@@ -141,9 +144,9 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             ))}
           </section>
         )}
-        <p id="compound-opening" className={`oldstyle-nums proportional-nums my-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}>
-          {opening}
-        </p>
+        {!summary && <p id="compound-opening" className={`oldstyle-nums proportional-nums my-6 text-[1.075rem] leading-relaxed text-ink-soft${stub ? " border border-dashed border-stub bg-stub-wash px-4 py-4" : ""}`}>
+          {compoundOpening(compound)}
+        </p>}
         {lead === "clinical" ? structure : finding && <FindingCard finding={finding} chart={layout.displayChart} />}
 
         {!stub ? (
