@@ -24,6 +24,10 @@ export function HomeSearch({ count }: { count: number }) {
   const expanded = open && !!query.trim();
 
   function update(value: string) {
+    // On phones, start the results at the top of the screen, above the keyboard.
+    if (!expanded && value.trim() && window.matchMedia("(width < 40rem)").matches) {
+      input.current?.form?.scrollIntoView({ block: "start" });
+    }
     setQuery(value);
     setFilter("");
     setLimit(8);
@@ -55,7 +59,7 @@ export function HomeSearch({ count }: { count: number }) {
               setLimit(Math.max(limit, 16));
             }
           }}
-          className="flex items-center gap-2 rounded-xl border border-nitrogen/35 bg-paper-raised p-1.5 pl-3 shadow-sm focus-within:ring-2 focus-within:ring-nitrogen sm:gap-3 sm:pl-4">
+          className="flex scroll-mt-20 items-center gap-2 rounded-xl border border-nitrogen/35 bg-paper-raised p-1.5 pl-3 shadow-sm focus-within:ring-2 focus-within:ring-nitrogen sm:gap-3 sm:pl-4">
           <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" className="hidden shrink-0 text-muted min-[360px]:block">
             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
           </svg>
@@ -89,30 +93,32 @@ export function HomeSearch({ count }: { count: number }) {
             onMouseDown={event => {
               if (event.target instanceof Element && !event.target.closest("select")) event.preventDefault();
             }}>
-            {categories.length > 1 && (
-              <select aria-label="Filter suggestions by type" value={filter}
-                className="mb-1 min-h-11 w-full rounded-lg border border-rule bg-paper px-2 text-base text-ink"
-                onChange={event => {
-                  setFilter(event.target.value);
-                  setActive(-1);
-                  setLimit(8);
-                  input.current?.focus();
-                }}>
-                <option value="">All result types</option>
-                {categories.map(({ title, count }) => (
-                  <option key={title} value={title}>{title} ({count})</option>
-                ))}
-              </select>
-            )}
-            <p role="status" className="px-2 py-1 text-sm text-muted">
-              {!loadFailed && !error && results && !shared && !items.length && <EmptyMark />}
-              {loadFailed ? "Suggestions unavailable. Reload the page to try again."
-                : error ? "Search unavailable." : !results ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
-                : suggested ? "No matches. Choose a spelling suggestion below."
-                : !items.length ? "No matches. Try a compound or brand name." : items.length < total
-                  ? `Showing ${items.length} of ${total} results`
-                  : `${total} result${total === 1 ? "" : "s"}`}
-            </p>
+            <div className="flex items-center gap-2">
+              <p role="status" className="flex-1 px-2 py-1 text-sm text-muted">
+                {!loadFailed && !error && results && !shared && !items.length && <EmptyMark />}
+                {loadFailed ? "Suggestions unavailable. Reload the page to try again."
+                  : error ? "Search unavailable." : !results ? "Loading…" : shared ? `Both names refer to ${shared.name}.`
+                  : suggested ? "No matches. Choose a spelling suggestion below."
+                  : !items.length ? "No matches. Try a compound or brand name." : items.length < total
+                    ? `${items.length} of ${total} results`
+                    : `${total} result${total === 1 ? "" : "s"}`}
+              </p>
+              {categories.length > 1 && (
+                <select aria-label="Filter suggestions by type" value={filter}
+                  className="min-h-11 w-32 shrink-0 rounded-lg sm:w-auto border border-rule bg-paper px-2 text-base text-ink"
+                  onChange={event => {
+                    setFilter(event.target.value);
+                    setActive(-1);
+                    setLimit(8);
+                    input.current?.focus();
+                  }}>
+                  <option value="">All types</option>
+                  {categories.map(({ title, count }) => (
+                    <option key={title} value={title}>{title} ({count})</option>
+                  ))}
+                </select>
+              )}
+            </div>
             {error && <button type="button" className="min-h-11 px-2 text-nitrogen underline" onClick={retry}>Retry</button>}
             {tools ? <tools.SearchOptions key={JSON.stringify([query, filter])} prefix="home" groups={groups} active={active} onChoose={close} />
               : <div id="home-options" role="listbox" aria-label="Catalog results" hidden />}
