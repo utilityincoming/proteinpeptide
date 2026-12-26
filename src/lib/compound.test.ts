@@ -150,6 +150,22 @@ test("HGH and Long R3 counts resolve to the verified structural references", () 
   }
 });
 
+test("each weight product cites its own label beside the diabetes label", () => {
+  for (const [slug, first, second, product, setid, version, date] of [
+    ["semaglutide", "semaglutide-label", "semaglutide-wegovy", "Wegovy", "ee06186f-2aa3-4990-a760-757579d8f77b", 19, "2026-06-18"],
+    ["tirzepatide", "tirzepatide-mounjaro", "tirzepatide-zepbound", "Zepbound", "487cd7e7-434c-4925-99fa-aa80b1cc776b", 44, "2026-12-17"],
+    ["liraglutide", "liraglutide-victoza", "liraglutide-saxenda", "Saxenda", "3946d389-0926-4f77-a708-0acb8153b143", 23, "2026-12-23"],
+  ] as const) {
+    const { claims } = getCompound(slug)!;
+    assert.ok(claims.some(claim => claim.id === first), first);
+    const claim = claims.find(claim => claim.id === second)!;
+    assert.equal(claim.url, `https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=${setid}&version=${version}`);
+    assert.equal(claim.date, date);
+    assert.match(claim.source, new RegExp(`${product}.*SPL version ${version}\\.`));
+    assert.match(claim.text, /“to reduce excess body weight and maintain weight reduction long term/);
+  }
+});
+
 test("checked product labels stay on the product they quote", () => {
   const glargine = getCompound("insulin-glargine");
   const lantus = glargine?.claims.find((claim) => claim.id === "glargine-lantus-indication");
@@ -1209,8 +1225,8 @@ test("profile leads respect record status and keep cited findings available", ()
   assert.equal(layout.lead, "clinical");
   assert.equal(layout.finding?.id, "semaglutide-step1");
   assert.match(layout.finding!.text, /−14\.9% at 68 weeks, compared with −2\.4%/);
-  assert.equal(layout.sources.length, 8);
-  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 6);
+  assert.equal(layout.sources.length, 9);
+  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 7);
   const labels = molecularData(sema).residueLabels!;
   assert.equal(labels.length, 31);
   assert.equal(labels[1], "Aib");
@@ -1794,7 +1810,7 @@ test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
 const followUpClaims = new Set(["pmid-33280326", "pmid-9679884", "pmid-9389816", "aod-9604-events", "pmid-18054932", "cjc-study-one-events", "pmid-9156035", "pmid-12679453", "pmid-26356395"]);
 
 // Labels added later to document status. They sit outside both study reviews.
-const labelClaims = new Set(Object.values(regulatoryClaims).map(claim => claim!.id));
+const labelClaims = new Set(Object.values(regulatoryClaims).flatMap(claims => claims!.map(claim => claim.id)));
 
 test("clinical source reviews cover every original claim on the 30 profiles", () => {
   const profiles = new Set([

@@ -756,8 +756,8 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
                 # A lesson edit changes the page without renewing the clinical review.
                 if slug in ("bpc-157", "semaglutide"):
-                    self.assertEqual(medical["lastReviewed"], "2026-12-16" if slug == "bpc-157" else "2026-12-23")
-                    self.assertEqual(medical["dateModified"], "2026-12-22" if slug == "bpc-157" else "2026-12-23")
+                    self.assertEqual(medical["lastReviewed"], "2026-12-16" if slug == "bpc-157" else "2026-12-26")
+                    self.assertEqual(medical["dateModified"], "2026-12-22" if slug == "bpc-157" else "2026-12-26")
                 else:
                     self.assertEqual(medical["dateModified"], medical["lastReviewed"])
                 self.assertIn("Evidence summary", page.html)
