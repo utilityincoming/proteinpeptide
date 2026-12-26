@@ -19,13 +19,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
 | Proteins | 66 | 237 | approved 17, reference 49 |
-| U.S. peptide product records | 32 | 138 | approved 31, discontinued 1 |
+| U.S. peptide product records | 32 | 141 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 105 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
 | REF | 151 | 125 |
-| CLIN | 249 | 121 |
+| CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
 | VEN | 0 | 0 |
@@ -36,8 +36,8 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 118 | 2026-11-20 | 2026-12-25 |
-| Publication or label | 362 | 1978-05 | 2026-12-01 |
-| Passage check | 480 | 2026-11-28 | 2026-12-25 |
+| Publication or label | 365 | 1978-05 | 2026-12-23 |
+| Passage check | 483 | 2026-11-28 | 2026-12-26 |
 
 | Molecular detail | Records |
 | --- | --- |
@@ -78,7 +78,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Tesamorelin](https://proteinpeptide.com/compounds/tesamorelin) | approved | REF, CLIN, PRE | 5 | 2026-12-12 | 2026-12-14 | 44 | none |
 | [Octreotide](https://proteinpeptide.com/compounds/octreotide) | approved | REF, CLIN | 4 | none | 2026-12-15 | none | none |
 | [Insulin](https://proteinpeptide.com/compounds/insulin) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-16 | 51 | none |
-| [Semaglutide](https://proteinpeptide.com/compounds/semaglutide) | approved | REF, CLIN, PRE | 8 | 2026-12-12 | 2026-12-23 | 31 | none |
+| [Semaglutide](https://proteinpeptide.com/compounds/semaglutide) | approved | REF, CLIN, PRE | 9 | 2026-12-12 | 2026-12-26 | 31 | none |
 | [Erythropoietin](https://proteinpeptide.com/compounds/epo) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
 | [Filgrastim](https://proteinpeptide.com/compounds/filgrastim) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
 | [Epidermal growth factor](https://proteinpeptide.com/compounds/egf) | reference | REF, CLIN | 2 | 2026-11-20 | 2026-12-13 | none | none |
@@ -98,11 +98,11 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Lanreotide](https://proteinpeptide.com/compounds/lanreotide) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-14 | 8 | 1096.3 |
 | [Pasireotide](https://proteinpeptide.com/compounds/pasireotide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-15 | 6 | 1047.2 |
 | [Sermorelin](https://proteinpeptide.com/compounds/sermorelin) | discontinued | REF, CLIN, PRE | 5 | 2026-11-24 | 2026-12-23 | 29 | 3357.9 |
-| [Liraglutide](https://proteinpeptide.com/compounds/liraglutide) | approved | REF, CLIN | 9 | none | 2026-12-25 | 31 | none |
+| [Liraglutide](https://proteinpeptide.com/compounds/liraglutide) | approved | REF, CLIN | 10 | none | 2026-12-26 | 31 | none |
 | [Dulaglutide](https://proteinpeptide.com/compounds/dulaglutide) | approved | REF, CLIN | 7 | none | 2026-12-14 | none | none |
 | [Exenatide](https://proteinpeptide.com/compounds/exenatide) | approved | REF, CLIN | 8 | 2026-11-24 | 2026-12-16 | 39 | 4187 |
 | [Lixisenatide](https://proteinpeptide.com/compounds/lixisenatide) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-23 | none | 4858 |
-| [Tirzepatide](https://proteinpeptide.com/compounds/tirzepatide) | approved | REF, CLIN, PRE | 7 | 2026-12-12 | 2026-12-16 | 39 | none |
+| [Tirzepatide](https://proteinpeptide.com/compounds/tirzepatide) | approved | REF, CLIN, PRE | 8 | 2026-12-12 | 2026-12-26 | 39 | none |
 | [Glucagon](https://proteinpeptide.com/compounds/glucagon) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-23 | none | 3482.7 |
 | [Leuprolide](https://proteinpeptide.com/compounds/leuprolide) | approved | REF, CLIN | 3 | none | 2026-12-25 | none | 1209.4 |
 | [Goserelin](https://proteinpeptide.com/compounds/goserelin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 1269.4 |

@@ -21,6 +21,7 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
+import { checkSummary, compoundSummary, noHumanStudy, summarySentences, summarySlugs } from "./compound-summaries";
 import { allowedPairs, comparisonSubgroups, excludedPairs, sharedSubgroup } from "./comparison-index";
 import { comparisonPair, indexableComparisonPairs, indexingRule, isIndexablePair, isReviewedPair, qualifyingRule, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
@@ -30,7 +31,7 @@ import { catalogByPart, compounds, getCompound } from "./catalog";
 import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
-import { compoundDescription } from "./compound-description";
+import { compoundDescription, compoundTitle } from "./compound-description";
 import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
@@ -147,6 +148,43 @@ test("HGH and Long R3 counts resolve to the verified structural references", () 
     assert.equal(record.claims[0].placeholder, undefined);
     assert.equal(molecularData(record).count, count);
     assert.equal(molecularData(record).countSource?.url, record.claims.find(c => c.sequence)?.url ?? record.claims[0].locator?.url);
+  }
+});
+
+test("page summaries cite filed claims and stay between 80 and 130 words", () => {
+  for (const slug of summarySlugs) {
+    const record = getCompound(slug)!;
+    const sentences = summarySentences(compoundSummary(record)!);
+    const words = sentences.flatMap(sentence => sentence.text.split(/\s+/)).length;
+    assert.ok(words >= 80 && words <= 130, `${slug} has ${words} words`);
+    assert.ok(compoundTitle(slug)!.length <= 60, slug);
+    assert.ok(compoundDescription(record).length <= 160, slug);
+  }
+});
+
+test("a summary fails when its claims are missing or contradict the record", () => {
+  const record = getCompound("semaglutide")!;
+  const summary = compoundSummary(record)!;
+  const about = (text: string) => [{ text, aboutRecord: true as const }];
+  assert.throws(() => checkSummary({ ...record, claims: record.claims.filter(c => c.id !== "semaglutide-wegovy") }, summary), /missing claim semaglutide-wegovy/);
+  assert.throws(() => checkSummary(record, { ...summary, status: about("No label is cited.") }), /regulatory documents/);
+  assert.throws(() => checkSummary(record, { ...summary, humanEvidence: about(noHumanStudy) }), /a human study is on file/);
+  assert.throws(() => checkSummary(record, { ...summary, unknown: [] }), /unknown is empty/);
+});
+
+test("each weight product cites its own label beside the diabetes label", () => {
+  for (const [slug, first, second, product, setid, version, date] of [
+    ["semaglutide", "semaglutide-label", "semaglutide-wegovy", "Wegovy", "ee06186f-2aa3-4990-a760-757579d8f77b", 19, "2026-06-18"],
+    ["tirzepatide", "tirzepatide-mounjaro", "tirzepatide-zepbound", "Zepbound", "487cd7e7-434c-4925-99fa-aa80b1cc776b", 44, "2026-12-17"],
+    ["liraglutide", "liraglutide-victoza", "liraglutide-saxenda", "Saxenda", "3946d389-0926-4f77-a708-0acb8153b143", 23, "2026-12-23"],
+  ] as const) {
+    const { claims } = getCompound(slug)!;
+    assert.ok(claims.some(claim => claim.id === first), first);
+    const claim = claims.find(claim => claim.id === second)!;
+    assert.equal(claim.url, `https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=${setid}&version=${version}`);
+    assert.equal(claim.date, date);
+    assert.match(claim.source, new RegExp(`${product}.*SPL version ${version}\\.`));
+    assert.match(claim.text, /“to reduce excess body weight and maintain weight reduction long term/);
   }
 });
 
@@ -1209,8 +1247,8 @@ test("profile leads respect record status and keep cited findings available", ()
   assert.equal(layout.lead, "clinical");
   assert.equal(layout.finding?.id, "semaglutide-step1");
   assert.match(layout.finding!.text, /−14\.9% at 68 weeks, compared with −2\.4%/);
-  assert.equal(layout.sources.length, 8);
-  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 6);
+  assert.equal(layout.sources.length, 9);
+  assert.equal(layout.tiers.find(group => group.tier === "clinical")?.claims.length, 7);
   const labels = molecularData(sema).residueLabels!;
   assert.equal(labels.length, 31);
   assert.equal(labels[1], "Aib");
@@ -1794,7 +1832,7 @@ test("ACTIVE and PROOF plot rounded primary comparison proportions", () => {
 const followUpClaims = new Set(["pmid-33280326", "pmid-9679884", "pmid-9389816", "aod-9604-events", "pmid-18054932", "cjc-study-one-events", "pmid-9156035", "pmid-12679453", "pmid-26356395"]);
 
 // Labels added later to document status. They sit outside both study reviews.
-const labelClaims = new Set(Object.values(regulatoryClaims).map(claim => claim!.id));
+const labelClaims = new Set(Object.values(regulatoryClaims).flatMap(claims => claims!.map(claim => claim.id)));
 
 test("clinical source reviews cover every original claim on the 30 profiles", () => {
   const profiles = new Set([

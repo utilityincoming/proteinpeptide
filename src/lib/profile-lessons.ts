@@ -1,4 +1,5 @@
 import type { Compound } from "./compound";
+import { summaryEdited } from "./compound-summaries";
 
 type Lesson = {
   edited: string;
@@ -755,8 +756,8 @@ export const profileLessons: Partial<Record<string, Lesson>> = {
   },
 };
 
-// Lesson edits affect publication metadata independently of clinical review.
+// Lesson and summary edits affect publication metadata independently of clinical review.
 export function profileModified(compound: Compound) {
-  const edited = profileLessons[compound.slug]?.edited;
-  return edited && edited > compound.lastReviewed ? edited : compound.lastReviewed;
+  return [compound.lastReviewed, profileLessons[compound.slug]?.edited, summaryEdited(compound.slug)]
+    .filter(date => date !== undefined).sort().at(-1)!;
 }

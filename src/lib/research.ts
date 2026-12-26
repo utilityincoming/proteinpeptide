@@ -1,4 +1,4 @@
-import { regulatoryClaims, regulatoryReview } from "./regulatory-claims";
+import { regulatoryClaims } from "./regulatory-claims";
 import { additionalStudies, humanClaim, humanStudies } from "./human-studies";
 import type { CatalogEntry, Claim, Compound } from "./compound";
 
@@ -942,13 +942,13 @@ export const additions: CatalogEntry[] = [
 export function reviewEntry(entry: CatalogEntry): Compound {
   const extra = studies[entry.slug] ?? [];
   const claims = [...entry.claims, ...extra];
-  const regulatory = regulatoryClaims[entry.slug];
+  const regulatory = regulatoryClaims[entry.slug] ?? [];
   const additional = additionalStudies[entry.slug];
   if (additional) claims.push(humanClaim(additional));
   const study = humanStudies[entry.slug];
   if (study) claims.push(humanClaim(study));
-  if (regulatory) claims.push(regulatory);
-  const reviewed = regulatory ? regulatoryReview : study ? "2026-12-16" : entry.lastReviewed ?? catalogReview;
+  claims.push(...regulatory);
+  const reviewed = regulatory.map(claim => claim.checkedOn!).sort().at(-1) ?? (study ? "2026-12-16" : entry.lastReviewed ?? catalogReview);
   // A later review of the entry itself outranks the shared review dates.
   return { ...entry, claims, lastReviewed: entry.lastReviewed && entry.lastReviewed > reviewed ? entry.lastReviewed : reviewed };
 }

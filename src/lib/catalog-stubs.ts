@@ -1057,7 +1057,7 @@ export const catalogStubs: CatalogEntry[] = [
     market: "approved",
     lastReviewed: "2026-12-25",
     overview:
-      "The Victoza label describes approved uses. The LEADER trial measured cardiovascular events in patients with type 2 diabetes at high cardiovascular risk.",
+      "The Victoza and Saxenda labels list different approved uses. The LEADER trial measured cardiovascular events in patients with type 2 diabetes at high cardiovascular risk.",
     claims: [
       {
         id: "liraglutide-victoza",
@@ -1191,7 +1191,7 @@ export const catalogStubs: CatalogEntry[] = [
     part: "prescribed_peptides",
     market: "approved",
     overview:
-      "The Mounjaro label identifies tirzepatide as a GIP and GLP-1 receptor agonist. A Zepbound citation is absent.",
+      "The Mounjaro label identifies tirzepatide as a GIP and GLP-1 receptor agonist. The Zepbound label covers different uses.",
     claims: [
       {
         id: "tirzepatide-mounjaro",

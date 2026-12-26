@@ -9,15 +9,16 @@ try {
   for (const width of [320, 640, 1280]) {
     const page = await browser.newPage({ viewport: { width, height: 800 } });
     page.setDefaultTimeout(5000);
-    for (const [slug, first, second] of [
-      ["bpc-157", "architecture", "clinical-chart"],
+    for (const [slug, first, second, layout] of [
+      ["bpc-157", "clinical-chart", "architecture", "summary"],
+      ["ghrp-6", "architecture", "clinical-chart"],
       ["nafarelin", "clinical-chart", "architecture"],
-      ["triptorelin", "clinical-chart", "architecture"],
-      ["semaglutide", "clinical-chart", "architecture"],
+      ["triptorelin", "clinical-chart", "architecture", "lesson"],
+      ["semaglutide", "clinical-chart", "architecture", "summary"],
     ]) {
       await page.goto(url + slug);
       const facts = page.locator("dl").filter({ has: page.getByText("Residue count", { exact: true }) });
-      assert.equal(await facts.count(), first === "architecture" ? 1 : 2);
+      assert.equal(await facts.count(), first === "architecture" || slug === "bpc-157" ? 1 : 2);
       const values = await facts.evaluateAll(lists => lists.map(list =>
         [...list.querySelectorAll("dd")].slice(0, 3).map(item => item.textContent)));
       for (const row of values) assert.deepEqual(row, values[0]);
@@ -37,7 +38,8 @@ try {
       const nav = page.getByRole("navigation", { name: "On this record" });
       const menu = nav.locator("summary");
       if (width < 640) await menu.click();
-      const ids = [first, second, "claims", "sources", "related"];
+      const ids = layout === "summary" ? ["compound-opening", first, second, "claims", "lesson", "sources", "related"]
+        : [...(layout === "lesson" ? ["lesson"] : []), first, second, "claims", "sources", "related"];
       assert.deepEqual(await nav.getByRole("link").evaluateAll(items => items.map(a => a.hash.slice(1))), ids);
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await nav.locator('a[href="#' + (first === "architecture" ? second : first) + '"]:visible').click();

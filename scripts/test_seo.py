@@ -733,14 +733,15 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(note, item)
 
     def test_adaptive_profiles(self):
-        for slug, lead in (("semaglutide", "clinical"), ("bpc-157", "structure"),
+        for slug, lead in (("semaglutide", "clinical"), ("bpc-157", "structure"), ("ghrp-6", "structure"),
                            ("ferritin-heavy", "structure"), ("igf-1-des", "structure")):
             with self.subTest(slug=slug):
                 page = Page("/compounds/" + slug)
                 self.assertIn(f'data-profile-layout="{lead}"', page.html)
                 ids = {attrs.get("id") for _, attrs in page.tags}
                 self.assertTrue({"overview", "architecture", "claims", "sources", "related"} <= ids)
-                if slug in ("semaglutide", "bpc-157"):
+                # Pages with a summary always lead with the chart, so BPC-157 no longer fits here.
+                if slug in ("semaglutide", "ghrp-6"):
                     self.assertEqual(page.html.index('id="summary-title"') <
                                      page.html.index('id="architecture"'), lead == "clinical")
                 if slug == "semaglutide":
@@ -748,16 +749,38 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("−14.9%", chart.replace("<!-- -->", ""))
                     self.assertIn("−2.4%", chart.replace("<!-- -->", ""))
 
+    def test_summary_pages(self):
+        for slug in ("semaglutide", "bpc-157"):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                order = ["compound-opening", "clinical-chart", "architecture", "claims", "lesson", "sources", "related"]
+                places = [page.html.index(f'id="{anchor}"') for anchor in order]
+                self.assertEqual(places, sorted(places))
+                nav = page.html.split('aria-label="On this record"', 1)[1].split("</nav>", 1)[0]
+                self.assertEqual(re.findall(r'href="#([^"]+)"', nav), order * 2)
+                ids = [attrs.get("id") for _, attrs in page.tags]
+                self.assertEqual(ids.count("compound-opening"), 1)
+                summary = page.html.split('id="compound-opening"', 1)[1].split("</section>", 1)[0]
+                for label in ("What it is", "U.S. status", "Best human evidence", "What’s unknown"):
+                    self.assertIn(label, summary)
+                cited = re.findall(r'href="#(claim-[^"]+)"', summary)
+                self.assertTrue(cited)
+                self.assertTrue(set(cited) <= set(ids))
+        # Other records keep the lesson first and the opening paragraph.
+        other = Page("/compounds/octreotide").html
+        self.assertLess(other.index('id="lesson"'), other.index('id="clinical-chart"'))
+        self.assertIn('<p id="compound-opening"', other)
+
     def test_review_and_empty_tiers(self):
         for slug in ("tb-500", "bpc-157", "semaglutide", "ghk-cu", "retatrutide"):
             with self.subTest(slug=slug):
                 page = Page("/compounds/" + slug)
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
-                # A lesson edit changes the page without renewing the clinical review.
+                # A lesson or summary edit changes the page without renewing the clinical review.
                 if slug in ("bpc-157", "semaglutide"):
-                    self.assertEqual(medical["lastReviewed"], "2026-12-16" if slug == "bpc-157" else "2026-12-23")
-                    self.assertEqual(medical["dateModified"], "2026-12-22" if slug == "bpc-157" else "2026-12-23")
+                    self.assertEqual(medical["lastReviewed"], "2026-12-16" if slug == "bpc-157" else "2026-12-26")
+                    self.assertEqual(medical["dateModified"], "2026-12-26")
                 else:
                     self.assertEqual(medical["dateModified"], medical["lastReviewed"])
                 self.assertIn("Evidence summary", page.html)

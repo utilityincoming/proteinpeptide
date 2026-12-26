@@ -6,10 +6,22 @@ type Props = {
   findingId?: "clinical-chart" | "evidence-summary";
   structureFirst: boolean;
   hasLesson: boolean;
+  hasSummary: boolean;
 };
 
-function recordSections({ findingId, structureFirst, hasLesson }: Props) {
+function recordSections({ findingId, structureFirst, hasLesson, hasSummary }: Props) {
   const structure = ["architecture", "Structure"];
+  if (hasSummary) {
+    return [
+      ["compound-opening", "Summary"],
+      ...(findingId ? [[findingId, findingId === "clinical-chart" ? "Study chart" : "Key finding"]] : []),
+      structure,
+      ["claims", "Evidence"],
+      ...(hasLesson ? [["lesson", "Lesson"]] : []),
+      ["sources", "Sources"],
+      ["related", "Related"],
+    ];
+  }
   const finding = findingId ? [findingId, findingId === "clinical-chart" ? "Study chart" : "Summary"] : null;
   return [
     ...(hasLesson ? [["lesson", "Lesson"]] : []),
@@ -20,8 +32,8 @@ function recordSections({ findingId, structureFirst, hasLesson }: Props) {
   ];
 }
 
-export function RecordNavigation({ findingId, structureFirst, hasLesson }: Props) {
-  const sections = useMemo(() => recordSections({ findingId, structureFirst, hasLesson }), [findingId, structureFirst, hasLesson]);
+export function RecordNavigation({ findingId, structureFirst, hasLesson, hasSummary }: Props) {
+  const sections = useMemo(() => recordSections({ findingId, structureFirst, hasLesson, hasSummary }), [findingId, structureFirst, hasLesson, hasSummary]);
   const nav = useRef<HTMLElement>(null);
   const [current, setCurrent] = useState("");
 
