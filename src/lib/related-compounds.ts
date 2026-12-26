@@ -1,5 +1,5 @@
 import { compounds, compoundsInClass } from "./catalog";
-import { comparisonPair } from "./compare-pairs";
+import { comparisonPair, isIndexablePair } from "./compare-pairs";
 import type { Compound } from "./compound";
 import { guides } from "./guides";
 
@@ -20,7 +20,7 @@ export function relatedCompounds(compound: Compound, limit = 6): Compound[] {
   const peers = [...family.slice(index + 1), ...family.slice(0, index)];
   const ranked = peers.map(entry => {
     const pair = comparisonPair(compound, entry);
-    const priority = direct.has(pair.slugs) ? 0 : shared.has(entry.slug) ? 1 : pair.tier === "core" ? 2 : 3;
+    const priority = direct.has(pair.slugs) ? 0 : shared.has(entry.slug) ? 1 : isIndexablePair(compound, entry) ? 2 : 3;
     return { entry, priority };
   });
   ranked.sort((a, b) => a.priority - b.priority);

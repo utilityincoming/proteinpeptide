@@ -3,6 +3,7 @@ import { JournalCorrection } from "./ClaimSource";
 import { comparisonFinding } from "@/lib/comparison-evidence";
 import Link from "next/link";
 import { getCompound } from "@/lib/catalog";
+import { isIndexablePair } from "@/lib/compare-pairs";
 import type { Compound, MolecularClass } from "@/lib/compound";
 import { featuredPairs } from "@/lib/featured-pairs";
 import { evidenceDate } from "@/lib/evidence-copy";
@@ -13,7 +14,7 @@ export function FeaturedComparisons() {
   const shown = new Set<MolecularClass>();
   const pairs = Object.keys(featuredPairs).flatMap(pair => {
     const [a, b] = pair.split("-vs-").map(getCompound);
-    if (!a || !b || shown.has(a.molecularClass)) return [];
+    if (!a || !b || shown.has(a.molecularClass) || !isIndexablePair(a, b)) return [];
     shown.add(a.molecularClass);
     return [{ pair, a, b }];
   });

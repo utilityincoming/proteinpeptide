@@ -16,7 +16,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getCompound } from "@/lib/catalog";
-import { indexableComparisonPairs, isIndexablePair, siblingPairs } from "@/lib/compare-pairs";
+import { isIndexablePair, isReviewedPair, reviewedComparisonPairs, siblingPairs } from "@/lib/compare-pairs";
 import {
   TIER_META,
   citedClaims,
@@ -45,7 +45,7 @@ function parsePair(slugs: string): { slugA: string; slugB: string } | null {
 }
 
 export function generateStaticParams() {
-  return indexableComparisonPairs().map(({ slugs }) => ({ slugs }));
+  return reviewedComparisonPairs().map(({ slugs }) => ({ slugs }));
 }
 
 export async function generateMetadata({
@@ -105,8 +105,11 @@ const relatedQuestions: Record<string, readonly (readonly [string, string])[]> =
 };
 
 function ComparisonContext({ pair }: { pair: string }) {
-  const links = relatedQuestions[pair];
-  if (!links) return null;
+  const links = relatedQuestions[pair]?.filter(([, key]) => {
+    const [first, second] = key.split("-vs-").map(getCompound);
+    return first && second && isIndexablePair(first, second);
+  });
+  if (!links?.length) return null;
   return (
     <nav aria-label="Other questions" className="mt-3 flex flex-wrap gap-x-5 text-sm">
       {links.map(([label, key]) => (
@@ -143,8 +146,8 @@ export default async function ComparePairPage({
   const insulinSource = claimsA.find(({ id }) => id === "insulin-uniprot");
   const lisproSource = claimsB.find(({ id }) => id === "insulin-lispro-identity");
 
-  const core = isIndexablePair(compoundA, compoundB);
-  const siblings = core ? siblingPairs(compoundA, compoundB) : [];
+  const reviewed = isReviewedPair(compoundA, compoundB);
+  const siblings = reviewed ? siblingPairs(compoundA, compoundB) : [];
   const sourcesA = sourceSet(claimsA);
   const sourcesB = sourceSet(claimsB);
   const shared = [...sourcesA.keys()].filter((key) => sourcesB.has(key));
@@ -197,7 +200,7 @@ export default async function ComparePairPage({
         </figure>
       )}
       <ComparisonContext pair={slugs} />
-      {core && (
+      {reviewed && (
         <p className="mt-4 text-sm leading-relaxed text-muted">
           A shared class does not imply equivalent effects.{" "}
           <Link href={classPath(compoundA.molecularClass)} prefetch={false} className="text-nitrogen underline underline-offset-4">
@@ -206,8 +209,8 @@ export default async function ComparePairPage({
         </p>
       )}
       {studies && <ClinicalStudyComparison studies={studies} />}
-      {core && <GuideLinks pair={slugs} />}
-      {core && <ComparisonVisualDiff first={compoundA} second={compoundB} />}
+      {reviewed && <GuideLinks pair={slugs} />}
+      {reviewed && <ComparisonVisualDiff first={compoundA} second={compoundB} />}
 
       {/* Submit editor state on demand instead of publishing a query link for every pair. */}
       <form action="/compare" method="get" className="mt-2">

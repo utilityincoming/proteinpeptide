@@ -21,7 +21,7 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
-import { comparisonPair, indexableComparisonPairs, siblingPairs } from "./compare-pairs";
+import { comparisonPair, indexableComparisonPairs, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -431,7 +431,7 @@ test("priority sequences and study boundaries survive search and rendering", asy
 });
 
 test("each featured answer cites both canonical records", () => {
-  const pairs = new Map(indexableComparisonPairs().map(p => [p.slugs, p]));
+  const pairs = new Map(reviewedComparisonPairs().map(p => [p.slugs, p]));
   for (const [key, { citations }] of Object.entries(featuredPairs)) {
     const pair = pairs.get(key);
     assert.ok(pair, key);
@@ -479,11 +479,11 @@ test("mitochondrial sequences and clinical comparisons retain their study contex
   }
 });
 
-test("every indexable comparison has a distinct question, answer and search description", () => {
+test("every reviewed comparison has a distinct question, answer and search description", () => {
   const questions = new Map<string, string>();
   const answers = new Set<string>();
   const descriptions = new Set<string>();
-  for (const { first, second, slugs } of indexableComparisonPairs()) {
+  for (const { first, second, slugs } of reviewedComparisonPairs()) {
     const pair = featuredPairs[slugs];
     assert.ok(pair?.question.trim() && pair.answer.trim(), slugs);
     assert.ok(comparisonFinding(first) && comparisonFinding(second), slugs);

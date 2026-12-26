@@ -3,7 +3,7 @@
 // The editorial leads below name claims, so a removed claim stops the script.
 import { writeFileSync } from "node:fs";
 import { getCompound, compounds } from "../src/lib/catalog";
-import { indexableComparisonPairs, isIndexablePair } from "../src/lib/compare-pairs";
+import { indexableComparisonPairs, reviewedComparisonPairs } from "../src/lib/compare-pairs";
 import { PART_META, TIER_META, citedClaims, tiersPresent, type Compound, type EvidenceTier } from "../src/lib/compound";
 import { correctionNotice } from "../src/lib/correction-notices";
 import { auditRecords, claimIdentifier, inventory, isRegistryLookup } from "../src/lib/evidence-audit";
@@ -144,7 +144,8 @@ function gapDoc() {
     return dates.length ? [{ compound, oldest: dates[0] }] : [];
   }).sort((a, b) => a.oldest.localeCompare(b.oldest));
   const stale = lookups.filter(({ oldest }) => nextReminder(oldest) <= asOf);
-  const pairs = indexableComparisonPairs();
+  const pairs = reviewedComparisonPairs();
+  const indexed = indexableComparisonPairs().length;
   const taken = new Set(guides.map(guide => guide.slug));
   const ideas = guideIdeas.map(idea => {
     if (taken.has(idea.slug)) throw new Error(`Guide ${idea.slug} already exists`);
@@ -153,9 +154,9 @@ function gapDoc() {
     if (!ready.length) throw new Error(`Guide ${idea.slug} has no reviewed pair`);
     return { ...idea, ready };
   });
-  // Different classes, one shared study. The current rule publishes same-class pairs only.
+  // Different classes, one shared study. Reviewed pairs always share a class.
   const shared = compounds.flatMap((a, i) => compounds.slice(i + 1).flatMap(b => {
-    if (a.molecularClass === b.molecularClass || isIndexablePair(a, b)) return [];
+    if (a.molecularClass === b.molecularClass) return [];
     const ids = citedClaims(b).map(claim => claim.id);
     const common = citedClaims(a).filter(claim => claim.tier !== "reference" && ids.includes(claim.id));
     return common.length ? [{ slug: [a.slug, b.slug].sort().join("-vs-"), common }] : [];
@@ -197,7 +198,7 @@ ${corrected.map(recordLink).join(", ")}. The notices are in \`src/lib/correction
 
 ## d. Candidate comparisons and guides
 
-All ${pairs.length} same-class pairs already have a reviewed page. ${shared.length ? `Records in different classes share a cited study in ${shared.length === 1 ? "one case" : `${shared.length} cases`}:
+All ${pairs.length} same-class pairs already have a reviewed page. The sitemap lists ${indexed} of them. ${shared.length ? `Records in different classes share a cited study in ${shared.length === 1 ? "one case" : `${shared.length} cases`}:
 
 ${shared.map(({ slug, common }) => `- \`/compare/${slug}\` · ${common.map(claim => `[${claim.source}](${claim.url})`).join(", ")}`).join("\n")}
 

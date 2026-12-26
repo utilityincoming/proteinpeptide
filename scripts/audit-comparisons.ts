@@ -1,9 +1,10 @@
-import { indexableComparisonPairs } from "../src/lib/compare-pairs";
+import { indexableComparisonPairs, reviewedComparisonPairs } from "../src/lib/compare-pairs";
 import { comparisonDescription, comparisonFinding } from "../src/lib/comparison-evidence";
 import { featuredPairs } from "../src/lib/featured-pairs";
 
+// Cover every reviewed page, including those kept out of search.
 // Count the evidence prose only. Navigation, names and table values can mask reuse.
-const rows = indexableComparisonPairs().map(({ slugs, first, second }) => {
+const rows = reviewedComparisonPairs().map(({ slugs, first, second }) => {
   const answer = featuredPairs[slugs]?.answer;
   const paragraphs = answer ? [answer] : [first, second].flatMap(record => {
     const finding = comparisonFinding(record);
@@ -22,6 +23,7 @@ for (const row of rows) {
 const groups = Object.groupBy(rows, row => row.category);
 console.log(JSON.stringify({
   total: rows.length,
+  indexable: indexableComparisonPairs().length,
   dedicated: rows.filter(row => row.dedicated).length,
   uniqueDescriptions: new Set(rows.map(row => row.description)).size,
   uniqueEvidenceBlocks: new Set(rows.map(row => JSON.stringify(row.paragraphs))).size,
