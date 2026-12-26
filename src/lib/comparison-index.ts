@@ -64,3 +64,26 @@ export function sharedSubgroup(a: string, b: string): Subgroup | undefined {
   const group = subgroups.get(a);
   return a !== b && group && group === subgroups.get(b) ? group : undefined;
 }
+
+/**
+ * Reviewed pairs indexed for a reason the other rules miss. Each entry names the
+ * claims behind it, one per compound in slug order.
+ */
+export const allowedPairs: Readonly<Record<string, { reason: string; evidence: readonly [string, string] }>> = {
+  "bpc-157-vs-tb-500": {
+    reason: "Two research peptides whose names say nothing about their sequences. The page tells the 15-residue chain from the seven-residue fragment.",
+    evidence: ["bpc-157-pubchem", "tb-500-pubchem"],
+  },
+  "cjc-1295-vs-ipamorelin": {
+    reason: "Two peptide types in one class. The page tells the modified 30-residue chain from the pentapeptide.",
+    evidence: ["cjc-1295-sequence", "ipamorelin-pubchem"],
+  },
+  "hgh-vs-tesamorelin": {
+    reason: "The names share words but the parent molecules differ. Tesamorelin follows growth hormone-releasing factor, not growth hormone.",
+    evidence: ["hgh-uniprot-identity", "tesamorelin-identity"],
+  },
+  "tb-500-vs-thymosin-alpha-1": {
+    reason: "Two different thymosins. TB-500 is a thymosin beta-4 fragment, so the thymosin alpha-1 sepsis trial does not describe it.",
+    evidence: ["pmid-22962027", "pmid-39814420"],
+  },
+};

@@ -21,8 +21,8 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
-import { comparisonSubgroups, sharedSubgroup } from "./comparison-index";
-import { comparisonPair, indexableComparisonPairs, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
+import { allowedPairs, comparisonSubgroups, sharedSubgroup } from "./comparison-index";
+import { comparisonPair, indexableComparisonPairs, indexingRule, isIndexablePair, isReviewedPair, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -601,8 +601,9 @@ test("comparison neighbors stay in class and reach every eligible pair", () => {
   const incoming = new Set<string>();
   for (const { first, second, slugs } of pairs) {
     const neighbors = siblingPairs(first, second);
-    const alone = !pairs.some(p => p.slugs !== slugs && p.first.molecularClass === first.molecularClass);
-    assert.equal(new Set(neighbors.map(n => n.slugs)).size, alone ? 0 : 2);
+    // One neighbor for each compound that appears in another indexable pair.
+    const linked = [first, second].filter(record => pairs.some(p => p.slugs !== slugs && [p.first, p.second].includes(record)));
+    assert.equal(new Set(neighbors.map(n => n.slugs)).size, linked.length, slugs);
     for (const neighbor of neighbors) {
       assert.notEqual(neighbor.slugs, slugs);
       assert.equal(byKey.get(neighbor.slugs)?.first.molecularClass, first.molecularClass);
@@ -630,6 +631,33 @@ test("each subgroup member belongs to its class and to one subgroup", () => {
   assert.equal(sharedSubgroup("semaglutide", "tirzepatide")?.id, "incretin-amylin");
   assert.equal(sharedSubgroup("insulin", "semaglutide"), undefined);
   assert.equal(sharedSubgroup("glucagon", "fgf21"), undefined);
+});
+
+test("a reviewed pair needs a stated reason to be indexed", () => {
+  const rule = (a: string, b: string) => indexingRule(getCompound(a)!, getCompound(b)!);
+  assert.equal(rule("semaglutide", "tirzepatide"), "subgroup");
+  assert.equal(rule("tirzepatide", "semaglutide"), "subgroup");
+  assert.equal(rule("catalase", "sod1"), "small class");
+  assert.equal(rule("selank", "semax"), "shared study");
+  assert.equal(rule("apoa1", "insulin-lispro"), undefined);
+  assert.equal(rule("insulin", "oxytocin"), undefined);
+  assert.equal(rule("insulin", "insulin"), undefined);
+  assert.ok(isReviewedPair(getCompound("apoa1")!, getCompound("insulin-lispro")!));
+  for (const [slugs, { reason, evidence }] of Object.entries(allowedPairs)) {
+    const [first, second] = slugs.split("-vs-").map(slug => getCompound(slug)!);
+    // An entry that another rule already covers is out of date.
+    assert.equal(indexingRule(first, second), "allowlist", slugs);
+    assert.ok(reason.trim(), slugs);
+    [first, second].forEach((record, i) =>
+      assert.ok(record.claims.some(claim => claim.id === evidence[i] && !claim.placeholder), slugs));
+  }
+  // A reviewed page outside the index still leads to indexed neighbors only.
+  for (const { first, second } of reviewedComparisonPairs()) {
+    for (const { slugs } of siblingPairs(first, second)) {
+      const [a, b] = slugs.split("-vs-").map(slug => getCompound(slug)!);
+      assert.ok(isIndexablePair(a, b), slugs);
+    }
+  }
 });
 
 test("reference proteins distinguish intact chains, fragments and precursors", () => {

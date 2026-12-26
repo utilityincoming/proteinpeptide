@@ -1,7 +1,8 @@
 import { featuredPairs } from "./featured-pairs";
 import { comparisonEdit } from "./comparison-evidence";
 import { compounds } from "./catalog";
-import { hasVerifiedClaims, type Compound } from "./compound";
+import { citedClaims, hasVerifiedClaims, type Compound, type MolecularClass } from "./compound";
+import { allowedPairs, sharedSubgroup } from "./comparison-index";
 
 export function comparisonPair(a: Compound, b: Compound) {
   const [first, second] = a.slug < b.slug ? [a, b] : [b, a];
@@ -18,9 +19,35 @@ export function isReviewedPair(a: Compound, b: Compound): boolean {
   return comparisonPair(a, b).tier === "core";
 }
 
+const classSizes = new Map<MolecularClass, number>();
+for (const { molecularClass } of compounds) classSizes.set(molecularClass, (classSizes.get(molecularClass) ?? 0) + 1);
+const smallClass = 4;
+
+// Read every cited claim, since a shared trial is not always the featured citation.
+const studies = new Map(compounds.map(record => [record.slug, new Set(
+  citedClaims(record).filter(claim => !claim.placeholder).flatMap(claim =>
+    [...[claim.source, claim.url, claim.locator?.url].join(" ")
+      .matchAll(/(?:\bPMID[: ]+|pubmed\.ncbi\.nlm\.nih\.gov\/)(\d+)/g)].map(match => match[1])),
+)]));
+
+export function sharedStudies(a: Compound, b: Compound): string[] {
+  return [...studies.get(a.slug) ?? []].filter(id => studies.get(b.slug)?.has(id));
+}
+
+export type IndexingRule = "subgroup" | "small class" | "shared study" | "allowlist";
+
+/** The first rule that puts a reviewed pair in search. Undefined keeps the page live with noindex. */
+export function indexingRule(a: Compound, b: Compound): IndexingRule | undefined {
+  if (!isReviewedPair(a, b)) return;
+  if (sharedSubgroup(a.slug, b.slug)) return "subgroup";
+  if (classSizes.get(a.molecularClass)! <= smallClass) return "small class";
+  if (sharedStudies(a, b).length) return "shared study";
+  if (Object.hasOwn(allowedPairs, comparisonPair(a, b).slugs)) return "allowlist";
+}
+
 /** A reviewed pair that search engines should index. Controls the sitemap and internal lists. */
 export function isIndexablePair(a: Compound, b: Compound): boolean {
-  return isReviewedPair(a, b);
+  return indexingRule(a, b) !== undefined;
 }
 
 // The catalog is fixed for a deployment. Reuse the same ordered lists

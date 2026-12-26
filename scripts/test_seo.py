@@ -977,8 +977,17 @@ class ProductionSEO(unittest.TestCase):
                     source = "/compounds/" + slug
                     self.assertIn(path, edges[source], (source, path))
 
-        for source, destination in sorted(destinations):
+        # Guides may cite a reviewed pair that stays out of search. Nothing else may link to one.
+        unindexed = {(source, destination) for source, destination in destinations
+                     if source.startswith("/topics/") and destination.startswith("/compare/")
+                     and destination not in targets}
+        for path in sorted({destination for _, destination in unindexed}):
+            with self.subTest(path=path):
+                self.assertUnindexedComparison(path)
+        for source, destination in sorted(destinations - unindexed):
             self.assertIn(destination, targets, (source, destination))
+        for source, destination in unindexed:
+            edges[source].discard(destination)
         for source, destination, anchor in sorted(fragments):
             self.assertIn(anchor, targets.get(destination, set()), (source, destination, anchor))
         for path in ("/clinical-research", "/explore", "/regulatory", "/molecular-reference"):
@@ -1096,11 +1105,25 @@ class ProductionSEO(unittest.TestCase):
         self.assertIn('href="/classes/metabolic"', page.html)
         self.assertIn('href="/method#evidence-tiers"', page.html)
 
+    def assertUnindexedComparison(self, path):
+        page = Page(path)
+        self.assertEqual(page.final_url, LOCAL + path)
+        self.assertEqual([a["content"] for tag, a in page.tags
+                          if tag == "meta" and a.get("name") == "robots"], ["noindex, follow"])
+        self.assertEqual([a["href"] for tag, a in page.tags
+                          if tag == "link" and a.get("rel") == "canonical"], [ORIGIN + path])
+        return page
+
     def test_comparison_indexation(self):
         with urlopen(LOCAL + "/sitemap.xml", timeout=15) as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
-        for second, indexable in (("liraglutide", True), ("oxytocin", False)):
-            path = "/compare/insulin-vs-" + second
+        for first, second, reviewed, indexable in (
+            ("semaglutide", "tirzepatide", True, True),
+            ("apoa1", "insulin-lispro", True, False),
+            ("insulin", "liraglutide", True, False),
+            ("insulin", "oxytocin", False, False),
+        ):
+            path = f"/compare/{first}-vs-{second}"
             with self.subTest(path=path):
                 page = Page(path)
                 robots = [attrs["content"] for tag, attrs in page.tags
@@ -1110,10 +1133,12 @@ class ProductionSEO(unittest.TestCase):
                               if tag == "link" and attrs.get("rel") == "canonical"]
                 self.assertEqual(canonicals, [ORIGIN + path])
                 self.assertEqual(ORIGIN + path in urls, indexable)
-                self.assertEqual("Structure and evidence coverage" in page.html, indexable)
-                for slug in ("insulin", second):
+                # Every reviewed pair keeps its visual comparison and guide links.
+                self.assertEqual("Structure and evidence coverage" in page.html, reviewed)
+                self.assertEqual('aria-label="Evidence guides"' in page.html, reviewed)
+                for slug in (first, second):
                     self.assertIn(f'href="/compounds/{slug}"', page.html)
-                self.assertNotIn(ORIGIN + "/compare/" + second + "-vs-insulin", urls)
+                self.assertNotIn(ORIGIN + f"/compare/{second}-vs-{first}", urls)
 
     def test_filtered_urls_stay_out_of_search(self):
         for path, query in (("/", "tier=clinical"), ("/", "q=insulin"), ("/", "massBasis=chain&maxWeight=1000"),
