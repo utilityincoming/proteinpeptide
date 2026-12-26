@@ -2,6 +2,7 @@
 
 import PaletteSearch from "./PaletteSearch";
 import { useEffect, useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useQuickJump } from "./useCatalogSearch";
 
 export function CatalogPalette() {
@@ -10,6 +11,26 @@ export function CatalogPalette() {
   const opener = useRef<HTMLElement | null>(null);
   const [open, setOpen] = useState(false);
   const { entries, error, retry } = useQuickJump(open);
+  const home = usePathname() === "/";
+  const [scrolledPast, setScrolledPast] = useState(false);
+  // The homepage has its own search. Show this one only when that is out of view.
+  const redundant = home && !scrolledPast;
+
+  useEffect(() => {
+    const search = home && document.getElementById("home-search");
+    if (!search) return;
+    // Treat a field behind the sticky header as out of view.
+    // Scroll restoration can queue several entries. Only the last one is current.
+    const observer = new IntersectionObserver(
+      entries => setScrolledPast(!entries[entries.length - 1].isIntersecting),
+      { rootMargin: "-64px 0px 0px" },
+    );
+    observer.observe(search);
+    return () => {
+      observer.disconnect();
+      setScrolledPast(false);
+    };
+  }, [home]);
 
   useEffect(() => {
     function handleShortcut(event: KeyboardEvent) {
@@ -19,12 +40,17 @@ export function CatalogPalette() {
       if (!shortcut && !slash) return;
       event.preventDefault();
       if (dialog.current?.open) return;
+      const search = redundant && document.getElementById("home-search");
+      if (search) {
+        search.focus();
+        return;
+      }
       opener.current = document.activeElement instanceof HTMLElement ? document.activeElement : null;
       setOpen(true);
     }
     window.addEventListener("keydown", handleShortcut);
     return () => window.removeEventListener("keydown", handleShortcut);
-  }, []);
+  }, [redundant]);
 
   useEffect(() => {
     if (open && !dialog.current?.open) {
@@ -45,7 +71,7 @@ export function CatalogPalette() {
         }}
         aria-label="Search catalog"
         aria-haspopup="dialog"
-        className="flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-ink-soft hover:bg-nitrogen-wash hover:text-nitrogen lg:w-52 lg:border lg:border-rule lg:bg-paper lg:px-3"
+        className={`flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg text-ink-soft transition-[opacity,visibility] duration-150 hover:bg-nitrogen-wash hover:text-nitrogen lg:w-52 lg:border lg:border-rule lg:bg-paper lg:px-3 ${redundant ? "invisible opacity-0" : ""}`}
       >
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
           <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />

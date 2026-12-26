@@ -87,28 +87,28 @@ export default function HomePage() {
       <EditorialJsonLd metadata={metadata} type="CollectionPage" list={itemList("Browse by class",
         featuredClasses.map((id) => ({ title: CLASS_META[id].label, path: classPath(id) })))} />
       <section className="home-hero border-b border-rule">
-        <div className="mx-auto grid max-w-5xl items-center gap-10 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr]">
+        <div className="mx-auto grid max-w-5xl items-center gap-6 px-5 pt-8 pb-5 sm:px-8 sm:pt-12 sm:pb-9 lg:grid-cols-[1.2fr_1fr] lg:gap-10">
           <div className="flex min-w-0 flex-col">
             <HomeSearch />
             <p className="flex items-center gap-2 text-[0.75rem] font-semibold tracking-[0.08em] text-reference uppercase min-[360px]:text-xs min-[360px]:tracking-[0.12em] sm:text-sm">
               <span className="size-2 rounded-full bg-reference" aria-hidden="true" />
-              An illustrated reference · {compounds.length} compounds
+              An illustrated reference
             </p>
-            <h1 className="max-sm:order-first mt-3 font-serif text-[clamp(1.75rem,8.7vw,3.25rem)] leading-[1.08] tracking-tight text-ink">
+            <h1 className="mt-3 font-serif text-[clamp(1.75rem,8.7vw,3.25rem)] leading-[1.08] tracking-tight text-ink">
               Protein and peptide <span className="block text-nitrogen">catalog</span>
             </h1>
             <p className="mt-4 max-w-xl text-[1.0625rem] leading-relaxed text-ink-soft sm:text-lg">
               Find a compound, <Link prefetch={false} href="/compare#clinical-comparisons" className="text-nitrogen underline underline-offset-4">compare studies</Link> and follow the evidence back to its source.
             </p>
-            <a href="#record" className="inline-flex min-h-11 w-fit items-center font-semibold text-nitrogen hover:underline sm:order-last">Full catalog ↓</a>
+            <a href="#record" className="order-last inline-flex min-h-11 w-fit items-center font-semibold text-nitrogen hover:underline">Browse all {compounds.length} compounds ↓</a>
           </div>
-          <figure className="mx-auto w-full max-w-[704px]">
+          <figure className="mx-auto w-full max-w-[480px]">
             <div className="bg-[radial-gradient(var(--grid-line)_1px,transparent_1px)] bg-size-[16px_16px]">
               <picture>
                 {["avif", "webp", "png"].map(format => (
                   <source key={format} media="(width < 64rem)" type={`image/${format}`}
                     width={840} height={448}
-                    sizes="(min-width: 768px) 704px, (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
+                    sizes="(min-width: 520px) 480px, calc(100vw - 40px)"
                     srcSet={[335, 420, 640, 704, 840].map(width =>
                       `/figures/insulin-mobile-${width}.${format} ${width}w`).join(", ")} />
                 ))}

@@ -37,10 +37,10 @@ export function HomeSearch() {
   }
 
   return (
-    <div className="max-sm:contents mb-3 max-w-xl sm:order-last sm:mt-6 sm:mb-0" onBlur={event => {
+    <div className="order-last mt-5 max-w-xl sm:mt-6" onBlur={event => {
       if (!event.currentTarget.contains(event.relatedTarget)) close();
     }}>
-      <div className="relative max-sm:order-first">
+      <div className="relative">
         <form role="search" aria-label="Find a compound" action="/#record" method="get"
           onSubmit={event => {
             if (!query.trim() || error || loadFailed) return;
@@ -60,11 +60,12 @@ export function HomeSearch() {
             <circle cx="10" cy="10" r="7" /><path d="m15 15 6 6" />
           </svg>
           <input id="home-search" ref={input} type="search" name="q" role="combobox" autoComplete="off"
+            aria-keyshortcuts="Control+K Meta+K /"
             aria-label="Search by name, brand, or trial" placeholder="Name, brand, or trial"
             aria-autocomplete="list" aria-expanded={expanded}
             aria-controls="home-options"
             aria-activedescendant={items[active] ? `home-option-${active}` : undefined}
-            className="min-h-11 min-w-0 flex-1 text-base placeholder:text-muted sm:text-lg"
+            className="peer min-h-11 min-w-0 flex-1 text-base placeholder:text-muted sm:text-lg"
             value={query} onFocus={() => setOpen(true)} onChange={event => update(event.target.value)}
             onKeyDown={event => {
               if (event.key === "Escape" && expanded) {
@@ -79,6 +80,7 @@ export function HomeSearch() {
               setActive(next);
               requestAnimationFrame(() => document.getElementById(`home-option-${next}`)?.scrollIntoView({ block: "nearest" }));
             }} />
+          <kbd aria-hidden="true" className="hidden rounded border border-rule bg-paper px-1.5 text-sm text-muted lg:peer-[:placeholder-shown:not(:focus)]:inline">/</kbd>
           <button className="min-h-11 rounded-lg bg-nitrogen px-3 font-semibold text-paper-raised hover:underline sm:px-6">Search</button>
         </form>
         {!expanded && <div id="home-options" role="listbox" aria-label="Catalog results" hidden />}
@@ -133,7 +135,7 @@ export function HomeSearch() {
           </div>
         )}
       </div>
-      <div className="max-sm:mb-3 mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
         Try
         {["Insulin", "Semaglutide"].map(example => (
           <button key={example} aria-describedby="home-search" type="button" className="min-h-11 font-semibold text-nitrogen hover:underline"
