@@ -13,6 +13,13 @@ ORIGIN = "https://proteinpeptide.com"
 LOCAL = "http://127.0.0.1:3951"
 
 
+SUMMARY_PAGES = (
+    "semaglutide", "tirzepatide", "retatrutide", "liraglutide", "bpc-157", "tb-500", "ghk-cu",
+    "cjc-1295", "ipamorelin", "tesamorelin", "sermorelin", "melanotan-ii", "bremelanotide",
+    "semax", "selank", "mots-c", "thymosin-alpha-1", "hgh", "igf-1", "insulin",
+)
+
+
 class Page(HTMLParser):
     def __init__(self, path):
         super().__init__()
@@ -750,10 +757,16 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("−2.4%", chart.replace("<!-- -->", ""))
 
     def test_summary_pages(self):
-        for slug in ("semaglutide", "bpc-157"):
+        titles, descriptions = set(), set()
+        for slug in SUMMARY_PAGES:
             with self.subTest(slug=slug):
                 page = Page("/compounds/" + slug)
-                order = ["compound-opening", "clinical-chart", "architecture", "claims", "lesson", "sources", "related"]
+                titles.add(re.search(r"<title>(.*?)</title>", page.html)[1])
+                descriptions.add(re.search(r'<meta name="description" content="([^"]*)"', page.html)[1])
+                # TB-500 has no human result to chart, and some records have no lesson.
+                finding = "evidence-summary" if slug == "tb-500" else "clinical-chart"
+                order = ["compound-opening", finding, "architecture", "claims",
+                         *(["lesson"] if 'id="lesson"' in page.html else []), "sources", "related"]
                 places = [page.html.index(f'id="{anchor}"') for anchor in order]
                 self.assertEqual(places, sorted(places))
                 nav = page.html.split('aria-label="On this record"', 1)[1].split("</nav>", 1)[0]
@@ -766,6 +779,7 @@ class ProductionSEO(unittest.TestCase):
                 cited = re.findall(r'href="#(claim-[^"]+)"', summary)
                 self.assertTrue(cited)
                 self.assertTrue(set(cited) <= set(ids))
+        self.assertEqual((len(titles), len(descriptions)), (20, 20))
         # Other records keep the lesson first and the opening paragraph.
         other = Page("/compounds/octreotide").html
         self.assertLess(other.index('id="lesson"'), other.index('id="clinical-chart"'))
@@ -778,11 +792,10 @@ class ProductionSEO(unittest.TestCase):
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
                 # A lesson or summary edit changes the page without renewing the clinical review.
-                if slug in ("bpc-157", "semaglutide"):
-                    self.assertEqual(medical["lastReviewed"], "2026-12-16" if slug == "bpc-157" else "2026-12-26")
-                    self.assertEqual(medical["dateModified"], "2026-12-26")
-                else:
-                    self.assertEqual(medical["dateModified"], medical["lastReviewed"])
+                reviewed = {"tb-500": "2026-12-14", "retatrutide": "2026-12-14", "bpc-157": "2026-12-16",
+                            "ghk-cu": "2026-12-16", "semaglutide": "2026-12-26"}
+                self.assertEqual(medical["lastReviewed"], reviewed[slug])
+                self.assertEqual(medical["dateModified"], "2026-12-26")
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
                 self.assertEqual("tier-clinical" in ids, slug != "tb-500")

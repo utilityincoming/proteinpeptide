@@ -153,11 +153,14 @@ test("HGH and Long R3 counts resolve to the verified structural references", () 
 });
 
 test("page summaries cite filed claims and stay between 80 and 130 words", () => {
+  assert.equal(summarySlugs.length, 20);
   for (const slug of summarySlugs) {
     const record = getCompound(slug)!;
     const sentences = summarySentences(compoundSummary(record)!);
     const words = sentences.flatMap(sentence => sentence.text.split(/\s+/)).length;
     assert.ok(words >= 80 && words <= 130, `${slug} has ${words} words`);
+    // Each cited sentence carries its own link.
+    for (const sentence of sentences) if ("cites" in sentence) assert.doesNotMatch(sentence.text, /\. [A-Z]/, slug);
     assert.ok(compoundTitle(slug)!.length <= 60, slug);
     assert.ok(compoundDescription(record).length <= 160, slug);
   }
