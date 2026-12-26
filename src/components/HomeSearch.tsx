@@ -6,7 +6,7 @@ import { useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { usePaletteTools, useQuickJump } from "./useCatalogSearch";
 
-export function HomeSearch() {
+export function HomeSearch({ count }: { count: number }) {
   const router = useRouter();
   const input = useRef<HTMLInputElement>(null);
   const [query, setQuery] = useState("");
@@ -135,7 +135,7 @@ export function HomeSearch() {
           </div>
         )}
       </div>
-      <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-5 sm:text-base">
+      <div className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted sm:gap-x-4 sm:text-[0.9375rem]">
         Try
         {["Insulin", "Semaglutide"].map(example => (
           <button key={example} aria-describedby="home-search" type="button" className="min-h-11 font-semibold text-nitrogen hover:underline"
@@ -146,6 +146,9 @@ export function HomeSearch() {
           className="inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
           <span id="compare-example"><span className="sr-only">Compare </span>Wegovy vs Zepbound <span aria-hidden="true">→</span></span>
         </Link>
+        <a href="#record" className="inline-flex min-h-11 items-center font-semibold whitespace-nowrap text-nitrogen hover:underline sm:ml-auto">
+          Browse all {count}<span className="sr-only min-[360px]:max-sm:not-sr-only">&nbsp;compounds</span><span aria-hidden="true">&nbsp;↓</span>
+        </a>
       </div>
     </div>
   );
