@@ -87,3 +87,75 @@ export const allowedPairs: Readonly<Record<string, { reason: string; evidence: r
     evidence: ["pmid-22962027", "pmid-39814420"],
   },
 };
+
+/**
+ * Reviewed pairs that meet a general rule but give a searcher little to go on.
+ * Their pages stay live with noindex. Check Search Console before adding more.
+ */
+export const excludedPairs: readonly { reason: string; pairs: readonly string[] }[] = [
+  {
+    reason: "One compound was only a measured marker in the study they share.",
+    pairs: [
+      "adiponectin-vs-insulin-aspart",
+      "adiponectin-vs-insulin-detemir",
+      "adiponectin-vs-insulin-glargine",
+      "insulin-aspart-vs-leptin",
+      "insulin-detemir-vs-leptin",
+      "insulin-glargine-vs-leptin",
+      "insulin-aspart-vs-resistin",
+      "insulin-detemir-vs-resistin",
+      "exenatide-vs-fgf21",
+      "fgf21-vs-glucagon",
+      "fgf21-vs-insulin-glargine",
+      "fgf21-vs-liraglutide",
+      "cjc-1295-vs-igf-1",
+      "igf-1-vs-octreotide",
+      "igf-1-vs-pasireotide",
+      "igf-1-vs-tesamorelin",
+      "fgf23-vs-teriparatide",
+    ],
+  },
+  {
+    reason: "The shared study only measured both proteins.",
+    pairs: [
+      "fgf2-vs-ngf",
+    ],
+  },
+  {
+    reason: "The answer sets unrelated study measurements side by side and does not tell the two compounds apart.",
+    pairs: [
+      "cagrilintide-vs-dulaglutide",
+      "cagrilintide-vs-lixisenatide",
+      "dulaglutide-vs-survodutide",
+      "exenatide-vs-mazdutide",
+      "exenatide-vs-retatrutide",
+      "exenatide-vs-survodutide",
+      "lixisenatide-vs-mazdutide",
+      "lixisenatide-vs-retatrutide",
+      "lixisenatide-vs-survodutide",
+      "insulin-degludec-vs-insulin-glulisine",
+      "insulin-detemir-vs-insulin-glulisine",
+      "insulin-detemir-vs-insulin-lispro",
+    ],
+  },
+  {
+    reason: "The two GnRH agonists were studied in unrelated conditions.",
+    pairs: [
+      "goserelin-vs-histrelin",
+      "goserelin-vs-nafarelin",
+      "histrelin-vs-nafarelin",
+      "nafarelin-vs-triptorelin",
+    ],
+  },
+  {
+    reason: "The palifermin trial result does not help distinguish the two growth factors.",
+    pairs: [
+      "fgf1-vs-palifermin",
+      "fgf2-vs-palifermin",
+    ],
+  },
+  {
+    reason: "The answer explains how to count residues in cagrilintide and says little about exenatide.",
+    pairs: ["cagrilintide-vs-exenatide"],
+  },
+];

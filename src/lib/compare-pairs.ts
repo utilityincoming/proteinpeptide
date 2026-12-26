@@ -2,7 +2,7 @@ import { featuredPairs } from "./featured-pairs";
 import { comparisonEdit } from "./comparison-evidence";
 import { compounds } from "./catalog";
 import { citedClaims, hasVerifiedClaims, type Compound, type MolecularClass } from "./compound";
-import { allowedPairs, sharedSubgroup } from "./comparison-index";
+import { allowedPairs, excludedPairs, sharedSubgroup } from "./comparison-index";
 
 export function comparisonPair(a: Compound, b: Compound) {
   const [first, second] = a.slug < b.slug ? [a, b] : [b, a];
@@ -36,13 +36,20 @@ export function sharedStudies(a: Compound, b: Compound): string[] {
 
 export type IndexingRule = "subgroup" | "small class" | "shared study" | "allowlist";
 
-/** The first rule that puts a reviewed pair in search. Undefined keeps the page live with noindex. */
-export function indexingRule(a: Compound, b: Compound): IndexingRule | undefined {
+const excluded = new Set(excludedPairs.flatMap(({ pairs }) => pairs));
+
+/** The first general rule a reviewed pair meets, before the exclusions. */
+export function qualifyingRule(a: Compound, b: Compound): IndexingRule | undefined {
   if (!isReviewedPair(a, b)) return;
   if (sharedSubgroup(a.slug, b.slug)) return "subgroup";
   if (classSizes.get(a.molecularClass)! <= smallClass) return "small class";
   if (sharedStudies(a, b).length) return "shared study";
   if (Object.hasOwn(allowedPairs, comparisonPair(a, b).slugs)) return "allowlist";
+}
+
+/** The rule that puts a reviewed pair in search. Undefined keeps the page live with noindex. */
+export function indexingRule(a: Compound, b: Compound): IndexingRule | undefined {
+  return excluded.has(comparisonPair(a, b).slugs) ? undefined : qualifyingRule(a, b);
 }
 
 /** A reviewed pair that search engines should index. Controls the sitemap and internal lists. */

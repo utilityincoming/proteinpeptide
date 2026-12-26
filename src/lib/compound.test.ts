@@ -21,8 +21,8 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
-import { allowedPairs, comparisonSubgroups, sharedSubgroup } from "./comparison-index";
-import { comparisonPair, indexableComparisonPairs, indexingRule, isIndexablePair, isReviewedPair, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
+import { allowedPairs, comparisonSubgroups, excludedPairs, sharedSubgroup } from "./comparison-index";
+import { comparisonPair, indexableComparisonPairs, indexingRule, isIndexablePair, isReviewedPair, qualifyingRule, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -650,6 +650,18 @@ test("a reviewed pair needs a stated reason to be indexed", () => {
     assert.ok(reason.trim(), slugs);
     [first, second].forEach((record, i) =>
       assert.ok(record.claims.some(claim => claim.id === evidence[i] && !claim.placeholder), slugs));
+  }
+  const excluded = excludedPairs.flatMap(({ reason, pairs }) => {
+    assert.ok(reason.trim());
+    return pairs;
+  });
+  assert.equal(new Set(excluded).size, excluded.length);
+  for (const slugs of excluded) {
+    const [first, second] = slugs.split("-vs-").map(slug => getCompound(slug)!);
+    assert.equal(comparisonPair(first, second).slugs, slugs);
+    // An entry that no rule covers is out of date.
+    assert.ok(["subgroup", "shared study"].includes(qualifyingRule(first, second)!), slugs);
+    assert.equal(indexingRule(first, second), undefined, slugs);
   }
   // A reviewed page outside the index still leads to indexed neighbors only.
   for (const { first, second } of reviewedComparisonPairs()) {
