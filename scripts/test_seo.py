@@ -1140,6 +1140,19 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn(f'href="/compounds/{slug}"', page.html)
                 self.assertNotIn(ORIGIN + f"/compare/{second}-vs-{first}", urls)
 
+    def test_unindexed_comparison_keeps_its_answer(self):
+        path = "/compare/apoa1-vs-insulin-lispro"
+        with urlopen(LOCAL + path) as response:
+            self.assertEqual(response.status, 200)
+        page = self.assertUnindexedComparison(path)
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            self.assertNotIn(ORIGIN + path, response.read().decode())
+        html = unescape(page.html)
+        self.assertIn("What does the number two count in the gene study and the lispro description?", html)
+        self.assertIn("In lispro, two amino acids exchange positions at B28 and B29 relative to human insulin.", html)
+        with urlopen(LOCAL + "/robots.txt") as response:
+            self.assertNotIn("Disallow", response.read().decode())
+
     def test_filtered_urls_stay_out_of_search(self):
         for path, query in (("/", "tier=clinical"), ("/", "q=insulin"), ("/", "massBasis=chain&maxWeight=1000"),
                             ("/explore", "kind=protein&sort=mass"), ("/compare", "compounds=insulin,hgh"),

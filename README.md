@@ -34,6 +34,19 @@ The public build omits placeholder citations. Keep `NEXT_PUBLIC_SHOW_PLACEHOLDER
 - `/catalog-search` — Static JSON index consumed by catalog search
 - `/llms.txt`, `/sitemap.xml`, `/robots.txt` — Machine-readable catalog index and crawler metadata
 
+### Comparison indexing
+
+A comparison is *reviewed* when both records share a molecular class, have verified claims and have an entry in `src/lib/featured-pairs.ts`. Every reviewed pair is built as a static page with its cited answer, and guides may link to any of them.
+
+A reviewed pair is *indexable* only when `indexingRule` in `src/lib/compare-pairs.ts` gives a reason. The pair must meet one of these rules:
+
+- Both compounds are in the same subgroup.
+- Their class has four or fewer records.
+- Both records cite the same PubMed study.
+- The pair is on the allowlist.
+
+`src/lib/comparison-index.ts` holds the subgroups, the allowlist and a list of pairs excluded despite meeting a rule. Each allowlist entry and exclusion states its reason. Only indexable pairs appear in the sitemap, `/compare`, class pages, related compounds, sibling links and quick jump. The rest return `noindex, follow` with their own canonical. Keep them out of `robots.txt`, since a blocked crawler never sees the directive. A unit test caps the indexable set at 150.
+
 ### Filtered URLs
 
 Filter parameters produce near-duplicate pages. `src/lib/facets.ts` lists each one and `next.config.ts` answers it with `X-Robots-Tag: noindex, follow`. The canonical stays on the clean page. Leave these URLs out of `robots.txt`, since a blocked crawler never sees the header. Add any new filter parameter to that file. A unit test checks the catalog filters.
@@ -70,7 +83,7 @@ GitHub Actions runs CI on pull requests and pushes to `main`. Vercel preview bui
 
 If Actions fails with zero steps, inspect the job annotation before changing code. A billing or spending limit error requires the account owner to review GitHub billing. After resolving it, rerun the failed job. A successful preview does not change the GitHub check status.
 
-To audit comparison pages after a build, run `python3 scripts/audit_comparisons.py > comparison-review.csv`. See [the audit method](COMPARISON-AUDIT.md) for interpretation.
+To audit indexable comparison pages after a build, run `python3 scripts/audit_comparisons.py > comparison-review.csv`. It reads the sitemap. `npm run audit:comparisons` checks the answer text of every reviewed pair. See [the audit method](COMPARISON-AUDIT.md) for interpretation.
 
 For the HTTP checks, serve the build with `node_modules/.bin/next start --hostname 127.0.0.1 --port 3951` and run `python3 scripts/test_seo.py` in another terminal. Deploy with the Next.js preset or a Node.js 24 server. The permanent redirects and dynamic comparison routes require Next.js routing support.
 

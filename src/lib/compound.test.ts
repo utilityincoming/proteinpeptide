@@ -1340,7 +1340,7 @@ test("clinical chart links match the profile claim, including shared publication
     .map(e => e.slug), ["octreotide", "pasireotide"]);
 });
 
-test("only reviewed core pairs enter the sitemap and all record and class links resolve", () => {
+test("the sitemap lists exactly the indexable pairs and all record and class links resolve", () => {
   const slugs = new Set(compounds.map(record => record.slug));
   assert.equal(slugs.size, compounds.length);
   const members = hubs.flatMap(hub => hub.compounds.map(record => {
@@ -1349,7 +1349,9 @@ test("only reviewed core pairs enter the sitemap and all record and class links 
   }));
   assert.deepEqual(members.sort(), [...slugs].sort());
   const core = indexableComparisonPairs();
-  assert.ok(core.length <= 797, "Review the sitemap budget when expanding comparison coverage");
+  assert.ok(core.length <= 150, "Review the sitemap budget when expanding comparison coverage");
+  // Leaving search must never remove a page.
+  assert.equal(reviewedComparisonPairs().length, 797);
   const paths = new Set<string>();
   for (const pair of core) {
     assert.equal(pair.tier, "core");
@@ -1363,6 +1365,8 @@ test("only reviewed core pairs enter the sitemap and all record and class links 
   const urls = sitemap().map(entry => new URL(entry.url).pathname);
   assert.equal(urls.length, new Set(urls).size);
   assert.deepEqual(new Set(urls.filter(path => path.startsWith("/compare/"))), paths);
+  assert.ok(paths.has("/compare/semaglutide-vs-tirzepatide"));
+  assert.ok(!paths.has("/compare/apoa1-vs-insulin-lispro"));
   for (const path of urls.filter(path => path.startsWith("/compounds/"))) {
     assert.ok(slugs.has(path.slice("/compounds/".length)));
   }

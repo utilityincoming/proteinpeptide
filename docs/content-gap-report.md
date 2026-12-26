@@ -1,6 +1,6 @@
 # Content gap report
 
-Generated 2026-12-25 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file. See the [evidence data audit](evidence-audit.md) for the full inventory.
+Generated 2026-12-26 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file. See the [evidence data audit](evidence-audit.md) for the full inventory.
 
 A gap here means the catalog cites nothing in that tier. It does not mean that no such study exists.
 
@@ -24,7 +24,7 @@ Start with the REF gaps, which a registry lookup can close. A missing PRE citati
 
 ## b. Records with stale lookup dates
 
-A lookup is stale after 180 days, the threshold `check:freshness` uses for passage checks. **0 of 107 records with a registry lookup are stale on 2026-12-25.** The first reminder falls on 2027-05-19.
+A lookup is stale after 180 days, the threshold `check:freshness` uses for passage checks. **0 of 107 records with a registry lookup are stale on 2026-12-26.** The first reminder falls on 2027-05-19.
 
 The oldest lookups come due first:
 
@@ -58,7 +58,7 @@ These come from the wording of filed claims. The single-compound entries for thy
 
 ## d. Candidate comparisons and guides
 
-All 797 same-class pairs already have a reviewed page. Records in different classes share a cited study in one case:
+All 797 same-class pairs already have a reviewed page. The sitemap lists 146 of them. Records in different classes share a cited study in one case:
 
 - `/compare/cardiac-troponin-i-vs-myoglobin` · [Atabek et al., J Pediatr Endocrinol Metab. PMID 15379418.](https://pubmed.ncbi.nlm.nih.gov/15379418/)
 
