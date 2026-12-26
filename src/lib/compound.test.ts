@@ -21,6 +21,7 @@ import { comparisonDescription, comparisonFinding } from "./comparison-evidence"
 import { featuredPairs } from "./featured-pairs";
 import { compoundJsonLd } from "./structured-data";
 import { compoundOpening } from "./compound-opening";
+import { comparisonSubgroups, sharedSubgroup } from "./comparison-index";
 import { comparisonPair, indexableComparisonPairs, reviewedComparisonPairs, siblingPairs } from "./compare-pairs";
 import { EVIDENCE_TIERS, TIER_META } from "./compound";
 import assert from "node:assert/strict";
@@ -611,6 +612,24 @@ test("comparison neighbors stay in class and reach every eligible pair", () => {
   for (const { first, second, slugs } of pairs) {
     if (siblingPairs(first, second).length) assert.ok(incoming.has(slugs), slugs);
   }
+});
+
+test("each subgroup member belongs to its class and to one subgroup", () => {
+  const seen = new Set<string>();
+  for (const [category, groups] of Object.entries(comparisonSubgroups)) {
+    for (const { id, members } of groups) {
+      assert.ok(members.length > 1, id);
+      for (const slug of members) {
+        assert.equal(getCompound(slug)?.molecularClass, category, slug);
+        assert.ok(!seen.has(slug), slug);
+        seen.add(slug);
+      }
+    }
+  }
+  for (const slug of ["glucagon", "fgf21"]) assert.ok(!seen.has(slug), slug);
+  assert.equal(sharedSubgroup("semaglutide", "tirzepatide")?.id, "incretin-amylin");
+  assert.equal(sharedSubgroup("insulin", "semaglutide"), undefined);
+  assert.equal(sharedSubgroup("glucagon", "fgf21"), undefined);
 });
 
 test("reference proteins distinguish intact chains, fragments and precursors", () => {
