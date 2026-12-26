@@ -7,7 +7,7 @@ import { OxytocinFigure } from "@/components/OxytocinFigure";
 import { compounds, getCompound } from "@/lib/catalog";
 import { molecularData } from "@/lib/molecular-data";
 import { brandedTitle } from "@/lib/site";
-import { compoundDescription } from "@/lib/compound-description";
+import { compoundDescription, compoundTitle } from "@/lib/compound-description";
 import { hasVerifiedClaims } from "@/lib/compound";
 
 type Params = { slug: string };
@@ -32,7 +32,7 @@ export async function generateMetadata({
   const hasVisibleClaims = hasVerifiedClaims(compound);
   const description = compoundDescription(compound);
   const topic = molecularData(compound).sequenceSource ? "Sequence and evidence" : "Identity and evidence";
-  const specificTitle = slug === "hgh" ? "Human growth hormone (HGH) — 191 amino acids and IGF-I" : undefined;
+  const specificTitle = compoundTitle(slug);
   const path = `/compounds/${compound.slug}`;
   return {
     title: {

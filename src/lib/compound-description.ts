@@ -2,11 +2,20 @@ import { CLASS_META, MARKET_META, TIER_META, citedClaims, type Compound } from "
 import { molecularData } from "./molecular-data";
 import { evidenceDate, evidenceStatus } from "./evidence-copy";
 
+/** Page titles that say what the compound is and its filed status. 60 characters or fewer. */
+const searchTitles: Partial<Record<string, string>> = {
+  semaglutide: "Semaglutide (Ozempic, Wegovy): FDA-approved GLP-1 peptide",
+  "bpc-157": "BPC-157: research-use-only peptide, sequence and evidence",
+  hgh: "Human growth hormone (HGH) — 191 amino acids and IGF-I",
+};
+
+export const compoundTitle = (slug: string) => searchTitles[slug];
+
 // Keep search copy separate from the longer introductions readers see on profiles.
 const searchDescriptions: Partial<Record<string, string>> = {
-  "semaglutide": "How did SUSTAIN 11 compare semaglutide with insulin aspart? Learn why the two medicines both groups continued matter when interpreting HbA1c changes.",
+  "semaglutide": "Semaglutide is a GLP-1 receptor agonist approved as Ozempic for type 2 diabetes and Wegovy for weight reduction. Compare the labels and STEP 1 trial results.",
   "tirzepatide": "Tirzepatide targets GIP and GLP-1 receptors. Use the SURPASS-2 trial to see how a change in HbA1c differs in percent and percentage points.",
-  "bpc-157": "BPC-157 · Research use only. In a phone survey, 11 of 12 people reported less knee pain. Learn why that finding cannot establish tendon repair.",
+  "bpc-157": "BPC-157 is a 15-amino-acid peptide filed as research use only. See the cited knee pain survey, which had no placebo group, and what it can’t show.",
   "ghk-cu": "GHK-Cu · Research use only. Compare collagen synthesis in cell cultures with changes in ulcer area and redness after laser resurfacing in human studies.",
   "tb-500": "TB-500 · Research use only. See how researchers identified a thymosin fragment and which metabolite they tested in a fibroblast wound assay.",
   "egf": "Does epidermal growth factor (EGF) help diabetic foot ulcers heal? See why both groups in a trial received routine wound care and a spray.",

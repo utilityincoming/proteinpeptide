@@ -31,7 +31,7 @@ import { catalogByPart, compounds, getCompound } from "./catalog";
 import { GET as catalogSearch } from "../app/catalog-search/route";
 import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./catalog-search";
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
-import { compoundDescription } from "./compound-description";
+import { compoundDescription, compoundTitle } from "./compound-description";
 import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
@@ -157,6 +157,8 @@ test("page summaries cite filed claims and stay between 80 and 130 words", () =>
     const sentences = summarySentences(compoundSummary(record)!);
     const words = sentences.flatMap(sentence => sentence.text.split(/\s+/)).length;
     assert.ok(words >= 80 && words <= 130, `${slug} has ${words} words`);
+    assert.ok(compoundTitle(slug)!.length <= 60, slug);
+    assert.ok(compoundDescription(record).length <= 160, slug);
   }
 });
 
