@@ -61,9 +61,9 @@ export function TrustFooter({ showPlaceholders, sources }: { showPlaceholders: b
         <Link prefetch={false} href="/method" className="font-semibold text-nitrogen underline underline-offset-4">
           How we cite claims
         </Link>
-        <a href={methodology.tierSchemaUrl} className="font-semibold text-nitrogen underline underline-offset-4">
+        <Link prefetch={false} href="/method#evidence-tiers" className="font-semibold text-nitrogen underline underline-offset-4">
           Evidence Tier Schema {methodology.tierSchema}
-        </a>
+        </Link>
         <Link prefetch={false} href="/trust" className="font-semibold text-nitrogen underline underline-offset-4">
           Editorial standards
         </Link>

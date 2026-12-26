@@ -837,6 +837,8 @@ class ProductionSEO(unittest.TestCase):
             path = url.removeprefix(ORIGIN) or "/"
             with self.subTest(path=path):
                 page = Page(path)
+                for host in ("americanpeptide.org", "americanpeptide.com", "melanocortin.com"):
+                    self.assertNotIn(host, page.html)
                 meta = {a.get("property") or a.get("name"): a.get("content")
                         for tag, a in page.tags if tag == "meta"}
                 self.assertEqual(url, ORIGIN + path)

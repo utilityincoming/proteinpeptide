@@ -5,8 +5,7 @@
  * source was issued). The two do not collapse: a 2019 clinical citation
  * outranks a 2024 community report, and both remain visible.
  *
- * Tier names match Evidence Tier Schema 0.1.1
- * (https://americanpeptide.org/standards/evidence-tier/0.1.1).
+ * Tier names match Evidence Tier Schema 0.1.1.
  */
 
 export const EVIDENCE_TIERS = [

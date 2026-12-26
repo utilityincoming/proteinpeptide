@@ -6,7 +6,6 @@ import { profileLessons } from "./profile-lessons";
 /** Versions behind each record. Change one only when that format changes. */
 export const methodology = {
   tierSchema: "0.1.1",
-  tierSchemaUrl: "https://americanpeptide.org/standards/evidence-tier/0.1.1",
   catalogSchema: 1,
 } as const;
 
