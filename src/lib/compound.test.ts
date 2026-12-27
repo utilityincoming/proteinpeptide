@@ -64,7 +64,7 @@ test("insulin balances a registry identity with the Humulin R indication", () =>
   const humulin = insulin.claims.find((claim) => claim.id === "insulin-humulin");
   assert.ok(humulin);
   assert.equal(humulin.placeholder, undefined);
-  assert.equal(humulin.date, "2023-06-20");
+  assert.equal(humulin.date, "2026-06-16");
   assert.match(humulin.text, /glycemic control/);
 });
 
@@ -109,6 +109,7 @@ test("checked clinical lines keep the population and the document", () => {
   assert.ok(mecasermin);
   assert.equal(mecasermin.placeholder, undefined);
   assert.match(mecasermin.text, /neutralizing antibodies/);
+  assert.match(mecasermin.text, /2 years of age and older/);
 
   const tesamorelin = getCompound("tesamorelin");
   const egrifta = tesamorelin?.claims.find((claim) => claim.id === "tesamorelin-indication");
@@ -152,11 +153,14 @@ test("HGH and Long R3 counts resolve to the verified structural references", () 
 });
 
 test("page summaries cite filed claims and stay between 80 and 130 words", () => {
+  assert.equal(summarySlugs.length, 20);
   for (const slug of summarySlugs) {
     const record = getCompound(slug)!;
     const sentences = summarySentences(compoundSummary(record)!);
     const words = sentences.flatMap(sentence => sentence.text.split(/\s+/)).length;
     assert.ok(words >= 80 && words <= 130, `${slug} has ${words} words`);
+    // Each cited sentence carries its own link.
+    for (const sentence of sentences) if ("cites" in sentence) assert.doesNotMatch(sentence.text, /\. [A-Z]/, slug);
     assert.ok(compoundTitle(slug)!.length <= 60, slug);
     assert.ok(compoundDescription(record).length <= 160, slug);
   }
@@ -207,7 +211,8 @@ test("checked product labels stay on the product they quote", () => {
   const liraglutide = getCompound("liraglutide");
   const victoza = liraglutide?.claims.find((claim) => claim.id === "liraglutide-victoza");
   assert.ok(victoza);
-  assert.match(victoza.text, /type 1 diabetes/);
+  assert.match(victoza.text, /other liraglutide-containing products is not recommended/);
+  assert.doesNotMatch(victoza.text, /type 1 diabetes/);
   assert.doesNotMatch(victoza.text, /Saxenda/);
 
   const leuprolide = getCompound("leuprolide");
@@ -797,8 +802,9 @@ test("regulatory filters distinguish catalog labels from linked documents", () =
   // A reader can check every filed U.S. status against a linked document.
   for (const market of ["approved", "discontinued"]) assert.deepEqual(filterRegulatory(rows, "", market, "none"), []);
   assert.deepEqual(filterRegulatory(rows, "sermorelin", "discontinued", "FDA").map(r => r.slug), ["sermorelin"]);
-  assert.deepEqual(filterRegulatory(rows, "021839", "approved", "FDA").map(r => r.slug), ["igf-1"]);
-  assert.equal(filterRegulatory(rows, "021839", "", "DailyMed").length, 0);
+  assert.deepEqual(filterRegulatory(rows, "103132", "approved", "FDA").map(r => r.slug), ["interferon-alfa"]);
+  assert.equal(filterRegulatory(rows, "103132", "", "DailyMed").length, 0);
+  assert.deepEqual(filterRegulatory(rows, "021839", "approved", "DailyMed").map(r => r.slug), ["igf-1"]);
   assert.ok(filterRegulatory(rows, "tesamorelin", "", "DailyMed").length);
   for (const record of compounds) {
     const row = regulatoryRecord(record);
@@ -913,7 +919,9 @@ test("lispro, epoetin and G-CSF trials retain their comparators and source scope
 test("reviewed DailyMed passages link to the cited label version", () => {
   for (const [slug, id, version] of [
     ["insulin-glargine", "glargine-lantus-indication", "6"],
-    ["liraglutide", "liraglutide-victoza", "9"],
+    ["liraglutide", "liraglutide-victoza", "32"],
+    ["insulin", "insulin-humulin", "35"],
+    ["igf-1", "igf1-mecasermin", "6"],
     ["leuprolide", "leuprolide-lupron-375", "1478"],
     ["oxytocin", "oxytocin-identity", "16"],
     ["oxytocin", "oxytocin-indication", "16"],

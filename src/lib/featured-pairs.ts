@@ -1169,9 +1169,9 @@ export const featuredPairs: Record<string, {
     citations: ["ghrp-2-pubchem", "hgh-fragment-176-191-sequence"],
   },
   "ghrp-2-vs-igf-1": {
-    edited: "2026-12-14",
+    edited: "2026-12-26",
     question: "Does the GHRP-2 meal study address childhood growth failure?",
-    answer: "Seven healthy men ate an average of 35.9% more during GHRP-2 exposure than during saline exposure at a test meal. Mecasermin’s approved uses include long-term treatment of growth failure in children with severe primary IGF-1 deficiency.",
+    answer: "Seven healthy men ate an average of 35.9% more during GHRP-2 exposure than during saline exposure at a test meal. Mecasermin’s approved uses include growth failure in children aged 2 and older with severe primary IGF-1 deficiency.",
     citations: ["pmid-15699539", "igf1-mecasermin"],
   },
   "ghrp-2-vs-igf-1-des": {

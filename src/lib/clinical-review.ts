@@ -156,7 +156,7 @@ export const clinicalReviews: Partial<Record<string, Review>> = {
   },
   "igf1-mecasermin": {
     kind: "Regulatory record",
-    context: "The FDA letter records the original Increlex approval in 2005. It cannot establish current labeling or quantify growth in a particular cohort.",
+    context: "Section 1 of the Increlex label identifies the population and indication. It cannot quantify growth in a particular cohort.",
   },
   "pmid-16009165": {
     kind: "Clinical outcome",

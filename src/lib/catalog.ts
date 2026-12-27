@@ -46,7 +46,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "igf-1",
-    lastReviewed: "2026-12-16",
+    lastReviewed: "2026-12-26",
     name: "IGF-1",
     aliases: ["insulin-like growth factor 1", "somatomedin C", "mecasermin"],
     kind: "protein",
@@ -54,7 +54,7 @@ const entries: CatalogEntry[] = [
     part: "proteins",
     market: "approved",
     overview:
-      "Insulin-like growth factor 1 (IGF1) is a secreted member of the insulin family. The record includes an approval letter and a pediatric study of height velocity.",
+      "Insulin-like growth factor 1 (IGF1) is a secreted member of the insulin family. The record includes the Increlex label and a pediatric study of height velocity.",
     claims: [
       {
         id: "igf1-uniprot",
@@ -68,15 +68,16 @@ const entries: CatalogEntry[] = [
       },
       {
         id: "igf1-mecasermin",
-        checkedOn: "2026-12-13",
-        scope: "Original FDA approval letter, page 1",
-        summary: "The FDA letter records the original Increlex indication for long-term treatment of growth failure in children with severe primary IGF-1 deficiency or growth hormone gene deletion with neutralizing antibodies to growth hormone.",
+        checkedOn: "2026-12-26",
+        scope: "Increlex section 1, including limitations of use",
+        summary: "The Increlex label covers growth failure in children aged 2 and older. They must have severe primary IGF-1 deficiency, or a growth hormone gene deletion with antibodies that block growth hormone. The label does not cover secondary forms of IGF-1 deficiency, such as growth hormone deficiency.",
+        limitation: "The indication cannot quantify growth in a particular group of children.",
         tier: "clinical",
-        text: "Increlex (mecasermin) was approved for the long-term treatment of growth failure in children with severe primary IGF-1 deficiency, or with growth hormone gene deletion who have developed neutralizing antibodies to growth hormone.",
+        text: "Increlex (mecasermin) is indicated for the treatment of growth failure in pediatric patients 2 years of age and older with severe primary IGF-1 deficiency, or with growth hormone gene deletion who have developed neutralizing antibodies to growth hormone. It is not indicated for secondary forms of IGF-1 deficiency.",
         source:
-          "FDA approval letter for NDA 021839, Increlex (mecasermin), 30 August 2005.",
-        date: "2005-08-30",
-        url: "https://www.accessdata.fda.gov/drugsatfda_docs/appletter/2005/021839ltr.pdf",
+          "DailyMed, Increlex (mecasermin) injection, section 1. SPL version 6. Label effective 31 October 2025. BLA 021839.",
+        date: "2025-10-31",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=d5b2b0e1-c523-468d-9a0b-4ae4e4a8dbce&version=6",
       },
     ],
   },
@@ -167,7 +168,7 @@ const entries: CatalogEntry[] = [
   },
   {
     slug: "insulin",
-    lastReviewed: "2026-12-16",
+    lastReviewed: "2026-12-26",
     name: "Insulin",
     aliases: ["human insulin", "INS"],
     kind: "protein",
@@ -196,18 +197,18 @@ const entries: CatalogEntry[] = [
       {
         id: "insulin-humulin",
         locator: {
-          label: "SPL version 33 · §1 Indications and Usage",
-          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f&version=33#section-1",
+          label: "SPL version 35 · §1 Indications and Usage",
+          url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f&version=35#section-1",
         },
-        checkedOn: "2026-12-16",
+        checkedOn: "2026-12-26",
         scope: "Humulin R, U.S. label. Adults and children with diabetes mellitus. Label indication.",
         summary: "The Humulin R label lists glycemic control in adults and children with diabetes mellitus as its indication.",
         tier: "clinical",
         text: "Humulin R is indicated to improve glycemic control in adults and children with diabetes mellitus.",
         source:
-          "DailyMed, Humulin R (insulin human), indications. SPL version 33 effective June 20, 2023. Purple Book BLA 018780 lists an original approval date of 28 October 1982.",
-        date: "2023-06-20",
-        url: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f",
+          "DailyMed, Humulin R (insulin human), indications. SPL version 35. Label effective 16 June 2026. Purple Book BLA 018780 lists an original approval date of 28 October 1982.",
+        date: "2026-06-16",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b519bd83-038c-4ec5-a231-a51ec5cc291f&version=35",
       },
     ],
   },

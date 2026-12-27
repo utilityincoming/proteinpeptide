@@ -1061,16 +1061,16 @@ export const catalogStubs: CatalogEntry[] = [
     claims: [
       {
         id: "liraglutide-victoza",
-        checkedOn: "2026-12-13",
+        checkedOn: "2026-12-26",
         scope: "Victoza section 1, including limitations of use",
         limitation: "The indication alone cannot quantify the change in HbA1c relative to another GLP-1 analog.",
-        summary: "The Victoza label lists glycemic control alongside diet and exercise in people aged 10 years and older with type 2 diabetes. It also lists reduction of major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease. The label excludes type 1 diabetes.",
+        summary: "The Victoza label lists glycemic control alongside diet and exercise in people aged 10 years and older with type 2 diabetes. It also lists reduction of major adverse cardiovascular events in adults with type 2 diabetes and established cardiovascular disease. It advises against using Victoza with other products that contain liraglutide.",
         tier: "clinical",
-        text: "Victoza is indicated as an adjunct to diet and exercise to improve glycemic control in patients 10 years and older with type 2 diabetes mellitus, and to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. It should not be used in patients with type 1 diabetes mellitus.",
+        text: "Victoza is indicated as an adjunct to diet and exercise to improve glycemic control in adults and pediatric patients aged 10 years and older with type 2 diabetes mellitus, and to reduce the risk of major adverse cardiovascular events in adults with type 2 diabetes mellitus and established cardiovascular disease. Coadministration with other liraglutide-containing products is not recommended.",
         source:
-          "DailyMed, Victoza (liraglutide), indications and usage. SPL version 9. Label effective 6 February 2023.",
-        date: "2023-02-06",
-        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=1d18f106-0584-4fee-97ab-32771a64b809&version=9",
+          "DailyMed, Victoza (liraglutide), section 1. SPL version 32. Label effective 23 December 2026. NDA 022341.",
+        date: "2026-12-23",
+        url: "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=5a9ef4ea-c76a-4d34-a604-27c5b505f5a4&version=32",
       },
       {
         id: "pmid-27295427",
