@@ -461,7 +461,9 @@ class ProductionSEO(unittest.TestCase):
                             ("reproductive-study-timing", 2),
                             ("fragment-vs-analog", 2),
                             ("research-use-only", 2),
-                            ("reading-registry-records", 2)):
+                            ("reading-registry-records", 2),
+                            ("primary-endpoint-not-met", 1),
+                            ("no-difference-vs-equivalence", 2)):
             with self.subTest(topic=slug):
                 path = "/topics/" + slug
                 self.assertIn(ORIGIN + path, urls)
@@ -473,7 +475,9 @@ class ProductionSEO(unittest.TestCase):
                 self.assertTrue(any(n["@type"] == "BreadcrumbList" for n in page.graph))
                 links = [a.get("href", "") for tag, a in page.tags if tag == "a"]
                 self.assertNotIn(path, links)
-                self.assertEqual(sum("#claim-" in link for link in links), count * 2)
+                # Each comparison cites two claims. Each worked example links to one more.
+                examples = 3 if slug in ("primary-endpoint-not-met", "no-difference-vs-equivalence") else 0
+                self.assertEqual(sum("#claim-" in link for link in links), count * 2 + examples)
                 for link in links:
                     if "#claim-" in link:
                         record, anchor = link.split("#")

@@ -5,7 +5,7 @@ import { compounds } from "./catalog";
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
   ...Object.fromEntries(trials.map(trial => [trial.path, "2026-12-16"])),
-  "/topics": "2026-12-16",
+  "/topics": "2026-12-27",
   "/topics/promid-and-clarinet": "2026-12-16",
   "/topics/glucagon-crossover-trial": "2026-12-16",
   "/topics/weekly-trial-measures": "2026-12-16",
@@ -13,7 +13,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/predictors-and-outcomes": "2026-12-16",
   "/topics/peptide-sequence-identity": "2026-12-16",
   "/topics/blood-cell-protein-modifications": "2026-12-16",
-  "/topics/award-6-noninferiority": "2026-12-16",
+  "/topics/award-6-noninferiority": "2026-12-27",
   "/topics/constipation-trial-endpoints": "2026-12-16",
   "/topics/reproductive-study-timing": "2026-12-16",
   "/topics/ferritin-subunits": "2026-12-14",
@@ -67,7 +67,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/classes/growth-factors": "2026-12-26",
   "/classes/immunomodulators": "2026-12-21",
   "/classes/melanocortin": "2026-12-21",
-  "/classes/named": "2026-12-26",
+  "/classes/named": "2026-12-27",
   "/topics/growth-factors": "2026-12-14",
   "/topics/reproductive-peptides": "2026-12-14",
   "/topics/immune-signaling": "2026-12-14",
@@ -79,13 +79,13 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/research-peptides": "2026-12-14",
 
   // cc2c857 added six guides and their questions to these directories.
-  "/basics": "2026-12-13",
+  "/basics": "2026-12-27",
   "/complete-proteins": "2026-12-24",
   "/null-results": "2026-12-25",
-  "/compare": "2026-12-26",
+  "/compare": "2026-12-27",
   "/classes/growth-hormone-family": "2026-12-26",
   "/classes/metabolic": "2026-12-26",
-  "/classes/reproductive": "2026-12-26",
+  "/classes/reproductive": "2026-12-27",
   "/classes/endocrine": "2026-12-26",
   "/topics/insulin-trial-endpoints": "2026-12-14",
   "/topics/incretin-sequences": "2026-12-14",
@@ -99,4 +99,6 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/fragment-vs-analog": "2026-12-14",
   "/topics/research-use-only": "2026-12-14",
   "/topics/reading-registry-records": "2026-12-14",
+  "/topics/primary-endpoint-not-met": "2026-12-27",
+  "/topics/no-difference-vs-equivalence": "2026-12-27",
 };

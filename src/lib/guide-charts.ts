@@ -4,8 +4,7 @@ import { profileLayout } from "./profile-layout";
 // A compound can appear in several trials. Only link the study named in the guide.
 export const guideCharts = guides.flatMap(guide => {
   if (!guide.trials?.length) return [];
-  const records = new Set(guide.comparisons.flatMap(({ first, second }) => [first, second]));
-  const studies = [...records].flatMap(record =>
+  const studies = guide.records.flatMap(record =>
     profileLayout(record).studies.map(({ chart }) => ({ record, chart })));
   return guide.trials.flatMap(name => {
     const matches = studies.filter(({ chart }) => chart.trial === name);
