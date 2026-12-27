@@ -29,7 +29,7 @@ export default async function TopicPage(props: Props) {
   const guide = await load(props);
   const url = absoluteUrl(guide.path);
   const charts = guideCharts.filter(link => link.guide.slug === guide.slug);
-  const records = [...new Set(guide.comparisons.flatMap(({ first, second }) => [first, second]))];
+  const { records, examples } = guide;
   const graph = {
     "@context": "https://schema.org",
     "@graph": [
@@ -67,6 +67,26 @@ export default async function TopicPage(props: Props) {
       <p className="mt-4 leading-relaxed text-ink-soft">{guide.description}</p>
       {!guide.sources && <h2 className="mt-8 font-serif text-2xl">{guide.question}</h2>}
       <p className="mt-2 leading-relaxed text-ink-soft">{guide.reading}</p>
+      {guide.more && (
+        <Link href={guide.more.href} className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">{guide.more.label}</Link>
+      )}
+      {examples.map(example => (
+        <section key={example.href} className="mt-8">
+          <h2 className="font-serif text-2xl">{example.title}</h2>
+          <p className="mt-2 leading-relaxed text-ink-soft">{example.text}</p>
+          <Link href={example.href} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">
+            Read this claim on the {example.record.name} record
+          </Link>
+        </section>
+      ))}
+      {guide.checks && (
+        <section className="mt-8">
+          <h2 className="font-serif text-2xl">What to check in a paper</h2>
+          <ul className="mt-2 list-disc space-y-2 pl-5 leading-relaxed text-ink-soft">
+            {guide.checks.map(check => <li key={check}>{check}</li>)}
+          </ul>
+        </section>
+      )}
       {guide.sources && (
         <section className="mt-5 border-l-2 border-rule pl-4">
           <h2 className="font-serif text-xl">Sources for this question</h2>

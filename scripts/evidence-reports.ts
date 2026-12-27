@@ -131,7 +131,6 @@ const corrected = compounds.filter(compound => citedClaims(compound).some(claim 
   correctionNotice(claimIdentifier(claim)?.match(/^PMID (\d+)$/)?.[1])));
 
 const guideIdeas: { slug: string; question: string; records: string[] }[] = [
-  { slug: "primary-endpoint-not-met", question: "What can a trial still tell you when its main result shows no difference?", records: ["darbepoetin", "desmopressin", "exenatide", "ipamorelin", "ll-37", "thymosin-alpha-1"] },
   { slug: "no-difference-vs-equivalence", question: "Why does a nonsignificant difference not show that two drugs match?", records: ["leuprolide", "nafarelin", "selank", "ghk-cu"] },
   { slug: "corrected-trial-reports", question: "Which cited papers were corrected, and did the quoted figure change?", records: corrected.map(({ slug }) => slug) },
   { slug: "molar-mass-and-modifications", question: "Why does a listed mass differ from the sum of its residues?", records: ["insulin", "insulin-aspart", "insulin-detemir", "aod-9604", "hgh-fragment-176-191", "sermorelin", "bremelanotide", "melanotan-ii"] },

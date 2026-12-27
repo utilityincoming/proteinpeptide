@@ -1,4 +1,5 @@
 import { getCompound } from "./catalog";
+import { citedClaims } from "./compound";
 import { featuredPairs } from "./featured-pairs";
 import { isReviewedPair } from "./compare-pairs";
 
@@ -23,6 +24,12 @@ type Guide = {
   pairs: string[];
   trials?: string[];
   sources?: { label: string; href: string }[];
+  /** A page to read next, linked under the opening text. */
+  more?: { label: string; href: string };
+  /** Worked examples. Each one links to the filed claim it describes. */
+  examples?: { compound: string; claim: string; title: string; text: string }[];
+  /** What to look for in a paper. */
+  checks?: string[];
 };
 
 const topics: Guide[] = [
@@ -721,25 +728,66 @@ const topics: Guide[] = [
       { label: "UniProt · human growth hormone, P01241", href: "https://www.uniprot.org/uniprotkb/P01241/entry" },
     ],
   },
+  {
+    area: "Clinical trial methods",
+    slug: "primary-endpoint-not-met",
+    trials: ["TREAT", "TESTS"],
+    title: "When a trial misses its main outcome",
+    searchDescription: "What can a trial show when its main result finds no significant difference? Worked examples from TESTS, TREAT and a trial of LL-37.",
+    description: "A trial with no significant difference in its main result can still show how large the effect might be, and it can reveal harms. It can also raise new questions, but answering those takes another trial.",
+    question: "What can a trial still tell you when its main result shows no difference?",
+    reading: "Researchers name a main outcome, called the primary endpoint, before the trial starts. “Not significant” means the results are compatible with no difference. They are usually compatible with a range of other effects too, and the confidence interval shows that range. Each trial below missed its main goal but still taught us something.",
+    more: { href: "/null-results", label: "See the figures for more trials like these" },
+    examples: [
+      { compound: "thymosin-alpha-1", claim: "pmid-39814420", title: "How large could the effect be?",
+        text: "TESTS compared thymosin alpha-1 with placebo in 1,089 adults with sepsis. By day 28, 23.4% had died with the drug and 24.1% with placebo. A hazard ratio compares death rates over time, and 1 means no difference. The corrected hazard ratio was 0.97, with a 95% confidence interval from 0.76 to 1.24. That range runs from a 24% lower death rate to a 24% higher one. The trial found no clear benefit, but it could not rule out a modest benefit or a modest harm." },
+      { compound: "darbepoetin", claim: "pmid-19880844", title: "Did the trial find a harm?",
+        text: "TREAT compared darbepoetin alfa with placebo in 4,038 people with type 2 diabetes, chronic kidney disease and anemia. It had two main outcomes. One was death or a cardiovascular event, and the other was death or end-stage kidney disease. Neither differed significantly. But 101 of 2,012 people assigned to darbepoetin alfa had a stroke, compared with 53 of 2,026 assigned to placebo. The hazard ratio was 1.92, with a 95% confidence interval from 1.38 to 2.68. The whole range is above 1, so it points to a higher risk of stroke." },
+      { compound: "ll-37", claim: "pmid-34687253", title: "Did it raise a new question?",
+        text: "Researchers tested two strengths of LL-37 on slow-healing venous leg ulcers. Across all participants, neither healed ulcers significantly better than placebo. The researchers then looked only at people with large ulcers and reported better healing with LL-37. They ran that analysis after the trial, so it can suggest an idea but can’t confirm it. The authors call for another trial to test it." },
+    ],
+    checks: [
+      "Find the main outcome in the methods. Check that it matches the one in the trial’s registry entry.",
+      "Read the confidence interval as well as the P value. Does it include effects large enough to matter?",
+      "Look at the harms, even when the main result shows no difference.",
+      "For any subgroup or secondary result, check whether it was planned before the trial began.",
+    ],
+    pairs: ["ll-37-vs-thymosin-alpha-1"],
+    sources: [
+      { label: "Wu et al. · TESTS · PMID 39814420", href: "https://pubmed.ncbi.nlm.nih.gov/39814420/" },
+      { label: "BMJ · TESTS correction", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/" },
+      { label: "Pfeffer et al. · TREAT · PMID 19880844", href: "https://pubmed.ncbi.nlm.nih.gov/19880844/" },
+      { label: "Mahlapuu et al. · LL-37 · PMID 34687253", href: "https://pubmed.ncbi.nlm.nih.gov/34687253/" },
+    ],
+  },
 ];
 
-export const guides = topics.map(topic => ({
-  ...topic,
-  path: `/topics/${topic.slug}`,
-  comparisons: topic.pairs.map(key => {
+function guideExample({ compound, claim, ...example }: NonNullable<Guide["examples"]>[number]) {
+  const record = getCompound(compound);
+  if (!record || !citedClaims(record).some(({ id }) => id === claim)) throw new Error(`Missing guide claim: ${compound}#${claim}`);
+  return { ...example, record, claim, href: `/compounds/${compound}#claim-${claim}` };
+}
+
+export const guides = topics.map(topic => {
+  const examples = (topic.examples ?? []).map(guideExample);
+  const comparisons = topic.pairs.map(key => {
     const [first, second] = key.split("-vs-").map(getCompound);
     if (!first || !second || !isReviewedPair(first, second) || !featuredPairs[key]) {
       throw new Error(`Missing guide comparison: ${key}`);
     }
     return { key, first, second };
-  }),
-}));
+  });
+  // Every record the guide links to, from its examples and its comparisons.
+  const records = [...new Set([
+    ...examples.map(({ record }) => record),
+    ...comparisons.flatMap(({ first, second }) => [first, second]),
+  ])];
+  return { ...topic, path: `/topics/${topic.slug}`, examples, comparisons, records };
+});
 
 // Only include trials discussed in the guide or its embedded comparisons.
 export function guideSearchTerms(guide: typeof guides[number]) {
-  const names = guide.comparisons.flatMap(({ first, second }) =>
-    [first, second].flatMap(record => [record.name, ...record.aliases])
-  );
+  const names = guide.records.flatMap(record => [record.name, ...record.aliases]);
   return [...new Set([guide.area, ...(guide.trials ?? []), ...names])].join(" ");
 }
 
@@ -758,6 +806,7 @@ export function guideGroups() {
 
 // Guides can share a research question even when they cover different compounds.
 const readingGroups = [
+  ["primary-endpoint-not-met", "award-6-noninferiority"],
   ["promid-and-clarinet", "endocrine-trial-definitions"],
   ["glucagon-crossover-trial", "insulin-trial-endpoints"],
   ["weekly-trial-measures", "constipation-trial-endpoints"],

@@ -32,10 +32,8 @@ export function recordChangelog(compound: Compound): ChangelogEntry[] {
 }
 
 export function guideChangelog(guide: (typeof guides)[number]): ChangelogEntry[] {
-  const records = [...new Map(guide.comparisons.flatMap(({ first, second }) => [first, second])
-    .map(record => [record.slug, record])).values()];
   return [
     { date: contentDates[guide.path], text: "Guide edited" },
-    ...records.map(record => ({ date: record.lastReviewed, text: `${record.name} record reviewed` })),
+    ...guide.records.map(record => ({ date: record.lastReviewed, text: `${record.name} record reviewed` })),
   ].sort(newestFirst);
 }

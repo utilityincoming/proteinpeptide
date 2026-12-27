@@ -2,11 +2,10 @@ import Link from "next/link";
 import { featuredGuideSlugs, guideAreas, guides } from "@/lib/guides";
 
 export function GuideLinks({ slug, category, pair }: { slug?: string; category?: string; pair?: string }) {
-  const matches = guides.filter(g => g.comparisons.some(({ first, second, key }) =>
-    (!slug || first.slug === slug || second.slug === slug) &&
-    (!category || first.molecularClass === category) &&
-    (!pair || key === pair)
-  ));
+  const matches = guides.filter(g => slug
+    ? g.records.some(record => record.slug === slug)
+    : g.comparisons.some(({ first, key }) =>
+      (!category || first.molecularClass === category) && (!pair || key === pair)));
   if (pair && !matches.length) {
     const slugs = pair.split("-vs-");
     const related = guides.find(g => g.comparisons.some(({ first, second }) =>

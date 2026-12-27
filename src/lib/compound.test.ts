@@ -997,6 +997,22 @@ test("passage reports flag date problems and exclude placeholders", () => {
   assert.deepEqual(report.queue.map(row => row.status), ["missing", "invalid", "invalid", "invalid", "invalid"]);
 });
 
+test("the trial methods guides cite a filed study in every worked example", () => {
+  for (const [slug, next] of [
+    ["primary-endpoint-not-met", "/null-results"],
+  ]) {
+    const guide = guides.find(entry => entry.slug === slug)!;
+    assert.equal(guide.examples.length, 3);
+    assert.ok(guide.checks!.length >= 3);
+    assert.equal(guide.more!.href, next);
+    assert.ok(guide.searchDescription!.length <= 160);
+    for (const { record, claim } of guide.examples) {
+      const { url } = record.claims.find(({ id }) => id === claim)!;
+      assert.ok(guide.sources!.some(({ href }) => href === url), claim);
+    }
+  }
+});
+
 test("quick search covers every guide by question, title and compound alias", async () => {
   const entries: JumpEntry[] = await quickJump().json();
   const only = jumpResults(entries, "", true);
