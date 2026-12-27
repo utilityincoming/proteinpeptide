@@ -463,6 +463,7 @@ class ProductionSEO(unittest.TestCase):
                             ("research-use-only", 2),
                             ("reading-registry-records", 2),
                             ("primary-endpoint-not-met", 1),
+                            ("corrected-trial-reports", 1),
                             ("no-difference-vs-equivalence", 2)):
             with self.subTest(topic=slug):
                 path = "/topics/" + slug
@@ -476,7 +477,7 @@ class ProductionSEO(unittest.TestCase):
                 links = [a.get("href", "") for tag, a in page.tags if tag == "a"]
                 self.assertNotIn(path, links)
                 # Each comparison cites two claims. Each worked example links to one more.
-                examples = 3 if slug in ("primary-endpoint-not-met", "no-difference-vs-equivalence") else 0
+                examples = 3 if slug in ("primary-endpoint-not-met", "no-difference-vs-equivalence", "corrected-trial-reports") else 0
                 self.assertEqual(sum("#claim-" in link for link in links), count * 2 + examples)
                 for link in links:
                     if "#claim-" in link:

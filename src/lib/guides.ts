@@ -790,6 +790,40 @@ const topics: Guide[] = [
       { label: "Miller et al. · GHK-Cu · PMID 16847171", href: "https://pubmed.ncbi.nlm.nih.gov/16847171/" },
     ],
   },
+  {
+    area: "Clinical trial methods",
+    slug: "corrected-trial-reports",
+    trials: ["TESTS"],
+    title: "When a journal corrects a study",
+    searchDescription: "Does a journal correction change what a study found? Worked examples from the TESTS sepsis trial, the first Humanin paper and PRISMS.",
+    description: "Sometimes, but you have to read the notice to know. A correction can change a number, change what the authors say the result means, or fix a detail that affects neither.",
+    question: "Does a journal correction change what a study found?",
+    reading: "Journals publish a correction, also called an erratum, when a paper contains an error that needs fixing. The notice often appears separately from the paper, so a reader can miss it. A correction is not a retraction. A retraction tells readers not to rely on the paper, while a corrected paper still stands with the changes made. The three examples below show a changed figure, a changed interpretation and a notice we could not read.",
+    more: { href: "/compounds/interferon-beta#lesson", label: "Practice checking a correction with the PRISMS lesson" },
+    examples: [
+      { compound: "thymosin-alpha-1", claim: "pmid-39814420", title: "The figure changed, but the conclusion didn’t",
+        text: "TESTS compared thymosin alpha-1 with placebo in adults with sepsis. The BMJ first reported a hazard ratio of 0.99 for death within 28 days, with a 95% confidence interval from 0.77 to 1.27. The authors later recovered survival data for nine people who had been counted as lost to follow-up. The corrected hazard ratio is 0.97, with an interval from 0.76 to 1.24. Both intervals include 1, so neither version shows a clear survival benefit. The PubMed abstract still gives the older figures." },
+      { compound: "humanin", claim: "humanin-correction", title: "The meaning changed",
+        text: "In 2001, researchers described a DNA sequence that could code for a small peptide, which they named Humanin. Their correction fixed two swapped letters in a database accession number. It also said the paper should have discussed how closely the sequence matched mitochondrial RNA. The authors wrote that there was no proof the body produces the peptide. The correction didn’t change the cell experiments. It changed what a reader could conclude from them." },
+      { compound: "interferon-beta", claim: "pmid-9820297", title: "We couldn’t read the notice",
+        text: "PRISMS tested interferon beta-1a in people with multiple sclerosis. PubMed lists a 1999 correction, but we couldn’t open its text. We checked the figures we quote against another source instead. The abstract and the U.S. label for Rebif both report an average of 1.82 and 1.73 relapses over two years in the two treatment groups, and 2.56 with placebo. That supports those three numbers. It doesn’t tell us what the correction changed." },
+    ],
+    checks: [
+      "Look for a correction or retraction link on the paper’s PubMed page and on the journal’s own page.",
+      "Read the notice itself. Find out which number, figure or sentence it changes.",
+      "Check whether the figure you want to quote is the one that changed. If it is, use the corrected version and say so.",
+      "Compare the abstract with the current full article. An abstract may still show the older figure.",
+    ],
+    pairs: ["humanin-vs-thymosin-alpha-1"],
+    sources: [
+      { label: "Wu et al. · TESTS · PMID 39814420", href: "https://pubmed.ncbi.nlm.nih.gov/39814420/" },
+      { label: "BMJ · TESTS correction", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12123687/" },
+      { label: "Hashimoto et al. · Humanin · PMID 11371646", href: "https://pubmed.ncbi.nlm.nih.gov/11371646/" },
+      { label: "PNAS · Humanin correction", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC60143/" },
+      { label: "PRISMS Study Group · PMID 9820297", href: "https://pubmed.ncbi.nlm.nih.gov/9820297/" },
+      { label: "DailyMed · Rebif, Table 4", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c6fcb5d2-8fcd-44fa-a838-b84ee5f44f0f" },
+    ],
+  },
 ];
 
 function guideExample({ compound, claim, ...example }: NonNullable<Guide["examples"]>[number]) {
@@ -836,6 +870,8 @@ export function guideGroups() {
 
 // Guides can share a research question even when they cover different compounds.
 const readingGroups = [
+  ["corrected-trial-reports", "primary-endpoint-not-met", "no-difference-vs-equivalence"],
+  ["corrected-trial-reports", "reading-registry-records"],
   ["primary-endpoint-not-met", "no-difference-vs-equivalence", "award-6-noninferiority"],
   ["promid-and-clarinet", "endocrine-trial-definitions"],
   ["glucagon-crossover-trial", "insulin-trial-endpoints"],

@@ -98,7 +98,8 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/peptide-half-life": "2026-12-14",
   "/topics/fragment-vs-analog": "2026-12-14",
   "/topics/research-use-only": "2026-12-14",
-  "/topics/reading-registry-records": "2026-12-14",
+  "/topics/reading-registry-records": "2026-12-27",
+  "/topics/corrected-trial-reports": "2026-12-27",
   "/topics/primary-endpoint-not-met": "2026-12-27",
   "/topics/no-difference-vs-equivalence": "2026-12-27",
 };

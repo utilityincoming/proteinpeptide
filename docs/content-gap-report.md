@@ -1,6 +1,6 @@
 # Content gap report
 
-Generated 2026-12-26 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file. See the [evidence data audit](evidence-audit.md) for the full inventory.
+Generated 2026-12-27 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file. See the [evidence data audit](evidence-audit.md) for the full inventory.
 
 A gap here means the catalog cites nothing in that tier. It does not mean that no such study exists.
 
@@ -24,7 +24,7 @@ Start with the REF gaps, which a registry lookup can close. A missing PRE citati
 
 ## b. Records with stale lookup dates
 
-A lookup is stale after 180 days, the threshold `check:freshness` uses for passage checks. **0 of 107 records with a registry lookup are stale on 2026-12-26.** The first reminder falls on 2027-05-19.
+A lookup is stale after 180 days, the threshold `check:freshness` uses for passage checks. **0 of 107 records with a registry lookup are stale on 2026-12-27.** The first reminder falls on 2027-05-19.
 
 The oldest lookups come due first:
 
@@ -68,5 +68,4 @@ None of these guide slugs is in use. Each has at least one reviewed pair to buil
 
 | Slug | Question | Records | Reviewed pairs |
 | --- | --- | --- | --- |
-| `/topics/corrected-trial-reports` | Which cited papers were corrected, and did the quoted figure change? | Interferon beta, Pasireotide, Liraglutide, Dulaglutide, Teriparatide, Abaloparatide, Thymosin alpha-1, Survodutide, Leptin | 7, such as `abaloparatide-vs-teriparatide` |
 | `/topics/molar-mass-and-modifications` | Why does a listed mass differ from the sum of its residues? | Insulin, Insulin aspart, Insulin detemir, AOD-9604, hGH fragment 176–191, Sermorelin, Bremelanotide, Melanotan II | 7, such as `aod-9604-vs-hgh-fragment-176-191` |
