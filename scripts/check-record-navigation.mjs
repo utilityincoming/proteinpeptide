@@ -72,13 +72,18 @@ try {
         await checkCurrent(id);
         assert.equal(page.url(), jumped);
       }
+      // Start from a blank page. Reloading right after an in-page jump can restore the position before the jump.
+      await page.goto("about:blank");
       await page.goto(url + slug + "#sources");
+      await checkCurrent("sources");
       await page.reload();
       await checkCurrent("sources");
     }
-    await page.goto(url + "igf-1-des");
-    const count = page.locator("#architecture dt").filter({ hasText: "Residue count" });
-    assert.match(await count.locator("../dd").innerText(), /^Not yet recorded/);
+    for (const [slug, expected] of [["igf-1-des", /^67 residues/], ["octreotide", /^Not yet recorded/]]) {
+      await page.goto(url + slug);
+      const count = page.locator("#architecture dt").filter({ hasText: "Residue count" });
+      assert.match(await count.locator("../dd").innerText(), expected);
+    }
     await page.close();
     console.log(`Passed at ${width}px`);
   }
