@@ -85,7 +85,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/compare": "2026-12-27",
   "/classes/growth-hormone-family": "2026-12-26",
   "/classes/metabolic": "2026-12-26",
-  "/classes/reproductive": "2026-12-26",
+  "/classes/reproductive": "2026-12-27",
   "/classes/endocrine": "2026-12-26",
   "/topics/insulin-trial-endpoints": "2026-12-14",
   "/topics/incretin-sequences": "2026-12-14",
@@ -100,4 +100,5 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/research-use-only": "2026-12-14",
   "/topics/reading-registry-records": "2026-12-14",
   "/topics/primary-endpoint-not-met": "2026-12-27",
+  "/topics/no-difference-vs-equivalence": "2026-12-27",
 };

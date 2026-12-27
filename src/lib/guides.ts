@@ -760,6 +760,36 @@ const topics: Guide[] = [
       { label: "Mahlapuu et al. · LL-37 · PMID 34687253", href: "https://pubmed.ncbi.nlm.nih.gov/34687253/" },
     ],
   },
+  {
+    area: "Clinical trial methods",
+    slug: "no-difference-vs-equivalence",
+    title: "No significant difference or equivalent?",
+    searchDescription: "Why a nonsignificant difference does not show that two drugs match, with examples from studies of Selank, leuprolide and GHK-Cu.",
+    description: "A nonsignificant result means a study could not rule out chance as the reason for the difference it saw. It doesn’t show that two drugs match, because the same data may also fit a difference large enough to matter.",
+    question: "Why does a nonsignificant difference not show that two drugs match?",
+    reading: "What a trial can show depends on how it was designed. A superiority trial asks whether one treatment is better than another. A noninferiority trial asks whether a treatment is worse by no more than a set margin. An equivalence trial asks whether the difference stays within a margin in both directions. Researchers must choose the margin before the trial. A superiority trial that finds no significant difference hasn’t answered either of the other two questions.",
+    more: { href: "/topics/award-6-noninferiority", label: "See how AWARD-6 met a noninferiority margin" },
+    examples: [
+      { compound: "selank", claim: "pmid-26356395", title: "A 17-point gap that was not significant",
+        text: "An open study compared Selank plus phenazepam with phenazepam alone in 70 people with anxiety and related disorders. At day 14, 40% of the combination group and 23% of the other group met the study’s response criterion. That is a gap of 17 percentage points, but it was not statistically significant (P = 0.14). The two results don’t match. The study just couldn’t tell whether the gap was real or due to chance." },
+      { compound: "leuprolide", claim: "pmid-21300339", title: "A conclusion that goes further than the test",
+        text: "A trial of 47 women with endometriosis pain compared continuous birth control pills with leuprolide plus a hormone called norethindrone acetate. Pain scores fell in both groups, and the falls did not differ significantly. The abstract concludes that the treatments “appear to be equally effective.” But it gives no margin and no confidence interval for the difference. Without them, a reader can’t tell how far apart the treatments might be." },
+      { compound: "ghk-cu", claim: "pmid-16847171", title: "Too few people to tell",
+        text: "After laser skin treatment, people were assigned to skin care with or without GHK-Cu. Only 13 completed the study. Researchers found no significant difference in how soon the redness cleared. A study this small can easily miss a real difference, so it can’t show that the two regimens work equally well." },
+    ],
+    checks: [
+      "Look in the methods for the word superiority, noninferiority or equivalence.",
+      "If a paper says two treatments match, find the margin. Check that it was set before the trial and that the authors explain why they chose it.",
+      "Compare the whole confidence interval with that margin. A P value above 0.05 is not enough.",
+      "Check how many people took part and how many finished.",
+    ],
+    pairs: ["leuprolide-vs-nafarelin", "ll-37-vs-selank"],
+    sources: [
+      { label: "Medvedev et al. · Selank · PMID 26356395", href: "https://pubmed.ncbi.nlm.nih.gov/26356395/" },
+      { label: "Guzick et al. · Leuprolide · PMID 21300339", href: "https://pubmed.ncbi.nlm.nih.gov/21300339/" },
+      { label: "Miller et al. · GHK-Cu · PMID 16847171", href: "https://pubmed.ncbi.nlm.nih.gov/16847171/" },
+    ],
+  },
 ];
 
 function guideExample({ compound, claim, ...example }: NonNullable<Guide["examples"]>[number]) {
@@ -806,7 +836,7 @@ export function guideGroups() {
 
 // Guides can share a research question even when they cover different compounds.
 const readingGroups = [
-  ["primary-endpoint-not-met", "award-6-noninferiority"],
+  ["primary-endpoint-not-met", "no-difference-vs-equivalence", "award-6-noninferiority"],
   ["promid-and-clarinet", "endocrine-trial-definitions"],
   ["glucagon-crossover-trial", "insulin-trial-endpoints"],
   ["weekly-trial-measures", "constipation-trial-endpoints"],

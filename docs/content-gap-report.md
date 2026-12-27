@@ -68,6 +68,5 @@ None of these guide slugs is in use. Each has at least one reviewed pair to buil
 
 | Slug | Question | Records | Reviewed pairs |
 | --- | --- | --- | --- |
-| `/topics/no-difference-vs-equivalence` | Why does a nonsignificant difference not show that two drugs match? | Leuprolide, Nafarelin, Selank, GHK-Cu | 2, such as `ghk-cu-vs-selank` |
 | `/topics/corrected-trial-reports` | Which cited papers were corrected, and did the quoted figure change? | Interferon beta, Pasireotide, Liraglutide, Dulaglutide, Teriparatide, Abaloparatide, Thymosin alpha-1, Survodutide, Leptin | 7, such as `abaloparatide-vs-teriparatide` |
 | `/topics/molar-mass-and-modifications` | Why does a listed mass differ from the sum of its residues? | Insulin, Insulin aspart, Insulin detemir, AOD-9604, hGH fragment 176–191, Sermorelin, Bremelanotide, Melanotan II | 7, such as `aod-9604-vs-hgh-fragment-176-191` |

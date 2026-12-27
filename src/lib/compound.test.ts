@@ -1000,6 +1000,7 @@ test("passage reports flag date problems and exclude placeholders", () => {
 test("the trial methods guides cite a filed study in every worked example", () => {
   for (const [slug, next] of [
     ["primary-endpoint-not-met", "/null-results"],
+    ["no-difference-vs-equivalence", "/topics/award-6-noninferiority"],
   ]) {
     const guide = guides.find(entry => entry.slug === slug)!;
     assert.equal(guide.examples.length, 3);
