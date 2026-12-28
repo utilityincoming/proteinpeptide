@@ -23,6 +23,7 @@ function ArchitectureColumn({ record, architecture }: { record: Compound; archit
         <BackboneSchematic name={record.name} architecture={architecture} />
       </div>
       <p className="mt-2 text-sm leading-relaxed text-muted">{architecture.numbering}</p>
+      {architecture.provenance && <p className="mt-2 text-xs text-muted">{architecture.provenance.form}</p>}
       <ul className="mt-3 flex-1 space-y-2 text-sm leading-relaxed text-ink-soft">
         {architecture.features.map(feature => (
           <li key={feature.label} data-comparison-feature={feature.kind}>

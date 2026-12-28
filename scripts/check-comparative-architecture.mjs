@@ -19,9 +19,9 @@ try {
     assert.match(await page.locator("[data-token-comparison]").innerText(), /Chain B · 31–32/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.goto(base + "/molecular-atlas");
-    await page.getByText("Compare illustrated structures (54)", { exact: true }).click();
+    await page.getByText("Compare illustrated structures (71)", { exact: true }).click();
     const links = page.locator("[data-atlas-comparison]:visible");
-    assert.equal(await links.count(), 54);
+    assert.equal(await links.count(), 71);
     await links.filter({ hasText: /semaglutide vs tirzepatide/i }).click();
     await page.waitForURL("**/compare/semaglutide-vs-tirzepatide#comparative-architecture");
     assert.equal(await page.locator("#comparative-architecture").count(), 1);

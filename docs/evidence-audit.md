@@ -1,6 +1,6 @@
 # Evidence data audit
 
-Generated 2026-12-27 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file.
+Generated 2026-12-28 by `npm run report:evidence`. Edit `scripts/evidence-reports.ts` instead of this file.
 
 Run `npm run check:evidence` for the rules alone. An error fails the command and CI. A warning is an editorial lead.
 
@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 244 | approved 17, reference 49 |
-| U.S. peptide product records | 32 | 144 | approved 31, discontinued 1 |
+| Proteins | 66 | 247 | approved 17, reference 49 |
+| U.S. peptide product records | 32 | 148 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 105 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 161 | 125 |
+| REF | 168 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,20 +36,20 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 119 | 2026-11-20 | 2026-12-27 |
-| Publication or label | 374 | 1978-05 | 2026-12-23 |
-| Passage check | 493 | 2026-11-28 | 2026-12-27 |
+| Publication or label | 381 | 1978-05 | 2026-12-23 |
+| Passage check | 500 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
-| Residue count | 93 |
-| Residue notation | 38 |
-| Sequence that can be aligned | 26 |
+| Residue count | 99 |
+| Residue notation | 42 |
+| Sequence that can be aligned | 29 |
 | Precursor length only | 4 |
-| Molar mass | 53 |
+| Molar mass | 54 |
 | Mass basis · Unmodified chain | 7 |
-| Mass basis · Modified compound | 22 |
-| Mass basis · Mass without a chain to check | 24 |
-| Mass basis · No cited mass | 72 |
+| Mass basis · Modified compound | 29 |
+| Mass basis · Mass without a chain to check | 18 |
+| Mass basis · No cited mass | 71 |
 
 ## Findings
 
@@ -76,7 +76,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Human growth hormone](https://proteinpeptide.com/compounds/hgh) | approved | REF, CLIN | 7 | none | 2026-12-27 | 191 | 22125 |
 | [IGF-1](https://proteinpeptide.com/compounds/igf-1) | approved | REF, CLIN | 9 | 2026-11-20 | 2026-12-27 | 70 | 7649 |
 | [Tesamorelin](https://proteinpeptide.com/compounds/tesamorelin) | approved | REF, CLIN, PRE | 5 | 2026-12-12 | 2026-12-14 | 44 | none |
-| [Octreotide](https://proteinpeptide.com/compounds/octreotide) | approved | REF, CLIN | 4 | none | 2026-12-15 | none | none |
+| [Octreotide](https://proteinpeptide.com/compounds/octreotide) | approved | REF, CLIN | 5 | none | 2026-12-28 | 8 | 1019.3 |
 | [Insulin](https://proteinpeptide.com/compounds/insulin) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-27 | 51 | 5808 |
 | [Semaglutide](https://proteinpeptide.com/compounds/semaglutide) | approved | REF, CLIN, PRE | 10 | 2026-12-12 | 2026-12-27 | 31 | 4113.58 |
 | [Erythropoietin](https://proteinpeptide.com/compounds/epo) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
@@ -86,16 +86,16 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Interferon alfa](https://proteinpeptide.com/compounds/interferon-alfa) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-23 | none | none |
 | [Insulin lispro](https://proteinpeptide.com/compounds/insulin-lispro) | approved | REF, CLIN | 6 | none | 2026-12-16 | 51 | none |
 | [Insulin aspart](https://proteinpeptide.com/compounds/insulin-aspart) | approved | REF, CLIN | 9 | 2026-12-12 | 2026-12-25 | 51 | 5825.8 |
-| [Insulin glulisine](https://proteinpeptide.com/compounds/insulin-glulisine) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-23 | none | 5823 |
+| [Insulin glulisine](https://proteinpeptide.com/compounds/insulin-glulisine) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-28 | 51 | 5823 |
 | [Insulin glargine](https://proteinpeptide.com/compounds/insulin-glargine) | approved | REF, CLIN | 11 | none | 2026-12-16 | 53 | none |
-| [Insulin detemir](https://proteinpeptide.com/compounds/insulin-detemir) | approved | REF, CLIN | 8 | 2026-11-24 | 2026-12-23 | none | 5917 |
-| [Insulin degludec](https://proteinpeptide.com/compounds/insulin-degludec) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-23 | none | 6104 |
+| [Insulin detemir](https://proteinpeptide.com/compounds/insulin-detemir) | approved | REF, CLIN | 9 | 2026-11-24 | 2026-12-28 | 50 | 5917 |
+| [Insulin degludec](https://proteinpeptide.com/compounds/insulin-degludec) | approved | REF, CLIN | 6 | 2026-11-24 | 2026-12-28 | 50 | 6104 |
 | [Darbepoetin alfa](https://proteinpeptide.com/compounds/darbepoetin) | approved | REF, CLIN | 3 | none | 2026-12-13 | 165 | none |
 | [Pegfilgrastim](https://proteinpeptide.com/compounds/pegfilgrastim) | approved | REF, CLIN | 3 | none | 2026-12-13 | none | none |
 | [Palifermin](https://proteinpeptide.com/compounds/palifermin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
 | [Becaplermin](https://proteinpeptide.com/compounds/becaplermin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
 | [Interferon beta](https://proteinpeptide.com/compounds/interferon-beta) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
-| [Lanreotide](https://proteinpeptide.com/compounds/lanreotide) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-14 | 8 | 1096.3 |
+| [Lanreotide](https://proteinpeptide.com/compounds/lanreotide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 8 | 1096.3 |
 | [Pasireotide](https://proteinpeptide.com/compounds/pasireotide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-15 | 6 | 1047.2 |
 | [Sermorelin](https://proteinpeptide.com/compounds/sermorelin) | discontinued | REF, CLIN, PRE | 5 | 2026-11-24 | 2026-12-23 | 29 | 3357.9 |
 | [Liraglutide](https://proteinpeptide.com/compounds/liraglutide) | approved | REF, CLIN | 10 | none | 2026-12-26 | 31 | none |
@@ -104,9 +104,9 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Lixisenatide](https://proteinpeptide.com/compounds/lixisenatide) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-23 | none | 4858 |
 | [Tirzepatide](https://proteinpeptide.com/compounds/tirzepatide) | approved | REF, CLIN, PRE | 9 | 2026-12-12 | 2026-12-27 | 39 | 4813.53 |
 | [Glucagon](https://proteinpeptide.com/compounds/glucagon) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-23 | none | 3482.7 |
-| [Leuprolide](https://proteinpeptide.com/compounds/leuprolide) | approved | REF, CLIN | 3 | none | 2026-12-25 | none | 1209.4 |
+| [Leuprolide](https://proteinpeptide.com/compounds/leuprolide) | approved | REF, CLIN | 4 | none | 2026-12-28 | 9 | 1209.4 |
 | [Goserelin](https://proteinpeptide.com/compounds/goserelin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 1269.4 |
-| [Triptorelin](https://proteinpeptide.com/compounds/triptorelin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 1311.4 |
+| [Triptorelin](https://proteinpeptide.com/compounds/triptorelin) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 10 | 1311.4 |
 | [Histrelin](https://proteinpeptide.com/compounds/histrelin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 1323.5 |
 | [Nafarelin](https://proteinpeptide.com/compounds/nafarelin) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-23 | none | 1322.5 |
 | [Ganirelix](https://proteinpeptide.com/compounds/ganirelix) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-23 | none | 1570.3 |

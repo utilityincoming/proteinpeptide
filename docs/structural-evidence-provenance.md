@@ -1,0 +1,26 @@
+# Structural evidence provenance (PR 256)
+
+Seven newly transcribed records augment the atlas and complete the seven-record human insulin comparison group. The molecular form, cited source revision date, checked date, passage name, and backbone derivation are explicit on each new monograph. Regulatory indication claims retain their original tier and dates; these additional identity claims are REF.
+
+| Record | Backbone evidence | Molecular form |
+| --- | --- | --- |
+| Insulin glulisine | [Apidra §11, SPL v28](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=e7af6a7a-8046-4fb4-9979-4ec4230b23aa&version=28) | B3 and B29 substitutions |
+| Insulin detemir | [Levemir §11, updated 2024-10-09](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=82192527-99aa-4b53-8ce9-9173668d309c) | B30 deletion; C14 lipid |
+| Insulin degludec | [Tresiba §11, updated 2023-12-12](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=84197351-cb71-4282-8217-13103404a2b4) | B30 deletion; C16 diacid via glutamate |
+| Leuprolide | [Description, updated 2026-04-23](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d6bd26bd-b8d8-4c5a-bc5c-7b8a1efaa584) | Free nonapeptide, not acetate |
+| Triptorelin | [Trelstar §11, SPL v20](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=b1b84d62-a369-a4b7-5c41-dd1f553a18f3&version=20) | Free decapeptide, not pamoate |
+| Octreotide | [Description, updated 2025-01-16](https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=01962c67-e551-47b6-a276-e1ae1860d2a4) | Free octapeptide with threoninol |
+| Lanreotide | [Somatuline §11, SPL v16](https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=6e4a41fd-a753-4362-87ee-8cc56ed3660d&version=16) | Free cyclic octapeptide |
+
+All listed description passages were checked on 2026-12-28. Three exact archived versions were opened; four are dated label records, not immutable snapshots. The latter remain explicitly flagged as such. Octreotide's chemical name is additionally corroborated by the [sequence diagram in this label PDF, page 18](https://dailymed.nlm.nih.gov/dailymed/getFile.cfm?setid=e5c21813-4714-4f23-be8b-765bd58f63b3#page=18).
+
+## Workflow
+
+1. Identify a molecule-specific authoritative identity passage, not merely a mass or activity claim. Record revision/date, locator, checked date, and molecular form; transcribe without guessing residue stereochemistry or modifications.
+2. Add a reviewed entry to `src/lib/structural-provenance.ts`. Its claim is filed automatically. For mature insulin deltas validate each original B-chain residue before applying the edit; the parent UniProt claim must resolve.
+3. Add a matching architecture specification with only the features supported by that passage; retain the separately cited free-peptide or modified-compound molar mass. The label salt mass must not replace the free-peptide registry mass.
+4. Run `npm run report:structure`, `npm run check:integrity`, `npm run check:evidence`, and tests. A missing or changed source passage, unresolved expected diagram, duplicate cohort, wrong mass or stale queue entry fails the gate. The JSON inventory accounts for every catalog record, including earlier reviewed diagrams and records that are not illustrated. It does not fetch live sources or imply fresh review of earlier diagrams.
+
+The bounded follow-up queue covers goserelin, histrelin, nafarelin, cetrorelix, ganirelix and pasireotide. These are editorial gaps, not an assertion that their structures are unknown. Do not extrapolate disulfides or pharmacology from an insulin parent; matching residue tokens do not establish matching chemistry.
+
+Current totals: 39 atlas entries, 209 reviewed comparative panels, 54 residue comparisons, 71 links to already indexed comparison pages. No new indexation or analytics event definitions.
