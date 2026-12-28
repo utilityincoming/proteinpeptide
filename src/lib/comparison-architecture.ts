@@ -15,6 +15,7 @@ const groups = [
   ["leuprolide", "triptorelin", "goserelin", "histrelin", "nafarelin"],
   ["cetrorelix", "ganirelix"],
   ["lanreotide", "octreotide"],
+  ["exenatide", "lixisenatide"],
 ];
 
 type Residue = { position: number; token: string; chain?: string };

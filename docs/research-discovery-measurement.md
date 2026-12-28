@@ -31,3 +31,5 @@ PR 258 adds a separate `chemistry` architecture cohort without altering the prio
 PR 259 adds local atlas topology, provenance and exact motif filters plus reciprocal links to the existing 79 indexed comparisons. No new events or properties are emitted; motif queries, results, residues and filters are not added to analytics or URLs.
 
 PR 261 adds the `named` architecture cohort: atlas membership grows to 52, with 80 existing indexed comparison links and 160 reciprocal links. No changes to clinical review semantics, existing discovery events or filter properties.
+
+PR 262 adds the separate `therapeutic` cohort (11 records, 63 total atlas records). There are 94 existing indexed comparisons and 188 reciprocal links. Keep cohort denominators and deployment windows separate; there is no new event or pair indexation.

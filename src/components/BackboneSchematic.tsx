@@ -96,6 +96,17 @@ export function BackboneSchematic({ name, architecture }: { name: string; archit
             </g>
           );
         }
+        if (feature.kind === "conjugate") {
+          const p = point(feature.at);
+          return (
+            <g key={feature.label} data-backbone-conjugate="disulfide">
+              <title>{feature.label}</title>
+              <line x1={p.x} y1={p.y} x2={p.x + 38} y2={p.y - 35} className="stroke-reference" strokeWidth="2" strokeDasharray="4 2" />
+              <circle cx={p.x + 38} cy={p.y - 35} r="4" className="fill-reference" />
+              <text x={p.x + 46} y={p.y - 32} fontSize="10" className="fill-muted">{feature.attached}</text>
+            </g>
+          );
+        }
         const a = point(feature.from), b = point(feature.to);
         const top = Math.min(a.y, b.y) - 14 - index * 11;
         const d = feature.from[0] === feature.to[0]
