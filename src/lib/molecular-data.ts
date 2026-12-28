@@ -84,7 +84,7 @@ export function molecularData(compound: Compound) {
   const filed = structuralEvidenceFor(compound);
   // Use the verified form-specific mass claim when an older registry record conflicts with the product label.
   const registry = (filed ? claims.find(claim => claim.id === filed.massClaimId && /molecular weight/i.test(claim.text)) : undefined) ?? claims.find((claim) => /molecular weight|sequence recorded there/i.test(claim.text));
-  const text = registry?.text ?? "";
+  const text = filed?.basis.kind === "mature_chain" ? "" : registry?.text ?? "";
   const formula = text.match(/molecular formula ([A-Za-z0-9]+),/)?.[1];
   const mass = text.match(/molecular weight ([\d.]+) g\/mol/)?.[1];
   // A separately checked molecule-specific registry/label passage takes precedence over older notation-only claims.

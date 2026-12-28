@@ -16,6 +16,7 @@ const groups = [
   ["cetrorelix", "ganirelix"],
   ["lanreotide", "octreotide"],
   ["exenatide", "lixisenatide"],
+  ["parathyroid-hormone", "teriparatide"],
 ];
 
 type Residue = { position: number; token: string; chain?: string };
@@ -46,6 +47,8 @@ const offsets: Record<string, { start: number; length: number }> = {
   "igf-1": { start: 1, length: 70 },
   "igf-1-des": { start: 4, length: 67 },
   "igf-1-lr3": { start: -12, length: 83 },
+  "parathyroid-hormone": { start: 1, length: 84 },
+  teriparatide: { start: 1, length: 34 },
 };
 
 function coordinateColumns(first: readonly string[], second: readonly string[], a: number, b: number): Column[] {
@@ -67,10 +70,10 @@ function compareTokens(first: Compound, second: Compound,
   if ((offsetA || offsetB) && (!offsetA || !offsetB || a.length !== offsetA.length || b.length !== offsetB.length)) return;
   const anchored = !!offsetA && !!offsetB;
   const columns = anchored ? coordinateColumns(a, b, offsetA.start, offsetB.start) : alignedColumns(a, b);
-  return summarize(columns, anchored ? (group.includes("hgh") ? "hgh_window" : "igf_domain") : "global");
+  return summarize(columns, anchored ? (group.includes("hgh") ? "hgh_window" : group.includes("parathyroid-hormone") ? "pth_window" : "igf_domain") : "global");
 }
 
-function summarize(columns: Column[], method: "hgh_window" | "igf_domain" | "global" | "insulin_chains") {
+function summarize(columns: Column[], method: "hgh_window" | "igf_domain" | "pth_window" | "global" | "insulin_chains") {
   const counts: Record<Kind, number> = { match: 0, different: 0, first_only: 0, second_only: 0 };
   const differences: Difference[] = [];
   let previous: Column | undefined;

@@ -1,16 +1,18 @@
 import { citedClaims, type Claim, type Compound } from "./compound";
 
 type Change = { position: number; from: string; to: string };
-type Basis = { kind: "insulin_delta"; changes: readonly Change[] } | { kind: "sequence" | "cyclic_sequence"; count: number } | { kind: "cysteine_conjugate"; count: number; attached: "H-Cys-OH" };
+type Basis = { kind: "insulin_delta"; changes: readonly Change[] } | { kind: "sequence" | "cyclic_sequence"; count: number } | { kind: "cysteine_conjugate"; count: number; attached: "H-Cys-OH" } | { kind: "mature_chain"; count: number; start: number; end: number; precursorCount: number; boundaryClaimId: string };
 type Source = Claim & { checkedOn: string; locator: { label: string; url: string }; scope: string };
 type StructuralEvidence = {
   form: string;
   basis: Basis;
   revision: "versioned" | "dated" | "registry";
   claim: Source;
-  massClaimId: string;
-  massUrl: string;
-  mass: number;
+  // A mature chain is admitted independently of a form-specific measured mass.
+  massClaimId?: string;
+  massUrl?: string;
+  mass?: number;
+  support?: readonly Source[];
 };
 
 const checkedOn = "2026-12-28";
@@ -43,6 +45,32 @@ function peptideRegistry(slug: string, form: string, count: number, mass: number
     },
   };
 }
+
+
+// Canonical mature sequence, not a precursor or a specific expression-product mass.
+const residueNames = Object.fromEntries("A:Ala R:Arg N:Asn D:Asp C:Cys Q:Gln E:Glu G:Gly H:His I:Ile L:Leu K:Lys M:Met F:Phe P:Pro S:Ser T:Thr W:Trp Y:Tyr V:Val".split(" ").map(pair => pair.split(":")));
+function matureChain(slug: string, form: string, start: number, end: number, precursorCount: number,
+  letters: string, url: string, source: string, description: string, support: readonly Source[] = []): StructuralEvidence {
+  const sequence = [...letters].map(letter => residueNames[letter]).join("-");
+  const count = end - start + 1;
+  if (letters.length !== count || !/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(letters) || start < 1 || end > precursorCount)
+    throw new Error("Invalid mature-chain transcription: " + slug);
+  const passage = "Canonical sequence and mature chain mapping";
+  return { form, basis: { kind: "mature_chain", count, start, end, precursorCount, boundaryClaimId: slug + "-uniprot" },
+    revision: "registry", support, claim: {
+      id: slug + "-mature-backbone", tier: "reference", source, date: checkedOn, checkedOn, url,
+      locator: { label: passage, url }, scope: "Canonical human mature backbone, precursor coordinates and cited covalent links; no mass or glycoform inferred.",
+      text: `The mature chain spans precursor positions ${start}–${end}, a span of ${count} residues. The precursor length ${precursorCount} amino acids is not the mature-chain count. ${description}`,
+      sequence,
+    },
+  };
+}
+const leptinDisulfide: Source = {
+  id: "leptin-mature-disulfide", tier: "reference", source: "Rock et al., Protein Science (1996). PMID 9013735.", date: "1996", checkedOn,
+  url: "https://pubmed.ncbi.nlm.nih.gov/9013735/", locator: { label: "Abstract · intrachain disulfide", url: "https://pubmed.ncbi.nlm.nih.gov/9013735/" },
+  scope: "Human leptin mature Cys96–Cys146 disulfide.",
+  text: "The study reports experimental evidence for the intrachain disulfide between mature human leptin Cys96 and Cys146.",
+};
 
 /**
  * Reviewed transcriptions, not generated sequences or live source assertions.
@@ -180,25 +208,50 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   plecanatide: peptideRegistry("plecanatide", "Plecanatide free peptide with its two disulfide bonds", 16, 1681.9, 70693500, 70693500, "H-Asn-Asp-Glu-Cys-Glu-Leu-Cys-Val-Asn-Val-Ala-Cys-Thr-Gly-Cys-Leu-OH", "The registry biologic description gives 16 positions with free termini and disulfides 4–12 and 7–15. The bond indices are shown separately from the backbone tokens."),
   teduglutide: peptideRegistry("teduglutide", "Teduglutide free peptide, excluding formulation components", 33, 3752.1, 16139605, 16139605, "H-His-Gly-Asp-Gly-Ser-Phe-Ser-Asp-Glu-Met-Asn-Thr-Ile-Leu-Asp-Asn-Leu-Ala-Ala-Arg-Asp-Phe-Ile-Asn-Trp-Leu-Ile-Gln-Thr-Lys-Ile-Thr-Asp-OH", "The registry specifies the 33-position sequence with free amino and carboxyl ends; Gly2 is retained as a filed sequence position."),
   teriparatide: peptideRegistry("teriparatide", "Teriparatide free peptide, PTH(1–34), excluding formulation components", 34, 4118, 16133850, 16133850, "H-Ser-Val-Ser-Glu-Ile-Gln-Leu-Met-His-Asn-Leu-Gly-Lys-His-Leu-Asn-Ser-Met-Glu-Arg-Val-Glu-Trp-Leu-Arg-Lys-Lys-Leu-Gln-Asp-Val-His-Asn-Phe-OH", "The registry describes a 34-position polypeptide with free amino and carboxyl ends. It is the peptide fragment, not the complete parent hormone."),
+  "egf": matureChain("egf", "Canonical mature human epidermal growth factor; not a specific formulation", 971, 1023, 1207,
+    "NSDSECPLSHDGYCLHDGVCMYIEALDKYACNCVVGYIGERCQYRDLKWWELR", "https://rest.uniprot.org/uniprotkb/P01133.txt",
+    "UniProtKB P01133, canonical sequence version 2, entry version 251. CHAIN, DISULFID and SQ.", "Mature EGF contains three annotated intrachain disulfides; other EGF-like domains in the precursor are excluded. Filed mature disulfides: Cys6–Cys20, Cys14–Cys31, Cys33–Cys42."),
+  "leptin": matureChain("leptin", "Canonical mature human leptin; not a specific formulation", 22, 167, 167,
+    "VPIQKVQDDTKTLIKTIVTRINDISHTQSVSSKQKVTGLDFIPGLHPILTLSKMDQTLAVYQQILTSMPSRNVIQISNDLENLRDLLHVLAFSKSCHLPWASGLETLDSLGGVLEASGYSTEVVALSRLQGSLQDMLWQLDLSPGC", "https://www.rcsb.org/fasta/entry/8X85/display",
+    "RCSB PDB 8X85, entity 2, deposited leptin sequence mapped to UniProtKB P41159.", "The mature sequence uses the existing UniProt boundary, independently checked against the deposited FASTA; this is not the modeled coordinate coverage.", [leptinDisulfide]),
+  "parathyroid-hormone": matureChain("parathyroid-hormone", "Canonical mature human parathyroid hormone; not a specific formulation", 32, 115, 115,
+    "SVSEIQLMHNLGKHLNSMERVEWLRKKLQDVHNFVALGAPLAPRDAGSQRPRKKEDNVLVESHEKSLGEADKADVNVLTKAKSQ", "https://pubchem.ncbi.nlm.nih.gov/protein/P01270",
+    "PubChem protein P01270, sequence section; UniProtKB P01270 identity and mature-chain mapping.", "Full mature PTH(1–84), not PTH(1–34) or a recombinant preparation."),
+  "fgf21": matureChain("fgf21", "Canonical mature human fibroblast growth factor 21; not a specific formulation", 29, 209, 209,
+    "HPIPDSSPLLQFGGQVRQRYLYTDDAQQTEAHLEIREDGTVGGAADQSPESLLQLKALKPGVIQILGVKTSRFLCQRPDGALYGSLHFDPEACSFRELLLEDGYNVYQSEAHGLPLHLPGNKSPHRDPAPRGPARFLPLPGLPPALPEPPGILAPQPPDVGSSDPLSMVGPSQGRSPSYAS", "https://rest.uniprot.org/uniprotkb/Q9NSA1.txt",
+    "UniProtKB Q9NSA1, canonical sequence version 1, entry version 189. CHAIN and SQ.", "Full mature native chain; no covalent link annotation is filed here."),
+  "prolactin": matureChain("prolactin", "Canonical mature human prolactin; not a specific formulation", 29, 227, 227,
+    "LPICPGGAARCQVTLRDLFDRAVVLSHYIHNLSSEMFSEFDKRYTHGRGFITKAINSCHTSSLATPEDKEQAQQMNQKDFLSLIVSILRSWNEPLYHLVTEVRGMQEAPEAILSKAVEIEEQTKRLLEGMELIVSQVHPETKENEIYPVWSGLPSLQMADEESRLSAYYNLLHCLRRDSHKIDNYLKLLKCRIIHNNNC", "https://rest.uniprot.org/uniprotkb/P01236.txt",
+    "UniProtKB P01236, canonical sequence version 1, entry version 222. CHAIN, DISULFID and SQ.", "Three annotated disulfides. Partial glycosylation and phosphorylation are reported in the entry; no single glycoform, occupancy, or mass is asserted. Filed mature disulfides: Cys4–Cys11, Cys58–Cys174, Cys191–Cys199."),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */
 export function structuralClaims(slug: string): Source[] {
   const entry = structuralEvidence[slug];
-  return entry ? [entry.claim] : [];
+  return entry ? [entry.claim, ...(entry.support ?? [])] : [];
 }
 
 /** Reject changed or missing passage evidence; the existing review date is not a substitute. */
 export function structuralEvidenceFor(compound: Compound) {
   const entry = structuralEvidence[compound.slug];
   if (!entry) return;
-  const expected = entry.claim;
-  const claim = citedClaims(compound).find(c => c.id === expected.id);
-  if (!claim || claim.placeholder || claim.tier !== "reference" ||
-      claim.source !== expected.source || claim.date !== expected.date || claim.checkedOn !== expected.checkedOn ||
-      claim.url !== expected.url || claim.locator?.url !== expected.locator.url ||
-      claim.locator?.label !== expected.locator.label || claim.scope !== expected.scope ||
-      claim.sequence !== expected.sequence || claim.text !== expected.text) return;
+  const claims = citedClaims(compound);
+  for (const expected of [entry.claim, ...(entry.support ?? [])]) {
+    const claim = claims.find(c => c.id === expected.id);
+    if (!claim || claim.placeholder || claim.tier !== "reference" ||
+        claim.source !== expected.source || claim.date !== expected.date || claim.checkedOn !== expected.checkedOn ||
+        claim.url !== expected.url || claim.locator?.url !== expected.locator.url ||
+        claim.locator?.label !== expected.locator.label || claim.scope !== expected.scope ||
+        claim.sequence !== expected.sequence || claim.text !== expected.text) return;
+  }
+  if (entry.basis.kind === "mature_chain") {
+    const { boundaryClaimId, start, end, count, precursorCount } = entry.basis;
+    const boundary = claims.find(c => c.id === boundaryClaimId);
+    if (!boundary || boundary.placeholder || boundary.tier !== "reference" || !boundary.checkedOn ||
+        !boundary.url?.startsWith("https://www.uniprot.org/uniprotkb/") ||
+        !new RegExp(`positions ${start}[-–]${end}\\b`).test(boundary.text) ||
+        count !== end - start + 1 || end > precursorCount) return;
+  }
   return entry;
 }
 

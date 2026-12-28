@@ -33,3 +33,5 @@ PR 259 adds local atlas topology, provenance and exact motif filters plus recipr
 PR 261 adds the `named` architecture cohort: atlas membership grows to 52, with 80 existing indexed comparison links and 160 reciprocal links. No changes to clinical review semantics, existing discovery events or filter properties.
 
 PR 262 adds the separate `therapeutic` cohort (11 records, 63 total atlas records). There are 94 existing indexed comparisons and 188 reciprocal links. Keep cohort denominators and deployment windows separate; there is no new event or pair indexation.
+
+PR 264 adds the separate `mature` architecture cohort (five canonical mature protein chains; 68 total atlas entries). The 96 existing indexed comparisons provide 192 reciprocal links. Keep deployment windows separate; no new discovery event or indexation.

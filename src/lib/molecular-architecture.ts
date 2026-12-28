@@ -545,16 +545,62 @@ export const architectureTherapeutic: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Eighth cohort: canonical mature chains with independently filed sequence boundaries.
+export const architectureMature: Readonly<Record<string, Architecture>> = {
+  "egf": {
+    sequenceClaimId: "egf-mature-backbone",
+    numbering: "Mature chain positions 1–53; canonical precursor positions 971–1023.",
+    features: [
+      bond([0, 6], [0, 20], "Disulfide · Cys6–Cys20", "egf-mature-backbone"),
+      bond([0, 14], [0, 31], "Disulfide · Cys14–Cys31", "egf-mature-backbone"),
+      bond([0, 33], [0, 42], "Disulfide · Cys33–Cys42", "egf-mature-backbone"),
+      note("Mature EGF contains three annotated intrachain disulfides; other EGF-like domains in the precursor are excluded.", "egf-mature-backbone"),
+    ],
+  },
+  "leptin": {
+    sequenceClaimId: "leptin-mature-backbone",
+    numbering: "Mature chain positions 1–146; canonical precursor positions 22–167.",
+    features: [
+      bond([0, 96], [0, 146], "Disulfide · Cys96–Cys146", "leptin-mature-disulfide"),
+      note("The mature sequence uses the existing UniProt boundary, independently checked against the deposited FASTA; this is not the modeled coordinate coverage.", "leptin-mature-backbone"),
+    ],
+  },
+  "parathyroid-hormone": {
+    sequenceClaimId: "parathyroid-hormone-mature-backbone",
+    numbering: "Mature chain positions 1–84; canonical precursor positions 32–115.",
+    features: [
+      note("Full mature PTH(1–84), not PTH(1–34) or a recombinant preparation.", "parathyroid-hormone-mature-backbone"),
+    ],
+  },
+  "fgf21": {
+    sequenceClaimId: "fgf21-mature-backbone",
+    numbering: "Mature chain positions 1–181; canonical precursor positions 29–209.",
+    features: [
+      note("Full mature native chain; no covalent link annotation is filed here.", "fgf21-mature-backbone"),
+    ],
+  },
+  "prolactin": {
+    sequenceClaimId: "prolactin-mature-backbone",
+    numbering: "Mature chain positions 1–199; canonical precursor positions 29–227.",
+    features: [
+      bond([0, 4], [0, 11], "Disulfide · Cys4–Cys11", "prolactin-mature-backbone"),
+      bond([0, 58], [0, 174], "Disulfide · Cys58–Cys174", "prolactin-mature-backbone"),
+      bond([0, 191], [0, 199], "Disulfide · Cys191–Cys199", "prolactin-mature-backbone"),
+      note("Three annotated disulfides. Partial glycosylation and phosphorylation are reported in the entry; no single glycoform, occupancy, or mass is asserted.", "prolactin-mature-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -593,5 +639,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : "therapeutic" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : "mature" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }
