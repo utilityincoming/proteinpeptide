@@ -66,7 +66,7 @@ function matureChain(slug: string, form: string, start: number, end: number, pre
   };
 }
 const leptinDisulfide: Source = {
-  id: "leptin-mature-disulfide", tier: "reference", source: "Rock et al., Protein Science (1996). PMID 9013735.", date: "1996", checkedOn,
+  id: "leptin-mature-disulfide", tier: "reference", source: "Rock et al., Hormone and Metabolic Research (1996). PMID 9013735. DOI 10.1055/s-2007-979871.", date: "1996", checkedOn,
   url: "https://pubmed.ncbi.nlm.nih.gov/9013735/", locator: { label: "Abstract · intrachain disulfide", url: "https://pubmed.ncbi.nlm.nih.gov/9013735/" },
   scope: "Human leptin mature Cys96–Cys146 disulfide.",
   text: "The study reports experimental evidence for the intrachain disulfide between mature human leptin Cys96 and Cys146.",
@@ -74,7 +74,7 @@ const leptinDisulfide: Source = {
 
 
 const nt3Disulfide: Source = {
-  id: "nt-3-mature-disulfide", tier: "reference", source: "Complete disulfide characterization of recombinant human neurotrophin-3. PMID 8819011.", date: "1996", checkedOn,
+  id: "nt-3-mature-disulfide", tier: "reference", source: "Hui et al., Journal of Protein Chemistry (1996). PMID 8819011. DOI 10.1007/BF01886861.", date: "1996", checkedOn,
   url: "https://pubmed.ncbi.nlm.nih.gov/8819011/", locator: { label: "Abstract · experimental peptide mapping", url: "https://pubmed.ncbi.nlm.nih.gov/8819011/" },
   scope: "Experimentally mapped disulfides of recombinant human NT-3, using mature-chain numbering.",
   text: "Peptide mapping of reduced and non-reduced recombinant human NT-3 identified mature-chain disulfide pairs Cys14–Cys79, Cys57–Cys108 and Cys67–Cys110.",
