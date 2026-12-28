@@ -8,7 +8,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
   const { tracks, molecular, features, sequenceClaim, massClaim, numbering, cohort } = architecture;
   const claimLink = "text-nitrogen underline underline-offset-4";
   return (
-    <figure data-molecular-architecture={compound.slug} data-architecture-pilot={cohort === "pilot" ? compound.slug : undefined} data-architecture-expansion={cohort === "expansion" ? compound.slug : undefined} className="mt-4 border-y border-rule py-4">
+    <figure data-molecular-architecture={compound.slug} data-architecture-pilot={cohort === "pilot" ? compound.slug : undefined} data-architecture-expansion={cohort === "expansion" ? compound.slug : undefined} data-architecture-coverage={cohort === "coverage" ? compound.slug : undefined} className="mt-4 border-y border-rule py-4">
       <figcaption className="font-semibold text-ink">Molecular architecture</figcaption>
       <p className="mt-1 text-sm text-ink-soft">{numbering}</p>
       <div className="mt-3 rounded-lg border border-rule bg-paper p-3">

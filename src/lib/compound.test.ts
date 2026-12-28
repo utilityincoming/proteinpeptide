@@ -38,7 +38,7 @@ import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./ca
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
 import { compoundDescription, compoundTitle } from "./compound-description";
 import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
-import { architectureFor, architecturePilot, architectureExpansion, architectureEdited } from "./molecular-architecture";
+import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureEdited } from "./molecular-architecture";
 import { profileModified } from "./profile-lessons";
 import { recordChangelog } from "./methodology";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
@@ -2218,11 +2218,35 @@ test("study and guide discovery is reciprocal and comparisons require both check
   assert.ok(!trialDiscovery(step).some(group => group.label === "Compare compound records"));
 });
 
+test("the third architecture cohort resolves checked sequences without filling evidence gaps", () => {
+  const expected = {
+    "insulin-lispro": [51, undefined], "insulin-aspart": [51, 5825.8], "insulin-glargine": [53, undefined],
+    ipamorelin: [5, 711.9], "ghrp-2": [6, 818], "ghrp-6": [6, 873],
+    hexarelin: [6, 887], "kisspeptin-10": [10, 1302.4],
+  };
+  assert.deepEqual(Object.keys(architectureCoverage).sort(), Object.keys(expected).sort());
+  for (const [slug, [count, mass]] of Object.entries(expected)) {
+    const record = getCompound(slug)!;
+    const a = architectureFor(record)!;
+    assert.equal(a.cohort, "coverage", slug);
+    assert.equal(a.molecular.count, count, slug);
+    assert.equal(a.molecular.weight, mass, slug);
+    assert.equal(a.massClaim !== undefined, mass !== undefined, slug);
+    assert.equal(architectureEdited(slug), "2026-12-28");
+    assert.equal(architectureFor({ ...record, claims: record.claims.filter(c => c.id !== a.sequenceClaimId) }), undefined);
+    for (const feature of a.features) assert.ok(record.claims.some(c => c.id === feature.claimId && c.checkedOn));
+  }
+  assert.deepEqual(architectureFor(getCompound("insulin-glargine")!)?.tracks.map(t => t.residues.length), [21, 32]);
+  for (const slug of ["insulin-glulisine", "insulin-detemir", "insulin-degludec", "leuprolide", "triptorelin"]) {
+    assert.equal(architectureFor(getCompound(slug)!), undefined, slug);
+  }
+});
+
 test("the molecular atlas includes only resolved monograph architectures and filed annotations", async () => {
   const atlas = molecularAtlas();
-  assert.equal(atlas.length, 24);
+  assert.equal(atlas.length, 32);
   assert.deepEqual(atlas.map(({ record }) => record.slug).sort(),
-    [...Object.keys(architecturePilot), ...Object.keys(architectureExpansion)].sort());
+    [...Object.keys(architecturePilot), ...Object.keys(architectureExpansion), ...Object.keys(architectureCoverage)].sort());
   const entries = atlas.map(({ index }) => index);
   for (const { record, architecture, index } of atlas) {
     assert.equal(index.slug, record.slug);
@@ -2234,8 +2258,8 @@ test("the molecular atlas includes only resolved monograph architectures and fil
   }
   const search = (filters: Partial<typeof emptyAtlasFilters>) =>
     filterAtlas(entries, { ...emptyAtlasFilters, ...filters }).map(entry => entry.slug);
-  assert.equal(search({}).length, 24);
-  assert.deepEqual(search({ backbone: "multiple" }), ["insulin"]);
+  assert.equal(search({}).length, 32);
+  assert.deepEqual(search({ backbone: "multiple" }).sort(), ["insulin", "insulin-aspart", "insulin-glargine", "insulin-lispro"]);
   assert.deepEqual(search({ feature: "ring" }).sort(), ["bremelanotide", "melanotan-ii"]);
   assert.deepEqual(search({ family: "Melanocortin", feature: "bond" }), ["setmelanotide"]);
   assert.deepEqual(search({ query: "Lys17" }), ["retatrutide"]);
@@ -2252,9 +2276,9 @@ test("the molecular atlas includes only resolved monograph architectures and fil
 
 test("comparative architecture covers reviewed dual diagrams without expanding indexation", () => {
   const pairs = reviewedComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second));
-  assert.equal(pairs.length, 71);
+  assert.equal(pairs.length, 141);
   const indexed = atlasComparisonPairs();
-  assert.equal(indexed.length, 37);
+  assert.equal(indexed.length, 54);
   assert.deepEqual(indexed.map(pair => pair.slugs),
     indexableComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second)).map(pair => pair.slugs));
   const indexedPaths = new Set(sitemap().map(item => new URL(item.url).pathname));
@@ -2270,12 +2294,15 @@ test("comparative architecture covers reviewed dual diagrams without expanding i
     aligned++;
     for (const side of ["first", "second"] as const) {
       const residues = alignment.columns.flatMap(c => c[side] ? [c[side]!] : []);
-      assert.deepEqual(residues.map(r => r.token), comparison[side].tracks[0].residues);
-      assert.deepEqual(residues.map(r => r.position), residues.map((_, index) => index + 1));
+      for (const track of comparison[side].tracks) {
+        const chain = alignment.method === "insulin_chains" ? residues.filter(r => r.chain === track.name) : residues;
+        assert.deepEqual(chain.map(r => r.token), track.residues);
+        assert.deepEqual(chain.map(r => r.position), chain.map((_, index) => index + 1));
+      }
     }
     assert.equal(Object.values(alignment.counts).reduce((n, count) => n + count, 0), alignment.columns.length);
   }
-  assert.equal(aligned, 25);
+  assert.equal(aligned, 37);
   const first = getCompound("semaglutide")!, second = getCompound("tirzepatide")!;
   assert.equal(comparativeArchitecture({ ...first, claims: first.claims.filter(c => c.id !== "semaglutide-identity") }, second), undefined);
   assert.equal(comparativeArchitecture(first, getCompound("oxytocin")!), undefined);
@@ -2288,6 +2315,15 @@ test("token alignments preserve nonstandard residues and local positions in mapp
     ["Aib", "A", "D-Phe"], ["Aib", null, "D-Phe"],
   ]);
   const align = (a: string, b: string) => comparativeArchitecture(getCompound(a)!, getCompound(b)!)!.alignment!;
+  const lispro = align("insulin", "insulin-lispro");
+  assert.equal(lispro.method, "insulin_chains");
+  assert.deepEqual(lispro.counts, { match: 49, different: 2, first_only: 0, second_only: 0 });
+  assert.deepEqual(lispro.differences.map(d => d.second), [[{ position: 28, token: "K", chain: "Chain B" }], [{ position: 29, token: "P", chain: "Chain B" }]]);
+  const glargine = align("insulin", "insulin-glargine");
+  assert.deepEqual(glargine.counts, { match: 50, different: 1, first_only: 0, second_only: 2 });
+  assert.deepEqual(glargine.differences[0].second, [{ position: 21, token: "G", chain: "Chain A" }]);
+  assert.deepEqual(glargine.differences[1].second, [{ position: 31, token: "R", chain: "Chain B" }, { position: 32, token: "R", chain: "Chain B" }]);
+  assert.equal(align("ghrp-6", "hexarelin").counts.different, 1);
   const fragment = align("hgh", "hgh-fragment-176-191");
   assert.equal(fragment.method, "hgh_window");
   assert.deepEqual(fragment.counts, { match: 16, different: 0, first_only: 175, second_only: 0 });
