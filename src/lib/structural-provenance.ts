@@ -233,7 +233,7 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
     "UniProtKB P01133, canonical sequence version 2, entry version 251. CHAIN, DISULFID and SQ.", "Mature EGF contains three annotated intrachain disulfides; other EGF-like domains in the precursor are excluded. Filed mature disulfides: Cys6–Cys20, Cys14–Cys31, Cys33–Cys42."),
   "leptin": matureChain("leptin", "Canonical mature human leptin; not a specific formulation", 22, 167, 167,
     "VPIQKVQDDTKTLIKTIVTRINDISHTQSVSSKQKVTGLDFIPGLHPILTLSKMDQTLAVYQQILTSMPSRNVIQISNDLENLRDLLHVLAFSKSCHLPWASGLETLDSLGGVLEASGYSTEVVALSRLQGSLQDMLWQLDLSPGC", "https://www.rcsb.org/fasta/entry/8X85/display",
-    "RCSB PDB 8X85, entity 2, deposited leptin sequence mapped to UniProtKB P41159.", "The mature sequence uses the existing UniProt boundary, independently checked against the deposited FASTA; this is not the modeled coordinate coverage.", [leptinDisulfide]),
+    "RCSB PDB 8X85, entity 2, deposited leptin sequence mapped to UniProtKB P41159.", "The deposited FASTA supports the mapped mature sequence. Modeled coordinate coverage may differ.", [leptinDisulfide]),
   "parathyroid-hormone": matureChain("parathyroid-hormone", "Canonical mature human parathyroid hormone; not a specific formulation", 32, 115, 115,
     "SVSEIQLMHNLGKHLNSMERVEWLRKKLQDVHNFVALGAPLAPRDAGSQRPRKKEDNVLVESHEKSLGEADKADVNVLTKAKSQ", "https://pubchem.ncbi.nlm.nih.gov/protein/P01270",
     "PubChem protein P01270, sequence section; UniProtKB P01270 identity and mature-chain mapping.", "Full mature PTH(1–84), not PTH(1–34) or a recombinant preparation."),

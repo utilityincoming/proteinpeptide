@@ -562,7 +562,7 @@ export const architectureMature: Readonly<Record<string, Architecture>> = {
     numbering: "Mature chain positions 1–146; canonical precursor positions 22–167.",
     features: [
       bond([0, 96], [0, 146], "Disulfide · Cys96–Cys146", "leptin-mature-disulfide"),
-      note("The mature sequence uses the existing UniProt boundary, independently checked against the deposited FASTA; this is not the modeled coordinate coverage.", "leptin-mature-backbone"),
+      note("The deposited FASTA supports the mapped mature sequence. Modeled coordinate coverage may differ.", "leptin-mature-backbone"),
     ],
   },
   "parathyroid-hormone": {
