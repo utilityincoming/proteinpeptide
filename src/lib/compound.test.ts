@@ -1,4 +1,5 @@
 import { structuralProvenanceReport } from "./structural-provenance-report";
+import { structuralCoverageReport, structuralCoverageRow } from "./structural-coverage";
 import { applyInsulinDelta, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
 import { comparativeArchitecture, atlasComparisonPairs, atlasRelatedComparisons } from "./comparison-architecture";
 import { alignTokenPair } from "./sequence-alignment";
@@ -43,7 +44,7 @@ import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from ".
 import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureEdited } from "./molecular-architecture";
 import { profileModified } from "./profile-lessons";
 import { recordChangelog } from "./methodology";
-import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
+import { citedClaims, dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
   const empty = {
@@ -2476,4 +2477,66 @@ test("atlas relationships are reciprocal links only to previously indexed compar
   }
   assert.ok(relationships.get("pasireotide")!.every(link => !link.aligned));
   assert.equal(relationships.get("ganirelix")!.find(link => link.slug === "cetrorelix")?.aligned, true);
+});
+
+test("structural coverage accounts for the complete catalog without publishing review candidates", () => {
+  const report = structuralCoverageReport(compounds);
+  assert.deepEqual(report.errors, []);
+  assert.equal(report.records, 125);
+  assert.equal(report.illustrated, 45);
+  assert.equal(report.unillustrated, 80);
+  assert.equal(new Set(report.rows.map(row => row.slug)).size, 125);
+  assert.equal(Object.values(report.lanes).reduce((n, count) => n + count, 0), report.records);
+  assert.deepEqual(report.lanes, {
+    illustrated: 45, notation_review: 7, peptide_identity_review: 11,
+    mapped_protein_review: 48, protein_identity_review: 1, product_form_review: 9,
+    scope_review: 4, manual_review: 0,
+  });
+  assert.deepEqual(report.rows.filter(row => row.lane === "notation_review").map(row => row.slug),
+    ["dsip", "epitalon", "ll-37", "mots-c", "selank", "semax", "thymosin-alpha-1"]);
+  assert.deepEqual(report.rows.filter(row => row.lane === "peptide_identity_review").map(row => row.slug),
+    ["abaloparatide", "cosyntropin", "desmopressin", "etelcalcetide", "exenatide", "glucagon", "linaclotide", "lixisenatide", "plecanatide", "teduglutide", "teriparatide"]);
+  assert.equal(report.families.reduce((n, family) => n + family.records, 0), report.records);
+  assert.equal(report.families.reduce((n, family) => n + family.illustrated, 0), report.illustrated);
+  assert.equal(report.families.find(family => family.family === "endocrine")?.illustrated, 0);
+  const atlas = new Set(molecularAtlas().map(({ record }) => record.slug));
+  for (const row of report.rows) {
+    assert.equal(atlas.has(row.slug), row.lane === "illustrated", row.slug);
+    const claims = citedClaims(getCompound(row.slug)!);
+    for (const source of row.sources) {
+      const claim = claims.find(claim => claim.id === source.id)!;
+      assert.equal(claim.checkedOn, source.checkedOn);
+      assert.equal(new URL(claim.locator?.url ?? claim.url!).href, source.url);
+    }
+  }
+  assert.ok(structuralCoverageReport([...compounds, compounds[0]]).errors.some(error => error.includes("Duplicate")));
+});
+
+test("coverage research lanes fail closed on missing passages, source scope and product differences", () => {
+  const row = (slug: string) => structuralCoverageRow(getCompound(slug)!);
+  assert.equal(row("tb-500").lane, "scope_review");
+  assert.equal(row("tb-500").exactFiledNotation, true);
+  assert.equal(row("humanin").lane, "scope_review");
+  assert.equal(row("shlp2").lane, "scope_review");
+  assert.equal(row("calcitonin").lane, "scope_review");
+  assert.equal(row("dulaglutide").lane, "product_form_review");
+  assert.equal(row("palifermin").precursorCount, 194);
+  assert.equal(row("palifermin").filedCount, undefined);
+  assert.equal(row("follistatin").lane, "protein_identity_review");
+  assert.deepEqual(row("egf").coordinates, [{ claimId: "egf-uniprot", start: 971, end: 1023 }]);
+  assert.deepEqual(row("relaxin-1").coordinates, [{ claimId: "relaxin-1-uniprot", start: 23, end: 53 }, { claimId: "relaxin-1-uniprot", start: 163, end: 185 }]);
+  assert.equal(row("exenatide").filedCount, 39);
+  assert.equal(row("exenatide").exactFiledNotation, false);
+  assert.equal(structuralCoverageRow({ ...getCompound("exenatide")!, kind: "protein" }).lane, "manual_review");
+  const named = getCompound("selank")!;
+  for (const patch of [{ checkedOn: undefined }, { placeholder: true }, { url: "http://example.com" }]) {
+    const changed = structuralCoverageRow({ ...named, claims: named.claims.map(claim => claim.tier === "reference" ? { ...claim, ...patch } : claim) });
+    assert.equal(changed.exactFiledNotation, false);
+    assert.equal(changed.lane, "manual_review");
+    assert.equal(changed.sources.length, 0);
+  }
+  const insulin = getCompound("insulin")!;
+  const invalid = { ...insulin, claims: insulin.claims.filter(claim => claim.id !== "insulin-uniprot") };
+  assert.notEqual(structuralCoverageRow(invalid).lane, "illustrated");
+  assert.ok(structuralCoverageReport(compounds.map(record => record.slug === "insulin" ? invalid : record)).errors.length > 0);
 });

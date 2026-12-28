@@ -18,3 +18,5 @@ Tests cover exact atlas membership, filters, claim targets, initial HTML, metada
 - **Relationships:** the 79 existing indexed comparison pages supply 158 reciprocal links on 41 cards. These distinguish an available residue alignment from a side-by-side schematic. No new pair is indexed or inferred. The original comparison directory remains available.
 
 All controls combine locally and clear together. No motif or filter text is sent in analytics or added to URLs. All 45 cards, recorded topology, source types and related links are present before JavaScript; only filtering and match positions require it. No new clinical or molecular claims are introduced.
+
+PR 260 adds the offline [structural coverage intelligence report](structural-coverage-report.md) covering all 125 catalog records. The 80 unillustrated records are editorial review candidates, not atlas entries. Generate JSON with `npm run report:coverage`; refresh the committed review inventory with `npm run report:coverage -- --write`, and verify it with `npm run check:coverage`.

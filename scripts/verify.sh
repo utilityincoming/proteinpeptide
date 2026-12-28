@@ -13,6 +13,7 @@ npm run lint
 npm run typecheck
 npm test
 npm run check:evidence
+npm run check:coverage
 python3 -B -m unittest discover -s scripts -p test_pubmed.py
 npm run build
 npm run check:voice

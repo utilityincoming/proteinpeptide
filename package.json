@@ -11,6 +11,8 @@
     "check:evidence": "tsx scripts/validate-evidence.ts",
     "report:evidence": "tsx scripts/evidence-reports.ts",
     "report:structure": "tsx scripts/report-structural-provenance.ts",
+    "report:coverage": "tsx scripts/report-structural-coverage.ts",
+    "check:coverage": "tsx scripts/report-structural-coverage.ts --check",
     "check:cards": "tsx scripts/check-cards.ts",
     "check:freshness": "NODE_ENV=production tsx scripts/check-freshness.ts",
     "check:voice": "node scripts/check-voice.mjs",
