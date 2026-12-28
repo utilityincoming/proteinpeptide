@@ -29,3 +29,5 @@ Unit tests verify the allowed routes, placements, section/reference categories, 
 PR 258 adds a separate `chemistry` architecture cohort without altering the prior cohort definitions or event schema. The atlas now has 45 illustrated records and 79 links to already indexed comparisons.
 
 PR 259 adds local atlas topology, provenance and exact motif filters plus reciprocal links to the existing 79 indexed comparisons. No new events or properties are emitted; motif queries, results, residues and filters are not added to analytics or URLs.
+
+PR 261 adds the `named` architecture cohort: atlas membership grows to 52, with 80 existing indexed comparison links and 160 reciprocal links. No changes to clinical review semantics, existing discovery events or filter properties.

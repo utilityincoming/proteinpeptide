@@ -28,6 +28,22 @@ function label(id: string, product: string, setid: string, date: string, section
   };
 }
 
+// Registry counterparts can document the sequence separately from the preferred free-peptide mass record.
+function namedRegistry(slug: string, form: string, count: number, mass: number, massCid: number,
+  sequenceCid: number, sequence: string, text: string, passage = "Biologic Description · IUPAC Condensed"): StructuralEvidence {
+  const url = `https://pubchem.ncbi.nlm.nih.gov/compound/${sequenceCid}`;
+  return {
+    form, basis: { kind: "sequence", count }, revision: "registry",
+    massClaimId: slug + "-pubchem", massUrl: `https://pubchem.ncbi.nlm.nih.gov/compound/${massCid}`, mass,
+    claim: {
+      id: slug + "-backbone", tier: "reference", source: `PubChem CID ${sequenceCid}. Registry lookup · ${passage}.`,
+      date: checkedOn, checkedOn, url, locator: { label: passage, url },
+      scope: "Registry-defined covalent peptide backbone, terminal groups and molecular form; not experimental three-dimensional structure or clinical evidence.",
+      sequence, text,
+    },
+  };
+}
+
 /**
  * Reviewed transcriptions, not generated sequences or live source assertions.
  * A dated label is not an immutable archive; never invent a verified version.
@@ -141,6 +157,13 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
       text: "The MeSH chemical name and ChEBI description identify a six-unit head-to-tail peptide ring, with (4R)-hydroxyproline bearing an aminoethyl carbamate, L-phenylglycine, D-tryptophan, lysine, O-benzyl-L-tyrosine and L-phenylalanine. Display numbering follows the MeSH name, not native somatostatin numbering.",
     },
   },
+  "thymosin-alpha-1": namedRegistry("thymosin-alpha-1", "N-acetylated thymalfasin peptide, excluding acetate counterion", 28, 3108.3, 16130571, 146680110, "Ac-Ser-Asp-Ala-Ala-Val-Asp-Thr-Ser-Ser-Glu-Ile-Thr-Thr-Lys-Asp-Leu-Lys-Glu-Lys-Lys-Glu-Val-Val-Glu-Glu-Ala-Glu-Asn-OH", "The acetate entry identifies thymalfasin (CID 16130571) as the parent and describes a 28-position acetylated peptide with a free terminal carboxyl group. The acetic acid component is separate from the covalent N-acetyl group and is excluded from the depicted peptide and parent registry mass.", "Parent compound and Biologic Description · IUPAC Condensed"),
+  "ll-37": namedRegistry("ll-37", "Human LL-37 peptide, not full-length cathelicidin precursor", 37, 4493, 16198951, 134611881, "H-Leu-Leu-Gly-Asp-Phe-Phe-Arg-Lys-Ser-Lys-Glu-Lys-Ile-Gly-Lys-Glu-Phe-Lys-Arg-Ile-Val-Gln-Arg-Ile-Lys-Asp-Phe-Leu-Arg-Asn-Leu-Val-Pro-Arg-Thr-Glu-Ser-OH", "The human-cathelicidin registry entry identifies the 37-residue chain with unblocked amino and carboxyl termini and links to the preferred LL-37 record. Both entries report the same molecular formula and registry mass; only the peptide, not the precursor or a modified derivative, is depicted.", "Biologic Description · IUPAC Condensed; linked preferred record"),
+  "mots-c": namedRegistry("mots-c", "Registry-defined human MOTS-c free peptide, excluding counterions", 16, 2174.6, 146675088, 146675088, "H-Met-Arg-Trp-Gln-Glu-Met-Gly-Tyr-Ile-Phe-Tyr-Pro-Arg-Lys-Leu-Arg-OH", "The biologic description specifies a 16-residue backbone with uncapped amino and carboxyl termini. This identifies the registered chemical entity, not the presence, activity or effective amount of a peptide in a particular tissue or product."),
+  "selank": namedRegistry("selank", "Registry-defined Selank free peptide, excluding counterions", 7, 751.9, 11765600, 11765600, "H-Thr-Lys-Pro-Arg-Pro-Gly-Pro-OH", "The biologic description identifies the seven-position chain with free amino and carboxyl termini, including the Pro–Gly–Pro segment at positions 5–7. The depicted substance excludes modified derivatives."),
+  "semax": namedRegistry("semax", "Registry-defined Semax free peptide, excluding counterions", 7, 813.9, 9811102, 9811102, "H-Met-Glu-His-Phe-Pro-Gly-Pro-OH", "The biologic description specifies seven positions with free amino and carboxyl termini, including the Pro–Gly–Pro segment at positions 5–7. The registry names the molecule an ACTH (4–7) extension, not the full ACTH chain."),
+  "epitalon": namedRegistry("epitalon", "Registry-defined Epitalon tetrapeptide, excluding counterions", 4, 390.35, 219042, 219042, "H-Ala-Glu-Asp-Gly-OH", "The biologic description identifies four peptide positions with unblocked amino and carboxyl termini. This specifies the registered tetrapeptide rather than a tissue extract or other formulation."),
+  "dsip": namedRegistry("dsip", "Registry-defined delta sleep-inducing peptide (DSIP), excluding counterions", 9, 848.8, 68816, 68816, "H-Trp-Ala-Gly-Gly-Asp-Ala-Ser-Gly-Glu-OH", "The biologic description specifies nine peptide positions with free amino and carboxyl termini and a conventional alpha-aspartyl residue at position 5. It does not identify a beta-aspartyl analog or establish a clinical sleep effect."),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */

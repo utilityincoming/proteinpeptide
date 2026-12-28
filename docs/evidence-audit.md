@@ -20,11 +20,11 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 | --- | --- | --- | --- |
 | Proteins | 66 | 247 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 154 | approved 31, discontinued 1 |
-| Research-use-only peptides | 27 | 105 | research use only 27 |
+| Research-use-only peptides | 27 | 112 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 174 | 125 |
+| REF | 181 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -35,9 +35,9 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
-| Registry lookup | 120 | 2026-11-20 | 2026-12-28 |
+| Registry lookup | 127 | 2026-11-20 | 2026-12-28 |
 | Publication or label | 386 | 1978-05 | 2026-12-23 |
-| Passage check | 506 | 2026-11-28 | 2026-12-28 |
+| Passage check | 513 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
@@ -137,13 +137,13 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Melanotan II](https://proteinpeptide.com/compounds/melanotan-ii) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-16 | 7 | 1024.2 |
 | [BPC-157](https://proteinpeptide.com/compounds/bpc-157) | research use only | REF, CLIN, PRE | 3 | 2026-11-23 | 2026-12-16 | 15 | 1419.5 |
 | [TB-500](https://proteinpeptide.com/compounds/tb-500) | research use only | REF, PRE | 3 | 2026-11-23 | 2026-12-14 | 7 | 889 |
-| [Thymosin alpha-1](https://proteinpeptide.com/compounds/thymosin-alpha-1) | research use only | REF, CLIN, PRE | 5 | 2026-11-23 | 2026-12-15 | 28 | 3108.3 |
-| [LL-37](https://proteinpeptide.com/compounds/ll-37) | research use only | REF, CLIN, PRE | 3 | 2026-11-23 | 2026-12-16 | 37 | 4493 |
-| [Selank](https://proteinpeptide.com/compounds/selank) | research use only | REF, CLIN, PRE | 5 | 2026-11-23 | 2026-12-16 | 7 | 751.9 |
-| [Semax](https://proteinpeptide.com/compounds/semax) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-16 | 7 | 813.9 |
-| [Epitalon](https://proteinpeptide.com/compounds/epitalon) | research use only | REF, CLIN, PRE | 5 | 2026-11-23 | 2026-12-16 | 4 | 390.35 |
-| [DSIP](https://proteinpeptide.com/compounds/dsip) | research use only | REF, CLIN | 3 | 2026-11-23 | 2026-12-16 | 9 | 848.8 |
-| [MOTS-c](https://proteinpeptide.com/compounds/mots-c) | research use only | REF, CLIN, PRE | 3 | 2026-11-23 | 2026-12-16 | 16 | 2174.6 |
+| [Thymosin alpha-1](https://proteinpeptide.com/compounds/thymosin-alpha-1) | research use only | REF, CLIN, PRE | 6 | 2026-11-23 | 2026-12-28 | 28 | 3108.3 |
+| [LL-37](https://proteinpeptide.com/compounds/ll-37) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-28 | 37 | 4493 |
+| [Selank](https://proteinpeptide.com/compounds/selank) | research use only | REF, CLIN, PRE | 6 | 2026-11-23 | 2026-12-28 | 7 | 751.9 |
+| [Semax](https://proteinpeptide.com/compounds/semax) | research use only | REF, CLIN, PRE | 5 | 2026-11-23 | 2026-12-28 | 7 | 813.9 |
+| [Epitalon](https://proteinpeptide.com/compounds/epitalon) | research use only | REF, CLIN, PRE | 6 | 2026-11-23 | 2026-12-28 | 4 | 390.35 |
+| [DSIP](https://proteinpeptide.com/compounds/dsip) | research use only | REF, CLIN | 4 | 2026-11-23 | 2026-12-28 | 9 | 848.8 |
+| [MOTS-c](https://proteinpeptide.com/compounds/mots-c) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-28 | 16 | 2174.6 |
 | [Humanin](https://proteinpeptide.com/compounds/humanin) | research use only | REF, CLIN, PRE | 5 | none | 2026-12-16 | 24 | none |
 | [SHLP2](https://proteinpeptide.com/compounds/shlp2) | research use only | REF, CLIN, PRE | 4 | none | 2026-12-16 | 26 | none |
 | [Cagrilintide](https://proteinpeptide.com/compounds/cagrilintide) | research use only | REF, CLIN, PRE | 3 | none | 2026-12-14 | 37 | none |
