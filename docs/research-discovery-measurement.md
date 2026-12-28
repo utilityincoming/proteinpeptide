@@ -41,3 +41,5 @@ PR 265 adds the separate `neurotrophic` cohort (four records; 72 total atlas ent
 PR 266 adds the `fgf` cohort (three records; 75 total atlas entries). 103 existing indexed comparisons provide 206 reciprocal links. No new event or indexation.
 
 PR 267 adds the `igfbp` cohort (two records; 77 total atlas entries). 104 existing indexed comparisons provide 208 reciprocal links. No new event or indexation.
+
+PR 268 adds the `globin` cohort (four records; 81 total atlas entries). 110 existing indexed comparisons provide 220 reciprocal links. No new event or indexation.

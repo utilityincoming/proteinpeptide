@@ -270,6 +270,18 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   "igfbp-3": matureChain("igfbp-3", "Human IGFBP-3 canonical mature chain (isoform 1); no assigned proteoform", 28, 291, 291,
     "GASSAGLGPVVRCEPCDARALAQCAPPPAVCAELVREPGCGCCLTCALSEGQPCGIYTERCGSGLRCQPSPDEARPLQALLDGRGLCVNASAVSRLRAYLLPAPPAPGNASESEEDRSAGSVESPSVSSTHRVSDPKFHPLHSKIIIIKKGHAKDSQRYKVDYESQSTDTQNFSSESKRETEYGPCRREMEDTLNHLKFLNVLSPRGVHIPNCDKKGFYKKKQCRPSKGRKRGFCWCVDKYGQPLPGYTTKGKEDVHCYSMQSK", "https://rest.uniprot.org/uniprotkb/P17936.txt",
     "UniProtKB P17936, canonical sequence version 2, entry version 250. CHAIN, DOMAIN, DISULFID and SQ.", "Canonical isoform 1 only. PROSITE-annotated domains: 9–90 and 183–258; predicted IGF-binding region 1–107. Nine disulfides carry experimental evidence from the ternary complex structure PDB 7WRQ. N-glycosylation sites 89, 109 and 172 are annotated."),
+  "hemoglobin-alpha": matureChain("hemoglobin-alpha", "Selected canonical human hemoglobin alpha chain; no assembly or cofactor mass", 2, 142, 142,
+    "VLSPADKTNVKAAWGKVGAHAGEYGAEALERMFLSFPTTKTYFPHFDLSHGSAQVKGHGKKVADALTNAVAHVDDMPNALSALSDLHAHKLRVDPVNFKLLSHCLLVTLAAHLPAEFTPAVHASLDKFLASVSTVLTSKYR", "https://rest.uniprot.org/uniprotkb/P69905.txt",
+    "UniProtKB P69905, canonical sequence version 2, entry version 220. CHAIN, BINDING and SQ.", "Source maps oxygen-associated His58 and proximal heme iron site His87 using PROSITE rules. This selected alpha chain is not the alpha2-beta2 hemoglobin assembly."),
+  "hemoglobin-beta": matureChain("hemoglobin-beta", "Selected canonical human hemoglobin beta chain; no assembly or cofactor mass", 2, 147, 147,
+    "VHLTPEEKSAVTALWGKVNVDEVGGEALGRLLVVYPWTQRFFESFGDLSTPDAVMGNPKVKAHGKKVLGAFSDGLAHLDNLKGTFATLSELHCDKLHVDPENFRLLGNVLVCVLAHHFGKEFTPPVQAAYQKVVAGVANALAHKYH", "https://rest.uniprot.org/uniprotkb/P68871.txt",
+    "UniProtKB P68871, canonical sequence version 2, entry version 220. CHAIN, BINDING and SQ.", "Filed heme sites map to distal His63 and proximal His92. The 2,3-bisphosphoglycerate contact sites are mature positions 1, 2, 82 and 143. The beta chain is shown alone."),
+  "myoglobin": matureChain("myoglobin", "Selected canonical human myoglobin chain; no assembly or cofactor mass", 2, 154, 154,
+    "GLSDGEWQLVLNVWGKVEADIPGHGQEVLIRLFKGHPETLEKFDKFKHLKSEDEMKASEDLKKHGATVLTALGGILKKKGHHEAEIKPLAQSHATKHKIPVKYLEFISECIIQVLQSKHPGDFGADAQGAMNKALELFRKDMASNYKELGFQG", "https://rest.uniprot.org/uniprotkb/P02144.txt",
+    "UniProtKB P02144, canonical sequence version 2, entry version 219. CHAIN, BINDING and SQ.", "His64 has oxygen and nitrite annotations based on similarity; the oxygen site also has PROSITE support. The proximal heme His93 has experimental backing (PDB 3RGK)."),
+  "neuroglobin": matureChain("neuroglobin", "Selected canonical human neuroglobin chain; no assembly or cofactor mass", 1, 151, 151,
+    "MERPEPELIRQSWRAVSRSPLEHGTVLFARLFALEPDLLPLFQYNCRQFSSPEDCLSSPEFLDHIRKVMLVIDAAVTNVEDLSSLEEYLASLGRKHRAVGVKLSSFSTVGESLLYMLEKCLGPAFTPATRAAWSQLYGAVVQAMSRGWDGE", "https://rest.uniprot.org/uniprotkb/Q9NPG2.txt",
+    "UniProtKB Q9NPG2, canonical sequence version 1, entry version 183. CHAIN, BINDING, DISULFID and SQ.", "His64 and His96 are experimentally supported heme sites. Cys46–Cys55 is a redox-sensitive disulfide supported by experiments including PDB 4MPM. The bridge is not asserted to occupy every redox state."),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */
