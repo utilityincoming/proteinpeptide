@@ -60,9 +60,9 @@ function parseNotation(notation?: string) {
   if (!notation) return;
   const backbone = notation.replace(/^(?:H|Ac)-/, "").replace(/-(?:OH|NH2|NH-Et)$/, "");
   const linear = backbone.replace(/Cyclo\[([^\[\]]+)\]/, "$1");
-  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Ser\(tBu\)|D-His\(Bn\)|D-4-Cl-Phe|D-3-Pal|D-Cit|D-hArg\(Et2\)|hArg\(Et2\)|Hyp\(AEC\)|Tyr\(Bn\)|AzaGly|Phg|D-Trp|D-Phe|D-Ala|D-Leu|Thr-ol|pGlu|Ac4c|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
+  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Ser\(tBu\)|D-His\(Bn\)|D-4-Cl-Phe|D-3-Pal|D-Cit|D-hArg\(Et2\)|hArg\(Et2\)|Hyp\(AEC\)|Tyr\(Bn\)|AzaGly|Phg|deamino-Cys|D-Cys|D-Arg|D-Trp|D-Phe|D-Ala|D-Leu|Thr-ol|pGlu|Ac4c|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
   if (!parts || parts.join("-") !== linear) return;
-  const modified = ["Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe", "D-Leu", "pGlu", "Thr-ol", "D-Ser(tBu)", "D-His(Bn)", "AzaGly", "D-4-Cl-Phe", "D-3-Pal", "D-Cit", "D-hArg(Et2)", "hArg(Et2)", "Hyp(AEC)", "Phg", "Tyr(Bn)"];
+  const modified = ["deamino-Cys", "D-Cys", "D-Arg", "Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe", "D-Leu", "pGlu", "Thr-ol", "D-Ser(tBu)", "D-His(Bn)", "AzaGly", "D-4-Cl-Phe", "D-3-Pal", "D-Cit", "D-hArg(Et2)", "hArg(Et2)", "Hyp(AEC)", "Phg", "Tyr(Bn)"];
   if (!parts.every(part => Object.hasOwn(aminoAcids, part) || modified.includes(part))) return;
   return parts;
 }
@@ -81,18 +81,22 @@ export function identitySources(compound: Compound) {
 
 export function molecularData(compound: Compound) {
   const claims = citedClaims(compound).filter((claim) => claim.tier === "reference" && !claim.placeholder);
-  const registry = claims.find((claim) => /molecular weight|sequence recorded there/i.test(claim.text));
+  const filed = structuralEvidenceFor(compound);
+  // Use the verified form-specific mass claim when an older registry record conflicts with the product label.
+  const registry = (filed ? claims.find(claim => claim.id === filed.massClaimId && /molecular weight/i.test(claim.text)) : undefined) ?? claims.find((claim) => /molecular weight|sequence recorded there/i.test(claim.text));
   const text = registry?.text ?? "";
   const formula = text.match(/molecular formula ([A-Za-z0-9]+),/)?.[1];
   const mass = text.match(/molecular weight ([\d.]+) g\/mol/)?.[1];
-  const filed = structuralEvidenceFor(compound);
   // A separately checked molecule-specific registry/label passage takes precedence over older notation-only claims.
   const sequenceClaim = (filed?.claim.sequence ? claims.find(claim => claim.id === filed.claim.id) : undefined) ?? claims.find((claim) => claim.sequence &&
     (claim.id !== structuralEvidence[compound.slug]?.claim.id || filed));
   const notation = sequenceClaim?.sequence ?? (compound.slug === "oxytocin"
     ? OXYTOCIN_RESIDUES.map(([symbol]) => symbol).join("-")
     : text.match(/The sequence recorded there is ([^.]+)\./)?.[1]);
-  const residues = notation?.replace(/^H-|-(?:OH|NH2)$/g, "").split("-") ?? [];
+  // A chemically attached L-cysteine is not a sequential peptide residue. Only the exact filed conjugate may be split.
+  const attached = filed?.basis.kind === "cysteine_conjugate" ? "." + filed.basis.attached : undefined;
+  const backboneNotation = attached && notation?.endsWith(attached) ? notation.slice(0, -attached.length) : notation;
+  const residues = backboneNotation?.replace(/^H-|-(?:OH|NH2)$/g, "").split("-") ?? [];
   // A modified residue or bond notation stays in its original form.
   const standard = residues.length > 0 && residues.every((residue) => Object.hasOwn(aminoAcids, residue));
   const delta = filed?.basis.kind === "insulin_delta" ? applyInsulinDelta(INSULIN_CHAINS[1].sequence, filed.basis.changes) : undefined;
@@ -108,7 +112,7 @@ export function molecularData(compound: Compound) {
   // A registry precursor can differ from the molecule named on the page.
   const precursorCount = claims.map(c => c.text.match(/precursor length (\d+) amino acids/i)?.[1]).find(Boolean);
   const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein|erythropoiesis-stimulating protein)| residues\.)/;
-  const residueLabels = parseNotation(notation);
+  const residueLabels = parseNotation(backboneNotation);
   const tokens = residueLabels?.map(part => aminoAcids[part] ?? part);
   const countSource = chains.length || tokens?.length
     ? sequenceSource
@@ -122,7 +126,7 @@ export function molecularData(compound: Compound) {
     formulaSource: formula ? sourceDetails(registry) : undefined,
     weightSource: mass ? sourceDetails(registry) : undefined,
     sequenceSource: sourceDetails(sequenceSource),
-    countBasis: chains.length || tokens?.length ? "Counted from sequence"
+    countBasis: attached && tokens?.length ? "Counted from peptide backbone; attached L-cysteine excluded" : chains.length || tokens?.length ? "Counted from sequence"
       : countSource && "text" in countSource && countSource.text.includes("a span of ")
         ? "Calculated from chain positions" : "Reported in reference",
     countSource: sourceDetails(countSource),

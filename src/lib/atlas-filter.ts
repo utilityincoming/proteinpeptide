@@ -2,7 +2,8 @@ import { normalizeSearch } from "./search-text";
 
 export const atlasBackbones = { single: "One displayed chain", multiple: "Multiple displayed chains" } as const;
 export const atlasFeatures = {
-  bond: "Disulfides",
+  bond: "Backbone disulfide links",
+  conjugate: "Disulfide-linked external moiety",
   ring: "Cyclic links",
   marker: "Marked residues or modifications",
   note: "Structural notes",
@@ -12,6 +13,7 @@ export const atlasTopologies = {
   side_chain: "Side-chain cyclic link",
   intra_disulfide: "Intrachain disulfide",
   inter_disulfide: "Interchain disulfide",
+  external_disulfide: "External disulfide conjugate",
   unannotated: "No filed closure annotation",
 } as const;
 export const atlasProvenance = {

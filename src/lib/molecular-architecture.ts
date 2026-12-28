@@ -7,6 +7,7 @@ type Feature =
   | { kind: "bond"; from: Position; to: Position; label: string; claimId: string }
   | { kind: "ring"; from: Position; to: Position; label: string; claimId: string; closure?: "backbone" }
   | { kind: "marker"; at: Position; residue: string; label: string; claimId: string }
+  | { kind: "conjugate"; at: Position; residue: "D-Cys"; attached: "L-Cys"; label: string; claimId: string }
   | { kind: "note"; label: string; claimId: string };
 
 type Architecture = {
@@ -451,16 +452,109 @@ export const architectureNamed: Readonly<Record<string, Architecture>> = {
   "dsip": namedPeptide("dsip", 9),
 };
 
+// Seventh cohort: reviewed therapeutic structures, including separate attached cysteine.
+export const architectureTherapeutic: Readonly<Record<string, Architecture>> = {
+  abaloparatide: {
+    sequenceClaimId: "abaloparatide-backbone", massClaimId: "abaloparatide-pubchem",
+    numbering: "Peptide positions 1–34; formulation components and counterions excluded.",
+    features: [
+      marker([0, 29], "Aib", "α-aminoisobutyric acid · position 29", "abaloparatide-backbone"),
+      marker([0, 34], "A", "C-terminal alaninamide · Ala34", "abaloparatide-backbone"),
+    ],
+  },
+  cosyntropin: {
+    sequenceClaimId: "cosyntropin-backbone", massClaimId: "cosyntropin-backbone",
+    numbering: "Peptide positions 1–24; formulation components and counterions excluded.",
+    features: [
+      note("Cortrosyn label-defined ACTH(1–24); registry stereochemistry conflicts with the product label", "cosyntropin-backbone"),
+    ],
+  },
+  desmopressin: {
+    sequenceClaimId: "desmopressin-backbone", massClaimId: "desmopressin-pubchem",
+    numbering: "Nine backbone positions, including the deamino-Cys terminal unit at position 1; acetate excluded.",
+    features: [
+      bond([0, 1], [0, 6], "Disulfide · 3-mercaptopropionic acid (position 1)–Cys6", "desmopressin-backbone"),
+      marker([0, 1], "deamino-Cys", "3-mercaptopropionic acid (deamino-Cys) · position 1", "desmopressin-backbone"),
+      marker([0, 8], "D-Arg", "D-arginine · position 8", "desmopressin-backbone"),
+      marker([0, 9], "G", "C-terminal glycinamide · Gly9", "desmopressin-backbone"),
+    ],
+  },
+  etelcalcetide: {
+    sequenceClaimId: "etelcalcetide-backbone", massClaimId: "etelcalcetide-pubchem",
+    numbering: "Seven D-peptide backbone positions; the attached L-cysteine is drawn separately and included in the conjugate mass.",
+    features: [
+      { kind: "conjugate", at: [0, 1], residue: "D-Cys", attached: "L-Cys", label: "External L-cysteine linked by disulfide to D-Cys1; not an eighth backbone residue", claimId: "etelcalcetide-backbone" },
+      marker([0, 1], "D-Cys", "N-acetylated D-cysteine · position 1", "etelcalcetide-backbone"),
+      marker([0, 7], "D-Arg", "C-terminal D-argininamide · position 7", "etelcalcetide-backbone"),
+      note("All seven backbone positions are D-amino acids; mass includes the linked L-cysteine", "etelcalcetide-backbone"),
+    ],
+  },
+  exenatide: {
+    sequenceClaimId: "exenatide-backbone", massClaimId: "exenatide-pubchem",
+    numbering: "Peptide positions 1–39; formulation components and counterions excluded.",
+    features: [
+      marker([0, 39], "S", "C-terminal serinamide · Ser39", "exenatide-backbone"),
+    ],
+  },
+  glucagon: {
+    sequenceClaimId: "glucagon-backbone", massClaimId: "glucagon-pubchem",
+    numbering: "Peptide positions 1–29; formulation components and counterions excluded.",
+    features: [
+      note("Unblocked amino and free carboxyl termini", "glucagon-backbone"),
+    ],
+  },
+  linaclotide: {
+    sequenceClaimId: "linaclotide-backbone", massClaimId: "linaclotide-pubchem",
+    numbering: "Peptide positions 1–14; formulation components and counterions excluded.",
+    features: [
+      bond([0, 1], [0, 6], "Disulfide · Cys1–Cys6", "linaclotide-backbone"),
+      bond([0, 2], [0, 10], "Disulfide · Cys2–Cys10", "linaclotide-backbone"),
+      bond([0, 5], [0, 13], "Disulfide · Cys5–Cys13", "linaclotide-backbone"),
+    ],
+  },
+  lixisenatide: {
+    sequenceClaimId: "lixisenatide-backbone", massClaimId: "lixisenatide-pubchem",
+    numbering: "Peptide positions 1–44; formulation components and counterions excluded.",
+    features: [
+      note("Six terminal lysines · positions 39–44", "lixisenatide-backbone"),
+      marker([0, 44], "K", "C-terminal lysinamide · Lys44", "lixisenatide-backbone"),
+    ],
+  },
+  plecanatide: {
+    sequenceClaimId: "plecanatide-backbone", massClaimId: "plecanatide-pubchem",
+    numbering: "Peptide positions 1–16; formulation components and counterions excluded.",
+    features: [
+      bond([0, 4], [0, 12], "Disulfide · Cys4–Cys12", "plecanatide-backbone"),
+      bond([0, 7], [0, 15], "Disulfide · Cys7–Cys15", "plecanatide-backbone"),
+    ],
+  },
+  teduglutide: {
+    sequenceClaimId: "teduglutide-backbone", massClaimId: "teduglutide-pubchem",
+    numbering: "Peptide positions 1–33; formulation components and counterions excluded.",
+    features: [
+      marker([0, 2], "G", "Glycine · position 2", "teduglutide-backbone"),
+      note("Free amino and carboxyl termini", "teduglutide-backbone"),
+    ],
+  },
+  teriparatide: {
+    sequenceClaimId: "teriparatide-backbone", massClaimId: "teriparatide-pubchem",
+    numbering: "Peptide positions 1–34; formulation components and counterions excluded.",
+    features: [
+      note("PTH(1–34) fragment; not the complete parent hormone", "teriparatide-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -482,9 +576,13 @@ export function architectureFor(compound: Compound) {
       : tracks.length !== 1 || molecular.count !== provenance.basis.count))) return;
   const backboneClosure = spec.features.filter(f => f.kind === "ring" && f.closure === "backbone");
   if ((provenance?.basis.kind === "cyclic_sequence") !== (backboneClosure.length === 1)) return;
+  const conjugates = spec.features.filter(f => f.kind === "conjugate");
+  if ((provenance?.basis.kind === "cysteine_conjugate") !== (conjugates.length === 1)) return;
   for (const feature of spec.features) {
     if (!source(feature.claimId)) return;
-    if (feature.kind === "bond" && (residue(feature.from) !== "C" || residue(feature.to) !== "C")) return;
+    if (feature.kind === "bond" && (![ "C", "deamino-Cys" ].includes(residue(feature.from) ?? "") || ![ "C", "deamino-Cys" ].includes(residue(feature.to) ?? ""))) return;
+    if (feature.kind === "conjugate" && (provenance?.basis.kind !== "cysteine_conjugate" || !molecular.notation?.endsWith("." + provenance.basis.attached) ||
+      feature.at[0] !== 0 || feature.at[1] !== 1 || residue(feature.at) !== feature.residue || feature.attached !== "L-Cys")) return;
     if (feature.kind === "ring") {
       if (feature.closure === "backbone") {
         if (provenance?.basis.kind !== "cyclic_sequence" || !molecular.notation?.startsWith("Cyclo[") ||
@@ -495,5 +593,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : "named" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : "therapeutic" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }

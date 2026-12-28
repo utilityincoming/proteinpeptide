@@ -18,6 +18,7 @@ export function molecularAtlas() {
     if (architecture.features.some(f => f.kind === "ring" && f.closure !== "backbone")) topologies.push("side_chain");
     if (architecture.features.some(f => f.kind === "bond" && f.from[0] === f.to[0])) topologies.push("intra_disulfide");
     if (architecture.features.some(f => f.kind === "bond" && f.from[0] !== f.to[0])) topologies.push("inter_disulfide");
+    if (architecture.features.some(f => f.kind === "conjugate")) topologies.push("external_disulfide");
     if (!topologies.length) topologies.push("unannotated");
     const provenance = architecture.provenance?.revision ?? "reference";
     const index: AtlasIndexEntry = {
