@@ -1,6 +1,6 @@
 # Molecular architecture atlas
 
-The canonical /molecular-atlas provides a searchable collection of the 68 diagrams introduced in PRs 249, 252, 255, 256, 258, 261, 262 and 263. It uses the same source-position renderer and architecture validation as monographs. The six PR 258 additions carry separately checked structural provenance.
+The canonical /molecular-atlas provides a searchable collection of the 68 diagrams introduced in PRs 249, 252, 255, 256, 258, 261, 262 and 264. It uses the same source-position renderer and architecture validation as monographs. The six PR 258 additions carry separately checked structural provenance.
 
 The filters use the existing molecular classes, actual number of displayed chains, and filed annotation kinds (disulfides, cyclic links, marked residues/modifications and structural notes). Search matches names, aliases, filed notation, numbering and annotation labels. One displayed chain does not imply a linear or unmodified molecule. GHK-Cu depicts its ligand backbone, and PDB 3LRI is scope-limited to the deposited chain A.
 
@@ -25,4 +25,4 @@ PR 261 adds seven registry-defined named peptides, with distinct free-peptide te
 
 PR 262 adds eleven [therapeutic peptide architectures](therapeutic-peptide-architecture.md), including an externally attached cysteine distinct from the numbered peptide backbone. External disulfides are a separate topology filter, and exact motifs never traverse the attachment. All records in the peptide identity review lane have now been reviewed.
 
-PR 263 adds five [mature protein architectures](mature-protein-architecture.md). The sequence, precursor coordinates and filed disulfides are reviewed independently from mass, proteoform or 3D claims. The PTH parent-fragment comparison uses mature positions 1–34, without establishing clinical equivalence.
+PR 264 adds five [mature protein architectures](mature-protein-architecture.md). The sequence, precursor coordinates and filed disulfides are reviewed independently from mass, proteoform or 3D claims. The PTH parent-fragment comparison uses mature positions 1–34, without establishing clinical equivalence.
