@@ -5,7 +5,7 @@ import { structuralEvidenceFor } from "./structural-provenance";
 type Position = readonly [chain: number, residue: number];
 type Feature =
   | { kind: "bond"; from: Position; to: Position; label: string; claimId: string }
-  | { kind: "ring"; from: Position; to: Position; label: string; claimId: string }
+  | { kind: "ring"; from: Position; to: Position; label: string; claimId: string; closure?: "backbone" }
   | { kind: "marker"; at: Position; residue: string; label: string; claimId: string }
   | { kind: "note"; label: string; claimId: string };
 
@@ -20,6 +20,8 @@ const bond = (from: Position, to: Position, label: string, claimId: string): Fea
   ({ kind: "bond", from, to, label, claimId });
 const ring = (from: Position, to: Position, label: string, claimId: string): Feature =>
   ({ kind: "ring", from, to, label, claimId });
+const backboneRing = (from: Position, to: Position, label: string, claimId: string): Feature =>
+  ({ kind: "ring", from, to, label, claimId, closure: "backbone" });
 const marker = (at: Position, residue: string, label: string, claimId: string): Feature =>
   ({ kind: "marker", at, residue, label, claimId });
 const note = (label: string, claimId: string): Feature => ({ kind: "note", label, claimId });
@@ -360,16 +362,81 @@ export const architectureProvenance: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Fifth cohort: advanced chemistry, fully reviewed against molecule-specific passages.
+export const architectureChemistry: Readonly<Record<string, Architecture>> = {
+  goserelin: {
+    sequenceClaimId: "goserelin-backbone", massClaimId: "goserelin-pubchem",
+    numbering: "Free peptide positions 1–10; terminal azaglycine counted as a backbone unit.",
+    features: [
+      marker([0, 1], "pGlu", "Pyroglutamate · position 1", "goserelin-backbone"),
+      marker([0, 6], "D-Ser(tBu)", "O-tert-butyl-D-serine · position 6", "goserelin-backbone"),
+      marker([0, 10], "AzaGly", "Azaglycinamide · terminal unit 10", "goserelin-backbone"),
+    ],
+  },
+  histrelin: {
+    sequenceClaimId: "histrelin-backbone", massClaimId: "histrelin-pubchem",
+    numbering: "Free-peptide positions 1–9; acetate excluded.",
+    features: [
+      marker([0, 1], "pGlu", "Pyroglutamate · position 1", "histrelin-backbone"),
+      marker([0, 6], "D-His(Bn)", "N-benzyl-D-histidine · position 6", "histrelin-backbone"),
+      marker([0, 9], "P", "N-ethyl prolinamide · Pro9", "histrelin-backbone"),
+    ],
+  },
+  nafarelin: {
+    sequenceClaimId: "nafarelin-backbone", massClaimId: "nafarelin-pubchem",
+    numbering: "Free-peptide positions 1–10; acetate and hydrate excluded.",
+    features: [
+      marker([0, 1], "pGlu", "Pyroglutamate · position 1", "nafarelin-backbone"),
+      marker([0, 6], "D-2-Nal", "D-2-naphthylalanine · position 6", "nafarelin-backbone"),
+      marker([0, 10], "G", "C-terminal amide · Gly10", "nafarelin-backbone"),
+    ],
+  },
+  cetrorelix: {
+    sequenceClaimId: "cetrorelix-backbone", massClaimId: "cetrorelix-pubchem",
+    numbering: "Free-peptide positions 1–10; N-acetyl group is not a residue.",
+    features: [
+      marker([0, 1], "D-2-Nal", "N-acetyl-D-2-naphthylalanine · position 1", "cetrorelix-backbone"),
+      marker([0, 2], "D-4-Cl-Phe", "D-4-chlorophenylalanine · position 2", "cetrorelix-backbone"),
+      marker([0, 3], "D-3-Pal", "D-3-pyridylalanine · position 3", "cetrorelix-backbone"),
+      marker([0, 6], "D-Cit", "D-citrulline · position 6", "cetrorelix-backbone"),
+      marker([0, 10], "D-Ala", "D-alaninamide · position 10", "cetrorelix-backbone"),
+    ],
+  },
+  ganirelix: {
+    sequenceClaimId: "ganirelix-backbone", massClaimId: "ganirelix-pubchem",
+    numbering: "Free-peptide positions 1–10; N-acetyl group is not a residue.",
+    features: [
+      marker([0, 1], "D-2-Nal", "N-acetyl-D-2-naphthylalanine · position 1", "ganirelix-backbone"),
+      marker([0, 2], "D-4-Cl-Phe", "D-4-chlorophenylalanine · position 2", "ganirelix-backbone"),
+      marker([0, 3], "D-3-Pal", "D-3-pyridylalanine · position 3", "ganirelix-backbone"),
+      marker([0, 6], "D-hArg(Et2)", "N9,N10-diethyl-D-homoarginine · position 6", "ganirelix-backbone"),
+      marker([0, 8], "hArg(Et2)", "N9,N10-diethyl-L-homoarginine · position 8", "ganirelix-backbone"),
+      marker([0, 10], "D-Ala", "D-alaninamide · position 10", "ganirelix-backbone"),
+    ],
+  },
+  pasireotide: {
+    sequenceClaimId: "pasireotide-backbone", massClaimId: "pasireotide-pubchem",
+    numbering: "Six circular backbone positions, starting at modified hydroxyproline; no free N- or C-terminus.",
+    features: [
+      backboneRing([0, 1], [0, 6], "Head-to-tail peptide ring · positions 6–1", "pasireotide-backbone"),
+      marker([0, 1], "Hyp(AEC)", "(4R)-hydroxyproline with aminoethyl carbamate · position 1", "pasireotide-backbone"),
+      marker([0, 2], "Phg", "L-phenylglycine · position 2", "pasireotide-backbone"),
+      marker([0, 3], "D-Trp", "D-tryptophan · position 3", "pasireotide-backbone"),
+      marker([0, 5], "Tyr(Bn)", "O-benzyl-L-tyrosine · position 5", "pasireotide-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if (Object.hasOwn(architectureProvenance, compound.slug) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -387,14 +454,22 @@ export function architectureFor(compound: Compound) {
         molecular.weightSource?.url !== (massClaim.locator?.url ?? massClaim.url) ||
         Number(massClaim.text.match(/molecular weight ([\d.]+) g\/mol/)?.[1]) !== molecular.weight))) return;
   if (provenance && (molecular.weight !== provenance.mass || molecular.weightSource?.url !== provenance.massUrl ||
-    (provenance.basis.kind === "sequence" ? tracks.length !== 1 || molecular.count !== provenance.basis.count
-      : tracks.length !== 2 || tracks[0].residues.length !== 21 || tracks[1].residues.length !== 30 - provenance.basis.changes.filter(c => !c.to).length))) return;
+    (provenance.basis.kind === "insulin_delta" ? tracks.length !== 2 || tracks[0].residues.length !== 21 || tracks[1].residues.length !== 30 - provenance.basis.changes.filter(c => !c.to).length
+      : tracks.length !== 1 || molecular.count !== provenance.basis.count))) return;
+  const backboneClosure = spec.features.filter(f => f.kind === "ring" && f.closure === "backbone");
+  if ((provenance?.basis.kind === "cyclic_sequence") !== (backboneClosure.length === 1)) return;
   for (const feature of spec.features) {
     if (!source(feature.claimId)) return;
     if (feature.kind === "bond" && (residue(feature.from) !== "C" || residue(feature.to) !== "C")) return;
-    if (feature.kind === "ring" && (feature.from[0] !== feature.to[0] ||
-      residue(feature.from) !== "D" || residue(feature.to) !== "K" || !molecular.notation?.includes("Cyclo["))) return;
+    if (feature.kind === "ring") {
+      if (feature.closure === "backbone") {
+        if (provenance?.basis.kind !== "cyclic_sequence" || !molecular.notation?.startsWith("Cyclo[") ||
+          !molecular.notation.endsWith("]") || feature.from[0] !== 0 || feature.to[0] !== 0 ||
+          feature.from[1] !== 1 || feature.to[1] !== tracks[0].residues.length) return;
+      } else if (feature.from[0] !== feature.to[0] ||
+        residue(feature.from) !== "D" || residue(feature.to) !== "K" || !molecular.notation?.includes("Cyclo[")) return;
+    }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : "provenance" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : "chemistry" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }

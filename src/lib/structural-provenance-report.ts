@@ -1,12 +1,12 @@
 import type { Compound } from "./compound";
-import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance } from "./molecular-architecture";
+import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry } from "./molecular-architecture";
 import { insulinParentClaim, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
 
 /** Deterministic, offline editorial inventory. No fabricated freshness or live-source health check. */
 export function structuralProvenanceReport(records: readonly Compound[]) {
   const errors: string[] = [];
   const catalog = new Map(records.map(record => [record.slug, record]));
-  const cohorts = [architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance];
+  const cohorts = [architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry];
   const registered = new Set<string>();
   for (const cohort of cohorts) {
     for (const slug of Object.keys(cohort)) {
@@ -24,9 +24,11 @@ export function structuralProvenanceReport(records: readonly Compound[]) {
   }
   for (const [slug, entry] of Object.entries(structuralEvidence)) {
     const record = catalog.get(slug);
-    if (!record || !Object.hasOwn(architectureProvenance, slug) || !structuralEvidenceFor(record))
+    if (!record || !(Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug)) || !structuralEvidenceFor(record))
       errors.push(`${slug}: reviewed structural source lacks a matching record and architecture`);
-    const hasVersion = new URL(entry.claim.url!).searchParams.has("version");
+    const url = new URL(entry.claim.url!);
+    const hasVersion = url.searchParams.has("version");
+    if ((entry.revision === "registry") !== (url.hostname === "pubchem.ncbi.nlm.nih.gov")) errors.push(`${slug}: registry designation is inconsistent`);
     if ((entry.revision === "versioned") !== hasVersion) errors.push(`${slug}: source revision designation is inconsistent`);
     if (!entry.claim.checkedOn || !entry.claim.locator.label || !entry.form) errors.push(`${slug}: missing provenance metadata`);
   }

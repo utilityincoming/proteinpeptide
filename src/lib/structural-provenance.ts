@@ -1,12 +1,12 @@
 import { citedClaims, type Claim, type Compound } from "./compound";
 
 type Change = { position: number; from: string; to: string };
-type Basis = { kind: "insulin_delta"; changes: readonly Change[] } | { kind: "sequence"; count: number };
+type Basis = { kind: "insulin_delta"; changes: readonly Change[] } | { kind: "sequence" | "cyclic_sequence"; count: number };
 type Source = Claim & { checkedOn: string; locator: { label: string; url: string }; scope: string };
 type StructuralEvidence = {
   form: string;
   basis: Basis;
-  revision: "versioned" | "dated";
+  revision: "versioned" | "dated" | "registry";
   claim: Source;
   massClaimId: string;
   massUrl: string;
@@ -88,6 +88,59 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
       "The cyclic eight-residue chemical name identifies D-2-naphthylalanine at position 1, D-Trp4, a Cys2–Cys7 disulfide and terminal threoninamide. The label reports 1096.34 for the base; the filed registry rounds this to 1096.3 g/mol.",
       "H-D-2-Nal-Cys-Tyr-D-Trp-Lys-Val-Cys-Thr-NH2", 16),
   },
+  goserelin: {
+    form: "Goserelin free peptide moiety, excluding acetate",
+    basis: { kind: "sequence", count: 10 },
+    revision: "versioned", massClaimId: "goserelin-pubchem", massUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/5311128", mass: 1269.4,
+    claim: label("goserelin-backbone", "Zoladex (goserelin)", "294b168b-6e5f-4db9-bf70-d599271458b3", "2026-03-24", "Section 11 · Description",
+      "The label identifies pyroglutamate at position 1, O-tert-butyl-D-serine at position 6 and an azaglycinamide terminal unit at position 10. Its free-base mass is reported at whole-dalton precision.",
+      "pGlu-His-Trp-Ser-Tyr-D-Ser(tBu)-Leu-Arg-Pro-AzaGly-NH2", 9),
+  },
+  histrelin: {
+    form: "Histrelin free peptide, excluding acetate",
+    basis: { kind: "sequence", count: 9 },
+    revision: "dated", massClaimId: "histrelin-pubchem", massUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/25077993", mass: 1323.5,
+    claim: label("histrelin-backbone", "Supprelin LA (histrelin acetate)", "d8fb000e-3cc9-4803-b71d-2cc597661977", "2025-09-25", "Section 11 · Description",
+      "The chemical name identifies pyroglutamate, N-benzyl-D-histidine at position 6 and terminal N-ethyl prolinamide. The label distinguishes 1323.52 as the free-base mass from the acetate form.",
+      "pGlu-His-Trp-Ser-Tyr-D-His(Bn)-Leu-Arg-Pro-NH-Et"),
+  },
+  nafarelin: {
+    form: "Nafarelin free peptide, excluding acetate and water of hydration",
+    basis: { kind: "sequence", count: 10 },
+    revision: "versioned", massClaimId: "nafarelin-pubchem", massUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/25077405", mass: 1322.5,
+    claim: label("nafarelin-backbone", "Synarel (nafarelin acetate)", "d0aa57cb-d2f4-46d7-af43-7c8b06aa81a6", "2026-03-05", "Description",
+      "The label describes a decapeptide containing pyroglutamate, D-2-naphthylalanine at position 6 and terminal glycinamide. The acetate and hydrate components are excluded.",
+      "pGlu-His-Trp-Ser-Tyr-D-2-Nal-Leu-Arg-Pro-Gly-NH2", 23),
+  },
+  cetrorelix: {
+    form: "Cetrorelix anhydrous free peptide, excluding acetate",
+    basis: { kind: "sequence", count: 10 },
+    revision: "versioned", massClaimId: "cetrorelix-pubchem", massUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/25074887", mass: 1431,
+    claim: label("cetrorelix-backbone", "Cetrotide (cetrorelix acetate)", "aca7768e-28a7-4027-b1d8-e66247665f79", "2025-09-22", "Description",
+      "The label identifies N-acetyl-D-2-naphthylalanine, D-4-chlorophenylalanine, D-3-pyridylalanine, D-citrulline at position 6 and terminal D-alaninamide. It reports 1431.06 for the anhydrous free base.",
+      "Ac-D-2-Nal-D-4-Cl-Phe-D-3-Pal-Ser-Tyr-D-Cit-Leu-Arg-Pro-D-Ala-NH2", 18),
+  },
+  ganirelix: {
+    form: "Ganirelix anhydrous free peptide, excluding acetate",
+    basis: { kind: "sequence", count: 10 },
+    revision: "dated", massClaimId: "ganirelix-pubchem", massUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/16130957", mass: 1570.3,
+    claim: label("ganirelix-backbone", "Fyremadel (ganirelix acetate)", "5f0908b5-3551-47fd-95f7-3669b0dff7f1", "2026-10-16", "Description",
+      "The decapeptide chemical name specifies an N-acetyl group; D-2-naphthylalanine, D-4-chlorophenylalanine and D-3-pyridylalanine at positions 1–3; N9,N10-diethyl homoarginines (D at 6, L at 8); and terminal D-alaninamide. Label and registry free-base masses differ by 0.1 g/mol at reported precision.",
+      "Ac-D-2-Nal-D-4-Cl-Phe-D-3-Pal-Ser-Tyr-D-hArg(Et2)-Leu-hArg(Et2)-Pro-D-Ala-NH2"),
+  },
+  pasireotide: {
+    form: "Pasireotide free cyclic peptide, excluding diaspartate and pamoate",
+    basis: { kind: "cyclic_sequence", count: 6 },
+    revision: "registry", massClaimId: "pasireotide-pubchem", massUrl: "https://pubchem.ncbi.nlm.nih.gov/compound/9941444", mass: 1047.2,
+    claim: {
+      id: "pasireotide-backbone", tier: "reference", source: "PubChem CID 9941444. Registry lookup · MeSH entry terms and ChEBI description.",
+      date: checkedOn, checkedOn, url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941444",
+      locator: { label: "Synonyms · MeSH entry terms; ChEBI description", url: "https://pubchem.ncbi.nlm.nih.gov/compound/9941444" },
+      scope: "Free-peptide cyclic chemical name and residue identity; display positions start at modified hydroxyproline.",
+      sequence: "Cyclo[Hyp(AEC)-Phg-D-Trp-Lys-Tyr(Bn)-Phe]",
+      text: "The MeSH chemical name and ChEBI description identify a six-unit head-to-tail peptide ring, with (4R)-hydroxyproline bearing an aminoethyl carbamate, L-phenylglycine, D-tryptophan, lysine, O-benzyl-L-tyrosine and L-phenylalanine. Display numbering follows the MeSH name, not native somatostatin numbering.",
+    },
+  },
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */
@@ -127,11 +180,4 @@ export function applyInsulinDelta(sequence: string, changes: readonly Change[]) 
 }
 
 /** A bounded editorial queue, not claims of absent scientific evidence. */
-export const structuralReviewQueue = {
-  goserelin: "Verify modified terminal group and full sequence.",
-  histrelin: "Verify nonstandard residue and C-terminal modification.",
-  nafarelin: "Verify complete sequence and residue stereochemistry.",
-  cetrorelix: "File full sequence with explicit nonstandard token definitions.",
-  ganirelix: "File full sequence with explicit nonstandard token definitions.",
-  pasireotide: "Verify cyclic backbone, unusual side chains and ring closure before rendering.",
-} as const;
+export const structuralReviewQueue: Readonly<Record<string, string>> = {};

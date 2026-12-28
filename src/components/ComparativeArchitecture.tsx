@@ -108,14 +108,14 @@ export function ComparativeArchitecture({ first, second, comparison }: { first: 
         <Link href="/molecular-atlas" prefetch={false} className={`inline-flex min-h-11 items-center text-sm ${sourceLink}`}>Molecular atlas</Link>
       </div>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
-        Each schematic uses its own residue scale; use the displayed counts to compare lengths. Dashed links are cited disulfides, solid arcs are cyclic links, and raised dots mark cited residues or modifications. Neither schematic shows a 3D conformation. An unmarked feature is not evidence of absence.
+        Each schematic uses its own residue scale; use the displayed counts to compare lengths. Dashed links are cited disulfides, solid reference lines are cited cyclic links, and raised dots mark cited residues or modifications. Neither schematic shows a 3D conformation. An unmarked feature is not evidence of absence.
       </p>
       <div className="mt-4 grid items-stretch gap-4 sm:grid-cols-2">
         <ArchitectureColumn record={first} architecture={comparison.first} />
         <ArchitectureColumn record={second} architecture={comparison.second} />
       </div>
       {comparison.alignment ? <DifferenceTable alignment={comparison.alignment} first={first} second={second} /> :
-        <p className="mt-4 text-sm text-muted">These filed structures can be compared side by side. No token alignment is reported in this panel because a common catalog class alone does not establish a comparable backbone family.</p>}
+        <p className="mt-4 text-sm text-muted">These filed structures can be compared side by side. {comparison.first.provenance?.basis.kind === "cyclic_sequence" || comparison.second.provenance?.basis.kind === "cyclic_sequence" ? "No linear token alignment is reported for a head-to-tail cyclic backbone: ring starting positions are conventional, not free termini." : "No token alignment is reported in this panel because a common catalog class alone does not establish a comparable backbone family."}</p>}
     </section>
   );
 }

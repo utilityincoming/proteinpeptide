@@ -190,6 +190,9 @@ class ProductionSEO(unittest.TestCase):
             ("insulin-degludec-vs-insulin-detemir", "insulin_chains"),
             ("leuprolide-vs-triptorelin", "global"),
             ("lanreotide-vs-octreotide", "global"),
+            ("cetrorelix-vs-ganirelix", "global"),
+            ("goserelin-vs-nafarelin", "global"),
+            ("octreotide-vs-pasireotide", None),
         ):
             with self.subTest(pair=pair):
                 page = Page("/compare/" + pair)
@@ -216,7 +219,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertNotIn("data-comparative-architecture=", Page("/compare/exenatide-vs-insulin").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
-        self.assertEqual(len(set(links)), 71)
+        self.assertEqual(len(set(links)), 79)
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
         for link in links:
@@ -246,13 +249,30 @@ class ProductionSEO(unittest.TestCase):
                 figure = page.html.split(f'data-architecture-provenance="{slug}"', 1)[1].split("</figure>", 1)[0]
                 self.assertIn("Structural provenance", figure)
                 self.assertIn('data-structural-provenance=""', figure)
-                self.assertIn('datetime="2026-12-28"', figure)
+                self.assertRegex(figure, r'<time (?i:datetime)="2026-12-28">2026-12-28</time>')
                 ids = {a.get("id") for _, a in page.tags}
                 for anchor in re.findall(r'href="#(claim-[^"]+)"', figure):
                     self.assertIn(anchor, ids)
                 self.assertIn('data-architecture-reference="sequence"', figure)
         self.assertIn("excluding pamoate", Page("/compounds/triptorelin").html)
         self.assertNotIn('data-architecture-provenance=', Page("/compounds/pasireotide").html)
+
+    def test_advanced_peptide_chemistry(self):
+        for slug in ("goserelin", "histrelin", "nafarelin", "cetrorelix", "ganirelix", "pasireotide"):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                figure = page.html.split(f'data-architecture-chemistry="{slug}"', 1)[1].split("</figure>", 1)[0]
+                self.assertIn('data-structural-provenance=""', figure)
+                self.assertRegex(figure, r'<time (?i:datetime)="2026-12-28">2026-12-28</time>')
+                ids = {a.get("id") for _, a in page.tags}
+                for anchor in re.findall(r'href="#(claim-[^"]+)"', figure):
+                    self.assertIn(anchor, ids)
+                self.assertIn('data-architecture-reference="sequence"', figure)
+                if slug == "pasireotide":
+                    self.assertIn('data-backbone-topology="head-to-tail"', figure)
+                    self.assertEqual(figure.count('data-backbone-closure="true"'), 1)
+                else:
+                    self.assertNotIn('data-backbone-topology=', figure)
 
     def test_molecular_atlas(self):
         page = Page("/molecular-atlas")
@@ -263,7 +283,8 @@ class ProductionSEO(unittest.TestCase):
                     "setmelanotide", "bremelanotide", "melanotan-ii", "igf-1-lr3", "igf-1-des",
                     "insulin-lispro", "insulin-aspart", "insulin-glargine", "ipamorelin", "ghrp-2", "ghrp-6",
                     "hexarelin", "kisspeptin-10", "insulin-glulisine", "insulin-detemir", "insulin-degludec",
-                    "leuprolide", "triptorelin", "octreotide", "lanreotide"}
+                    "leuprolide", "triptorelin", "octreotide", "lanreotide",
+                    "goserelin", "histrelin", "nafarelin", "cetrorelix", "ganirelix", "pasireotide"}
         self.assertCountEqual(cards, expected)
         graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
         self.assertCountEqual([part["@id"] for part in graph["hasPart"]],
@@ -997,9 +1018,10 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
                 # A lesson or summary edit changes the page without renewing the clinical review.
                 reviewed = {"tb-500": "2026-12-14", "retatrutide": "2026-12-14", "bpc-157": "2026-12-16",
-                            "ghk-cu": "2026-12-16", "semaglutide": "2026-12-26"}
+                            "ghk-cu": "2026-12-16", "semaglutide": "2026-12-27"}
                 self.assertEqual(medical["lastReviewed"], reviewed[slug])
-                self.assertEqual(medical["dateModified"], "2026-12-26")
+                modified = {"semaglutide": "2026-12-27", "retatrutide": "2026-12-28"}
+                self.assertEqual(medical["dateModified"], modified.get(slug, "2026-12-26"))
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
                 self.assertEqual("tier-clinical" in ids, slug != "tb-500")
@@ -1512,7 +1534,8 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(article["about"], medical["about"])
                     for key in ("publisher", "description", "image", "inLanguage"):
                         self.assertEqual(article[key], medical[key])
-                    self.assertEqual(article["dateModified"], max("2026-12-23", medical["lastReviewed"]))
+                    self.assertEqual(article["dateModified"], medical["dateModified"])
+                    self.assertEqual(article["dateModified"], max("2026-12-28", medical["lastReviewed"]))
 
 
 if __name__ == "__main__":

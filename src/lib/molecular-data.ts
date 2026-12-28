@@ -60,9 +60,9 @@ function parseNotation(notation?: string) {
   if (!notation) return;
   const backbone = notation.replace(/^(?:H|Ac)-/, "").replace(/-(?:OH|NH2|NH-Et)$/, "");
   const linear = backbone.replace(/Cyclo\[([^\[\]]+)\]/, "$1");
-  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|D-Ala|D-Leu|Thr-ol|pGlu|Ac4c|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
+  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Ser\(tBu\)|D-His\(Bn\)|D-4-Cl-Phe|D-3-Pal|D-Cit|D-hArg\(Et2\)|hArg\(Et2\)|Hyp\(AEC\)|Tyr\(Bn\)|AzaGly|Phg|D-Trp|D-Phe|D-Ala|D-Leu|Thr-ol|pGlu|Ac4c|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
   if (!parts || parts.join("-") !== linear) return;
-  const modified = ["Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe", "D-Leu", "pGlu", "Thr-ol"];
+  const modified = ["Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe", "D-Leu", "pGlu", "Thr-ol", "D-Ser(tBu)", "D-His(Bn)", "AzaGly", "D-4-Cl-Phe", "D-3-Pal", "D-Cit", "D-hArg(Et2)", "hArg(Et2)", "Hyp(AEC)", "Phg", "Tyr(Bn)"];
   if (!parts.every(part => Object.hasOwn(aminoAcids, part) || modified.includes(part))) return;
   return parts;
 }

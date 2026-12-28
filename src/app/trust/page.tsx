@@ -72,7 +72,7 @@ export default function TrustPage() {
           a registry entry or one section of a product label. Open the claim to see its source and scope.
         </p>
         <p className="mt-3">
-          Protein Peptide publishes this educational catalog. {!editorial.reviewedBy && "No individual medical reviewer is credited."}
+          <Link href="/brand" className={linkStyle}>Protein Peptide</Link> publishes this educational catalog. {!editorial.reviewedBy && "No individual medical reviewer is credited."}
           A check date does not establish clinical consensus, safety or suitability for an individual.
         </p>
         <p className="mt-3">

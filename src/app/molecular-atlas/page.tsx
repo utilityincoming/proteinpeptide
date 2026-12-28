@@ -30,7 +30,7 @@ export default function MolecularAtlasPage() {
       </p>
       <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-y border-rule py-3 text-sm text-ink-soft" aria-label="Diagram legend">
         <span><span aria-hidden="true" className="inline-block w-6 border-t-2 border-dashed border-reference align-middle mr-2" />Disulfide link</span>
-        <span><span aria-hidden="true" className="inline-block h-2 w-6 rounded-t-full border-t-2 border-reference align-middle mr-2" />Cyclic link</span>
+        <span><span aria-hidden="true" className="inline-block h-2 w-6 rounded-t-full border-t-2 border-reference align-middle mr-2" />Cyclic link / ring closure</span>
         <span><span aria-hidden="true" className="inline-block size-2 rounded-full bg-reference align-middle mr-2" />Marked residue or modification</span>
       </div>
       <details className="mt-4 border-b border-rule">

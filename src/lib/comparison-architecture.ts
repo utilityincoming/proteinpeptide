@@ -12,7 +12,8 @@ const groups = [
   ["igf-1", "igf-1-des", "igf-1-lr3"],
   ["bremelanotide", "melanotan-ii"],
   ["ghrp-2", "ghrp-6", "hexarelin", "ipamorelin"],
-  ["leuprolide", "triptorelin"],
+  ["leuprolide", "triptorelin", "goserelin", "histrelin", "nafarelin"],
+  ["cetrorelix", "ganirelix"],
   ["lanreotide", "octreotide"],
 ];
 
