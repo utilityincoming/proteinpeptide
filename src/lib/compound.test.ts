@@ -34,7 +34,9 @@ import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./ca
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
 import { compoundDescription, compoundTitle } from "./compound-description";
 import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
-import { architectureFor, architecturePilot } from "./molecular-architecture";
+import { architectureFor, architecturePilot, architectureExpansion, architectureEdited } from "./molecular-architecture";
+import { profileModified } from "./profile-lessons";
+import { recordChangelog } from "./methodology";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
@@ -2117,7 +2119,55 @@ test("the eight architecture pilots resolve every feature to a filed reference",
     assert.equal(architectureFor({ ...record, claims: record.claims.filter(c => c.id !== architecture.sequenceClaimId) }), undefined, slug);
   }
   assert.deepEqual(architectureFor(getCompound("insulin")!)?.tracks.map(t => t.residues.length), [21, 30]);
-  assert.equal(architectureFor(getCompound("retatrutide")!), undefined);
+  assert.equal(architectureFor(getCompound("ferritin-heavy")!), undefined);
+});
+
+test("the second architecture cohort resolves 16 filed backbones and preserves the pilot", () => {
+  const expected = {
+    liraglutide: [31, undefined], retatrutide: [39, undefined], mazdutide: [34, undefined],
+    survodutide: [29, undefined], cagrilintide: [37, undefined], sermorelin: [29, 3357.9],
+    tesamorelin: [44, undefined], "cjc-1295": [30, 3647.2], "aod-9604": [16, 1815.1],
+    "hgh-fragment-176-191": [16, 1799.1], afamelanotide: [13, 1646.8], setmelanotide: [8, 1117.3],
+    bremelanotide: [7, 1025.2], "melanotan-ii": [7, 1024.2], "igf-1-lr3": [83, undefined],
+    "igf-1-des": [67, undefined],
+  } as const;
+  assert.deepEqual(Object.keys(architectureExpansion).sort(), Object.keys(expected).sort());
+  assert.equal(Object.keys(architecturePilot).length, 8);
+  for (const [slug, [count, weight]] of Object.entries(expected)) {
+    const record = getCompound(slug)!;
+    const a = architectureFor(record);
+    assert.ok(a, slug);
+    assert.equal(a.cohort, "expansion", slug);
+    assert.equal(a.molecular.count, count, slug);
+    assert.equal(a.tracks.reduce((n, track) => n + track.residues.length, 0), count, slug);
+    assert.equal(a.molecular.weight, weight, slug);
+    assert.equal(!!a.massClaim, weight !== undefined, slug);
+    assert.ok(a.sequenceClaim.checkedOn, slug);
+    for (const feature of a.features) {
+      const claim = record.claims.find(c => c.id === feature.claimId);
+      assert.ok(claim?.checkedOn && claim.url && claim.tier === "reference" && !claim.placeholder, slug);
+    }
+    assert.equal(architectureFor({ ...record, claims: record.claims.map(c =>
+      c.id === a.sequenceClaimId ? { ...c, checkedOn: undefined } : c) }), undefined, slug);
+    assert.equal(architectureEdited(slug), "2026-12-28");
+    assert.equal(profileModified(record), "2026-12-28");
+    assert.ok(recordChangelog(record).some(item => item.date === "2026-12-28" &&
+      item.text === "Molecular architecture diagram added"), slug);
+  }
+  for (const slug of Object.keys(architecturePilot)) {
+    assert.equal(architectureFor(getCompound(slug)!)?.cohort, "pilot");
+    assert.equal(architectureEdited(slug), undefined);
+  }
+  const retatrutide = getCompound("retatrutide")!;
+  assert.equal(architectureFor({ ...retatrutide, claims: retatrutide.claims.map(c =>
+    c.id === "retatrutide-identity" ? { ...c, sequence: c.sequence!.replace("Asp-Lys-Lys", "Asp-Lys-Arg") } : c) }), undefined);
+  for (const slug of ["bremelanotide", "melanotan-ii"]) {
+    const a = architectureFor(getCompound(slug)!)!;
+    assert.equal(a.features.filter(f => f.kind === "ring").length, 1);
+    assert.equal(a.features.filter(f => f.kind === "bond").length, 0);
+  }
+  assert.ok(architectureFor(getCompound("igf-1-lr3")!)?.numbering.includes("PDB 3LRI chain A"));
+  assert.equal(architectureFor(getCompound("ferritin-heavy")!), undefined);
 });
 
 test("discovery links cover only reviewed catalog relationships, without duplicate destinations", () => {
