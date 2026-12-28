@@ -1,10 +1,10 @@
 # Molecular architecture atlas
 
-The canonical /molecular-atlas provides a searchable collection of the 75 diagrams introduced in PRs 249, 252, 255, 256, 258, 261, 262, 264, 265 and 266. It uses the same source-position renderer and architecture validation as monographs. The six PR 258 additions carry separately checked structural provenance.
+The canonical /molecular-atlas provides a searchable collection of the 77 diagrams introduced in PRs 249, 252, 255, 256, 258, 261, 262, 264, 265, 266 and 267. It uses the same source-position renderer and architecture validation as monographs. The six PR 258 additions carry separately checked structural provenance.
 
 The filters use the existing molecular classes, actual number of displayed chains, and filed annotation kinds (disulfides, cyclic links, marked residues/modifications and structural notes). Search matches names, aliases, filed notation, numbering and annotation labels. One displayed chain does not imply a linear or unmodified molecule. GHK-Cu depicts its ligand backbone, and PDB 3LRI is scope-limited to the deposited chain A.
 
-All 75 cards and links are present in the initial HTML; filters operate on this bounded collection in the browser, with no new query routes, request-time search, URL query strings, or new custom analytics events. The atlas has one canonical sitemap entry and collection metadata pointing to existing monographs. The molecular reference inspector and tools page link to the atlas; the global navigation and existing research discovery event definitions remain unchanged. Individual feature and sequence links target filed reference claims directly. The ten architecture cohorts remain separate for analytics.
+All 77 cards and links are present in the initial HTML; filters operate on this bounded collection in the browser, with no new query routes, request-time search, URL query strings, or new custom analytics events. The atlas has one canonical sitemap entry and collection metadata pointing to existing monographs. The molecular reference inspector and tools page link to the atlas; the global navigation and existing research discovery event definitions remain unchanged. Individual feature and sequence links target filed reference claims directly. The eleven architecture cohorts remain separate for analytics.
 
 The shared renderer remains a schematic, not a 3D model. No mass calculation, generated structural prediction, or medical recommendation is introduced.
 
@@ -15,11 +15,11 @@ Tests cover exact atlas membership, filters, claim targets, initial HTML, metada
 - **Topology:** the new facet distinguishes filed head-to-tail closure, side-chain cyclic links, and intra- or interchain disulfides. Categories may overlap. "No filed closure annotation" is an evidence limitation, not a statement of linearity or absence. Insulin analogs without individual filed bond annotations do not inherit the parent insulin annotation.
 - **Exact motifs:** space-separated, case-insensitive, whole residue tokens from the reviewed backbone are matched contiguously. Positions are local to each displayed track. Only the explicitly filed head-to-tail ring can wrap across its conventional start, and a motif cannot traverse any position twice. Disulfide links and side-chain bridges do not create new sequence continuities; chains are never concatenated. This is a lexical match, not a homology, activity, or structural similarity score.
 - **Provenance:** source type and recorded sequence-check date are displayed beside each existing claim link. Versioned labels, dated labels, registry lookups and other filed references are not ranked by quality or freshness.
-- **Relationships:** the 103 existing indexed comparison pages supply 206 reciprocal links on 56 cards. These distinguish an available residue alignment from a side-by-side schematic. No new pair is indexed or inferred. The original comparison directory remains available.
+- **Relationships:** the 104 existing indexed comparison pages supply 208 reciprocal links on 58 cards. These distinguish an available residue alignment from a side-by-side schematic. No new pair is indexed or inferred. The original comparison directory remains available.
 
 All controls combine locally and clear together. No motif or filter text is sent in analytics or added to URLs. All 45 cards, recorded topology, source types and related links are present before JavaScript; only filtering and match positions require it. No new clinical or molecular claims are introduced.
 
-PR 260 adds the offline [structural coverage intelligence report](structural-coverage-report.md) covering all 125 catalog records. The remaining 50 unillustrated records are editorial review candidates, not atlas entries. Generate JSON with `npm run report:coverage`; refresh the committed review inventory with `npm run report:coverage -- --write`, and verify it with `npm run check:coverage`.
+PR 260 adds the offline [structural coverage intelligence report](structural-coverage-report.md) covering all 125 catalog records. The remaining 48 unillustrated records are editorial review candidates, not atlas entries. Generate JSON with `npm run report:coverage`; refresh the committed review inventory with `npm run report:coverage -- --write`, and verify it with `npm run check:coverage`.
 
 PR 261 adds seven registry-defined named peptides, with distinct free-peptide termini and a source-specific N-acetyl annotation for thymosin alpha-1. The atlas links to the existing indexed Selank–Semax comparison without inferring an alignment; exact motif search can identify their shared filed tokens.
 
@@ -30,3 +30,5 @@ PR 264 adds five [mature protein architectures](mature-protein-architecture.md).
 PR 265 adds four [neurotrophic growth factor architectures](neurotrophic-growth-factor-architecture.md), each with a single mature chain and three cited disulfides. Six existing indexed comparisons align the six corresponding disulfide cysteines before comparing intervening tokens; no assembly geometry or 3D superposition is inferred.
 
 PR 266 adds [comparative FGF architecture](comparative-fgf-architecture.md): FGF1, FGF2 and intact FGF23. Only the existing FGF1/FGF2 pair receives a residue alignment. FGF23 processing is annotated without splitting the intact chain.
+
+PR 267 adds [IGF-binding protein architecture](igf-binding-protein-architecture.md) and the existing IGFBP-1/IGFBP-3 comparison. Rule-based disulfide annotations are distinguished from experimental evidence.

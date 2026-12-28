@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 263 | approved 17, reference 49 |
+| Proteins | 66 | 265 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 165 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 112 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 208 | 125 |
+| REF | 210 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,15 +36,15 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 137 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 403 | 1978-05 | 2026-12-28 |
-| Passage check | 540 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 405 | 1978-05 | 2026-12-28 |
+| Passage check | 542 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
 | Residue count | 114 |
-| Residue notation | 71 |
-| Sequence that can be aligned | 49 |
-| Precursor length only | 15 |
+| Residue notation | 73 |
+| Sequence that can be aligned | 51 |
+| Precursor length only | 17 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
 | Mass basis · Modified compound | 41 |
@@ -161,8 +161,8 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Relaxin-1](https://proteinpeptide.com/compounds/relaxin-1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | none | none |
 | [Fibroblast growth factor 23](https://proteinpeptide.com/compounds/fgf23) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 227 | none |
 | [Parathyroid hormone](https://proteinpeptide.com/compounds/parathyroid-hormone) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 84 | none |
-| [IGFBP-1](https://proteinpeptide.com/compounds/igfbp-1) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 234 | none |
-| [IGFBP-3](https://proteinpeptide.com/compounds/igfbp-3) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 264 | none |
+| [IGFBP-1](https://proteinpeptide.com/compounds/igfbp-1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 234 | none |
+| [IGFBP-3](https://proteinpeptide.com/compounds/igfbp-3) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 264 | none |
 | [Fibroblast growth factor 1](https://proteinpeptide.com/compounds/fgf1) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 140 | none |
 | [Fibroblast growth factor 2](https://proteinpeptide.com/compounds/fgf2) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 146 | none |
 | [Fibroblast growth factor 21](https://proteinpeptide.com/compounds/fgf21) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 181 | none |
