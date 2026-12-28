@@ -1,0 +1,1591 @@
+{
+  "asOf": "2026-12-28",
+  "scope": "Offline candidate material only; never runtime-import this manifest or interpret drafts as verified architectures.",
+  "published": 81,
+  "catalog": 125,
+  "records": [
+    {
+      "slug": "adiponectin",
+      "name": "Adiponectin",
+      "publicArchitecture": false,
+      "existingFiledCount": 226,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "adiponectin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/Q15848/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://seq2fun.dcmb.med.umich.edu/HPmod/data/Q15848/",
+      "accession": "Q15848",
+      "precursorCount": 244,
+      "chains": [
+        {
+          "start": 19,
+          "end": 244,
+          "sequence": "ETTTQGPGVLLPLPKGACTGWMAGIPGHPGHNGAPGRDGRDGTPGEKGEKGDPGLIGPKGDIGETGVPGAEGPRGFPGIQGRKGEPGEGAYVYRSAFSVGLETYVTIPNMPIRFTKIFYNQQNHYDGSTGKFHCNIPGLYYFAYHITVYMKDVKVSLFKKDKAMLFTYDQYQENNVDQASGSVLLHLEVGDQVWLQVYGEGERNGLYADNDNDSTFTGFLLYHDTN"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Sequence transcription from accession-based input; no predicted structural annotations imported. Verify primary feature table."
+    },
+    {
+      "slug": "albumin",
+      "name": "Serum albumin",
+      "publicArchitecture": false,
+      "existingFiledCount": 585,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "albumin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02768/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02768.txt",
+      "accession": "P02768",
+      "precursorCount": 609,
+      "sequenceVersion": "2",
+      "entryVersion": "299",
+      "chains": [
+        {
+          "start": 25,
+          "end": 609,
+          "sequence": "DAHKSEVAHRFKDLGEENFKALVLIAFAQYLQQCPFEDHVKLVNEVTEFAKTCVADESAENCDKSLHTLFGDKLCTVATLRETYGEMADCCAKQEPERNECFLQHKDDNPNLPRLVRPEVDVMCTAFHDNEETFLKKYLYEIARRHPYFYAPELLFFAKRYKAAFTECCQAADKAACLLPKLDELRDEGKASSAKQRLKCASLQKFGERAFKAWAVARLSQRFPKAEFAEVSKLVTDLTKVHTECCHGDLLECADDRADLAKYICENQDSISSKLKECCEKPLLEKSHCIAEVENDEMPADLPSLAADFVESKDVCKNYAEAKDVFLGMFLYEYARRHPDYSVVLLLRLAKTYETTLEKCCAAADPHECYAKVFDEFKPLVEEPQNLIKQNCELFEQLGEYKFQNALLVRYTKKVPQVSTPTLVEVSRNLGKVGSKCCKHPEAKRMPCAEDYLSVVLNQLCVLHEKTPVSDRVTKCCTESLVNRRPCFSALEVDETYVPKEFNAETFTFHADICTLSEKERQIKKQTALVELVKHKPKATKEQLKAVMDDFAAFVEKCCKADDKETCFAEEGKKLVAASQAALGL"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 77,
+          "canonicalEnd": 86,
+          "matureStart": 53,
+          "matureEnd": 62,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 99,
+          "canonicalEnd": 115,
+          "matureStart": 75,
+          "matureEnd": 91,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 114,
+          "canonicalEnd": 125,
+          "matureStart": 90,
+          "matureEnd": 101,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 148,
+          "canonicalEnd": 193,
+          "matureStart": 124,
+          "matureEnd": 169,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 192,
+          "canonicalEnd": 201,
+          "matureStart": 168,
+          "matureEnd": 177,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 224,
+          "canonicalEnd": 270,
+          "matureStart": 200,
+          "matureEnd": 246,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 269,
+          "canonicalEnd": 277,
+          "matureStart": 245,
+          "matureEnd": 253,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 289,
+          "canonicalEnd": 303,
+          "matureStart": 265,
+          "matureEnd": 279,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 302,
+          "canonicalEnd": 313,
+          "matureStart": 278,
+          "matureEnd": 289,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 340,
+          "canonicalEnd": 385,
+          "matureStart": 316,
+          "matureEnd": 361,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 384,
+          "canonicalEnd": 393,
+          "matureStart": 360,
+          "matureEnd": 369,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 416,
+          "canonicalEnd": 462,
+          "matureStart": 392,
+          "matureEnd": 438,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 461,
+          "canonicalEnd": 472,
+          "matureStart": 437,
+          "matureEnd": 448,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 485,
+          "canonicalEnd": 501,
+          "matureStart": 461,
+          "matureEnd": 477,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 500,
+          "canonicalEnd": 511,
+          "matureStart": 476,
+          "matureEnd": 487,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 538,
+          "canonicalEnd": 583,
+          "matureStart": 514,
+          "matureEnd": 559,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        },
+        {
+          "canonicalStart": 582,
+          "canonicalEnd": 591,
+          "matureStart": 558,
+          "matureEnd": 567,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00769,"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "amh",
+      "name": "Anti-Müllerian hormone",
+      "publicArchitecture": false,
+      "existingFiledCount": 109,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "amh-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P03971/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P03971.txt",
+      "accession": "P03971",
+      "precursorCount": 560,
+      "sequenceVersion": "3",
+      "entryVersion": "219",
+      "chains": [
+        {
+          "start": 452,
+          "end": 560,
+          "sequence": "SAGATAADGPCALRELSVDLRAERSVLIPETYQANNCQGVCGWPQSDRNPRYGNHVVLLLKMQVRGAALARPPCCVPTAYAGKLLISLSEERISAHHVPNMVATECGCR"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 462,
+          "canonicalEnd": 526,
+          "matureStart": 11,
+          "matureEnd": 75,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:34155118,"
+        },
+        {
+          "canonicalStart": 488,
+          "canonicalEnd": 557,
+          "matureStart": 37,
+          "matureEnd": 106,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:34155118,"
+        },
+        {
+          "canonicalStart": 492,
+          "canonicalEnd": 559,
+          "matureStart": 41,
+          "matureEnd": 108,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:34155118,"
+        }
+      ],
+      "excludedSourceLinks": 5,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "angiotensinogen",
+      "name": "Angiotensinogen",
+      "publicArchitecture": false,
+      "existingFiledCount": 452,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "angiotensinogen-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P01019/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://www.disprot.org/DP03155",
+      "blocker": "Catalog source files 476 residues; a secondary sequence source has 485. Reconcile accession revision and processing before extracting a chain."
+    },
+    {
+      "slug": "apoa1",
+      "name": "Apolipoprotein A-I",
+      "publicArchitecture": false,
+      "existingFiledCount": 243,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "apoa1-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02647/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02647.txt",
+      "accession": "P02647",
+      "precursorCount": 267,
+      "sequenceVersion": "1",
+      "entryVersion": "281",
+      "chains": [
+        {
+          "start": 25,
+          "end": 267,
+          "sequence": "DEPPQSPWDRVKDLATVYVDVLKDSGRDYVSQFEGSALGKQLNLKLLDNWDSVTSTFSKLREQLGPVTQEFWDNLEKETEGLRQEMSKDLEEVKAKVQPYLDDFQKKWQEEMELYRQKVEPLRAELQEGARQKLHELQEKLSPLGEEMRDRARAHVDALRTHLAPYSDELRQRLAARLEALKENGGARLAEYHAKATEHLSTLSEKAKPALEDLRQGLLPVLESFKVSFLSALEEYTKKLNTQ"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "apoe",
+      "name": "Apolipoprotein E",
+      "publicArchitecture": false,
+      "existingFiledCount": 299,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "apoe-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02649/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02649.txt",
+      "accession": "P02649",
+      "precursorCount": 317,
+      "sequenceVersion": "1",
+      "entryVersion": "281",
+      "chains": [
+        {
+          "start": 19,
+          "end": 317,
+          "sequence": "KVEQAVETEPEPELRQQTEWQSGQRWELALGRFWDYLRWVQTLSEQVQEELLSSQVTQELRALMDETMKELKAYKSELEEQLTPVAEETRARLSKELQAAQARLGADMEDVCGRLVQYRGEVQAMLGQSTEELRVRLASHLRKLRKRLLRDADDLQKRLAVYQAGAREGAERGLSAIRERLGPLVEQGRVRAATVGSLAGQPLQERAQAWGERLRARMEEMGSRTRDRLDEVKEQVAEVRAKLEEQAQQIRLQAEAFQARLKSWFEPLVEDMQRQWAGLVEKVQAAVGTSAAPVPSDNH"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "becaplermin",
+      "name": "Becaplermin",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": 241,
+      "filedReferences": [
+        {
+          "id": "becaplermin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P01127/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://go.drugbank.com/drugs/DB00102",
+      "blocker": "Resolve recombinant PDGF-B chain boundaries and disulfide-linked assembly from its product-specific source."
+    },
+    {
+      "slug": "calcitonin",
+      "name": "Calcitonin",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "calcitonin-pubchem",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/16220016",
+          "checkedOn": "2026-12-14"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://www.uniprot.org/uniprotkb/p01258",
+      "blocker": "Catalog registry is salmon calcitonin; human CALCA source is not interchangeable. Confirm intended species, amidation and bridge."
+    },
+    {
+      "slug": "cardiac-troponin-i",
+      "name": "Cardiac troponin I",
+      "publicArchitecture": false,
+      "existingFiledCount": 209,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "cardiac-troponin-i-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P19429/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P19429.txt",
+      "accession": "P19429",
+      "precursorCount": 210,
+      "sequenceVersion": "3",
+      "entryVersion": "231",
+      "chains": [
+        {
+          "start": 2,
+          "end": 210,
+          "sequence": "ADGSSDAAREPRPAPAPIRRRSSNYRAYATEPHAKKKSKISASRKLQLKTLLLQIAKQELEREAEERRGEKGRALSTRCQPLELAGLGFAELQDLCRQLHARVDKVDEERYDIEAKVTKNITEIADLTQKIFDLRGKFKRPTLRRVRISADAMMQALLGARAKESLDLRAHLKQVKKEDTEKENREVGDWRKNIDALSGMEGRKKKFES"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "cardiac-troponin-t",
+      "name": "Cardiac troponin T",
+      "publicArchitecture": false,
+      "existingFiledCount": 297,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "cardiac-troponin-t-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P45379/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P45379.txt",
+      "accession": "P45379",
+      "precursorCount": 298,
+      "sequenceVersion": "3",
+      "entryVersion": "230",
+      "chains": [
+        {
+          "start": 2,
+          "end": 298,
+          "sequence": "SDIEEVVEEYEEEEQEEAAVEEEEDWREDEDEQEEAAEEDAEAEAETEETRAEEDEEEEEAKEAEDGPMEESKPKPRSFMPNLVPPKIPDGERVDFDDIHRKRMEKDLNELQALIEAHFENRKKEEEELVSLKDRIERRRAERAEQQRIRNEREKERQNRLAEERARREEEENRRKAEDEARKKKALSNMMHFGGYIQKQAQTERKSGKRQTEREKKKKILAERRKVLAIDHLNEDQLREKAKELWQSIYNLEAEKFDLQEKFKQQKYEINVLRNRINDNQKVSKTRGKAKVTGRWK"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "catalase",
+      "name": "Catalase",
+      "publicArchitecture": false,
+      "existingFiledCount": 526,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "catalase-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P04040/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P04040.txt",
+      "accession": "P04040",
+      "precursorCount": 527,
+      "sequenceVersion": "3",
+      "entryVersion": "256",
+      "chains": [
+        {
+          "start": 2,
+          "end": 527,
+          "sequence": "ADSRDPASDQMQHWKEQRAAQKADVLTTGAGNPVGDKLNVITVGPRGPLLVQDVVFTDEMAHFDRERIPERVVHAKGAGAFGYFEVTHDITKYSKAKVFEHIGKKTPIAVRFSTVAGESGSADTVRDPRGFAVKFYTEDGNWDLVGNNTPIFFIRDPILFPSFIHSQKRNPQTHLKDPDMVWDFWSLRPESLHQVSFLFSDRGIPDGHRHMNGYGSHTFKLVNANGEAVYCKFHYKTDQGIKNLSVEDAARLSQEDPDYGIRDLFNAIATGKYPSWTFYIQVMTFNQAETFPFNPFDLTKVWPHKDYPLIPVGKLVLNRNPVNYFAEVEQIAFDPSNMPPGIEASPDKMLQGRLFAYPDTHRHRLGPNYLHIPVNCPYRARVANYQRDGPMCMQDNQGGAPNYYPNSFGAPEQQPSALEHSIQYSGEVRRFNTANDDNVTQVRAFYVNVLNEEQRKRLCENIAGHLKDAQIFIQKKAVKNFTEVHPDYGSHIQALLDKYNAEKPKNAIHTFVQSGSHLAAREKANL"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "darbepoetin",
+      "name": "Darbepoetin alfa",
+      "publicArchitecture": false,
+      "existingFiledCount": 165,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "darbepoetin-identity",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=0fd36cb9-c4f6-4167-93c9-8530865db3f9&version=161",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://go.drugbank.com/drugs/DB00012",
+      "blocker": "Exact modified 165-residue sequence and glycosylation-site mapping still need direct product sequence source."
+    },
+    {
+      "slug": "dulaglutide",
+      "name": "Dulaglutide",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "dulaglutide-identity",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309&version=62",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://www.cda-amc.ca/sites/default/files/cdr/monograph/trulicity_product_monograph.pdf#page=26",
+      "chains": [
+        {
+          "sequence": "HGEGTFTSDVSSYLEEQAAKEFIAWLVKGGGGGGGSGGGGSGGGGSAESKYGPPCPPCPAPEAAGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAKGQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLG"
+        },
+        {
+          "sequence": "HGEGTFTSDVSSYLEEQAAKEFIAWLVKGGGGGGGSGGGGSGGGGSAESKYGPPCPPCPAPEAAGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAKGQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLG"
+        }
+      ],
+      "stage": "product-sequence-draft",
+      "blocker": "Recheck monograph transcription and all intra-/interchain connectivity before release."
+    },
+    {
+      "slug": "epo",
+      "name": "Erythropoietin",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "epo-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P01588/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://www.uniprot.org/uniprot/P01588/entry",
+      "referencePrecursor": "MGVHECPAWLWLLLSLLSLPLGLPVLGAPPRLICDSRVLERYLLEAKEAENITTGCAEHCSLNENITVPDTKVNFYAWKRMEVGQQAVEVWQGLALLSEAVLRGQALLVNSSQPWEPLQLHVDKAVSGLRSLTTLLRALGAQKEAISPPDAASAAPLRTITADTFRKLFRVYSNFLRGKLKLYTGEACRTGDR",
+      "stage": "identity-review",
+      "blocker": "Native precursor is not a specific mature epoetin product; establish scope and processing."
+    },
+    {
+      "slug": "ferritin-heavy",
+      "name": "Ferritin heavy chain",
+      "publicArchitecture": false,
+      "existingFiledCount": 183,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "ferritin-heavy-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02794/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02794.txt",
+      "accession": "P02794",
+      "precursorCount": 183,
+      "sequenceVersion": "2",
+      "entryVersion": "264",
+      "chains": [
+        {
+          "start": 1,
+          "end": 183,
+          "sequence": "MTTASTSQVRQNYHQDSEAAINRQINLELYASYVYLSMSYYFDRDDVALKNFAKYFLHQSHEEREHAEKLMKLQNQRGGRIFLQDIKKPDCDDWESGLNAMECALHLEKNVNQSLLELHKLATDKNDPHLCDFIETHYLNEQVKAIKELGDHVTNLRKMGAPESGLAEYLFDKHTLGDSDNES"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "ferritin-light",
+      "name": "Ferritin light chain",
+      "publicArchitecture": false,
+      "existingFiledCount": 174,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "ferritin-light-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02792/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02792.txt",
+      "accession": "P02792",
+      "precursorCount": 175,
+      "sequenceVersion": "2",
+      "entryVersion": "244",
+      "chains": [
+        {
+          "start": 2,
+          "end": 175,
+          "sequence": "SSQIRQNYSTDVEAAVNSLVNLYLQASYTYLSLGFYFDRDDVALEGVSHFFRELAEEKREGYERLLKMQNQRGGRALFQDIKKPAEDEWGKTPDAMKAAMALEKKLNQALLDLHALGSARTDPHLCDFLETHFLDEEVKLIKKMGDHLTNLHRLGGPEAGLGEYLFERLTLKHD"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "filgrastim",
+      "name": "Filgrastim",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "gcsf-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P09919/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://www.pmda.go.jp/files/000217653.pdf#page=162",
+      "chains": [
+        {
+          "sequence": "MTPLGPASSLPQSFLKCLEQVRKIQGDGAALQEKLCATYKLCHPEELVLLGHSLGIPWAPLSSCSPSQALQLAGCLSQLHSGLFLYQGLLQALEGISPELGPTLDTLQLDVADFATTIWQQMEELGMAPALQPTQGAMPAFASAFQRRAGGVLVASHLQSFLEVSYRVLRHLAQP"
+        }
+      ],
+      "stage": "product-sequence-draft",
+      "blocker": "Recheck pharmacopeial sequence, exact disulfides and form against label."
+    },
+    {
+      "slug": "follistatin",
+      "name": "Follistatin",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "fst-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P19883/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://seq2fun.dcmb.med.umich.edu/HPmod/data/P19883/",
+      "referencePrecursor": "MVRARHQPGGLCLLLLLLCQFMEDRSAQAGNCWLRQAKNGRCQVLYKTELSKEECCSTGRLSTSWTEEDVNDNTLFKWMIFNGGAPNCIPCKETCENVDCGPGKKCRMNKKNKPRCVCAPDCSNITWKGPVCGLDGKTYRNECALLKARCKEQPELEVQYQGRCKKTCRDVFCPGSSTCVVDQTNNAYCVTCNRICPEPASSEQYLCGNDGVTYSSACHLRKATCLLGRSIGLAYEGKCIKAKSCEDIQCTGGKKCLWDFKVGRGRCSLCDELCPDSKSDEPVCASDNATYASECAMKEAACSSGVLLEVKHSGSCNSISEDTEEEEEDEDQDYSFPISSILEW",
+      "stage": "identity-review",
+      "blocker": "Choose exact mature isoform and processing boundaries, not a generic FST precursor."
+    },
+    {
+      "slug": "gm-csf",
+      "name": "GM-CSF",
+      "publicArchitecture": false,
+      "existingFiledCount": 127,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "gm-csf-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P04141/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P04141.txt",
+      "accession": "P04141",
+      "precursorCount": 144,
+      "sequenceVersion": "1",
+      "entryVersion": "226",
+      "chains": [
+        {
+          "start": 18,
+          "end": 144,
+          "sequence": "APARSPSPSTQPWEHVNAIQEARRLLNLSRDTAAEMNETVEVISEMFDLQEPTCLQTRLELYKQGLRGSLTKLKGPLTMMASHYKQHCPPTPETSCATQIITFESFKENLKDFLLVIPFDCWEPVQE"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 71,
+          "canonicalEnd": 113,
+          "matureStart": 54,
+          "matureEnd": 96,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:1569568,"
+        },
+        {
+          "canonicalStart": 105,
+          "canonicalEnd": 138,
+          "matureStart": 88,
+          "matureEnd": 121,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:1569568,"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "humanin",
+      "name": "Humanin",
+      "publicArchitecture": false,
+      "existingFiledCount": 24,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "humanin-sequence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/",
+          "checkedOn": "2026-12-15"
+        },
+        {
+          "id": "humanin-correction",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC60143/",
+          "checkedOn": "2026-12-15"
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/",
+      "notation": "Met-Ala-Pro-Arg-Gly-Phe-Ser-Cys-Leu-Leu-Leu-Leu-Thr-Ser-Glu-Ile-Asp-Leu-Pro-Val-Lys-Arg-Arg-Ala",
+      "stage": "notation-draft",
+      "blocker": "Predicted reading-frame sequence; no resolved structure asserted."
+    },
+    {
+      "slug": "il-3",
+      "name": "Interleukin-3",
+      "publicArchitecture": false,
+      "existingFiledCount": 133,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "il-3-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P08700/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://seq2fun.dcmb.med.umich.edu/HPmod/data/P08700/",
+      "accession": "P08700",
+      "precursorCount": 152,
+      "chains": [
+        {
+          "start": 20,
+          "end": 152,
+          "sequence": "APMTQTTPLKTSWVNCSNMIDEIITHLKQPPLPLLDFNNLNGEDQDILMENNLRRPNLEAFNRAVKSLQNASAIESILKNLLPCLPLATAAPTRHPIHIKDGDWNEFRRKLTFYLKTLENAQAQQTTLSLAIF"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Sequence transcription from accession-based input; no predicted structural annotations imported. Verify primary feature table."
+    },
+    {
+      "slug": "interferon-alfa",
+      "name": "Interferon alfa",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "ifna2-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P01563/entry",
+          "checkedOn": "2026-12-13"
+        },
+        {
+          "id": "interferon-alfa-application",
+          "url": "https://api.fda.gov/drug/drugsfda.json?search=application_number:BLA103132",
+          "checkedOn": "2026-12-23"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://www.uniprot.org/uniprotkb/P01563/entry",
+      "blocker": "Resolve IFNA2 subtype and named product; family title is broader than a single sequence."
+    },
+    {
+      "slug": "interferon-beta",
+      "name": "Interferon beta",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": 187,
+      "filedReferences": [
+        {
+          "id": "interferon-beta-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P01574/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://www.ncbi.nlm.nih.gov/protein/P01574",
+      "blocker": "Distinguish canonical human chain from beta-1a, beta-1b or other commercial constructs."
+    },
+    {
+      "slug": "kit-ligand",
+      "name": "KIT ligand",
+      "publicArchitecture": false,
+      "existingFiledCount": 248,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "kit-ligand-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P21583/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P21583.txt",
+      "accession": "P21583",
+      "precursorCount": 273,
+      "sequenceVersion": "1",
+      "entryVersion": "216",
+      "chains": [
+        {
+          "start": 26,
+          "end": 273,
+          "sequence": "EGICRNRVTNNVKDVTKLVANLPKDYMITLKYVPGMDVLPSHCWISEMVVQLSDSLTDLLDKFSNISEGLSNYSIIDKLVNIVDDLVECVKENSSKDLKKSFKSPEPRLFTPEEFFRIFNRSIDAFKDFVVASETSDCVVSSTLSPEKDSRVSVTKPFMLPPVAASSLRNDSSSSNRKAKNPPGDSSLHWAAMALPALFSLIIGFAFGALYWKKRQPSLTRAVENIQINEEDNEISMLQEKEREFQEV"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 29,
+          "canonicalEnd": 114,
+          "matureStart": 4,
+          "matureEnd": 89,
+          "evidenceLine": "FT   DISULFID        68..163"
+        },
+        {
+          "canonicalStart": 68,
+          "canonicalEnd": 163,
+          "matureStart": 43,
+          "matureEnd": 138,
+          "evidenceLine": "FT   VAR_SEQ         1..35"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "lactoferrin",
+      "name": "Lactoferrin",
+      "publicArchitecture": false,
+      "existingFiledCount": 691,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "lactoferrin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02788/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02788.txt",
+      "accession": "P02788",
+      "precursorCount": 710,
+      "sequenceVersion": "6",
+      "entryVersion": "271",
+      "chains": [
+        {
+          "start": 20,
+          "end": 710,
+          "sequence": "GRRRSVQWCAVSQPEATKCFQWQRNMRKVRGPPVSCIKRDSPIQCIQAIAENRADAVTLDGGFIYEAGLAPYKLRPVAAEVYGTERQPRTHYYAVAVVKKGGSFQLNELQGLKSCHTGLRRTAGWNVPIGTLRPFLNWTGPPEPIEAAVARFFSASCVPGADKGQFPNLCRLCAGTGENKCAFSSQEPYFSYSGAFKCLRDGAGDVAFIRESTVFEDLSDEAERDEYELLCPDNTRKPVDKFKDCHLARVPSHAVVARSVNGKEDAIWNLLRQAQEKFGKDKSPKFQLFGSPSGQKDLLFKDSAIGFSRVPPRIDSGLYLGSGYFTAIQNLRKSEEEVAARRARVVWCAVGEQELRKCNQWSGLSEGSVTCSSASTTEDCIALVLKGEADAMSLDGGYVYTAGKCGLVPVLAENYKSQQSSDPDPNCVDRPVEGYLAVAVVRRSDTSLTWNSVKGKKSCHTAVDRTAGWNIPMGLLFNQTGSCKFDEYFSQSCAPGSDPRSNLCALCIGDEQGENKCVPNSNERYYGYTGAFRCLAENAGDVAFVKDVTVLQNTDGNNNEAWAKDLKLADFALLCLDGKRKPVTEARSCHLAMAPNHAVVSRMDKVERLKQVLLHQQAKFGRNGSDCPDKFCLFQSETKNLLFNDNTECLARLHGKTTYEKYLGPQYVAGITNLKKCSTSPLLEACEFLRK"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 28,
+          "canonicalEnd": 64,
+          "matureStart": 9,
+          "matureEnd": 45,
+          "evidenceLine": "FT   DISULFID        38..55"
+        },
+        {
+          "canonicalStart": 38,
+          "canonicalEnd": 55,
+          "matureStart": 19,
+          "matureEnd": 36,
+          "evidenceLine": "FT   DISULFID        134..217"
+        },
+        {
+          "canonicalStart": 134,
+          "canonicalEnd": 217,
+          "matureStart": 115,
+          "matureEnd": 198,
+          "evidenceLine": "FT   DISULFID        176..192"
+        },
+        {
+          "canonicalStart": 176,
+          "canonicalEnd": 192,
+          "matureStart": 157,
+          "matureEnd": 173,
+          "evidenceLine": "FT   DISULFID        189..200"
+        },
+        {
+          "canonicalStart": 189,
+          "canonicalEnd": 200,
+          "matureStart": 170,
+          "matureEnd": 181,
+          "evidenceLine": "FT   DISULFID        250..264"
+        },
+        {
+          "canonicalStart": 250,
+          "canonicalEnd": 264,
+          "matureStart": 231,
+          "matureEnd": 245,
+          "evidenceLine": "FT   DISULFID        367..399"
+        },
+        {
+          "canonicalStart": 367,
+          "canonicalEnd": 399,
+          "matureStart": 348,
+          "matureEnd": 380,
+          "evidenceLine": "FT   DISULFID        377..390"
+        },
+        {
+          "canonicalStart": 377,
+          "canonicalEnd": 390,
+          "matureStart": 358,
+          "matureEnd": 371,
+          "evidenceLine": "FT   DISULFID        424..705"
+        },
+        {
+          "canonicalStart": 424,
+          "canonicalEnd": 705,
+          "matureStart": 405,
+          "matureEnd": 686,
+          "evidenceLine": "FT   DISULFID        446..668"
+        },
+        {
+          "canonicalStart": 446,
+          "canonicalEnd": 668,
+          "matureStart": 427,
+          "matureEnd": 649,
+          "evidenceLine": "FT   DISULFID        478..553"
+        },
+        {
+          "canonicalStart": 478,
+          "canonicalEnd": 553,
+          "matureStart": 459,
+          "matureEnd": 534,
+          "evidenceLine": "FT   DISULFID        502..696"
+        },
+        {
+          "canonicalStart": 502,
+          "canonicalEnd": 696,
+          "matureStart": 483,
+          "matureEnd": 677,
+          "evidenceLine": "FT   DISULFID        512..526"
+        },
+        {
+          "canonicalStart": 512,
+          "canonicalEnd": 526,
+          "matureStart": 493,
+          "matureEnd": 507,
+          "evidenceLine": "FT   DISULFID        523..536"
+        },
+        {
+          "canonicalStart": 523,
+          "canonicalEnd": 536,
+          "matureStart": 504,
+          "matureEnd": 517,
+          "evidenceLine": "FT   DISULFID        594..608"
+        },
+        {
+          "canonicalStart": 594,
+          "canonicalEnd": 608,
+          "matureStart": 575,
+          "matureEnd": 589,
+          "evidenceLine": "FT   DISULFID        646..651"
+        },
+        {
+          "canonicalStart": 646,
+          "canonicalEnd": 651,
+          "matureStart": 627,
+          "matureEnd": 632,
+          "evidenceLine": "FT   VAR_SEQ         1..44"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "mitochondrial-ferritin",
+      "name": "Mitochondrial ferritin",
+      "publicArchitecture": false,
+      "existingFiledCount": 193,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "mitochondrial-ferritin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/Q8N4E7/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://seq2fun.dcmb.med.umich.edu/StarFunc/HUMAN/Q8N4E7/",
+      "accession": "Q8N4E7",
+      "precursorCount": 242,
+      "chains": [
+        {
+          "start": 50,
+          "end": 242,
+          "sequence": "AAAASSRDPTGPAAGPSRVRQNFHPDSEAAINRQINLELYASYVYLSMAYYFSRDDVALNNFSRYFLHQSREETEHAEKLMRLQNQRGGRIRLQDIKKPEQDDWESGLHAMECALLLEKNVNQSLLELHALASDKGDPHLCDFLETYYLNEQVKSIKELGDHVHNLVKMGAPDAGLAEYLFDTHTLGNENKQN"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Sequence transcription from accession-based input; no predicted structural annotations imported. Verify primary feature table."
+    },
+    {
+      "slug": "palifermin",
+      "name": "Palifermin",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": 194,
+      "filedReferences": [
+        {
+          "id": "palifermin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P21781/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://www.accessdata.fda.gov/drugsatfda_docs/nda/2004/125103s000_Kepivance_prntlbl.PDF",
+      "blocker": "FDA label specifies 140 residues and N-terminal truncation; confirm precise product sequence and initiating residue."
+    },
+    {
+      "slug": "pegfilgrastim",
+      "name": "Pegfilgrastim",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "pegfilgrastim-identity",
+          "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=fdfe5d72-6b80-435a-afa4-c5d74dd852ce&version=161",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "blocked",
+      "source": "https://www.ema.europa.eu/en/documents/withdrawal-report/withdrawal-assessment-report-efgratin-and-cavoley_en.pdf",
+      "blocker": "Resolve product backbone and PEG attachment against its own label, not merely filgrastim."
+    },
+    {
+      "slug": "plgf",
+      "name": "Placenta growth factor",
+      "publicArchitecture": false,
+      "existingFiledCount": 203,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "plgf-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P49763/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://seq2fun.dcmb.med.umich.edu/HPmod/data/P49763/",
+      "accession": "P49763",
+      "precursorCount": 221,
+      "chains": [
+        {
+          "start": 19,
+          "end": 221,
+          "sequence": "LPAVPPQQWALSAGNGSSEVEVVPFQEVWGRSYCRALERLVDVVSEYPSEVEHMFSPSCVSLLRCTGCCGDENLHCVPVETANVTMQLLKIRSGDRPSYVELTFSQHVRCECRHSPGRQSPDMPGDFRADAPSFLPPRRSLPMLFRMEWGCALTGSQSAVWPSSPVPEEIPRMHPGRNGKKQQRKPLREKMKPERCGDAVPRR"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Sequence transcription from accession-based input; no predicted structural annotations imported. Verify primary feature table."
+    },
+    {
+      "slug": "relaxin-1",
+      "name": "Relaxin-1",
+      "publicArchitecture": false,
+      "existingFiledCount": null,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "relaxin-1-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P04808/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://topfind.clip.msl.ubc.ca/proteins/show/P04808",
+      "accession": "P04808",
+      "precursorCount": 185,
+      "chains": [
+        {
+          "start": 23,
+          "end": 53,
+          "sequence": "VAAKWKDDVIKLCGRELVRAQIAICGMSTWS"
+        },
+        {
+          "start": 163,
+          "end": 185,
+          "sequence": "PYVALFEKCCLIGCTKRSLAKYC"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Secondary accession sequence; verify current UniProt chain and link evidence before publication."
+    },
+    {
+      "slug": "renin",
+      "name": "Renin",
+      "publicArchitecture": false,
+      "existingFiledCount": 340,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "renin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P00797/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "sequence-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P00797.fasta",
+      "accession": "P00797",
+      "precursorCount": 406,
+      "sequenceVersion": null,
+      "entryVersion": null,
+      "chains": [
+        {
+          "start": 67,
+          "end": 406,
+          "sequence": "LTLGNTTSSVILTNYMDTQYYGEIGIGTPPQTFKVVFDTGSSNVWVPSSKCSRLYTACVYHKLFDASDSSSYKHNGTELTLRYSTGTVSGFLSQDIITVGGITVTQMFGEVTEMPALPFMLAEFDGVVGMGFIEQAIGRVTPIFDNIISQGVLKEDVFSFYYNRDSENSQSLGGQIVLGGSDPQHYEGNFHYINLIKTGVWQIQMKGVSVGSSTLLCEDGCLALVDTGASYISGSTSSIEKLMEALGAKKRLFDYVVKCNEGPTLPDISFHLGGKEYTLTSADYVFQESYSSKKLCTLAIHAMDIPPPTGPTWALGATFIRKFYTEFDRRNNRIGFALAR"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Feature table unavailable; verify complete chain and linkage evidence."
+    },
+    {
+      "slug": "resistin",
+      "name": "Resistin",
+      "publicArchitecture": false,
+      "existingFiledCount": 90,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "resistin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/Q9HD89/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "sequence-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/Q9HD89.fasta",
+      "accession": "Q9HD89",
+      "precursorCount": 108,
+      "sequenceVersion": null,
+      "entryVersion": null,
+      "chains": [
+        {
+          "start": 19,
+          "end": 108,
+          "sequence": "KTLCSMEEAINERIQEVAGSLIFRAISSIGLECQSVTSRGDLATCPRGFAVTGCTCGSACGSWDVRAETTCHCQCAGMDWTGARCCRVQP"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Feature table unavailable; verify complete chain and linkage evidence."
+    },
+    {
+      "slug": "shbg",
+      "name": "Sex hormone-binding globulin",
+      "publicArchitecture": false,
+      "existingFiledCount": 373,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "shbg-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P04278/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://topfind.clip.msl.ubc.ca/proteins/show/P04278",
+      "accession": "P04278",
+      "precursorCount": 402,
+      "chains": [
+        {
+          "start": 30,
+          "end": 402,
+          "sequence": "LRPVLPTQSAHDPPAVHLSNGPGQEPIAVMTFDLTKITKTSSSFEVRTWDPEGVIFYGDTNPKDDWFMLGLRDGRPEIQLHNHWAQLTVGAGPRLDDGRWHQVEVKMEGDSVLLEVDGEEVLRLRQVSGPLTSKRHPIMRIALGGLLFPASNLRLPLVPALDGCLRRDSWLDKQAEISASAPTSLRSCDVESNPGIFLPPGTQAEFNLRDIPQPHAEPWAFSLDLGLKQAAGSGHLLALGTPENPSWLSLHLQDQKVVLSSGSGPGLDLPLVLGLPLQLKLSMSRVVLSQGSKMKALALPPLGLAPLLNLWAKPQGRLFLGALPGEDSSTSFCLNGLWAQGQRLDVDQALNRSHEIWTHSCPQSPGNGTDASH"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Secondary accession sequence; verify current UniProt chain and link evidence before publication."
+    },
+    {
+      "slug": "shlp2",
+      "name": "SHLP2",
+      "publicArchitecture": false,
+      "existingFiledCount": 26,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "shlp2-sequence",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4925829/",
+          "checkedOn": "2026-12-12"
+        }
+      ],
+      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4925829/",
+      "notation": "Met-Gly-Val-Lys-Phe-Phe-Thr-Leu-Ser-Thr-Arg-Phe-Phe-Pro-Ser-Val-Gln-Arg-Ala-Val-Pro-Leu-Trp-Thr-Asn-Ser",
+      "stage": "notation-draft",
+      "blocker": "Predicted reading-frame sequence; no resolved structure asserted."
+    },
+    {
+      "slug": "sod1",
+      "name": "Superoxide dismutase 1",
+      "publicArchitecture": false,
+      "existingFiledCount": 153,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "sod1-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P00441/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P00441.txt",
+      "accession": "P00441",
+      "precursorCount": 154,
+      "sequenceVersion": "2",
+      "entryVersion": "280",
+      "chains": [
+        {
+          "start": 2,
+          "end": 154,
+          "sequence": "ATKAVCVLKGDGPVQGIINFEQKESNGPVKVWGSIKGLTEGLHGFHVHEFGDNTAGCTSAGPHFNPLSRKHGGPKDEERHVGDLGNVTADKDGVADVSIEDSVISLSGDHCIIGRTLVVHEKADDLGKGGNEESTKTGNAGSRLACGVIGIAQ"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 58,
+          "canonicalEnd": 147,
+          "matureStart": 57,
+          "matureEnd": 146,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:12963370,"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "sod2",
+      "name": "Superoxide dismutase 2",
+      "publicArchitecture": false,
+      "existingFiledCount": 198,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "sod2-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P04179/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "sequence-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P04179.fasta",
+      "accession": "P04179",
+      "precursorCount": 222,
+      "sequenceVersion": null,
+      "entryVersion": null,
+      "chains": [
+        {
+          "start": 25,
+          "end": 222,
+          "sequence": "KHSLPDLPYDYGALEPHINAQIMQLHHSKHHAAYVNNLNVTEEKYQEALAKGDVTAQIALQPALKFNGGGHINHSIFWTNLSPNGGGEPKGELLEAIKRDFGSFDKFKEKLTAASVGVQGSGWGWLGFNKERGHLQIAACPNQDPLQGTTGLIPLLGIDVWEHAYYLQYKNVRPDYLKAIWNVINWENVTERYMACKK"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Feature table unavailable; verify complete chain and linkage evidence."
+    },
+    {
+      "slug": "sod3",
+      "name": "Superoxide dismutase 3",
+      "publicArchitecture": false,
+      "existingFiledCount": 222,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "sod3-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P08294/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P08294.txt",
+      "accession": "P08294",
+      "precursorCount": 240,
+      "sequenceVersion": "2",
+      "entryVersion": "237",
+      "chains": [
+        {
+          "start": 19,
+          "end": 240,
+          "sequence": "WTGEDSAEPNSDSAEWIRDMYAKVTEIWQEVMQRRDDDGALHAACQVQPSATLDAAQPRVTGVVLFRQLAPRAKLDAFFALEGFPTEPNSSSRAIHVHQFGDLSQGCESTGPHYNPLAVPHPQHPGDFGNFAVRDGSLWRYRAGLAASLAGPHSIVGRAVVVHAGEDDLGRGGNQASVENGNAGRRLACCVVGVCGPGLWERQAREHSERKKRRRESECKAA"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 63,
+          "canonicalEnd": 208,
+          "matureStart": 45,
+          "matureEnd": 190,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:19289127,"
+        },
+        {
+          "canonicalStart": 125,
+          "canonicalEnd": 207,
+          "matureStart": 107,
+          "matureEnd": 189,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:19289127,"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "tb-500",
+      "name": "TB-500",
+      "publicArchitecture": false,
+      "existingFiledCount": 7,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "tb-500-pubchem",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62707662",
+          "checkedOn": "2026-12-14"
+        }
+      ],
+      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/62707662",
+      "notation": "Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH",
+      "stage": "notation-draft",
+      "blocker": "Restrict to the named acetylated seven-residue registry fragment; no full thymosin beta-4 inference."
+    },
+    {
+      "slug": "tbg",
+      "name": "Thyroxine-binding globulin",
+      "publicArchitecture": false,
+      "existingFiledCount": 395,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "tbg-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P05543/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P05543.txt",
+      "accession": "P05543",
+      "precursorCount": 415,
+      "sequenceVersion": "2",
+      "entryVersion": "233",
+      "chains": [
+        {
+          "start": 21,
+          "end": 415,
+          "sequence": "ASPEGKVTACHSSQPNATLYKMSSINADFAFNLYRRFTVETPDKNIFFSPVSISAALVMLSFGACCSTQTEIVETLGFNLTDTPMVEIQHGFQHLICSLNFPKKELELQIGNALFIGKHLKPLAKFLNDVKTLYETEVFSTDFSNISAAKQEINSHVEMQTKGKVVGLIQDLKPNTIMVLVNYIHFKAQWANPFDPSKTEDSSSFLIDKTTTVQVPMMHQMEQYYHLVDMELNCTVLQMDYSKNALALFVLPKEGQMESVEAAMSSKTLKKWNRLLQKGWVDLFVPKFSISATYDLGATLLKMGIQHAYSENADFSGLTEDNGLKLSNAAHKAVLHIGEKGTEAAAVPEVELSDQPENTFLHPIIQIDRSFMLLILERSTRSILFLGKVVNPTEA"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "thrombopoietin",
+      "name": "Thrombopoietin",
+      "publicArchitecture": false,
+      "existingFiledCount": 332,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "thrombopoietin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P40225/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P40225.txt",
+      "accession": "P40225",
+      "precursorCount": 353,
+      "sequenceVersion": "1",
+      "entryVersion": "214",
+      "chains": [
+        {
+          "start": 22,
+          "end": 353,
+          "sequence": "SPAPPACDLRVLSKLLRDSHVLHSRLSQCPEVHPLPTPVLLPAVDFSLGEWKTQMEETKAQDILGAVTLLLEGVMAARGQLGPTCLSSLLGQLSGQVRLLLGALQSLLGTQLPPQGRTTAHKDPNAIFLSFQHLLRGKVRFLMLVGGSTLCVRRAPPTTAVPSRTSLVLTLNELPNRTSGLLETNFTASARTTGSGLLKWQQGFRAKIPGLLNQTSRSLDQIPGYLNRIHELLNGTRGLFPGPSRRTLGAPDISSGTSDTGSLPPNLQPGYSPSPTHPPTGQYTLFPLPPTLPTPVVQLHPLLPDPSAPTPTPTSPLLNTSYTHSQNLSQEG"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 28,
+          "canonicalEnd": 172,
+          "matureStart": 7,
+          "matureEnd": 151,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:14769915,"
+        },
+        {
+          "canonicalStart": 50,
+          "canonicalEnd": 106,
+          "matureStart": 29,
+          "matureEnd": 85,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:14769915,"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "transferrin",
+      "name": "Transferrin",
+      "publicArchitecture": false,
+      "existingFiledCount": 679,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "transferrin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02787/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02787.txt",
+      "accession": "P02787",
+      "precursorCount": 698,
+      "sequenceVersion": "5",
+      "entryVersion": "272",
+      "chains": [
+        {
+          "start": 20,
+          "end": 698,
+          "sequence": "VPDKTVRWCAVSEHEATKCQSFRDHMKSVIPSDGPSVACVKKASYLDCIRAIAANEADAVTLDAGLVYDAYLAPNNLKPVVAEFYGSKEDPQTFYYAVAVVKKDSGFQMNQLRGKKSCHTGLGRSAGWNIPIGLLYCDLPEPRKPLEKAVANFFSGSCAPCADGTDFPQLCQLCPGCGCSTLNQYFGYSGAFKCLKDGAGDVAFVKHSTIFENLANKADRDQYELLCLDNTRKPVDEYKDCHLAQVPSHTVVARSMGGKEDLIWELLNQAQEHFGKDKSKEFQLFSSPHGKDLLFKDSAHGFLKVPPRMDAKMYLGYEYVTAIRNLREGTCPEAPTDECKPVKWCALSHHERLKCDEWSVNSVGKIECVSAETTEDCIAKIMNGEADAMSLDGGFVYIAGKCGLVPVLAENYNKSDNCEDTPEAGYFAIAVVKKSASDLTWDNLKGKKSCHTAVGRTAGWNIPMGLLYNKINHCRFDEFFSEGCAPGSKKDSSLCKLCMGSGLNLCEPNNKEGYYGYTGAFRCLVEKGDVAFVKHQTVPQNTGGKNPDPWAKNLNEKDYELLCLDGTRKPVEEYANCHLARAPNHAVVTRKDKEACVHKILRQQQHLFGSNVTDCSGNFCLFRSETKDLLFRDDTVCLAKLHDRNTYEKYLGEEYVKAVGNLRKCSTSSLLEACTFRRP"
+        }
+      ],
+      "candidateLinks": [
+        {
+          "canonicalStart": 28,
+          "canonicalEnd": 67,
+          "matureStart": 9,
+          "matureEnd": 48,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 38,
+          "canonicalEnd": 58,
+          "matureStart": 19,
+          "matureEnd": 39,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 137,
+          "canonicalEnd": 213,
+          "matureStart": 118,
+          "matureEnd": 194,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 156,
+          "canonicalEnd": 350,
+          "matureStart": 137,
+          "matureEnd": 331,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 177,
+          "canonicalEnd": 193,
+          "matureStart": 158,
+          "matureEnd": 174,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 180,
+          "canonicalEnd": 198,
+          "matureStart": 161,
+          "matureEnd": 179,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:29950717,"
+        },
+        {
+          "canonicalStart": 190,
+          "canonicalEnd": 196,
+          "matureStart": 171,
+          "matureEnd": 177,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:29950717,"
+        },
+        {
+          "canonicalStart": 246,
+          "canonicalEnd": 260,
+          "matureStart": 227,
+          "matureEnd": 241,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 358,
+          "canonicalEnd": 615,
+          "matureStart": 339,
+          "matureEnd": 596,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 364,
+          "canonicalEnd": 396,
+          "matureStart": 345,
+          "matureEnd": 377,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 374,
+          "canonicalEnd": 387,
+          "matureStart": 355,
+          "matureEnd": 368,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 421,
+          "canonicalEnd": 693,
+          "matureStart": 402,
+          "matureEnd": 674,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 437,
+          "canonicalEnd": 656,
+          "matureStart": 418,
+          "matureEnd": 637,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 469,
+          "canonicalEnd": 542,
+          "matureStart": 450,
+          "matureEnd": 523,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 493,
+          "canonicalEnd": 684,
+          "matureStart": 474,
+          "matureEnd": 665,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 503,
+          "canonicalEnd": 517,
+          "matureStart": 484,
+          "matureEnd": 498,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 514,
+          "canonicalEnd": 525,
+          "matureStart": 495,
+          "matureEnd": 506,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 582,
+          "canonicalEnd": 596,
+          "matureStart": 563,
+          "matureEnd": 577,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        },
+        {
+          "canonicalStart": 634,
+          "canonicalEnd": 639,
+          "matureStart": 615,
+          "matureEnd": 620,
+          "evidenceLine": "FT                   /evidence=\"ECO:0000255|PROSITE-ProRule:PRU00741,"
+        }
+      ],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "transthyretin",
+      "name": "Transthyretin",
+      "publicArchitecture": false,
+      "existingFiledCount": 127,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "transthyretin-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02766/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "stage": "mapped-draft",
+      "source": "https://rest.uniprot.org/uniprotkb/P02766.txt",
+      "accession": "P02766",
+      "precursorCount": 147,
+      "sequenceVersion": "1",
+      "entryVersion": "277",
+      "chains": [
+        {
+          "start": 21,
+          "end": 147,
+          "sequence": "GPTGTGESKCPLMVKVLDAVRGSPAINVAVHVFRKAADDTWEPFASGKTSESGELHGLTTEEEFVEGIYKVEIDTKSYWKALGISPFHEHAEVVFTANDSGPRRYTIAALLSPYSYSTTAVVTNPKE"
+        }
+      ],
+      "candidateLinks": [],
+      "excludedSourceLinks": 0,
+      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+    },
+    {
+      "slug": "vegf-b",
+      "name": "Vascular endothelial growth factor B",
+      "publicArchitecture": false,
+      "existingFiledCount": 186,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "vegf-b-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P49765/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://topfind.clip.msl.ubc.ca/proteins/show/P49765",
+      "accession": "P49765",
+      "precursorCount": 207,
+      "chains": [
+        {
+          "start": 22,
+          "end": 207,
+          "sequence": "PVSQPDAPGHQRKVVSWIDVYTRATCQPREVVVPLTVELMGTVAKQLVPSCVTVQRCGGCCPDDGLECVPTGQHQVRMQILMIRYPSSQLGEMSLEEHSQCECRPKKKDSAVKPDRAATPHHRPQPRSVPGWDSAPGAPSPADITHPTPAPGPSAHAAPSTTSALTPGPAAAAADAAASSVAKGGA"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Secondary accession sequence; verify current UniProt chain and link evidence before publication."
+    },
+    {
+      "slug": "vitamin-d-binding-protein",
+      "name": "Vitamin D-binding protein",
+      "publicArchitecture": false,
+      "existingFiledCount": 458,
+      "existingFiledPrecursorCount": null,
+      "filedReferences": [
+        {
+          "id": "vitamin-d-binding-protein-uniprot",
+          "url": "https://www.uniprot.org/uniprotkb/P02774/entry",
+          "checkedOn": "2026-12-13"
+        }
+      ],
+      "source": "https://topfind.clip.msl.ubc.ca/proteins/show/P02774",
+      "accession": "P02774",
+      "precursorCount": 474,
+      "chains": [
+        {
+          "start": 17,
+          "end": 474,
+          "sequence": "LERGRDYEKNKVCKEFSHLGKEDFTSLSLVLYSRKFPSGTFEQVSQLVKEVVSLTEACCAEGADPDCYDTRTSALSAKSCESNSPFPVHPGTAECCTKEGLERKLCMAALKHQPQEFPTYVEPTNDEICEAFRKDPKEYANQFMWEYSTNYGQAPLSLLVSYTKSYLSMVGSCCTSASPTVCFLKERLQLKHLSLLTTLSNRVCSQYAAYGEKKSRLSNLIKLAQKVPTADLEDVLPLAEDITNILSKCCESASEDCMAKELPEHTVKLCDNLSTKNSKFEDCCQEKTAMDVFVCTYFMPAAQLPELPDVELPTNKDVCDPGNTKVMDKYTFELSRRTHLPEVFLSKVLEPTLKSLGECCDVEDSTTCFNAKGPLLKKELSSFIDKGQELCADYSENTFTEYKKKLAERLKAKLPDATPTELAKLVNKHSDFASNCCSINSPPLYCDSEIDAELKNIL"
+        }
+      ],
+      "stage": "sequence-draft",
+      "blocker": "Secondary accession sequence; verify current UniProt chain and link evidence before publication."
+    }
+  ]
+}

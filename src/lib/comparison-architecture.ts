@@ -20,6 +20,7 @@ const groups = [
   // The FGF1 subfamily is explicitly related; no alignment for distinct FGF subfamilies.
   ["fgf1", "fgf2"],
   ["igfbp-1", "igfbp-3"],
+  ["hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin"],
 ];
 
 type Residue = { position: number; token: string; chain?: string };

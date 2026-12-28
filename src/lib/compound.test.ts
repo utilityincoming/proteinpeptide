@@ -1,3 +1,4 @@
+import { readFileSync as readArchitectureReview } from "node:fs";
 import { structuralProvenanceReport } from "./structural-provenance-report";
 import { structuralCoverageReport, structuralCoverageRow } from "./structural-coverage";
 import { applyInsulinDelta, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
@@ -41,7 +42,7 @@ import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./ca
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
 import { compoundDescription, compoundTitle } from "./compound-description";
 import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
-import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureEdited } from "./molecular-architecture";
+import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureEdited } from "./molecular-architecture";
 import { profileModified } from "./profile-lessons";
 import { recordChangelog } from "./methodology";
 import { citedClaims, dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
@@ -752,7 +753,7 @@ test("reference proteins distinguish intact chains, fragments and precursors", (
     if (length) {
       const span = record.claims[0].text.match(/positions (\d+)–(\d+)(?: of the human precursor)?, a span of/)!;
       assert.equal(Number(span[2]) - Number(span[1]) + 1, length);
-      assert.equal(data.countBasis, (Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug)) ? "Counted from sequence" : "Calculated from chain positions");
+      assert.equal(data.countBasis, (Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug)) ? "Counted from sequence" : "Calculated from chain positions");
     }
   }
   assert.equal(molecularData(getCompound("fgf23")!).precursorCount, 251);
@@ -2283,8 +2284,8 @@ test("structural provenance gates all seven new records on the checked molecule-
   const report = structuralProvenanceReport(compounds);
   assert.deepEqual(report.errors, []);
   assert.equal(report.records, 125);
-  assert.equal(report.illustrated, 77);
-  assert.equal(report.sourceVerified, 45);
+  assert.equal(report.illustrated, 81);
+  assert.equal(report.sourceVerified, 49);
   assert.equal(report.queue.length, 0);
   assert.equal(report.rows.filter(row => row.status === "previously-reviewed").length, 32);
   assert.ok(structuralProvenanceReport(compounds.filter(c => c.slug !== "insulin")).errors.length > 0);
@@ -2292,9 +2293,9 @@ test("structural provenance gates all seven new records on the checked molecule-
 
 test("the molecular atlas includes only resolved monograph architectures and filed annotations", async () => {
   const atlas = molecularAtlas();
-  assert.equal(atlas.length, 77);
+  assert.equal(atlas.length, 81);
   assert.deepEqual(atlas.map(({ record }) => record.slug).sort(),
-    [...Object.keys(architecturePilot), ...Object.keys(architectureExpansion), ...Object.keys(architectureCoverage), ...Object.keys(architectureProvenance), ...Object.keys(architectureChemistry), ...Object.keys(architectureNamed), ...Object.keys(architectureTherapeutic), ...Object.keys(architectureMature), ...Object.keys(architectureNeurotrophic), ...Object.keys(architectureFgf), ...Object.keys(architectureIgfbp)].sort());
+    [...Object.keys(architecturePilot), ...Object.keys(architectureExpansion), ...Object.keys(architectureCoverage), ...Object.keys(architectureProvenance), ...Object.keys(architectureChemistry), ...Object.keys(architectureNamed), ...Object.keys(architectureTherapeutic), ...Object.keys(architectureMature), ...Object.keys(architectureNeurotrophic), ...Object.keys(architectureFgf), ...Object.keys(architectureIgfbp), ...Object.keys(architectureGlobin)].sort());
   const entries = atlas.map(({ index }) => index);
   for (const { record, architecture, index } of atlas) {
     assert.equal(index.slug, record.slug);
@@ -2306,7 +2307,7 @@ test("the molecular atlas includes only resolved monograph architectures and fil
   }
   const search = (filters: Partial<typeof emptyAtlasFilters>) =>
     filterAtlas(entries, { ...emptyAtlasFilters, ...filters }).map(entry => entry.slug);
-  assert.equal(search({}).length, 77);
+  assert.equal(search({}).length, 81);
   assert.deepEqual(search({ backbone: "multiple" }).sort(), ["insulin", "insulin-aspart", "insulin-degludec", "insulin-detemir", "insulin-glargine", "insulin-glulisine", "insulin-lispro"]);
   assert.deepEqual(search({ feature: "ring" }).sort(), ["bremelanotide", "melanotan-ii", "pasireotide"]);
   assert.deepEqual(search({ family: "Melanocortin", feature: "bond" }), ["setmelanotide"]);
@@ -2324,9 +2325,9 @@ test("the molecular atlas includes only resolved monograph architectures and fil
 
 test("comparative architecture covers reviewed dual diagrams without expanding indexation", () => {
   const pairs = reviewedComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second));
-  assert.equal(pairs.length, 477);
+  assert.equal(pairs.length, 483);
   const indexed = atlasComparisonPairs();
-  assert.equal(indexed.length, 104);
+  assert.equal(indexed.length, 110);
   assert.deepEqual(indexed.map(pair => pair.slugs),
     indexableComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second)).map(pair => pair.slugs));
   const indexedPaths = new Set(sitemap().map(item => new URL(item.url).pathname));
@@ -2351,7 +2352,7 @@ test("comparative architecture covers reviewed dual diagrams without expanding i
     }
     assert.equal(Object.values(alignment.counts).reduce((n, count) => n + count, 0), alignment.columns.length);
   }
-  assert.equal(aligned, 74);
+  assert.equal(aligned, 80);
   const first = getCompound("semaglutide")!, second = getCompound("tirzepatide")!;
   assert.equal(comparativeArchitecture({ ...first, claims: first.claims.filter(c => c.id !== "semaglutide-identity") }, second), undefined);
   assert.equal(comparativeArchitecture(first, getCompound("oxytocin")!), undefined);
@@ -2448,7 +2449,7 @@ test("atlas discovery derives topology and provenance only from filed architectu
   assert.equal(search({ provenance: "versioned" }).length, 6);
   assert.equal(search({ provenance: "dated" }).length, 7);
   assert.equal(search({ provenance: "reference" }).length, 32);
-  assert.deepEqual(search({ provenance: "registry" }), ["abaloparatide", "bdnf", "desmopressin", "dsip", "egf", "epitalon", "etelcalcetide", "exenatide", "fgf1", "fgf2", "fgf21", "fgf23", "glucagon", "igfbp-1", "igfbp-3", "leptin", "linaclotide", "lixisenatide", "ll-37", "mots-c", "ngf", "nt-3", "nt-4", "parathyroid-hormone", "pasireotide", "plecanatide", "prolactin", "selank", "semax", "teduglutide", "teriparatide", "thymosin-alpha-1"]);
+  assert.deepEqual(search({ provenance: "registry" }), ["abaloparatide", "bdnf", "desmopressin", "dsip", "egf", "epitalon", "etelcalcetide", "exenatide", "fgf1", "fgf2", "fgf21", "fgf23", "glucagon", "hemoglobin-alpha", "hemoglobin-beta", "igfbp-1", "igfbp-3", "leptin", "linaclotide", "lixisenatide", "ll-37", "mots-c", "myoglobin", "neuroglobin", "ngf", "nt-3", "nt-4", "parathyroid-hormone", "pasireotide", "plecanatide", "prolactin", "selank", "semax", "teduglutide", "teriparatide", "thymosin-alpha-1"]);
   assert.deepEqual(search({ topology: "head_to_tail", provenance: "versioned" }), []);
   assert.deepEqual(search({ topology: "head_to_tail", provenance: "registry", motif: "F Hyp(AEC)" }), ["pasireotide"]);
   assert.deepEqual(search({ motif: "D-2-Nal L" }), ["nafarelin"]);
@@ -2471,7 +2472,7 @@ test("atlas relationships are reciprocal links only to previously indexed compar
   const relationships = atlasRelatedComparisons();
   const pairs = atlasComparisonPairs();
   assert.equal([...relationships.values()].flat().length, pairs.length * 2);
-  assert.equal(relationships.size, 58);
+  assert.equal(relationships.size, 62);
   for (const { first, second, slugs } of pairs) {
     const a = relationships.get(first.slug)!.find(link => link.pair === slugs)!;
     const b = relationships.get(second.slug)!.find(link => link.pair === slugs)!;
@@ -2488,13 +2489,13 @@ test("structural coverage accounts for the complete catalog without publishing r
   const report = structuralCoverageReport(compounds);
   assert.deepEqual(report.errors, []);
   assert.equal(report.records, 125);
-  assert.equal(report.illustrated, 77);
-  assert.equal(report.unillustrated, 48);
+  assert.equal(report.illustrated, 81);
+  assert.equal(report.unillustrated, 44);
   assert.equal(new Set(report.rows.map(row => row.slug)).size, 125);
   assert.equal(Object.values(report.lanes).reduce((n, count) => n + count, 0), report.records);
   assert.deepEqual(report.lanes, {
-    illustrated: 77, notation_review: 0, peptide_identity_review: 0,
-    mapped_protein_review: 34, protein_identity_review: 1, product_form_review: 9,
+    illustrated: 81, notation_review: 0, peptide_identity_review: 0,
+    mapped_protein_review: 30, protein_identity_review: 1, product_form_review: 9,
     scope_review: 4, manual_review: 0,
   });
   assert.deepEqual(report.rows.filter(row => row.lane === "notation_review").map(row => row.slug),
@@ -2774,4 +2775,49 @@ test("IGFBP architecture distinguishes rule-based annotations from experimental 
   const pair = comparativeArchitecture(getCompound("igfbp-1")!, getCompound("igfbp-3")!)!;
   assert.equal(pair.alignment?.method, "global");
   assert.deepEqual(pair.alignment?.counts, {match:90,different:140,first_only:4,second_only:34});
+});
+
+
+test("globin architecture maps oxygen and heme sites without inferring cofactor mass or assembly", () => {
+  const expected = {
+    "hemoglobin-alpha": [141,142,58,87],
+    "hemoglobin-beta": [146,147,63,92],
+    myoglobin: [153,154,64,93],
+    neuroglobin: [151,151,64,96],
+  };
+  for (const [slug, [count, precursor, distal, proximal]] of Object.entries(expected)) {
+    const record = getCompound(slug)!;
+    const a = architectureFor(record)!;
+    assert.equal(a.cohort, "globin");
+    assert.equal(a.molecular.count, count);
+    assert.equal(a.molecular.precursorCount, precursor);
+    assert.equal(a.molecular.weight, undefined);
+    assert.equal(a.tracks.length,1);
+    assert.deepEqual(a.features.flatMap(f=>f.kind==="marker" ? [f.at[1]] : []), [distal,proximal]);
+    assert.equal(a.tracks[0].residues[distal-1],"H");
+    assert.equal(a.tracks[0].residues[proximal-1],"H");
+    assert.deepEqual(a.features.flatMap(f=>f.kind==="bond" ? [[f.from[1],f.to[1]]] : []), slug==="neuroglobin" ? [[46,55]] : []);
+    assert.equal(architectureFor({...record,claims:record.claims.filter(c=>c.id!==slug+"-uniprot")}),undefined);
+  }
+  const pairs = reviewedComparisonPairs().filter(({first,second})=>Object.hasOwn(architectureGlobin,first.slug)&&Object.hasOwn(architectureGlobin,second.slug));
+  assert.equal(pairs.length,6);
+  for (const {first,second} of pairs) assert.equal(comparativeArchitecture(first,second)?.alignment?.method,"global");
+  assert.deepEqual(comparativeArchitecture(getCompound("hemoglobin-alpha")!,getCompound("hemoglobin-beta")!)?.alignment?.counts, {match:64,different:75,first_only:2,second_only:7});
+});
+
+
+test("offline architecture review accounts for every unillustrated record without publishing it", () => {
+  const manifest = JSON.parse(readArchitectureReview(new URL("../../docs/architecture-review/remaining.json", import.meta.url), "utf8")) as {published:number;catalog:number;records:{slug:string;publicArchitecture:boolean;blocker:string;source:string;chains?:{sequence:string;start?:number;end?:number}[]}[]};
+  const missing = compounds.filter(c=>!architectureFor(c)).map(c=>c.slug).sort();
+  assert.deepEqual(manifest.records.map(r=>r.slug).sort(), missing);
+  assert.equal(manifest.catalog,compounds.length);
+  assert.equal(manifest.published,compounds.length-missing.length);
+  for (const r of manifest.records) {
+    assert.equal(r.publicArchitecture,false);
+    assert.ok(r.blocker && r.source);
+    for(const c of r.chains ?? []) {
+      assert.match(c.sequence,/^[ACDEFGHIKLMNPQRSTVWY]+$/);
+      if(c.start!==undefined && c.end!==undefined) assert.equal(c.sequence.length,c.end-c.start+1);
+    }
+  }
 });

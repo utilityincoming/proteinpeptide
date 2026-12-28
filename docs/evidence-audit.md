@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 265 | approved 17, reference 49 |
+| Proteins | 66 | 269 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 165 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 112 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 210 | 125 |
+| REF | 214 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,15 +36,15 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 137 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 405 | 1978-05 | 2026-12-28 |
-| Passage check | 542 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 409 | 1978-05 | 2026-12-28 |
+| Passage check | 546 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
 | Residue count | 114 |
-| Residue notation | 73 |
-| Sequence that can be aligned | 51 |
-| Precursor length only | 17 |
+| Residue notation | 77 |
+| Sequence that can be aligned | 55 |
+| Precursor length only | 21 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
 | Mass basis · Modified compound | 41 |
@@ -185,8 +185,8 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Transferrin](https://proteinpeptide.com/compounds/transferrin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 679 | none |
 | [Serum albumin](https://proteinpeptide.com/compounds/albumin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 585 | none |
 | [Vitamin D-binding protein](https://proteinpeptide.com/compounds/vitamin-d-binding-protein) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 458 | none |
-| [Myoglobin](https://proteinpeptide.com/compounds/myoglobin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 153 | none |
-| [Neuroglobin](https://proteinpeptide.com/compounds/neuroglobin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 151 | none |
+| [Myoglobin](https://proteinpeptide.com/compounds/myoglobin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 153 | none |
+| [Neuroglobin](https://proteinpeptide.com/compounds/neuroglobin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 151 | none |
 | [Catalase](https://proteinpeptide.com/compounds/catalase) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 526 | none |
 | [Superoxide dismutase 1](https://proteinpeptide.com/compounds/sod1) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 153 | none |
 | [Cardiac troponin I](https://proteinpeptide.com/compounds/cardiac-troponin-i) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 209 | none |
@@ -194,7 +194,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Ferritin heavy chain](https://proteinpeptide.com/compounds/ferritin-heavy) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | 183 | none |
 | [Ferritin light chain](https://proteinpeptide.com/compounds/ferritin-light) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | 174 | none |
 | [Mitochondrial ferritin](https://proteinpeptide.com/compounds/mitochondrial-ferritin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 193 | none |
-| [Hemoglobin alpha chain](https://proteinpeptide.com/compounds/hemoglobin-alpha) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 141 | none |
-| [Hemoglobin beta chain](https://proteinpeptide.com/compounds/hemoglobin-beta) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 146 | none |
+| [Hemoglobin alpha chain](https://proteinpeptide.com/compounds/hemoglobin-alpha) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 141 | none |
+| [Hemoglobin beta chain](https://proteinpeptide.com/compounds/hemoglobin-beta) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 146 | none |
 | [Superoxide dismutase 2](https://proteinpeptide.com/compounds/sod2) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 198 | none |
 | [Superoxide dismutase 3](https://proteinpeptide.com/compounds/sod3) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 222 | none |
