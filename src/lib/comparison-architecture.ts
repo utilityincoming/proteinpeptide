@@ -121,3 +121,19 @@ export function comparativeArchitecture(first: Compound, second: Compound) {
 export function atlasComparisonPairs() {
   return indexableComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second));
 }
+
+/** Relationship links are directed views of existing indexed comparisons, not inferred homology. */
+export function atlasRelatedComparisons(pairs = atlasComparisonPairs()) {
+  const related = new Map<string, { name: string; slug: string; pair: string; aligned: boolean }[]>();
+  for (const { first, second, slugs } of pairs) {
+    const comparison = comparativeArchitecture(first, second);
+    if (!comparison) continue;
+    for (const [record, other] of [[first, second], [second, first]]) {
+      const links = related.get(record.slug) ?? [];
+      links.push({ name: other.name, slug: other.slug, pair: slugs, aligned: !!comparison.alignment });
+      related.set(record.slug, links);
+    }
+  }
+  for (const links of related.values()) links.sort((a, b) => Number(b.aligned) - Number(a.aligned) || a.name.localeCompare(b.name, "en"));
+  return related;
+}

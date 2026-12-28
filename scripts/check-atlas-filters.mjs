@@ -27,11 +27,37 @@ try {
   await page.getByRole("button", { name: "Clear filters" }).click();
   assert.equal(await cards.count(), 45);
   assert.equal(await input.evaluate(node => node === document.activeElement), true);
+  const topology = page.getByRole("combobox", { name: "Filed topology" });
+  const provenance = page.getByRole("combobox", { name: "Structural provenance" });
+  const motif = page.getByRole("searchbox", { name: "Exact residue motif" });
+  await topology.selectOption("inter_disulfide");
+  assert.equal(await cards.count(), 1);
+  assert.equal(await cards.getAttribute("data-atlas-record"), "insulin");
+  await topology.selectOption("head_to_tail");
+  await provenance.selectOption("versioned");
+  assert.equal(await cards.count(), 0);
+  await provenance.selectOption("registry");
+  await motif.fill("F Hyp(AEC)");
+  assert.equal(await cards.count(), 1);
+  assert.equal(await cards.getAttribute("data-atlas-record"), "pasireotide");
+  assert.match(await page.locator("[data-atlas-motif-match]").innerText(), /positions 6–1 \(across ring closure\)/);
+  await cards.getByText("Related comparisons (2)", { exact: true }).click();
+  assert.equal(await cards.locator("[data-atlas-related='side-by-side']:visible").count(), 2);
+  assert.equal(await cards.locator("[data-atlas-related='aligned']").count(), 0);
+  assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  await motif.fill("D-2-Nal L");
+  assert.equal(await cards.count(), 1);
+  assert.equal(await cards.getAttribute("data-atlas-record"), "nafarelin");
+  await page.getByRole("button", { name: "Clear filters" }).click();
+  assert.equal(await cards.count(), 45);
+  assert.equal(await input.evaluate(node => node === document.activeElement), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.equal(new URL(page.url()).search, "");
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(base + "/molecular-atlas");
   assert.equal(await plain.locator("[data-atlas-record]").count(), 45);
+  assert.equal(await plain.locator("[data-atlas-related]").count(), 158);
 } finally {
   await browser.close();
 }

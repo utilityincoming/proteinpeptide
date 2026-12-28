@@ -1,7 +1,7 @@
 import { compounds } from "./catalog";
 import { CLASS_META } from "./compound";
 import { architectureFor } from "./molecular-architecture";
-import { atlasBackbones, atlasFeatures, type AtlasIndexEntry } from "./atlas-filter";
+import { atlasBackbones, atlasFeatures, atlasTopologies, atlasProvenance, type AtlasIndexEntry, type AtlasTopology } from "./atlas-filter";
 import { normalizeSearch } from "./search-text";
 
 /** Only approved, resolved architecture diagrams enter the atlas. */
@@ -12,11 +12,20 @@ export function molecularAtlas() {
     const family = CLASS_META[record.molecularClass].label;
     const backbone = architecture.tracks.length > 1 ? "multiple" : "single";
     const features = [...new Set(architecture.features.map(feature => feature.kind))];
+    // Only filed annotations establish topology; lack of an annotation does not establish linearity.
+    const topologies: AtlasTopology[] = [];
+    if (architecture.features.some(f => f.kind === "ring" && f.closure === "backbone")) topologies.push("head_to_tail");
+    if (architecture.features.some(f => f.kind === "ring" && f.closure !== "backbone")) topologies.push("side_chain");
+    if (architecture.features.some(f => f.kind === "bond" && f.from[0] === f.to[0])) topologies.push("intra_disulfide");
+    if (architecture.features.some(f => f.kind === "bond" && f.from[0] !== f.to[0])) topologies.push("inter_disulfide");
+    if (!topologies.length) topologies.push("unannotated");
+    const provenance = architecture.provenance?.revision ?? "reference";
     const index: AtlasIndexEntry = {
-      slug: record.slug, family, backbone, features,
+      slug: record.slug, family, backbone, features, topologies, provenance, tracks: architecture.tracks,
       terms: normalizeSearch([
         record.name, record.slug, ...record.aliases, family, atlasBackbones[backbone],
         ...features.map(feature => atlasFeatures[feature]),
+        ...topologies.map(topology => atlasTopologies[topology]), atlasProvenance[provenance],
         ...architecture.features.map(feature => feature.label),
         architecture.numbering,
         architecture.molecular.count + " residues",

@@ -1,9 +1,9 @@
 import { structuralProvenanceReport } from "./structural-provenance-report";
 import { applyInsulinDelta, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
-import { comparativeArchitecture, atlasComparisonPairs } from "./comparison-architecture";
+import { comparativeArchitecture, atlasComparisonPairs, atlasRelatedComparisons } from "./comparison-architecture";
 import { alignTokenPair } from "./sequence-alignment";
 import { molecularAtlas } from "./molecular-atlas";
-import { emptyAtlasFilters, filterAtlas } from "./atlas-filter";
+import { emptyAtlasFilters, filterAtlas, motifMatches } from "./atlas-filter";
 import { recordDiscovery, trialDiscovery, studiesForGuide, studiesForPair } from "./research-discovery";
 import { regulatoryClaims } from "./regulatory-claims";
 import { humanStudies } from "./human-studies";
@@ -2426,4 +2426,54 @@ test("advanced peptide chemistry preserves source-specific residues, termini and
   assert.equal(compare("goserelin", "ganirelix")?.alignment, undefined);
   assert.ok(compare("octreotide", "pasireotide"));
   assert.equal(compare("octreotide", "pasireotide")?.alignment, undefined);
+});
+
+test("atlas discovery derives topology and provenance only from filed architecture", () => {
+  const entries = molecularAtlas().map(({ index }) => index);
+  const get = (slug: string) => entries.find(entry => entry.slug === slug)!;
+  const search = (filters: Partial<typeof emptyAtlasFilters>) =>
+    filterAtlas(entries, { ...emptyAtlasFilters, ...filters }).map(entry => entry.slug).sort();
+  assert.deepEqual(search({ topology: "head_to_tail" }), ["pasireotide"]);
+  assert.deepEqual(search({ topology: "side_chain" }), ["bremelanotide", "melanotan-ii"]);
+  assert.deepEqual(search({ topology: "inter_disulfide" }), ["insulin"]);
+  assert.deepEqual(get("insulin").topologies, ["intra_disulfide", "inter_disulfide"]);
+  assert.deepEqual(get("goserelin").topologies, ["unannotated"]);
+  assert.deepEqual(get("insulin-lispro").topologies, ["unannotated"]);
+  assert.equal(search({ provenance: "versioned" }).length, 6);
+  assert.equal(search({ provenance: "dated" }).length, 6);
+  assert.equal(search({ provenance: "reference" }).length, 32);
+  assert.deepEqual(search({ provenance: "registry" }), ["pasireotide"]);
+  assert.deepEqual(search({ topology: "head_to_tail", provenance: "versioned" }), []);
+  assert.deepEqual(search({ topology: "head_to_tail", provenance: "registry", motif: "F Hyp(AEC)" }), ["pasireotide"]);
+  assert.deepEqual(search({ motif: "D-2-Nal L" }), ["nafarelin"]);
+  assert.deepEqual(search({ motif: "C Y I" }), ["oxytocin"]);
+  assert.deepEqual(search({ motif: "P AzaGly" }), ["goserelin"]);
+  assert.deepEqual(motifMatches(get("pasireotide"), "f hyp(aec)"), [{ track: "Sequence", start: 6, end: 1, wraps: true }]);
+  assert.deepEqual(motifMatches(get("nafarelin"), "D-2-Nal L"), [{ track: "Sequence", start: 6, end: 7, wraps: false }]);
+  assert.equal(motifMatches(get("pasireotide"), "Hyp").length, 0);
+  assert.equal(motifMatches(get("pasireotide"), "F Hyp(AEC) Phg D-Trp K Tyr(Bn) F").length, 0);
+  assert.equal(motifMatches(get("pasireotide"), "").length, 0);
+  assert.equal(motifMatches(get("pasireotide"), "A".repeat(257)).length, 0);
+  const tracks = [{ name: "Chain A", residues: ["A", "C"] }, { name: "Chain B", residues: ["G", "T"] }];
+  assert.deepEqual(motifMatches({ tracks, topologies: ["inter_disulfide"] }, "C G"), []);
+  assert.deepEqual(motifMatches({ tracks: [tracks[0]], topologies: ["side_chain"] }, "C A"), []);
+  assert.deepEqual(motifMatches({ tracks: [tracks[0]], topologies: ["intra_disulfide"] }, "C A"), []);
+  assert.deepEqual(motifMatches({ tracks: [tracks[0]], topologies: ["head_to_tail"] }, "C A"), [{ track: "Chain A", start: 2, end: 1, wraps: true }]);
+});
+
+test("atlas relationships are reciprocal links only to previously indexed comparisons", () => {
+  const relationships = atlasRelatedComparisons();
+  const pairs = atlasComparisonPairs();
+  assert.equal([...relationships.values()].flat().length, pairs.length * 2);
+  assert.equal(relationships.size, 41);
+  for (const { first, second, slugs } of pairs) {
+    const a = relationships.get(first.slug)!.find(link => link.pair === slugs)!;
+    const b = relationships.get(second.slug)!.find(link => link.pair === slugs)!;
+    assert.equal(a.slug, second.slug);
+    assert.equal(b.slug, first.slug);
+    assert.equal(a.aligned, !!comparativeArchitecture(first, second)!.alignment);
+    assert.equal(a.aligned, b.aligned);
+  }
+  assert.ok(relationships.get("pasireotide")!.every(link => !link.aligned));
+  assert.equal(relationships.get("ganirelix")!.find(link => link.slug === "cetrorelix")?.aligned, true);
 });

@@ -1,7 +1,8 @@
 import Link from "next/link";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { BackboneSchematic } from "@/components/BackboneSchematic";
-import { atlasComparisonPairs } from "@/lib/comparison-architecture";
+import { atlasComparisonPairs, atlasRelatedComparisons } from "@/lib/comparison-architecture";
+import { atlasTopologies, atlasProvenance } from "@/lib/atlas-filter";
 import { CLASS_META } from "@/lib/compound";
 import { molecularAtlas } from "@/lib/molecular-atlas";
 import { pageMetadata } from "@/lib/site";
@@ -9,13 +10,14 @@ import { AtlasDirectory } from "./AtlasDirectory";
 
 export const metadata = pageMetadata(
   "Molecular architecture atlas",
-  "Browse cited backbone diagrams by family, chain count, disulfides, cyclic links and chemical modifications. Follow each annotation to its source.",
+  "Explore cited backbone diagrams by molecular family, filed topology, exact residue motif and structural provenance. Compare related illustrated records.",
   "/molecular-atlas",
 );
 
 export default function MolecularAtlasPage() {
   const entries = molecularAtlas();
   const comparisons = atlasComparisonPairs();
+  const relationships = atlasRelatedComparisons(comparisons);
   const families = [...new Set(comparisons.map(pair => pair.first.molecularClass))];
   return (
     <article className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
@@ -54,14 +56,16 @@ export default function MolecularAtlasPage() {
       <AtlasDirectory entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
         const count = architecture.tracks.reduce((total, track) => total + track.residues.length, 0);
+        const related = relationships.get(record.slug) ?? [];
         return {
           ...index,
           card: (
-            <article data-atlas-record={record.slug} className="flex h-full min-w-0 flex-col rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+            <article data-atlas-record={record.slug} className="flex min-w-0 flex-1 flex-col rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
               <h3 className="font-serif text-xl leading-tight [overflow-wrap:anywhere]">
                 <Link href={path + "#architecture"} data-atlas-monograph="" prefetch={false} className="inline-flex min-h-11 items-center text-nitrogen underline-offset-4 hover:underline">{record.name}</Link>
               </h3>
               <p className="mt-1 text-sm tabular-nums text-muted">{count} residues · {architecture.tracks.length === 1 ? "1 displayed chain" : architecture.tracks.length + " displayed chains"}</p>
+              <p data-atlas-topology={index.topologies.join(" ")} className="mt-1 text-xs leading-relaxed text-ink-soft">{index.topologies.map(topology => atlasTopologies[topology]).join(" · ")}</p>
               <div className="mt-3 flex min-h-24 items-center justify-center rounded-lg border border-rule bg-paper px-2">
                 <BackboneSchematic name={record.name} architecture={architecture} />
               </div>
@@ -76,7 +80,19 @@ export default function MolecularAtlasPage() {
               </ul>
               {record.slug.startsWith("insulin-") && architecture.tracks.length === 2 &&
                 <Link href="/compounds/insulin#claim-insulin-uniprot" prefetch={false} className="mt-2 text-sm text-nitrogen underline underline-offset-4">Mature human insulin baseline</Link>}
-              <Link href={path + "#claim-" + architecture.sequenceClaimId} prefetch={false} className="mt-3 inline-flex min-h-11 items-center border-t border-rule text-sm text-nitrogen underline underline-offset-4">Sequence reference</Link>
+              <div data-atlas-provenance={index.provenance} className="mt-3 border-t border-rule pt-2">
+                <p className="text-xs leading-relaxed text-muted">{atlasProvenance[index.provenance]} · checked <time dateTime={architecture.sequenceClaim.checkedOn}>{architecture.sequenceClaim.checkedOn}</time></p>
+                <Link href={path + "#claim-" + architecture.sequenceClaimId} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Sequence reference</Link>
+              </div>
+              {related.length > 0 && <details className="border-t border-rule">
+                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-nitrogen">Related comparisons ({related.length})</summary>
+                <ul className="space-y-2 pb-2">
+                  {related.map(link => <li key={link.pair} className="min-w-0 text-sm">
+                    <Link data-atlas-related={link.aligned ? "aligned" : "side-by-side"} href={`/compare/${link.pair}#comparative-architecture`} prefetch={false} className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">{link.name}</Link>
+                    <p className="text-xs text-muted">{link.aligned ? "Residue alignment available" : "Side-by-side architecture"}</p>
+                  </li>)}
+                </ul>
+              </details>}
             </article>
           ),
         };
