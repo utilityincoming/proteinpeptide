@@ -149,13 +149,16 @@ class ProductionSEO(unittest.TestCase):
     def test_footer_destinations(self):
         page = Page("/compounds/semaglutide")
         footer = page.html.rsplit("<footer", 1)[1].split("</footer>", 1)[0]
-        self.assertIn("The catalog does not provide medical advice.", footer)
-        self.assertRegex(footer.replace("<!-- -->", ""), r"© [0-9]{4} Protein Peptide")
+        self.assertIn("For scientific reference and education. Not medical advice.", footer)
+        self.assertIn("Scientific Integrity", footer)
+        self.assertNotIn("Evidence &amp; Trust", footer)
+        self.assertRegex(footer.replace("<!-- -->", ""),
+                         r"© [0-9]{4} Protein Peptide · Structure\. Function\. Evidence\.")
         links = re.findall(r'<a\b[^>]* href="([^"]+)"', footer)
         self.assertCountEqual(links, [
             "/", "/#record", "/classes", "/basics", "/complete-proteins", "/glossary", "/explore",
             "/compare", "/clinical-research", "/molecular-reference", "/method",
-            "/method#evidence-tiers", "/sources", "/null-results", "/trust", "/brand", "/story",
+            "/method#evidence-tiers", "/sources", "/trust", "/story",
             "/trust#publication-history", "#content",
         ])
         for href in links:
@@ -163,6 +166,15 @@ class ProductionSEO(unittest.TestCase):
             target = Page(path) if path else page
             if fragment:
                 self.assertIn(fragment, [attrs.get("id") for _, attrs in target.tags])
+
+    def test_footer_removed_pages_remain_available(self):
+        # The method article retains a contextual route to null results,
+        # independent of global navigation.
+        method = Page("/method")
+        article = method.html.split("<article", 1)[1].split("</article>", 1)[0]
+        self.assertIn('href="/null-results"', article)
+        Page("/null-results")
+        Page("/brand")
 
     def test_research_tools_navigation(self):
         routes = {"/compare", "/explore", "/trials", "/clinical-research", "/regulatory",
