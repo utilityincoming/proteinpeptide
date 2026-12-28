@@ -749,6 +749,21 @@ class ProductionSEO(unittest.TestCase):
         self.assertIn("Journal correction", page.html)
         self.assertIn("Corrected hazard ratio 0.97", page.html)
 
+    def test_molecular_architecture_pilot(self):
+        for slug in ("hgh", "igf-1", "insulin", "oxytocin", "semaglutide",
+                     "tirzepatide", "bpc-157", "ghk-cu"):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                figure = page.html.split(f'data-architecture-pilot="{slug}"', 1)[1].split("</figure>", 1)[0]
+                self.assertIn("Molecular architecture", figure)
+                self.assertIn("not a 3D conformation", figure)
+                self.assertIn("Inspect backbone sequence by chain", figure)
+                ids = {attrs.get("id") for _, attrs in page.tags}
+                for frag in re.findall(r'href="#(claim-[^"]+)"', figure):
+                    self.assertIn(frag, ids)
+                self.assertIn("Not filed for this molecular form." if slug == "ghk-cu" else "g/mol", figure)
+        self.assertNotIn("data-architecture-pilot=", Page("/compounds/retatrutide").html)
+
     def test_mass_caveats_are_visible(self):
         for slug, claim, note in (("insulin-aspart", "insulin-aspart-pubchem", "takes its mass from the label"),
                                   ("leuprolide", "leuprolide-identity", "describe the free base")):

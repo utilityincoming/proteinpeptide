@@ -33,6 +33,7 @@ import { emptyFilters, readFilters, searchCatalog, type SearchEntry } from "./ca
 import { alignChains, alignSequences, alignTracks, classifyPair, summarizeAlignment, summarizeTracks } from "./sequence-alignment";
 import { compoundDescription, compoundTitle } from "./compound-description";
 import { identitySources, INSULIN_CHAINS, LISPRO_CHAINS, molecularData } from "./molecular-data";
+import { architectureFor, architecturePilot } from "./molecular-architecture";
 import { dateStatus, groupClaimsByTier, hasVerifiedClaims, isStub, tiersPresent } from "./compound";
 
 test("a compound with no sourced claims is a stub", () => {
@@ -148,7 +149,8 @@ test("HGH and Long R3 counts resolve to the verified structural references", () 
     assert.deepEqual(tiersPresent(record), slug === "hgh" ? ["reference", "clinical"] : ["reference", "preclinical"]);
     assert.equal(record.claims[0].placeholder, undefined);
     assert.equal(molecularData(record).count, count);
-    assert.equal(molecularData(record).countSource?.url, record.claims.find(c => c.sequence)?.url ?? record.claims[0].locator?.url);
+    const sequence = record.claims.find(c => c.sequence);
+    assert.equal(molecularData(record).countSource?.url, sequence?.locator?.url ?? sequence?.url ?? record.claims[0].locator?.url);
   }
 });
 
@@ -783,7 +785,7 @@ test("molecular reference retains cited counts, chain boundaries and modificatio
   assert.deepEqual(entry("insulin").strands.map(s => s.residues.length), [21, 30]);
   assert.equal(entry("ghrp-2").strands[0].residues[1], "D-2-Nal");
   assert.equal(entry("igf-1-des").count, 67);
-  assert.equal(entry("insulin").weight, undefined);
+  assert.equal(entry("insulin").weight, 5808);
   assert.equal(molarMass(1419.5, true), "1.4195 kg/mol");
   assert.equal(molarMass(1419.5, false), "1,419.5 g/mol");
   for (const record of compounds.map(molecularRecord)) {
@@ -2091,4 +2093,28 @@ test("follow-up charts retain prior evidence and preserve observed range endpoin
   const ranges = humanStudies["mitochondrial-ferritin"].chart!;
   assert.equal(ranges.unit, "%");
   assert.deepEqual(ranges.groups.map(([, high, , low]) => [low, high]), [[0, 10], [82, 90], [36, 84]]);
+});
+
+
+test("the eight architecture pilots resolve every feature to a filed reference", () => {
+  const expected = {
+    hgh: [191, 22125], "igf-1": [70, 7649], insulin: [51, 5808], oxytocin: [9, 1007.2],
+    semaglutide: [31, 4113.58], tirzepatide: [39, 4813.53], "bpc-157": [15, 1419.5],
+    "ghk-cu": [3, undefined],
+  } as const;
+  assert.deepEqual(Object.keys(architecturePilot).sort(), Object.keys(expected).sort());
+  for (const [slug, [count, weight]] of Object.entries(expected)) {
+    const record = getCompound(slug)!;
+    const architecture = architectureFor(record);
+    assert.ok(architecture, slug);
+    assert.equal(architecture.molecular.count, count, slug);
+    assert.equal(architecture.molecular.weight, weight, slug);
+    assert.ok(architecture.sequenceClaim.url, slug);
+    for (const feature of architecture.features) {
+      assert.ok(record.claims.some(claim => claim.id === feature.claimId && claim.tier === "reference" && !claim.placeholder), slug);
+    }
+    assert.equal(architectureFor({ ...record, claims: record.claims.filter(c => c.id !== architecture.sequenceClaimId) }), undefined, slug);
+  }
+  assert.deepEqual(architectureFor(getCompound("insulin")!)?.tracks.map(t => t.residues.length), [21, 30]);
+  assert.equal(architectureFor(getCompound("retatrutide")!), undefined);
 });
