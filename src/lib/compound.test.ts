@@ -1,3 +1,5 @@
+import { comparativeArchitecture, atlasComparisonPairs } from "./comparison-architecture";
+import { alignTokenPair } from "./sequence-alignment";
 import { molecularAtlas } from "./molecular-atlas";
 import { emptyAtlasFilters, filterAtlas } from "./atlas-filter";
 import { recordDiscovery, trialDiscovery, studiesForGuide, studiesForPair } from "./research-discovery";
@@ -2246,4 +2248,64 @@ test("the molecular atlas includes only resolved monograph architectures and fil
   assert.equal(pages.filter(path => path === "/molecular-atlas").length, 1);
   const jump: JumpEntry[] = await quickJump().json();
   assert.ok(jump.some(entry => entry.href === "/molecular-atlas"));
+});
+
+test("comparative architecture covers reviewed dual diagrams without expanding indexation", () => {
+  const pairs = reviewedComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second));
+  assert.equal(pairs.length, 71);
+  const indexed = atlasComparisonPairs();
+  assert.equal(indexed.length, 37);
+  assert.deepEqual(indexed.map(pair => pair.slugs),
+    indexableComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second)).map(pair => pair.slugs));
+  const indexedPaths = new Set(sitemap().map(item => new URL(item.url).pathname));
+  for (const { first, second, slugs } of indexed) {
+    assert.ok(isIndexablePair(first, second));
+    assert.ok(indexedPaths.has("/compare/" + slugs));
+  }
+  let aligned = 0;
+  for (const { first, second } of pairs) {
+    const comparison = comparativeArchitecture(first, second)!;
+    const alignment = comparison.alignment;
+    if (!alignment) continue;
+    aligned++;
+    for (const side of ["first", "second"] as const) {
+      const residues = alignment.columns.flatMap(c => c[side] ? [c[side]!] : []);
+      assert.deepEqual(residues.map(r => r.token), comparison[side].tracks[0].residues);
+      assert.deepEqual(residues.map(r => r.position), residues.map((_, index) => index + 1));
+    }
+    assert.equal(Object.values(alignment.counts).reduce((n, count) => n + count, 0), alignment.columns.length);
+  }
+  assert.equal(aligned, 25);
+  const first = getCompound("semaglutide")!, second = getCompound("tirzepatide")!;
+  assert.equal(comparativeArchitecture({ ...first, claims: first.claims.filter(c => c.id !== "semaglutide-identity") }, second), undefined);
+  assert.equal(comparativeArchitecture(first, getCompound("oxytocin")!), undefined);
+  assert.equal(comparativeArchitecture(getCompound("cagrilintide")!, first)?.alignment, undefined);
+  assert.equal(comparativeArchitecture(getCompound("hgh")!, getCompound("tesamorelin")!)?.alignment, undefined);
+});
+
+test("token alignments preserve nonstandard residues and local positions in mapped variants", () => {
+  assert.deepEqual(alignTokenPair(["Aib", "A", "D-Phe"], ["Aib", "D-Phe"]), [
+    ["Aib", "A", "D-Phe"], ["Aib", null, "D-Phe"],
+  ]);
+  const align = (a: string, b: string) => comparativeArchitecture(getCompound(a)!, getCompound(b)!)!.alignment!;
+  const fragment = align("hgh", "hgh-fragment-176-191");
+  assert.equal(fragment.method, "hgh_window");
+  assert.deepEqual(fragment.counts, { match: 16, different: 0, first_only: 175, second_only: 0 });
+  assert.equal(fragment.columns[175].first?.position, 176);
+  assert.equal(fragment.columns[175].second?.position, 1);
+  assert.equal(fragment.differences.length, 1);
+  assert.deepEqual(align("aod-9604", "hgh-fragment-176-191").differences, [{
+    kind: "different", first: [{ position: 1, token: "Y" }], second: [{ position: 1, token: "F" }],
+  }]);
+  const lr3 = align("igf-1", "igf-1-lr3");
+  assert.deepEqual(lr3.counts, { match: 68, different: 2, first_only: 0, second_only: 13 });
+  assert.deepEqual(lr3.differences.filter(d => d.kind === "different"), [
+    { kind: "different", first: [{ position: 3, token: "E" }], second: [{ position: 16, token: "R" }] },
+    { kind: "different", first: [{ position: 39, token: "P" }], second: [{ position: 52, token: "C" }] },
+  ]);
+  assert.deepEqual(align("igf-1", "igf-1-des").counts, { match: 67, different: 0, first_only: 3, second_only: 0 });
+  assert.deepEqual(align("bremelanotide", "melanotan-ii").counts, { match: 7, different: 0, first_only: 0, second_only: 0 });
+  const incretin = align("semaglutide", "tirzepatide");
+  assert.ok(incretin.columns.some(c => c.first?.token === "Aib" && c.second?.token === "Aib"));
+  assert.ok(incretin.columns.some(c => c.second?.token === "Aib" && c.kind === "different"));
 });

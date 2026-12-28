@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { BackboneSchematic } from "@/components/BackboneSchematic";
+import { atlasComparisonPairs } from "@/lib/comparison-architecture";
+import { CLASS_META } from "@/lib/compound";
 import { molecularAtlas } from "@/lib/molecular-atlas";
 import { pageMetadata } from "@/lib/site";
 import { AtlasDirectory } from "./AtlasDirectory";
@@ -13,6 +15,8 @@ export const metadata = pageMetadata(
 
 export default function MolecularAtlasPage() {
   const entries = molecularAtlas();
+  const comparisons = atlasComparisonPairs();
+  const families = [...new Set(comparisons.map(pair => pair.first.molecularClass))];
   return (
     <article className="mx-auto max-w-5xl px-5 py-8 sm:px-8 sm:py-12">
       <EditorialJsonLd type="CollectionPage" metadata={metadata}
@@ -29,6 +33,24 @@ export default function MolecularAtlasPage() {
         <span><span aria-hidden="true" className="inline-block h-2 w-6 rounded-t-full border-t-2 border-reference align-middle mr-2" />Cyclic link</span>
         <span><span aria-hidden="true" className="inline-block size-2 rounded-full bg-reference align-middle mr-2" />Marked residue or modification</span>
       </div>
+      <details className="mt-4 border-b border-rule">
+        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Compare illustrated structures ({comparisons.length})</summary>
+        <nav aria-label="Illustrated comparisons" className="pb-4">
+          {families.map(family => (
+            <section key={family} className="mt-4">
+              <h2 className="font-serif text-xl">{CLASS_META[family].label}</h2>
+              <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
+                {comparisons.filter(pair => pair.first.molecularClass === family).map(pair => (
+                  <li key={pair.slugs}>
+                    <Link data-atlas-comparison="" href={`/compare/${pair.slugs}#comparative-architecture`} prefetch={false}
+                      className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">{pair.first.name} vs {pair.second.name}</Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ))}
+        </nav>
+      </details>
       <AtlasDirectory entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
         const count = architecture.tracks.reduce((total, track) => total + track.residues.length, 0);

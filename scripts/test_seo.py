@@ -176,6 +176,47 @@ class ProductionSEO(unittest.TestCase):
         Page("/null-results")
         Page("/brand")
 
+    def test_comparative_molecular_architecture(self):
+        for pair, method in (
+            ("semaglutide-vs-tirzepatide", "global"),
+            ("hgh-vs-hgh-fragment-176-191", "hgh_window"),
+            ("igf-1-vs-igf-1-lr3", "igf_domain"),
+            ("bremelanotide-vs-melanotan-ii", "global"),
+            ("cagrilintide-vs-semaglutide", None),
+        ):
+            with self.subTest(pair=pair):
+                page = Page("/compare/" + pair)
+                block = page.html.split('data-comparative-architecture=""', 1)[1].split("</section>", 1)[0]
+                self.assertIn("Comparative molecular architecture", block)
+                self.assertIn("own residue scale", block)
+                self.assertIn("not evidence of absence", block)
+                slugs = pair.split("-vs-")
+                self.assertCountEqual(re.findall(r'data-comparison-architecture-record="([^"]+)"', block), slugs)
+                for slug in slugs:
+                    self.assertIn(f'href="/compounds/{slug}#architecture"', block)
+                    record = Page("/compounds/" + slug)
+                    ids = {a.get("id") for _, a in record.tags}
+                    for anchor in re.findall(r'href="/compounds/' + re.escape(slug) + r'#(claim-[^"]+)"', block):
+                        self.assertIn(anchor, ids)
+                if method:
+                    self.assertIn(f'data-token-comparison="{method}"', block)
+                else:
+                    self.assertNotIn("data-token-comparison=", block)
+                if pair == "bremelanotide-vs-melanotan-ii":
+                    self.assertIn("All aligned residue tokens match.", block)
+                    self.assertIn("Free C-terminal carboxyl group", block)
+                    self.assertIn("C-terminal amide", block)
+        self.assertNotIn("data-comparative-architecture=", Page("/compare/insulin-vs-insulin-lispro").html)
+        atlas = Page("/molecular-atlas")
+        links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
+        self.assertEqual(len(set(links)), 37)
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
+        for link in links:
+            path, anchor = link.split("#")
+            self.assertIn(ORIGIN + path, urls)
+            self.assertEqual(anchor, "comparative-architecture")
+
     def test_molecular_atlas(self):
         page = Page("/molecular-atlas")
         cards = [a["data-atlas-record"] for tag, a in page.tags if tag == "article" and "data-atlas-record" in a]
