@@ -183,6 +183,9 @@ class ProductionSEO(unittest.TestCase):
             ("igf-1-vs-igf-1-lr3", "igf_domain"),
             ("bremelanotide-vs-melanotan-ii", "global"),
             ("cagrilintide-vs-semaglutide", None),
+            ("insulin-vs-insulin-lispro", "insulin_chains"),
+            ("insulin-vs-insulin-glargine", "insulin_chains"),
+            ("ghrp-2-vs-ghrp-6", "global"),
         ):
             with self.subTest(pair=pair):
                 page = Page("/compare/" + pair)
@@ -206,10 +209,10 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("All aligned residue tokens match.", block)
                     self.assertIn("Free C-terminal carboxyl group", block)
                     self.assertIn("C-terminal amide", block)
-        self.assertNotIn("data-comparative-architecture=", Page("/compare/insulin-vs-insulin-lispro").html)
+        self.assertNotIn("data-comparative-architecture=", Page("/compare/insulin-vs-insulin-detemir").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
-        self.assertEqual(len(set(links)), 37)
+        self.assertEqual(len(set(links)), 54)
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
         for link in links:
@@ -217,13 +220,29 @@ class ProductionSEO(unittest.TestCase):
             self.assertIn(ORIGIN + path, urls)
             self.assertEqual(anchor, "comparative-architecture")
 
+    def test_architecture_coverage(self):
+        for slug in ("insulin-lispro", "insulin-aspart", "insulin-glargine", "ipamorelin",
+                     "ghrp-2", "ghrp-6", "hexarelin", "kisspeptin-10"):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                figure = page.html.split(f'data-architecture-coverage="{slug}"', 1)[1].split("</figure>", 1)[0]
+                ids = {a.get("id") for _, a in page.tags}
+                for anchor in re.findall(r'href="#(claim-[^"]+)"', figure):
+                    self.assertIn(anchor, ids)
+                self.assertIn('data-architecture-reference="sequence"', figure)
+        section = Page("/compare/insulin-vs-insulin-glargine").html.split('data-token-comparison="insulin_chains"', 1)[1]
+        self.assertIn("Chain A · 21", section)
+        self.assertIn("Chain B · 31–32", section)
+
     def test_molecular_atlas(self):
         page = Page("/molecular-atlas")
         cards = [a["data-atlas-record"] for tag, a in page.tags if tag == "article" and "data-atlas-record" in a]
         expected = {"hgh", "igf-1", "insulin", "oxytocin", "semaglutide", "tirzepatide", "bpc-157", "ghk-cu",
                     "liraglutide", "retatrutide", "mazdutide", "survodutide", "cagrilintide", "sermorelin",
                     "tesamorelin", "cjc-1295", "aod-9604", "hgh-fragment-176-191", "afamelanotide",
-                    "setmelanotide", "bremelanotide", "melanotan-ii", "igf-1-lr3", "igf-1-des"}
+                    "setmelanotide", "bremelanotide", "melanotan-ii", "igf-1-lr3", "igf-1-des",
+                    "insulin-lispro", "insulin-aspart", "insulin-glargine", "ipamorelin", "ghrp-2", "ghrp-6",
+                    "hexarelin", "kisspeptin-10"}
         self.assertCountEqual(cards, expected)
         graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
         self.assertCountEqual([part["@id"] for part in graph["hasPart"]],

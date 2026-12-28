@@ -11,9 +11,11 @@ const groups = [
   ["hgh", "hgh-fragment-176-191", "aod-9604"],
   ["igf-1", "igf-1-des", "igf-1-lr3"],
   ["bremelanotide", "melanotan-ii"],
+  ["ghrp-2", "ghrp-6", "hexarelin", "ipamorelin"],
 ];
 
-type Residue = { position: number; token: string };
+type Residue = { position: number; token: string; chain?: string };
+const insulinGroup = ["insulin", "insulin-lispro", "insulin-aspart", "insulin-glargine"];
 type Kind = "match" | "different" | "first_only" | "second_only";
 type Column = { kind: Kind; first?: Residue; second?: Residue };
 type Difference = { kind: Exclude<Kind, "match">; first: Residue[]; second: Residue[] };
@@ -61,6 +63,10 @@ function compareTokens(first: Compound, second: Compound,
   if ((offsetA || offsetB) && (!offsetA || !offsetB || a.length !== offsetA.length || b.length !== offsetB.length)) return;
   const anchored = !!offsetA && !!offsetB;
   const columns = anchored ? coordinateColumns(a, b, offsetA.start, offsetB.start) : alignedColumns(a, b);
+  return summarize(columns, anchored ? (group.includes("hgh") ? "hgh_window" : "igf_domain") : "global");
+}
+
+function summarize(columns: Column[], method: "hgh_window" | "igf_domain" | "global" | "insulin_chains") {
   const counts: Record<Kind, number> = { match: 0, different: 0, first_only: 0, second_only: 0 };
   const differences: Difference[] = [];
   let previous: Column | undefined;
@@ -69,7 +75,8 @@ function compareTokens(first: Compound, second: Compound,
     if (c.kind !== "match") {
       // Collapse consecutive one-sided stretches, but keep each changed token explicit.
       const tail = differences.at(-1);
-      if (c.kind !== "different" && previous?.kind === c.kind && tail?.kind === c.kind) {
+      if (c.kind !== "different" && previous?.kind === c.kind && tail?.kind === c.kind &&
+          (previous.first?.chain ?? previous.second?.chain) === (c.first?.chain ?? c.second?.chain)) {
         if (c.first) tail.first.push(c.first);
         if (c.second) tail.second.push(c.second);
       } else {
@@ -78,8 +85,23 @@ function compareTokens(first: Compound, second: Compound,
     }
     previous = c;
   }
-  return { method: anchored ? (group.includes("hgh") ? "hgh_window" as const : "igf_domain" as const) : "global" as const,
-    columns, counts, differences };
+  return { method, columns, counts, differences };
+}
+
+// Insulin analogs share mature chain coordinates, not a concatenated chain.
+// Keep the A/B boundary explicit and place the glargine extension at B31–32.
+function compareInsulin(first: Compound, second: Compound,
+  a: NonNullable<ReturnType<typeof architectureFor>>["tracks"],
+  b: NonNullable<ReturnType<typeof architectureFor>>["tracks"]) {
+  if (!insulinGroup.includes(first.slug) || !insulinGroup.includes(second.slug)) return;
+  const valid = (slug: string, tracks: typeof a) => tracks.length === 2 &&
+    tracks[0].name === "Chain A" && tracks[0].residues.length === 21 &&
+    tracks[1].name === "Chain B" && tracks[1].residues.length === (slug === "insulin-glargine" ? 32 : 30);
+  if (!valid(first.slug, a) || !valid(second.slug, b)) return;
+  const columns = a.flatMap((track, i) => coordinateColumns(track.residues, b[i].residues, 1, 1)
+    .map(c => column(c.first ? { ...c.first, chain: track.name } : undefined,
+      c.second ? { ...c.second, chain: track.name } : undefined)));
+  return summarize(columns, "insulin_chains");
 }
 
 export function comparativeArchitecture(first: Compound, second: Compound) {
@@ -88,7 +110,7 @@ export function comparativeArchitecture(first: Compound, second: Compound) {
   if (!a || !b) return;
   const alignment = a.tracks.length === 1 && b.tracks.length === 1
     ? compareTokens(first, second, a.tracks[0].residues, b.tracks[0].residues)
-    : undefined;
+    : compareInsulin(first, second, a.tracks, b.tracks);
   return { first: a, second: b, alignment };
 }
 

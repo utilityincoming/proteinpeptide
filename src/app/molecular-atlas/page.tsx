@@ -73,6 +73,8 @@ export default function MolecularAtlasPage() {
                   </li>
                 ))}
               </ul>
+              {record.slug.startsWith("insulin-") && architecture.tracks.length === 2 &&
+                <Link href="/compounds/insulin#claim-insulin-uniprot" prefetch={false} className="mt-2 text-sm text-nitrogen underline underline-offset-4">Mature human insulin baseline</Link>}
               <Link href={path + "#claim-" + architecture.sequenceClaimId} prefetch={false} className="mt-3 inline-flex min-h-11 items-center border-t border-rule text-sm text-nitrogen underline underline-offset-4">Sequence reference</Link>
             </article>
           ),

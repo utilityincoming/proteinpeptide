@@ -30,6 +30,8 @@ function ArchitectureColumn({ record, architecture }: { record: Compound; archit
           </li>
         ))}
       </ul>
+      {record.slug.startsWith("insulin-") && architecture.tracks.length === 2 &&
+        <Link href="/compounds/insulin#claim-insulin-uniprot" prefetch={false} className={`mt-2 text-sm ${sourceLink}`}>Mature human insulin baseline</Link>}
       <Link href={path + "#claim-" + architecture.sequenceClaimId} prefetch={false} className={`mt-3 inline-flex min-h-11 items-center border-t border-rule text-sm ${sourceLink}`}>Filed sequence reference</Link>
     </div>
   );
@@ -37,9 +39,10 @@ function ArchitectureColumn({ record, architecture }: { record: Compound; archit
 
 function residues(values: Difference["first"]) {
   if (!values.length) return "—";
-  if (values.length === 1) return `${values[0].position} · ${values[0].token}`;
+  const prefix = values[0].chain ? values[0].chain + " · " : "";
+  if (values.length === 1) return `${prefix}${values[0].position} · ${values[0].token}`;
   const range = `${values[0].position}–${values.at(-1)!.position}`;
-  return `${range} · ${values.length <= 8 ? values.map(value => value.token).join(" ") : values.length + " residues"}`;
+  return `${prefix}${range} · ${values.length <= 8 ? values.map(value => value.token).join(" ") : values.length + " residues"}`;
 }
 
 const labels = { different: "Different tokens", first_only: "First only", second_only: "Second only" } as const;
@@ -52,6 +55,7 @@ function DifferenceTable({ alignment, first, second }: { alignment: Alignment; f
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         {method === "hgh_window" ? "Compared in the mature HGH C-terminal window using the filed fragment positions."
           : method === "igf_domain" ? "Compared using the filed IGF-1 domain offsets, including the deposited LR3 extension and DES truncation."
+          : method === "insulin_chains" ? "Compared by mature insulin chain A and B positions independently; C-terminal extensions remain in their own chain."
           : "Computed global alignment of the filed residue tokens (match +2, mismatch −1, gap −2). Nonstandard residues stay intact."}{" "}
         Positions below restart at 1 on each displayed chain. This is a backbone comparison, not a chemical or functional equivalence test.
       </p>

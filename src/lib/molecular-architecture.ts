@@ -222,13 +222,84 @@ export const architectureExpansion: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Third cohort: only already-filed checked structural references. For insulin
+// analogs the mature human chains are the baseline; only cited substitutions
+// and additions are annotated, not extrapolated disulfide topology.
+export const architectureCoverage: Readonly<Record<string, Architecture>> = {
+  "insulin-lispro": {
+    sequenceClaimId: "insulin-lispro-identity",
+    numbering: "Mature human insulin chains with the filed B28/B29 exchange; positions restart on each chain.",
+    features: [
+      marker([1, 28], "K", "Lys · B28", "insulin-lispro-identity"),
+      marker([1, 29], "P", "Pro · B29", "insulin-lispro-identity"),
+    ],
+  },
+  "insulin-aspart": {
+    sequenceClaimId: "aspart-b28", massClaimId: "insulin-aspart-mass",
+    numbering: "Mature human insulin chains with the filed B28 substitution; positions restart on each chain.",
+    features: [marker([1, 28], "D", "Asp · B28", "aspart-b28")],
+  },
+  "insulin-glargine": {
+    sequenceClaimId: "glargine-chain",
+    numbering: "Mature human insulin chains with the filed A21 substitution and B-chain extension.",
+    features: [
+      marker([0, 21], "G", "Gly · A21", "glargine-chain"),
+      marker([1, 31], "R", "Arg · B31", "glargine-chain"),
+      marker([1, 32], "R", "Arg · B32", "glargine-chain"),
+    ],
+  },
+  ipamorelin: {
+    sequenceClaimId: "ipamorelin-pubchem", massClaimId: "ipamorelin-pubchem",
+    numbering: "Filed five-residue backbone.",
+    features: [
+      marker([0, 1], "Aib", "Aib · position 1", "ipamorelin-pubchem"),
+      marker([0, 3], "D-2-Nal", "D-2-naphthylalanine · position 3", "ipamorelin-pubchem"),
+      marker([0, 4], "D-Phe", "D-phenylalanine · position 4", "ipamorelin-pubchem"),
+      marker([0, 5], "K", "C-terminal amide · Lys5", "ipamorelin-pubchem"),
+    ],
+  },
+  "ghrp-2": {
+    sequenceClaimId: "ghrp-2-pubchem", massClaimId: "ghrp-2-pubchem",
+    numbering: "Filed six-residue backbone.",
+    features: [
+      marker([0, 1], "D-Ala", "D-alanine · position 1", "ghrp-2-pubchem"),
+      marker([0, 2], "D-2-Nal", "D-2-naphthylalanine · position 2", "ghrp-2-pubchem"),
+      marker([0, 5], "D-Phe", "D-phenylalanine · position 5", "ghrp-2-pubchem"),
+      marker([0, 6], "K", "C-terminal amide · Lys6", "ghrp-2-pubchem"),
+    ],
+  },
+  "ghrp-6": {
+    sequenceClaimId: "ghrp-6-sequence", massClaimId: "ghrp-6-pubchem",
+    numbering: "Filed six-residue backbone.",
+    features: [
+      marker([0, 2], "D-Trp", "D-tryptophan · position 2", "ghrp-6-sequence"),
+      marker([0, 5], "D-Phe", "D-phenylalanine · position 5", "ghrp-6-sequence"),
+      marker([0, 6], "K", "C-terminal amide · Lys6", "ghrp-6-sequence"),
+    ],
+  },
+  hexarelin: {
+    sequenceClaimId: "hexarelin-pubchem", massClaimId: "hexarelin-pubchem",
+    numbering: "Filed six-residue backbone.",
+    features: [
+      marker([0, 2], "D-2-methyl-Trp", "D-2-methyltryptophan · position 2", "hexarelin-pubchem"),
+      marker([0, 5], "D-Phe", "D-phenylalanine · position 5", "hexarelin-pubchem"),
+      marker([0, 6], "K", "C-terminal amide · Lys6", "hexarelin-pubchem"),
+    ],
+  },
+  "kisspeptin-10": {
+    sequenceClaimId: "kisspeptin-10-sequence", massClaimId: "kisspeptin-10-pubchem",
+    numbering: "Filed ten-residue fragment backbone.",
+    features: [marker([0, 10], "F", "C-terminal amide · Phe10", "kisspeptin-10-sequence")],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return Object.hasOwn(architectureExpansion, slug) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug];
   if (!spec) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -252,5 +323,5 @@ export function architectureFor(compound: Compound) {
       residue(feature.from) !== "D" || residue(feature.to) !== "K" || !molecular.notation?.includes("Cyclo["))) return;
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : "expansion" as const, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : "coverage" as const, tracks, molecular, sequenceClaim, massClaim };
 }
