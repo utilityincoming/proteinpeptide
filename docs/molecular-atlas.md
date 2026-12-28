@@ -9,3 +9,12 @@ All 45 cards and links are present in the initial HTML; filters operate on this 
 The shared renderer remains a schematic, not a 3D model. No mass calculation, generated structural prediction, or medical recommendation is introduced.
 
 Tests cover exact atlas membership, filters, claim targets, initial HTML, metadata and links. The optional browser check is `node scripts/check-atlas-filters.mjs` against a production build with Playwright already installed.
+
+## Molecular discovery intelligence (PR 259)
+
+- **Topology:** the new facet distinguishes filed head-to-tail closure, side-chain cyclic links, and intra- or interchain disulfides. Categories may overlap. "No filed closure annotation" is an evidence limitation, not a statement of linearity or absence. Insulin analogs without individual filed bond annotations do not inherit the parent insulin annotation.
+- **Exact motifs:** space-separated, case-insensitive, whole residue tokens from the reviewed backbone are matched contiguously. Positions are local to each displayed track. Only the explicitly filed head-to-tail ring can wrap across its conventional start, and a motif cannot traverse any position twice. Disulfide links and side-chain bridges do not create new sequence continuities; chains are never concatenated. This is a lexical match, not a homology, activity, or structural similarity score.
+- **Provenance:** source type and recorded sequence-check date are displayed beside each existing claim link. Versioned labels, dated labels, registry lookups and other filed references are not ranked by quality or freshness.
+- **Relationships:** the 79 existing indexed comparison pages supply 158 reciprocal links on 41 cards. These distinguish an available residue alignment from a side-by-side schematic. No new pair is indexed or inferred. The original comparison directory remains available.
+
+All controls combine locally and clear together. No motif or filter text is sent in analytics or added to URLs. All 45 cards, recorded topology, source types and related links are present before JavaScript; only filtering and match positions require it. No new clinical or molecular claims are introduced.

@@ -294,7 +294,15 @@ class ProductionSEO(unittest.TestCase):
         links = [a.get("href", "") for tag, a in page.tags if tag == "a" and "data-atlas-monograph" in a]
         self.assertCountEqual(links, ["/compounds/" + slug + "#architecture" for slug in expected])
         self.assertCountEqual([tag for tag, a in page.tags if a.get("aria-controls") == "atlas-results"],
-                              ["input", "select", "select", "select"])
+                              ["input", "select", "select", "select", "select", "select", "input"])
+        self.assertEqual(sum("data-atlas-topology" in a for _, a in page.tags), len(expected))
+        self.assertEqual(sum("data-atlas-provenance" in a for _, a in page.tags), len(expected))
+        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 1)
+        self.assertEqual(sum(a.get("data-atlas-topology") == "head_to_tail" for _, a in page.tags), 1)
+        main_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-comparison" in a]
+        related_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-related" in a]
+        self.assertCountEqual(related_links, main_links * 2)
+        self.assertIn("No filed closure annotation does not establish a linear structure.", page.html)
         self.assertIn("not a 3D conformation", page.html)
         for path in ("/molecular-reference", "/tools"):
             self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-atlas" for tag, a in Page(path).tags))
