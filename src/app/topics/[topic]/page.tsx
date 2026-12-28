@@ -106,7 +106,7 @@ export default async function TopicPage(props: Props) {
       {charts.some(({ chart, href }) => href !== chart.path) && (
         <nav aria-label="Study charts" className="flex flex-wrap gap-x-4 text-sm">
           {charts.filter(({ chart, href }) => href !== chart.path).map(({ record, chart, href }) => (
-            <Link key={chart.slug} href={href} prefetch={false}
+            <Link key={chart.slug} href={href} data-research-link="guide_chart" prefetch={false}
               className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
               {chart.trial} chart ({record.name})
             </Link>
@@ -119,7 +119,7 @@ export default async function TopicPage(props: Props) {
           <ul className="mt-2 space-y-2">
             {studiesForGuide(guide).map(chart => (
               <li key={chart.slug}>
-                <Link href={chart.path} prefetch={false} className="text-nitrogen underline underline-offset-4">{chart.trial} · {chart.title}</Link>
+                <Link href={chart.path} data-research-link="guide_trial" prefetch={false} className="text-nitrogen underline underline-offset-4">{chart.trial} · {chart.title}</Link>
                 <p className="text-sm text-ink-soft">{chart.study.population}</p>
               </li>
             ))}
@@ -128,7 +128,7 @@ export default async function TopicPage(props: Props) {
       )}
       {guide.comparisons.map(({ key, first, second }) => (
         <section key={key} className="mt-8 border-t border-rule pt-5">
-          <Link href={`/compare/${key}`} className="text-nitrogen underline">
+          <Link href={`/compare/${key}`} data-research-link="guide_comparison" className="text-nitrogen underline">
             {first.name} vs {second.name}
           </Link>
           <PairSummary first={first} second={second} />

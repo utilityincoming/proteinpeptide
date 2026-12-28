@@ -76,7 +76,7 @@ export function RecordNavigation({ findingId, structureFirst, hasLesson, hasSumm
 
   const currentLabel = sections.find(([id]) => id === current)?.[1];
   const links = sections.map(([id, label]) => (
-    <a key={id} href={`#${id}`} aria-current={current === id ? "location" : undefined}
+    <a key={id} data-research-section="" href={`#${id}`} aria-current={current === id ? "location" : undefined}
       className="inline-flex min-h-12 items-center text-nitrogen underline-offset-8 hover:underline aria-[current=location]:underline aria-[current=location]:decoration-2">
       {label}
     </a>

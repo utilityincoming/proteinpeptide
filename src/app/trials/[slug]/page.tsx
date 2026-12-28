@@ -83,7 +83,7 @@ export default async function TrialPage({ params }: Props) {
         <ClaimSource claim={finding} />
         {records.map(({record, finding: claim}) => (
           <div key={record.slug} className="mt-2 flex flex-wrap items-center justify-between gap-x-4 border-t border-rule">
-            <Link className={link} href={`/compounds/${record.slug}#claim-${claim.id}`}>{record.name} evidence →</Link>
+            <Link className={link} data-research-link="trial_record" href={`/compounds/${record.slug}#claim-${claim.id}`}>{record.name} evidence →</Link>
             <span className="text-sm text-muted">Passage checked {claim.checkedOn}</span>
           </div>
         ))}
