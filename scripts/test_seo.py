@@ -188,6 +188,7 @@ class ProductionSEO(unittest.TestCase):
             ("parathyroid-hormone-vs-teriparatide", "pth_window"),
             ("bdnf-vs-ngf", "neurotrophin_cystines"),
             ("bdnf-vs-nt-3", "neurotrophin_cystines"),
+            ("fgf1-vs-fgf2", "global"),
             ("bdnf-vs-nt-4", "neurotrophin_cystines"),
             ("ngf-vs-nt-3", "neurotrophin_cystines"),
             ("ngf-vs-nt-4", "neurotrophin_cystines"),
@@ -229,7 +230,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertNotIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-ferritin-light").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
-        self.assertEqual(len(set(links)), 102)
+        self.assertEqual(len(set(links)), 103)
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
         for link in links:
@@ -355,6 +356,18 @@ class ProductionSEO(unittest.TestCase):
                 if slug == "nt-4":
                     self.assertIn("claim-nt-4-assembly", figure)
 
+    def test_fgf_architecture(self):
+        for slug in ("fgf1", "fgf2", "fgf23"):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                figure = page.html.split(f'data-architecture-fgf="{slug}"', 1)[1].split("</figure>", 1)[0]
+                self.assertIn('data-structural-provenance=""', figure)
+                self.assertIn('data-architecture-reference="sequence"', figure)
+                self.assertNotIn('data-architecture-reference="mass"', figure)
+                if slug == "fgf23":
+                    for label in ("Processing site after Arg155", "Cys71–Cys89", "Thr147 and Thr154", "Ser156"):
+                        self.assertIn(label, figure)
+
     def test_molecular_atlas(self):
         page = Page("/molecular-atlas")
         cards = [a["data-atlas-record"] for tag, a in page.tags if tag == "article" and "data-atlas-record" in a]
@@ -370,7 +383,7 @@ class ProductionSEO(unittest.TestCase):
                     "abaloparatide", "cosyntropin", "desmopressin", "etelcalcetide", "exenatide", "glucagon",
                     "linaclotide", "lixisenatide", "plecanatide", "teduglutide", "teriparatide",
                     "egf", "leptin", "parathyroid-hormone", "fgf21", "prolactin",
-                    "bdnf", "ngf", "nt-3", "nt-4"}
+                    "bdnf", "ngf", "nt-3", "nt-4", "fgf1", "fgf2", "fgf23"}
         self.assertCountEqual(cards, expected)
         graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
         self.assertCountEqual([part["@id"] for part in graph["hasPart"]],
@@ -383,7 +396,7 @@ class ProductionSEO(unittest.TestCase):
                               ["input", "select", "select", "select", "select", "select", "input"])
         self.assertEqual(sum("data-atlas-topology" in a for _, a in page.tags), len(expected))
         self.assertEqual(sum("data-atlas-provenance" in a for _, a in page.tags), len(expected))
-        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 27)
+        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 30)
         self.assertEqual(sum(a.get("data-atlas-topology") == "head_to_tail" for _, a in page.tags), 1)
         main_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-comparison" in a]
         related_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-related" in a]

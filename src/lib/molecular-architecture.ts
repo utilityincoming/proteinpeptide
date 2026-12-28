@@ -635,16 +635,46 @@ export const architectureNeurotrophic: Readonly<Record<string, Architecture>> = 
   },
 };
 
+// Tenth cohort: explicitly mapped FGF chains and intact FGF23 processing sites.
+export const architectureFgf: Readonly<Record<string, Architecture>> = {
+  fgf1: {
+    sequenceClaimId: "fgf1-mature-backbone",
+    numbering: "Mapped chain positions 1–140; canonical precursor positions 16–155.",
+    features: [
+      note("Only the source-defined 140-residue chain is shown.", "fgf1-mature-backbone"),
+      note("Heparin-binding region · mature 112–128 (precursor 127–143)", "fgf1-mature-backbone"),
+    ],
+  },
+  fgf2: {
+    sequenceClaimId: "fgf2-mature-backbone",
+    numbering: "Mapped chain positions 1–146; canonical precursor positions 143–288.",
+    features: [
+      note("The chain begins at precursor position 143. Alternative starts are excluded.", "fgf2-mature-backbone"),
+      note("Heparin-binding region · mature 119–135 (precursor 261–277)", "fgf2-mature-backbone"),
+    ],
+  },
+  fgf23: {
+    sequenceClaimId: "fgf23-mature-backbone",
+    numbering: "Intact mature chain positions 1–227; canonical precursor positions 25–251.",
+    features: [
+      bond([0, 71], [0, 89], "Disulfide · Cys71–Cys89 (precursor 95–113)", "fgf23-mature-backbone"),
+      marker([0, 155], "R", "Processing site after Arg155 (precursor Arg179); intact backbone retained", "fgf23-mature-backbone"),
+      note("Cleaved N-terminal peptide: mature 1–155; C-terminal peptide: mature 156–227. Neither is drawn separately.", "fgf23-mature-backbone"),
+      note("Annotated O-glycosylation at Thr147 and Thr154; phosphorylation at Ser156. Site occupancy is unspecified.", "fgf23-mature-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -683,5 +713,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : "neurotrophic" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : "fgf" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }
