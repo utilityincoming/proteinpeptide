@@ -32,7 +32,7 @@ export function BackboneSchematic({ name, architecture }: { name: string; archit
               const p = point([chain, index + 1]);
               return (
                 <circle key={index} cx={p.x} cy={p.y} r={track.residues.length <= 15 ? 3.5 : 1.7} className="fill-nitrogen">
-                  <title>{track.name} · {index + 1} · {residue}</title>
+                  <title>{`${track.name} · ${index + 1} · ${residue}`}</title>
                 </circle>
               );
             })}
