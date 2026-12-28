@@ -591,16 +591,60 @@ export const architectureMature: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Ninth cohort: mature human neurotrophins; single chains, not biological dimers.
+export const architectureNeurotrophic: Readonly<Record<string, Architecture>> = {
+  "bdnf": {
+    sequenceClaimId: "bdnf-mature-backbone",
+    numbering: "Mature chain positions 1–119; canonical precursor positions 129–247.",
+    features: [
+      bond([0, 13], [0, 80], "Disulfide · Cys13–Cys80", "bdnf-mature-backbone"),
+      bond([0, 58], [0, 109], "Disulfide · Cys58–Cys109", "bdnf-mature-backbone"),
+      bond([0, 68], [0, 111], "Disulfide · Cys68–Cys111", "bdnf-mature-backbone"),
+      note("The source distinguishes proBDNF (19–247) from the mature chain (129–247); it reports monomers and homodimers. Only one mature chain is depicted.", "bdnf-mature-backbone"),
+    ],
+  },
+  "ngf": {
+    sequenceClaimId: "ngf-mature-backbone",
+    numbering: "Mature chain positions 1–120; canonical precursor positions 122–241.",
+    features: [
+      bond([0, 15], [0, 80], "Disulfide · Cys15–Cys80", "ngf-mature-backbone"),
+      bond([0, 58], [0, 108], "Disulfide · Cys58–Cys108", "ngf-mature-backbone"),
+      bond([0, 68], [0, 110], "Disulfide · Cys68–Cys110", "ngf-mature-backbone"),
+      note("The mapped human beta-NGF chain excludes the propeptide. UniProt reports a homodimer; the diagram is one chain, not a mouse NGF complex.", "ngf-mature-backbone"),
+    ],
+  },
+  "nt-3": {
+    sequenceClaimId: "nt-3-mature-backbone",
+    numbering: "Mature chain positions 1–119; canonical precursor positions 139–257.",
+    features: [
+      bond([0, 14], [0, 79], "Disulfide · Cys14–Cys79", "nt-3-mature-disulfide"),
+      bond([0, 57], [0, 108], "Disulfide · Cys57–Cys108", "nt-3-mature-disulfide"),
+      bond([0, 67], [0, 110], "Disulfide · Cys67–Cys110", "nt-3-mature-disulfide"),
+      note("PDB 1NT3 documents a homodimer; this schematic counts one 119-residue mature chain.", "nt-3-assembly"),
+    ],
+  },
+  "nt-4": {
+    sequenceClaimId: "nt-4-mature-backbone",
+    numbering: "Mature chain positions 1–130; canonical precursor positions 81–210.",
+    features: [
+      bond([0, 17], [0, 90], "Disulfide · Cys17–Cys90", "nt-4-mature-backbone"),
+      bond([0, 61], [0, 119], "Disulfide · Cys61–Cys119", "nt-4-mature-backbone"),
+      bond([0, 78], [0, 121], "Disulfide · Cys78–Cys121", "nt-4-mature-backbone"),
+      note("PDB 1B98 documents a homodimer; this schematic counts one 130-residue mature chain.", "nt-4-assembly"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -639,5 +683,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : "mature" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : "neurotrophic" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }

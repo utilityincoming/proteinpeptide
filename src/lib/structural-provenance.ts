@@ -72,6 +72,26 @@ const leptinDisulfide: Source = {
   text: "The study reports experimental evidence for the intrachain disulfide between mature human leptin Cys96 and Cys146.",
 };
 
+
+const nt3Disulfide: Source = {
+  id: "nt-3-mature-disulfide", tier: "reference", source: "Complete disulfide characterization of recombinant human neurotrophin-3. PMID 8819011.", date: "1996", checkedOn,
+  url: "https://pubmed.ncbi.nlm.nih.gov/8819011/", locator: { label: "Abstract · experimental peptide mapping", url: "https://pubmed.ncbi.nlm.nih.gov/8819011/" },
+  scope: "Experimentally mapped disulfides of recombinant human NT-3, using mature-chain numbering.",
+  text: "Peptide mapping of reduced and non-reduced recombinant human NT-3 identified mature-chain disulfide pairs Cys14–Cys79, Cys57–Cys108 and Cys67–Cys110.",
+};
+const nt3Assembly: Source = {
+  id: "nt-3-assembly", tier: "reference", source: "RCSB PDB 1NT3 (human neurotrophin-3). Biological assembly 1.", date: "1999-06-06", checkedOn,
+  url: "https://www.rcsb.org/structure/1NT3", locator: { label: "Biological assembly 1 · homodimer", url: "https://www.rcsb.org/structure/1NT3" },
+  scope: "Deposited human NT-3 chain and author-assigned biological assembly, not a product-specific mass.",
+  text: "The deposited human neurotrophin-3 chain contains 119 residues; the biological assembly is a homodimer. The mature-chain schematic depicts one backbone, not this complete assembly.",
+};
+const nt4Assembly: Source = {
+  id: "nt-4-assembly", tier: "reference", source: "RCSB PDB 1B98 (human neurotrophin-4 homodimer).", date: "1999-02-26", checkedOn,
+  url: "https://www.rcsb.org/structure/1B98", locator: { label: "Entry and biological assembly · homodimer", url: "https://www.rcsb.org/structure/1B98" },
+  scope: "Deposited human NT-4 homodimer, not a product-specific mass or proof of exclusive assembly.",
+  text: "The deposited human NT-4 structure describes a homodimer. The mature-chain schematic depicts one backbone; it does not depict intermolecular organization or exclude other assemblies.",
+};
+
 /**
  * Reviewed transcriptions, not generated sequences or live source assertions.
  * A dated label is not an immutable archive; never invent a verified version.
@@ -223,6 +243,18 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   "prolactin": matureChain("prolactin", "Canonical mature human prolactin; not a specific formulation", 29, 227, 227,
     "LPICPGGAARCQVTLRDLFDRAVVLSHYIHNLSSEMFSEFDKRYTHGRGFITKAINSCHTSSLATPEDKEQAQQMNQKDFLSLIVSILRSWNEPLYHLVTEVRGMQEAPEAILSKAVEIEEQTKRLLEGMELIVSQVHPETKENEIYPVWSGLPSLQMADEESRLSAYYNLLHCLRRDSHKIDNYLKLLKCRIIHNNNC", "https://rest.uniprot.org/uniprotkb/P01236.txt",
     "UniProtKB P01236, canonical sequence version 1, entry version 222. CHAIN, DISULFID and SQ.", "Three annotated disulfides. Partial glycosylation and phosphorylation are reported in the entry; no single glycoform, occupancy, or mass is asserted. Filed mature disulfides: Cys4–Cys11, Cys58–Cys174, Cys191–Cys199."),
+  "bdnf": matureChain("bdnf", "Canonical mature human brain-derived neurotrophic factor; single chain, not a formulation or assembly", 129, 247, 247,
+    "HSDPARRGELSVCDSISEWVTAADKKTAVDMSGGTVTVLEKVPVSKGQLKQYFYETKCNPMGYTKEGCRGIDKRHWNSQCRTTQSYVRALTMDSKKRIGWRFIRIDTSCVCTLTIKRGR", "https://rest.uniprot.org/uniprotkb/P23560.txt",
+    "UniProtKB P23560, canonical sequence version 1, entry version 236. CHAIN, DISULFID and SQ.", "The source distinguishes proBDNF (19–247) from the mature chain (129–247); it reports monomers and homodimers. Only one mature chain is depicted. Filed mature disulfides: Cys13–Cys80, Cys58–Cys109 and Cys68–Cys111."),
+  "ngf": matureChain("ngf", "Canonical mature human beta nerve growth factor; single chain, not a formulation or assembly", 122, 241, 241,
+    "SSSHPIFHRGEFSVCDSVSVWVGDKTTATDIKGKEVMVLGEVNINNSVFKQYFFETKCRDPNPVDSGCRGIDSKHWNSYCTTTHTFVKALTMDGKQAAWRFIRIDTACVCVLSRKAVRRA", "https://rest.uniprot.org/uniprotkb/P01138.txt",
+    "UniProtKB P01138, canonical sequence version 3, entry version 243. CHAIN, DISULFID and SQ.", "The mapped human beta-NGF chain excludes the propeptide. UniProt reports a homodimer; the diagram is one chain, not a mouse NGF complex. Filed mature disulfides: Cys15–Cys80, Cys58–Cys108 and Cys68–Cys110."),
+  "nt-3": matureChain("nt-3", "Canonical mature human neurotrophin-3; single chain, not a formulation or assembly", 139, 257, 257,
+    "YAEHKSHRGEYSVCDSESLWVTDKSSAIDIRGHQVTVLGEIKTGNSPVKQYFYETRCKEARPVKNGCRGIDDKHWNSQCKTSQTYVRALTSENNKLVGWRWIRIDTSCVCALSRKIGRT", "https://rest.uniprot.org/uniprotkb/P20783.fasta",
+    "UniProtKB P20783, canonical sequence version 1. FASTA sequence.", "Canonical human precursor FASTA, sequence version 1; extract the existing checked UniProt mature boundary. The disulfide and assembly evidence are filed as separate claims.", [nt3Disulfide, nt3Assembly]),
+  "nt-4": matureChain("nt-4", "Canonical mature human neurotrophin-4; single chain, not a formulation or assembly", 81, 210, 210,
+    "GVSETAPASRRGELAVCDAVSGWVTDRRTAVDLRGREVEVLGEVPAAGGSPLRQYFFETRCKADNAEEGGPGAGGGGCRGVDRRHWVSECKAKQSYVRALTADAQGRVGWRWIRIDTACVCTLLSRTGRA", "https://rest.uniprot.org/uniprotkb/P34130.txt",
+    "UniProtKB P34130, canonical sequence version 1, entry version 212. CHAIN, DISULFID and SQ.", "The reviewed canonical human chain excludes the propeptide. Filed mature disulfides: Cys17–Cys90, Cys61–Cys119 and Cys78–Cys121. Assembly evidence is filed separately.", [nt4Assembly]),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */

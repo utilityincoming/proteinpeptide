@@ -73,7 +73,44 @@ function compareTokens(first: Compound, second: Compound,
   return summarize(columns, anchored ? (group.includes("hgh") ? "hgh_window" : group.includes("parathyroid-hormone") ? "pth_window" : "igf_domain") : "global");
 }
 
-function summarize(columns: Column[], method: "hgh_window" | "igf_domain" | "pth_window" | "global" | "insulin_chains") {
+
+// These four source-reviewed neurotrophins share three mapped disulfides.
+// Compare between their six ordered cysteines, rather than allowing a global
+// scoring tie to align a structurally corresponding cysteine to another residue.
+const neurotrophinGroup = ["bdnf", "ngf", "nt-3", "nt-4"];
+type ResolvedArchitecture = NonNullable<ReturnType<typeof architectureFor>>;
+function neurotrophinAnchors(a: ResolvedArchitecture) {
+  if (a.cohort !== "neurotrophic" || a.tracks.length !== 1) return;
+  const residues = a.tracks[0].residues;
+  const anchors = residues.flatMap((token, index) => token === "C" ? [index + 1] : []);
+  if (anchors.length !== 6) return;
+  const bonds = a.features.filter(feature => feature.kind === "bond");
+  if (bonds.length !== 3 || bonds.some(bond => bond.from[0] !== 0 || bond.to[0] !== 0)) return;
+  const ordinalPairs = bonds.map(bond => [anchors.indexOf(bond.from[1]), anchors.indexOf(bond.to[1])].sort((x,y) => x-y).join("-")).sort();
+  if (ordinalPairs.join(",") !== "0-3,1-4,2-5") return;
+  return anchors;
+}
+function compareNeurotrophinCystines(a: ResolvedArchitecture, b: ResolvedArchitecture) {
+  const anchorsA = neurotrophinAnchors(a), anchorsB = neurotrophinAnchors(b);
+  if (!anchorsA || !anchorsB) return;
+  const residuesA = a.tracks[0].residues, residuesB = b.tracks[0].residues;
+  const columns: Column[] = [];
+  let previousA = 0, previousB = 0;
+  for (let i = 0; i <= anchorsA.length; i++) {
+    const endA = anchorsA[i] ?? residuesA.length + 1;
+    const endB = anchorsB[i] ?? residuesB.length + 1;
+    for (const c of alignedColumns(residuesA.slice(previousA, endA - 1), residuesB.slice(previousB, endB - 1))) {
+      columns.push(column(c.first ? {...c.first, position: c.first.position + previousA} : undefined,
+        c.second ? {...c.second, position: c.second.position + previousB} : undefined));
+    }
+    if (i < anchorsA.length) columns.push(column({position: endA, token: "C"}, {position: endB, token: "C"}));
+    previousA = endA;
+    previousB = endB;
+  }
+  return summarize(columns, "neurotrophin_cystines");
+}
+
+function summarize(columns: Column[], method: "hgh_window" | "igf_domain" | "pth_window" | "neurotrophin_cystines" | "global" | "insulin_chains") {
   const counts: Record<Kind, number> = { match: 0, different: 0, first_only: 0, second_only: 0 };
   const differences: Difference[] = [];
   let previous: Column | undefined;
@@ -115,7 +152,9 @@ export function comparativeArchitecture(first: Compound, second: Compound) {
   if (!isReviewedPair(first, second)) return;
   const a = architectureFor(first), b = architectureFor(second);
   if (!a || !b) return;
-  const alignment = a.tracks.length === 1 && b.tracks.length === 1
+  const alignment = neurotrophinGroup.includes(first.slug) && neurotrophinGroup.includes(second.slug)
+    ? compareNeurotrophinCystines(a, b)
+    : a.tracks.length === 1 && b.tracks.length === 1
     ? compareTokens(first, second, a.tracks[0].residues, b.tracks[0].residues)
     : compareInsulin(first, second, a.tracks, b.tracks);
   return { first: a, second: b, alignment };
