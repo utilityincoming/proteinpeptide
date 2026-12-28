@@ -183,6 +183,8 @@ class ProductionSEO(unittest.TestCase):
             ("igf-1-vs-igf-1-lr3", "igf_domain"),
             ("bremelanotide-vs-melanotan-ii", "global"),
             ("cagrilintide-vs-semaglutide", None),
+            ("exenatide-vs-insulin", None),
+            ("exenatide-vs-lixisenatide", "global"),
             ("insulin-vs-insulin-lispro", "insulin_chains"),
             ("insulin-vs-insulin-glargine", "insulin_chains"),
             ("ghrp-2-vs-ghrp-6", "global"),
@@ -217,7 +219,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("All aligned residue tokens match.", block)
                     self.assertIn("Free C-terminal carboxyl group", block)
                     self.assertIn("C-terminal amide", block)
-        self.assertNotIn("data-comparative-architecture=", Page("/compare/exenatide-vs-insulin").html)
+        self.assertNotIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-ferritin-light").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
         self.assertEqual(len(set(links)), 94)
