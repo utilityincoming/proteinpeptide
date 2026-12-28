@@ -3,6 +3,8 @@ import { brandedTitle } from "@/lib/site";
 import { featuredPairs } from "@/lib/featured-pairs";
 import { comparisonDescription } from "@/lib/comparison-evidence";
 import { GuideLinks } from "@/components/GuideLinks";
+import { ResearchDiscovery } from "@/components/ResearchDiscovery";
+import { studiesForPair } from "@/lib/research-discovery";
 import { ClinicalStudyComparison, checkedStudyPair } from "@/components/ClinicalStudyComparison";
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
@@ -209,6 +211,10 @@ export default async function ComparePairPage({
         </p>
       )}
       {studies && <ClinicalStudyComparison studies={studies} />}
+      {reviewed && <ResearchDiscovery title="Shared clinical studies" groups={[{
+        label: "Clinical trial records",
+        links: studiesForPair(compoundA, compoundB).map(chart => ({ href: chart.path, title: chart.trial, context: chart.title })),
+      }]} />}
       {reviewed && <GuideLinks pair={slugs} />}
       {reviewed && <ComparisonVisualDiff first={compoundA} second={compoundB} />}
 

@@ -1,3 +1,4 @@
+import { recordDiscovery, trialDiscovery, studiesForGuide, studiesForPair } from "./research-discovery";
 import { regulatoryClaims } from "./regulatory-claims";
 import { humanStudies } from "./human-studies";
 import { clinicalReviews } from "./clinical-review";
@@ -2117,4 +2118,48 @@ test("the eight architecture pilots resolve every feature to a filed reference",
   }
   assert.deepEqual(architectureFor(getCompound("insulin")!)?.tracks.map(t => t.residues.length), [21, 30]);
   assert.equal(architectureFor(getCompound("retatrutide")!), undefined);
+});
+
+test("discovery links cover only reviewed catalog relationships, without duplicate destinations", () => {
+  const indexed = new Set(indexableComparisonPairs().map(pair => `/compare/${pair.slugs}`));
+  for (const record of compounds) {
+    const groups = recordDiscovery(record);
+    const links = groups.flatMap(group => group.links);
+    assert.equal(new Set(links.map(link => link.href)).size, links.length, record.slug);
+    assert.deepEqual(links.filter(link => link.href.startsWith("/topics/")).map(link => link.href).sort(),
+      guides.filter(guide => guide.records.includes(record)).map(guide => guide.path).sort(), record.slug);
+    const expectedTrials = profileLayout(record).studies.map(({ chart }) => chart.path);
+    assert.deepEqual(links.filter(link => link.href.startsWith("/trials/")).map(link => link.href), expectedTrials, record.slug);
+    for (const { href } of links.filter(link => link.href.startsWith("/compare/"))) {
+      assert.ok(indexed.has(href), href);
+      assert.ok(href.slice("/compare/".length).split("-vs-").includes(record.slug), href);
+    }
+  }
+  const semaglutide = recordDiscovery(getCompound("semaglutide")!).flatMap(group => group.links);
+  for (const href of ["/trials/step-1", "/trials/surpass-2", "/topics/glp-1-agonists", "/compare/semaglutide-vs-tirzepatide"]) {
+    assert.ok(semaglutide.some(link => link.href === href), href);
+  }
+  assert.ok(!recordDiscovery(getCompound("bpc-157")!).some(group => group.label === "Clinical trial records"));
+});
+
+test("study and guide discovery is reciprocal and comparisons require both checked study arms", () => {
+  for (const guide of guides) {
+    for (const chart of studiesForGuide(guide)) {
+      assert.ok(trialIndex.includes(chart));
+      assert.ok(guide.trials?.includes(chart.trial));
+      assert.ok(trialDiscovery(chart).flatMap(group => group.links).some(link => link.href === guide.path));
+    }
+  }
+  for (const chart of trialIndex) {
+    const links = trialDiscovery(chart).flatMap(group => group.links);
+    assert.equal(new Set(links.map(link => link.href)).size, links.length, chart.slug);
+    for (const { href } of links.filter(link => link.href.startsWith("/compare/"))) {
+      const [a, b] = href.slice("/compare/".length).split("-vs-").map(getCompound);
+      assert.ok(a && b && isIndexablePair(a, b) && studiesForPair(a, b).includes(chart), href);
+    }
+  }
+  const semaglutide = getCompound("semaglutide")!, tirzepatide = getCompound("tirzepatide")!;
+  assert.deepEqual(studiesForPair(semaglutide, tirzepatide).map(chart => chart.slug).sort(), ["surmount-5", "surpass-2"]);
+  const step = trialIndex.find(chart => chart.slug === "step-1")!;
+  assert.ok(!trialDiscovery(step).some(group => group.label === "Compare compound records"));
 });

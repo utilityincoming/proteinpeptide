@@ -3,7 +3,8 @@ import { TrialChart } from "./TrialChart";
 import { ProfileLesson } from "./ProfileLesson";
 import { profileLessons } from "@/lib/profile-lessons";
 import { RecordNavigation } from "./RecordNavigation";
-import { GuideLinks } from "@/components/GuideLinks";
+import { ResearchDiscovery } from "./ResearchDiscovery";
+import { recordDiscovery } from "@/lib/research-discovery";
 import { CompoundSequenceDiagram } from "@/components/StructuralDiagrams";
 import { ClaimSource } from "./ClaimSource";
 import Link from "next/link";
@@ -155,6 +156,8 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
         )}
         {findingFirst ? <div className={summary && "mt-6"}>{structure}</div> : findingCard}
 
+        <ResearchDiscovery groups={recordDiscovery(compound)} />
+
         {!stub ? (
           <>
             {lead !== "identity" && !architectureFor(compound) && <CompoundSequenceDiagram compound={compound} />}
@@ -274,7 +277,6 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             {milestone.question}
           </Link>
         )}
-        <GuideLinks slug={compound.slug} />
         <RelatedCompounds compound={compound} />
       </div>
     </article>

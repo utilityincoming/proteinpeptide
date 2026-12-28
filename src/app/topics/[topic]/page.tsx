@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PairSummary } from "@/components/FeaturedComparisons";
 import { guideCharts } from "@/lib/guide-charts";
+import { studiesForGuide } from "@/lib/research-discovery";
 import { guides, relatedGuides } from "@/lib/guides";
 import { absoluteUrl, pageMetadata } from "@/lib/site";
 
@@ -102,14 +103,27 @@ export default async function TopicPage(props: Props) {
           </Link>
         ))}
       </nav>
-      {charts.length > 0 && (
+      {charts.some(({ chart, href }) => href !== chart.path) && (
         <nav aria-label="Study charts" className="flex flex-wrap gap-x-4 text-sm">
-          {charts.map(({ record, chart, href }) => (
+          {charts.filter(({ chart, href }) => href !== chart.path).map(({ record, chart, href }) => (
             <Link key={chart.slug} href={href} prefetch={false}
               className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
               {chart.trial} chart ({record.name})
             </Link>
           ))}
+        </nav>
+      )}
+      {charts.length > 0 && (
+        <nav aria-label="Clinical trial records" className="mt-4 border-t border-rule pt-4">
+          <h2 className="font-serif text-2xl">Clinical trial records</h2>
+          <ul className="mt-2 space-y-2">
+            {studiesForGuide(guide).map(chart => (
+              <li key={chart.slug}>
+                <Link href={chart.path} prefetch={false} className="text-nitrogen underline underline-offset-4">{chart.trial} · {chart.title}</Link>
+                <p className="text-sm text-ink-soft">{chart.study.population}</p>
+              </li>
+            ))}
+          </ul>
         </nav>
       )}
       {guide.comparisons.map(({ key, first, second }) => (

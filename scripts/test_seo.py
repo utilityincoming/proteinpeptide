@@ -402,6 +402,29 @@ class ProductionSEO(unittest.TestCase):
                 if len(parts) == 2:
                     self.assertEqual(links.count("/compare/" + pair), 1)
 
+    def test_research_discovery_paths(self):
+        def discovery_links(path):
+            html = Page(path).html
+            self.assertIn('data-research-discovery=""', html, path)
+            nav = html.split('data-research-discovery=""', 1)[1].split("</nav>", 1)[0]
+            return set(re.findall(r'href="([^"]+)"', nav))
+
+        compound = discovery_links("/compounds/semaglutide")
+        self.assertTrue({"/topics/glp-1-agonists", "/trials/step-1", "/trials/surpass-2",
+                         "/compare/semaglutide-vs-tirzepatide"} <= compound)
+        shared = discovery_links("/compare/semaglutide-vs-tirzepatide")
+        self.assertEqual(shared, {"/trials/surpass-2", "/trials/surmount-5"})
+        trial = discovery_links("/trials/surpass-2")
+        self.assertIn("/compare/semaglutide-vs-tirzepatide", trial)
+        guide = Page("/topics/glp-1-agonists")
+        self.assertIn('aria-label="Clinical trial records"', guide.html)
+        guide_nav = guide.html.split('aria-label="Clinical trial records"', 1)[1].split("</nav>", 1)[0]
+        self.assertTrue(re.findall(r'href="/trials/[^"]+"', guide_nav))
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
+        for path in compound | shared | trial:
+            self.assertIn(ORIGIN + path, urls)
+
     def test_evidence_guides(self):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {n.text for n in ElementTree.parse(response).iterfind(".//{*}loc")}
