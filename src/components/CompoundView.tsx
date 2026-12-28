@@ -27,6 +27,7 @@ import { FindingCard, ProfileDetails } from "./ProfileOverview";
 import { Breadcrumbs, TrustFooter } from "./RecordContext";
 import { StructuralIdentityBlock } from "./StructuralIdentityBlock";
 import { RelatedCompounds } from "./RelatedCompounds";
+import { architectureFor } from "@/lib/molecular-architecture";
 
 export function CompoundView({ compound, illustration }: { compound: Compound; illustration?: ReactNode }) {
   const showPlaceholders =
@@ -156,7 +157,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
         {!stub ? (
           <>
-            {lead !== "identity" && <CompoundSequenceDiagram compound={compound} />}
+            {lead !== "identity" && !architectureFor(compound) && <CompoundSequenceDiagram compound={compound} />}
             {illustration && (
               <>
                 <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">

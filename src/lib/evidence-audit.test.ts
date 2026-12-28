@@ -18,7 +18,7 @@ import { chainMass, massBasis } from "./mass-basis";
 import { guideChangelog, recordChangelog } from "./methodology";
 import { molecularData } from "./molecular-data";
 
-const asOf = "2026-12-26";
+const asOf = "2026-12-27";
 
 const claim: Claim = {
   id: "study", tier: "clinical", text: "A finding.", limitation: "A limit.",
@@ -127,7 +127,9 @@ test("mass basis separates plain chains from modified compounds", () => {
   for (const slug of ["sermorelin", "kisspeptin-10", "aod-9604", "hgh-fragment-176-191"]) assert.equal(basis(slug), "modified", slug);
   for (const slug of ["tb-500", "melanotan-ii", "setmelanotide"]) assert.equal(basis(slug), "modified", slug);
   assert.equal(basis("insulin-detemir"), "unstated");
-  assert.equal(basis("semaglutide"), "none");
+  for (const slug of ["semaglutide", "tirzepatide", "insulin", "oxytocin"])
+    assert.equal(basis(slug), "modified", slug);
+  assert.equal(basis("ghk-cu"), "none");
   assert.equal(chainMass([]), undefined);
   assert.equal(chainMass([{ sequence: "GX" }]), undefined);
   assert.ok(Math.abs(chainMass([{ sequence: "G" }])! - 75.07) < 0.01);

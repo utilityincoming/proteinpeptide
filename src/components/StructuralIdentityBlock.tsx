@@ -7,9 +7,12 @@ import { TIER_META, citedClaims, isStub, type Compound } from "@/lib/compound";
 import { identitySources, molecularData } from "@/lib/molecular-data";
 
 import { MolecularFacts, ResidueGrid } from "./ProfileOverview";
+import { MolecularArchitecture } from "./MolecularArchitecture";
+import { architectureFor } from "@/lib/molecular-architecture";
 
 export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
   const molecular = molecularData(compound);
+  const architecture = architectureFor(compound);
   const insulinIdentity = compound.slug === "insulin" || compound.slug === "insulin-lispro"
     ? insulinIdentities[compound.slug]
     : undefined;
@@ -31,7 +34,8 @@ export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
           <p><InsulinLessonLink /></p>
         </div>
       )}
-      {molecular.notation && (
+      <MolecularArchitecture compound={compound} />
+      {!architecture && molecular.notation && (
         <div className="mt-4 space-y-2 text-sm">
           <p className="text-xs font-semibold tracking-wider text-muted uppercase">Sequence · N to C</p>
           {molecular.residueLabels && molecular.residueLabels.length <= 60 && (

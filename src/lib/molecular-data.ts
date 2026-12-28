@@ -98,7 +98,7 @@ export function molecularData(compound: Compound) {
     : [];
   const sequenceSource = compound.slug === "insulin" ? claims.find((claim) => claim.id === "insulin-uniprot")
     : analog ? claims.find((claim) => claim.id === analog.id)
-    : compound.slug === "oxytocin" ? oxytocinSequenceSource
+    : compound.slug === "oxytocin" ? sequenceClaim ?? oxytocinSequenceSource
     : notation ? sequenceClaim ?? registry : undefined;
   // A registry precursor can differ from the molecule named on the page.
   const precursorCount = claims.map(c => c.text.match(/precursor length (\d+) amino acids/i)?.[1]).find(Boolean);
