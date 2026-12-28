@@ -8,3 +8,5 @@ The third architecture cohort adds eight records from already checked, filed ide
 - Reserve glulisine, detemir, degludec, leuprolide, triptorelin and other GnRH analogs for a future source pass that establishes complete molecule-specific backbones and modifications. No implied absence of a structure or feature.
 
 The original pilot and expansion remain separate from this cohort. Existing checked dates, clinical evidence tiers, and scientific claims are unchanged.
+
+For the current catalog-wide inventory and the next review cohorts, see [Structural coverage intelligence (PR 260)](structural-coverage-report.md). Earlier cohort counts above are historical snapshots.
