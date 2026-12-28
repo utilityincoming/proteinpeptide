@@ -1,3 +1,5 @@
+import { molecularAtlas } from "./molecular-atlas";
+import { emptyAtlasFilters, filterAtlas } from "./atlas-filter";
 import { recordDiscovery, trialDiscovery, studiesForGuide, studiesForPair } from "./research-discovery";
 import { regulatoryClaims } from "./regulatory-claims";
 import { humanStudies } from "./human-studies";
@@ -2212,4 +2214,36 @@ test("study and guide discovery is reciprocal and comparisons require both check
   assert.deepEqual(studiesForPair(semaglutide, tirzepatide).map(chart => chart.slug).sort(), ["surmount-5", "surpass-2"]);
   const step = trialIndex.find(chart => chart.slug === "step-1")!;
   assert.ok(!trialDiscovery(step).some(group => group.label === "Compare compound records"));
+});
+
+test("the molecular atlas includes only resolved monograph architectures and filed annotations", async () => {
+  const atlas = molecularAtlas();
+  assert.equal(atlas.length, 24);
+  assert.deepEqual(atlas.map(({ record }) => record.slug).sort(),
+    [...Object.keys(architecturePilot), ...Object.keys(architectureExpansion)].sort());
+  const entries = atlas.map(({ index }) => index);
+  for (const { record, architecture, index } of atlas) {
+    assert.equal(index.slug, record.slug);
+    assert.equal(index.backbone, architecture.tracks.length > 1 ? "multiple" : "single");
+    assert.deepEqual(index.features, [...new Set(architecture.features.map(feature => feature.kind))]);
+    for (const claimId of [architecture.sequenceClaimId, ...architecture.features.map(feature => feature.claimId)]) {
+      assert.ok(record.claims.some(claim => claim.id === claimId && claim.checkedOn && claim.tier === "reference"), claimId);
+    }
+  }
+  const search = (filters: Partial<typeof emptyAtlasFilters>) =>
+    filterAtlas(entries, { ...emptyAtlasFilters, ...filters }).map(entry => entry.slug);
+  assert.equal(search({}).length, 24);
+  assert.deepEqual(search({ backbone: "multiple" }), ["insulin"]);
+  assert.deepEqual(search({ feature: "ring" }).sort(), ["bremelanotide", "melanotan-ii"]);
+  assert.deepEqual(search({ family: "Melanocortin", feature: "bond" }), ["setmelanotide"]);
+  assert.deepEqual(search({ query: "Lys17" }), ["retatrutide"]);
+  assert.deepEqual(search({ query: "GHK-Cu" }), ["ghk-cu"]);
+  assert.deepEqual(search({ query: "PDB 3LRI" }), ["igf-1-lr3"]);
+  assert.ok(search({ query: "Aib" }).includes("semaglutide"));
+  assert.deepEqual(search({ family: "Melanocortin", backbone: "multiple" }), []);
+  assert.deepEqual(search({ query: "unfiled-structure" }), []);
+  const pages = sitemap().map(entry => new URL(entry.url).pathname);
+  assert.equal(pages.filter(path => path === "/molecular-atlas").length, 1);
+  const jump: JumpEntry[] = await quickJump().json();
+  assert.ok(jump.some(entry => entry.href === "/molecular-atlas"));
 });

@@ -30,6 +30,7 @@ export default function MolecularReference() {
         <Link href="/compounds/insulin" className="text-nitrogen underline">insulin</Link> and preserves modified residues for{" "}
         <Link href="/compounds/ghrp-2" className="text-nitrogen underline">GHRP-2</Link>.
       </p>
+      <Link href="/molecular-atlas" prefetch={false} className="mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">Browse the illustrated molecular atlas →</Link>
       <Suspense fallback={<p>Loading records…</p>}><Inspector records={records} /></Suspense>
     </div>
   );
