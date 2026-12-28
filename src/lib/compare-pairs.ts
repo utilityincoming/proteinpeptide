@@ -1,3 +1,4 @@
+import { architectureFor } from "./molecular-architecture";
 import { featuredPairs } from "./featured-pairs";
 import { comparisonEdit } from "./comparison-evidence";
 import { compounds } from "./catalog";
@@ -106,5 +107,7 @@ const comparisonContentDate = "2026-12-23";
 
 export function comparisonModified(first: Compound, second: Compound) {
   const reviewed = latestReview(first, second);
-  return [reviewed, comparisonContentDate, comparisonEdit(first, second)].filter(Boolean).sort().at(-1)!;
+  const architectureDate = isReviewedPair(first, second) && architectureFor(first) && architectureFor(second)
+    ? "2026-12-28" : undefined;
+  return [reviewed, comparisonContentDate, comparisonEdit(first, second), architectureDate].filter(Boolean).sort().at(-1)!;
 }

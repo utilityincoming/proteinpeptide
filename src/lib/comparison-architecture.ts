@@ -1,0 +1,98 @@
+import type { Compound } from "./compound";
+import { architectureFor } from "./molecular-architecture";
+import { isReviewedPair, indexableComparisonPairs } from "./compare-pairs";
+import { alignTokenPair } from "./sequence-alignment";
+
+// Restrict token comparison to explicitly selected backbone groups; shared
+// pharmacology or the broader catalog class alone is not evidence of related sequence.
+const groups = [
+  ["liraglutide", "semaglutide", "tirzepatide", "retatrutide", "mazdutide", "survodutide"],
+  ["sermorelin", "tesamorelin", "cjc-1295"],
+  ["hgh", "hgh-fragment-176-191", "aod-9604"],
+  ["igf-1", "igf-1-des", "igf-1-lr3"],
+  ["bremelanotide", "melanotan-ii"],
+];
+
+type Residue = { position: number; token: string };
+type Kind = "match" | "different" | "first_only" | "second_only";
+type Column = { kind: Kind; first?: Residue; second?: Residue };
+type Difference = { kind: Exclude<Kind, "match">; first: Residue[]; second: Residue[] };
+
+function column(first?: Residue, second?: Residue): Column {
+  const kind = !second ? "first_only" : !first ? "second_only" :
+    first.token === second.token ? "match" : "different";
+  return { kind, first, second };
+}
+
+function alignedColumns(first: readonly string[], second: readonly string[]): Column[] {
+  const [a, b] = alignTokenPair(first, second);
+  let posA = 0, posB = 0;
+  return a.map((token, i) => column(token === null ? undefined : { position: ++posA, token },
+    b[i] === null ? undefined : { position: ++posB, token: b[i]! }));
+}
+
+// Known numbering offsets from the existing HGH fragment and IGF variant claims.
+// These map comparison coordinates only; displayed residue positions remain local.
+const offsets: Record<string, { start: number; length: number }> = {
+  hgh: { start: 1, length: 191 },
+  "hgh-fragment-176-191": { start: 176, length: 16 },
+  "aod-9604": { start: 176, length: 16 },
+  "igf-1": { start: 1, length: 70 },
+  "igf-1-des": { start: 4, length: 67 },
+  "igf-1-lr3": { start: -12, length: 83 },
+};
+
+function coordinateColumns(first: readonly string[], second: readonly string[], a: number, b: number): Column[] {
+  const start = Math.min(a, b), end = Math.max(a + first.length, b + second.length);
+  function at(sequence: readonly string[], coordinate: number, offset: number) {
+    const index = coordinate - offset;
+    return index >= 0 && index < sequence.length ? { position: index + 1, token: sequence[index] } : undefined;
+  }
+  return Array.from({ length: end - start }, (_, i) =>
+    column(at(first, start + i, a), at(second, start + i, b)));
+}
+
+function compareTokens(first: Compound, second: Compound,
+  a: readonly string[], b: readonly string[]) {
+  const group = groups.find(group => group.includes(first.slug) && group.includes(second.slug));
+  if (!group) return;
+  const offsetA = offsets[first.slug], offsetB = offsets[second.slug];
+  // Never invent a corrected coordinate mapping if a filed length has changed.
+  if ((offsetA || offsetB) && (!offsetA || !offsetB || a.length !== offsetA.length || b.length !== offsetB.length)) return;
+  const anchored = !!offsetA && !!offsetB;
+  const columns = anchored ? coordinateColumns(a, b, offsetA.start, offsetB.start) : alignedColumns(a, b);
+  const counts: Record<Kind, number> = { match: 0, different: 0, first_only: 0, second_only: 0 };
+  const differences: Difference[] = [];
+  let previous: Column | undefined;
+  for (const c of columns) {
+    counts[c.kind]++;
+    if (c.kind !== "match") {
+      // Collapse consecutive one-sided stretches, but keep each changed token explicit.
+      const tail = differences.at(-1);
+      if (c.kind !== "different" && previous?.kind === c.kind && tail?.kind === c.kind) {
+        if (c.first) tail.first.push(c.first);
+        if (c.second) tail.second.push(c.second);
+      } else {
+        differences.push({ kind: c.kind, first: c.first ? [c.first] : [], second: c.second ? [c.second] : [] });
+      }
+    }
+    previous = c;
+  }
+  return { method: anchored ? (group.includes("hgh") ? "hgh_window" as const : "igf_domain" as const) : "global" as const,
+    columns, counts, differences };
+}
+
+export function comparativeArchitecture(first: Compound, second: Compound) {
+  if (!isReviewedPair(first, second)) return;
+  const a = architectureFor(first), b = architectureFor(second);
+  if (!a || !b) return;
+  const alignment = a.tracks.length === 1 && b.tracks.length === 1
+    ? compareTokens(first, second, a.tracks[0].residues, b.tracks[0].residues)
+    : undefined;
+  return { first: a, second: b, alignment };
+}
+
+/** Atlas links use the existing indexed subset; no additional pair becomes indexable. */
+export function atlasComparisonPairs() {
+  return indexableComparisonPairs().filter(({ first, second }) => !!comparativeArchitecture(first, second));
+}

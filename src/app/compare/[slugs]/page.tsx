@@ -7,6 +7,8 @@ import { ResearchDiscovery } from "@/components/ResearchDiscovery";
 import { studiesForPair } from "@/lib/research-discovery";
 import { ClinicalStudyComparison, checkedStudyPair } from "@/components/ClinicalStudyComparison";
 import { PairSummary } from "@/components/FeaturedComparisons";
+import { ComparativeArchitecture } from "@/components/ComparativeArchitecture";
+import { comparativeArchitecture } from "@/lib/comparison-architecture";
 import { ComparisonVisualDiff } from "@/components/StructuralDiagrams";
 import { ComparisonOpen } from "@/components/ResearchAnalytics";
 import { ComparisonTable } from "@/components/ComparisonTable";
@@ -149,6 +151,7 @@ export default async function ComparePairPage({
   const lisproSource = claimsB.find(({ id }) => id === "insulin-lispro-identity");
 
   const reviewed = isReviewedPair(compoundA, compoundB);
+  const architectureComparison = reviewed ? comparativeArchitecture(compoundA, compoundB) : undefined;
   const siblings = reviewed ? siblingPairs(compoundA, compoundB) : [];
   const sourcesA = sourceSet(claimsA);
   const sourcesB = sourceSet(claimsB);
@@ -216,6 +219,7 @@ export default async function ComparePairPage({
         links: studiesForPair(compoundA, compoundB).map(chart => ({ href: chart.path, title: chart.trial, context: chart.title })),
       }]} />}
       {reviewed && <GuideLinks pair={slugs} />}
+      {architectureComparison && <ComparativeArchitecture first={compoundA} second={compoundB} comparison={architectureComparison} />}
       {reviewed && <ComparisonVisualDiff first={compoundA} second={compoundB} />}
 
       {/* Submit editor state on demand instead of publishing a query link for every pair. */}
@@ -261,13 +265,13 @@ export default async function ComparePairPage({
 
       {molA.chains.length > 0 && molB.chains.length > 0 ? (
         <AlignmentViewer tracks={[{ name: compoundA.name, chains: molA.chains }, { name: compoundB.name, chains: molB.chains }]} />
-      ) : (
+      ) : !architectureComparison?.alignment ? (
         <p className="mt-8 text-sm text-muted">
           Residue alignment needs a cited standard-residue sequence on both records.
           {molA.chains.length === 0 && ` ${compoundA.name} has none.`}
           {molB.chains.length === 0 && ` ${compoundB.name} has none.`}
         </p>
-      )}
+      ) : null}
 
 
       {siblings.length > 0 && (

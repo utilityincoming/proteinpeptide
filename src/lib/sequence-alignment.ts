@@ -1,4 +1,5 @@
-export function alignPair(reference: string, sequence: string): [string, string] {
+// Align entire residue tokens, including nonstandard monomers, without splitting them.
+export function alignTokenPair(reference: readonly string[], sequence: readonly string[]): [(string | null)[], (string | null)[]] {
   const scores = Array.from({ length: reference.length + 1 }, (_, row) =>
     Array.from({ length: sequence.length + 1 }, (_, column) => -2 * (row + column)),
   );
@@ -13,22 +14,27 @@ export function alignPair(reference: string, sequence: string): [string, string]
   }
   let row = reference.length;
   let column = sequence.length;
-  let first = "";
-  let second = "";
+  const first: (string | null)[] = [];
+  const second: (string | null)[] = [];
   while (row || column) {
     const score = scores[row][column];
     if (row && column && score === scores[row - 1][column - 1] + (reference[row - 1] === sequence[column - 1] ? 2 : -1)) {
-      first = reference[--row] + first;
-      second = sequence[--column] + second;
+      first.push(reference[--row]);
+      second.push(sequence[--column]);
     } else if (row && score === scores[row - 1][column] - 2) {
-      first = reference[--row] + first;
-      second = "-" + second;
+      first.push(reference[--row]);
+      second.push(null);
     } else {
-      first = "-" + first;
-      second = sequence[--column] + second;
+      first.push(null);
+      second.push(sequence[--column]);
     }
   }
-  return [first, second];
+  return [first.reverse(), second.reverse()];
+}
+
+export function alignPair(reference: string, sequence: string): [string, string] {
+  const [first, second] = alignTokenPair(reference.split(""), sequence.split(""));
+  return [first.map(residue => residue ?? "-").join(""), second.map(residue => residue ?? "-").join("")];
 }
 
 export function alignSequences(sequences: string[]): string[] {
