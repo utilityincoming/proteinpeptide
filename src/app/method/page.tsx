@@ -52,6 +52,13 @@ export default function MethodPage() {
           dates the catalog entry. A passage check applies only to the individual
           citation that carries it.
         </p>
+        <p className="mt-4 text-[1.05rem] leading-relaxed text-ink-soft">
+          Read the documented{" "}
+          <Link className="text-nitrogen underline underline-offset-2" href="/null-results">
+            conflicting findings and null results
+          </Link>
+          {" "}alongside positive evidence, corrections and study limitations.
+        </p>
       </section>
 
       <EvidenceTierSpectrum />
