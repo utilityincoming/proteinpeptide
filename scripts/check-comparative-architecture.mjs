@@ -18,10 +18,15 @@ try {
     assert.equal(await page.locator("[data-token-comparison]").getAttribute("data-token-comparison"), "insulin_chains");
     assert.match(await page.locator("[data-token-comparison]").innerText(), /Chain B · 31–32/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.goto(base + "/compare/octreotide-vs-pasireotide");
+    assert.equal(await page.locator("[data-backbone-topology='head-to-tail']").count(), 1);
+    assert.equal(await page.locator("[data-backbone-closure]").count(), 1);
+    assert.equal(await page.locator("[data-token-comparison]").count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.goto(base + "/molecular-atlas");
-    await page.getByText("Compare illustrated structures (71)", { exact: true }).click();
+    await page.getByText("Compare illustrated structures (79)", { exact: true }).click();
     const links = page.locator("[data-atlas-comparison]:visible");
-    assert.equal(await links.count(), 71);
+    assert.equal(await links.count(), 79);
     await links.filter({ hasText: /semaglutide vs tirzepatide/i }).click();
     await page.waitForURL("**/compare/semaglutide-vs-tirzepatide#comparative-architecture");
     assert.equal(await page.locator("#comparative-architecture").count(), 1);

@@ -3,9 +3,52 @@ import { Diagram } from "./Diagram";
 
 type Architecture = NonNullable<ReturnType<typeof architectureFor>>;
 
+/** Closed-backbone topology, not a conformation or a free-ended sequence. */
+function CyclicBackbone({ name, architecture }: { name: string; architecture: Architecture }) {
+  const track = architecture.tracks[0];
+  const total = track.residues.length;
+  const polar = (index: number, radius: number) => {
+    const angle = -Math.PI / 2 + index * (2 * Math.PI / total);
+    return { x: 155 + radius * Math.cos(angle), y: 86 + radius * Math.sin(angle) };
+  };
+  const description = `${total} cyclic backbone positions. ${architecture.features.map(feature => feature.label).join(". ")}. No free N- or C-terminus. Schematic topology, not a three-dimensional structure.`;
+  return (
+    <Diagram title={name + " · backbone architecture"} description={description} height={172}>
+      <g data-backbone-topology="head-to-tail">
+        {track.residues.map((_, index) => {
+          const a = polar(index, 49), b = polar((index + 1) % total, 49);
+          const closing = index === total - 1;
+          return <line key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
+            data-backbone-closure={closing ? "true" : undefined}
+            className={closing ? "stroke-reference" : "stroke-nitrogen"} strokeWidth={closing ? 3 : 2}>
+            {closing && <title>Head-to-tail peptide ring · positions {total}–1</title>}
+          </line>;
+        })}
+        {track.residues.map((residue, index) => {
+          const p = polar(index, 49), number = polar(index, 33);
+          const feature = architecture.features.find(f => f.kind === "marker" && f.at[0] === 0 && f.at[1] === index + 1);
+          const outer = polar(index, 67);
+          return (
+            <g key={index}>
+              <circle cx={p.x} cy={p.y} r="4" className="fill-nitrogen"><title>{track.name} · {index + 1} · {residue}</title></circle>
+              <text x={number.x} y={number.y + 3} fontSize="10" textAnchor="middle">{index + 1}</text>
+              {feature && <g className="stroke-reference" strokeWidth="2">
+                <title>{feature.label}</title>
+                <line x1={p.x} y1={p.y} x2={outer.x} y2={outer.y} />
+                <circle cx={outer.x} cy={outer.y} r="3" className="fill-reference" />
+              </g>}
+            </g>
+          );
+        })}
+      </g>
+    </Diagram>
+  );
+}
+
 /** Shared source-position renderer for the monograph and atlas. */
 export function BackboneSchematic({ name, architecture }: { name: string; architecture: Architecture }) {
   const { tracks, features } = architecture;
+  if (features.some(f => f.kind === "ring" && f.closure === "backbone")) return <CyclicBackbone name={name} architecture={architecture} />;
   const maxLength = Math.max(...tracks.map(track => track.residues.length));
   const point = ([chain, residue]: readonly [number, number]) => ({
     x: 27 + 256 * (residue - 1) / Math.max(1, maxLength - 1),

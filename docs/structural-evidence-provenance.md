@@ -21,6 +21,8 @@ All listed description passages were checked on 2026-12-28. Three exact archived
 3. Add a matching architecture specification with only the features supported by that passage; retain the separately cited free-peptide or modified-compound molar mass. The label salt mass must not replace the free-peptide registry mass.
 4. Run `npm run report:structure`, `npm run check:integrity`, `npm run check:evidence`, and tests. A missing or changed source passage, unresolved expected diagram, duplicate cohort, wrong mass or stale queue entry fails the gate. The JSON inventory accounts for every catalog record, including earlier reviewed diagrams and records that are not illustrated. It does not fetch live sources or imply fresh review of earlier diagrams.
 
-The bounded follow-up queue covers goserelin, histrelin, nafarelin, cetrorelix, ganirelix and pasireotide. These are editorial gaps, not an assertion that their structures are unknown. Do not extrapolate disulfides or pharmacology from an insulin parent; matching residue tokens do not establish matching chemistry.
+At the time of PR 256, the bounded follow-up queue covered goserelin, histrelin, nafarelin, cetrorelix, ganirelix and pasireotide. These are editorial gaps, not an assertion that their structures are unknown. Do not extrapolate disulfides or pharmacology from an insulin parent; matching residue tokens do not establish matching chemistry.
 
-Current totals: 39 atlas entries, 209 reviewed comparative panels, 54 residue comparisons, 71 links to already indexed comparison pages. No new indexation or analytics event definitions.
+PR 256 baseline totals: 39 atlas entries, 209 reviewed comparative panels, 54 residue comparisons, 71 links to already indexed comparison pages. No new indexation or analytics event definitions.
+
+PR 257 closes this queue; see [Advanced peptide chemistry](advanced-peptide-chemistry.md).
