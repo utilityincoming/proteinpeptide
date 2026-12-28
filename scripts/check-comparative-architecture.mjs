@@ -26,10 +26,14 @@ try {
     await page.goto(base + "/compare/selank-vs-semax");
     assert.equal(await page.locator("[data-comparison-architecture-record]").count(), 2);
     assert.equal(await page.locator("[data-token-comparison]").count(), 0);
+    await page.goto(base + "/compare/bdnf-vs-nt-4#comparative-architecture");
+    assert.equal(await page.locator("[data-token-comparison]").getAttribute("data-token-comparison"), "neurotrophin_cystines");
+    assert.match(await page.locator("[data-token-comparison]").innerText(), /Corresponding filed disulfide cysteines/);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.goto(base + "/molecular-atlas");
-    await page.getByText("Compare illustrated structures (96)", { exact: true }).click();
+    await page.getByText("Compare illustrated structures (102)", { exact: true }).click();
     const links = page.locator("[data-atlas-comparison]:visible");
-    assert.equal(await links.count(), 96);
+    assert.equal(await links.count(), 102);
     await links.filter({ hasText: /semaglutide vs tirzepatide/i }).click();
     await page.waitForURL("**/compare/semaglutide-vs-tirzepatide#comparative-architecture");
     assert.equal(await page.locator("#comparative-architecture").count(), 1);

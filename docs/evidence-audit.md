@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 253 | approved 17, reference 49 |
+| Proteins | 66 | 260 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 165 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 112 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 198 | 125 |
+| REF | 205 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,15 +36,15 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 137 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 393 | 1978-05 | 2026-12-28 |
-| Passage check | 530 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 400 | 1978-05 | 2026-12-28 |
+| Passage check | 537 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
 | Residue count | 114 |
-| Residue notation | 64 |
-| Sequence that can be aligned | 42 |
-| Precursor length only | 9 |
+| Residue notation | 68 |
+| Sequence that can be aligned | 46 |
+| Precursor length only | 13 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
 | Mass basis · Modified compound | 41 |
@@ -155,8 +155,8 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Leptin](https://proteinpeptide.com/compounds/leptin) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 146 | none |
 | [KIT ligand](https://proteinpeptide.com/compounds/kit-ligand) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 248 | none |
 | [Thrombopoietin](https://proteinpeptide.com/compounds/thrombopoietin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 332 | none |
-| [Brain-derived neurotrophic factor](https://proteinpeptide.com/compounds/bdnf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 119 | none |
-| [Nerve growth factor](https://proteinpeptide.com/compounds/ngf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 120 | none |
+| [Brain-derived neurotrophic factor](https://proteinpeptide.com/compounds/bdnf) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 119 | none |
+| [Nerve growth factor](https://proteinpeptide.com/compounds/ngf) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 120 | none |
 | [Prolactin](https://proteinpeptide.com/compounds/prolactin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 199 | none |
 | [Relaxin-1](https://proteinpeptide.com/compounds/relaxin-1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | none | none |
 | [Fibroblast growth factor 23](https://proteinpeptide.com/compounds/fgf23) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | 227 | none |
@@ -177,8 +177,8 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Transthyretin](https://proteinpeptide.com/compounds/transthyretin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 127 | none |
 | [GM-CSF](https://proteinpeptide.com/compounds/gm-csf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 127 | none |
 | [Interleukin-3](https://proteinpeptide.com/compounds/il-3) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 133 | none |
-| [Neurotrophin-3](https://proteinpeptide.com/compounds/nt-3) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 119 | none |
-| [Neurotrophin-4](https://proteinpeptide.com/compounds/nt-4) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | 130 | none |
+| [Neurotrophin-3](https://proteinpeptide.com/compounds/nt-3) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 119 | none |
+| [Neurotrophin-4](https://proteinpeptide.com/compounds/nt-4) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 130 | none |
 | [Placenta growth factor](https://proteinpeptide.com/compounds/plgf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 203 | none |
 | [Vascular endothelial growth factor B](https://proteinpeptide.com/compounds/vegf-b) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 186 | none |
 | [Lactoferrin](https://proteinpeptide.com/compounds/lactoferrin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 691 | none |
