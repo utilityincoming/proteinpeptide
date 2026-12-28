@@ -809,6 +809,29 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn("Not filed for this molecular form." if slug == "ghk-cu" else "g/mol", figure)
         self.assertNotIn("data-architecture-pilot=", Page("/compounds/retatrutide").html)
 
+    def test_molecular_architecture_expansion(self):
+        with_mass = ("sermorelin", "cjc-1295", "aod-9604", "hgh-fragment-176-191",
+                     "afamelanotide", "setmelanotide", "bremelanotide", "melanotan-ii")
+        without_mass = ("liraglutide", "retatrutide", "mazdutide", "survodutide", "cagrilintide",
+                        "tesamorelin", "igf-1-lr3", "igf-1-des")
+        for slug in with_mass + without_mass:
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                self.assertNotIn("data-architecture-pilot=", page.html)
+                self.assertIn(f'data-molecular-architecture="{slug}"', page.html)
+                figure = page.html.split(f'data-architecture-expansion="{slug}"', 1)[1].split("</figure>", 1)[0]
+                self.assertIn("not a 3D conformation", figure)
+                self.assertIn("Inspect backbone sequence by chain", figure)
+                self.assertIn("g/mol" if slug in with_mass else "Not filed for this molecular form.", figure)
+                ids = {attrs.get("id") for _, attrs in page.tags}
+                for frag in re.findall(r'href="#(claim-[^"]+)"', figure):
+                    self.assertIn(frag, ids)
+                if slug in ("bremelanotide", "melanotan-ii"):
+                    self.assertIn('data-architecture-feature="ring"', figure)
+                    self.assertIn("Solid arcs denote cited cyclic links.", figure)
+                    self.assertNotIn("Dashed lines denote cited disulfide links.", figure)
+        self.assertNotIn("data-molecular-architecture=", Page("/compounds/ferritin-heavy").html)
+
     def test_mass_caveats_are_visible(self):
         for slug, claim, note in (("insulin-aspart", "insulin-aspart-pubchem", "takes its mass from the label"),
                                   ("leuprolide", "leuprolide-identity", "describe the free base")):

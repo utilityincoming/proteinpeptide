@@ -4,6 +4,7 @@ import { molecularData } from "./molecular-data";
 type Position = readonly [chain: number, residue: number];
 type Feature =
   | { kind: "bond"; from: Position; to: Position; label: string; claimId: string }
+  | { kind: "ring"; from: Position; to: Position; label: string; claimId: string }
   | { kind: "marker"; at: Position; residue: string; label: string; claimId: string }
   | { kind: "note"; label: string; claimId: string };
 
@@ -16,6 +17,8 @@ type Architecture = {
 
 const bond = (from: Position, to: Position, label: string, claimId: string): Feature =>
   ({ kind: "bond", from, to, label, claimId });
+const ring = (from: Position, to: Position, label: string, claimId: string): Feature =>
+  ({ kind: "ring", from, to, label, claimId });
 const marker = (at: Position, residue: string, label: string, claimId: string): Feature =>
   ({ kind: "marker", at, residue, label, claimId });
 const note = (label: string, claimId: string): Feature => ({ kind: "note", label, claimId });
@@ -87,27 +90,167 @@ export const architecturePilot: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Second cohort: existing checked sequence and structural claims, without new identity assertions.
+// Keep the original pilot distinct for the research analytics baseline.
+export const architectureExpansion: Readonly<Record<string, Architecture>> = {
+  liraglutide: {
+    sequenceClaimId: "liraglutide-identity",
+    numbering: "Chain positions 1–31; Lys20 corresponds to GLP-1 position 26.",
+    features: [marker([0, 20], "K", "Palmitoyl group via glutamic acid linker · Lys20", "liraglutide-identity")],
+  },
+  retatrutide: {
+    sequenceClaimId: "retatrutide-identity",
+    numbering: "Filed backbone positions 1–39.",
+    features: [
+      marker([0, 2], "Aib", "Aib · position 2", "retatrutide-identity"),
+      marker([0, 13], "αMeLeu", "α-methylleucine · position 13", "retatrutide-identity"),
+      marker([0, 17], "K", "Fatty diacid linker · Lys17 (second adjacent lysine)", "retatrutide-identity"),
+      marker([0, 20], "Aib", "Aib · position 20", "retatrutide-identity"),
+      marker([0, 39], "S", "C-terminal amide · Ser39", "retatrutide-identity"),
+    ],
+  },
+  mazdutide: {
+    sequenceClaimId: "mazdutide-identity",
+    numbering: "Filed backbone positions 1–34.",
+    features: [
+      marker([0, 2], "Aib", "Aib · position 2", "mazdutide-identity"),
+      marker([0, 20], "K", "Lipid linker · Lys20", "mazdutide-identity"),
+      marker([0, 34], "G", "C-terminal amide · Gly34", "mazdutide-identity"),
+    ],
+  },
+  survodutide: {
+    sequenceClaimId: "survodutide-identity",
+    numbering: "Filed backbone positions 1–29.",
+    features: [
+      marker([0, 2], "Ac4c", "Ac4c · position 2", "survodutide-identity"),
+      marker([0, 24], "K", "Lipid linker · Lys24", "survodutide-identity"),
+      marker([0, 29], "A", "C-terminal amide · Ala29", "survodutide-identity"),
+    ],
+  },
+  cagrilintide: {
+    sequenceClaimId: "cagrilintide-identity",
+    numbering: "Filed backbone positions 1–37.",
+    features: [
+      bond([0, 2], [0, 7], "Disulfide · Cys2–Cys7", "cagrilintide-identity"),
+      marker([0, 37], "P", "C-terminal amide · Pro37", "cagrilintide-identity"),
+    ],
+  },
+  sermorelin: {
+    sequenceClaimId: "sermorelin-sequence", massClaimId: "sermorelin-pubchem",
+    numbering: "Growth hormone-releasing factor fragment positions 1–29.",
+    features: [marker([0, 29], "R", "C-terminal amide · Arg29", "sermorelin-sequence")],
+  },
+  tesamorelin: {
+    sequenceClaimId: "tesamorelin-sequence",
+    numbering: "Filed backbone positions 1–44.",
+    features: [
+      marker([0, 1], "Y", "N-terminal (3E)-hexenoyl group · Tyr1", "tesamorelin-sequence"),
+      marker([0, 44], "L", "C-terminal amide · Leu44", "tesamorelin-sequence"),
+    ],
+  },
+  "cjc-1295": {
+    sequenceClaimId: "cjc-1295-sequence", massClaimId: "cjc-1295-pubchem",
+    numbering: "Filed 30-residue form carrying the maleimidopropionyl group.",
+    features: [
+      marker([0, 2], "D-Ala", "D-alanine · position 2", "cjc-1295-sequence"),
+      marker([0, 30], "K", "Maleimidopropionyl group · Lys30 side chain", "cjc-1295-sequence"),
+    ],
+  },
+  "aod-9604": {
+    sequenceClaimId: "aod-9604-sequence", massClaimId: "aod-9604-pubchem",
+    numbering: "Registry backbone positions 1–16; starts with Tyr.",
+    features: [bond([0, 7], [0, 14], "Disulfide · Cys7–Cys14", "aod-9604-sequence")],
+  },
+  "hgh-fragment-176-191": {
+    sequenceClaimId: "hgh-fragment-176-191-sequence", massClaimId: "hgh-fragment-176-191-pubchem",
+    numbering: "Fragment positions 1–16; corresponds to mature HGH positions 176–191.",
+    features: [bond([0, 7], [0, 14], "Disulfide · fragment Cys7–Cys14 (mature HGH Cys182–Cys189)", "hgh-fragment-176-191-sequence")],
+  },
+  afamelanotide: {
+    sequenceClaimId: "afamelanotide-sequence", massClaimId: "afamelanotide-pubchem",
+    numbering: "Registry backbone positions 1–13.",
+    features: [
+      marker([0, 4], "Nle", "Norleucine · position 4", "afamelanotide-sequence"),
+      marker([0, 7], "D-Phe", "D-phenylalanine · position 7", "afamelanotide-sequence"),
+    ],
+  },
+  setmelanotide: {
+    sequenceClaimId: "setmelanotide-sequence", massClaimId: "setmelanotide-pubchem",
+    numbering: "Registry backbone positions 1–8.",
+    features: [
+      bond([0, 2], [0, 8], "Disulfide · Cys2–Cys8", "setmelanotide-sequence"),
+      marker([0, 3], "D-Ala", "D-alanine · position 3", "setmelanotide-sequence"),
+      marker([0, 5], "D-Phe", "D-phenylalanine · position 5", "setmelanotide-sequence"),
+    ],
+  },
+  bremelanotide: {
+    sequenceClaimId: "bremelanotide-sequence", massClaimId: "bremelanotide-pubchem",
+    numbering: "Registry backbone positions 1–7.",
+    features: [
+      ring([0, 2], [0, 7], "Lactam ring · Asp2–Lys7", "bremelanotide-sequence"),
+      marker([0, 7], "K", "Free C-terminal carboxyl group · Lys7", "bremelanotide-sequence"),
+    ],
+  },
+  "melanotan-ii": {
+    sequenceClaimId: "melanotan-ii-pubchem", massClaimId: "melanotan-ii-pubchem",
+    numbering: "Registry backbone positions 1–7; cyclic segment shown as filed.",
+    features: [
+      ring([0, 2], [0, 7], "Cyclic segment · Asp2–Lys7", "melanotan-ii-pubchem"),
+      marker([0, 7], "K", "C-terminal amide · Lys7", "melanotan-ii-pubchem"),
+    ],
+  },
+  "igf-1-lr3": {
+    sequenceClaimId: "lr3-chain-a",
+    numbering: "Deposited PDB 3LRI chain A positions 1–83, not a generic product sequence.",
+    features: [
+      bond([0, 19], [0, 61], "Disulfide · Cys19–Cys61", "lr3-chain-a"),
+      bond([0, 31], [0, 74], "Disulfide · Cys31–Cys74", "lr3-chain-a"),
+      bond([0, 60], [0, 65], "Disulfide · Cys60–Cys65", "lr3-chain-a"),
+      marker([0, 16], "R", "Arg16 replaces Glu at aligned domain position 3", "lr3-variant"),
+      marker([0, 52], "C", "Cys52 replaces Pro at aligned domain position 39", "lr3-variant"),
+      note("The deposited chain has a 13-residue N-terminal extension.", "lr3-variant"),
+    ],
+  },
+  "igf-1-des": {
+    sequenceClaimId: "igf-1-des-sequence",
+    numbering: "Des(1–3) chain positions 1–67.",
+    features: [
+      bond([0, 3], [0, 45], "Disulfide · Cys3–Cys45", "igf-1-des-sequence"),
+      bond([0, 15], [0, 58], "Disulfide · Cys15–Cys58", "igf-1-des-sequence"),
+      bond([0, 44], [0, 49], "Disulfide · Cys44–Cys49", "igf-1-des-sequence"),
+    ],
+  },
+};
+
+export function architectureEdited(slug: string) {
+  return Object.hasOwn(architectureExpansion, slug) ? "2026-12-28" : undefined;
+}
+
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug];
   if (!spec) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
     ? molecular.chains.map(({ name, sequence }) => ({ name, residues: [...sequence] }))
     : molecular.tokens ? [{ name: "Sequence", residues: molecular.tokens }] : [];
-  const claims = citedClaims(compound).filter(c => c.tier === "reference" && !c.placeholder && c.url);
+  const claims = citedClaims(compound).filter(c => c.tier === "reference" && !c.placeholder && c.url && c.checkedOn);
   const source = (id: string) => claims.find(c => c.id === id);
   const sequenceClaim = source(spec.sequenceClaimId);
   const massClaim = spec.massClaimId ? source(spec.massClaimId) : undefined;
   const residue = ([chain, position]: Position) => tracks[chain]?.residues[position - 1];
-  if (!tracks.length || !sequenceClaim || !molecular.sequenceSource ||
+  if (!tracks.length || !sequenceClaim || molecular.sequenceSource?.url !== (sequenceClaim.locator?.url ?? sequenceClaim.url) ||
+      (molecular.notation && sequenceClaim.sequence !== molecular.notation && !sequenceClaim.text.includes(molecular.notation)) ||
       tracks.reduce((sum, track) => sum + track.residues.length, 0) !== molecular.count ||
       (spec.massClaimId && (!massClaim || molecular.weight === undefined ||
-        molecular.weightSource?.url !== (massClaim.locator?.url ?? massClaim.url)))) return;
+        molecular.weightSource?.url !== (massClaim.locator?.url ?? massClaim.url) ||
+        Number(massClaim.text.match(/molecular weight ([\d.]+) g\/mol/)?.[1]) !== molecular.weight))) return;
   for (const feature of spec.features) {
     if (!source(feature.claimId)) return;
     if (feature.kind === "bond" && (residue(feature.from) !== "C" || residue(feature.to) !== "C")) return;
+    if (feature.kind === "ring" && (feature.from[0] !== feature.to[0] ||
+      residue(feature.from) !== "D" || residue(feature.to) !== "K" || !molecular.notation?.includes("Cyclo["))) return;
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : "expansion" as const, tracks, molecular, sequenceClaim, massClaim };
 }

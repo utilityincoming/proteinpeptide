@@ -5,7 +5,7 @@ import { Diagram } from "./Diagram";
 export function MolecularArchitecture({ compound }: { compound: Compound }) {
   const architecture = architectureFor(compound);
   if (!architecture) return null;
-  const { tracks, molecular, features, sequenceClaim, massClaim, numbering } = architecture;
+  const { tracks, molecular, features, sequenceClaim, massClaim, numbering, cohort } = architecture;
   const maxLength = Math.max(...tracks.map(track => track.residues.length));
   const point = ([chain, residue]: readonly [number, number]) => ({
     x: 27 + 256 * (residue - 1) / Math.max(1, maxLength - 1),
@@ -18,7 +18,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
   ].join(". ");
   const claimLink = "text-nitrogen underline underline-offset-4";
   return (
-    <figure data-architecture-pilot={compound.slug} className="mt-4 border-y border-rule py-4">
+    <figure data-molecular-architecture={compound.slug} data-architecture-pilot={cohort === "pilot" ? compound.slug : undefined} data-architecture-expansion={cohort === "expansion" ? compound.slug : undefined} className="mt-4 border-y border-rule py-4">
       <figcaption className="font-semibold text-ink">Molecular architecture</figcaption>
       <p className="mt-1 text-sm text-ink-soft">{numbering}</p>
       <div className="mt-3 rounded-lg border border-rule bg-paper p-3">
@@ -66,7 +66,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
             return (
               <g key={feature.label}>
                 <title>{feature.label}</title>
-                <path d={d} fill="none" className="stroke-reference" strokeWidth="2" strokeDasharray="4 2" />
+                <path d={d} fill="none" className="stroke-reference" strokeWidth="2" strokeDasharray={feature.kind === "bond" ? "4 2" : undefined} />
                 <circle cx={a.x} cy={a.y} r="3" className="fill-reference" />
                 <circle cx={b.x} cy={b.y} r="3" className="fill-reference" />
               </g>
@@ -76,7 +76,8 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
       </div>
       <p className="mt-2 text-xs text-muted">Backbone positions only; not a 3D conformation.
         {features.some(f => f.kind === "bond") && " Dashed lines denote cited disulfide links."}
-        {features.some(f => f.kind === "marker") && " Raised dots denote modifications."}</p>
+        {features.some(f => f.kind === "ring") && " Solid arcs denote cited cyclic links."}
+        {features.some(f => f.kind === "marker") && " Raised dots denote cited residues or modifications."}</p>
       <ul className="mt-3 space-y-2 text-sm text-ink-soft">
         {features.map(feature => (
           <li key={feature.label} data-architecture-feature={feature.kind} className="flex flex-wrap items-baseline justify-between gap-x-2">

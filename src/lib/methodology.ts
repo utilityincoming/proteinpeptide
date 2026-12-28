@@ -1,4 +1,5 @@
 import { citedClaims, type Compound } from "./compound";
+import { architectureEdited } from "./molecular-architecture";
 import { summaryEdited } from "./compound-summaries";
 import { contentDates } from "./content-dates";
 import type { guides } from "./guides";
@@ -28,6 +29,8 @@ export function recordChangelog(compound: Compound): ChangelogEntry[] {
   if (lesson) entries.push({ date: lesson, text: "Study lesson edited" });
   const summary = summaryEdited(compound.slug);
   if (summary) entries.push({ date: summary, text: "Summary edited" });
+  const architecture = architectureEdited(compound.slug);
+  if (architecture) entries.push({ date: architecture, text: "Molecular architecture diagram added" });
   return entries.sort(newestFirst);
 }
 

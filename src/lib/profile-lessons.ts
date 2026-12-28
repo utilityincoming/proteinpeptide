@@ -1,4 +1,5 @@
 import type { Compound } from "./compound";
+import { architectureEdited } from "./molecular-architecture";
 import { summaryEdited } from "./compound-summaries";
 
 type Lesson = {
@@ -756,8 +757,8 @@ export const profileLessons: Partial<Record<string, Lesson>> = {
   },
 };
 
-// Lesson and summary edits affect publication metadata independently of clinical review.
+// Presentation edits affect publication metadata independently of clinical review.
 export function profileModified(compound: Compound) {
-  return [compound.lastReviewed, profileLessons[compound.slug]?.edited, summaryEdited(compound.slug)]
+  return [compound.lastReviewed, profileLessons[compound.slug]?.edited, summaryEdited(compound.slug), architectureEdited(compound.slug)]
     .filter(date => date !== undefined).sort().at(-1)!;
 }
