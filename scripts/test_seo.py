@@ -249,7 +249,7 @@ class ProductionSEO(unittest.TestCase):
                 figure = page.html.split(f'data-architecture-provenance="{slug}"', 1)[1].split("</figure>", 1)[0]
                 self.assertIn("Structural provenance", figure)
                 self.assertIn('data-structural-provenance=""', figure)
-                self.assertIn('datetime="2026-12-28"', figure)
+                self.assertRegex(figure, r'<time (?i:datetime)="2026-12-28">2026-12-28</time>')
                 ids = {a.get("id") for _, a in page.tags}
                 for anchor in re.findall(r'href="#(claim-[^"]+)"', figure):
                     self.assertIn(anchor, ids)
@@ -263,7 +263,7 @@ class ProductionSEO(unittest.TestCase):
                 page = Page("/compounds/" + slug)
                 figure = page.html.split(f'data-architecture-chemistry="{slug}"', 1)[1].split("</figure>", 1)[0]
                 self.assertIn('data-structural-provenance=""', figure)
-                self.assertIn('datetime="2026-12-28"', figure)
+                self.assertRegex(figure, r'<time (?i:datetime)="2026-12-28">2026-12-28</time>')
                 ids = {a.get("id") for _, a in page.tags}
                 for anchor in re.findall(r'href="#(claim-[^"]+)"', figure):
                     self.assertIn(anchor, ids)
@@ -1018,9 +1018,10 @@ class ProductionSEO(unittest.TestCase):
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
                 # A lesson or summary edit changes the page without renewing the clinical review.
                 reviewed = {"tb-500": "2026-12-14", "retatrutide": "2026-12-14", "bpc-157": "2026-12-16",
-                            "ghk-cu": "2026-12-16", "semaglutide": "2026-12-26"}
+                            "ghk-cu": "2026-12-16", "semaglutide": "2026-12-27"}
                 self.assertEqual(medical["lastReviewed"], reviewed[slug])
-                self.assertEqual(medical["dateModified"], "2026-12-26")
+                modified = {"semaglutide": "2026-12-27", "retatrutide": "2026-12-28"}
+                self.assertEqual(medical["dateModified"], modified.get(slug, "2026-12-26"))
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
                 self.assertEqual("tier-clinical" in ids, slug != "tb-500")
@@ -1533,7 +1534,8 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(article["about"], medical["about"])
                     for key in ("publisher", "description", "image", "inLanguage"):
                         self.assertEqual(article[key], medical[key])
-                    self.assertEqual(article["dateModified"], max("2026-12-23", medical["lastReviewed"]))
+                    self.assertEqual(article["dateModified"], medical["dateModified"])
+                    self.assertEqual(article["dateModified"], max("2026-12-28", medical["lastReviewed"]))
 
 
 if __name__ == "__main__":

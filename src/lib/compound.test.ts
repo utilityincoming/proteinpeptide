@@ -2335,9 +2335,10 @@ test("comparative architecture covers reviewed dual diagrams without expanding i
     if (!alignment) continue;
     aligned++;
     for (const side of ["first", "second"] as const) {
-      const residues = alignment.columns.flatMap(c => c[side] ? [c[side]!] : []);
+      type Residue = NonNullable<(typeof alignment.columns)[number]["first"]>;
+      const residues: Residue[] = alignment.columns.flatMap(c => c[side] ? [c[side]!] : []);
       for (const track of comparison[side].tracks) {
-        const chain = alignment.method === "insulin_chains" ? residues.filter(r => r.chain === track.name) : residues;
+        const chain: Residue[] = alignment.method === "insulin_chains" ? residues.filter(r => r.chain === track.name) : residues;
         assert.deepEqual(chain.map(r => r.token), track.residues);
         assert.deepEqual(chain.map(r => r.position), chain.map((_, index) => index + 1));
       }

@@ -1,6 +1,6 @@
 # Molecular architecture atlas
 
-The canonical /molecular-atlas provides a searchable collection of the 45 diagrams introduced in PRs 249, 252, 255, 256 and 257. It uses the same source-position renderer and architecture validation as monographs. The six PR 257 additions carry separately checked structural provenance.
+The canonical /molecular-atlas provides a searchable collection of the 45 diagrams introduced in PRs 249, 252, 255, 256 and 258. It uses the same source-position renderer and architecture validation as monographs. The six PR 258 additions carry separately checked structural provenance.
 
 The filters use the existing molecular classes, actual number of displayed chains, and filed annotation kinds (disulfides, cyclic links, marked residues/modifications and structural notes). Search matches names, aliases, filed notation, numbering and annotation labels. One displayed chain does not imply a linear or unmodified molecule. GHK-Cu depicts its ligand backbone, and PDB 3LRI is scope-limited to the deposited chain A.
 

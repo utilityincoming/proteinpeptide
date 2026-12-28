@@ -21,7 +21,7 @@ function CyclicBackbone({ name, architecture }: { name: string; architecture: Ar
           return <line key={index} x1={a.x} y1={a.y} x2={b.x} y2={b.y}
             data-backbone-closure={closing ? "true" : undefined}
             className={closing ? "stroke-reference" : "stroke-nitrogen"} strokeWidth={closing ? 3 : 2}>
-            {closing && <title>Head-to-tail peptide ring · positions {total}–1</title>}
+            {closing && <title>{`Head-to-tail peptide ring · positions ${total}–1`}</title>}
           </line>;
         })}
         {track.residues.map((residue, index) => {
@@ -30,7 +30,7 @@ function CyclicBackbone({ name, architecture }: { name: string; architecture: Ar
           const outer = polar(index, 67);
           return (
             <g key={index}>
-              <circle cx={p.x} cy={p.y} r="4" className="fill-nitrogen"><title>{track.name} · {index + 1} · {residue}</title></circle>
+              <circle cx={p.x} cy={p.y} r="4" className="fill-nitrogen"><title>{`${track.name} · ${index + 1} · ${residue}`}</title></circle>
               <text x={number.x} y={number.y + 3} fontSize="10" textAnchor="middle">{index + 1}</text>
               {feature && <g className="stroke-reference" strokeWidth="2">
                 <title>{feature.label}</title>
@@ -75,7 +75,7 @@ export function BackboneSchematic({ name, architecture }: { name: string; archit
               const p = point([chain, index + 1]);
               return (
                 <circle key={index} cx={p.x} cy={p.y} r={track.residues.length <= 15 ? 3.5 : 1.7} className="fill-nitrogen">
-                  <title>{track.name} · {index + 1} · {residue}</title>
+                  <title>{`${track.name} · ${index + 1} · ${residue}`}</title>
                 </circle>
               );
             })}

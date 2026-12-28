@@ -26,4 +26,4 @@ Existing organic_landing, comparison_open and primary_source_click event definit
 ## Verification
 Unit tests verify the allowed routes, placements, section/reference categories, open-only disclosures and rejection of external/unknown destinations. The production HTTP suite checks that the marked links exist in rendered pages. A real Vercel production event delivery check is separate from local tests; don't claim ingestion until observed.
 
-PR 257 adds a separate `chemistry` architecture cohort without altering the prior cohort definitions or event schema. The atlas now has 45 illustrated records and 79 links to already indexed comparisons.
+PR 258 adds a separate `chemistry` architecture cohort without altering the prior cohort definitions or event schema. The atlas now has 45 illustrated records and 79 links to already indexed comparisons.

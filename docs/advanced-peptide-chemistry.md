@@ -1,4 +1,4 @@
-# Advanced peptide chemistry (PR 257)
+# Advanced peptide chemistry (PR 258)
 
 Six previously queued records are now illustrated, after checking molecule-specific source passages on 2026-12-28. The depicted moieties exclude counterions and hydrates. Masses retain the filed free-peptide registry values; ganirelix's label reports 1570.4 versus the registry's 1570.3 g/mol at reported precision.
 
@@ -15,4 +15,4 @@ The nonstandard tokens encode the stated stereochemistry and substituents rather
 
 The source gate requires the checked passage, exact notation, basis, and existing mass claim. No unreviewed structures are inferred. The bounded structural queue is now empty, not an assertion of catalog-wide structural completeness.
 
-Totals: 45 atlas records (13 newly source-verified across PRs 256–257), 254 reviewed comparative panels, 64 token alignments, 79 links to already indexed comparisons. No new routes, indexation, or discovery event definitions.
+Totals: 45 atlas records (13 newly source-verified across PRs 256–258), 254 reviewed comparative panels, 64 token alignments, 79 links to already indexed comparisons. No new routes, indexation, or discovery event definitions.

@@ -25,4 +25,4 @@ At the time of PR 256, the bounded follow-up queue covered goserelin, histrelin,
 
 PR 256 baseline totals: 39 atlas entries, 209 reviewed comparative panels, 54 residue comparisons, 71 links to already indexed comparison pages. No new indexation or analytics event definitions.
 
-PR 257 closes this queue; see [Advanced peptide chemistry](advanced-peptide-chemistry.md).
+PR 258 closes this queue; see [Advanced peptide chemistry](advanced-peptide-chemistry.md).
