@@ -427,16 +427,40 @@ export const architectureChemistry: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Sixth cohort: registry-defined named peptides, with molecule-specific terminal chemistry.
+function namedPeptide(slug: string, count: number, acetylated = false): Architecture {
+  const claimId = slug + "-backbone";
+  return {
+    sequenceClaimId: claimId, massClaimId: slug + "-pubchem",
+    numbering: `Registry-defined peptide positions 1–${count}; counterions excluded.`,
+    features: acetylated ? [
+      marker([0, 1], "S", "Covalent N-terminal acetyl group · Ser1", claimId),
+      note("Free C-terminal carboxyl group; acetate counterion excluded", claimId),
+    ] : [
+      note("Unblocked N-terminus and free C-terminal carboxyl group", claimId),
+    ],
+  };
+}
+export const architectureNamed: Readonly<Record<string, Architecture>> = {
+  "thymosin-alpha-1": namedPeptide("thymosin-alpha-1", 28, true),
+  "ll-37": namedPeptide("ll-37", 37),
+  "mots-c": namedPeptide("mots-c", 16),
+  "selank": namedPeptide("selank", 7),
+  "semax": namedPeptide("semax", 7),
+  "epitalon": namedPeptide("epitalon", 4),
+  "dsip": namedPeptide("dsip", 9),
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -471,5 +495,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : "chemistry" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : "named" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }

@@ -86,7 +86,8 @@ export function molecularData(compound: Compound) {
   const formula = text.match(/molecular formula ([A-Za-z0-9]+),/)?.[1];
   const mass = text.match(/molecular weight ([\d.]+) g\/mol/)?.[1];
   const filed = structuralEvidenceFor(compound);
-  const sequenceClaim = claims.find((claim) => claim.sequence &&
+  // A separately checked molecule-specific registry/label passage takes precedence over older notation-only claims.
+  const sequenceClaim = (filed?.claim.sequence ? claims.find(claim => claim.id === filed.claim.id) : undefined) ?? claims.find((claim) => claim.sequence &&
     (claim.id !== structuralEvidence[compound.slug]?.claim.id || filed));
   const notation = sequenceClaim?.sequence ?? (compound.slug === "oxytocin"
     ? OXYTOCIN_RESIDUES.map(([symbol]) => symbol).join("-")
