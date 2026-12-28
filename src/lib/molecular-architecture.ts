@@ -665,16 +665,54 @@ export const architectureFgf: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Eleventh cohort: selected mature IGF-binding proteins.
+export const architectureIgfbp: Readonly<Record<string, Architecture>> = {
+  "igfbp-1": {
+    sequenceClaimId: "igfbp-1-mature-backbone",
+    numbering: "Mapped chain positions 1–234; precursor positions 26–259.",
+    features: [
+      bond([0, 5], [0, 32], "Rule-based disulfide · Cys5–Cys32", "igfbp-1-mature-backbone"),
+      bond([0, 8], [0, 34], "Rule-based disulfide · Cys8–Cys34", "igfbp-1-mature-backbone"),
+      bond([0, 16], [0, 35], "Rule-based disulfide · Cys16–Cys35", "igfbp-1-mature-backbone"),
+      bond([0, 23], [0, 38], "Rule-based disulfide · Cys23–Cys38", "igfbp-1-mature-backbone"),
+      bond([0, 46], [0, 59], "Rule-based disulfide · Cys46–Cys59", "igfbp-1-mature-backbone"),
+      bond([0, 53], [0, 79], "Rule-based disulfide · Cys53–Cys79", "igfbp-1-mature-backbone"),
+      bond([0, 151], [0, 181], "Filed disulfide · Cys151–Cys181", "igfbp-1-mature-backbone"),
+      bond([0, 192], [0, 203], "Filed disulfide · Cys192–Cys203", "igfbp-1-mature-backbone"),
+      bond([0, 205], [0, 226], "Filed disulfide · Cys205–Cys226", "igfbp-1-mature-backbone"),
+      note("N-terminal domain 1–82; thyroglobulin type-1 domain 148–226 (PROSITE annotation).", "igfbp-1-mature-backbone"),
+      note("RGD cell-attachment motif · 221–223. Phosphorylation sites are documented without assigned occupancy.", "igfbp-1-mature-backbone"),
+    ],
+  },
+  "igfbp-3": {
+    sequenceClaimId: "igfbp-3-mature-backbone",
+    numbering: "Mapped chain positions 1–264; precursor positions 28–291.",
+    features: [
+      bond([0, 13], [0, 40], "Filed disulfide · Cys13–Cys40", "igfbp-3-mature-backbone"),
+      bond([0, 16], [0, 42], "Filed disulfide · Cys16–Cys42", "igfbp-3-mature-backbone"),
+      bond([0, 24], [0, 43], "Filed disulfide · Cys24–Cys43", "igfbp-3-mature-backbone"),
+      bond([0, 31], [0, 46], "Filed disulfide · Cys31–Cys46", "igfbp-3-mature-backbone"),
+      bond([0, 54], [0, 67], "Filed disulfide · Cys54–Cys67", "igfbp-3-mature-backbone"),
+      bond([0, 61], [0, 87], "Filed disulfide · Cys61–Cys87", "igfbp-3-mature-backbone"),
+      bond([0, 186], [0, 213], "Filed disulfide · Cys186–Cys213", "igfbp-3-mature-backbone"),
+      bond([0, 224], [0, 235], "Filed disulfide · Cys224–Cys235", "igfbp-3-mature-backbone"),
+      bond([0, 237], [0, 258], "Filed disulfide · Cys237–Cys258", "igfbp-3-mature-backbone"),
+      note("N-terminal domain 9–90; thyroglobulin type-1 domain 183–258 (PROSITE annotation).", "igfbp-3-mature-backbone"),
+      note("Predicted IGF-binding region 1–107. N-glycosylation at Asn89, Asn109 and Asn172; no occupancy specified.", "igfbp-3-mature-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -713,5 +751,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : "fgf" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : "igfbp" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }

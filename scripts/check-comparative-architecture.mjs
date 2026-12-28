@@ -33,10 +33,13 @@ try {
     await page.goto(base + "/compare/fgf1-vs-fgf2#comparative-architecture");
     assert.equal(await page.locator("[data-token-comparison]").getAttribute("data-token-comparison"), "global");
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.goto(base + "/compare/igfbp-1-vs-igfbp-3#comparative-architecture");
+    assert.equal(await page.locator("[data-token-comparison]").getAttribute("data-token-comparison"), "global");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.goto(base + "/molecular-atlas");
-    await page.getByText("Compare illustrated structures (103)", { exact: true }).click();
+    await page.getByText("Compare illustrated structures (104)", { exact: true }).click();
     const links = page.locator("[data-atlas-comparison]:visible");
-    assert.equal(await links.count(), 103);
+    assert.equal(await links.count(), 104);
     await links.filter({ hasText: /semaglutide vs tirzepatide/i }).click();
     await page.waitForURL("**/compare/semaglutide-vs-tirzepatide#comparative-architecture");
     assert.equal(await page.locator("#comparative-architecture").count(), 1);
