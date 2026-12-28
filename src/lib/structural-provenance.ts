@@ -255,6 +255,15 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   "nt-4": matureChain("nt-4", "Canonical mature human neurotrophin-4; single chain, not a formulation or assembly", 81, 210, 210,
     "GVSETAPASRRGELAVCDAVSGWVTDRRTAVDLRGREVEVLGEVPAAGGSPLRQYFFETRCKADNAEEGGPGAGGGGCRGVDRRHWVSECKAKQSYVRALTADAQGRVGWRWIRIDTACVCTLLSRTGRA", "https://rest.uniprot.org/uniprotkb/P34130.txt",
     "UniProtKB P34130, canonical sequence version 1, entry version 212. CHAIN, DISULFID and SQ.", "The reviewed canonical human chain excludes the propeptide. Filed mature disulfides: Cys17–Cys90, Cys61–Cys119 and Cys78–Cys121. Assembly evidence is filed separately.", [nt4Assembly]),
+  "fgf1": matureChain("fgf1", "Human FGF1 canonical-entry chain 16–155; not a recombinant product", 16, 155, 155,
+    "FNLPPGNYKKPKLLYCSNGGHFLRILPDGTVDGTRDRSDQHIQLQLSAESVGEVYIKSTETGQYLAMDTDGLLYGSQTPNEECLFLERLEENHYNTYISKKHAEKNWFVGLKKNGSCKRGPRTHYGQKAILFLPLPVSSD", "https://rest.uniprot.org/uniprotkb/P05230.txt",
+    "UniProtKB P05230, canonical sequence version 1, entry version 261. CHAIN, REGION and SQ.", "The displayed 140-residue chain is the specified canonical-entry segment, excluding residues 1–15. Heparin-binding region: mature positions 112–128 (precursor 127–143). No covalent link annotation is filed."),
+  "fgf2": matureChain("fgf2", "Human FGF2 canonical-entry chain 143–288; other starts excluded", 143, 288, 288,
+    "PALPEDGGSGAFPPGHFKDPKRLYCKNGGFFLRIHPDGRVDGVREKSDPHIKLQLQAEERGVVSIKGVCANRYLAMKEDGRLLASKCVTDECFFFERLESNNYNTYRSRKYTSWYVALKRTGQYKLGSKTGPGQKAILFLPMSAKS", "https://rest.uniprot.org/uniprotkb/P09038.txt",
+    "UniProtKB P09038, canonical sequence version 3, entry version 264. CHAIN, REGION and SQ.", "Only the 146-residue chain beginning at canonical position 143 is displayed. Other annotated starting positions and product forms are not represented. Heparin-binding region: mature positions 119–135 (precursor 261–277). No covalent link annotation is filed."),
+  "fgf23": matureChain("fgf23", "Intact mature human FGF23; not a cleavage fragment or specific glycoform", 25, 251, 251,
+    "YPNASPLLGSSWGGLIHLYTATARNSYHLQIHKNGHVDGAPHQTIYSALMIRSEDAGFVVITGVMSRRYLCMDFRGNIFGSHYFDPENCRFQHQTLENGYDVYHSPQYHFLVSLGRAKRAFLPGMNPPPYSQFLSRRNEIPLIHFNTPIPRRHTRSAEDDSERDPLNVLKPRARMTPAPASCSQELPSAEDNSPMASDPLGVVRGGRVNTHAGGTGPEGCRPFAKFI", "https://rest.uniprot.org/uniprotkb/Q9GZV9.txt",
+    "UniProtKB Q9GZV9, canonical sequence version 1, entry version 226. CHAIN, SITE, MOD_RES, CARBOHYD, DISULFID and SQ.", "The intact 227-residue chain is displayed. The source maps cleavage at precursor 179–180. The N-terminal fragment spans 25–179; the C-terminal fragment spans 180–251. Cys71–Cys89 disulfide (precursor Cys95–Cys113). O-linked GalNAc is annotated at Thr147 and Thr154 (precursor 171 and 178). Phosphorylation is annotated at Ser156 (precursor 180). Occupancy and proteoform remain unspecified."),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */

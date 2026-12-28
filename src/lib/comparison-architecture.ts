@@ -17,6 +17,8 @@ const groups = [
   ["lanreotide", "octreotide"],
   ["exenatide", "lixisenatide"],
   ["parathyroid-hormone", "teriparatide"],
+  // The FGF1 subfamily is explicitly related; no alignment for distinct FGF subfamilies.
+  ["fgf1", "fgf2"],
 ];
 
 type Residue = { position: number; token: string; chain?: string };

@@ -37,3 +37,5 @@ PR 262 adds the separate `therapeutic` cohort (11 records, 63 total atlas record
 PR 264 adds the separate `mature` architecture cohort (five canonical mature protein chains; 68 total atlas entries). The 96 existing indexed comparisons provide 192 reciprocal links. Keep deployment windows separate; no new discovery event or indexation.
 
 PR 265 adds the separate `neurotrophic` cohort (four records; 72 total atlas entries). 102 existing indexed comparisons provide 204 reciprocal links. Keep deployment windows separate; no new event or indexation.
+
+PR 266 adds the `fgf` cohort (three records; 75 total atlas entries). 103 existing indexed comparisons provide 206 reciprocal links. No new event or indexation.
