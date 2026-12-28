@@ -8,7 +8,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
   const { tracks, molecular, features, sequenceClaim, massClaim, numbering, cohort, provenance } = architecture;
   const claimLink = "text-nitrogen underline underline-offset-4";
   return (
-    <figure data-molecular-architecture={compound.slug} data-architecture-pilot={cohort === "pilot" ? compound.slug : undefined} data-architecture-expansion={cohort === "expansion" ? compound.slug : undefined} data-architecture-coverage={cohort === "coverage" ? compound.slug : undefined} data-architecture-provenance={cohort === "provenance" ? compound.slug : undefined} data-architecture-chemistry={cohort === "chemistry" ? compound.slug : undefined} data-architecture-named={cohort === "named" ? compound.slug : undefined} data-architecture-therapeutic={cohort === "therapeutic" ? compound.slug : undefined} className="mt-4 border-y border-rule py-4">
+    <figure data-molecular-architecture={compound.slug} data-architecture-pilot={cohort === "pilot" ? compound.slug : undefined} data-architecture-expansion={cohort === "expansion" ? compound.slug : undefined} data-architecture-coverage={cohort === "coverage" ? compound.slug : undefined} data-architecture-provenance={cohort === "provenance" ? compound.slug : undefined} data-architecture-chemistry={cohort === "chemistry" ? compound.slug : undefined} data-architecture-named={cohort === "named" ? compound.slug : undefined} data-architecture-therapeutic={cohort === "therapeutic" ? compound.slug : undefined} data-architecture-mature={cohort === "mature" ? compound.slug : undefined} className="mt-4 border-y border-rule py-4">
       <figcaption className="font-semibold text-ink">Molecular architecture</figcaption>
       <p className="mt-1 text-sm text-ink-soft">{numbering}</p>
       <div className="mt-3 rounded-lg border border-rule bg-paper p-3">
@@ -31,7 +31,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
       <dl className="mt-4 grid gap-3 text-sm">
         {provenance && <div data-structural-provenance="">
           <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Structural provenance</dt>
-          <dd className="mt-1 text-ink-soft">{provenance.form}. {provenance.basis.kind === "insulin_delta" ? "Filed changes relative to mature human insulin." : "Backbone transcribed from the filed molecular description."} {provenance.revision === "versioned" ? "Versioned label" : provenance.revision === "registry" ? "Registry lookup (not an archived snapshot)" : "Dated label (not an archived version)"} · checked <time dateTime={sequenceClaim.checkedOn}>{sequenceClaim.checkedOn}</time>.</dd>
+          <dd className="mt-1 text-ink-soft">{provenance.form}. {provenance.basis.kind === "insulin_delta" ? "Filed changes relative to mature human insulin." : provenance.basis.kind === "mature_chain" ? "Canonical mature chain with precursor boundaries; no form-specific mass asserted." : "Backbone transcribed from the filed molecular description."} {provenance.revision === "versioned" ? "Versioned label" : provenance.revision === "registry" ? "Registry lookup (not an archived snapshot)" : "Dated label (not an archived version)"} · checked <time dateTime={sequenceClaim.checkedOn}>{sequenceClaim.checkedOn}</time>.</dd>
         </div>}
         <div>
           <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Sequence reference</dt>

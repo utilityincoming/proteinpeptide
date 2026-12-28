@@ -49,6 +49,8 @@ test("citations need a secure URL and a recognized identifier", () => {
   for (const [source, url, expected] of [
     ["Paper", "https://doi.org/10.1000/abc.12", "DOI 10.1000/abc.12"],
     ["UniProtKB P01308", "https://www.uniprot.org/uniprotkb/P01308/entry", "UniProt P01308"],
+    ["PDB FASTA", "https://www.rcsb.org/fasta/entry/8X85/display", "PDB 8X85"],
+    ["PubChem protein", "https://pubchem.ncbi.nlm.nih.gov/protein/P01270", "PubChem protein P01270"],
     ["PubChem CID 219042. Registry lookup.", "https://pubchem.ncbi.nlm.nih.gov/compound/219042", "PubChem CID 219042"],
     ["FDA notice", "https://www.federalregister.gov/documents/2013/03/04/2013-04827/determination", "Federal Register 2013-04827"],
     ["openFDA, BLA 103132", "https://api.fda.gov/drug/drugsfda.json?search=application_number:BLA103132", "FDA application BLA103132"],

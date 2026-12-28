@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 247 | approved 17, reference 49 |
+| Proteins | 66 | 253 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 165 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 112 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 192 | 125 |
+| REF | 198 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,15 +36,15 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 137 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 387 | 1978-05 | 2026-12-23 |
-| Passage check | 524 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 393 | 1978-05 | 2026-12-28 |
+| Passage check | 530 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
-| Residue count | 113 |
-| Residue notation | 59 |
-| Sequence that can be aligned | 37 |
-| Precursor length only | 4 |
+| Residue count | 114 |
+| Residue notation | 64 |
+| Sequence that can be aligned | 42 |
+| Precursor length only | 9 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
 | Mass basis · Modified compound | 41 |
@@ -81,7 +81,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Semaglutide](https://proteinpeptide.com/compounds/semaglutide) | approved | REF, CLIN, PRE | 10 | 2026-12-12 | 2026-12-27 | 31 | 4113.58 |
 | [Erythropoietin](https://proteinpeptide.com/compounds/epo) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
 | [Filgrastim](https://proteinpeptide.com/compounds/filgrastim) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
-| [Epidermal growth factor](https://proteinpeptide.com/compounds/egf) | reference | REF, CLIN | 2 | 2026-11-20 | 2026-12-13 | none | none |
+| [Epidermal growth factor](https://proteinpeptide.com/compounds/egf) | reference | REF, CLIN | 3 | 2026-11-20 | 2026-12-28 | 53 | none |
 | [Follistatin](https://proteinpeptide.com/compounds/follistatin) | reference | REF, CLIN | 3 | 2026-11-20 | 2026-12-16 | none | none |
 | [Interferon alfa](https://proteinpeptide.com/compounds/interferon-alfa) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-23 | none | none |
 | [Insulin lispro](https://proteinpeptide.com/compounds/insulin-lispro) | approved | REF, CLIN | 6 | none | 2026-12-16 | 51 | none |
@@ -152,20 +152,20 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Retatrutide](https://proteinpeptide.com/compounds/retatrutide) | research use only | REF, CLIN, PRE | 4 | none | 2026-12-14 | 39 | none |
 | [GHK-Cu](https://proteinpeptide.com/compounds/ghk-cu) | research use only | REF, CLIN, PRE | 4 | 2026-12-12 | 2026-12-16 | 3 | none |
 | [Adiponectin](https://proteinpeptide.com/compounds/adiponectin) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-16 | 226 | none |
-| [Leptin](https://proteinpeptide.com/compounds/leptin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | 146 | none |
+| [Leptin](https://proteinpeptide.com/compounds/leptin) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 146 | none |
 | [KIT ligand](https://proteinpeptide.com/compounds/kit-ligand) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 248 | none |
 | [Thrombopoietin](https://proteinpeptide.com/compounds/thrombopoietin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 332 | none |
 | [Brain-derived neurotrophic factor](https://proteinpeptide.com/compounds/bdnf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 119 | none |
 | [Nerve growth factor](https://proteinpeptide.com/compounds/ngf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 120 | none |
-| [Prolactin](https://proteinpeptide.com/compounds/prolactin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 199 | none |
+| [Prolactin](https://proteinpeptide.com/compounds/prolactin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 199 | none |
 | [Relaxin-1](https://proteinpeptide.com/compounds/relaxin-1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | none | none |
 | [Fibroblast growth factor 23](https://proteinpeptide.com/compounds/fgf23) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | 227 | none |
-| [Parathyroid hormone](https://proteinpeptide.com/compounds/parathyroid-hormone) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 84 | none |
+| [Parathyroid hormone](https://proteinpeptide.com/compounds/parathyroid-hormone) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 84 | none |
 | [IGFBP-1](https://proteinpeptide.com/compounds/igfbp-1) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 234 | none |
 | [IGFBP-3](https://proteinpeptide.com/compounds/igfbp-3) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 264 | none |
 | [Fibroblast growth factor 1](https://proteinpeptide.com/compounds/fgf1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | 140 | none |
 | [Fibroblast growth factor 2](https://proteinpeptide.com/compounds/fgf2) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 146 | none |
-| [Fibroblast growth factor 21](https://proteinpeptide.com/compounds/fgf21) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-16 | 181 | none |
+| [Fibroblast growth factor 21](https://proteinpeptide.com/compounds/fgf21) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 181 | none |
 | [Resistin](https://proteinpeptide.com/compounds/resistin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 90 | none |
 | [Anti-Müllerian hormone](https://proteinpeptide.com/compounds/amh) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 109 | none |
 | [Sex hormone-binding globulin](https://proteinpeptide.com/compounds/shbg) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 373 | none |

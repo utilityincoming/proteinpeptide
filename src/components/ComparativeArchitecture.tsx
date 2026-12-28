@@ -55,6 +55,7 @@ function DifferenceTable({ alignment, first, second }: { alignment: Alignment; f
       <h3 className="font-serif text-xl">Backbone residue differences</h3>
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         {method === "hgh_window" ? "Compared in the mature HGH C-terminal window using the filed fragment positions."
+          : method === "pth_window" ? "Compared in the mature PTH numbering window; teriparatide contains positions 1–34 only."
           : method === "igf_domain" ? "Compared using the filed IGF-1 domain offsets, including the deposited LR3 extension and DES truncation."
           : method === "insulin_chains" ? "Compared by mature insulin chain A and B positions independently; C-terminal extensions remain in their own chain."
           : "Computed global alignment of the filed residue tokens (match +2, mismatch −1, gap −2). Nonstandard residues stay intact."}{" "}
