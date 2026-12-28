@@ -33,6 +33,11 @@ export default function ToolsPage() {
           </li>
         ))}
       </ul>
+      <section className="mb-6 border-y border-rule py-4">
+        <h2 className="font-serif text-2xl">Molecular architecture atlas</h2>
+        <p className="mt-1 text-ink-soft">Browse cited backbone diagrams and structural features across molecular families.</p>
+        <Link href="/molecular-atlas" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Open the atlas →</Link>
+      </section>
       <p>New to the catalog? <Link className="text-nitrogen underline" href="/method#evidence-tiers">Learn how to read evidence tiers</Link>.</p>
     </div>
   );

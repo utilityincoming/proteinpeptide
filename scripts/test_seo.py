@@ -176,6 +176,29 @@ class ProductionSEO(unittest.TestCase):
         Page("/null-results")
         Page("/brand")
 
+    def test_molecular_atlas(self):
+        page = Page("/molecular-atlas")
+        cards = [a["data-atlas-record"] for tag, a in page.tags if tag == "article" and "data-atlas-record" in a]
+        expected = {"hgh", "igf-1", "insulin", "oxytocin", "semaglutide", "tirzepatide", "bpc-157", "ghk-cu",
+                    "liraglutide", "retatrutide", "mazdutide", "survodutide", "cagrilintide", "sermorelin",
+                    "tesamorelin", "cjc-1295", "aod-9604", "hgh-fragment-176-191", "afamelanotide",
+                    "setmelanotide", "bremelanotide", "melanotan-ii", "igf-1-lr3", "igf-1-des"}
+        self.assertCountEqual(cards, expected)
+        graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
+        self.assertCountEqual([part["@id"] for part in graph["hasPart"]],
+                              [ORIGIN + "/compounds/" + slug for slug in expected])
+        self.assertEqual(sum(tag == "svg" and a.get("role") == "img" and "backbone architecture" in a.get("aria-label", "")
+                             for tag, a in page.tags), len(expected))
+        links = [a.get("href", "") for tag, a in page.tags if tag == "a" and "data-atlas-monograph" in a]
+        self.assertCountEqual(links, ["/compounds/" + slug + "#architecture" for slug in expected])
+        self.assertCountEqual([tag for tag, a in page.tags if a.get("aria-controls") == "atlas-results"],
+                              ["input", "select", "select", "select"])
+        self.assertIn("not a 3D conformation", page.html)
+        for path in ("/molecular-reference", "/tools"):
+            self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-atlas" for tag, a in Page(path).tags))
+        with urlopen(LOCAL + "/llms.txt") as response:
+            self.assertIn(ORIGIN + "/molecular-atlas", response.read().decode())
+
     def test_research_tools_navigation(self):
         routes = {"/compare", "/explore", "/trials", "/clinical-research", "/regulatory",
                   "/molecular-reference", "/sources"}
