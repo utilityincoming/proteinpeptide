@@ -12,10 +12,12 @@ const groups = [
   ["igf-1", "igf-1-des", "igf-1-lr3"],
   ["bremelanotide", "melanotan-ii"],
   ["ghrp-2", "ghrp-6", "hexarelin", "ipamorelin"],
+  ["leuprolide", "triptorelin"],
+  ["lanreotide", "octreotide"],
 ];
 
 type Residue = { position: number; token: string; chain?: string };
-const insulinGroup = ["insulin", "insulin-lispro", "insulin-aspart", "insulin-glargine"];
+const insulinGroup = ["insulin", "insulin-lispro", "insulin-aspart", "insulin-glargine", "insulin-glulisine", "insulin-detemir", "insulin-degludec"];
 type Kind = "match" | "different" | "first_only" | "second_only";
 type Column = { kind: Kind; first?: Residue; second?: Residue };
 type Difference = { kind: Exclude<Kind, "match">; first: Residue[]; second: Residue[] };
@@ -96,7 +98,7 @@ function compareInsulin(first: Compound, second: Compound,
   if (!insulinGroup.includes(first.slug) || !insulinGroup.includes(second.slug)) return;
   const valid = (slug: string, tracks: typeof a) => tracks.length === 2 &&
     tracks[0].name === "Chain A" && tracks[0].residues.length === 21 &&
-    tracks[1].name === "Chain B" && tracks[1].residues.length === (slug === "insulin-glargine" ? 32 : 30);
+    tracks[1].name === "Chain B" && tracks[1].residues.length === (slug === "insulin-glargine" ? 32 : ["insulin-detemir", "insulin-degludec"].includes(slug) ? 29 : 30);
   if (!valid(first.slug, a) || !valid(second.slug, b)) return;
   const columns = a.flatMap((track, i) => coordinateColumns(track.residues, b[i].residues, 1, 1)
     .map(c => column(c.first ? { ...c.first, chain: track.name } : undefined,

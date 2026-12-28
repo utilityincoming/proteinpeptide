@@ -1,5 +1,6 @@
 import { regulatoryClaims } from "./regulatory-claims";
 import { architectureClaims } from "./architecture-claims";
+import { structuralClaims } from "./structural-provenance";
 import { additionalStudies, humanClaim, humanStudies } from "./human-studies";
 import type { CatalogEntry, Claim, Compound } from "./compound";
 
@@ -948,7 +949,7 @@ export function reviewEntry(entry: CatalogEntry): Compound {
   if (additional) claims.push(humanClaim(additional));
   const study = humanStudies[entry.slug];
   if (study) claims.push(humanClaim(study));
-  const architecture = architectureClaims[entry.slug] ?? [];
+  const architecture = [...(architectureClaims[entry.slug] ?? []), ...structuralClaims(entry.slug)];
   claims.push(...regulatory, ...architecture);
   const reviewed = [...regulatory, ...architecture].map(claim => claim.checkedOn!).sort().at(-1) ?? (study ? "2026-12-16" : entry.lastReviewed ?? catalogReview);
   // A later review of the entry itself outranks the shared review dates.

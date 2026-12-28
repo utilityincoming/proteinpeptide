@@ -1,5 +1,6 @@
 import { citedClaims, type Compound } from "./compound";
 import type { EvidenceSource } from "./evidence-copy";
+import { applyInsulinDelta, structuralEvidence, structuralEvidenceFor } from "./structural-provenance";
 
 export const INSULIN_CHAINS = [
   { name: "Chain A", sequence: "GIVEQCCTSICSLYQLENYCN" },
@@ -57,11 +58,11 @@ const aminoAcids: Record<string, string> = {
 // Preserve stereochemistry and nonstandard monomers as single residue tokens.
 function parseNotation(notation?: string) {
   if (!notation) return;
-  const backbone = notation.replace(/^(?:H|Ac)-/, "").replace(/-(?:OH|NH2)$/, "");
+  const backbone = notation.replace(/^(?:H|Ac)-/, "").replace(/-(?:OH|NH2|NH-Et)$/, "");
   const linear = backbone.replace(/Cyclo\[([^\[\]]+)\]/, "$1");
-  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|D-Ala|Ac4c|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
+  const parts = linear.match(/D-2-methyl-Trp|D-2-Nal|D-Trp|D-Phe|D-Ala|D-Leu|Thr-ol|pGlu|Ac4c|αMeLeu|β-Nal|[A-Z][a-z]{2}/g);
   if (!parts || parts.join("-") !== linear) return;
-  const modified = ["Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe"];
+  const modified = ["Aib", "Ac4c", "D-Ala", "αMeLeu", "Nle", "β-Nal", "D-2-methyl-Trp", "D-2-Nal", "D-Trp", "D-Phe", "D-Leu", "pGlu", "Thr-ol"];
   if (!parts.every(part => Object.hasOwn(aminoAcids, part) || modified.includes(part))) return;
   return parts;
 }
@@ -84,14 +85,17 @@ export function molecularData(compound: Compound) {
   const text = registry?.text ?? "";
   const formula = text.match(/molecular formula ([A-Za-z0-9]+),/)?.[1];
   const mass = text.match(/molecular weight ([\d.]+) g\/mol/)?.[1];
-  const sequenceClaim = claims.find((claim) => claim.sequence);
+  const filed = structuralEvidenceFor(compound);
+  const sequenceClaim = claims.find((claim) => claim.sequence &&
+    (claim.id !== structuralEvidence[compound.slug]?.claim.id || filed));
   const notation = sequenceClaim?.sequence ?? (compound.slug === "oxytocin"
     ? OXYTOCIN_RESIDUES.map(([symbol]) => symbol).join("-")
     : text.match(/The sequence recorded there is ([^.]+)\./)?.[1]);
   const residues = notation?.replace(/^H-|-(?:OH|NH2)$/g, "").split("-") ?? [];
   // A modified residue or bond notation stays in its original form.
   const standard = residues.length > 0 && residues.every((residue) => Object.hasOwn(aminoAcids, residue));
-  const analog = analogs[compound.slug];
+  const delta = filed?.basis.kind === "insulin_delta" ? applyInsulinDelta(INSULIN_CHAINS[1].sequence, filed.basis.changes) : undefined;
+  const analog = delta && filed ? { id: filed.claim.id, chains: [INSULIN_CHAINS[0], { name: "Chain B", sequence: delta }] } : analogs[compound.slug];
   const chains = compound.slug === "insulin" ? INSULIN_CHAINS
     : analog ? analog.chains
     : standard ? [{ name: "Sequence", sequence: residues.map((residue) => aminoAcids[residue]).join("") }]

@@ -7,10 +7,12 @@ import { compounds } from "../src/lib/catalog.ts";
 import { citedClaims, tiersPresent } from "../src/lib/compound.ts";
 import { molecularData, identitySources } from "../src/lib/molecular-data.ts";
 import { compoundJsonLd } from "../src/lib/structured-data.ts";
+import { structuralProvenanceReport } from "../src/lib/structural-provenance-report.ts";
 
 
 const exported = new Map((await catalog().json()).compounds.map(c => [c.slug, c]));
 const indexed = new Map((await search().json()).map(c => [c.slug, c]));
+
 const errors = [];
 const fail = (key, message) => errors.push(`${key}: ${message}`);
 const registry = /^(?:https?:\/\/(?:[\w-]+\.)*(?:uniprot\.org|rcsb\.org|pubchem\.ncbi\.nlm\.nih\.gov|gsrs\.ncats\.nih\.gov)(?:\/|$)|(?:UniProt(?:KB)?|PubChem|GSRS|PDB|RCSB)\b)/i;
@@ -78,6 +80,9 @@ for (const { first, second, slugs } of pairs) {
     fail(slugs, "missing or inconsistent Article.dateModified");
   }
 }
+const structural = structuralProvenanceReport(compounds);
+for (const issue of structural.errors) fail("structural provenance", issue);
+console.log(`Structural coverage: ${structural.illustrated} diagrams, ${structural.sourceVerified} detailed provenance records.`);
 console.log(`Checked ${compounds.length} records and ${pairs.length} pairs. ${errors.length} issues.`);
 if (errors.length) {
   console.error(errors.join("\n"));

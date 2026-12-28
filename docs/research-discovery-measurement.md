@@ -19,6 +19,7 @@ Existing organic_landing, comparison_open and primary_source_click event definit
 - Review structure jumps, architecture sequence opens and internal reference activations against pageviews of the eight architecture pilot records; section jumps include all compound pages, so do not attribute all of them to the pilot.
 - PR 252 adds a separate 16-record architecture cohort. Keep the original eight-record pilot denominator unchanged; report the expansion as its own cohort, starting from its deployment. Do not pool pre-expansion and post-expansion pageviews.
 - PR 255 adds an eight-record structural coverage cohort. Measure it separately from the initial eight and the 16-record expansion; do not change historical denominators or event definitions.
+- PR 256 adds a seven-record source-transcription cohort. Report separately, preserve historical denominators, and leave event definitions unchanged.
 - If there are fewer than 100 eligible pageviews or the event counts are sparse, report raw counts as directional and extend the observation window; do not infer effectiveness from small counts. Use the findings to decide whether to change placement or expand the pilot, not to broaden comparison indexation.
 - No A/B test or historical baseline for these new event names exists; the initial window establishes the baseline. No automated reporting or live dashboard was configured in this change.
 

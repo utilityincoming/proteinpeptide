@@ -18,7 +18,7 @@ import { chainMass, massBasis } from "./mass-basis";
 import { guideChangelog, recordChangelog } from "./methodology";
 import { molecularData } from "./molecular-data";
 
-const asOf = "2026-12-27";
+const asOf = "2026-12-28";
 
 const claim: Claim = {
   id: "study", tier: "clinical", text: "A finding.", limitation: "A limit.",
@@ -126,7 +126,7 @@ test("mass basis separates plain chains from modified compounds", () => {
   // Amide caps shift the mass by one unit and a disulfide bond by two.
   for (const slug of ["sermorelin", "kisspeptin-10", "aod-9604", "hgh-fragment-176-191"]) assert.equal(basis(slug), "modified", slug);
   for (const slug of ["tb-500", "melanotan-ii", "setmelanotide"]) assert.equal(basis(slug), "modified", slug);
-  assert.equal(basis("insulin-detemir"), "unstated");
+  assert.equal(basis("insulin-detemir"), "modified");
   for (const slug of ["semaglutide", "tirzepatide", "insulin", "oxytocin"])
     assert.equal(basis(slug), "modified", slug);
   assert.equal(basis("ghk-cu"), "none");

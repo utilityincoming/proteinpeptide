@@ -1,5 +1,6 @@
 import { citedClaims, type Compound } from "./compound";
 import { molecularData } from "./molecular-data";
+import { structuralEvidenceFor } from "./structural-provenance";
 
 type Position = readonly [chain: number, residue: number];
 type Feature =
@@ -293,14 +294,83 @@ export const architectureCoverage: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Fourth cohort: new molecule-specific source passages, not merely existing mass entries.
+export const architectureProvenance: Readonly<Record<string, Architecture>> = {
+  "insulin-glulisine": {
+    sequenceClaimId: "glulisine-backbone", massClaimId: "insulin-glulisine-pubchem",
+    numbering: "Mature human insulin chains with B3 and B29 substitutions.",
+    features: [
+      marker([1, 3], "K", "Lys · B3", "glulisine-backbone"),
+      marker([1, 29], "E", "Glu · B29", "glulisine-backbone"),
+    ],
+  },
+  "insulin-detemir": {
+    sequenceClaimId: "detemir-backbone", massClaimId: "insulin-detemir-pubchem",
+    numbering: "Mature chains A1–A21 and B1–B29; B30 is absent.",
+    features: [
+      marker([1, 29], "K", "C14 fatty acid · Lys B29", "detemir-backbone"),
+      note("Thr B30 omitted.", "detemir-backbone"),
+    ],
+  },
+  "insulin-degludec": {
+    sequenceClaimId: "degludec-backbone", massClaimId: "insulin-degludec-pubchem",
+    numbering: "Mature chains A1–A21 and B1–B29; B30 is absent.",
+    features: [
+      marker([1, 29], "K", "C16 diacid via γ-Glu · Lys B29", "degludec-backbone"),
+      note("Thr B30 omitted.", "degludec-backbone"),
+    ],
+  },
+  leuprolide: {
+    sequenceClaimId: "leuprolide-backbone", massClaimId: "leuprolide-identity",
+    numbering: "Free-peptide positions 1–9; acetate excluded.",
+    features: [
+      marker([0, 1], "pGlu", "Pyroglutamate · position 1", "leuprolide-backbone"),
+      marker([0, 6], "D-Leu", "D-leucine · position 6", "leuprolide-backbone"),
+      marker([0, 9], "P", "N-ethyl prolinamide · Pro9", "leuprolide-backbone"),
+    ],
+  },
+  triptorelin: {
+    sequenceClaimId: "triptorelin-backbone", massClaimId: "triptorelin-pubchem",
+    numbering: "Free-peptide positions 1–10; pamoate excluded.",
+    features: [
+      marker([0, 1], "pGlu", "Pyroglutamate · position 1", "triptorelin-backbone"),
+      marker([0, 6], "D-Trp", "D-tryptophan · position 6", "triptorelin-backbone"),
+      marker([0, 10], "G", "C-terminal amide · Gly10", "triptorelin-backbone"),
+    ],
+  },
+  octreotide: {
+    sequenceClaimId: "octreotide-backbone", massClaimId: "octreotide-backbone",
+    numbering: "Free-peptide positions 1–8; threoninol counted as the terminal residue.",
+    features: [
+      bond([0, 2], [0, 7], "Disulfide · Cys2–Cys7", "octreotide-backbone"),
+      marker([0, 1], "D-Phe", "D-phenylalanine · position 1", "octreotide-backbone"),
+      marker([0, 4], "D-Trp", "D-tryptophan · position 4", "octreotide-backbone"),
+      marker([0, 8], "Thr-ol", "Threoninol · position 8", "octreotide-backbone"),
+    ],
+  },
+  lanreotide: {
+    sequenceClaimId: "lanreotide-backbone", massClaimId: "lanreotide-pubchem",
+    numbering: "Free-peptide positions 1–8; acetate excluded.",
+    features: [
+      bond([0, 2], [0, 7], "Disulfide · Cys2–Cys7", "lanreotide-backbone"),
+      marker([0, 1], "D-2-Nal", "D-2-naphthylalanine · position 1", "lanreotide-backbone"),
+      marker([0, 4], "D-Trp", "D-tryptophan · position 4", "lanreotide-backbone"),
+      marker([0, 8], "T", "C-terminal amide · Thr8", "lanreotide-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug];
   if (!spec) return;
+  const provenance = structuralEvidenceFor(compound);
+  if (Object.hasOwn(architectureProvenance, compound.slug) && (!provenance ||
+    provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
     ? molecular.chains.map(({ name, sequence }) => ({ name, residues: [...sequence] }))
@@ -316,6 +386,9 @@ export function architectureFor(compound: Compound) {
       (spec.massClaimId && (!massClaim || molecular.weight === undefined ||
         molecular.weightSource?.url !== (massClaim.locator?.url ?? massClaim.url) ||
         Number(massClaim.text.match(/molecular weight ([\d.]+) g\/mol/)?.[1]) !== molecular.weight))) return;
+  if (provenance && (molecular.weight !== provenance.mass || molecular.weightSource?.url !== provenance.massUrl ||
+    (provenance.basis.kind === "sequence" ? tracks.length !== 1 || molecular.count !== provenance.basis.count
+      : tracks.length !== 2 || tracks[0].residues.length !== 21 || tracks[1].residues.length !== 30 - provenance.basis.changes.filter(c => !c.to).length))) return;
   for (const feature of spec.features) {
     if (!source(feature.claimId)) return;
     if (feature.kind === "bond" && (residue(feature.from) !== "C" || residue(feature.to) !== "C")) return;
@@ -323,5 +396,5 @@ export function architectureFor(compound: Compound) {
       residue(feature.from) !== "D" || residue(feature.to) !== "K" || !molecular.notation?.includes("Cyclo["))) return;
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : "coverage" as const, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : "provenance" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }
