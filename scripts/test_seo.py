@@ -402,6 +402,28 @@ class ProductionSEO(unittest.TestCase):
                 if len(parts) == 2:
                     self.assertEqual(links.count("/compare/" + pair), 1)
 
+    def test_research_analytics_markers(self):
+        compound = Page("/compounds/semaglutide")
+        markers = {(a.get("data-research-link"), a.get("href")) for tag, a in compound.tags if tag == "a"}
+        self.assertTrue(any(placement in ("preview", "expanded") and href == "/trials/step-1"
+                            for placement, href in markers))
+        self.assertIn(("guide_index", "/topics"), markers)
+        self.assertTrue(any(tag == "a" and "data-research-section" in a and a.get("href") == "#architecture"
+                            for tag, a in compound.tags))
+        self.assertTrue(any(tag == "a" and a.get("data-architecture-reference") == "feature"
+                            for tag, a in compound.tags))
+        self.assertTrue(any(tag == "details" and a.get("data-research-disclosure") == "architecture_sequence"
+                            for tag, a in compound.tags))
+        guide = Page("/topics/glp-1-agonists")
+        self.assertTrue(any(tag == "a" and a.get("data-research-link") == "guide_trial"
+                            and a.get("href", "").startswith("/trials/") for tag, a in guide.tags))
+        trial = Page("/trials/surpass-2")
+        self.assertTrue(any(tag == "a" and a.get("data-research-link") == "trial_record"
+                            and a.get("href", "").startswith("/compounds/semaglutide#claim-") for tag, a in trial.tags))
+        pair = Page("/compare/semaglutide-vs-tirzepatide")
+        self.assertTrue(any(tag == "a" and a.get("data-research-link") == "preview"
+                            and a.get("href") == "/trials/surpass-2" for tag, a in pair.tags))
+
     def test_research_discovery_paths(self):
         def discovery_links(path):
             html = Page(path).html

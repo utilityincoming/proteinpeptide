@@ -81,7 +81,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
         {features.map(feature => (
           <li key={feature.label} data-architecture-feature={feature.kind} className="flex flex-wrap items-baseline justify-between gap-x-2">
             <span>{feature.label}</span>
-            <a href={`#claim-${feature.claimId}`} className={claimLink}>REF<span className="sr-only"> · {feature.label}</span></a>
+            <a data-architecture-reference="feature" href={`#claim-${feature.claimId}`} className={claimLink}>REF<span className="sr-only"> · {feature.label}</span></a>
           </li>
         ))}
       </ul>
@@ -89,7 +89,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
         <div>
           <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Sequence reference</dt>
           <dd><a data-primary-source="" href={sequenceClaim.locator?.url ?? sequenceClaim.url} className={claimLink}>{sequenceClaim.source}</a>
-            {" · "}<a href={`#claim-${sequenceClaim.id}`} className={claimLink}>View claim</a></dd>
+            {" · "}<a data-architecture-reference="sequence" href={`#claim-${sequenceClaim.id}`} className={claimLink}>View claim</a></dd>
         </div>
         <div>
           <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Cited molecular weight</dt>
@@ -98,14 +98,14 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
               <>
                 <span className="font-semibold tabular-nums">{compound.slug === "hgh" ? "≈ " : ""}{molecular.weight.toLocaleString("en-US", { maximumFractionDigits: 10 })} g/mol</span>
                 {" · "}<a data-primary-source="" href={massClaim.locator?.url ?? massClaim.url} className={claimLink}>{massClaim.source}</a>
-                {" · "}<a href={`#claim-${massClaim.id}`} className={claimLink}>View claim</a>
+                {" · "}<a data-architecture-reference="mass" href={`#claim-${massClaim.id}`} className={claimLink}>View claim</a>
               </>
             ) : "Not filed for this molecular form."}
           </dd>
         </div>
       </dl>
       {tracks.length > 0 && (
-        <details className="mt-3 text-sm">
+        <details data-research-disclosure="architecture_sequence" className="mt-3 text-sm">
           <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Inspect backbone sequence by chain</summary>
           {tracks.map(track => (
             <div key={track.name} className="mt-2">

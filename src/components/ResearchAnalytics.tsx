@@ -1,6 +1,7 @@
 "use client";
 
 import { track } from "@vercel/analytics";
+import { architectureReference, discoveryClick, disclosureOpen, sectionJump } from "@/lib/research-analytics";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef } from "react";
 
@@ -51,10 +52,18 @@ export function ResearchAnalytics() {
   useEffect(() => {
     session(path);
 
+    function emit(event: ReturnType<typeof discoveryClick>) {
+      if (event) track(event.name, { ...event.properties, organic: session(path).organic });
+    }
+
     function clicked(event: MouseEvent) {
       if (event.button !== (event.type === "auxclick" ? 1 : 0)) return;
-      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a[data-primary-source]") : null;
-      if (!link || link.origin === location.origin || !/^https?:$/.test(link.protocol)) return;
+      const link = event.target instanceof Element ? event.target.closest<HTMLAnchorElement>("a") : null;
+      if (!link) return;
+      if (link.dataset.researchLink) emit(discoveryClick(path, location.origin, link.href, link.dataset.researchLink));
+      if (link.hasAttribute("data-research-section")) emit(sectionJump(path, location.origin, link.href));
+      if (link.dataset.architectureReference) emit(architectureReference(path, location.origin, link.href, link.dataset.architectureReference));
+      if (!link.hasAttribute("data-primary-source") || link.origin === location.origin || !/^https?:$/.test(link.protocol)) return;
       const pair = link.closest<HTMLElement>("[data-research-pair]")?.dataset.researchPair;
       const active = session(path);
       const first = !active.engaged;
@@ -67,9 +76,17 @@ export function ResearchAnalytics() {
         compound: link.closest<HTMLElement>("[data-research-compound]")?.dataset.researchCompound ?? null,
       });
     }
+    function toggled(event: Event) {
+      const details = event.target;
+      if (details instanceof HTMLDetailsElement && details.dataset.researchDisclosure) {
+        emit(disclosureOpen(path, details.dataset.researchDisclosure, details.open));
+      }
+    }
+    document.addEventListener("toggle", toggled, true);
     document.addEventListener("click", clicked, true);
     document.addEventListener("auxclick", clicked, true);
     return () => {
+      document.removeEventListener("toggle", toggled, true);
       document.removeEventListener("click", clicked, true);
       document.removeEventListener("auxclick", clicked, true);
     };

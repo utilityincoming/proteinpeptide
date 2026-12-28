@@ -1,0 +1,24 @@
+# Research discovery measurement (PR 251)
+
+## Scope
+The existing Vercel Web Analytics integration remains the only analytics provider. New events use categorical, allowlisted properties and the existing organic-arrival flag. They are enabled wherever the site's existing Vercel analytics is enabled. Review only production-host data when evaluating changes. No user-entered search text, link URLs, compound names, claim IDs, new cookies, visitor IDs or new storage keys are added to these custom event properties. The SDK's normal page-view context remains unchanged.
+
+| Event | Properties (in addition to organic) | Meaning |
+| --- | --- | --- |
+| research_discovery_click | from_type, to_type, placement | Activation of a marked discovery link, including keyboard and middle-click. Counts link activations, not successful destination visits. |
+| research_section_jump | page_type, section | Activation of the existing compound record section navigation. Not passive scrolling. |
+| research_architecture_reference | page_type, reference_type | Activation of an internal claim link from the molecular architecture figure (feature, sequence or mass). |
+| research_disclosure_open | page_type, disclosure | A marked details element opens (more discovery links or backbone sequence). Closing is not counted. Repeat opens count. |
+
+Existing organic_landing, comparison_open and primary_source_click event definitions, their storage and first-source engagement semantics are unchanged. A discovery click is not a primary-source click. The new events don't establish a person-level journey or prove a successful navigation.
+
+## Evaluation plan
+- After merge, confirm production ingestion for each of the four event names and verify that only approved categorical fields appear. Test the compound → trial → guide and compound → comparison → shared study pathways once; do not generate synthetic traffic at scale.
+- Use 28 complete UTC days after verified ingestion, the production hostname only, with full-week comparisons where possible. Use production pageviews for the eligible page types as the denominator; report event activations per 100 eligible pageviews, not unique-reader conversion rates.
+- Break discovery clicks down by from_type, to_type and placement. Compare preview with expanded-list activity and study/guide links. Report disclosure opens and section jumps separately, and examine existing primary-source clicks as an independent engagement measure.
+- Review structure jumps, architecture sequence opens and internal reference activations against pageviews of the eight architecture pilot records; section jumps include all compound pages, so do not attribute all of them to the pilot.
+- If there are fewer than 100 eligible pageviews or the event counts are sparse, report raw counts as directional and extend the observation window; do not infer effectiveness from small counts. Use the findings to decide whether to change placement or expand the pilot, not to broaden comparison indexation.
+- No A/B test or historical baseline for these new event names exists; the initial window establishes the baseline. No automated reporting or live dashboard was configured in this change.
+
+## Verification
+Unit tests verify the allowed routes, placements, section/reference categories, open-only disclosures and rejection of external/unknown destinations. The production HTTP suite checks that the marked links exist in rendered pages. A real Vercel production event delivery check is separate from local tests; don't claim ingestion until observed.
