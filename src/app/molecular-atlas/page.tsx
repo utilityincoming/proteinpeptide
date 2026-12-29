@@ -71,6 +71,9 @@ export default function MolecularAtlasPage() {
               </div>
               <p className="mt-2 text-xs leading-relaxed text-muted">{architecture.numbering}</p>
               {architecture.provenance && <p className="mt-2 text-xs text-muted">{architecture.provenance.form}</p>}
+              {architecture.molecular.precursorReference?.kind === "parent_protein" && <p data-precursor-scope="parent_protein" className="mt-2 text-xs text-muted">
+                <Link href={path + "#claim-" + architecture.molecular.precursorReference.claimId} prefetch={false} className="text-nitrogen underline underline-offset-4">{architecture.molecular.precursorReference.label}</Link> · {architecture.molecular.precursorReference.count} residues
+              </p>}
               <div className="mt-3 flex-1">
               {architecture.features.length > 0 && <details open={architecture.features.length <= 6} className="border-t border-rule">
                 <summary data-atlas-annotation-count={architecture.features.length} className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-soft">{`Filed annotations (${architecture.features.length})`}</summary>
