@@ -310,7 +310,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("Covalent N-terminal acetyl group", figure)
                 else:
                     self.assertIn("free C-terminal carboxyl group", figure)
-        for slug in ("tb-500", "humanin", "shlp2"):
+        for slug in ("adiponectin", "resistin", "dulaglutide"):
             self.assertNotIn("data-molecular-architecture=", Page("/compounds/" + slug).html)
 
     def test_therapeutic_peptide_architecture(self):
@@ -1258,10 +1258,10 @@ class ProductionSEO(unittest.TestCase):
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
                 # A lesson or summary edit changes the page without renewing the clinical review.
-                reviewed = {"tb-500": "2026-12-14", "retatrutide": "2026-12-14", "bpc-157": "2026-12-16",
+                reviewed = {"tb-500": "2026-12-28", "retatrutide": "2026-12-14", "bpc-157": "2026-12-16",
                             "ghk-cu": "2026-12-16", "semaglutide": "2026-12-27"}
                 self.assertEqual(medical["lastReviewed"], reviewed[slug])
-                modified = {"semaglutide": "2026-12-27", "retatrutide": "2026-12-28"}
+                modified = {"semaglutide": "2026-12-27", "retatrutide": "2026-12-28", "tb-500": "2026-12-28"}
                 self.assertEqual(medical["dateModified"], modified.get(slug, "2026-12-26"))
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
