@@ -485,6 +485,16 @@ class ProductionSEO(unittest.TestCase):
                     coordinates = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', path)]
                     self.assertTrue(all(0 <= y <= height for y in coordinates[1::2]), path)
 
+    def test_backbone_schematic_readability(self):
+        albumin = Page("/compounds/albumin").html.split('data-architecture-carrier="albumin"', 1)[1].split("</figure>", 1)[0]
+        self.assertEqual(re.findall(r'data-backbone-tick="(\d+)"', albumin), ["1", "200", "400", "585"])
+        relaxin = Page("/compounds/relaxin-1").html.split('data-architecture-identity="relaxin-1"', 1)[1].split("</figure>", 1)[0]
+        self.assertEqual(relaxin.count("data-backbone-track="), 2)
+        self.assertEqual(relaxin.count('data-backbone-link="bond"'), 3)
+        atlas = Page("/molecular-atlas").html
+        self.assertIn("Filed annotations (23)", atlas)
+        self.assertIn("data-backbone-tick=", atlas)
+
     def test_redox_architecture(self):
         for slug in ("catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3"):
             with self.subTest(slug=slug):

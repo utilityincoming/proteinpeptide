@@ -66,18 +66,23 @@ export default function MolecularAtlasPage() {
               </h3>
               <p className="mt-1 text-sm tabular-nums text-muted">{count} residues · {architecture.tracks.length === 1 ? "1 displayed chain" : architecture.tracks.length + " displayed chains"}</p>
               <p data-atlas-topology={index.topologies.join(" ")} className="mt-1 text-xs leading-relaxed text-ink-soft">{index.topologies.map(topology => atlasTopologies[topology]).join(" · ")}</p>
-              <div className="mt-3 flex min-h-24 items-center justify-center rounded-lg border border-rule bg-paper px-2">
+              <div className="mt-3 flex min-h-28 items-center justify-center rounded-lg border border-rule bg-paper px-1 py-2 sm:px-3">
                 <BackboneSchematic name={record.name} architecture={architecture} />
               </div>
               <p className="mt-2 text-xs leading-relaxed text-muted">{architecture.numbering}</p>
               {architecture.provenance && <p className="mt-2 text-xs text-muted">{architecture.provenance.form}</p>}
-              <ul className="mt-3 flex-1 space-y-1.5 text-sm leading-relaxed text-ink-soft">
+              <div className="mt-3 flex-1">
+              {architecture.features.length > 0 && <details open={architecture.features.length <= 6} className="border-t border-rule">
+                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-soft">Filed annotations ({architecture.features.length})</summary>
+                <ul className="space-y-1.5 pb-3 text-sm leading-relaxed text-ink-soft">
                 {architecture.features.map(feature => (
                   <li key={feature.label}>
                     <Link href={path + "#claim-" + feature.claimId} prefetch={false} className="inline-block py-1 text-nitrogen underline underline-offset-4">{feature.label}</Link>
                   </li>
                 ))}
-              </ul>
+                </ul>
+              </details>}
+              </div>
               {record.slug.startsWith("insulin-") && architecture.tracks.length === 2 &&
                 <Link href="/compounds/insulin#claim-insulin-uniprot" prefetch={false} className="mt-2 text-sm text-nitrogen underline underline-offset-4">Mature human insulin baseline</Link>}
               <div data-atlas-provenance={index.provenance} className="mt-3 border-t border-rule pt-2">

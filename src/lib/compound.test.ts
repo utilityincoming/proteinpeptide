@@ -1,3 +1,4 @@
+import { backboneLayout } from "./backbone-layout";
 import { readFileSync as readArchitectureReview } from "node:fs";
 import { structuralProvenanceReport } from "./structural-provenance-report";
 import { structuralCoverageReport, structuralCoverageRow } from "./structural-coverage";
@@ -3024,4 +3025,36 @@ test("the final atlas cohort uses its defined source chain and fails closed with
     assert.equal(a.molecular.weight, undefined, slug);
     assert.equal(architectureFor({...record, claims: record.claims.filter(c => c.id !== a.sequenceClaimId)}), undefined, slug);
   }
+});
+
+
+test("backbone schematic scales and lanes accommodate every reviewed architecture", () => {
+  for (const { record, architecture } of molecularAtlas()) {
+    const layout = backboneLayout(architecture);
+    assert.equal(layout.rows.length, architecture.tracks.length);
+    for (const [chain, track] of architecture.tracks.entries()) {
+      const row = layout.rows[chain];
+      assert.equal(row.ticks[0], 1, record.slug);
+      assert.equal(row.ticks.at(-1), track.residues.length, record.slug);
+      assert.ok(row.labelY < row.y && row.y + 21 < layout.height, record.slug);
+      if (chain > 0) assert.ok(row.labelY > layout.rows[chain - 1].y + 21, record.slug);
+      for (const [i, tick] of row.ticks.entries()) {
+        const p = layout.point([chain, tick]);
+        assert.ok(p.x >= 24 && p.x <= 276, record.slug);
+        if (i && !row.compact) assert.ok(p.x - layout.point([chain, row.ticks[i - 1]]).x >= 30, record.slug);
+      }
+    }
+    architecture.features.forEach((f, index) => {
+      if ((f.kind !== "bond" && f.kind !== "ring") || f.from[0] !== f.to[0]) return;
+      const row = layout.rows[f.from[0]];
+      const top = layout.arcTop(index, f.from[0]);
+      assert.ok(top > row.labelY && top < row.y, record.slug);
+    });
+  }
+  const albumin = backboneLayout(architectureFor(getCompound("albumin")!)!);
+  assert.deepEqual(albumin.rows[0].ticks, [1, 200, 400, 585]);
+  const relaxin = architectureFor(getCompound("relaxin-1")!)!;
+  const layout = backboneLayout(relaxin);
+  assert.equal(layout.point([0, 10]).x, layout.point([1, 10]).x);
+  assert.ok(layout.point([0, 23]).x < layout.point([1, 31]).x);
 });
