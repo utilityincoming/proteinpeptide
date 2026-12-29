@@ -73,7 +73,7 @@ export default function MolecularAtlasPage() {
               {architecture.provenance && <p className="mt-2 text-xs text-muted">{architecture.provenance.form}</p>}
               <div className="mt-3 flex-1">
               {architecture.features.length > 0 && <details open={architecture.features.length <= 6} className="border-t border-rule">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-soft">Filed annotations ({architecture.features.length})</summary>
+                <summary data-atlas-annotation-count={architecture.features.length} className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-soft">{`Filed annotations (${architecture.features.length})`}</summary>
                 <ul className="space-y-1.5 pb-3 text-sm leading-relaxed text-ink-soft">
                 {architecture.features.map(feature => (
                   <li key={feature.label}>
