@@ -41,7 +41,7 @@ export default function MolecularAtlasPage() {
         <span><span aria-hidden="true" className="inline-block h-2 w-6 rounded-t-full border-t-2 border-reference align-middle mr-2" />Cyclic link / ring closure</span>
         <span><span aria-hidden="true" className="inline-block size-2 rounded-full bg-reference align-middle mr-2" />Marked residue or modification</span>
       </div>
-      <AtlasDirectory directories={<>
+      <AtlasDirectory motifComparisons={comparisons.map(pair => ({ first: pair.first.slug, second: pair.second.slug, pair: pair.slugs }))} directories={<>
       <details className="mt-4 border-b border-rule">
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Compare illustrated structures ({comparisons.length})</summary>
         <nav aria-label="Illustrated comparisons" className="pb-4">

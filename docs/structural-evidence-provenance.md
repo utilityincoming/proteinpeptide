@@ -26,3 +26,7 @@ At the time of PR 256, the bounded follow-up queue covered goserelin, histrelin,
 PR 256 baseline totals: 39 atlas entries, 209 reviewed comparative panels, 54 residue comparisons, 71 links to already indexed comparison pages. No new indexation or analytics event definitions.
 
 PR 258 closes this queue; see [Advanced peptide chemistry](advanced-peptide-chemistry.md).
+
+## Exact shared residue windows
+
+The atlas shared motif explorer reuses the 125 filed backbone records already supplied to atlas search. Opening it enumerates whole-token windows of 3–8 residues from a selected displayed chain and counts distinct **other** records with an exact occurrence. A record with multiple occurrences counts once. Positions use one-based coordinates within each displayed chain; only a documented single-chain head-to-tail closure permits wraparound. No motif crosses separate chains. The selected window uses the existing atlas exact-match function and shareable view fragment. Comparison links are restricted to the existing indexed comparative architecture subset. A repeated window does not establish evolutionary conservation, activity, identity or chemical equivalence; no new scientific relationship or source claim is generated.

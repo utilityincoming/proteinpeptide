@@ -611,6 +611,17 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             self.assertNotIn(ORIGIN + "/molecular-graph.json", response.read().decode())
 
+    def test_shared_motif_explorer(self):
+        atlas = Page("/molecular-atlas")
+        self.assertTrue(any(a.get("id") == "shared-motifs" for _, a in atlas.tags))
+        buttons = [a for tag, a in atlas.tags if tag == "button" and "data-motif-explorer-open" in a]
+        self.assertEqual(len(buttons), 1)
+        self.assertEqual(buttons[0].get("aria-expanded"), "false")
+        self.assertEqual(buttons[0].get("aria-controls"), "shared-motifs-panel")
+        self.assertFalse(any("data-motif-explorer-loaded" in a for _, a in atlas.tags))
+        for path in ("/tools", "/molecular-reference"):
+            self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-atlas#shared-motifs" for tag, a in Page(path).tags))
+
     def test_atlas_discovery_links(self):
         atlas = Page("/molecular-atlas")
         self.assertTrue(any(a.get("id") == "atlas-search" for _, a in atlas.tags))
