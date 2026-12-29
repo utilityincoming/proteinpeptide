@@ -45,10 +45,14 @@ try {
     await page.goto(base + "/compounds/albumin#architecture");
     assert.equal(await page.locator("[data-architecture-carrier] [data-backbone-link='bond']").count(), 17);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    await page.goto(base + "/compare/cardiac-troponin-i-vs-cardiac-troponin-t#comparative-architecture");
+    assert.equal(await page.locator("[data-comparison-architecture-record]").count(), 2);
+    assert.equal(await page.locator("[data-token-comparison]").count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     await page.goto(base + "/molecular-atlas");
-    await page.getByText("Compare illustrated structures (120)", { exact: true }).click();
+    await page.getByText("Compare illustrated structures (121)", { exact: true }).click();
     const links = page.locator("[data-atlas-comparison]:visible");
-    assert.equal(await links.count(), 120);
+    assert.equal(await links.count(), 121);
     await links.filter({ hasText: /semaglutide vs tirzepatide/i }).click();
     await page.waitForURL("**/compare/semaglutide-vs-tirzepatide#comparative-architecture");
     assert.equal(await page.locator("#comparative-architecture").count(), 1);

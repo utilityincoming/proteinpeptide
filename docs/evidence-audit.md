@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 288 | approved 17, reference 49 |
+| Proteins | 66 | 290 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 165 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 112 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 233 | 125 |
+| REF | 235 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,15 +36,15 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 137 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 428 | 1978-05 | 2026-12-28 |
-| Passage check | 565 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 430 | 1978-05 | 2026-12-28 |
+| Passage check | 567 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
 | Residue count | 114 |
-| Residue notation | 94 |
-| Sequence that can be aligned | 72 |
-| Precursor length only | 38 |
+| Residue notation | 96 |
+| Sequence that can be aligned | 74 |
+| Precursor length only | 40 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
 | Mass basis · Modified compound | 41 |
@@ -189,8 +189,8 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Neuroglobin](https://proteinpeptide.com/compounds/neuroglobin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 151 | none |
 | [Catalase](https://proteinpeptide.com/compounds/catalase) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 526 | none |
 | [Superoxide dismutase 1](https://proteinpeptide.com/compounds/sod1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 153 | none |
-| [Cardiac troponin I](https://proteinpeptide.com/compounds/cardiac-troponin-i) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 209 | none |
-| [Cardiac troponin T](https://proteinpeptide.com/compounds/cardiac-troponin-t) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 297 | none |
+| [Cardiac troponin I](https://proteinpeptide.com/compounds/cardiac-troponin-i) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 209 | none |
+| [Cardiac troponin T](https://proteinpeptide.com/compounds/cardiac-troponin-t) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 297 | none |
 | [Ferritin heavy chain](https://proteinpeptide.com/compounds/ferritin-heavy) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 183 | none |
 | [Ferritin light chain](https://proteinpeptide.com/compounds/ferritin-light) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 174 | none |
 | [Mitochondrial ferritin](https://proteinpeptide.com/compounds/mitochondrial-ferritin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 193 | none |

@@ -12,7 +12,7 @@ try {
   const family = page.getByRole("combobox", { name: "Molecular family" });
   const backbone = page.getByRole("combobox", { name: "Backbone" });
   const feature = page.getByRole("combobox", { name: "Structural feature" });
-  assert.equal(await cards.count(), 98);
+  assert.equal(await cards.count(), 100);
   await backbone.selectOption("multiple");
   assert.equal(await cards.count(), 7);
   await backbone.selectOption("");
@@ -25,7 +25,7 @@ try {
   await backbone.selectOption("multiple");
   assert.equal(await cards.count(), 0);
   await page.getByRole("button", { name: "Clear filters" }).click();
-  assert.equal(await cards.count(), 98);
+  assert.equal(await cards.count(), 100);
   assert.equal(await input.evaluate(node => node === document.activeElement), true);
   const topology = page.getByRole("combobox", { name: "Filed topology" });
   const provenance = page.getByRole("combobox", { name: "Structural provenance" });
@@ -80,14 +80,14 @@ try {
   await motif.fill("P G P");
   assert.equal(await cards.count(), 2);
   await page.getByRole("button", { name: "Clear filters" }).click();
-  assert.equal(await cards.count(), 98);
+  assert.equal(await cards.count(), 100);
   assert.equal(await input.evaluate(node => node === document.activeElement), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.equal(new URL(page.url()).search, "");
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(base + "/molecular-atlas");
-  assert.equal(await plain.locator("[data-atlas-record]").count(), 98);
-  assert.equal(await plain.locator("[data-atlas-related]").count(), 240);
+  assert.equal(await plain.locator("[data-atlas-record]").count(), 100);
+  assert.equal(await plain.locator("[data-atlas-related]").count(), 242);
 } finally {
   await browser.close();
 }

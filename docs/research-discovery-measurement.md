@@ -49,3 +49,5 @@ PR 269 adds the `redox` architecture cohort and `/topics/vascular-signaling-and-
 PR 270 adds the `carrier` architecture cohort to existing architecture discovery surfaces; no new analytics events or indexable pairs.
 
 PR 271 adds the `hematopoietic` cohort to existing discovery surfaces. Reviewed side-by-side comparisons retain their existing indexation policy; no new events or inferred alignments.
+
+PR 272 adds the `cardiac` cohort and the existing cardiac troponin comparison to structural discovery. No new indexable routes or custom events.

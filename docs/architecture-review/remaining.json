@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-28",
   "scope": "Offline candidate material only; never runtime-import this manifest or interpret drafts as verified architectures.",
-  "published": 98,
+  "published": 100,
   "catalog": 125,
   "records": [
     {
@@ -132,66 +132,6 @@
       "stage": "blocked",
       "source": "https://www.uniprot.org/uniprotkb/p01258",
       "blocker": "Catalog registry is salmon calcitonin; human CALCA source is not interchangeable. Confirm intended species, amidation and bridge."
-    },
-    {
-      "slug": "cardiac-troponin-i",
-      "name": "Cardiac troponin I",
-      "publicArchitecture": false,
-      "existingFiledCount": 209,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "cardiac-troponin-i-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P19429/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P19429.txt",
-      "accession": "P19429",
-      "precursorCount": 210,
-      "sequenceVersion": "3",
-      "entryVersion": "231",
-      "chains": [
-        {
-          "start": 2,
-          "end": 210,
-          "sequence": "ADGSSDAAREPRPAPAPIRRRSSNYRAYATEPHAKKKSKISASRKLQLKTLLLQIAKQELEREAEERRGEKGRALSTRCQPLELAGLGFAELQDLCRQLHARVDKVDEERYDIEAKVTKNITEIADLTQKIFDLRGKFKRPTLRRVRISADAMMQALLGARAKESLDLRAHLKQVKKEDTEKENREVGDWRKNIDALSGMEGRKKKFES"
-        }
-      ],
-      "candidateLinks": [],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
-    },
-    {
-      "slug": "cardiac-troponin-t",
-      "name": "Cardiac troponin T",
-      "publicArchitecture": false,
-      "existingFiledCount": 297,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "cardiac-troponin-t-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P45379/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P45379.txt",
-      "accession": "P45379",
-      "precursorCount": 298,
-      "sequenceVersion": "3",
-      "entryVersion": "230",
-      "chains": [
-        {
-          "start": 2,
-          "end": 298,
-          "sequence": "SDIEEVVEEYEEEEQEEAAVEEEEDWREDEDEQEEAAEEDAEAEAETEETRAEEDEEEEEAKEAEDGPMEESKPKPRSFMPNLVPPKIPDGERVDFDDIHRKRMEKDLNELQALIEAHFENRKKEEEELVSLKDRIERRRAERAEQQRIRNEREKERQNRLAEERARREEEENRRKAEDEARKKKALSNMMHFGGYIQKQAQTERKSGKRQTEREKKKKILAERRKVLAIDHLNEDQLREKAKELWQSIYNLEAEKFDLQEKFKQQKYEINVLRNRINDNQKVSKTRGKAKVTGRWK"
-        }
-      ],
-      "candidateLinks": [],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
     },
     {
       "slug": "darbepoetin",

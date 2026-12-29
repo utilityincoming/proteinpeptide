@@ -1,11 +1,11 @@
 # Remaining molecular architecture review — offline only
 
-This manifest is a development artifact, not a catalog or scientific publication. All 27 entries remain excluded from the public atlas until individually promoted. The 98 released-candidate records and this 27-record backlog account for all 125 catalog entries.
+This manifest is a development artifact, not a catalog or scientific publication. All 25 entries remain excluded from the public atlas until individually promoted. The 100 released-candidate records and this 25-record backlog account for all 125 catalog entries.
 
 | Stage | Count | Meaning |
 | --- | ---: | --- |
 | sequence-draft | 9 | Source sequence and candidate coordinates; feature review pending |
-| mapped-draft | 3 | Retrieved canonical source and provisional feature mappings |
+| mapped-draft | 1 | Retrieved canonical source and provisional feature mappings |
 | blocked | 8 | No verified complete selected chain; explicit next source or identity blocker |
 | product-sequence-draft | 2 | Product-specific sequence transcription, full form verification pending |
 | identity-review | 2 | Precursor available, mature/product interpretation unresolved |

@@ -989,16 +989,47 @@ export const architectureHematopoietic: Readonly<Record<string, Architecture>> =
   },
 };
 
+export const architectureCardiac: Readonly<Record<string, Architecture>> = {
+  "cardiac-troponin-i": {
+    sequenceClaimId: "cardiac-troponin-i-mature-backbone",
+    numbering: "Mapped chain positions 1–209; canonical positions 2–210.",
+    features: [
+      marker([0, 1], "A", "N-acetyl site (experimental) · Ala1", "cardiac-troponin-i-mature-backbone"),
+      marker([0, 22], "S", "Phosphorylation site (experimental) · Ser22", "cardiac-troponin-i-mature-backbone"),
+      marker([0, 23], "S", "Phosphorylation site (experimental) · Ser23", "cardiac-troponin-i-mature-backbone"),
+      marker([0, 79], "C", "Filed TnI–TnT interaction site · Cys79", "cardiac-troponin-i-mature-backbone"),
+      marker([0, 96], "C", "Filed TnI–TnT interaction site · Cys96", "cardiac-troponin-i-mature-backbone"),
+      note("Mature positions 31–78: filed troponin C interaction region.", "cardiac-troponin-i-mature-backbone"),
+      note("Mature positions 128–148: filed troponin C and actin interaction region.", "cardiac-troponin-i-mature-backbone"),
+      note("Selected modification sites do not specify phosphorylation or acetylation occupancy.", "cardiac-troponin-i-mature-backbone"),
+    ],
+  },
+  "cardiac-troponin-t": {
+    sequenceClaimId: "cardiac-troponin-t-mature-backbone",
+    numbering: "Mapped chain positions 1–297; canonical positions 2–298.",
+    features: [
+      marker([0, 1], "S", "Acetylation/phosphorylation annotations (by similarity) · Ser1", "cardiac-troponin-t-mature-backbone"),
+      marker([0, 203], "T", "Phosphorylation annotation (by similarity) · Thr203", "cardiac-troponin-t-mature-backbone"),
+      marker([0, 207], "S", "Phosphorylation annotation (by similarity) · Ser207", "cardiac-troponin-t-mature-backbone"),
+      marker([0, 212], "T", "Phosphorylation annotation (by similarity) · Thr212", "cardiac-troponin-t-mature-backbone"),
+      marker([0, 293], "T", "Phosphorylation annotation (by similarity) · Thr293", "cardiac-troponin-t-mature-backbone"),
+      note("Selected canonical chain; alternative splice forms have different sequences.", "cardiac-troponin-t-mature-backbone"),
+      note("All displayed modification annotations are inferred by similarity in the source.", "cardiac-troponin-t-mature-backbone"),
+      note("No assigned phosphorylation occupancy, acetylation occupancy or troponin complex mass.", "cardiac-troponin-t-mature-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug) || Object.hasOwn(architectureHematopoietic, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug) || Object.hasOwn(architectureHematopoietic, slug) || Object.hasOwn(architectureCardiac, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug] ?? architectureRedox[compound.slug] ?? architectureCarrier[compound.slug] ?? architectureHematopoietic[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug] ?? architectureRedox[compound.slug] ?? architectureCarrier[compound.slug] ?? architectureHematopoietic[compound.slug] ?? architectureCardiac[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug) || Object.hasOwn(architectureRedox, compound.slug) || Object.hasOwn(architectureCarrier, compound.slug) || Object.hasOwn(architectureHematopoietic, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug) || Object.hasOwn(architectureRedox, compound.slug) || Object.hasOwn(architectureCarrier, compound.slug) || Object.hasOwn(architectureHematopoietic, compound.slug) || Object.hasOwn(architectureCardiac, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -1037,5 +1068,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : Object.hasOwn(architectureGlobin, compound.slug) ? "globin" as const : Object.hasOwn(architectureRedox, compound.slug) ? "redox" as const : Object.hasOwn(architectureCarrier, compound.slug) ? "carrier" as const : "hematopoietic" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : Object.hasOwn(architectureGlobin, compound.slug) ? "globin" as const : Object.hasOwn(architectureRedox, compound.slug) ? "redox" as const : Object.hasOwn(architectureCarrier, compound.slug) ? "carrier" as const : Object.hasOwn(architectureHematopoietic, compound.slug) ? "hematopoietic" as const : "cardiac" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }
