@@ -3100,3 +3100,31 @@ test("molecular identity audit scopes all backbone and precursor references", ()
     assert.equal(identity?.claimId, architecture.sequenceClaimId);
   }
 });
+
+import { molecularRelationshipReport } from "./molecular-relationships";
+
+test("molecular relationships resolve only checked, explicit edges", () => {
+  const report = molecularRelationshipReport(compounds);
+  assert.deepEqual(report.errors, []);
+  assert.equal(report.relationships.length, 19);
+  const ids = report.relationships.map(edge => edge.id);
+  assert.equal(new Set(ids).size, ids.length);
+  assert.equal(report.relationships.filter(edge => edge.from.slug === "insulin").length, 6);
+  assert.equal(report.relationships.find(edge => edge.id === "hgh--hgh-fragment-176-191")?.kind, "fragment");
+  assert.equal(report.relationships.find(edge => edge.id === "hemoglobin-alpha--hemoglobin-beta")?.kind, "assembly");
+  assert.ok(!report.relationships.some(edge => [edge.from.slug, edge.to.slug].includes("abaloparatide")));
+  for (const edge of report.relationships) {
+    for (const slug of [edge.from.slug, edge.to.slug]) assert.ok(edge.sources.some(source => source.slug === slug));
+    for (const source of edge.sources) {
+      const claim = getCompound(source.slug)?.claims.find(c => c.id === source.claimId);
+      assert.equal(claim?.checkedOn, source.checkedOn);
+      assert.equal(claim?.tier, "reference");
+    }
+  }
+  const missing = molecularRelationshipReport(compounds.map(record => record.slug === "pegfilgrastim" ? {...record,claims:record.claims.filter(c=>c.id!=="pegfilgrastim-attachment")} : record));
+  assert.ok(missing.errors.length);
+  assert.ok(!missing.relationships.some(edge => edge.id === "filgrastim--pegfilgrastim"));
+  const changed = molecularRelationshipReport(compounds.map(record => record.slug === "ferritin-light" ? {...record,claims:record.claims.map(c=>c.id==="ferritin-light-uniprot"?{...c,text:"Changed source passage."}:c)} : record));
+  assert.ok(changed.errors.length);
+  assert.ok(!changed.relationships.some(edge => edge.id === "ferritin-heavy--ferritin-light"));
+});

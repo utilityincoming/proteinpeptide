@@ -8,6 +8,7 @@ import { citedClaims, tiersPresent } from "../src/lib/compound.ts";
 import { molecularData, identitySources } from "../src/lib/molecular-data.ts";
 import { compoundJsonLd } from "../src/lib/structured-data.ts";
 import { structuralProvenanceReport } from "../src/lib/structural-provenance-report.ts";
+import { molecularRelationshipReport } from "../src/lib/molecular-relationships.ts";
 import { molecularIdentityReport } from "../src/lib/molecular-identity-report.ts";
 
 
@@ -83,6 +84,9 @@ for (const { first, second, slugs } of pairs) {
 }
 const structural = structuralProvenanceReport(compounds);
 for (const issue of structural.errors) fail("structural provenance", issue);
+const relationships = molecularRelationshipReport(compounds);
+for (const issue of relationships.errors) fail("molecular relationships", issue);
+console.log(`Molecular relationships: ${relationships.relationships.length} checked edges.`);
 const identities = molecularIdentityReport(compounds);
 for (const issue of identities.errors) fail("molecular identity", issue);
 console.log(`Molecular identity: ${identities.normalizedNames} normalized names, ${identities.mappedPrecursors} mapped precursors, ${identities.parentPrecursors} separately cited parent precursors.`);

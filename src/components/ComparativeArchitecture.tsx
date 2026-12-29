@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MolecularRelationships } from "./MolecularRelationships";
 import type { Compound } from "@/lib/compound";
 import type { comparativeArchitecture } from "@/lib/comparison-architecture";
 import { BackboneSchematic } from "./BackboneSchematic";
@@ -115,6 +116,7 @@ export function ComparativeArchitecture({ first, second, comparison }: { first: 
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         Each schematic uses its own residue scale; use the displayed counts to compare lengths. Dashed links are cited disulfides, solid reference lines are cited cyclic links, and raised dots mark cited residues or modifications. Neither schematic shows a 3D conformation. An unmarked feature is not evidence of absence.
       </p>
+      <MolecularRelationships recordSlug={first.slug} pairSlug={second.slug} />
       <div className="mt-4 grid items-stretch gap-4 md:grid-cols-2">
         <ArchitectureColumn record={first} architecture={comparison.first} />
         <ArchitectureColumn record={second} architecture={comparison.second} />
