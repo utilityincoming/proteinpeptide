@@ -611,6 +611,40 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             self.assertNotIn(ORIGIN + "/molecular-graph.json", response.read().decode())
 
+    def test_molecular_form_explorer(self):
+        with urlopen(LOCAL + "/molecular-forms.json") as response:
+            self.assertIn("application/json", response.headers.get("Content-Type", ""))
+            self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex")
+            data = json.load(response)
+        self.assertEqual(data["schemaVersion"], 1)
+        self.assertEqual(data["recordCount"], 125)
+        self.assertEqual(len(data["records"]), 125)
+        self.assertEqual(sum("mapping" in row for row in data["records"]), 50)
+        self.assertEqual(sum("mass" in row for row in data["records"]), 54)
+        self.assertEqual(len(data["relationships"]), 19)
+        records = {row["slug"]: row for row in data["records"]}
+        self.assertEqual(records["hgh"]["residueCount"], 191)
+        self.assertEqual(records["hgh-fragment-176-191"]["residueCount"], 16)
+        self.assertEqual(records["palifermin"]["precursor"]["kind"], "parent_protein")
+        self.assertNotIn("mapping", records["palifermin"])
+        for row in records.values():
+            self.assertEqual(row["residueCount"], sum(chain["residues"] for chain in row["chains"]))
+            if "mapping" in row:
+                mapping = row["mapping"]
+                self.assertEqual(mapping["end"] - mapping["start"] + 1, row["residueCount"])
+                self.assertEqual(mapping["precursorCount"], row["precursor"]["count"])
+        atlas = Page("/molecular-atlas")
+        self.assertTrue(any(a.get("id") == "molecular-forms" for _, a in atlas.tags))
+        self.assertEqual(sum(tag == "button" and "data-form-explorer-open" in a for tag, a in atlas.tags), 1)
+        self.assertFalse(any("data-form-explorer-loaded" in a for _, a in atlas.tags))
+        self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-forms.json" and "download" in a for tag, a in atlas.tags))
+        for path in ("/tools", "/molecular-reference"):
+            self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-atlas#molecular-forms" for tag, a in Page(path).tags))
+        with urlopen(LOCAL + "/llms.txt") as response:
+            self.assertIn(ORIGIN + "/molecular-forms.json", response.read().decode())
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            self.assertNotIn(ORIGIN + "/molecular-forms.json", response.read().decode())
+
     def test_molecular_chemistry_explorer(self):
         with urlopen(LOCAL + "/molecular-chemistry.json") as response:
             self.assertIn("application/json", response.headers.get("Content-Type", ""))

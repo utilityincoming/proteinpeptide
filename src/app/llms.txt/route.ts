@@ -19,6 +19,7 @@ export function GET() {
     `- [Molecular reference](${absoluteUrl("/molecular-reference")}): Look up cited molar masses and inspect sequence positions`,
     `- [Scientific knowledge graph JSON](${absoluteUrl("/molecular-graph.json")}): Versioned catalog identities, explicitly filed structural relationships and checked reference claims`,
     `- [Molecular chemistry inventory JSON](${absoluteUrl("/molecular-chemistry.json")}): Source-linked filed covalent features, terminal notation and nonstandard backbone tokens; not a complete chemical structure`,
+    `- [Molecular form inventory JSON](${absoluteUrl("/molecular-forms.json")}): Checked backbone basis, precursor scope, separately cited mass and explicit molecular relationships`,
     `- [Molecular architecture atlas](${absoluteUrl("/molecular-atlas")}): Browse source-linked backbone diagrams and structural features`,
     `- [U.S. regulatory status explorer](${absoluteUrl("/regulatory")}): Browse catalog labels and linked FDA and DailyMed citations`,
     `- [Clinical research directory](${absoluteUrl("/clinical-research")}): Search cited clinical claims by compound, source and year`,

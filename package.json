@@ -22,7 +22,7 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "verify": "bash scripts/verify.sh",
-    "test": "tsx --test src/lib/compound.test.ts src/lib/evidence-audit.test.ts src/lib/nutrition.test.ts src/lib/null-results.test.ts src/lib/research-analytics.test.ts src/lib/knowledge-graph-explorer.test.ts src/lib/evidence-coverage.test.ts src/lib/sequence-motifs.test.ts src/lib/molecular-chemistry.test.ts && node --test scripts/check-voice.test.mjs",
+    "test": "tsx --test src/lib/compound.test.ts src/lib/evidence-audit.test.ts src/lib/nutrition.test.ts src/lib/null-results.test.ts src/lib/research-analytics.test.ts src/lib/knowledge-graph-explorer.test.ts src/lib/evidence-coverage.test.ts src/lib/sequence-motifs.test.ts src/lib/molecular-chemistry.test.ts src/lib/molecular-forms.test.ts && node --test scripts/check-voice.test.mjs",
     "audit:charts": "NODE_ENV=production tsx scripts/audit-charts.ts",
     "audit:comparisons": "NODE_ENV=production tsx scripts/audit-comparisons.ts",
     "check:trials": "NODE_ENV=production tsx scripts/check-trial-coverage.ts"

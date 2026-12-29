@@ -13,6 +13,7 @@ import { pageMetadata } from "@/lib/site";
 import { AtlasDirectory } from "./AtlasDirectory";
 import { KnowledgeGraphExplorer } from "./KnowledgeGraphExplorer";
 import { MolecularChemistryExplorer } from "./MolecularChemistryExplorer";
+import { MolecularFormExplorer } from "./MolecularFormExplorer";
 
 export const metadata = pageMetadata(
   "Molecular architecture atlas",
@@ -62,6 +63,7 @@ export default function MolecularAtlasPage() {
         </nav>
       </details>
       <MolecularChemistryExplorer />
+      <MolecularFormExplorer />
       <MolecularRelationships />
       <section id="knowledge-graph" aria-labelledby="knowledge-graph-heading" className="mt-4 scroll-mt-36 border-y border-rule py-4 text-sm">
         <h2 id="knowledge-graph-heading" className="font-serif text-xl text-ink">Scientific knowledge graph</h2>
