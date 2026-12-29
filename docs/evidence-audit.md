@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 295 | approved 17, reference 49 |
-| U.S. peptide product records | 32 | 166 | approved 31, discontinued 1 |
+| Proteins | 66 | 297 | approved 17, reference 49 |
+| U.S. peptide product records | 32 | 167 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 115 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 244 | 125 |
+| REF | 247 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,14 +36,14 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 139 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 437 | 1978-05 | 2026-12-28 |
-| Passage check | 576 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 440 | 1978-05 | 2026-12-28 |
+| Passage check | 579 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
-| Residue count | 117 |
-| Residue notation | 101 |
-| Sequence that can be aligned | 79 |
+| Residue count | 120 |
+| Residue notation | 104 |
+| Sequence that can be aligned | 82 |
 | Precursor length only | 43 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
@@ -79,7 +79,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Octreotide](https://proteinpeptide.com/compounds/octreotide) | approved | REF, CLIN | 5 | none | 2026-12-28 | 8 | 1019.3 |
 | [Insulin](https://proteinpeptide.com/compounds/insulin) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-27 | 51 | 5808 |
 | [Semaglutide](https://proteinpeptide.com/compounds/semaglutide) | approved | REF, CLIN, PRE | 10 | 2026-12-12 | 2026-12-27 | 31 | 4113.58 |
-| [Erythropoietin](https://proteinpeptide.com/compounds/epo) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
+| [Erythropoietin](https://proteinpeptide.com/compounds/epo) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 165 | none |
 | [Filgrastim](https://proteinpeptide.com/compounds/filgrastim) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 175 | none |
 | [Epidermal growth factor](https://proteinpeptide.com/compounds/egf) | reference | REF, CLIN | 3 | 2026-11-20 | 2026-12-28 | 53 | none |
 | [Follistatin](https://proteinpeptide.com/compounds/follistatin) | reference | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 315 | none |
@@ -93,13 +93,13 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Darbepoetin alfa](https://proteinpeptide.com/compounds/darbepoetin) | approved | REF, CLIN | 3 | none | 2026-12-13 | 165 | none |
 | [Pegfilgrastim](https://proteinpeptide.com/compounds/pegfilgrastim) | approved | REF, CLIN | 3 | none | 2026-12-13 | none | none |
 | [Palifermin](https://proteinpeptide.com/compounds/palifermin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
-| [Becaplermin](https://proteinpeptide.com/compounds/becaplermin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
+| [Becaplermin](https://proteinpeptide.com/compounds/becaplermin) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 218 | none |
 | [Interferon beta](https://proteinpeptide.com/compounds/interferon-beta) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
 | [Lanreotide](https://proteinpeptide.com/compounds/lanreotide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 8 | 1096.3 |
 | [Pasireotide](https://proteinpeptide.com/compounds/pasireotide) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-28 | 6 | 1047.2 |
 | [Sermorelin](https://proteinpeptide.com/compounds/sermorelin) | discontinued | REF, CLIN, PRE | 5 | 2026-11-24 | 2026-12-23 | 29 | 3357.9 |
 | [Liraglutide](https://proteinpeptide.com/compounds/liraglutide) | approved | REF, CLIN | 10 | none | 2026-12-26 | 31 | none |
-| [Dulaglutide](https://proteinpeptide.com/compounds/dulaglutide) | approved | REF, CLIN | 7 | none | 2026-12-14 | none | none |
+| [Dulaglutide](https://proteinpeptide.com/compounds/dulaglutide) | approved | REF, CLIN | 8 | none | 2026-12-28 | 550 | none |
 | [Exenatide](https://proteinpeptide.com/compounds/exenatide) | approved | REF, CLIN | 9 | 2026-11-24 | 2026-12-28 | 39 | 4187 |
 | [Lixisenatide](https://proteinpeptide.com/compounds/lixisenatide) | approved | REF, CLIN | 6 | 2026-11-24 | 2026-12-28 | 44 | 4858 |
 | [Tirzepatide](https://proteinpeptide.com/compounds/tirzepatide) | approved | REF, CLIN, PRE | 9 | 2026-12-12 | 2026-12-27 | 39 | 4813.53 |

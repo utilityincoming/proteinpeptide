@@ -12,9 +12,9 @@ try {
   const family = page.getByRole("combobox", { name: "Molecular family" });
   const backbone = page.getByRole("combobox", { name: "Backbone" });
   const feature = page.getByRole("combobox", { name: "Structural feature" });
-  assert.equal(await cards.count(), 108);
+  assert.equal(await cards.count(), 111);
   await backbone.selectOption("multiple");
-  assert.equal(await cards.count(), 7);
+  assert.equal(await cards.count(), 9);
   await backbone.selectOption("");
   await feature.selectOption("ring");
   assert.equal(await cards.count(), 3);
@@ -25,14 +25,14 @@ try {
   await backbone.selectOption("multiple");
   assert.equal(await cards.count(), 0);
   await page.getByRole("button", { name: "Clear filters" }).click();
-  assert.equal(await cards.count(), 108);
+  assert.equal(await cards.count(), 111);
   assert.equal(await input.evaluate(node => node === document.activeElement), true);
   const topology = page.getByRole("combobox", { name: "Filed topology" });
   const provenance = page.getByRole("combobox", { name: "Structural provenance" });
   const motif = page.getByRole("searchbox", { name: "Exact residue motif" });
   await topology.selectOption("inter_disulfide");
-  assert.equal(await cards.count(), 1);
-  assert.equal(await cards.getAttribute("data-atlas-record"), "insulin");
+  assert.equal(await cards.count(), 3);
+  assert.deepEqual((await cards.evaluateAll(nodes => nodes.map(node => node.getAttribute("data-atlas-record")))).sort(), ["becaplermin", "dulaglutide", "insulin"]);
   await topology.selectOption("head_to_tail");
   await provenance.selectOption("versioned");
   assert.equal(await cards.count(), 0);
@@ -80,14 +80,14 @@ try {
   await motif.fill("P G P");
   assert.equal(await cards.count(), 2);
   await page.getByRole("button", { name: "Clear filters" }).click();
-  assert.equal(await cards.count(), 108);
+  assert.equal(await cards.count(), 111);
   assert.equal(await input.evaluate(node => node === document.activeElement), true);
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
   assert.equal(new URL(page.url()).search, "");
   const plain = await browser.newPage({ javaScriptEnabled: false });
   await plain.goto(base + "/molecular-atlas");
-  assert.equal(await plain.locator("[data-atlas-record]").count(), 108);
-  assert.equal(await plain.locator("[data-atlas-related]").count(), 252);
+  assert.equal(await plain.locator("[data-atlas-record]").count(), 111);
+  assert.equal(await plain.locator("[data-atlas-related]").count(), 270);
 } finally {
   await browser.close();
 }

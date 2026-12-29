@@ -55,3 +55,5 @@ PR 272 adds the `cardiac` cohort and the existing cardiac troponin comparison to
 PR 273 adds the `regulatory` cohort (two records; 102 total atlas entries). Keep the cohort separate from prior releases. No new indexed comparisons or custom discovery events.
 
 PR 274 adds the `identity` cohort (six records; 108 total atlas entries). 126 existing indexed comparisons provide 252 reciprocal links. No new indexation or custom events.
+
+PR 275 extends the `identity` cohort with three registry-defined protein records (111 total atlas entries). Keep the original six-record baseline separate in longitudinal reporting. 135 existing indexed comparisons provide 270 reciprocal links; no new indexation or custom events.

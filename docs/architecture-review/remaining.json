@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-28",
   "scope": "Offline candidate material only; never runtime-import this manifest or interpret drafts as verified architectures.",
-  "published": 108,
+  "published": 111,
   "catalog": 125,
   "records": [
     {
@@ -48,23 +48,6 @@
       "blocker": "Catalog source files 476 residues; a secondary sequence source has 485. Reconcile accession revision and processing before extracting a chain."
     },
     {
-      "slug": "becaplermin",
-      "name": "Becaplermin",
-      "publicArchitecture": false,
-      "existingFiledCount": null,
-      "existingFiledPrecursorCount": 241,
-      "filedReferences": [
-        {
-          "id": "becaplermin-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P01127/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "blocked",
-      "source": "https://go.drugbank.com/drugs/DB00102",
-      "blocker": "Resolve recombinant PDGF-B chain boundaries and disulfide-linked assembly from its product-specific source."
-    },
-    {
       "slug": "darbepoetin",
       "name": "Darbepoetin alfa",
       "publicArchitecture": false,
@@ -80,49 +63,6 @@
       "stage": "blocked",
       "source": "https://go.drugbank.com/drugs/DB00012",
       "blocker": "Exact modified 165-residue sequence and glycosylation-site mapping still need direct product sequence source."
-    },
-    {
-      "slug": "dulaglutide",
-      "name": "Dulaglutide",
-      "publicArchitecture": false,
-      "existingFiledCount": null,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "dulaglutide-identity",
-          "url": "https://dailymed.nlm.nih.gov/dailymed/lookup.cfm?setid=463050bd-2b1c-40f5-b3c3-0a04bb433309&version=62",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "source": "https://www.cda-amc.ca/sites/default/files/cdr/monograph/trulicity_product_monograph.pdf#page=26",
-      "chains": [
-        {
-          "sequence": "HGEGTFTSDVSSYLEEQAAKEFIAWLVKGGGGGGGSGGGGSGGGGSAESKYGPPCPPCPAPEAAGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAKGQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLG"
-        },
-        {
-          "sequence": "HGEGTFTSDVSSYLEEQAAKEFIAWLVKGGGGGGGSGGGGSGGGGSAESKYGPPCPPCPAPEAAGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAKGQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLG"
-        }
-      ],
-      "stage": "product-sequence-draft",
-      "blocker": "Recheck monograph transcription and all intra-/interchain connectivity before release."
-    },
-    {
-      "slug": "epo",
-      "name": "Erythropoietin",
-      "publicArchitecture": false,
-      "existingFiledCount": null,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "epo-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P01588/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "source": "https://www.uniprot.org/uniprot/P01588/entry",
-      "referencePrecursor": "MGVHECPAWLWLLLSLLSLPLGLPVLGAPPRLICDSRVLERYLLEAKEAENITTGCAEHCSLNENITVPDTKVNFYAWKRMEVGQQAVEVWQGLALLSEAVLRGQALLVNSSQPWEPLQLHVDKAVSGLRSLTTLLRALGAQKEAISPPDAASAAPLRTITADTFRKLFRVYSNFLRGKLKLYTGEACRTGDR",
-      "stage": "identity-review",
-      "blocker": "Native precursor is not a specific mature epoetin product; establish scope and processing."
     },
     {
       "slug": "interferon-alfa",
