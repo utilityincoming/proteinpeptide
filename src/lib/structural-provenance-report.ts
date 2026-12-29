@@ -1,12 +1,12 @@
 import type { Compound } from "./compound";
-import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier } from "./molecular-architecture";
+import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier, architectureHematopoietic } from "./molecular-architecture";
 import { insulinParentClaim, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
 
 /** Deterministic, offline editorial inventory. No fabricated freshness or live-source health check. */
 export function structuralProvenanceReport(records: readonly Compound[]) {
   const errors: string[] = [];
   const catalog = new Map(records.map(record => [record.slug, record]));
-  const cohorts = [architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier];
+  const cohorts = [architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier, architectureHematopoietic];
   const registered = new Set<string>();
   for (const cohort of cohorts) {
     for (const slug of Object.keys(cohort)) {
@@ -24,11 +24,11 @@ export function structuralProvenanceReport(records: readonly Compound[]) {
   }
   for (const [slug, entry] of Object.entries(structuralEvidence)) {
     const record = catalog.get(slug);
-    if (!record || !(Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug)) || !structuralEvidenceFor(record))
+    if (!record || !(Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug) || Object.hasOwn(architectureHematopoietic, slug)) || !structuralEvidenceFor(record))
       errors.push(`${slug}: reviewed structural source lacks a matching record and architecture`);
     const url = new URL(entry.claim.url!);
     const hasVersion = url.searchParams.has("version");
-    if ((entry.revision === "registry") !== (["pubchem.ncbi.nlm.nih.gov", "rest.uniprot.org", "www.rcsb.org"].includes(url.hostname))) errors.push(`${slug}: registry designation is inconsistent`);
+    if ((entry.revision === "registry") !== (["pubchem.ncbi.nlm.nih.gov", "rest.uniprot.org", "www.rcsb.org"].includes(url.hostname) || (url.hostname === "precision.fda.gov" && url.pathname.startsWith("/ginas/app/ui/substances/")))) errors.push(`${slug}: registry designation is inconsistent`);
     if ((entry.revision === "versioned") !== hasVersion) errors.push(`${slug}: source revision designation is inconsistent`);
     if (!entry.claim.checkedOn || !entry.claim.locator.label || !entry.form) errors.push(`${slug}: missing provenance metadata`);
   }

@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-28",
   "scope": "Offline candidate material only; never runtime-import this manifest or interpret drafts as verified architectures.",
-  "published": 94,
+  "published": 98,
   "catalog": 125,
   "records": [
     {
@@ -294,51 +294,6 @@
       "blocker": "Choose exact mature isoform and processing boundaries, not a generic FST precursor."
     },
     {
-      "slug": "gm-csf",
-      "name": "GM-CSF",
-      "publicArchitecture": false,
-      "existingFiledCount": 127,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "gm-csf-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P04141/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P04141.txt",
-      "accession": "P04141",
-      "precursorCount": 144,
-      "sequenceVersion": "1",
-      "entryVersion": "226",
-      "chains": [
-        {
-          "start": 18,
-          "end": 144,
-          "sequence": "APARSPSPSTQPWEHVNAIQEARRLLNLSRDTAAEMNETVEVISEMFDLQEPTCLQTRLELYKQGLRGSLTKLKGPLTMMASHYKQHCPPTPETSCATQIITFESFKENLKDFLLVIPFDCWEPVQE"
-        }
-      ],
-      "candidateLinks": [
-        {
-          "canonicalStart": 71,
-          "canonicalEnd": 113,
-          "matureStart": 54,
-          "matureEnd": 96,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:1569568,"
-        },
-        {
-          "canonicalStart": 105,
-          "canonicalEnd": 138,
-          "matureStart": 88,
-          "matureEnd": 121,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:1569568,"
-        }
-      ],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
-    },
-    {
       "slug": "humanin",
       "name": "Humanin",
       "publicArchitecture": false,
@@ -360,32 +315,6 @@
       "notation": "Met-Ala-Pro-Arg-Gly-Phe-Ser-Cys-Leu-Leu-Leu-Leu-Thr-Ser-Glu-Ile-Asp-Leu-Pro-Val-Lys-Arg-Arg-Ala",
       "stage": "notation-draft",
       "blocker": "Predicted reading-frame sequence; no resolved structure asserted."
-    },
-    {
-      "slug": "il-3",
-      "name": "Interleukin-3",
-      "publicArchitecture": false,
-      "existingFiledCount": 133,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "il-3-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P08700/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "source": "https://seq2fun.dcmb.med.umich.edu/HPmod/data/P08700/",
-      "accession": "P08700",
-      "precursorCount": 152,
-      "chains": [
-        {
-          "start": 20,
-          "end": 152,
-          "sequence": "APMTQTTPLKTSWVNCSNMIDEIITHLKQPPLPLLDFNNLNGEDQDILMENNLRRPNLEAFNRAVKSLQNASAIESILKNLLPCLPLATAAPTRHPIHIKDGDWNEFRRKLTFYLKTLENAQAQQTTLSLAIF"
-        }
-      ],
-      "stage": "sequence-draft",
-      "blocker": "Sequence transcription from accession-based input; no predicted structural annotations imported. Verify primary feature table."
     },
     {
       "slug": "interferon-alfa",
@@ -425,51 +354,6 @@
       "stage": "blocked",
       "source": "https://www.ncbi.nlm.nih.gov/protein/P01574",
       "blocker": "Distinguish canonical human chain from beta-1a, beta-1b or other commercial constructs."
-    },
-    {
-      "slug": "kit-ligand",
-      "name": "KIT ligand",
-      "publicArchitecture": false,
-      "existingFiledCount": 248,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "kit-ligand-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P21583/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P21583.txt",
-      "accession": "P21583",
-      "precursorCount": 273,
-      "sequenceVersion": "1",
-      "entryVersion": "216",
-      "chains": [
-        {
-          "start": 26,
-          "end": 273,
-          "sequence": "EGICRNRVTNNVKDVTKLVANLPKDYMITLKYVPGMDVLPSHCWISEMVVQLSDSLTDLLDKFSNISEGLSNYSIIDKLVNIVDDLVECVKENSSKDLKKSFKSPEPRLFTPEEFFRIFNRSIDAFKDFVVASETSDCVVSSTLSPEKDSRVSVTKPFMLPPVAASSLRNDSSSSNRKAKNPPGDSSLHWAAMALPALFSLIIGFAFGALYWKKRQPSLTRAVENIQINEEDNEISMLQEKEREFQEV"
-        }
-      ],
-      "candidateLinks": [
-        {
-          "canonicalStart": 29,
-          "canonicalEnd": 114,
-          "matureStart": 4,
-          "matureEnd": 89,
-          "evidenceLine": "FT   DISULFID        68..163"
-        },
-        {
-          "canonicalStart": 68,
-          "canonicalEnd": 163,
-          "matureStart": 43,
-          "matureEnd": 138,
-          "evidenceLine": "FT   VAR_SEQ         1..35"
-        }
-      ],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
     },
     {
       "slug": "mitochondrial-ferritin",
@@ -709,51 +593,6 @@
       "notation": "Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH",
       "stage": "notation-draft",
       "blocker": "Restrict to the named acetylated seven-residue registry fragment; no full thymosin beta-4 inference."
-    },
-    {
-      "slug": "thrombopoietin",
-      "name": "Thrombopoietin",
-      "publicArchitecture": false,
-      "existingFiledCount": 332,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "thrombopoietin-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P40225/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P40225.txt",
-      "accession": "P40225",
-      "precursorCount": 353,
-      "sequenceVersion": "1",
-      "entryVersion": "214",
-      "chains": [
-        {
-          "start": 22,
-          "end": 353,
-          "sequence": "SPAPPACDLRVLSKLLRDSHVLHSRLSQCPEVHPLPTPVLLPAVDFSLGEWKTQMEETKAQDILGAVTLLLEGVMAARGQLGPTCLSSLLGQLSGQVRLLLGALQSLLGTQLPPQGRTTAHKDPNAIFLSFQHLLRGKVRFLMLVGGSTLCVRRAPPTTAVPSRTSLVLTLNELPNRTSGLLETNFTASARTTGSGLLKWQQGFRAKIPGLLNQTSRSLDQIPGYLNRIHELLNGTRGLFPGPSRRTLGAPDISSGTSDTGSLPPNLQPGYSPSPTHPPTGQYTLFPLPPTLPTPVVQLHPLLPDPSAPTPTPTSPLLNTSYTHSQNLSQEG"
-        }
-      ],
-      "candidateLinks": [
-        {
-          "canonicalStart": 28,
-          "canonicalEnd": 172,
-          "matureStart": 7,
-          "matureEnd": 151,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:14769915,"
-        },
-        {
-          "canonicalStart": 50,
-          "canonicalEnd": 106,
-          "matureStart": 29,
-          "matureEnd": 85,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:14769915,"
-        }
-      ],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
     },
     {
       "slug": "vegf-b",

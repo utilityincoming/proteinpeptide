@@ -106,6 +106,13 @@ const sod2MnSites: Source = {
   text: "Mature His26, His74, Asp159 and His163 participate in manganese coordination. This describes the cited coordination environment rather than a universal oxidation state."
 };
 
+const il3PrecursorReference: Source = {
+  id: "il-3-precursor-registry", tier: "reference", source: "NCBI PubChem Protein Target, UniProtKB P08700 and RefSeq NP_000579.2.", date: checkedOn, checkedOn,
+  url: "https://pubchem.ncbi.nlm.nih.gov/protein/P08700", locator: { label: "Sequence (section 5)", url: "https://pubchem.ncbi.nlm.nih.gov/protein/P08700#section=Sequence" },
+  scope: "Human IL-3 precursor identity and canonical sequence; mature chain matched to FDA GSRS.",
+  text: "The 152-position precursor has an exact 133-residue suffix at positions 20–152 matching the complete FDA GSRS subunit. This supports the displayed precursor-to-mature mapping, not a measured glycoform.",
+};
+
 export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = {
   "insulin-glulisine": {
     form: "Insulin glulisine, mature modified insulin",
@@ -329,6 +336,18 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   "transthyretin": matureChain("transthyretin", "Selected canonical human transthyretin chain; no assigned ligand or assembly mass", 21, 147, 147,
     "GPTGTGESKCPLMVKVLDAVRGSPAINVAVHVFRKAADDTWEPFASGKTSESGELHGLTTEEEFVEGIYKVEIDTKSYWKALGISPFHEHAEVVFTANDSGPRRYTIAALLSPYSYSTTAVVTNPKE", "https://rest.uniprot.org/uniprotkb/P02766.txt",
     "UniProtKB P02766, canonical sequence version 1, entry version 277. CHAIN, BINDING, SQ.", "Three thyroxine-associated positions are recorded. The selected backbone represents one subunit, not the native tetramer or an amyloid assembly. No ligand occupancy is implied."),
+  "gm-csf": matureChain("gm-csf", "Selected canonical human GM-CSF chain; no assigned glycoform or assembly mass", 18, 144, 144,
+    "APARSPSPSTQPWEHVNAIQEARRLLNLSRDTAAEMNETVEVISEMFDLQEPTCLQTRLELYKQGLRGSLTKLKGPLTMMASHYKQHCPPTPETSCATQIITFESFKENLKDFLLVIPFDCWEPVQE", "https://rest.uniprot.org/uniprotkb/P04141.txt",
+    "UniProtKB P04141, canonical sequence version 1, entry version 226. CHAIN, DISULFID and SQ.", "The filed canonical chain contains two experimentally supported disulfides, mature Cys54–Cys96 and Cys88–Cys121. This reference is not a product-specific recombinant glycoform."),
+  "il-3": matureChain("il-3", "Selected canonical human Interleukin-3 chain; no assigned glycoform or assembly mass", 20, 152, 152,
+    "APMTQTTPLKTSWVNCSNMIDEIITHLKQPPLPLLDFNNLNGEDQDILMENNLRRPNLEAFNRAVKSLQNASAIESILKNLLPCLPLATAAPTRHPIHIKDGDWNEFRRKLTFYLKTLENAQAQQTTLSLAIF", "https://precision.fda.gov/ginas/app/ui/substances/42c718a0-c299-4e98-a5e1-2c46758395f8",
+    "FDA GSRS, UNII VPB6TR49WU, record version 4. Protein Subunits and Protein Disulfide Links.", "FDA GSRS lists the complete 133-position human subunit and disulfide Cys16–Cys84. Its mature sequence matches positions 20–152 of the PubChem P08700 precursor record. The registry's N-glycosylation sites do not establish glycan occupancy.", [il3PrecursorReference]),
+  "kit-ligand": matureChain("kit-ligand", "Selected canonical human KIT ligand chain; no assigned glycoform or assembly mass", 26, 273, 273,
+    "EGICRNRVTNNVKDVTKLVANLPKDYMITLKYVPGMDVLPSHCWISEMVVQLSDSLTDLLDKFSNISEGLSNYSIIDKLVNIVDDLVECVKENSSKDLKKSFKSPEPRLFTPEEFFRIFNRSIDAFKDFVVASETSDCVVSSTLSPEKDSRVSVTKPFMLPPVAASSLRNDSSSSNRKAKNPPGDSSLHWAAMALPALFSLIIGFAFGALYWKKRQPSLTRAVENIQINEEDNEISMLQEKEREFQEV", "https://rest.uniprot.org/uniprotkb/P21583.txt",
+    "UniProtKB P21583, canonical sequence version 1, entry version 216. CHAIN, DISULFID, TOPO_DOM, TRANSMEM and SQ.", "The selected mature membrane-associated chain spans precursor 26–273. The separately filed soluble chain spans 26–190 (mature 1–165). The source annotates extracellular positions 26–214, a transmembrane segment 215–237 and a cytoplasmic region 238–273. Two disulfides are filed within the extracellular region; no dimer geometry is assigned."),
+  "thrombopoietin": matureChain("thrombopoietin", "Selected canonical human Thrombopoietin chain; no assigned glycoform or assembly mass", 22, 353, 353,
+    "SPAPPACDLRVLSKLLRDSHVLHSRLSQCPEVHPLPTPVLLPAVDFSLGEWKTQMEETKAQDILGAVTLLLEGVMAARGQLGPTCLSSLLGQLSGQVRLLLGALQSLLGTQLPPQGRTTAHKDPNAIFLSFQHLLRGKVRFLMLVGGSTLCVRRAPPTTAVPSRTSLVLTLNELPNRTSGLLETNFTASARTTGSGLLKWQQGFRAKIPGLLNQTSRSLDQIPGYLNRIHELLNGTRGLFPGPSRRTLGAPDISSGTSDTGSLPPNLQPGYSPSPTHPPTGQYTLFPLPPTLPTPVVQLHPLLPDPSAPTPTPTSPLLNTSYTHSQNLSQEG", "https://rest.uniprot.org/uniprotkb/P40225.txt",
+    "UniProtKB P40225, canonical sequence version 1, entry version 214. CHAIN, DISULFID, REGION and SQ.", "Two experimentally supported disulfides are filed at mature positions 7–151 and 29–85. The registry annotates a disordered C-terminal region from precursor 257–353 (mature 236–332). This reference does not establish glycosylation state or represent mimetic peptides."),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */

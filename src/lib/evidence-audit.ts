@@ -37,6 +37,7 @@ export function claimIdentifier(claim: Pick<Claim, "source" | "url" | "locator">
     ["PubChem protein", /pubchem\.ncbi\.nlm\.nih\.gov\/protein\/([A-Z0-9]+)\b/],
     ["PDB", /(?:rcsb\.org\/(?:structure\/|fasta\/entry\/)|files\.rcsb\.org\/\S*?\/)([0-9A-Za-z]{4})\b/],
     ["GSRS", /gsrs\.ncats\.nih\.gov\/\S*?([0-9a-f]{8}-[0-9a-f-]{27})/],
+    ["GSRS", /precision\.fda\.gov\/ginas\/app\/ui\/substances\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b/i],
     ["DailyMed", /dailymed\.nlm\.nih\.gov\/\S*?setid=([0-9a-f-]{36})/],
     ["Federal Register", /federalregister\.gov\/documents\/\d{4}\/\d{2}\/\d{2}\/([\w-]+?)\//],
     ["FDA application", /\b((?:NDA|BLA)\d{6})\b/],
