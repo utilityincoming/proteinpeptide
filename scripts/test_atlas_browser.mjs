@@ -47,7 +47,9 @@ try {
       await noOverflow(page);
       assert.deepEqual(requests, [], "Initial catalog must not fetch tool datasets");
 
-      // Restoration of exact registry search proves the client has hydrated.
+      // Load a bookmarked view as a fresh document, rather than racing initial
+      // hydration with a same-document navigation from the preceding SSR check.
+      await page.goto("about:blank");
       await page.goto(root + "#atlas-search?query=P01241");
       const search = page.locator("#atlas-search input[type=search]").first();
       await page.waitForFunction(() => document.querySelector("#atlas-search input[type=search]")?.value === "P01241");
