@@ -26,7 +26,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/albumin-and-vitamin-d": "2026-12-14",
   "/topics/muscle-and-brain-globins": "2026-12-14",
   "/topics/superoxide-and-peroxide": "2026-12-14",
-  "/topics/cardiac-troponin-subunits": "2026-12-14",
+  "/topics/cardiac-troponin-subunits": "2026-12-28",
   "/topics/apolipoproteins": "2026-12-14",
   "/topics/thyroid-hormone-carriers": "2026-12-14",
   "/topics/blood-cell-colonies": "2026-12-14",

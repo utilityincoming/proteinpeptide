@@ -186,11 +186,13 @@ const topics: Guide[] = [
     title: "Cardiac troponin I and T",
     description: "Troponin I provides the inhibitory component of the muscle regulatory complex. Troponin T binds tropomyosin. The letters identify different proteins within the same complex.",
     question: "What is the difference between cardiac troponin I and T?",
-    reading: "The two studies illustrate why the measured material matters. One describes the predicted sequence of cardiac troponin I. The other follows cardiac troponin T messenger RNA during development. Neither study supplies a reference interval for a blood assay. For laboratory results, check which subunit the assay detects, the units and the reporting laboratory’s reference range.",
+    reading: "The two studies illustrate why the measured material matters. One describes the predicted sequence of cardiac troponin I. The other follows cardiac troponin T messenger RNA during development. The canonical mature reference chains contain 209 (cardiac troponin I) and 297 (cardiac troponin T) residues. The I record includes experimentally supported modification sites; the displayed T modification annotations are based on similarity. Alternative splice forms and circulating fragments are not interchangeable with the canonical chains. Neither study supplies a reference interval for a blood assay. For laboratory results, check which subunit the assay detects, the units and the reporting laboratory’s reference range.",
     pairs: ["cardiac-troponin-i-vs-cardiac-troponin-t"],
     sources: [
       { label: "Vallins et al., FEBS Lett · PMID 2226790", href: "https://pubmed.ncbi.nlm.nih.gov/2226790/" },
       { label: "Mesnard et al., FEBS Lett · PMID 8344420", href: "https://pubmed.ncbi.nlm.nih.gov/8344420/" },
+      { label: "UniProtKB P19429 · cardiac troponin I sequence and features", href: "https://rest.uniprot.org/uniprotkb/P19429.txt" },
+      { label: "UniProtKB P45379 · cardiac troponin T sequence and features", href: "https://rest.uniprot.org/uniprotkb/P45379.txt" },
     ],
   },
   {
