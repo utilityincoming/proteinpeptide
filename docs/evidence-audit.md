@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 297 | approved 17, reference 49 |
+| Proteins | 66 | 312 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 167 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 115 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 247 | 125 |
+| REF | 262 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,15 +36,15 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 139 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 440 | 1978-05 | 2026-12-28 |
-| Passage check | 579 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 455 | 1978-05 | 2026-12-28 |
+| Passage check | 594 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
-| Residue count | 120 |
-| Residue notation | 104 |
-| Sequence that can be aligned | 82 |
-| Precursor length only | 43 |
+| Residue count | 125 |
+| Residue notation | 118 |
+| Sequence that can be aligned | 96 |
+| Precursor length only | 52 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
 | Mass basis · Modified compound | 42 |
@@ -83,18 +83,18 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Filgrastim](https://proteinpeptide.com/compounds/filgrastim) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 175 | none |
 | [Epidermal growth factor](https://proteinpeptide.com/compounds/egf) | reference | REF, CLIN | 3 | 2026-11-20 | 2026-12-28 | 53 | none |
 | [Follistatin](https://proteinpeptide.com/compounds/follistatin) | reference | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 315 | none |
-| [Interferon alfa](https://proteinpeptide.com/compounds/interferon-alfa) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-23 | none | none |
+| [Interferon alfa](https://proteinpeptide.com/compounds/interferon-alfa) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 165 | none |
 | [Insulin lispro](https://proteinpeptide.com/compounds/insulin-lispro) | approved | REF, CLIN | 6 | none | 2026-12-16 | 51 | none |
 | [Insulin aspart](https://proteinpeptide.com/compounds/insulin-aspart) | approved | REF, CLIN | 9 | 2026-12-12 | 2026-12-25 | 51 | 5825.8 |
 | [Insulin glulisine](https://proteinpeptide.com/compounds/insulin-glulisine) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-28 | 51 | 5823 |
 | [Insulin glargine](https://proteinpeptide.com/compounds/insulin-glargine) | approved | REF, CLIN | 11 | none | 2026-12-16 | 53 | none |
 | [Insulin detemir](https://proteinpeptide.com/compounds/insulin-detemir) | approved | REF, CLIN | 9 | 2026-11-24 | 2026-12-28 | 50 | 5917 |
 | [Insulin degludec](https://proteinpeptide.com/compounds/insulin-degludec) | approved | REF, CLIN | 6 | 2026-11-24 | 2026-12-28 | 50 | 6104 |
-| [Darbepoetin alfa](https://proteinpeptide.com/compounds/darbepoetin) | approved | REF, CLIN | 3 | none | 2026-12-13 | 165 | none |
-| [Pegfilgrastim](https://proteinpeptide.com/compounds/pegfilgrastim) | approved | REF, CLIN | 3 | none | 2026-12-13 | none | none |
-| [Palifermin](https://proteinpeptide.com/compounds/palifermin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
+| [Darbepoetin alfa](https://proteinpeptide.com/compounds/darbepoetin) | approved | REF, CLIN | 4 | none | 2026-12-28 | 165 | none |
+| [Pegfilgrastim](https://proteinpeptide.com/compounds/pegfilgrastim) | approved | REF, CLIN | 5 | none | 2026-12-28 | 175 | none |
+| [Palifermin](https://proteinpeptide.com/compounds/palifermin) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 140 | none |
 | [Becaplermin](https://proteinpeptide.com/compounds/becaplermin) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 218 | none |
-| [Interferon beta](https://proteinpeptide.com/compounds/interferon-beta) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | none |
+| [Interferon beta](https://proteinpeptide.com/compounds/interferon-beta) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 166 | none |
 | [Lanreotide](https://proteinpeptide.com/compounds/lanreotide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 8 | 1096.3 |
 | [Pasireotide](https://proteinpeptide.com/compounds/pasireotide) | approved | REF, CLIN | 5 | 2026-11-24 | 2026-12-28 | 6 | 1047.2 |
 | [Sermorelin](https://proteinpeptide.com/compounds/sermorelin) | discontinued | REF, CLIN, PRE | 5 | 2026-11-24 | 2026-12-23 | 29 | 3357.9 |
@@ -151,14 +151,14 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Mazdutide](https://proteinpeptide.com/compounds/mazdutide) | research use only | REF, CLIN, PRE | 4 | none | 2026-12-14 | 34 | none |
 | [Retatrutide](https://proteinpeptide.com/compounds/retatrutide) | research use only | REF, CLIN, PRE | 4 | none | 2026-12-14 | 39 | none |
 | [GHK-Cu](https://proteinpeptide.com/compounds/ghk-cu) | research use only | REF, CLIN, PRE | 4 | 2026-12-12 | 2026-12-16 | 3 | none |
-| [Adiponectin](https://proteinpeptide.com/compounds/adiponectin) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-16 | 226 | none |
+| [Adiponectin](https://proteinpeptide.com/compounds/adiponectin) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 226 | none |
 | [Leptin](https://proteinpeptide.com/compounds/leptin) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 146 | none |
 | [KIT ligand](https://proteinpeptide.com/compounds/kit-ligand) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 248 | none |
 | [Thrombopoietin](https://proteinpeptide.com/compounds/thrombopoietin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 332 | none |
 | [Brain-derived neurotrophic factor](https://proteinpeptide.com/compounds/bdnf) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 119 | none |
 | [Nerve growth factor](https://proteinpeptide.com/compounds/ngf) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 120 | none |
 | [Prolactin](https://proteinpeptide.com/compounds/prolactin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 199 | none |
-| [Relaxin-1](https://proteinpeptide.com/compounds/relaxin-1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-16 | none | none |
+| [Relaxin-1](https://proteinpeptide.com/compounds/relaxin-1) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 54 | none |
 | [Fibroblast growth factor 23](https://proteinpeptide.com/compounds/fgf23) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 227 | none |
 | [Parathyroid hormone](https://proteinpeptide.com/compounds/parathyroid-hormone) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 84 | none |
 | [IGFBP-1](https://proteinpeptide.com/compounds/igfbp-1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 234 | none |
@@ -166,10 +166,10 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Fibroblast growth factor 1](https://proteinpeptide.com/compounds/fgf1) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 140 | none |
 | [Fibroblast growth factor 2](https://proteinpeptide.com/compounds/fgf2) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 146 | none |
 | [Fibroblast growth factor 21](https://proteinpeptide.com/compounds/fgf21) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 181 | none |
-| [Resistin](https://proteinpeptide.com/compounds/resistin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 90 | none |
+| [Resistin](https://proteinpeptide.com/compounds/resistin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 90 | none |
 | [Anti-Müllerian hormone](https://proteinpeptide.com/compounds/amh) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 109 | none |
-| [Sex hormone-binding globulin](https://proteinpeptide.com/compounds/shbg) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 373 | none |
-| [Angiotensinogen](https://proteinpeptide.com/compounds/angiotensinogen) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 452 | none |
+| [Sex hormone-binding globulin](https://proteinpeptide.com/compounds/shbg) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 373 | none |
+| [Angiotensinogen](https://proteinpeptide.com/compounds/angiotensinogen) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 452 | none |
 | [Renin](https://proteinpeptide.com/compounds/renin) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 340 | none |
 | [Apolipoprotein A-I](https://proteinpeptide.com/compounds/apoa1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 243 | none |
 | [Apolipoprotein E](https://proteinpeptide.com/compounds/apoe) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 299 | none |
@@ -179,12 +179,12 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Interleukin-3](https://proteinpeptide.com/compounds/il-3) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 133 | none |
 | [Neurotrophin-3](https://proteinpeptide.com/compounds/nt-3) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 119 | none |
 | [Neurotrophin-4](https://proteinpeptide.com/compounds/nt-4) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 130 | none |
-| [Placenta growth factor](https://proteinpeptide.com/compounds/plgf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 203 | none |
-| [Vascular endothelial growth factor B](https://proteinpeptide.com/compounds/vegf-b) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 186 | none |
+| [Placenta growth factor](https://proteinpeptide.com/compounds/plgf) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 203 | none |
+| [Vascular endothelial growth factor B](https://proteinpeptide.com/compounds/vegf-b) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 186 | none |
 | [Lactoferrin](https://proteinpeptide.com/compounds/lactoferrin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 691 | none |
 | [Transferrin](https://proteinpeptide.com/compounds/transferrin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 679 | none |
 | [Serum albumin](https://proteinpeptide.com/compounds/albumin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 585 | none |
-| [Vitamin D-binding protein](https://proteinpeptide.com/compounds/vitamin-d-binding-protein) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 458 | none |
+| [Vitamin D-binding protein](https://proteinpeptide.com/compounds/vitamin-d-binding-protein) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 458 | none |
 | [Myoglobin](https://proteinpeptide.com/compounds/myoglobin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 153 | none |
 | [Neuroglobin](https://proteinpeptide.com/compounds/neuroglobin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 151 | none |
 | [Catalase](https://proteinpeptide.com/compounds/catalase) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 526 | none |
@@ -193,7 +193,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Cardiac troponin T](https://proteinpeptide.com/compounds/cardiac-troponin-t) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 297 | none |
 | [Ferritin heavy chain](https://proteinpeptide.com/compounds/ferritin-heavy) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 183 | none |
 | [Ferritin light chain](https://proteinpeptide.com/compounds/ferritin-light) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 174 | none |
-| [Mitochondrial ferritin](https://proteinpeptide.com/compounds/mitochondrial-ferritin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 193 | none |
+| [Mitochondrial ferritin](https://proteinpeptide.com/compounds/mitochondrial-ferritin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 193 | none |
 | [Hemoglobin alpha chain](https://proteinpeptide.com/compounds/hemoglobin-alpha) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 141 | none |
 | [Hemoglobin beta chain](https://proteinpeptide.com/compounds/hemoglobin-beta) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 146 | none |
 | [Superoxide dismutase 2](https://proteinpeptide.com/compounds/sod2) | reference | REF, CLIN, PRE | 5 | 2026-12-13 | 2026-12-28 | 198 | none |

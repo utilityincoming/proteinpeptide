@@ -235,10 +235,10 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("All aligned residue tokens match.", block)
                     self.assertIn("Free C-terminal carboxyl group", block)
                     self.assertIn("C-terminal amide", block)
-        self.assertNotIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-mitochondrial-ferritin").html)
+        self.assertIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-mitochondrial-ferritin").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
-        self.assertEqual(len(set(links)), 135)
+        self.assertEqual(len(set(links)), 146)
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
         for link in links:
@@ -311,7 +311,7 @@ class ProductionSEO(unittest.TestCase):
                 else:
                     self.assertIn("free C-terminal carboxyl group", figure)
         for slug in ("adiponectin", "resistin"):
-            self.assertNotIn("data-molecular-architecture=", Page("/compounds/" + slug).html)
+            self.assertIn("data-molecular-architecture=", Page("/compounds/" + slug).html)
 
     def test_therapeutic_peptide_architecture(self):
         for slug in ("abaloparatide", "cosyntropin", "desmopressin", "etelcalcetide",
@@ -406,7 +406,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("Cys46–Cys55", figure)
 
     def test_identity_architecture(self):
-        for slug, bonds in (("calcitonin", 1), ("tb-500", 0), ("humanin", 0), ("shlp2", 0), ("filgrastim", 2), ("follistatin", 18), ("becaplermin", 8), ("dulaglutide", 6), ("epo", 2)):
+        for slug, bonds in (("calcitonin", 1), ("tb-500", 0), ("humanin", 0), ("shlp2", 0), ("filgrastim", 2), ("follistatin", 18), ("becaplermin", 8), ("dulaglutide", 6), ("epo", 2), ("adiponectin", 0), ("angiotensinogen", 1), ("mitochondrial-ferritin", 0), ("plgf", 3), ("resistin", 5), ("shbg", 2), ("vegf-b", 3), ("vitamin-d-binding-protein", 14), ("interferon-alfa", 2), ("interferon-beta", 1), ("darbepoetin", 2), ("pegfilgrastim", 2), ("palifermin", 0), ("relaxin-1", 3)):
             with self.subTest(slug=slug):
                 figure = Page("/compounds/" + slug).html.split(f'data-architecture-identity="{slug}"', 1)[1].split("</figure>", 1)[0]
                 self.assertIn('data-structural-provenance=""', figure)
@@ -517,7 +517,7 @@ class ProductionSEO(unittest.TestCase):
                     "abaloparatide", "cosyntropin", "desmopressin", "etelcalcetide", "exenatide", "glucagon",
                     "linaclotide", "lixisenatide", "plecanatide", "teduglutide", "teriparatide",
                     "egf", "leptin", "parathyroid-hormone", "fgf21", "prolactin",
-                    "bdnf", "ngf", "nt-3", "nt-4", "fgf1", "fgf2", "fgf23", "igfbp-1", "igfbp-3", "hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin", "catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3", "albumin", "apoa1", "apoe", "lactoferrin", "tbg", "transferrin", "transthyretin", "gm-csf", "il-3", "kit-ligand", "thrombopoietin", "cardiac-troponin-i", "cardiac-troponin-t", "amh", "renin", "calcitonin", "tb-500", "humanin", "shlp2", "filgrastim", "follistatin", "becaplermin", "dulaglutide", "epo"}
+                    "bdnf", "ngf", "nt-3", "nt-4", "fgf1", "fgf2", "fgf23", "igfbp-1", "igfbp-3", "hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin", "catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3", "albumin", "apoa1", "apoe", "lactoferrin", "tbg", "transferrin", "transthyretin", "gm-csf", "il-3", "kit-ligand", "thrombopoietin", "cardiac-troponin-i", "cardiac-troponin-t", "amh", "renin", "calcitonin", "tb-500", "humanin", "shlp2", "filgrastim", "follistatin", "becaplermin", "dulaglutide", "epo", "adiponectin", "angiotensinogen", "mitochondrial-ferritin", "plgf", "resistin", "shbg", "vegf-b", "vitamin-d-binding-protein", "interferon-alfa", "interferon-beta", "darbepoetin", "pegfilgrastim", "palifermin", "relaxin-1"}
         self.assertCountEqual(cards, expected)
         graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
         self.assertCountEqual([part["@id"] for part in graph["hasPart"]],
@@ -530,7 +530,7 @@ class ProductionSEO(unittest.TestCase):
                               ["input", "select", "select", "select", "select", "select", "input"])
         self.assertEqual(sum("data-atlas-topology" in a for _, a in page.tags), len(expected))
         self.assertEqual(sum("data-atlas-provenance" in a for _, a in page.tags), len(expected))
-        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 66)
+        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 80)
         self.assertEqual(sum(a.get("data-atlas-topology") == "head_to_tail" for _, a in page.tags), 1)
         main_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-comparison" in a]
         related_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-related" in a]
@@ -1196,7 +1196,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn('data-architecture-feature="ring"', figure)
                     self.assertIn("Solid arcs denote cited cyclic links.", figure)
                     self.assertNotIn("Dashed lines denote cited disulfide links.", figure)
-        self.assertNotIn("data-molecular-architecture=", Page("/compounds/mitochondrial-ferritin").html)
+        self.assertIn("data-molecular-architecture=", Page("/compounds/mitochondrial-ferritin").html)
 
     def test_mass_caveats_are_visible(self):
         for slug, claim, note in (("insulin-aspart", "insulin-aspart-pubchem", "takes its mass from the label"),

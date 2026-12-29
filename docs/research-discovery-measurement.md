@@ -57,3 +57,5 @@ PR 273 adds the `regulatory` cohort (two records; 102 total atlas entries). Keep
 PR 274 adds the `identity` cohort (six records; 108 total atlas entries). 126 existing indexed comparisons provide 252 reciprocal links. No new indexation or custom events.
 
 PR 275 extends the `identity` cohort with three registry-defined protein records (111 total atlas entries). Keep the original six-record baseline separate in longitudinal reporting. 135 existing indexed comparisons provide 270 reciprocal links; no new indexation or custom events.
+
+PR 276 completes the identity cohort with 14 additional records (23 total); the complete atlas covers 125 catalog entries. Existing analytics definitions and baseline remain unchanged.
