@@ -39,6 +39,7 @@ export default function ToolsPage() {
         <Link href="/molecular-atlas" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Open the atlas →</Link>
         <Link href="/molecular-atlas#knowledge-graph" prefetch={false} className="ml-4 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Scientific knowledge graph</Link>
         <Link href="/molecular-atlas#shared-motifs" prefetch={false} className="ml-4 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Shared residue motif explorer</Link>
+        <Link href="/molecular-atlas#molecular-chemistry" prefetch={false} className="ml-4 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Molecular chemistry explorer</Link>
       </section>
       <section className="mb-6 border-b border-rule pb-4">
         <h2 className="font-serif text-2xl">Catalog evidence coverage</h2>
