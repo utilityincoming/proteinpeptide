@@ -5,6 +5,9 @@ import { EvidenceTierSpectrum } from "@/components/EditorialDiagrams";
 import { EVIDENCE_TIERS, MARKET_META, TIER_META } from "@/lib/compound";
 import { MASS_BASES, MASS_BASIS_META } from "@/lib/mass-basis";
 import { methodology } from "@/lib/methodology";
+import { compounds } from "@/lib/catalog";
+import { evidenceCoverage } from "@/lib/evidence-coverage";
+import { EvidenceCoveragePanel } from "./EvidenceCoveragePanel";
 
 export const metadata = pageMetadata(
   "How we cite claims",
@@ -75,6 +78,12 @@ export default function MethodPage() {
             </li>
           ))}
         </ol>
+      </section>
+
+      <section id="evidence-coverage" aria-labelledby="evidence-coverage-title" className="mt-10 scroll-mt-24">
+        <h2 id="evidence-coverage-title" className="font-serif text-2xl text-ink">Catalog evidence coverage</h2>
+        <p className="mt-2 text-ink-soft">Explore linked, non-placeholder claims by molecular class, source tier and passage check date. The inventory describes this catalog rather than the full scientific literature.</p>
+        <EvidenceCoveragePanel coverage={evidenceCoverage(compounds)} />
       </section>
 
       <section id="regulatory" className="mt-10 scroll-mt-24">

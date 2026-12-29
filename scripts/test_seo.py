@@ -564,6 +564,22 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/llms.txt") as response:
             self.assertIn(ORIGIN + "/molecular-atlas", response.read().decode())
 
+    def test_public_evidence_coverage(self):
+        method = Page("/method")
+        self.assertTrue(any(a.get("id") == "evidence-coverage" for _, a in method.tags))
+        self.assertEqual(sum("data-evidence-coverage" in a for _, a in method.tags), 1)
+        self.assertEqual(sum("data-coverage-class" in a for _, a in method.tags), 1)
+        self.assertEqual({a["data-coverage-tier"] for _, a in method.tags if "data-coverage-tier" in a},
+                         {"reference", "clinical", "preclinical", "third_party", "vendor_reported", "community"})
+        self.assertEqual({a["data-coverage-provenance"] for _, a in method.tags if "data-coverage-provenance" in a},
+                         {"versioned", "dated", "registry", "reference"})
+        records = {a["data-coverage-record"] for _, a in method.tags if "data-coverage-record" in a}
+        self.assertEqual(len(records), 125)
+        for slug in records:
+            self.assertTrue(any(tag == "a" and a.get("href") == "/compounds/" + slug + "#claims" for tag, a in method.tags))
+        for path in ("/tools", "/molecular-atlas"):
+            self.assertTrue(any(tag == "a" and a.get("href") == "/method#evidence-coverage" for tag, a in Page(path).tags))
+
     def test_molecular_knowledge_graph(self):
         with urlopen(LOCAL + "/molecular-graph.json") as response:
             self.assertIn("application/json", response.headers.get("Content-Type", ""))
