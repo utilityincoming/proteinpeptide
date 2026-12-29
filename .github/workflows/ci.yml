@@ -25,10 +25,15 @@ jobs:
       - run: npm run check:integrity
       - run: npm run build
       - run: npm run check:voice
-      - name: Check production SEO responses
+      - name: Install isolated Chromium interaction harness
+        run: |
+          npm install --prefix "$RUNNER_TEMP/atlas-browser" --no-save --no-package-lock playwright@1.56.1
+          node "$RUNNER_TEMP/atlas-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - name: Check production SEO and atlas browser responses
         run: |
           ./node_modules/.bin/next start --hostname 127.0.0.1 --port 3951 &
           server=$!
           trap 'kill "$server"' EXIT
           curl --fail --silent --retry 10 --retry-connrefused --retry-delay 1 http://127.0.0.1:3951/trust -o /dev/null
           python3 scripts/test_seo.py
+          ATLAS_PLAYWRIGHT_MODULE="$RUNNER_TEMP/atlas-browser/node_modules/playwright/index.mjs" node scripts/test_atlas_browser.mjs

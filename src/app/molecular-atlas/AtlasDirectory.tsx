@@ -1,12 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { memo, useEffect, useMemo, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from "react";
 import { SharedMotifExplorer, type MotifComparison } from "./SharedMotifExplorer";
 import { AtlasWorkspace, type WorkspaceContents } from "./AtlasWorkspace";
 import { parseWorkspaceView, workspaceHref, type WorkspaceSection } from "@/lib/atlas-workspace";
 import { atlasBackbones, atlasFeatures, atlasTopologies, atlasProvenance, motifMatches, type AtlasFilters, type AtlasIndexEntry } from "@/lib/atlas-filter";
 
-import { atlasSectionId, atlasViewHash, emptyAtlasView, filterAtlasView, type AtlasView } from "@/lib/atlas-view";
+import { atlasSectionId, atlasViewHash, emptyAtlasView, filterAtlasView, parseAtlasView, type AtlasView } from "@/lib/atlas-view";
 
 type Entry = AtlasIndexEntry & { name: string; card: ReactNode };
 
@@ -34,12 +34,29 @@ const field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-rule 
 export function AtlasDirectory({ entries, panels, motifComparisons }: { entries: Entry[]; panels: Omit<WorkspaceContents, "shared-motifs">; motifComparisons: MotifComparison[] }) {
   const hash = useSyncExternalStore(subscribe, getHash, serverHash);
   const workspace = parseWorkspaceView(hash);
-  const view = workspace?.view ?? emptyAtlasView;
+  // Canonical filter key stays unchanged while moving between workspace sections.
+  const viewKey = atlasViewHash(workspace?.view ?? emptyAtlasView);
+  const view = useMemo(() => parseAtlasView(viewKey) ?? emptyAtlasView, [viewKey]);
   const { filters, record } = view;
   const setFilters = (next: AtlasFilters) => writeView({ filters: next, record: next.query === filters.query ? record : "" });
-  function selectPanel(target: WorkspaceSection) {
-    window.history.pushState(window.history.state, "", workspaceHref(target, view));
-    window.dispatchEvent(new Event(viewEvent));
+  function selectPanel(target: WorkspaceSection, focusTarget?: string) {
+    const href = workspaceHref(target, view);
+    if (window.location.hash !== href) {
+      window.history.pushState(window.history.state, "", href);
+      window.dispatchEvent(new Event(viewEvent));
+    }
+    if (focusTarget) requestAnimationFrame(() => {
+      const destination = document.getElementById(focusTarget);
+      if (destination) {
+        destination.focus({ preventScroll: true });
+        destination.scrollIntoView({ block: "start" });
+      }
+    });
+  }
+  function navigate(event: MouseEvent<HTMLAnchorElement>, target: WorkspaceSection) {
+    if (event.defaultPrevented || event.button !== 0 || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    selectPanel(target, target);
   }
   useEffect(() => {
     let frame = 0;
@@ -52,11 +69,16 @@ export function AtlasDirectory({ entries, panels, motifComparisons }: { entries:
     // Anchor navigation and history restore the target after the panel layout changes.
     // Filter edits and summary toggles dispatch only the local view event, without scrolling.
     window.addEventListener("hashchange", scrollToView);
-    return () => { window.removeEventListener("hashchange", scrollToView); cancelAnimationFrame(frame); };
+    window.addEventListener("popstate", scrollToView);
+    return () => {
+      window.removeEventListener("hashchange", scrollToView);
+      window.removeEventListener("popstate", scrollToView);
+      cancelAnimationFrame(frame);
+    };
   }, []);
   const input = useRef<HTMLInputElement>(null);
-  const families = [...new Set(entries.map(entry => entry.family))];
-  const results = filterAtlasView(entries, view);
+  const families = useMemo(() => [...new Set(entries.map(entry => entry.family))], [entries]);
+  const results = useMemo(() => filterAtlasView(entries, view), [entries, view]);
   const active = Boolean(record) || Object.values(filters).some(Boolean);
   const focusedName = entries.find(entry => entry.slug === record)?.name;
   const advancedCount = [filters.family, filters.backbone, filters.feature, filters.topology, filters.provenance].filter(Boolean).length;
@@ -64,15 +86,15 @@ export function AtlasDirectory({ entries, panels, motifComparisons }: { entries:
   return (
     <>
       <AtlasWorkspace contents={{ ...panels, "shared-motifs": <SharedMotifExplorer entries={entries} comparisons={motifComparisons} /> }}
-        section={workspace?.section} view={view} onSelect={selectPanel} />
-      <div id={atlasSectionId} role="search" aria-label="Molecular atlas" className="mt-7 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+        section={workspace?.section} view={view} onSelect={selectPanel} onNavigate={navigate} />
+      <div id={atlasSectionId} tabIndex={-1} role="search" aria-label="Molecular atlas" className="mt-7 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
         {record && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3 text-sm">
           <p data-atlas-focused-record={record} className="font-semibold text-ink-soft">{focusedName ? "Focused record: " + focusedName : "Record not found"}</p>
           <button type="button" onClick={() => writeView({ ...view, record: "" })} className="min-h-11 text-nitrogen underline underline-offset-4">Remove record focus</button>
         </div>}
         <div className="flex flex-wrap items-baseline justify-between gap-x-4">
           <h2 className="font-serif text-xl text-ink">Search illustrated backbones</h2>
-          <a href={workspaceHref("atlas-workspace", view)} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Workspace ↑</a>
+          <a href={workspaceHref("atlas-workspace", view)} onClick={event => navigate(event, "atlas-workspace")} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Workspace ↑</a>
         </div>
         <div className="mt-2 grid gap-4 sm:grid-cols-2">
           <div className="min-w-0">
@@ -136,12 +158,22 @@ export function AtlasDirectory({ entries, panels, motifComparisons }: { entries:
           <div className="flex flex-wrap gap-x-4">
             {active && <button type="button" className="min-h-11 font-semibold text-nitrogen underline underline-offset-4"
               onClick={() => { writeView(emptyAtlasView); input.current?.focus(); }}>Clear filters</button>}
-            <a href={workspaceHref("atlas-results", view)} className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Jump to results ↓</a>
+            <a href={workspaceHref("atlas-results", view)} onClick={event => navigate(event, "atlas-results")} className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Jump to results ↓</a>
           </div>
         </div>
         {active && <p className="text-xs text-muted">Bookmark or share the address to restore this view.</p>}
       </div>
-      <div id="atlas-results" className="scroll-mt-36">
+      <AtlasResults families={families} results={results} view={view} />
+    </>
+  );
+}
+
+const AtlasResults = memo(function AtlasResults({ families, results, view }: {
+  families: string[]; results: Entry[]; view: AtlasView;
+}) {
+  const { filters, record } = view;
+  return (
+      <div id="atlas-results" tabIndex={-1} aria-label="Illustrated backbone results" role="region" className="scroll-mt-36">
         {results.length === 0 && <p className="mt-4 rounded-md border border-rule bg-paper-raised p-4 text-sm text-ink-soft">No illustrated records match this view. Try changing a filter or clearing the search.</p>}
         {families.map(family => {
           const group = results.filter(entry => entry.family === family);
@@ -171,6 +203,5 @@ export function AtlasDirectory({ entries, panels, motifComparisons }: { entries:
           );
         })}
       </div>
-    </>
   );
-}
+});
