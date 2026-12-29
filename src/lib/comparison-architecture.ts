@@ -23,6 +23,7 @@ const groups = [
   ["hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin"],
   ["ferritin-heavy", "ferritin-light"],
   ["sod1", "sod3"],
+  ["transferrin", "lactoferrin"],
 ];
 
 type Residue = { position: number; token: string; chain?: string };

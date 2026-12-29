@@ -190,6 +190,9 @@ class ProductionSEO(unittest.TestCase):
             ("bdnf-vs-nt-3", "neurotrophin_cystines"),
             ("ferritin-heavy-vs-ferritin-light", "global"),
             ("sod1-vs-sod3", "global"),
+            ("lactoferrin-vs-transferrin", "global"),
+            ("apoa1-vs-apoe", None),
+            ("tbg-vs-transthyretin", None),
             ("hemoglobin-alpha-vs-hemoglobin-beta", "global"),
             ("igfbp-1-vs-igfbp-3", "global"),
             ("fgf1-vs-fgf2", "global"),
@@ -234,7 +237,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertNotIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-mitochondrial-ferritin").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
-        self.assertEqual(len(set(links)), 117)
+        self.assertEqual(len(set(links)), 120)
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
         for link in links:
@@ -401,6 +404,22 @@ class ProductionSEO(unittest.TestCase):
                 if slug == "neuroglobin":
                     self.assertIn("Cys46–Cys55", figure)
 
+    def test_carrier_architecture(self):
+        for slug, bonds in (("albumin", 17), ("apoa1", 0), ("apoe", 0),
+                            ("lactoferrin", 16), ("transferrin", 19), ("tbg", 0), ("transthyretin", 0)):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                figure = page.html.split(f'data-architecture-carrier="{slug}"', 1)[1].split("</figure>", 1)[0]
+                self.assertIn('data-structural-provenance=""', figure)
+                self.assertIn('data-architecture-reference="sequence"', figure)
+                self.assertNotIn('data-architecture-reference="mass"', figure)
+                paths = re.findall(r'data-backbone-link="bond" d="([^"]+)"', figure)
+                self.assertEqual(len(paths), bonds)
+                height = float(re.search(r'viewBox="0 0 300 ([\d.]+)"', figure).group(1))
+                for path in paths:
+                    coordinates = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', path)]
+                    self.assertTrue(all(0 <= y <= height for y in coordinates[1::2]), path)
+
     def test_redox_architecture(self):
         for slug in ("catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3"):
             with self.subTest(slug=slug):
@@ -433,7 +452,7 @@ class ProductionSEO(unittest.TestCase):
                     "abaloparatide", "cosyntropin", "desmopressin", "etelcalcetide", "exenatide", "glucagon",
                     "linaclotide", "lixisenatide", "plecanatide", "teduglutide", "teriparatide",
                     "egf", "leptin", "parathyroid-hormone", "fgf21", "prolactin",
-                    "bdnf", "ngf", "nt-3", "nt-4", "fgf1", "fgf2", "fgf23", "igfbp-1", "igfbp-3", "hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin", "catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3"}
+                    "bdnf", "ngf", "nt-3", "nt-4", "fgf1", "fgf2", "fgf23", "igfbp-1", "igfbp-3", "hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin", "catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3", "albumin", "apoa1", "apoe", "lactoferrin", "tbg", "transferrin", "transthyretin"}
         self.assertCountEqual(cards, expected)
         graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
         self.assertCountEqual([part["@id"] for part in graph["hasPart"]],
@@ -446,7 +465,7 @@ class ProductionSEO(unittest.TestCase):
                               ["input", "select", "select", "select", "select", "select", "input"])
         self.assertEqual(sum("data-atlas-topology" in a for _, a in page.tags), len(expected))
         self.assertEqual(sum("data-atlas-provenance" in a for _, a in page.tags), len(expected))
-        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 42)
+        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 49)
         self.assertEqual(sum(a.get("data-atlas-topology") == "head_to_tail" for _, a in page.tags), 1)
         main_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-comparison" in a]
         related_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-related" in a]

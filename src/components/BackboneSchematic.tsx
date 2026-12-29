@@ -50,9 +50,25 @@ export function BackboneSchematic({ name, architecture }: { name: string; archit
   const { tracks, features } = architecture;
   if (features.some(f => f.kind === "ring" && f.closure === "backbone")) return <CyclicBackbone name={name} architecture={architecture} />;
   const maxLength = Math.max(...tracks.map(track => track.residues.length));
+  // Non-overlapping intervals can reuse a lane. Allocate enough headroom
+  // for every cited intrachain arc, rather than clipping long-protein links.
+  const lanes = new Map<number, number>();
+  const occupied: { chain: number; start: number; end: number }[][] = [];
+  features.forEach((feature, index) => {
+    if ((feature.kind !== "bond" && feature.kind !== "ring") || feature.from[0] !== feature.to[0]) return;
+    const chain = feature.from[0];
+    const start = Math.min(feature.from[1], feature.to[1]);
+    const end = Math.max(feature.from[1], feature.to[1]);
+    let lane = occupied.findIndex(intervals => intervals.every(interval =>
+      interval.chain !== chain || interval.end < start || interval.start > end));
+    if (lane === -1) { lane = occupied.length; occupied.push([]); }
+    occupied[lane].push({ chain, start, end });
+    lanes.set(index, lane);
+  });
+  const headroom = Math.max(0, 14 + 11 * Math.max(0, occupied.length - 1) + 12 - 65);
   const point = ([chain, residue]: readonly [number, number]) => ({
     x: 27 + 256 * (residue - 1) / Math.max(1, maxLength - 1),
-    y: 65 + chain * 76,
+    y: 65 + headroom + chain * 76,
   });
   const description = [
     ...tracks.map(track => track.name + ": " + track.residues.length + " residues"),
@@ -60,7 +76,7 @@ export function BackboneSchematic({ name, architecture }: { name: string; archit
     "Schematic of backbone positions, not a three-dimensional structure.",
   ].join(". ");
   return (
-    <Diagram title={name + " · backbone architecture"} description={description} height={tracks.length === 1 ? 100 : 176}>
+    <Diagram title={name + " · backbone architecture"} description={description} height={(tracks.length === 1 ? 100 : 176) + headroom}>
       {tracks.map((track, chain) => {
         const a = point([chain, 1]);
         const b = point([chain, track.residues.length]);
@@ -108,14 +124,14 @@ export function BackboneSchematic({ name, architecture }: { name: string; archit
           );
         }
         const a = point(feature.from), b = point(feature.to);
-        const top = Math.min(a.y, b.y) - 14 - index * 11;
+        const top = Math.min(a.y, b.y) - 14 - (lanes.get(index) ?? 0) * 11;
         const d = feature.from[0] === feature.to[0]
           ? `M${a.x} ${a.y} Q${a.x} ${top} ${(a.x + b.x) / 2} ${top} T${b.x} ${b.y}`
           : `M${a.x} ${a.y} L${b.x} ${b.y}`;
         return (
           <g key={feature.label}>
             <title>{feature.label}</title>
-            <path d={d} fill="none" className="stroke-reference" strokeWidth="2" strokeDasharray={feature.kind === "bond" ? "4 2" : undefined} />
+            <path data-backbone-link={feature.kind} d={d} fill="none" className="stroke-reference" strokeWidth="2" strokeDasharray={feature.kind === "bond" ? "4 2" : undefined} />
             <circle cx={a.x} cy={a.y} r="3" className="fill-reference" />
             <circle cx={b.x} cy={b.y} r="3" className="fill-reference" />
           </g>

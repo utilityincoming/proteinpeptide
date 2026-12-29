@@ -812,16 +812,152 @@ export const architectureRedox: Readonly<Record<string, Architecture>> = {
   },
 };
 
+export const architectureCarrier: Readonly<Record<string, Architecture>> = {
+  "albumin": {
+    sequenceClaimId: "albumin-mature-backbone",
+    numbering: "Mapped chain positions 1–585; canonical positions 25–609.",
+    features: [
+      bond([0, 53], [0, 62], "Filed disulfide · Cys53–Cys62", "albumin-mature-backbone"),
+      bond([0, 75], [0, 91], "Filed disulfide · Cys75–Cys91", "albumin-mature-backbone"),
+      bond([0, 90], [0, 101], "Filed disulfide · Cys90–Cys101", "albumin-mature-backbone"),
+      bond([0, 124], [0, 169], "Filed disulfide · Cys124–Cys169", "albumin-mature-backbone"),
+      bond([0, 168], [0, 177], "Filed disulfide · Cys168–Cys177", "albumin-mature-backbone"),
+      bond([0, 200], [0, 246], "Filed disulfide · Cys200–Cys246", "albumin-mature-backbone"),
+      bond([0, 245], [0, 253], "Filed disulfide · Cys245–Cys253", "albumin-mature-backbone"),
+      bond([0, 265], [0, 279], "Filed disulfide · Cys265–Cys279", "albumin-mature-backbone"),
+      bond([0, 278], [0, 289], "Filed disulfide · Cys278–Cys289", "albumin-mature-backbone"),
+      bond([0, 316], [0, 361], "Filed disulfide · Cys316–Cys361", "albumin-mature-backbone"),
+      bond([0, 360], [0, 369], "Filed disulfide · Cys360–Cys369", "albumin-mature-backbone"),
+      bond([0, 392], [0, 438], "Filed disulfide · Cys392–Cys438", "albumin-mature-backbone"),
+      bond([0, 437], [0, 448], "Filed disulfide · Cys437–Cys448", "albumin-mature-backbone"),
+      bond([0, 461], [0, 477], "Filed disulfide · Cys461–Cys477", "albumin-mature-backbone"),
+      bond([0, 476], [0, 487], "Filed disulfide · Cys476–Cys487", "albumin-mature-backbone"),
+      bond([0, 514], [0, 559], "Filed disulfide · Cys514–Cys559", "albumin-mature-backbone"),
+      bond([0, 558], [0, 567], "Filed disulfide · Cys558–Cys567", "albumin-mature-backbone"),
+      marker([0, 67], "H", "Zn-associated · His67", "albumin-mature-backbone"),
+      marker([0, 240], "K", "Bilirubin contact · Lys240", "albumin-mature-backbone"),
+      marker([0, 247], "H", "Zn-associated · His247", "albumin-mature-backbone"),
+      marker([0, 249], "D", "Zn-associated · Asp249", "albumin-mature-backbone"),
+      note("Seventeen filed intrachain disulfides; Cys34 is outside these bridges.", "albumin-mature-backbone"),
+      note("No ligand occupancy or modified albumin form is assigned.", "albumin-mature-backbone"),
+    ],
+  },
+  "apoa1": {
+    sequenceClaimId: "apoa1-mature-backbone",
+    numbering: "Mapped chain positions 1–243; canonical positions 25–267.",
+    features: [
+      note("Selected full mature chain; excludes the propeptide and shorter 242-residue alternative.", "apoa1-mature-backbone"),
+      note("Ten approximate tandem repeats are annotated in the entry.", "apoa1-mature-backbone"),
+    ],
+  },
+  "apoe": {
+    sequenceClaimId: "apoe-mature-backbone",
+    numbering: "Mapped chain positions 1–299; canonical positions 19–317.",
+    features: [
+      marker([0, 112], "C", "Canonical allele-site · Cys112", "apoe-mature-backbone"),
+      marker([0, 158], "R", "Canonical allele-site · Arg158", "apoe-mature-backbone"),
+      note("Filed receptor-binding region: mature 140–150.", "apoe-mature-backbone"),
+      note("Filed lipid-associated region: mature 192–272.", "apoe-mature-backbone"),
+    ],
+  },
+  "lactoferrin": {
+    sequenceClaimId: "lactoferrin-mature-backbone",
+    numbering: "Mapped chain positions 1–691; canonical positions 20–710.",
+    features: [
+      bond([0, 9], [0, 45], "Filed disulfide · Cys9–Cys45", "lactoferrin-mature-backbone"),
+      bond([0, 19], [0, 36], "Filed disulfide · Cys19–Cys36", "lactoferrin-mature-backbone"),
+      bond([0, 115], [0, 198], "Filed disulfide · Cys115–Cys198", "lactoferrin-mature-backbone"),
+      bond([0, 157], [0, 173], "Filed disulfide · Cys157–Cys173", "lactoferrin-mature-backbone"),
+      bond([0, 170], [0, 181], "Filed disulfide · Cys170–Cys181", "lactoferrin-mature-backbone"),
+      bond([0, 231], [0, 245], "Filed disulfide · Cys231–Cys245", "lactoferrin-mature-backbone"),
+      bond([0, 348], [0, 380], "Filed disulfide · Cys348–Cys380", "lactoferrin-mature-backbone"),
+      bond([0, 358], [0, 371], "Filed disulfide · Cys358–Cys371", "lactoferrin-mature-backbone"),
+      bond([0, 405], [0, 686], "Filed disulfide · Cys405–Cys686", "lactoferrin-mature-backbone"),
+      bond([0, 427], [0, 649], "Filed disulfide · Cys427–Cys649", "lactoferrin-mature-backbone"),
+      bond([0, 459], [0, 534], "Filed disulfide · Cys459–Cys534", "lactoferrin-mature-backbone"),
+      bond([0, 483], [0, 677], "Filed disulfide · Cys483–Cys677", "lactoferrin-mature-backbone"),
+      bond([0, 493], [0, 507], "Filed disulfide · Cys493–Cys507", "lactoferrin-mature-backbone"),
+      bond([0, 504], [0, 517], "Filed disulfide · Cys504–Cys517", "lactoferrin-mature-backbone"),
+      bond([0, 575], [0, 589], "Filed disulfide · Cys575–Cys589", "lactoferrin-mature-backbone"),
+      bond([0, 627], [0, 632], "Filed disulfide · Cys627–Cys632", "lactoferrin-mature-backbone"),
+      marker([0, 60], "D", "Fe-associated · Asp60", "lactoferrin-mature-backbone"),
+      marker([0, 92], "Y", "Fe-associated · Tyr92", "lactoferrin-mature-backbone"),
+      marker([0, 192], "Y", "Fe-associated · Tyr192", "lactoferrin-mature-backbone"),
+      marker([0, 253], "H", "Fe-associated · His253", "lactoferrin-mature-backbone"),
+      marker([0, 395], "D", "Fe-associated · Asp395", "lactoferrin-mature-backbone"),
+      marker([0, 435], "Y", "Fe-associated · Tyr435", "lactoferrin-mature-backbone"),
+      marker([0, 528], "Y", "Fe-associated · Tyr528", "lactoferrin-mature-backbone"),
+      marker([0, 597], "H", "Fe-associated · His597", "lactoferrin-mature-backbone"),
+      note("Sixteen filed intrachain disulfides; iron contacts do not imply metal occupancy.", "lactoferrin-mature-backbone"),
+      note("Selected intact lactoferrin, not the lactoferricin fragment.", "lactoferrin-mature-backbone"),
+    ],
+  },
+  "tbg": {
+    sequenceClaimId: "tbg-mature-backbone",
+    numbering: "Mapped chain positions 1–395; canonical positions 21–415.",
+    features: [
+      marker([0, 273], "N", "Thyroxine contact · Asn273", "tbg-mature-backbone"),
+      marker([0, 378], "R", "Thyroxine contact · Arg378", "tbg-mature-backbone"),
+      note("Selected mature carrier chain; no glycoform or thyroxine occupancy assigned.", "tbg-mature-backbone"),
+    ],
+  },
+  "transferrin": {
+    sequenceClaimId: "transferrin-mature-backbone",
+    numbering: "Mapped chain positions 1–679; canonical positions 20–698.",
+    features: [
+      bond([0, 9], [0, 48], "Filed disulfide · Cys9–Cys48", "transferrin-mature-backbone"),
+      bond([0, 19], [0, 39], "Filed disulfide · Cys19–Cys39", "transferrin-mature-backbone"),
+      bond([0, 118], [0, 194], "Filed disulfide · Cys118–Cys194", "transferrin-mature-backbone"),
+      bond([0, 137], [0, 331], "Filed disulfide · Cys137–Cys331", "transferrin-mature-backbone"),
+      bond([0, 158], [0, 174], "Filed disulfide · Cys158–Cys174", "transferrin-mature-backbone"),
+      bond([0, 161], [0, 179], "Filed disulfide · Cys161–Cys179", "transferrin-mature-backbone"),
+      bond([0, 171], [0, 177], "Filed disulfide · Cys171–Cys177", "transferrin-mature-backbone"),
+      bond([0, 227], [0, 241], "Filed disulfide · Cys227–Cys241", "transferrin-mature-backbone"),
+      bond([0, 339], [0, 596], "Filed disulfide · Cys339–Cys596", "transferrin-mature-backbone"),
+      bond([0, 345], [0, 377], "Filed disulfide · Cys345–Cys377", "transferrin-mature-backbone"),
+      bond([0, 355], [0, 368], "Filed disulfide · Cys355–Cys368", "transferrin-mature-backbone"),
+      bond([0, 402], [0, 674], "Filed disulfide · Cys402–Cys674", "transferrin-mature-backbone"),
+      bond([0, 418], [0, 637], "Filed disulfide · Cys418–Cys637", "transferrin-mature-backbone"),
+      bond([0, 450], [0, 523], "Filed disulfide · Cys450–Cys523", "transferrin-mature-backbone"),
+      bond([0, 474], [0, 665], "Filed disulfide · Cys474–Cys665", "transferrin-mature-backbone"),
+      bond([0, 484], [0, 498], "Filed disulfide · Cys484–Cys498", "transferrin-mature-backbone"),
+      bond([0, 495], [0, 506], "Filed disulfide · Cys495–Cys506", "transferrin-mature-backbone"),
+      bond([0, 563], [0, 577], "Filed disulfide · Cys563–Cys577", "transferrin-mature-backbone"),
+      bond([0, 615], [0, 620], "Filed disulfide · Cys615–Cys620", "transferrin-mature-backbone"),
+      marker([0, 63], "D", "Fe-associated · Asp63", "transferrin-mature-backbone"),
+      marker([0, 95], "Y", "Fe-associated · Tyr95", "transferrin-mature-backbone"),
+      marker([0, 188], "Y", "Fe-associated · Tyr188", "transferrin-mature-backbone"),
+      marker([0, 249], "H", "Fe-associated · His249", "transferrin-mature-backbone"),
+      marker([0, 392], "D", "Fe-associated · Asp392", "transferrin-mature-backbone"),
+      marker([0, 426], "Y", "Fe-associated · Tyr426", "transferrin-mature-backbone"),
+      marker([0, 517], "Y", "Fe-associated · Tyr517", "transferrin-mature-backbone"),
+      marker([0, 585], "H", "Fe-associated · His585", "transferrin-mature-backbone"),
+      note("Nineteen filed intrachain disulfides; selected ferric iron contacts.", "transferrin-mature-backbone"),
+      note("Iron occupancy, carbonate binding state and glycoform are not assigned.", "transferrin-mature-backbone"),
+    ],
+  },
+  "transthyretin": {
+    sequenceClaimId: "transthyretin-mature-backbone",
+    numbering: "Mapped chain positions 1–127; canonical positions 21–147.",
+    features: [
+      marker([0, 15], "K", "Thyroxine contact · Lys15", "transthyretin-mature-backbone"),
+      marker([0, 54], "E", "Thyroxine contact · Glu54", "transthyretin-mature-backbone"),
+      marker([0, 117], "S", "Thyroxine contact · Ser117", "transthyretin-mature-backbone"),
+      note("Single mature subunit; native tetramer geometry is not represented.", "transthyretin-mature-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug] ?? architectureRedox[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug] ?? architectureRedox[compound.slug] ?? architectureCarrier[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug) || Object.hasOwn(architectureRedox, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug) || Object.hasOwn(architectureRedox, compound.slug) || Object.hasOwn(architectureCarrier, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -860,5 +996,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : Object.hasOwn(architectureGlobin, compound.slug) ? "globin" as const : "redox" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : Object.hasOwn(architectureGlobin, compound.slug) ? "globin" as const : Object.hasOwn(architectureRedox, compound.slug) ? "redox" as const : "carrier" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }

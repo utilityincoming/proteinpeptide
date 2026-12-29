@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 276 | approved 17, reference 49 |
+| Proteins | 66 | 283 | approved 17, reference 49 |
 | U.S. peptide product records | 32 | 165 | approved 31, discontinued 1 |
 | Research-use-only peptides | 27 | 112 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 221 | 125 |
+| REF | 228 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -36,15 +36,15 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
 | Registry lookup | 137 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 416 | 1978-05 | 2026-12-28 |
-| Passage check | 553 | 2026-11-28 | 2026-12-28 |
+| Publication or label | 423 | 1978-05 | 2026-12-28 |
+| Passage check | 560 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
 | Residue count | 114 |
-| Residue notation | 83 |
-| Sequence that can be aligned | 61 |
-| Precursor length only | 27 |
+| Residue notation | 90 |
+| Sequence that can be aligned | 68 |
+| Precursor length only | 34 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
 | Mass basis · Modified compound | 41 |
@@ -171,19 +171,19 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Sex hormone-binding globulin](https://proteinpeptide.com/compounds/shbg) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 373 | none |
 | [Angiotensinogen](https://proteinpeptide.com/compounds/angiotensinogen) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 452 | none |
 | [Renin](https://proteinpeptide.com/compounds/renin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 340 | none |
-| [Apolipoprotein A-I](https://proteinpeptide.com/compounds/apoa1) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 243 | none |
-| [Apolipoprotein E](https://proteinpeptide.com/compounds/apoe) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 299 | none |
-| [Thyroxine-binding globulin](https://proteinpeptide.com/compounds/tbg) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 395 | none |
-| [Transthyretin](https://proteinpeptide.com/compounds/transthyretin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 127 | none |
+| [Apolipoprotein A-I](https://proteinpeptide.com/compounds/apoa1) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 243 | none |
+| [Apolipoprotein E](https://proteinpeptide.com/compounds/apoe) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 299 | none |
+| [Thyroxine-binding globulin](https://proteinpeptide.com/compounds/tbg) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 395 | none |
+| [Transthyretin](https://proteinpeptide.com/compounds/transthyretin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 127 | none |
 | [GM-CSF](https://proteinpeptide.com/compounds/gm-csf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 127 | none |
 | [Interleukin-3](https://proteinpeptide.com/compounds/il-3) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 133 | none |
 | [Neurotrophin-3](https://proteinpeptide.com/compounds/nt-3) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 119 | none |
 | [Neurotrophin-4](https://proteinpeptide.com/compounds/nt-4) | reference | REF, CLIN, PRE | 6 | 2026-12-13 | 2026-12-28 | 130 | none |
 | [Placenta growth factor](https://proteinpeptide.com/compounds/plgf) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 203 | none |
 | [Vascular endothelial growth factor B](https://proteinpeptide.com/compounds/vegf-b) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 186 | none |
-| [Lactoferrin](https://proteinpeptide.com/compounds/lactoferrin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 691 | none |
-| [Transferrin](https://proteinpeptide.com/compounds/transferrin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 679 | none |
-| [Serum albumin](https://proteinpeptide.com/compounds/albumin) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 585 | none |
+| [Lactoferrin](https://proteinpeptide.com/compounds/lactoferrin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 691 | none |
+| [Transferrin](https://proteinpeptide.com/compounds/transferrin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 679 | none |
+| [Serum albumin](https://proteinpeptide.com/compounds/albumin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 585 | none |
 | [Vitamin D-binding protein](https://proteinpeptide.com/compounds/vitamin-d-binding-protein) | reference | REF, CLIN, PRE | 3 | 2026-12-13 | 2026-12-16 | 458 | none |
 | [Myoglobin](https://proteinpeptide.com/compounds/myoglobin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 153 | none |
 | [Neuroglobin](https://proteinpeptide.com/compounds/neuroglobin) | reference | REF, CLIN, PRE | 4 | 2026-12-13 | 2026-12-28 | 151 | none |
