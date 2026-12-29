@@ -45,3 +45,5 @@ PR 267 adds the `igfbp` cohort (two records; 77 total atlas entries). 104 existi
 PR 268 adds the `globin` cohort (four records; 81 total atlas entries). 110 existing indexed comparisons provide 220 reciprocal links. No new event or indexation.
 
 PR 269 adds the `redox` architecture cohort and `/topics/vascular-signaling-and-melanocortins` using existing guide discovery events; no new custom event or user-entered query collection.
+
+PR 270 adds the `carrier` architecture cohort to existing architecture discovery surfaces; no new analytics events or indexable pairs.
