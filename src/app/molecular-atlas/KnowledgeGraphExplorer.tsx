@@ -39,7 +39,7 @@ function Inspector({ index, connection, focusId, onFocus }: { index: GraphIndex;
   const references = graphEvidence(index, connection);
   const members = node.type === "registry_identifier" || node.type === "catalog_class" ?
     graphConnections(index, node.id).filter(item => item.node.type === "compound" && item.node.id !== focusId) : [];
-  return <section id="graph-inspector" aria-labelledby="graph-inspector-heading" className="min-w-0 scroll-mt-36 rounded-lg border border-rule bg-paper p-4">
+  return <section id="graph-inspector" tabIndex={-1} aria-labelledby="graph-inspector-heading" className="min-w-0 scroll-mt-36 rounded-lg border border-rule bg-paper p-4">
     <h3 id="graph-inspector-heading" className="text-xs font-semibold uppercase tracking-wide text-muted">Connection evidence</h3>
     <p className="mt-2 font-serif text-xl text-ink [overflow-wrap:anywhere]">{connectionLabel(node)}</p>
     <ul className="mt-3 space-y-3 text-sm leading-relaxed text-ink-soft">{edges.map(edge => <EdgeDetail key={edge.id} edge={edge} />)}</ul>
@@ -99,7 +99,7 @@ function Explorer({ graph }: { graph: KnowledgeGraph }) {
           <a className={linkStyle + " mt-2 inline-block"} href={focus.url}>Open compound record</a>
         </div>
         <p role="status" className="mt-2 text-xs text-muted">{connections.length} directly connected nodes. Select a node to inspect its filed evidence.</p>
-        {active && <a href="#graph-inspector" className={linkStyle + " mt-1 inline-block min-h-11 py-3 text-sm"}>View selected connection evidence</a>}
+        {active && <button type="button" onClick={() => document.getElementById("graph-inspector")?.focus()} className={linkStyle + " mt-1 inline-block min-h-11 py-3 text-sm"}>View selected connection evidence</button>}
         <div className="mt-3 space-y-4 border-l border-rule pl-3">
           {groups.map(group => {
             const items = connections.filter(item => item.node.type === group.type);
