@@ -19,7 +19,7 @@ function ArchitectureColumn({ record, architecture }: { record: Compound; archit
         <Link href={path + "#architecture"} prefetch={false} className={sourceLink}>{record.name}</Link>
       </h3>
       <p className="mt-2 text-sm tabular-nums text-muted">{count} residues · {architecture.tracks.length} {architecture.tracks.length === 1 ? "displayed chain" : "displayed chains"}</p>
-      <div className="mt-3 flex min-h-32 items-center justify-center rounded-lg border border-rule bg-paper px-2">
+      <div className="mt-3 flex min-h-32 items-center justify-center rounded-lg border border-rule bg-paper px-1 py-2 sm:px-3">
         <BackboneSchematic name={record.name} architecture={architecture} />
       </div>
       <p className="mt-2 text-sm leading-relaxed text-muted">{architecture.numbering}</p>
@@ -78,7 +78,7 @@ function DifferenceTable({ alignment, first, second }: { alignment: Alignment; f
       {differences.length === 0 ? (
         <p className="mt-3 text-sm font-semibold text-ink-soft">All aligned residue tokens match. The cited structural annotations above still need to be compared separately.</p>
       ) : (
-        <div className="mt-4 overflow-x-auto">
+        <div role="region" aria-label="Backbone residue differences table" tabIndex={0} className="mt-4 max-w-full overflow-x-auto rounded-sm">
           <table className="w-full min-w-[27rem] border-collapse text-left text-sm">
             <caption className="sr-only">Differences in the displayed backbone sequences</caption>
             <thead className="border-b border-rule text-muted">
@@ -112,7 +112,7 @@ export function ComparativeArchitecture({ first, second, comparison }: { first: 
       <p className="mt-2 text-sm leading-relaxed text-ink-soft">
         Each schematic uses its own residue scale; use the displayed counts to compare lengths. Dashed links are cited disulfides, solid reference lines are cited cyclic links, and raised dots mark cited residues or modifications. Neither schematic shows a 3D conformation. An unmarked feature is not evidence of absence.
       </p>
-      <div className="mt-4 grid items-stretch gap-4 sm:grid-cols-2">
+      <div className="mt-4 grid items-stretch gap-4 md:grid-cols-2">
         <ArchitectureColumn record={first} architecture={comparison.first} />
         <ArchitectureColumn record={second} architecture={comparison.second} />
       </div>

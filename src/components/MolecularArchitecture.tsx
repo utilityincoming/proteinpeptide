@@ -11,7 +11,7 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
     <figure data-molecular-architecture={compound.slug} data-architecture-pilot={cohort === "pilot" ? compound.slug : undefined} data-architecture-expansion={cohort === "expansion" ? compound.slug : undefined} data-architecture-coverage={cohort === "coverage" ? compound.slug : undefined} data-architecture-provenance={cohort === "provenance" ? compound.slug : undefined} data-architecture-chemistry={cohort === "chemistry" ? compound.slug : undefined} data-architecture-named={cohort === "named" ? compound.slug : undefined} data-architecture-therapeutic={cohort === "therapeutic" ? compound.slug : undefined} data-architecture-mature={cohort === "mature" ? compound.slug : undefined} data-architecture-neurotrophic={cohort === "neurotrophic" ? compound.slug : undefined} data-architecture-fgf={cohort === "fgf" ? compound.slug : undefined} data-architecture-igfbp={cohort === "igfbp" ? compound.slug : undefined} data-architecture-globin={cohort === "globin" ? compound.slug : undefined} data-architecture-redox={cohort === "redox" ? compound.slug : undefined} data-architecture-carrier={cohort === "carrier" ? compound.slug : undefined} data-architecture-hematopoietic={cohort === "hematopoietic" ? compound.slug : undefined} data-architecture-cardiac={cohort === "cardiac" ? compound.slug : undefined} data-architecture-regulatory={cohort === "regulatory" ? compound.slug : undefined} data-architecture-identity={cohort === "identity" ? compound.slug : undefined} className="mt-4 border-y border-rule py-4">
       <figcaption className="font-semibold text-ink">Molecular architecture</figcaption>
       <p className="mt-1 text-sm text-ink-soft">{numbering}</p>
-      <div className="mt-3 rounded-lg border border-rule bg-paper p-3">
+      <div className="mt-3 rounded-lg border border-rule bg-paper p-1 sm:p-3">
         <BackboneSchematic name={compound.name} architecture={architecture} />
       </div>
       <p className="mt-2 text-xs text-muted">Backbone positions only; not a 3D conformation.
@@ -20,11 +20,11 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
         {features.some(f => f.kind === "ring" && f.closure !== "backbone") && " Solid arcs denote cited cyclic links."}
         {features.some(f => f.kind === "ring" && f.closure === "backbone") && " The solid polygon is a closed peptide backbone; the highlighted edge closes the ring."}
         {features.some(f => f.kind === "marker") && " Raised dots denote cited residues or modifications."}</p>
-      <ul className="mt-3 space-y-2 text-sm text-ink-soft">
+      <ul className="mt-3 divide-y divide-rule border-y border-rule text-sm text-ink-soft">
         {features.map(feature => (
-          <li key={feature.label} data-architecture-feature={feature.kind} className="flex flex-wrap items-baseline justify-between gap-x-2">
-            <span>{feature.label}</span>
-            <a data-architecture-reference="feature" href={`#claim-${feature.claimId}`} className={claimLink}>REF<span className="sr-only"> · {feature.label}</span></a>
+          <li key={feature.label} data-architecture-feature={feature.kind} className="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 py-2">
+            <span className="[overflow-wrap:anywhere]">{feature.label}</span>
+            <a data-architecture-reference="feature" href={`#claim-${feature.claimId}`} className={`inline-flex min-h-11 items-center ${claimLink}`}>REF<span className="sr-only"> · {feature.label}</span></a>
           </li>
         ))}
       </ul>

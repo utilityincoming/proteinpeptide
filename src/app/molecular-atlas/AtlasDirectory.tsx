@@ -78,8 +78,11 @@ export function AtlasDirectory({ entries }: { entries: Entry[] }) {
           if (!group.length) return null;
           return (
             <section key={family} className="mt-8">
-              <h2 className="border-b border-rule pb-3 font-serif text-2xl">{family}</h2>
-              <ul className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-4 border-b border-rule pb-3">
+                <h2 className="font-serif text-2xl">{family}</h2>
+                <span className="text-sm tabular-nums text-muted">{group.length} {group.length === 1 ? "record" : "records"}</span>
+              </div>
+              <ul className="mt-4 grid gap-4 md:grid-cols-2">
                 {group.map(entry => {
                   const matches = filters.motif.trim() ? motifMatches(entry, filters.motif) : [];
                   return <li key={entry.slug} className="flex min-w-0 flex-col">
