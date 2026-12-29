@@ -8,6 +8,7 @@ import { citedClaims, tiersPresent } from "../src/lib/compound.ts";
 import { molecularData, identitySources } from "../src/lib/molecular-data.ts";
 import { compoundJsonLd } from "../src/lib/structured-data.ts";
 import { structuralProvenanceReport } from "../src/lib/structural-provenance-report.ts";
+import { registryIdentifiers } from "../src/lib/registry-identifiers.ts";
 import { molecularRelationshipReport } from "../src/lib/molecular-relationships.ts";
 import { molecularIdentityReport } from "../src/lib/molecular-identity-report.ts";
 
@@ -23,12 +24,14 @@ for (const record of compounds) {
   const claims = citedClaims(record).filter(c => !c.placeholder);
   const data = molecularData(record);
   const sources = identitySources(record);
+  const identifiers = registryIdentifiers(record);
   const row = exported.get(record.slug);
   const entry = indexed.get(record.slug);
   if (!row || !entry) {
     fail(record.slug, "record missing from catalog or search");
     continue;
   }
+  if (JSON.stringify(entry.registryIdentifiers) !== JSON.stringify(identifiers)) fail(record.slug, "inconsistent registry identifier index");
   if (row.residueCount !== (data.count ?? null) || entry.count !== data.count ||
       row.precursorCount !== data.precursorCount) fail(record.slug, "inconsistent length fields");
   if (JSON.stringify(row.identitySources) !== JSON.stringify(sources.map(c => c.id))) {
@@ -86,6 +89,7 @@ const structural = structuralProvenanceReport(compounds);
 for (const issue of structural.errors) fail("structural provenance", issue);
 const relationships = molecularRelationshipReport(compounds);
 for (const issue of relationships.errors) fail("molecular relationships", issue);
+console.log(`Registry references: ${compounds.filter(record => registryIdentifiers(record).length).length} records with checked identifiers, ${compounds.reduce((n, record) => n + registryIdentifiers(record).length, 0)} references.`);
 console.log(`Molecular relationships: ${relationships.relationships.length} checked edges.`);
 const identities = molecularIdentityReport(compounds);
 for (const issue of identities.errors) fail("molecular identity", issue);

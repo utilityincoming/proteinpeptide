@@ -1,3 +1,5 @@
+import { RegistryReferences } from "./RegistryReferences";
+import { registryIdentifiers } from "@/lib/registry-identifiers";
 import { MolecularRelationships } from "./MolecularRelationships";
 import { InsulinLessonLink } from "./InsulinLesson";
 import { insulinIdentities } from "@/lib/insulin-identities";
@@ -56,6 +58,7 @@ export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
         </div>
       )}
       <MolecularFacts compound={compound} molecular={molecular} />
+      <RegistryReferences slug={compound.slug} identifiers={registryIdentifiers(compound)} />
       <MolecularRelationships recordSlug={compound.slug} />
       <dl className="mt-4 grid gap-4 empty:hidden">
         {isStub(compound) && <div>

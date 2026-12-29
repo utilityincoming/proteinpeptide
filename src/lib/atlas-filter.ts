@@ -1,3 +1,4 @@
+import { registryMatcher, type RegistryIdentifier } from "./registry-identifiers";
 import { normalizeSearch } from "./search-text";
 
 export const atlasBackbones = { single: "One displayed chain", multiple: "Multiple displayed chains" } as const;
@@ -37,6 +38,7 @@ export type AtlasIndexEntry = {
   provenance: AtlasProvenance;
   tracks: AtlasTrack[];
   terms: string;
+  registryIdentifiers?: RegistryIdentifier[];
 };
 export type AtlasFilters = { query: string; family: string; backbone: string; feature: string; topology: string; provenance: string; motif: string };
 export const emptyAtlasFilters: AtlasFilters = { query: "", family: "", backbone: "", feature: "", topology: "", provenance: "", motif: "" };
@@ -66,6 +68,7 @@ export function motifMatches(entry: Pick<AtlasIndexEntry, "tracks" | "topologies
 
 export function filterAtlas<T extends AtlasIndexEntry>(entries: readonly T[], filters: AtlasFilters): T[] {
   const query = normalizeSearch(filters.query).split(/\s+/).filter(Boolean);
+  const matchRegistry = registryMatcher(entries, filters.query);
   return entries.filter(entry =>
     (!filters.family || entry.family === filters.family) &&
     (!filters.backbone || entry.backbone === filters.backbone) &&
@@ -73,5 +76,5 @@ export function filterAtlas<T extends AtlasIndexEntry>(entries: readonly T[], fi
     (!filters.topology || entry.topologies.some(topology => topology === filters.topology)) &&
     (!filters.provenance || entry.provenance === filters.provenance) &&
     (!filters.motif.trim() || motifMatches(entry, filters.motif).length > 0) &&
-    query.every(term => entry.terms.includes(term)));
+    (matchRegistry ? matchRegistry(entry) : query.every(term => entry.terms.includes(term))));
 }
