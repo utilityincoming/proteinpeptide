@@ -19,7 +19,7 @@ export function AtlasDirectory({ entries }: { entries: Entry[] }) {
       <div role="search" aria-label="Molecular atlas" className="mt-7 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
         <div className="grid gap-4 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3">
           <label className="min-w-0">Search architecture
-            <input ref={input} type="search" value={filters.query} placeholder="Compound, alias or annotation"
+            <input ref={input} type="search" value={filters.query} placeholder="Name, annotation or registry ID" aria-describedby="atlas-identifier-help"
               aria-controls="atlas-results" className={field}
               onChange={event => setFilters({ ...filters, query: event.target.value })} />
           </label>
@@ -59,6 +59,7 @@ export function AtlasDirectory({ entries }: { entries: Entry[] }) {
             </select>
           </label>
         </div>
+        <p id="atlas-identifier-help" className="mt-3 text-xs leading-relaxed text-muted">Exact registry lookup: P01241, CID 56843331, UNII 839I73S42A or PDB 3LRI. Checked registry identifiers cover {entries.filter(entry => entry.registryIdentifiers?.length).length} of {entries.length} illustrated records. These are source references, not equivalence claims.</p>
         <label className="mt-4 block min-w-0 text-sm font-semibold">Exact residue motif
           <input type="search" value={filters.motif} maxLength={256} placeholder="e.g. C Y I or D-2-Nal L"
             autoCapitalize="none" spellCheck={false} aria-describedby="atlas-motif-help" aria-controls="atlas-results"

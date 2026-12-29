@@ -3128,3 +3128,37 @@ test("molecular relationships resolve only checked, explicit edges", () => {
   assert.ok(changed.errors.length);
   assert.ok(!changed.relationships.some(edge => edge.id === "ferritin-heavy--ferritin-light"));
 });
+
+import { registryIdentifiers } from "./registry-identifiers";
+
+test("checked registry identifiers provide exact discovery without inferred identity", async () => {
+  const atlas = molecularAtlas().map(entry => entry.index);
+  const search: SearchEntry[] = await catalogSearch().json();
+  const projected = compounds.map(record => registryIdentifiers(record));
+  assert.equal(projected.filter(ids => ids.length).length, 122);
+  assert.equal(projected.flat().length, 136);
+  assert.deepEqual(compounds.filter(record => !registryIdentifiers(record).length).map(record => record.slug).sort(), ["insulin-glargine", "insulin-lispro", "octreotide"]);
+  for (const record of compounds) {
+    const ids = registryIdentifiers(record);
+    assert.deepEqual(atlas.find(entry => entry.slug === record.slug)?.registryIdentifiers, ids);
+    assert.deepEqual(search.find(entry => entry.slug === record.slug)?.registryIdentifiers, ids);
+    assert.deepEqual(molecularRecord(record).registryIdentifiers, ids);
+    for (const id of ids) assert.equal(record.claims.find(c => c.id === id.claimId)?.checkedOn, id.checkedOn);
+  }
+  for (const [query, expected] of [
+    ["UniProtKB P01241", ["hgh", "hgh-fragment-176-191"]], ["p01308", ["insulin"]], ["CID:56843331", ["semaglutide"]],
+    ["UNII 839i73s42a", ["liraglutide"]], ["PDB 3LRI", ["igf-1-lr3"]],
+    ["UniProt P21781", ["palifermin"]], ["CID 5684333", []], ["PDB 3LR", []], ["UNII 56843331", []],
+  ] as const) {
+    assert.deepEqual(filterAtlas(atlas, {...emptyAtlasFilters, query}).map(entry => entry.slug).sort(), expected, query);
+    assert.deepEqual(searchCatalog(search, {...emptyFilters, q:query}).map(entry => entry.slug), expected, query);
+  }
+  assert.deepEqual(registryIdentifiers(getCompound("palifermin")!).map(id => [id.value,id.scope]), [["QMS40680K6","Filed substance record"],["P21781","Parent protein reference"]]);
+  assert.equal(registryIdentifiers(getCompound("hgh-fragment-176-191")!).find(id => id.kind === "uniprot")?.scope, "Parent protein reference");
+  const semaglutide = getCompound("semaglutide")!;
+  for (const update of [{checkedOn:undefined}, {placeholder:true}, {url:"https://example.org/compound/56843331"}, {url:"https://pubchem.ncbi.nlm.nih.gov/compound/56843332"}]) {
+    const modified = {...semaglutide, claims:semaglutide.claims.map(c=>c.id==="semaglutide-identity"?{...c,...update}:c)};
+    assert.deepEqual(registryIdentifiers(modified), []);
+  }
+  assert.deepEqual(searchCatalog(search, {...emptyFilters, q:"PDB 3LRI", category:getCompound("insulin")!.molecularClass}), []);
+});

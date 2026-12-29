@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { RegistryReferences } from "@/components/RegistryReferences";
 import { MolecularRelationships } from "@/components/MolecularRelationships";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { BackboneSchematic } from "@/components/BackboneSchematic";
@@ -94,6 +95,7 @@ export default function MolecularAtlasPage() {
                 <p className="text-xs leading-relaxed text-muted">{atlasProvenance[index.provenance]} · checked <time dateTime={architecture.sequenceClaim.checkedOn}>{architecture.sequenceClaim.checkedOn}</time></p>
                 <Link href={path + "#claim-" + architecture.sequenceClaimId} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Sequence reference</Link>
               </div>
+              <RegistryReferences slug={record.slug} identifiers={index.registryIdentifiers ?? []} compact />
               {related.length > 0 && <details className="border-t border-rule">
                 <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-nitrogen">Related comparisons ({related.length})</summary>
                 <ul className="space-y-2 pb-2">

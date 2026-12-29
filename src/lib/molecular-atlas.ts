@@ -1,3 +1,4 @@
+import { registryIdentifiers } from "./registry-identifiers";
 import { compounds } from "./catalog";
 import { CLASS_META } from "./compound";
 import { architectureFor } from "./molecular-architecture";
@@ -23,6 +24,7 @@ export function molecularAtlas() {
     const provenance = architecture.provenance?.revision ?? "reference";
     const index: AtlasIndexEntry = {
       slug: record.slug, family, backbone, features, topologies, provenance, tracks: architecture.tracks,
+      registryIdentifiers: registryIdentifiers(record),
       terms: normalizeSearch([
         record.name, record.slug, ...record.aliases, family, atlasBackbones[backbone],
         ...features.map(feature => atlasFeatures[feature]),

@@ -1,3 +1,4 @@
+import { registryMatcher, type RegistryIdentifier } from "./registry-identifiers";
 import { joinIdentifiers } from "./search-text";
 import type { MassBasis } from "./mass-basis";
 import type { CatalogPart, SubstanceKind, EvidenceTier, MarketLabel, MolecularClass } from "./compound";
@@ -11,6 +12,7 @@ export type SearchEntry = {
   text: string;
   names: string[];
   sequences: string[];
+  registryIdentifiers?: RegistryIdentifier[];
   tiers: EvidenceTier[];
   market: MarketLabel;
   category: MolecularClass;
@@ -39,6 +41,7 @@ export function readFilters(params: URLSearchParams): Filters {
 
 export function searchCatalog(entries: SearchEntry[], filters: Filters): SearchEntry[] {
   const terms = joinIdentifiers(filters.q.toLowerCase()).trim().split(/\s+/).filter(Boolean);
+  const matchRegistry = registryMatcher(entries, filters.q);
   return entries.filter((entry) =>
     (!filters.tier || entry.tiers.some((tier) => tier === filters.tier)) &&
     (!filters.market || entry.market === filters.market) &&
@@ -51,9 +54,9 @@ export function searchCatalog(entries: SearchEntry[], filters: Filters): SearchE
     (!filters.maxResidues || (entry.count !== undefined && entry.count <= Number(filters.maxResidues))) &&
     (!filters.cited || entry.verified) &&
     (!filters.chart || entry.hasChart) &&
-    terms.every((term) => entry.text.includes(term) ||
+    (matchRegistry ? matchRegistry(entry) : terms.every((term) => entry.text.includes(term) ||
       (/\d/.test(term) && joinIdentifiers(entry.text).includes(term)) ||
-      entry.sequences.some((sequence) => sequence.includes(term.replace(/-/g, "")) && /[a-z]/.test(term))),
+      entry.sequences.some((sequence) => sequence.includes(term.replace(/-/g, "")) && /[a-z]/.test(term)))),
   );
 }
 

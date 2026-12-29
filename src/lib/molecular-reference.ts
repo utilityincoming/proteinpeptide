@@ -1,3 +1,4 @@
+import { registryIdentifiers } from "./registry-identifiers";
 import type { Compound } from "./compound";
 import { massBasis } from "./mass-basis";
 import { molecularData } from "./molecular-data";
@@ -14,7 +15,7 @@ export function molecularRecord(compound: Compound) {
     numbering: architecture.numbering,
     claimId: architecture.sequenceClaimId,
   } : undefined;
-  return { slug: compound.slug, name: compound.name, ...data, identityScope, massBasis: massBasis({ ...data, chains }), strands, precursorCount };
+  return { slug: compound.slug, name: compound.name, ...data, registryIdentifiers: registryIdentifiers(compound), identityScope, massBasis: massBasis({ ...data, chains }), strands, precursorCount };
 }
 
 export function molarMass(weight: number, kilograms: boolean) {

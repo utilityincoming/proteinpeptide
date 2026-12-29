@@ -564,6 +564,19 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/llms.txt") as response:
             self.assertIn(ORIGIN + "/molecular-atlas", response.read().decode())
 
+    def test_registry_identifier_discovery(self):
+        atlas = Page("/molecular-atlas")
+        registry = [a["data-registry-identifier"] for tag, a in atlas.tags if tag == "a" and "data-registry-identifier" in a]
+        self.assertEqual(len(registry), 136)
+        self.assertIn("uniprot:P01241", registry)
+        self.assertIn("cid:56843331", registry)
+        self.assertIn("unii:839I73S42A", registry)
+        self.assertIn("pdb:3LRI", registry)
+        palifermin = Page("/compounds/palifermin")
+        refs = {a["data-registry-identifier"]:a.get("href") for tag, a in palifermin.tags if tag == "a" and "data-registry-identifier" in a}
+        self.assertEqual(refs, {"uniprot:P21781":"/compounds/palifermin#claim-palifermin-uniprot", "unii:QMS40680K6":"/compounds/palifermin#claim-palifermin-backbone"})
+        self.assertIn("Parent protein reference", palifermin.html)
+
     def test_molecular_relationships(self):
         def edges(path):
             return [a["data-molecular-relationship"] for _, a in Page(path).tags if "data-molecular-relationship" in a]
