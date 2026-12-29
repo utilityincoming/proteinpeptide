@@ -1118,6 +1118,49 @@ export const architectureIdentity: Readonly<Record<string, Architecture>> = {
       note("No glycan occupancy or activin-bound assembly is assigned.", "follistatin-mature-backbone"),
     ],
   },
+  "becaplermin": {
+    sequenceClaimId: "becaplermin-backbone",
+    numbering: "Positions restart on each of the 2 subunits (1–109).",
+    features: [
+      bond([0, 16], [0, 60], "Filed disulfide · A16–A60", "becaplermin-backbone"),
+      bond([0, 43], [1, 52], "Filed disulfide · A43–B52", "becaplermin-backbone"),
+      bond([0, 49], [0, 97], "Filed disulfide · A49–A97", "becaplermin-backbone"),
+      bond([0, 52], [1, 43], "Filed disulfide · A52–B43", "becaplermin-backbone"),
+      bond([0, 53], [0, 99], "Filed disulfide · A53–A99", "becaplermin-backbone"),
+      bond([1, 16], [1, 60], "Filed disulfide · B16–B60", "becaplermin-backbone"),
+      bond([1, 49], [1, 97], "Filed disulfide · B49–B97", "becaplermin-backbone"),
+      bond([1, 53], [1, 99], "Filed disulfide · B53–B99", "becaplermin-backbone"),
+
+      note("Two identical 109-residue recombinant subunits and eight filed disulfide links; not a 241-residue precursor. No formulation-specific mass assigned.", "becaplermin-backbone"),
+    ],
+  },
+  "dulaglutide": {
+    sequenceClaimId: "dulaglutide-backbone",
+    numbering: "Positions restart on each of the 2 subunits (1–275).",
+    features: [
+      bond([0, 55], [1, 55], "Filed disulfide · A55–B55", "dulaglutide-backbone"),
+      bond([0, 58], [1, 58], "Filed disulfide · A58–B58", "dulaglutide-backbone"),
+      bond([0, 90], [0, 150], "Filed disulfide · A90–A150", "dulaglutide-backbone"),
+      bond([1, 90], [1, 150], "Filed disulfide · B90–B150", "dulaglutide-backbone"),
+      bond([0, 196], [0, 254], "Filed disulfide · A196–A254", "dulaglutide-backbone"),
+      bond([1, 196], [1, 254], "Filed disulfide · B196–B254", "dulaglutide-backbone"),
+
+      note("Two identical 275-residue fusion chains and six filed disulfide links from historical registry version 26. No measured glycoform or product-specific mass assigned.", "dulaglutide-backbone"),
+    ],
+  },
+  "epo": {
+    sequenceClaimId: "epo-backbone",
+    numbering: "Selected recombinant chain positions 1–165",
+    features: [
+      bond([0, 7], [0, 161], "Filed disulfide · Cys7–Cys161", "epo-backbone"),
+      bond([0, 29], [0, 33], "Filed disulfide · Cys29–Cys33", "epo-backbone"),
+      marker([0, 24], "N", "Filed N-linked site · Asn24", "epo-backbone"),
+      marker([0, 38], "N", "Filed N-linked site · Asn38", "epo-backbone"),
+      marker([0, 83], "N", "Filed N-linked site · Asn83", "epo-backbone"),
+      marker([0, 126], "S", "Filed O-linked site · Ser126", "epo-backbone"),
+      note("The registry lists one 165-residue recombinant subunit, two disulfide links, three N-linked sites and one O-linked site. No native proteoform or glycan occupancy assigned.", "epo-backbone"),
+    ],
+  },
 };
 
 export function architectureEdited(slug: string) {
@@ -1146,9 +1189,11 @@ export function architectureFor(compound: Compound) {
       (spec.massClaimId && (!massClaim || molecular.weight === undefined ||
         molecular.weightSource?.url !== (massClaim.locator?.url ?? massClaim.url) ||
         Number(massClaim.text.match(/molecular weight ([\d.]+) g\/mol/)?.[1]) !== molecular.weight))) return;
-  if (provenance && (molecular.weight !== provenance.mass || molecular.weightSource?.url !== provenance.massUrl ||
-    (provenance.basis.kind === "insulin_delta" ? tracks.length !== 2 || tracks[0].residues.length !== 21 || tracks[1].residues.length !== 30 - provenance.basis.changes.filter(c => !c.to).length
-      : tracks.length !== 1 || molecular.count !== provenance.basis.count))) return;
+  const basis = provenance?.basis;
+  if (provenance && basis && (molecular.weight !== provenance.mass || molecular.weightSource?.url !== provenance.massUrl ||
+    (basis.kind === "insulin_delta" ? tracks.length !== 2 || tracks[0].residues.length !== 21 || tracks[1].residues.length !== 30 - basis.changes.filter(c => !c.to).length
+      : basis.kind === "registry_chains" ? molecular.count !== basis.count || tracks.length !== basis.chains.length || tracks.some((track, index) => track.name !== basis.chains[index].name || track.residues.join("") !== basis.chains[index].sequence)
+      : tracks.length !== 1 || molecular.count !== basis.count))) return;
   const backboneClosure = spec.features.filter(f => f.kind === "ring" && f.closure === "backbone");
   if ((provenance?.basis.kind === "cyclic_sequence") !== (backboneClosure.length === 1)) return;
   const conjugates = spec.features.filter(f => f.kind === "conjugate");

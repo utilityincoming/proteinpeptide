@@ -1,7 +1,7 @@
 import { citedClaims, type Claim, type Compound } from "./compound";
 
 type Change = { position: number; from: string; to: string };
-type Basis = { kind: "insulin_delta"; changes: readonly Change[] } | { kind: "sequence" | "cyclic_sequence"; count: number } | { kind: "cysteine_conjugate"; count: number; attached: "H-Cys-OH" } | { kind: "mature_chain"; count: number; start: number; end: number; precursorCount: number; boundaryClaimId: string };
+type Basis = { kind: "registry_chains"; count: number; chains: readonly {name: string; sequence: string}[] } | { kind: "insulin_delta"; changes: readonly Change[] } | { kind: "sequence" | "cyclic_sequence"; count: number } | { kind: "cysteine_conjugate"; count: number; attached: "H-Cys-OH" } | { kind: "mature_chain"; count: number; start: number; end: number; precursorCount: number; boundaryClaimId: string };
 type Source = Claim & { checkedOn: string; locator: { label: string; url: string }; scope: string };
 type StructuralEvidence = {
   form: string;
@@ -121,6 +121,17 @@ const reninPrecursorReference: Source = {
 };
 
 // A defined registry backbone may be illustrated without assigning any mass or native assembly.
+function registryChains(slug: string, form: string, letters: readonly string[], url: string, source: string, description: string): StructuralEvidence {
+  if (letters.length < 1 || letters.some(sequence => !/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(sequence))) throw new Error("Invalid registry chains: " + slug);
+  const chains = letters.map((sequence, index) => ({ name: letters.length === 1 ? "Sequence" : "Chain " + String.fromCharCode(65 + index), sequence }));
+  const count = chains.reduce((sum, chain) => sum + chain.sequence.length, 0);
+  const sequence = chains.map(chain => [...chain.sequence].map(letter => residueNames[letter]).join("-")).join(" / ");
+  return { form, basis: { kind: "registry_chains", count, chains }, revision: "registry", claim: {
+    id: slug + "-backbone", tier: "reference", source, date: checkedOn, checkedOn, url, locator: { label: "Protein subunits and filed links", url },
+    scope: "Selected registry-defined protein backbone and filed covalent links; no inferred mass, glycan occupancy or three-dimensional structure.", sequence, text: description,
+  } };
+}
+
 function registryBackbone(slug: string, form: string, count: number, sequence: string, url: string, source: string, text: string): StructuralEvidence {
   return { form, basis: { kind: "sequence", count }, revision: "registry", claim: {
     id: slug + "-backbone", tier: "reference", source, date: checkedOn, checkedOn, url,
@@ -385,6 +396,9 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   follistatin: matureChain("follistatin", "Selected canonical FS315 human follistatin chain, not FS288", 30, 344, 344,
     "GNCWLRQAKNGRCQVLYKTELSKEECCSTGRLSTSWTEEDVNDNTLFKWMIFNGGAPNCIPCKETCENVDCGPGKKCRMNKKNKPRCVCAPDCSNITWKGPVCGLDGKTYRNECALLKARCKEQPELEVQYQGRCKKTCRDVFCPGSSTCVVDQTNNAYCVTCNRICPEPASSEQYLCGNDGVTYSSACHLRKATCLLGRSIGLAYEGKCIKAKSCEDIQCTGGKKCLWDFKVGRGRCSLCDELCPDSKSDEPVCASDNATYASECAMKEAACSSGVLLEVKHSGSCNSISEDTEEEEEDEDQDYSFPISSILEW", "https://rest.uniprot.org/uniprotkb/P19883.txt",
     "UniProtKB P19883, canonical sequence version 2, entry version 226. CHAIN, DISULFID, VAR_SEQ, CARBOHYD and SQ.", "The selected FS315 chain has eighteen experimentally supported intrachain disulfide annotations. FS288 lacks canonical precursor positions 318–344. Two N-linked sites are registry predictions, not measured occupancy. No activin-bound assembly is depicted.", [], "fst-uniprot"),
+  "becaplermin": registryChains("becaplermin", "Registry-defined becaplermin homodimer", ["SLGSLTIAEPAMIAECKTRTEVFEISRRLIDRTNANFLVWPPCVEVQRCSGCCNNRNVQCRPTQVQLRPVQVRKIEIVRKKPIFKKATVTLEDHLACKCETVAAARPVT","SLGSLTIAEPAMIAECKTRTEVFEISRRLIDRTNANFLVWPPCVEVQRCSGCCNNRNVQCRPTQVQLRPVQVRKIEIVRKKPIFKKATVTLEDHLACKCETVAAARPVT"], "https://precision.fda.gov/ginas/app/ui/substances/71bac0db-7b95-4827-9e59-2f9ff790b5c6", "FDA GSRS, UNII 1B56C968OA, record version 29. Protein Subunits and Protein Disulfide Links.", "Two identical 109-residue recombinant subunits and eight filed disulfide links; not a 241-residue precursor. No formulation-specific mass assigned."),
+  "dulaglutide": registryChains("dulaglutide", "Registry-defined dulaglutide fusion-protein dimer", ["HGEGTFTSDVSSYLEEQAAKEFIAWLVKGGGGGGGSGGGGSGGGGSAESKYGPPCPPCPAPEAAGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAKGQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLG","HGEGTFTSDVSSYLEEQAAKEFIAWLVKGGGGGGGSGGGGSGGGGSAESKYGPPCPPCPAPEAAGGPSVFLFPPKPKDTLMISRTPEVTCVVVDVSQEDPEVQFNWYVDGVEVHNAKTKPREEQFNSTYRVVSVLTVLHQDWLNGKEYKCKVSNKGLPSSIEKTISKAKGQPREPQVYTLPPSQEEMTKNQVSLTCLVKGFYPSDIAVEWESNGQPENNYKTTPPVLDSDGSFFLYSRLTVDKSRWQEGNVFSCSVMHEALHNHYTQKSLSLSLG"], "https://gsrs.ncats.nih.gov/ginas/app/ui/substances/74567584-5712-456f-8c55-feb175766ec5", "NIH NCATS GSRS, UNII WTT295HSY5, historical record version 26. Protein Subunits and Protein Disulfide Links.", "Two identical 275-residue fusion chains and six filed disulfide links from historical registry version 26. No measured glycoform or product-specific mass assigned."),
+  "epo": registryChains("epo", "Selected recombinant human epoetin reference chain", ["APPRLICDSRVLERYLLEAKEAENITTGCAEHCSLNENITVPDTKVNFYAWKRMEVGQQAVEVWQGLALLSEAVLRGQALLVNSSQPWEPLQLHVDKAVSGLRSLTTLLRALGAQKEAISPPDAASAAPLRTITADTFRKLFRVYSNFLRGKLKLYTGEACRTGD"], "https://precision.fda.gov/ginas/app/ui/substances/64FS3BFH5W", "FDA GSRS, UNII 64FS3BFH5W, record version 32. Protein Subunits, Protein Glycosylation and Protein Disulfide Links.", "The registry lists one 165-residue recombinant subunit, two disulfide links, three N-linked sites and one O-linked site. No native proteoform or glycan occupancy assigned."),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */

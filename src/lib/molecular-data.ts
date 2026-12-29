@@ -84,7 +84,7 @@ export function molecularData(compound: Compound) {
   const filed = structuralEvidenceFor(compound);
   // Use the verified form-specific mass claim when an older registry record conflicts with the product label.
   const registry = (filed ? claims.find(claim => claim.id === filed.massClaimId && /molecular weight/i.test(claim.text)) : undefined) ?? claims.find((claim) => /molecular weight|sequence recorded there/i.test(claim.text));
-  const text = filed?.basis.kind === "mature_chain" ? "" : registry?.text ?? "";
+  const text = (filed?.basis.kind === "mature_chain" || filed?.basis.kind === "registry_chains") ? "" : registry?.text ?? "";
   const formula = text.match(/molecular formula ([A-Za-z0-9]+),/)?.[1];
   const mass = text.match(/molecular weight ([\d.]+) g\/mol/)?.[1];
   // A separately checked molecule-specific registry/label passage takes precedence over older notation-only claims.
@@ -101,7 +101,8 @@ export function molecularData(compound: Compound) {
   const standard = residues.length > 0 && residues.every((residue) => Object.hasOwn(aminoAcids, residue));
   const delta = filed?.basis.kind === "insulin_delta" ? applyInsulinDelta(INSULIN_CHAINS[1].sequence, filed.basis.changes) : undefined;
   const analog = delta && filed ? { id: filed.claim.id, chains: [INSULIN_CHAINS[0], { name: "Chain B", sequence: delta }] } : analogs[compound.slug];
-  const chains = compound.slug === "insulin" ? INSULIN_CHAINS
+  const chains = filed?.basis.kind === "registry_chains" ? filed.basis.chains.map(chain => ({ ...chain }))
+    : compound.slug === "insulin" ? INSULIN_CHAINS
     : analog ? analog.chains
     : standard ? [{ name: "Sequence", sequence: residues.map((residue) => aminoAcids[residue]).join("") }]
     : [];

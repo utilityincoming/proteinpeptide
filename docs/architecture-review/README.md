@@ -1,6 +1,6 @@
 # Remaining molecular architecture review — offline only
 
-This manifest is a development artifact, not a catalog or scientific publication. All 17 entries remain excluded from the public atlas until individually promoted. The 108 released-candidate records and this 17-record backlog account for all 125 catalog entries.
+This manifest is a development artifact, not a catalog or scientific publication. All 14 entries remain excluded from the public atlas until individually promoted. The 111 released-candidate records and this 14-record backlog account for all 125 catalog entries.
 
 | Stage | Count | Meaning |
 | --- | ---: | --- |

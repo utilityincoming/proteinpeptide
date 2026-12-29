@@ -28,7 +28,7 @@ export function structuralProvenanceReport(records: readonly Compound[]) {
       errors.push(`${slug}: reviewed structural source lacks a matching record and architecture`);
     const url = new URL(entry.claim.url!);
     const hasVersion = url.searchParams.has("version");
-    if ((entry.revision === "registry") !== (["pubchem.ncbi.nlm.nih.gov", "rest.uniprot.org", "www.rcsb.org"].includes(url.hostname) || (url.hostname === "precision.fda.gov" && url.pathname.startsWith("/ginas/app/ui/substances/")))) errors.push(`${slug}: registry designation is inconsistent`);
+    if ((entry.revision === "registry") !== (["pubchem.ncbi.nlm.nih.gov", "rest.uniprot.org", "www.rcsb.org", "gsrs.ncats.nih.gov"].includes(url.hostname) || (url.hostname === "precision.fda.gov" && url.pathname.startsWith("/ginas/app/ui/substances/")))) errors.push(`${slug}: registry designation is inconsistent`);
     if ((entry.revision === "versioned") !== hasVersion) errors.push(`${slug}: source revision designation is inconsistent`);
     if (!entry.claim.checkedOn || !entry.claim.locator.label || !entry.form) errors.push(`${slug}: missing provenance metadata`);
   }
