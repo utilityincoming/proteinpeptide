@@ -585,6 +585,9 @@ class ProductionSEO(unittest.TestCase):
         self.assertEqual(sum(edge["type"] == "molecular_relationship" for edge in graph["edges"]), 19)
         atlas = Page("/molecular-atlas")
         self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-graph.json" and "download" in a for tag, a in atlas.tags))
+        self.assertEqual(sum(tag == "button" and "data-graph-load" in a for tag, a in atlas.tags), 1)
+        self.assertTrue(any("data-graph-explorer" in a for _, a in atlas.tags))
+        self.assertFalse(any("data-graph-loaded" in a or "data-graph-connection" in a for _, a in atlas.tags))
         for path in ("/molecular-reference", "/tools"):
             self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-atlas#knowledge-graph" for tag, a in Page(path).tags))
         with urlopen(LOCAL + "/llms.txt") as response:

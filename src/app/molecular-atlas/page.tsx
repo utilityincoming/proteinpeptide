@@ -11,6 +11,7 @@ import { CLASS_META } from "@/lib/compound";
 import { molecularAtlas } from "@/lib/molecular-atlas";
 import { pageMetadata } from "@/lib/site";
 import { AtlasDirectory } from "./AtlasDirectory";
+import { KnowledgeGraphExplorer } from "./KnowledgeGraphExplorer";
 
 export const metadata = pageMetadata(
   "Molecular architecture atlas",
@@ -64,6 +65,7 @@ export default function MolecularAtlasPage() {
         <h2 id="knowledge-graph-heading" className="font-serif text-xl text-ink">Scientific knowledge graph</h2>
         <p className="mt-1 leading-relaxed text-ink-soft">Version {graph.schemaVersion} · {graph.summary.nodeCount} nodes and {graph.summary.edgeCount} edges from the checked catalog. Class membership is an editorial filing category; biological relationships are limited to the explicitly filed references.</p>
         <a href={graphPath} download="molecular-graph.json" className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Download graph (JSON)</a>
+        <KnowledgeGraphExplorer />
       </section>
       </>} entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
