@@ -1,25 +1,63 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
-import { atlasBackbones, atlasFeatures, atlasTopologies, atlasProvenance, emptyAtlasFilters, filterAtlas, motifMatches, type AtlasIndexEntry } from "@/lib/atlas-filter";
+import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { atlasBackbones, atlasFeatures, atlasTopologies, atlasProvenance, motifMatches, type AtlasFilters, type AtlasIndexEntry } from "@/lib/atlas-filter";
 
-type Entry = AtlasIndexEntry & { card: ReactNode };
+import { atlasSectionId, atlasViewHash, emptyAtlasView, filterAtlasView, parseAtlasView, type AtlasView } from "@/lib/atlas-view";
+
+type Entry = AtlasIndexEntry & { name: string; card: ReactNode };
+
+const viewEvent = "molecular-atlas-view-change";
+function subscribe(callback: () => void) {
+  window.addEventListener("hashchange", callback);
+  window.addEventListener("popstate", callback);
+  window.addEventListener(viewEvent, callback);
+  return () => {
+    window.removeEventListener("hashchange", callback);
+    window.removeEventListener("popstate", callback);
+    window.removeEventListener(viewEvent, callback);
+  };
+}
+const getHash = () => window.location.hash;
+const serverHash = () => "";
+
+function writeView(view: AtlasView) {
+  window.history.replaceState(window.history.state, "", atlasViewHash(view));
+  window.dispatchEvent(new Event(viewEvent));
+}
 
 const field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-rule bg-paper px-3 font-normal text-base text-ink";
 
-export function AtlasDirectory({ entries }: { entries: Entry[] }) {
-  const [filters, setFilters] = useState(emptyAtlasFilters);
+export function AtlasDirectory({ entries, directories }: { entries: Entry[]; directories: ReactNode }) {
+  const hash = useSyncExternalStore(subscribe, getHash, serverHash);
+  const view = parseAtlasView(hash) ?? emptyAtlasView;
+  const { filters, record } = view;
+  const setFilters = (next: AtlasFilters) => writeView({ filters: next, record: next.query === filters.query ? record : "" });
+  useEffect(() => {
+    const scrollToView = () => {
+      if (parseAtlasView(window.location.hash)) document.getElementById(atlasSectionId)?.scrollIntoView();
+    };
+    scrollToView();
+    // Native links and back/forward scroll to the search; filter changes use replaceState without scrolling.
+    window.addEventListener("hashchange", scrollToView);
+    return () => window.removeEventListener("hashchange", scrollToView);
+  }, []);
   const input = useRef<HTMLInputElement>(null);
   const families = [...new Set(entries.map(entry => entry.family))];
-  const results = filterAtlas(entries, filters);
-  const active = Object.values(filters).some(Boolean);
+  const results = filterAtlasView(entries, view);
+  const active = Boolean(record) || Object.values(filters).some(Boolean);
+  const focusedName = entries.find(entry => entry.slug === record)?.name;
 
   return (
     <>
-      <div role="search" aria-label="Molecular atlas" className="mt-7 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+      <div id={atlasSectionId} role="search" aria-label="Molecular atlas" className="mt-7 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+        {record && <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-rule pb-3 text-sm">
+          <p data-atlas-focused-record={record} className="font-semibold text-ink-soft">{focusedName ? "Focused record: " + focusedName : "Record not found"}</p>
+          <button type="button" onClick={() => writeView({ ...view, record: "" })} className="min-h-11 text-nitrogen underline underline-offset-4">Remove record focus</button>
+        </div>}
         <div className="grid gap-4 text-sm font-semibold sm:grid-cols-2 lg:grid-cols-3">
           <label className="min-w-0">Search architecture
-            <input ref={input} type="search" value={filters.query} placeholder="Name, annotation or registry ID" aria-describedby="atlas-identifier-help"
+            <input ref={input} type="search" maxLength={256} value={filters.query} placeholder="Name, annotation or registry ID" aria-describedby="atlas-identifier-help"
               aria-controls="atlas-results" className={field}
               onChange={event => setFilters({ ...filters, query: event.target.value })} />
           </label>
@@ -70,9 +108,11 @@ export function AtlasDirectory({ entries }: { entries: Entry[] }) {
         <div className="mt-2 flex min-h-11 flex-wrap items-center justify-between gap-x-4 text-sm">
           <p role="status" className="text-muted">{results.length} of {entries.length} illustrated records{!results.length && " · No matches."}</p>
           {active && <button type="button" className="min-h-11 font-semibold text-nitrogen underline underline-offset-4"
-            onClick={() => { setFilters(emptyAtlasFilters); input.current?.focus(); }}>Clear filters</button>}
+            onClick={() => { writeView(emptyAtlasView); input.current?.focus(); }}>Clear filters</button>}
         </div>
+        {active && <p className="text-xs text-muted">Bookmark or share the address to restore this view.</p>}
       </div>
+      {directories}
       <div id="atlas-results">
         {families.map(family => {
           const group = results.filter(entry => entry.family === family);
@@ -83,7 +123,7 @@ export function AtlasDirectory({ entries }: { entries: Entry[] }) {
                 <h2 className="font-serif text-2xl">{family}</h2>
                 <span className="text-sm tabular-nums text-muted">{group.length} {group.length === 1 ? "record" : "records"}</span>
               </div>
-              <ul className="mt-4 grid gap-4 md:grid-cols-2">
+              <ul className={record ? "mt-4 grid gap-4" : "mt-4 grid gap-4 md:grid-cols-2"}>
                 {group.map(entry => {
                   const matches = filters.motif.trim() ? motifMatches(entry, filters.motif) : [];
                   return <li key={entry.slug} className="flex min-w-0 flex-col">

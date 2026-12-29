@@ -564,6 +564,24 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/llms.txt") as response:
             self.assertIn(ORIGIN + "/molecular-atlas", response.read().decode())
 
+    def test_atlas_discovery_links(self):
+        atlas = Page("/molecular-atlas")
+        self.assertTrue(any(a.get("id") == "atlas-search" for _, a in atlas.tags))
+        traversal = [a for tag, a in atlas.tags if tag == "a" and "data-atlas-related-record" in a]
+        self.assertEqual(len(traversal), 38)
+        edge_ids = [a["data-atlas-relationship-edge"] for a in traversal]
+        self.assertEqual(len(set(edge_ids)), 19)
+        self.assertTrue(all(edge_ids.count(edge) == 2 for edge in set(edge_ids)))
+        for a in traversal:
+            self.assertEqual(a["href"], "/molecular-atlas#atlas-search?record=" + a["data-atlas-related-record"])
+        hgh = Page("/compounds/hgh")
+        self.assertTrue(any(a.get("data-atlas-focus") == "hgh" and a.get("href") == "/molecular-atlas#atlas-search?record=hgh" for tag, a in hgh.tags if tag == "a"))
+        self.assertTrue(any(a.get("data-atlas-registry-lookup") == "uniprot:P01241" and a.get("href") == "/molecular-atlas#atlas-search?query=UniProtKB+P01241" for tag, a in hgh.tags if tag == "a"))
+
+        comparison = Page("/compare/hgh-vs-hgh-fragment-176-191")
+        focuses = {a["data-atlas-focus"]: a.get("href") for tag, a in comparison.tags if tag == "a" and "data-atlas-focus" in a}
+        self.assertEqual(focuses, {"hgh":"/molecular-atlas#atlas-search?record=hgh", "hgh-fragment-176-191":"/molecular-atlas#atlas-search?record=hgh-fragment-176-191"})
+
     def test_registry_identifier_discovery(self):
         atlas = Page("/molecular-atlas")
         registry = [a["data-registry-identifier"] for tag, a in atlas.tags if tag == "a" and "data-registry-identifier" in a]

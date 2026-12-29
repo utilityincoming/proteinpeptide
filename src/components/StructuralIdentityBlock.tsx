@@ -1,3 +1,4 @@
+import { atlasRecordHref } from "@/lib/atlas-view";
 import { RegistryReferences } from "./RegistryReferences";
 import { registryIdentifiers } from "@/lib/registry-identifiers";
 import { MolecularRelationships } from "./MolecularRelationships";
@@ -27,6 +28,7 @@ export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
       <h2 id="structural-identity" className="font-serif text-2xl text-ink">
         Structural identity
       </h2>
+      {architecture && <a data-atlas-focus={compound.slug} href={atlasRecordHref(compound.slug)} className="mt-1 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Explore this record in the molecular atlas</a>}
       {insulinIdentity && identityClaim && (
         <div className="mt-3 space-y-2 text-sm text-ink-soft">
           <p>{insulinIdentity.form} · <a data-primary-source="" href={insulinIdentity.url} className="text-nitrogen underline">{insulinIdentity.identifier}</a>.</p>

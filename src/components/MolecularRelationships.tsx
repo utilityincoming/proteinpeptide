@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { atlasRecordHref } from "@/lib/atlas-view";
 import { compounds } from "@/lib/catalog";
 import { molecularRelationshipReport, relationshipKinds, type MolecularRelationship } from "@/lib/molecular-relationships";
 
@@ -36,6 +37,27 @@ export function MolecularRelationships({ recordSlug, pairSlug }: { recordSlug?: 
       <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">{`Molecular relationships (${edges.length})`}</summary>
       <p className="text-sm leading-relaxed text-ink-soft">Selected relationships supported by checked catalog references. Sequence matches, shared reference hormones and assembly membership do not establish chemical, functional or clinical equivalence.</p>
       <ul className="mt-2">{edges.map(edge => <Relationship key={edge.id} edge={edge} recordSlug={pairSlug ? undefined : recordSlug} />)}</ul>
+    </details>
+  );
+}
+
+/** Compact atlas traversal; full passages and sources remain in the relationship directory and monographs. */
+export function AtlasRelatedRecords({ recordSlug }: { recordSlug: string }) {
+  const edges = relationships.filter(edge => edge.from.slug === recordSlug || edge.to.slug === recordSlug);
+  if (!edges.length) return null;
+  return (
+    <details className="border-t border-rule">
+      <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-nitrogen">{`Molecular relationships (${edges.length})`}</summary>
+      <ul className="space-y-2 pb-2">
+        {edges.map(edge => {
+          const other = edge.from.slug === recordSlug ? edge.to : edge.from;
+          return <li key={edge.id} className="min-w-0 text-sm">
+            <a data-atlas-related-record={other.slug} data-atlas-relationship-edge={edge.id} href={atlasRecordHref(other.slug)} className={`inline-flex min-h-11 items-center ${link}`}>{other.name}</a>
+            <p className="text-xs text-muted">{relationshipKinds[edge.kind]}</p>
+          </li>;
+        })}
+      </ul>
+      <Link href={`/compounds/${recordSlug}#molecular-relationships`} prefetch={false} className={`inline-block py-2 text-xs ${link}`}>Relationship evidence</Link>
     </details>
   );
 }
