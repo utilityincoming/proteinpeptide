@@ -34,6 +34,7 @@ export default function MolecularReference() {
       <p className="mb-3 text-sm"><Link href="/molecular-atlas#knowledge-graph" prefetch={false} className="text-nitrogen underline underline-offset-4">Scientific knowledge graph and JSON export</Link></p>
       <p className="mb-3 text-sm"><Link href="/molecular-atlas#shared-motifs" prefetch={false} className="text-nitrogen underline underline-offset-4">Find shared residue windows across the atlas</Link></p>
       <p className="mb-3 text-sm"><Link href="/molecular-atlas#molecular-chemistry" prefetch={false} className="text-nitrogen underline underline-offset-4">Explore filed molecular chemistry</Link></p>
+      <p className="mb-3 text-sm"><Link href="/molecular-atlas#molecular-forms" prefetch={false} className="text-nitrogen underline underline-offset-4">Compare filed molecular forms and precursor scope</Link></p>
       <Suspense fallback={<p>Loading records…</p>}><Inspector records={records} /></Suspense>
     </div>
   );
