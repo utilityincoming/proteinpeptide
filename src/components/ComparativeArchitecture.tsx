@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { atlasRecordHref } from "@/lib/atlas-view";
 import { MolecularRelationships } from "./MolecularRelationships";
 import type { Compound } from "@/lib/compound";
 import type { comparativeArchitecture } from "@/lib/comparison-architecture";
@@ -19,6 +20,7 @@ function ArchitectureColumn({ record, architecture }: { record: Compound; archit
       <h3 className="font-serif text-xl leading-tight [overflow-wrap:anywhere]">
         <Link href={path + "#architecture"} prefetch={false} className={sourceLink}>{record.name}</Link>
       </h3>
+      <a data-atlas-focus={record.slug} href={atlasRecordHref(record.slug)} className={`inline-flex min-h-11 items-center text-sm ${sourceLink}`}>Explore in atlas</a>
       <p className="mt-2 text-sm tabular-nums text-muted">{count} residues · {architecture.tracks.length} {architecture.tracks.length === 1 ? "displayed chain" : "displayed chains"}</p>
       <div className="mt-3 flex min-h-32 items-center justify-center rounded-lg border border-rule bg-paper px-1 py-2 sm:px-3">
         <BackboneSchematic name={record.name} architecture={architecture} />

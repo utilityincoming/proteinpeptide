@@ -564,6 +564,24 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/llms.txt") as response:
             self.assertIn(ORIGIN + "/molecular-atlas", response.read().decode())
 
+    def test_atlas_discovery_links(self):
+        atlas = Page("/molecular-atlas")
+        self.assertTrue(any(a.get("id") == "atlas-search" for _, a in atlas.tags))
+        traversal = [a for tag, a in atlas.tags if tag == "a" and "data-atlas-related-record" in a]
+        self.assertEqual(len(traversal), 38)
+        edge_ids = [a["data-atlas-relationship-edge"] for a in traversal]
+        self.assertEqual(len(set(edge_ids)), 19)
+        self.assertTrue(all(edge_ids.count(edge) == 2 for edge in set(edge_ids)))
+        for a in traversal:
+            self.assertEqual(a["href"], "/molecular-atlas#atlas-search?record=" + a["data-atlas-related-record"])
+        hgh = Page("/compounds/hgh")
+        self.assertTrue(any(a.get("data-atlas-focus") == "hgh" and a.get("href") == "/molecular-atlas#atlas-search?record=hgh" for tag, a in hgh.tags if tag == "a"))
+        self.assertTrue(any(a.get("data-atlas-registry-lookup") == "uniprot:P01241" and a.get("href") == "/molecular-atlas#atlas-search?query=UniProtKB+P01241" for tag, a in hgh.tags if tag == "a"))
+
+        comparison = Page("/compare/hgh-vs-hgh-fragment-176-191")
+        focuses = {a["data-atlas-focus"]: a.get("href") for tag, a in comparison.tags if tag == "a" and "data-atlas-focus" in a}
+        self.assertEqual(focuses, {"hgh":"/molecular-atlas#atlas-search?record=hgh", "hgh-fragment-176-191":"/molecular-atlas#atlas-search?record=hgh-fragment-176-191"})
+
     def test_registry_identifier_discovery(self):
         atlas = Page("/molecular-atlas")
         registry = [a["data-registry-identifier"] for tag, a in atlas.tags if tag == "a" and "data-registry-identifier" in a]
@@ -1381,6 +1399,9 @@ class ProductionSEO(unittest.TestCase):
         edges = {}
         targets = {}
         fragments = set()
+        atlas_records = set()
+        atlas_queries = set()
+        registry_labels = {"uniprot": "UniProtKB", "cid": "PubChem CID", "unii": "GSRS UNII", "pdb": "PDB"}
         pair_headings = set()
         titles = set()
         descriptions = set()
@@ -1417,7 +1438,7 @@ class ProductionSEO(unittest.TestCase):
                         self.assertEqual(link.scheme + "://" + link.netloc, ORIGIN)
                         destinations.add((path, link.path))
                         if link.fragment:
-                            fragments.add((path, link.path, unquote(link.fragment)))
+                            fragments.add((path, link.path, link.fragment))
                 directives = page.robots_headers + [
                     a.get("content", "") for tag, a in page.tags
                     if tag == "meta" and a.get("name", "").lower() in ("robots", "googlebot")
@@ -1428,6 +1449,12 @@ class ProductionSEO(unittest.TestCase):
                 ids = [a["id"] for _, a in page.tags if a.get("id")]
                 targets[path] = set(ids)
                 self.assertEqual(len(ids), len(targets[path]), "Repeated HTML id")
+                if path == "/molecular-atlas":
+                    atlas_records.update(a["data-atlas-record"] for tag, a in page.tags if tag == "article" and "data-atlas-record" in a)
+                    for tag, a in page.tags:
+                        if tag == "a" and "data-registry-identifier" in a:
+                            kind, value = a["data-registry-identifier"].split(":", 1)
+                            atlas_queries.add(registry_labels[kind] + " " + value)
                 if path.startswith("/compare/"):
                     heading, = re.findall(r"<h1[^>]*>(.*?)</h1>", page.html, re.S)
                     self.assertNotIn(heading, pair_headings)
@@ -1451,7 +1478,7 @@ class ProductionSEO(unittest.TestCase):
                     if path.startswith("/classes/") and destination.startswith("/compare/"):
                         class_comparisons.append(destination)
                     if link.fragment:
-                        fragments.add((path, destination, unquote(link.fragment)))
+                        fragments.add((path, destination, link.fragment))
                     if not link.query and "nofollow" not in attrs.get("rel", "").lower().split():
                         edges[path].add(destination)
                 self.assertEqual(meta["og:url"].rstrip("/"), url.rstrip("/"))
@@ -1540,8 +1567,19 @@ class ProductionSEO(unittest.TestCase):
             self.assertIn(destination, targets, (source, destination))
         for source, destination in unindexed:
             edges[source].discard(destination)
-        for source, destination, anchor in sorted(fragments):
-            self.assertIn(anchor, targets.get(destination, set()), (source, destination, anchor))
+        for source, destination, fragment in sorted(fragments):
+            # The atlas has a single client-side view namespace. Generated deep links
+            # must name exactly one filed record or checked registry query, and the
+            # actual search region must exist. Other fragments remain literal IDs.
+            if destination == "/molecular-atlas" and fragment.startswith("atlas-search?"):
+                self.assertIn("atlas-search", targets[destination])
+                params = parse_qs(fragment.partition("?")[2], keep_blank_values=True, strict_parsing=True)
+                self.assertIn(set(params), ({"record"}, {"query"}), (source, destination, fragment))
+                key, = params
+                value, = params[key]
+                self.assertIn(value, atlas_records if key == "record" else atlas_queries, (source, destination, fragment))
+            else:
+                self.assertIn(unquote(fragment), targets.get(destination, set()), (source, destination, fragment))
         for path in ("/clinical-research", "/explore", "/regulatory", "/molecular-reference"):
             self.assertTrue(any(link.startswith("/compounds/") for link in edges[path]), path)
 

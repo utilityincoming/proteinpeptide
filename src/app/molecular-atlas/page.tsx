@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { RegistryReferences } from "@/components/RegistryReferences";
-import { MolecularRelationships } from "@/components/MolecularRelationships";
+import { AtlasRelatedRecords, MolecularRelationships } from "@/components/MolecularRelationships";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { BackboneSchematic } from "@/components/BackboneSchematic";
 import { atlasComparisonPairs, atlasRelatedComparisons } from "@/lib/comparison-architecture";
@@ -37,6 +37,7 @@ export default function MolecularAtlasPage() {
         <span><span aria-hidden="true" className="inline-block h-2 w-6 rounded-t-full border-t-2 border-reference align-middle mr-2" />Cyclic link / ring closure</span>
         <span><span aria-hidden="true" className="inline-block size-2 rounded-full bg-reference align-middle mr-2" />Marked residue or modification</span>
       </div>
+      <AtlasDirectory directories={<>
       <details className="mt-4 border-b border-rule">
         <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Compare illustrated structures ({comparisons.length})</summary>
         <nav aria-label="Illustrated comparisons" className="pb-4">
@@ -56,12 +57,13 @@ export default function MolecularAtlasPage() {
         </nav>
       </details>
       <MolecularRelationships />
-      <AtlasDirectory entries={entries.map(({ record, architecture, index }) => {
+      </>} entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
         const count = architecture.tracks.reduce((total, track) => total + track.residues.length, 0);
         const related = relationships.get(record.slug) ?? [];
         return {
           ...index,
+          name: record.name,
           card: (
             <article data-atlas-record={record.slug} className="flex min-w-0 flex-1 flex-col rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
               <h3 className="font-serif text-xl leading-tight [overflow-wrap:anywhere]">
@@ -96,6 +98,7 @@ export default function MolecularAtlasPage() {
                 <Link href={path + "#claim-" + architecture.sequenceClaimId} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Sequence reference</Link>
               </div>
               <RegistryReferences slug={record.slug} identifiers={index.registryIdentifiers ?? []} compact />
+              <AtlasRelatedRecords recordSlug={record.slug} />
               {related.length > 0 && <details className="border-t border-rule">
                 <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-nitrogen">Related comparisons ({related.length})</summary>
                 <ul className="space-y-2 pb-2">

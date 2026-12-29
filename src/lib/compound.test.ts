@@ -3162,3 +3162,27 @@ test("checked registry identifiers provide exact discovery without inferred iden
   }
   assert.deepEqual(searchCatalog(search, {...emptyFilters, q:"PDB 3LRI", category:getCompound("insulin")!.molecularClass}), []);
 });
+
+import { atlasQueryHref, atlasRecordHref, atlasViewHash, emptyAtlasView, filterAtlasView, parseAtlasView } from "./atlas-view";
+
+test("atlas views share exact record, registry and motif context through fragments", () => {
+  const entries = molecularAtlas().map(entry => entry.index);
+  const view = { record: "hgh", filters: { ...emptyAtlasFilters, query: "UniProtKB P01241", motif: "F L R" } };
+  assert.deepEqual(parseAtlasView(atlasViewHash(view)), view);
+  assert.equal(atlasRecordHref("insulin"), "/molecular-atlas#atlas-search?record=insulin");
+  assert.equal(atlasQueryHref("PDB 3LRI"), "/molecular-atlas#atlas-search?query=PDB+3LRI");
+  assert.equal(parseAtlasView("#molecular-relationships"), undefined);
+  assert.deepEqual(parseAtlasView("#atlas-search"), emptyAtlasView);
+  assert.deepEqual(parseAtlasView("#atlas-search?record=insulin&unknown=ignored")?.filters, emptyAtlasFilters);
+  assert.equal(parseAtlasView("#atlas-search?record=..%2Fhgh")?.record, "");
+  assert.equal(parseAtlasView("#atlas-search?topology=not-a-topology")?.filters.topology, "");
+  assert.equal(parseAtlasView("#atlas-search?query=" + "x".repeat(300))?.filters.query.length, 256);
+  assert.equal(atlasViewHash(emptyAtlasView), "#atlas-search");
+  assert.equal(filterAtlasView(entries, emptyAtlasView).length, 125);
+  assert.deepEqual(filterAtlasView(entries, {...emptyAtlasView, record:"insulin"}).map(entry=>entry.slug), ["insulin"]);
+  assert.deepEqual(filterAtlasView(entries, {...emptyAtlasView, record:"not-in-catalog"}), []);
+  assert.deepEqual(filterAtlasView(entries, {...emptyAtlasView, filters:{...emptyAtlasFilters,query:"UniProtKB P01241"}}).map(entry=>entry.slug).sort(), ["hgh","hgh-fragment-176-191"]);
+  assert.deepEqual(filterAtlasView(entries, view).map(entry=>entry.slug), ["hgh"]);
+  assert.deepEqual(filterAtlasView(entries, {...view, record:"insulin"}), []);
+  assert.deepEqual(filterAtlasView(entries, {...emptyAtlasView, record:"oxytocin", filters:{...emptyAtlasFilters,motif:"C Y I"}}).map(entry=>entry.slug), ["oxytocin"]);
+});
