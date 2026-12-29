@@ -231,7 +231,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("All aligned residue tokens match.", block)
                     self.assertIn("Free C-terminal carboxyl group", block)
                     self.assertIn("C-terminal amide", block)
-        self.assertNotIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-ferritin-light").html)
+        self.assertNotIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-mitochondrial-ferritin").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
         self.assertEqual(len(set(links)), 117)
@@ -1112,7 +1112,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn('data-architecture-feature="ring"', figure)
                     self.assertIn("Solid arcs denote cited cyclic links.", figure)
                     self.assertNotIn("Dashed lines denote cited disulfide links.", figure)
-        self.assertNotIn("data-molecular-architecture=", Page("/compounds/ferritin-heavy").html)
+        self.assertNotIn("data-molecular-architecture=", Page("/compounds/mitochondrial-ferritin").html)
 
     def test_mass_caveats_are_visible(self):
         for slug, claim, note in (("insulin-aspart", "insulin-aspart-pubchem", "takes its mass from the label"),
