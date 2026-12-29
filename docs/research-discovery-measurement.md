@@ -53,3 +53,5 @@ PR 271 adds the `hematopoietic` cohort to existing discovery surfaces. Reviewed 
 PR 272 adds the `cardiac` cohort and the existing cardiac troponin comparison to structural discovery. No new indexable routes or custom events.
 
 PR 273 adds the `regulatory` cohort (two records; 102 total atlas entries). Keep the cohort separate from prior releases. No new indexed comparisons or custom discovery events.
+
+PR 274 adds the `identity` cohort (six records; 108 total atlas entries). 126 existing indexed comparisons provide 252 reciprocal links. No new indexation or custom events.
