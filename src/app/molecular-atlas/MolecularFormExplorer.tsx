@@ -154,8 +154,7 @@ export function MolecularFormExplorer() {
       setStatus("error");
     }
   }
-  return <section id="molecular-forms" aria-labelledby="molecular-forms-title" className="mt-4 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
-    <h2 id="molecular-forms-title" className="font-serif text-xl text-ink">Molecular form and proteoform explorer</h2>
+  return <div>
     <p className="mt-1 text-sm leading-relaxed text-ink-soft">Compare the filed backbone, precursor scope, molecular form and independently cited mass. Related forms are only identified when a source-backed relationship is already filed.</p>
     <div className="mt-3 flex flex-wrap items-center gap-x-4">
       {!data && <button data-form-explorer-open="" type="button" disabled={status === "loading"} onClick={open} className="min-h-11 rounded-md border border-rule bg-paper px-3 py-2 text-sm font-semibold text-nitrogen hover:border-nitrogen focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-nitrogen">{status === "loading" ? "Loading form inventory…" : status === "error" ? "Retry form explorer" : "Open form explorer"}</button>}
@@ -165,5 +164,5 @@ export function MolecularFormExplorer() {
     {status === "error" && <p role="alert" className="mt-2 text-sm text-ink-soft">The form inventory could not be loaded. Retry or use the download.</p>}
     {data && <Explorer data={data} />}
     <p className="mt-3 text-xs leading-relaxed text-muted">A backbone sequence or mass does not fully define a proteoform. The inventory does not assign unfiled modifications, glycan occupancy, assembly mass, formulation equivalence or biological activity. No mass difference is calculated between potentially different source forms.</p>
-  </section>;
+  </div>;
 }

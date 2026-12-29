@@ -26,17 +26,20 @@ function Relationship({ edge, recordSlug }: { edge: MolecularRelationship; recor
   );
 }
 
-export function MolecularRelationships({ recordSlug, pairSlug }: { recordSlug?: string; pairSlug?: string }) {
+export function MolecularRelationships({ recordSlug, pairSlug, embedded = false }: { recordSlug?: string; pairSlug?: string; embedded?: boolean }) {
   const edges = relationships.filter(edge => {
     const endpoints = [edge.from.slug, edge.to.slug];
     return (!recordSlug || endpoints.includes(recordSlug)) && (!pairSlug || endpoints.includes(pairSlug));
   });
   if (!edges.length) return null;
-  return (
-    <details id="molecular-relationships" className="mt-4 border-t border-rule">
-      <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">{`Molecular relationships (${edges.length})`}</summary>
+  const contents = <>
       <p className="text-sm leading-relaxed text-ink-soft">Selected relationships supported by checked catalog references. Sequence matches, shared reference hormones and assembly membership do not establish chemical, functional or clinical equivalence.</p>
       <ul className="mt-2">{edges.map(edge => <Relationship key={edge.id} edge={edge} recordSlug={pairSlug ? undefined : recordSlug} />)}</ul>
+    </>;
+  return embedded ? <div>{contents}</div> : (
+    <details id="molecular-relationships" className="mt-4 border-t border-rule">
+      <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">{`Molecular relationships (${edges.length})`}</summary>
+      {contents}
     </details>
   );
 }

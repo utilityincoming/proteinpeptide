@@ -43,13 +43,13 @@ export default function MolecularAtlasPage() {
         <span><span aria-hidden="true" className="inline-block h-2 w-6 rounded-t-full border-t-2 border-reference align-middle mr-2" />Cyclic link / ring closure</span>
         <span><span aria-hidden="true" className="inline-block size-2 rounded-full bg-reference align-middle mr-2" />Marked residue or modification</span>
       </div>
-      <AtlasDirectory motifComparisons={comparisons.map(pair => ({ first: pair.first.slug, second: pair.second.slug, pair: pair.slugs }))} directories={<>
-      <details className="mt-4 border-b border-rule">
-        <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">Compare illustrated structures ({comparisons.length})</summary>
-        <nav aria-label="Illustrated comparisons" className="pb-4">
+      <AtlasDirectory motifComparisons={comparisons.map(pair => ({ first: pair.first.slug, second: pair.second.slug, pair: pair.slugs }))} panels={{
+        "atlas-comparisons": <div>
+          <p className="mb-3 text-sm text-muted">{comparisons.length} reviewed comparative architecture panels.</p>
+        <nav aria-label="Illustrated comparisons">
           {families.map(family => (
-            <section key={family} className="mt-4">
-              <h2 className="font-serif text-xl">{CLASS_META[family].label}</h2>
+            <section key={family} className="mt-4 first:mt-0">
+              <h3 className="font-serif text-xl">{CLASS_META[family].label}</h3>
               <ul className="mt-2 grid gap-x-6 sm:grid-cols-2">
                 {comparisons.filter(pair => pair.first.molecularClass === family).map(pair => (
                   <li key={pair.slugs}>
@@ -61,18 +61,16 @@ export default function MolecularAtlasPage() {
             </section>
           ))}
         </nav>
-      </details>
-      <MolecularChemistryExplorer />
-      <MolecularFormExplorer />
-      <MolecularRelationships />
-      <section id="knowledge-graph" aria-labelledby="knowledge-graph-heading" className="mt-4 scroll-mt-36 border-y border-rule py-4 text-sm">
-        <h2 id="knowledge-graph-heading" className="font-serif text-xl text-ink">Scientific knowledge graph</h2>
+        </div>,
+        "molecular-chemistry": <MolecularChemistryExplorer />,
+        "molecular-forms": <MolecularFormExplorer />,
+        "molecular-relationships": <MolecularRelationships embedded />,
+        "knowledge-graph": <div className="text-sm">
         <p className="mt-1 leading-relaxed text-ink-soft">Version {graph.schemaVersion} · {graph.summary.nodeCount} nodes and {graph.summary.edgeCount} edges from the checked catalog. Class membership is an editorial filing category; biological relationships are limited to the explicitly filed references.</p>
         <a href={graphPath} download="molecular-graph.json" className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Download graph (JSON)</a>
         <KnowledgeGraphExplorer />
-        <Link href="/method#evidence-coverage" prefetch={false} className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">Explore catalog evidence coverage →</Link>
-      </section>
-      </>} entries={entries.map(({ record, architecture, index }) => {
+        </div>,
+      }} entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
         const count = architecture.tracks.reduce((total, track) => total + track.residues.length, 0);
         const related = relationships.get(record.slug) ?? [];

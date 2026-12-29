@@ -1,4 +1,5 @@
 import { ToolJsonLd } from "@/components/ToolJsonLd";
+import { AtlasWorkspaceLinks } from "@/components/AtlasWorkspaceLinks";
 import Link from "next/link";
 import { ToolNav } from "@/components/ResearchTools";
 import { Suspense } from "react";
@@ -30,11 +31,7 @@ export default function MolecularReference() {
         <Link href="/compounds/insulin" className="text-nitrogen underline">insulin</Link> and preserves modified residues for{" "}
         <Link href="/compounds/ghrp-2" className="text-nitrogen underline">GHRP-2</Link>.
       </p>
-      <Link href="/molecular-atlas" prefetch={false} className="mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">Browse the illustrated molecular atlas →</Link>
-      <p className="mb-3 text-sm"><Link href="/molecular-atlas#knowledge-graph" prefetch={false} className="text-nitrogen underline underline-offset-4">Scientific knowledge graph and JSON export</Link></p>
-      <p className="mb-3 text-sm"><Link href="/molecular-atlas#shared-motifs" prefetch={false} className="text-nitrogen underline underline-offset-4">Find shared residue windows across the atlas</Link></p>
-      <p className="mb-3 text-sm"><Link href="/molecular-atlas#molecular-chemistry" prefetch={false} className="text-nitrogen underline underline-offset-4">Explore filed molecular chemistry</Link></p>
-      <p className="mb-3 text-sm"><Link href="/molecular-atlas#molecular-forms" prefetch={false} className="text-nitrogen underline underline-offset-4">Compare filed molecular forms and precursor scope</Link></p>
+      <div className="my-4"><AtlasWorkspaceLinks /></div>
       <Suspense fallback={<p>Loading records…</p>}><Inspector records={records} /></Suspense>
     </div>
   );
