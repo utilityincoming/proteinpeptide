@@ -2,6 +2,8 @@ import dois from "../src/lib/pubmed-dois.json" with { type: "json" };
 import { comparisonModified } from "../src/lib/compare-pairs.ts";
 // Run with tsx against the same production projection used by Next.
 import { GET as catalog } from "../src/app/catalog.json/route.ts";
+import { GET as graphExport } from "../src/app/molecular-graph.json/route.ts";
+import { knowledgeGraphReport } from "../src/lib/knowledge-graph.ts";
 import { GET as search } from "../src/app/catalog-search/route.ts";
 import { compounds } from "../src/lib/catalog.ts";
 import { citedClaims, tiersPresent } from "../src/lib/compound.ts";
@@ -85,6 +87,14 @@ for (const { first, second, slugs } of pairs) {
     fail(slugs, "missing or inconsistent Article.dateModified");
   }
 }
+const graphReport = knowledgeGraphReport(compounds);
+for (const issue of graphReport.errors) fail("knowledge graph", issue);
+if (!graphReport.errors.length) {
+  const graphResponse = graphExport();
+  if (graphResponse.headers.get("X-Robots-Tag") !== "noindex" || JSON.stringify(await graphResponse.json()) !== JSON.stringify(graphReport.graph))
+    fail("knowledge graph", "inconsistent dataset response");
+}
+console.log(`Knowledge graph: ${graphReport.graph.summary.nodeCount} nodes and ${graphReport.graph.summary.edgeCount} edges.`);
 const structural = structuralProvenanceReport(compounds);
 for (const issue of structural.errors) fail("structural provenance", issue);
 const relationships = molecularRelationshipReport(compounds);

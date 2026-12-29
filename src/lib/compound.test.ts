@@ -3186,3 +3186,49 @@ test("atlas views share exact record, registry and motif context through fragmen
   assert.deepEqual(filterAtlasView(entries, {...view, record:"insulin"}), []);
   assert.deepEqual(filterAtlasView(entries, {...emptyAtlasView, record:"oxytocin", filters:{...emptyAtlasFilters,motif:"C Y I"}}).map(entry=>entry.slug), ["oxytocin"]);
 });
+
+import { knowledgeGraph, knowledgeGraphReport, validateKnowledgeGraph } from "./knowledge-graph";
+import { GET as graphExport } from "../app/molecular-graph.json/route";
+
+test("scientific knowledge graph projects checked catalog identities, evidence and relationships deterministically", async () => {
+  const {graph, errors} = knowledgeGraphReport(compounds);
+  assert.deepEqual(errors, []);
+  assert.equal(graph.schemaVersion, 1);
+  assert.deepEqual(graph.summary, {
+    nodes:{compound:125,catalog_class:15,registry_identifier:135,reference_claim:262},
+    edges:{catalog_membership:125,checked_reference:262,sequence_reference:125,annotation_reference:133,precursor_reference:52,registry_reference:136,molecular_relationship:19},
+    nodeCount:537,edgeCount:852,
+  });
+  assert.deepEqual(knowledgeGraph([...compounds].reverse()), graph);
+  assert.deepEqual(validateKnowledgeGraph(graph), []);
+  const fromGraph = new Map(graph.nodes.map(node => [node.id,node]));
+  for (const node of graph.nodes) {
+    if (node.type === "reference_claim") {
+      const owner = fromGraph.get(node.compoundId);
+      assert.equal(owner?.type, "compound");
+      if (owner?.type !== "compound") throw new Error("Missing reference owner");
+      const claim = getCompound(owner.slug)!.claims.find(c=>c.id===node.claimId)!;
+      assert.equal(claim.tier, "reference");
+      assert.equal(claim.checkedOn,node.checkedOn);
+      assert.equal(claim.url,node.sourceUrl);
+      assert.equal(claim.date,node.date);
+      assert.notEqual(claim.placeholder,true);
+    }
+  }
+  const parent = graph.edges.filter(edge=>edge.type==="registry_reference" && edge.to==="identifier:uniprot:P01241");
+  assert.equal(parent.length,2);
+  assert.ok(parent.some(edge=>edge.type==="registry_reference" && edge.from==="compound:hgh-fragment-176-191" && edge.scope==="Parent protein reference"));
+  const precursor = graph.edges.find(edge=>edge.type==="precursor_reference" && edge.from==="compound:palifermin");
+  assert.ok(precursor?.type==="precursor_reference" && precursor.scope==="parent_protein" && precursor.count===194);
+  const relationship = graph.edges.find(edge=>edge.type==="molecular_relationship" && edge.from==="compound:filgrastim" && edge.to==="compound:pegfilgrastim");
+  assert.ok(relationship?.type==="molecular_relationship" && relationship.evidence.includes("claim:pegfilgrastim:pegfilgrastim-attachment"));
+  assert.ok(!graph.edges.some(e => e.type==="molecular_relationship" && (e.from==="compound:abaloparatide" || e.to==="compound:abaloparatide")));
+  const invalid = {...graph,edges:graph.edges.map(edge=>edge===relationship && edge.type==="molecular_relationship"?{...edge,evidence:["claim:insulin:insulin-uniprot"]}:edge)};
+  assert.ok(validateKnowledgeGraph(invalid).some(e=>e.includes("invalid or duplicate molecular relationship")));
+  const missing = knowledgeGraphReport(compounds.map(record=>record.slug==="pegfilgrastim"?{...record,claims:record.claims.filter(c=>c.id!=="pegfilgrastim-attachment")}:record));
+  assert.ok(missing.errors.length);
+  assert.ok(!missing.graph.edges.some(e=>e.id===relationship?.id));
+  const response = graphExport();
+  assert.equal(response.headers.get("X-Robots-Tag"),"noindex");
+  assert.deepEqual(await response.json(),JSON.parse(JSON.stringify(graph)));
+});

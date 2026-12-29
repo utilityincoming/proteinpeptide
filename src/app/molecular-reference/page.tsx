@@ -31,6 +31,7 @@ export default function MolecularReference() {
         <Link href="/compounds/ghrp-2" className="text-nitrogen underline">GHRP-2</Link>.
       </p>
       <Link href="/molecular-atlas" prefetch={false} className="mb-2 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">Browse the illustrated molecular atlas →</Link>
+      <p className="mb-3 text-sm"><Link href="/molecular-atlas#knowledge-graph" prefetch={false} className="text-nitrogen underline underline-offset-4">Scientific knowledge graph and JSON export</Link></p>
       <Suspense fallback={<p>Loading records…</p>}><Inspector records={records} /></Suspense>
     </div>
   );
