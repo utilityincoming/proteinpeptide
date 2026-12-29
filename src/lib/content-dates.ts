@@ -5,7 +5,8 @@ import { compounds } from "./catalog";
 // Update only the affected paths when their published content changes.
 export const contentDates: Readonly<Record<string, string>> = {
   ...Object.fromEntries(trials.map(trial => [trial.path, "2026-12-16"])),
-  "/topics": "2026-12-27",
+  "/topics": "2026-12-28",
+  "/topics/vascular-signaling-and-melanocortins": "2026-12-28",
   "/topics/promid-and-clarinet": "2026-12-16",
   "/topics/glucagon-crossover-trial": "2026-12-16",
   "/topics/weekly-trial-measures": "2026-12-16",

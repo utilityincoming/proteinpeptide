@@ -34,6 +34,33 @@ type Guide = {
 
 const topics: Guide[] = [
   {
+    area: "Hormones and reproduction",
+    slug: "vascular-signaling-and-melanocortins",
+    title: "Vascular signaling, PDE5 and melanocortin agonists",
+    searchDescription: "How do nitric oxide, L-arginine, L-citrulline, vascular redox proteins and melanocortin signaling differ? Read the human evidence and safety limits.",
+    description: "Nitric oxide supports vascular relaxation through cyclic GMP. PDE5 inhibitors preserve that signal, while melanocortin agonists act through a separate receptor system. These mechanisms do not establish a combination treatment.",
+    question: "What separates vascular response, sexual desire and experimental combination evidence?",
+    reading: "Endothelial and neuronal nitric oxide synthases use L-arginine; L-citrulline can be converted back to arginine. Soluble guanylate cyclase produces cyclic GMP in response to nitric oxide, and PDE5 breaks it down. SOD1, SOD2 and SOD3 remove superoxide in different cellular compartments; SOD3 is relevant to extracellular nitric oxide availability, but this is not evidence that ingesting the enzyme improves circulation. Hemoglobin transports oxygen, ferritin stores iron and catalase handles peroxide. None of these protein roles identifies an on-demand vasodilator.",
+    pairs: ["sod2-vs-sod3", "bremelanotide-vs-melanotan-ii"],
+    checks: [
+      "A 2019 meta-analysis of ten randomized trials (540 participants with mild to moderate erectile dysfunction) reported improvements in erectile-function measures with arginine; sexual desire did not improve. A small 24-person single-blind study of citrulline used sequential month-long phases, not event-timed administration. A later network meta-analysis evaluated arginine alongside tadalafil and carnitine derivatives alongside sildenafil; indirect estimates do not establish head-to-head superiority, combination safety or acute timing.",
+      "A 2005 randomized crossover pilot in 19 men who reported prior PDE5 inhibitor response compared intranasal PT-141 plus sildenafil with sildenafil alone and placebo. Instrument-recorded erectile response was greater with the combination. The small, short-term trial did not establish long-term safety, a modern injectable formulation, timing for combination use or efficacy with other melanocortin agonists.",
+      "Receptor potency is not clinical benefit. Bremelanotide is authorized in the United States for acquired generalized low sexual desire in a defined premenopausal population, not for erectile dysfunction or sexual performance. It can temporarily raise blood pressure and reduce heart rate; its label excludes uncontrolled hypertension and known cardiovascular disease.",
+      "PDE5 inhibitors can lower blood pressure. Sildenafil is contraindicated with organic nitrates or nitrites and guanylate cyclase stimulators such as riociguat. Opposing blood-pressure effects do not prove that agents cancel each other safely. No evidence-supported sequence or timing schedule was identified for combining amino acids, PDE5 inhibitors and potent or experimental melanocortin peptides. Discuss medication interactions and cardiovascular risk with a clinician.",
+    ],
+    sources: [
+      { label: "Nitric oxide synthases: regulation and function", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3345541/" },
+      { label: "Superoxide dismutases and vascular function", href: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3151424/" },
+      { label: "Arginine randomized-trial meta-analysis · PMID 30770070", href: "https://pubmed.ncbi.nlm.nih.gov/30770070/" },
+      { label: "Citrulline single-blind study · PMID 21195829", href: "https://pubmed.ncbi.nlm.nih.gov/21195829/" },
+      { label: "Nutraceutical interventions network meta-analysis · PMID 39279185", href: "https://pubmed.ncbi.nlm.nih.gov/39279185/" },
+      { label: "Historical PT-141 and sildenafil crossover pilot · PMID 15833522", href: "https://pubmed.ncbi.nlm.nih.gov/15833522/" },
+      { label: "EAU erectile dysfunction guideline", href: "https://uroweb.org/guidelines/sexual-and-reproductive-health/chapter/management-of-erectile-dysfunction" },
+      { label: "FDA Vyleesi prescribing information", href: "https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/210557s005lbl.pdf" },
+      { label: "DailyMed sildenafil contraindications", href: "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=cac4f544-536c-4886-a379-99eed2d35240" },
+    ],
+  },
+  {
     area: "Transport and cell biology",
     slug: "ferritin-subunits",
     title: "Ferritin heavy and light chains",
@@ -898,7 +925,8 @@ const readingGroups = [
   ["renin-and-angiotensinogen", "reproductive-hormone-precursors"],
   ["phosphate-hormones", "acidic-and-basic-fgf"],
   ["insulin-analogs", "insulin-time-action", "insulin-trial-endpoints"],
-  ["melanocortin-agonists", "fragment-vs-analog", "reading-registry-records"],
+  ["melanocortin-agonists", "fragment-vs-analog", "reading-registry-records", "vascular-signaling-and-melanocortins"],
+  ["superoxide-and-peroxide", "superoxide-dismutase-locations", "vascular-signaling-and-melanocortins"],
   ["mitochondrial-peptides", "mitochondrial-iron-storage"],
   ["glp-1-agonists", "incretin-sequences", "metabolic-trial-design"],
   ["growth-hormone-secretagogues", "ghrh-vs-ghrp", "growth-hormone-sequences", "peptide-half-life"],

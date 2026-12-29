@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-28",
   "scope": "Offline candidate material only; never runtime-import this manifest or interpret drafts as verified architectures.",
-  "published": 81,
+  "published": 87,
   "catalog": 125,
   "records": [
     {
@@ -404,36 +404,6 @@
       "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
     },
     {
-      "slug": "catalase",
-      "name": "Catalase",
-      "publicArchitecture": false,
-      "existingFiledCount": 526,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "catalase-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P04040/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P04040.txt",
-      "accession": "P04040",
-      "precursorCount": 527,
-      "sequenceVersion": "3",
-      "entryVersion": "256",
-      "chains": [
-        {
-          "start": 2,
-          "end": 527,
-          "sequence": "ADSRDPASDQMQHWKEQRAAQKADVLTTGAGNPVGDKLNVITVGPRGPLLVQDVVFTDEMAHFDRERIPERVVHAKGAGAFGYFEVTHDITKYSKAKVFEHIGKKTPIAVRFSTVAGESGSADTVRDPRGFAVKFYTEDGNWDLVGNNTPIFFIRDPILFPSFIHSQKRNPQTHLKDPDMVWDFWSLRPESLHQVSFLFSDRGIPDGHRHMNGYGSHTFKLVNANGEAVYCKFHYKTDQGIKNLSVEDAARLSQEDPDYGIRDLFNAIATGKYPSWTFYIQVMTFNQAETFPFNPFDLTKVWPHKDYPLIPVGKLVLNRNPVNYFAEVEQIAFDPSNMPPGIEASPDKMLQGRLFAYPDTHRHRLGPNYLHIPVNCPYRARVANYQRDGPMCMQDNQGGAPNYYPNSFGAPEQQPSALEHSIQYSGEVRRFNTANDDNVTQVRAFYVNVLNEEQRKRLCENIAGHLKDAQIFIQKKAVKNFTEVHPDYGSHIQALLDKYNAEKPKNAIHTFVQSGSHLAAREKANL"
-        }
-      ],
-      "candidateLinks": [],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
-    },
-    {
       "slug": "darbepoetin",
       "name": "Darbepoetin alfa",
       "publicArchitecture": false,
@@ -492,66 +462,6 @@
       "referencePrecursor": "MGVHECPAWLWLLLSLLSLPLGLPVLGAPPRLICDSRVLERYLLEAKEAENITTGCAEHCSLNENITVPDTKVNFYAWKRMEVGQQAVEVWQGLALLSEAVLRGQALLVNSSQPWEPLQLHVDKAVSGLRSLTTLLRALGAQKEAISPPDAASAAPLRTITADTFRKLFRVYSNFLRGKLKLYTGEACRTGDR",
       "stage": "identity-review",
       "blocker": "Native precursor is not a specific mature epoetin product; establish scope and processing."
-    },
-    {
-      "slug": "ferritin-heavy",
-      "name": "Ferritin heavy chain",
-      "publicArchitecture": false,
-      "existingFiledCount": 183,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "ferritin-heavy-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P02794/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P02794.txt",
-      "accession": "P02794",
-      "precursorCount": 183,
-      "sequenceVersion": "2",
-      "entryVersion": "264",
-      "chains": [
-        {
-          "start": 1,
-          "end": 183,
-          "sequence": "MTTASTSQVRQNYHQDSEAAINRQINLELYASYVYLSMSYYFDRDDVALKNFAKYFLHQSHEEREHAEKLMKLQNQRGGRIFLQDIKKPDCDDWESGLNAMECALHLEKNVNQSLLELHKLATDKNDPHLCDFIETHYLNEQVKAIKELGDHVTNLRKMGAPESGLAEYLFDKHTLGDSDNES"
-        }
-      ],
-      "candidateLinks": [],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
-    },
-    {
-      "slug": "ferritin-light",
-      "name": "Ferritin light chain",
-      "publicArchitecture": false,
-      "existingFiledCount": 174,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "ferritin-light-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P02792/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P02792.txt",
-      "accession": "P02792",
-      "precursorCount": 175,
-      "sequenceVersion": "2",
-      "entryVersion": "244",
-      "chains": [
-        {
-          "start": 2,
-          "end": 175,
-          "sequence": "SSQIRQNYSTDVEAAVNSLVNLYLQASYTYLSLGFYFDRDDVALEGVSHFFRELAEEKREGYERLLKMQNQRGGRALFQDIKKPAEDEWGKTPDAMKAAMALEKKLNQALLDLHALGSARTDPHLCDFLETHFLDEEVKLIKKMGDHLTNLHRLGGPEAGLGEYLFERLTLKHD"
-        }
-      ],
-      "candidateLinks": [],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
     },
     {
       "slug": "filgrastim",
@@ -1134,119 +1044,6 @@
       "notation": "Met-Gly-Val-Lys-Phe-Phe-Thr-Leu-Ser-Thr-Arg-Phe-Phe-Pro-Ser-Val-Gln-Arg-Ala-Val-Pro-Leu-Trp-Thr-Asn-Ser",
       "stage": "notation-draft",
       "blocker": "Predicted reading-frame sequence; no resolved structure asserted."
-    },
-    {
-      "slug": "sod1",
-      "name": "Superoxide dismutase 1",
-      "publicArchitecture": false,
-      "existingFiledCount": 153,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "sod1-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P00441/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P00441.txt",
-      "accession": "P00441",
-      "precursorCount": 154,
-      "sequenceVersion": "2",
-      "entryVersion": "280",
-      "chains": [
-        {
-          "start": 2,
-          "end": 154,
-          "sequence": "ATKAVCVLKGDGPVQGIINFEQKESNGPVKVWGSIKGLTEGLHGFHVHEFGDNTAGCTSAGPHFNPLSRKHGGPKDEERHVGDLGNVTADKDGVADVSIEDSVISLSGDHCIIGRTLVVHEKADDLGKGGNEESTKTGNAGSRLACGVIGIAQ"
-        }
-      ],
-      "candidateLinks": [
-        {
-          "canonicalStart": 58,
-          "canonicalEnd": 147,
-          "matureStart": 57,
-          "matureEnd": 146,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:12963370,"
-        }
-      ],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
-    },
-    {
-      "slug": "sod2",
-      "name": "Superoxide dismutase 2",
-      "publicArchitecture": false,
-      "existingFiledCount": 198,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "sod2-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P04179/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "sequence-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P04179.fasta",
-      "accession": "P04179",
-      "precursorCount": 222,
-      "sequenceVersion": null,
-      "entryVersion": null,
-      "chains": [
-        {
-          "start": 25,
-          "end": 222,
-          "sequence": "KHSLPDLPYDYGALEPHINAQIMQLHHSKHHAAYVNNLNVTEEKYQEALAKGDVTAQIALQPALKFNGGGHINHSIFWTNLSPNGGGEPKGELLEAIKRDFGSFDKFKEKLTAASVGVQGSGWGWLGFNKERGHLQIAACPNQDPLQGTTGLIPLLGIDVWEHAYYLQYKNVRPDYLKAIWNVINWENVTERYMACKK"
-        }
-      ],
-      "candidateLinks": [],
-      "excludedSourceLinks": 0,
-      "blocker": "Feature table unavailable; verify complete chain and linkage evidence."
-    },
-    {
-      "slug": "sod3",
-      "name": "Superoxide dismutase 3",
-      "publicArchitecture": false,
-      "existingFiledCount": 222,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "sod3-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P08294/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P08294.txt",
-      "accession": "P08294",
-      "precursorCount": 240,
-      "sequenceVersion": "2",
-      "entryVersion": "237",
-      "chains": [
-        {
-          "start": 19,
-          "end": 240,
-          "sequence": "WTGEDSAEPNSDSAEWIRDMYAKVTEIWQEVMQRRDDDGALHAACQVQPSATLDAAQPRVTGVVLFRQLAPRAKLDAFFALEGFPTEPNSSSRAIHVHQFGDLSQGCESTGPHYNPLAVPHPQHPGDFGNFAVRDGSLWRYRAGLAASLAGPHSIVGRAVVVHAGEDDLGRGGNQASVENGNAGRRLACCVVGVCGPGLWERQAREHSERKKRRRESECKAA"
-        }
-      ],
-      "candidateLinks": [
-        {
-          "canonicalStart": 63,
-          "canonicalEnd": 208,
-          "matureStart": 45,
-          "matureEnd": 190,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:19289127,"
-        },
-        {
-          "canonicalStart": 125,
-          "canonicalEnd": 207,
-          "matureStart": 107,
-          "matureEnd": 189,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:19289127,"
-        }
-      ],
-      "excludedSourceLinks": 0,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
     },
     {
       "slug": "tb-500",

@@ -21,6 +21,8 @@ const groups = [
   ["fgf1", "fgf2"],
   ["igfbp-1", "igfbp-3"],
   ["hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin"],
+  ["ferritin-heavy", "ferritin-light"],
+  ["sod1", "sod3"],
 ];
 
 type Residue = { position: number; token: string; chain?: string };

@@ -744,16 +744,84 @@ export const architectureGlobin: Readonly<Record<string, Architecture>> = {
   },
 };
 
+// Thirteenth cohort: ferritin chains and antioxidant enzymes.
+export const architectureRedox: Readonly<Record<string, Architecture>> = {
+  "catalase": {
+    sequenceClaimId: "catalase-mature-backbone",
+    numbering: "Mapped chain positions 1–526; canonical positions 2–527.",
+    features: [
+      marker([0, 74], "H", "Catalytic His74", "catalase-mature-backbone"),
+      marker([0, 147], "N", "Catalytic Asn147", "catalase-mature-backbone"),
+      marker([0, 357], "Y", "Heme axial Tyr357", "catalase-mature-backbone"),
+      note("Filed NADP+ contacts (mature): 193, 200, 202, 212, 236, 302, 304, 305.", "catalase-mature-backbone"),
+    ],
+  },
+  "ferritin-heavy": {
+    sequenceClaimId: "ferritin-heavy-mature-backbone",
+    numbering: "Mapped chain positions 1–183; canonical positions 1–183.",
+    features: [
+      marker([0, 28], "E", "Filed iron site · Glu28", "ferritin-heavy-mature-backbone"),
+      marker([0, 66], "H", "Filed iron site · His66", "ferritin-heavy-mature-backbone"),
+      marker([0, 108], "E", "Filed iron site · Glu108", "ferritin-heavy-mature-backbone"),
+      marker([0, 142], "Q", "Filed iron site · Gln142", "ferritin-heavy-mature-backbone"),
+      note("Glu63 also appears in the filed iron-binding annotations. The source distinguishes a 182-residue N-terminally processed alternative.", "ferritin-heavy-mature-backbone"),
+    ],
+  },
+  "ferritin-light": {
+    sequenceClaimId: "ferritin-light-mature-backbone",
+    numbering: "Mapped chain positions 1–174; canonical positions 2–175.",
+    features: [
+      marker([0, 53], "E", "Filed iron site · Glu53", "ferritin-light-mature-backbone"),
+      marker([0, 60], "E", "Filed iron site · Glu60", "ferritin-light-mature-backbone"),
+      note("Additional iron sites: mature Glu56, Glu57 and Glu63. No cage stoichiometry or iron count is implied.", "ferritin-light-mature-backbone"),
+    ],
+  },
+  "sod1": {
+    sequenceClaimId: "sod1-mature-backbone",
+    numbering: "Mapped chain positions 1–153; canonical positions 2–154.",
+    features: [
+      marker([0, 46], "H", "Cu-associated His46", "sod1-mature-backbone"),
+      marker([0, 63], "H", "Shared Cu/Zn-associated His63", "sod1-mature-backbone"),
+      marker([0, 120], "H", "Cu-associated His120", "sod1-mature-backbone"),
+      bond([0, 57], [0, 146], "Filed disulfide · Cys57–Cys146", "sod1-mature-backbone"),
+      note("Other filed metal contacts: Cu His48; Zn His71, His80 and Asp83. No metal loading is assigned.", "sod1-mature-backbone"),
+    ],
+  },
+  "sod2": {
+    sequenceClaimId: "sod2-mature-backbone",
+    numbering: "Mapped chain positions 1–198; canonical positions 25–222.",
+    features: [
+      marker([0, 26], "H", "Mn-associated His26", "sod2-manganese-sites"),
+      marker([0, 74], "H", "Mn-associated His74", "sod2-manganese-sites"),
+      marker([0, 159], "D", "Mn-associated Asp159", "sod2-manganese-sites"),
+      marker([0, 163], "H", "Mn-associated His163", "sod2-manganese-sites"),
+      note("Selected mitochondrial chain excludes positions 1–24. The deposited sequence is complete; modeled coordinates need not cover every residue.", "sod2-mature-backbone"),
+    ],
+  },
+  "sod3": {
+    sequenceClaimId: "sod3-mature-backbone",
+    numbering: "Mapped chain positions 1–222; canonical positions 19–240.",
+    features: [
+      marker([0, 96], "H", "Cu-associated His96", "sod3-mature-backbone"),
+      marker([0, 113], "H", "Shared Cu/Zn-associated His113", "sod3-mature-backbone"),
+      marker([0, 163], "H", "Cu-associated His163", "sod3-mature-backbone"),
+      bond([0, 45], [0, 190], "Filed disulfide · Cys45–Cys190", "sod3-mature-backbone"),
+      bond([0, 107], [0, 189], "Filed disulfide · Cys107–Cys189", "sod3-mature-backbone"),
+      note("Other filed contacts: Cu His98; Zn His121, His124 and Asp127. One selected extracellular chain, not the full assembly.", "sod3-mature-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug] ?? architectureRedox[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug) || Object.hasOwn(architectureRedox, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -792,5 +860,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : "globin" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : Object.hasOwn(architectureGlobin, compound.slug) ? "globin" as const : "redox" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }
