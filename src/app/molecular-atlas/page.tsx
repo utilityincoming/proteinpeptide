@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { compounds } from "@/lib/catalog";
+import { graphPath, knowledgeGraph } from "@/lib/knowledge-graph";
 import { RegistryReferences } from "@/components/RegistryReferences";
 import { AtlasRelatedRecords, MolecularRelationships } from "@/components/MolecularRelationships";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
@@ -18,6 +20,7 @@ export const metadata = pageMetadata(
 
 export default function MolecularAtlasPage() {
   const entries = molecularAtlas();
+  const graph = knowledgeGraph(compounds);
   const comparisons = atlasComparisonPairs();
   const relationships = atlasRelatedComparisons(comparisons);
   const families = [...new Set(comparisons.map(pair => pair.first.molecularClass))];
@@ -57,6 +60,11 @@ export default function MolecularAtlasPage() {
         </nav>
       </details>
       <MolecularRelationships />
+      <section id="knowledge-graph" aria-labelledby="knowledge-graph-heading" className="mt-4 scroll-mt-36 border-y border-rule py-4 text-sm">
+        <h2 id="knowledge-graph-heading" className="font-serif text-xl text-ink">Scientific knowledge graph</h2>
+        <p className="mt-1 leading-relaxed text-ink-soft">Version {graph.schemaVersion} · {graph.summary.nodeCount} nodes and {graph.summary.edgeCount} edges from the checked catalog. Class membership is an editorial filing category; biological relationships are limited to the explicitly filed references.</p>
+        <a href={graphPath} download="molecular-graph.json" className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Download graph (JSON)</a>
+      </section>
       </>} entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
         const count = architecture.tracks.reduce((total, track) => total + track.residues.length, 0);

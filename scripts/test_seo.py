@@ -564,6 +564,34 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/llms.txt") as response:
             self.assertIn(ORIGIN + "/molecular-atlas", response.read().decode())
 
+    def test_molecular_knowledge_graph(self):
+        with urlopen(LOCAL + "/molecular-graph.json") as response:
+            self.assertIn("application/json", response.headers.get("Content-Type", ""))
+            self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex")
+            graph = json.load(response)
+        self.assertEqual(graph["schemaVersion"], 1)
+        self.assertEqual(graph["datasetUrl"], ORIGIN + "/molecular-graph.json")
+        self.assertEqual(len(graph["nodes"]), 537)
+        self.assertEqual(len(graph["edges"]), 852)
+        nodes = {node["id"]: node for node in graph["nodes"]}
+        self.assertEqual(len(nodes), len(graph["nodes"]))
+        self.assertEqual(len({edge["id"] for edge in graph["edges"]}), len(graph["edges"]))
+        for edge in graph["edges"]:
+            self.assertIn(edge["from"], nodes)
+            self.assertIn(edge["to"], nodes)
+            for evidence in edge.get("evidence", []):
+                self.assertEqual(nodes[evidence]["type"], "reference_claim")
+        self.assertEqual(sum(node["type"] == "compound" for node in nodes.values()), 125)
+        self.assertEqual(sum(edge["type"] == "molecular_relationship" for edge in graph["edges"]), 19)
+        atlas = Page("/molecular-atlas")
+        self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-graph.json" and "download" in a for tag, a in atlas.tags))
+        for path in ("/molecular-reference", "/tools"):
+            self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-atlas#knowledge-graph" for tag, a in Page(path).tags))
+        with urlopen(LOCAL + "/llms.txt") as response:
+            self.assertIn(ORIGIN + "/molecular-graph.json", response.read().decode())
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            self.assertNotIn(ORIGIN + "/molecular-graph.json", response.read().decode())
+
     def test_atlas_discovery_links(self):
         atlas = Page("/molecular-atlas")
         self.assertTrue(any(a.get("id") == "atlas-search" for _, a in atlas.tags))

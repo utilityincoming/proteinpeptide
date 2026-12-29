@@ -17,6 +17,7 @@ export function GET() {
     `- [Research tools](${absoluteUrl("/tools")}): Browse research tools and open examples`,
     `- [Compound explorer](${absoluteUrl("/explore")}): Filter and compare records by evidence and molecular data`,
     `- [Molecular reference](${absoluteUrl("/molecular-reference")}): Look up cited molar masses and inspect sequence positions`,
+    `- [Scientific knowledge graph JSON](${absoluteUrl("/molecular-graph.json")}): Versioned catalog identities, explicitly filed structural relationships and checked reference claims`,
     `- [Molecular architecture atlas](${absoluteUrl("/molecular-atlas")}): Browse source-linked backbone diagrams and structural features`,
     `- [U.S. regulatory status explorer](${absoluteUrl("/regulatory")}): Browse catalog labels and linked FDA and DailyMed citations`,
     `- [Clinical research directory](${absoluteUrl("/clinical-research")}): Search cited clinical claims by compound, source and year`,
