@@ -376,10 +376,10 @@ const entries: CatalogEntry[] = [
     claims: [
       {
         id: "fst-uniprot",
-        checkedOn: "2026-12-13",
-        scope: "UniProt gene, function and subcellular location",
+        checkedOn: "2026-12-28",
+        scope: "UniProt gene, function, selected canonical FS315 chain and subcellular location",
         tier: "reference",
-        text: "Follistatin is the product of FST, a secreted protein that binds activin.",
+        text: "Follistatin is the product of FST, a secreted protein that binds activin. UniProt maps canonical FS315 to positions 30–344, a span of 315 residues.",
         source: "UniProtKB P19883 (FST). Registry lookup.",
         date: "2026-11-20",
         url: "https://www.uniprot.org/uniprotkb/P19883/entry",

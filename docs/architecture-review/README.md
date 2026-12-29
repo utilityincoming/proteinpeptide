@@ -1,15 +1,15 @@
 # Remaining molecular architecture review — offline only
 
-This manifest is a development artifact, not a catalog or scientific publication. All 23 entries remain excluded from the public atlas until individually promoted. The 102 released-candidate records and this 23-record backlog account for all 125 catalog entries.
+This manifest is a development artifact, not a catalog or scientific publication. All 17 entries remain excluded from the public atlas until individually promoted. The 108 released-candidate records and this 17-record backlog account for all 125 catalog entries.
 
 | Stage | Count | Meaning |
 | --- | ---: | --- |
 | sequence-draft | 8 | Source sequence and candidate coordinates; feature review pending |
 | mapped-draft | 0 | Retrieved canonical source and provisional feature mappings |
-| blocked | 8 | No verified complete selected chain; explicit next source or identity blocker |
-| product-sequence-draft | 2 | Product-specific sequence transcription, full form verification pending |
-| identity-review | 2 | Precursor available, mature/product interpretation unresolved |
-| notation-draft | 3 | Filed notation with interpretation limitations |
+| blocked | 7 | No verified complete selected chain; explicit next source or identity blocker |
+| product-sequence-draft | 1 | Product-specific sequence transcription, full form verification pending |
+| identity-review | 1 | Precursor available, mature/product interpretation unresolved |
+| notation-draft | 0 | Filed notation with interpretation limitations |
 
 `remaining.json` holds sequence and notation candidates, checked catalog reference leads, source accessions and blockers. Source-specific records can be outdated or conflicting. A draft's absence of a link means no reviewed feature, not absent connectivity; no mass, glycoform or cofactor occupancy is inferred. No model-derived 3D geometry has been imported. A source transcription is not proof of structural annotation.
 

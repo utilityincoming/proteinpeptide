@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-28",
   "scope": "Offline candidate material only; never runtime-import this manifest or interpret drafts as verified architectures.",
-  "published": 102,
+  "published": 108,
   "catalog": 125,
   "records": [
     {
@@ -65,23 +65,6 @@
       "blocker": "Resolve recombinant PDGF-B chain boundaries and disulfide-linked assembly from its product-specific source."
     },
     {
-      "slug": "calcitonin",
-      "name": "Calcitonin",
-      "publicArchitecture": false,
-      "existingFiledCount": null,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "calcitonin-pubchem",
-          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/16220016",
-          "checkedOn": "2026-12-14"
-        }
-      ],
-      "stage": "blocked",
-      "source": "https://www.uniprot.org/uniprotkb/p01258",
-      "blocker": "Catalog registry is salmon calcitonin; human CALCA source is not interchangeable. Confirm intended species, amidation and bridge."
-    },
-    {
       "slug": "darbepoetin",
       "name": "Darbepoetin alfa",
       "publicArchitecture": false,
@@ -140,69 +123,6 @@
       "referencePrecursor": "MGVHECPAWLWLLLSLLSLPLGLPVLGAPPRLICDSRVLERYLLEAKEAENITTGCAEHCSLNENITVPDTKVNFYAWKRMEVGQQAVEVWQGLALLSEAVLRGQALLVNSSQPWEPLQLHVDKAVSGLRSLTTLLRALGAQKEAISPPDAASAAPLRTITADTFRKLFRVYSNFLRGKLKLYTGEACRTGDR",
       "stage": "identity-review",
       "blocker": "Native precursor is not a specific mature epoetin product; establish scope and processing."
-    },
-    {
-      "slug": "filgrastim",
-      "name": "Filgrastim",
-      "publicArchitecture": false,
-      "existingFiledCount": null,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "gcsf-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P09919/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "source": "https://www.pmda.go.jp/files/000217653.pdf#page=162",
-      "chains": [
-        {
-          "sequence": "MTPLGPASSLPQSFLKCLEQVRKIQGDGAALQEKLCATYKLCHPEELVLLGHSLGIPWAPLSSCSPSQALQLAGCLSQLHSGLFLYQGLLQALEGISPELGPTLDTLQLDVADFATTIWQQMEELGMAPALQPTQGAMPAFASAFQRRAGGVLVASHLQSFLEVSYRVLRHLAQP"
-        }
-      ],
-      "stage": "product-sequence-draft",
-      "blocker": "Recheck pharmacopeial sequence, exact disulfides and form against label."
-    },
-    {
-      "slug": "follistatin",
-      "name": "Follistatin",
-      "publicArchitecture": false,
-      "existingFiledCount": null,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "fst-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P19883/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "source": "https://seq2fun.dcmb.med.umich.edu/HPmod/data/P19883/",
-      "referencePrecursor": "MVRARHQPGGLCLLLLLLCQFMEDRSAQAGNCWLRQAKNGRCQVLYKTELSKEECCSTGRLSTSWTEEDVNDNTLFKWMIFNGGAPNCIPCKETCENVDCGPGKKCRMNKKNKPRCVCAPDCSNITWKGPVCGLDGKTYRNECALLKARCKEQPELEVQYQGRCKKTCRDVFCPGSSTCVVDQTNNAYCVTCNRICPEPASSEQYLCGNDGVTYSSACHLRKATCLLGRSIGLAYEGKCIKAKSCEDIQCTGGKKCLWDFKVGRGRCSLCDELCPDSKSDEPVCASDNATYASECAMKEAACSSGVLLEVKHSGSCNSISEDTEEEEEDEDQDYSFPISSILEW",
-      "stage": "identity-review",
-      "blocker": "Choose exact mature isoform and processing boundaries, not a generic FST precursor."
-    },
-    {
-      "slug": "humanin",
-      "name": "Humanin",
-      "publicArchitecture": false,
-      "existingFiledCount": 24,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "humanin-sequence",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/",
-          "checkedOn": "2026-12-15"
-        },
-        {
-          "id": "humanin-correction",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC60143/",
-          "checkedOn": "2026-12-15"
-        }
-      ],
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC33469/",
-      "notation": "Met-Ala-Pro-Arg-Gly-Phe-Ser-Cys-Leu-Leu-Leu-Leu-Thr-Ser-Glu-Ile-Asp-Leu-Pro-Val-Lys-Arg-Arg-Ala",
-      "stage": "notation-draft",
-      "blocker": "Predicted reading-frame sequence; no resolved structure asserted."
     },
     {
       "slug": "interferon-alfa",
@@ -415,42 +335,6 @@
       ],
       "stage": "sequence-draft",
       "blocker": "Secondary accession sequence; verify current UniProt chain and link evidence before publication."
-    },
-    {
-      "slug": "shlp2",
-      "name": "SHLP2",
-      "publicArchitecture": false,
-      "existingFiledCount": 26,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "shlp2-sequence",
-          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4925829/",
-          "checkedOn": "2026-12-12"
-        }
-      ],
-      "source": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4925829/",
-      "notation": "Met-Gly-Val-Lys-Phe-Phe-Thr-Leu-Ser-Thr-Arg-Phe-Phe-Pro-Ser-Val-Gln-Arg-Ala-Val-Pro-Leu-Trp-Thr-Asn-Ser",
-      "stage": "notation-draft",
-      "blocker": "Predicted reading-frame sequence; no resolved structure asserted."
-    },
-    {
-      "slug": "tb-500",
-      "name": "TB-500",
-      "publicArchitecture": false,
-      "existingFiledCount": 7,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "tb-500-pubchem",
-          "url": "https://pubchem.ncbi.nlm.nih.gov/compound/62707662",
-          "checkedOn": "2026-12-14"
-        }
-      ],
-      "source": "https://pubchem.ncbi.nlm.nih.gov/compound/62707662",
-      "notation": "Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH",
-      "stage": "notation-draft",
-      "blocker": "Restrict to the named acetylated seven-residue registry fragment; no full thymosin beta-4 inference."
     },
     {
       "slug": "vegf-b",

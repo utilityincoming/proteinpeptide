@@ -1046,16 +1046,90 @@ export const architectureRegulatory: Readonly<Record<string, Architecture>> = {
   },
 };
 
+export const architectureIdentity: Readonly<Record<string, Architecture>> = {
+  "calcitonin": {
+    sequenceClaimId: "calcitonin-backbone",
+    massClaimId: "calcitonin-pubchem",
+    numbering: "Salmon calcitonin; positions 1–32.",
+    features: [
+      bond([0, 1], [0, 7], "Filed disulfide · Cys1–Cys7", "calcitonin-backbone"),
+      note("Salmon sequence and C-terminal prolinamide; not human calcitonin.", "calcitonin-backbone"),
+    ],
+  },
+  "tb-500": {
+    sequenceClaimId: "tb-500-backbone",
+    massClaimId: "tb-500-pubchem",
+    numbering: "Registry fragment positions 1–7.",
+    features: [
+      marker([0, 1], "L", "N-acetyl site · Leu1", "tb-500-backbone"),
+      note("Seven-residue fragment, not full-length thymosin beta-4.", "tb-500-backbone"),
+    ],
+  },
+  "humanin": {
+    sequenceClaimId: "humanin-backbone",
+    numbering: "Registry reference positions 1–24.",
+    features: [
+      note("Defined reference sequence; no endogenous assembly is asserted.", "humanin-backbone"),
+      note("Original report's correction limits the reading-frame interpretation.", "humanin-correction"),
+    ],
+  },
+  "shlp2": {
+    sequenceClaimId: "shlp2-backbone",
+    numbering: "Registry reference positions 1–26.",
+    features: [
+      note("Defined reference sequence; no native proteoform or assembly is asserted.", "shlp2-backbone"),
+    ],
+  },
+  "filgrastim": {
+    sequenceClaimId: "filgrastim-backbone",
+    numbering: "Recombinant chain positions 1–175.",
+    features: [
+      bond([0, 37], [0, 43], "Filed disulfide · Cys37–Cys43", "filgrastim-backbone"),
+      bond([0, 65], [0, 75], "Filed disulfide · Cys65–Cys75", "filgrastim-backbone"),
+      marker([0, 1], "M", "Recombinant N-terminal methionine · Met1", "filgrastim-backbone"),
+      note("Registry-defined recombinant chain; no formulation mass assigned.", "filgrastim-backbone"),
+    ],
+  },
+  "follistatin": {
+    sequenceClaimId: "follistatin-mature-backbone",
+    numbering: "Mapped chain positions 1–315; canonical positions 30–344.",
+    features: [
+      bond([0, 3], [0, 26], "Filed disulfide · Cys3–Cys26", "follistatin-mature-backbone"),
+      bond([0, 13], [0, 59], "Filed disulfide · Cys13–Cys59", "follistatin-mature-backbone"),
+      bond([0, 27], [0, 62], "Filed disulfide · Cys27–Cys62", "follistatin-mature-backbone"),
+      bond([0, 66], [0, 77], "Filed disulfide · Cys66–Cys77", "follistatin-mature-backbone"),
+      bond([0, 71], [0, 87], "Filed disulfide · Cys71–Cys87", "follistatin-mature-backbone"),
+      bond([0, 89], [0, 121], "Filed disulfide · Cys89–Cys121", "follistatin-mature-backbone"),
+      bond([0, 93], [0, 114], "Filed disulfide · Cys93–Cys114", "follistatin-mature-backbone"),
+      bond([0, 103], [0, 135], "Filed disulfide · Cys103–Cys135", "follistatin-mature-backbone"),
+      bond([0, 139], [0, 150], "Filed disulfide · Cys139–Cys150", "follistatin-mature-backbone"),
+      bond([0, 144], [0, 160], "Filed disulfide · Cys144–Cys160", "follistatin-mature-backbone"),
+      bond([0, 163], [0, 196], "Filed disulfide · Cys163–Cys196", "follistatin-mature-backbone"),
+      bond([0, 167], [0, 189], "Filed disulfide · Cys167–Cys189", "follistatin-mature-backbone"),
+      bond([0, 178], [0, 210], "Filed disulfide · Cys178–Cys210", "follistatin-mature-backbone"),
+      bond([0, 216], [0, 227], "Filed disulfide · Cys216–Cys227", "follistatin-mature-backbone"),
+      bond([0, 221], [0, 238], "Filed disulfide · Cys221–Cys238", "follistatin-mature-backbone"),
+      bond([0, 241], [0, 273], "Filed disulfide · Cys241–Cys273", "follistatin-mature-backbone"),
+      bond([0, 245], [0, 266], "Filed disulfide · Cys245–Cys266", "follistatin-mature-backbone"),
+      bond([0, 255], [0, 287], "Filed disulfide · Cys255–Cys287", "follistatin-mature-backbone"),
+      marker([0, 95], "N", "Predicted glycosylation site · Asn95", "follistatin-mature-backbone"),
+      marker([0, 259], "N", "Predicted glycosylation site · Asn259", "follistatin-mature-backbone"),
+      note("Selected FS315; alternative FS288 lacks mature positions 289–315.", "follistatin-mature-backbone"),
+      note("No glycan occupancy or activin-bound assembly is assigned.", "follistatin-mature-backbone"),
+    ],
+  },
+};
+
 export function architectureEdited(slug: string) {
-  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug) || Object.hasOwn(architectureHematopoietic, slug) || Object.hasOwn(architectureCardiac, slug) || Object.hasOwn(architectureRegulatory, slug)) ? "2026-12-28" : undefined;
+  return (Object.hasOwn(architectureExpansion, slug) || Object.hasOwn(architectureCoverage, slug) || Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug) || Object.hasOwn(architectureHematopoietic, slug) || Object.hasOwn(architectureCardiac, slug) || Object.hasOwn(architectureRegulatory, slug) || Object.hasOwn(architectureIdentity, slug)) ? "2026-12-28" : undefined;
 }
 
 // Fail closed if a feature loses its cited claim or no longer matches the sequence.
 export function architectureFor(compound: Compound) {
-  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug] ?? architectureRedox[compound.slug] ?? architectureCarrier[compound.slug] ?? architectureHematopoietic[compound.slug] ?? architectureCardiac[compound.slug] ?? architectureRegulatory[compound.slug];
+  const spec = architecturePilot[compound.slug] ?? architectureExpansion[compound.slug] ?? architectureCoverage[compound.slug] ?? architectureProvenance[compound.slug] ?? architectureChemistry[compound.slug] ?? architectureNamed[compound.slug] ?? architectureTherapeutic[compound.slug] ?? architectureMature[compound.slug] ?? architectureNeurotrophic[compound.slug] ?? architectureFgf[compound.slug] ?? architectureIgfbp[compound.slug] ?? architectureGlobin[compound.slug] ?? architectureRedox[compound.slug] ?? architectureCarrier[compound.slug] ?? architectureHematopoietic[compound.slug] ?? architectureCardiac[compound.slug] ?? architectureRegulatory[compound.slug] ?? architectureIdentity[compound.slug];
   if (!spec) return;
   const provenance = structuralEvidenceFor(compound);
-  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug) || Object.hasOwn(architectureRedox, compound.slug) || Object.hasOwn(architectureCarrier, compound.slug) || Object.hasOwn(architectureHematopoietic, compound.slug) || Object.hasOwn(architectureCardiac, compound.slug) || Object.hasOwn(architectureRegulatory, compound.slug)) && (!provenance ||
+  if ((Object.hasOwn(architectureProvenance, compound.slug) || Object.hasOwn(architectureChemistry, compound.slug) || Object.hasOwn(architectureNamed, compound.slug) || Object.hasOwn(architectureTherapeutic, compound.slug) || Object.hasOwn(architectureMature, compound.slug) || Object.hasOwn(architectureNeurotrophic, compound.slug) || Object.hasOwn(architectureFgf, compound.slug) || Object.hasOwn(architectureIgfbp, compound.slug) || Object.hasOwn(architectureGlobin, compound.slug) || Object.hasOwn(architectureRedox, compound.slug) || Object.hasOwn(architectureCarrier, compound.slug) || Object.hasOwn(architectureHematopoietic, compound.slug) || Object.hasOwn(architectureCardiac, compound.slug) || Object.hasOwn(architectureRegulatory, compound.slug) || Object.hasOwn(architectureIdentity, compound.slug)) && (!provenance ||
     provenance.claim.id !== spec.sequenceClaimId || provenance.massClaimId !== spec.massClaimId)) return;
   const molecular = molecularData(compound);
   const tracks = molecular.chains.length
@@ -1094,5 +1168,5 @@ export function architectureFor(compound: Compound) {
     }
     if (feature.kind === "marker" && residue(feature.at) !== feature.residue) return;
   }
-  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : Object.hasOwn(architectureGlobin, compound.slug) ? "globin" as const : Object.hasOwn(architectureRedox, compound.slug) ? "redox" as const : Object.hasOwn(architectureCarrier, compound.slug) ? "carrier" as const : Object.hasOwn(architectureHematopoietic, compound.slug) ? "hematopoietic" as const : Object.hasOwn(architectureCardiac, compound.slug) ? "cardiac" as const : "regulatory" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
+  return { ...spec, cohort: Object.hasOwn(architecturePilot, compound.slug) ? "pilot" as const : Object.hasOwn(architectureExpansion, compound.slug) ? "expansion" as const : Object.hasOwn(architectureCoverage, compound.slug) ? "coverage" as const : Object.hasOwn(architectureProvenance, compound.slug) ? "provenance" as const : Object.hasOwn(architectureChemistry, compound.slug) ? "chemistry" as const : Object.hasOwn(architectureNamed, compound.slug) ? "named" as const : Object.hasOwn(architectureTherapeutic, compound.slug) ? "therapeutic" as const : Object.hasOwn(architectureMature, compound.slug) ? "mature" as const : Object.hasOwn(architectureNeurotrophic, compound.slug) ? "neurotrophic" as const : Object.hasOwn(architectureFgf, compound.slug) ? "fgf" as const : Object.hasOwn(architectureIgfbp, compound.slug) ? "igfbp" as const : Object.hasOwn(architectureGlobin, compound.slug) ? "globin" as const : Object.hasOwn(architectureRedox, compound.slug) ? "redox" as const : Object.hasOwn(architectureCarrier, compound.slug) ? "carrier" as const : Object.hasOwn(architectureHematopoietic, compound.slug) ? "hematopoietic" as const : Object.hasOwn(architectureCardiac, compound.slug) ? "cardiac" as const : Object.hasOwn(architectureRegulatory, compound.slug) ? "regulatory" as const : "identity" as const, provenance, tracks, molecular, sequenceClaim, massClaim };
 }

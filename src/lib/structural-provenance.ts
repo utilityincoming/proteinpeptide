@@ -50,13 +50,13 @@ function peptideRegistry(slug: string, form: string, count: number, mass: number
 // Canonical mature sequence, not a precursor or a specific expression-product mass.
 const residueNames = Object.fromEntries("A:Ala R:Arg N:Asn D:Asp C:Cys Q:Gln E:Glu G:Gly H:His I:Ile L:Leu K:Lys M:Met F:Phe P:Pro S:Ser T:Thr W:Trp Y:Tyr V:Val".split(" ").map(pair => pair.split(":")));
 function matureChain(slug: string, form: string, start: number, end: number, precursorCount: number,
-  letters: string, url: string, source: string, description: string, support: readonly Source[] = []): StructuralEvidence {
+  letters: string, url: string, source: string, description: string, support: readonly Source[] = [], boundaryClaimId = slug + "-uniprot"): StructuralEvidence {
   const sequence = [...letters].map(letter => residueNames[letter]).join("-");
   const count = end - start + 1;
   if (letters.length !== count || !/^[ACDEFGHIKLMNPQRSTVWY]+$/.test(letters) || start < 1 || end > precursorCount)
     throw new Error("Invalid mature-chain transcription: " + slug);
   const passage = "Canonical sequence and mature chain mapping";
-  return { form, basis: { kind: "mature_chain", count, start, end, precursorCount, boundaryClaimId: slug + "-uniprot" },
+  return { form, basis: { kind: "mature_chain", count, start, end, precursorCount, boundaryClaimId },
     revision: "registry", support, claim: {
       id: slug + "-mature-backbone", tier: "reference", source, date: checkedOn, checkedOn, url,
       locator: { label: passage, url }, scope: "Canonical human mature backbone, precursor coordinates and cited covalent links; no mass or glycoform inferred.",
@@ -119,6 +119,16 @@ const reninPrecursorReference: Source = {
   scope: "Human renin precursor identity and canonical sequence; mature chain matched to FDA GSRS.",
   text: "The 406-position precursor has an exact 340-residue suffix at positions 67–406 matching the complete FDA GSRS subunit. No glycoform is assigned.",
 };
+
+// A defined registry backbone may be illustrated without assigning any mass or native assembly.
+function registryBackbone(slug: string, form: string, count: number, sequence: string, url: string, source: string, text: string): StructuralEvidence {
+  return { form, basis: { kind: "sequence", count }, revision: "registry", claim: {
+    id: slug + "-backbone", tier: "reference", source, date: checkedOn, checkedOn, url,
+    locator: { label: "Defined registry sequence", url },
+    scope: "Selected registry-defined backbone; not a measured mass, native proteoform or three-dimensional structure.",
+    sequence, text,
+  } };
+}
 
 export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = {
   "insulin-glulisine": {
@@ -367,6 +377,14 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   "renin": matureChain("renin", "Selected human mature renin chain; no assigned glycoform", 67, 406, 406,
     "LTLGNTTSSVILTNYMDTQYYGEIGIGTPPQTFKVVFDTGSSNVWVPSSKCSRLYTACVYHKLFDASDSSSYKHNGTELTLRYSTGTVSGFLSQDIITVGGITVTQMFGEVTEMPALPFMLAEFDGVVGMGFIEQAIGRVTPIFDNIISQGVLKEDVFSFYYNRDSENSQSLGGQIVLGGSDPQHYEGNFHYINLIKTGVWQIQMKGVSVGSSTLLCEDGCLALVDTGASYISGSTSSIEKLMEALGAKKRLFDYVVKCNEGPTLPDISFHLGGKEYTLTSADYVFQESYSSKKLCTLAIHAMDIPPPTGPTWALGATFIRKFYTEFDRRNNRIGFALAR", "https://precision.fda.gov/ginas/app/ui/substances/2MS130CE0A",
     "FDA GSRS, UNII 2MS130CE0A, record version 21. Protein Subunits and Protein Disulfide Links.", "The registry lists a complete 340-residue subunit with disulfides Cys51–Cys58, Cys217–Cys221 and Cys259–Cys296. The sequence matches precursor positions 67–406 of PubChem P00797. N-linked sites at mature Asn5 and Asn75 do not establish occupancy.", [reninPrecursorReference]),
+  calcitonin: peptideRegistry("calcitonin", "Salmon calcitonin (CID 16220016), not human calcitonin", 32, 3431.9, 16220016, 16220016, "H-Cys-Ser-Asn-Leu-Ser-Thr-Cys-Val-Leu-Gly-Lys-Leu-Ser-Gln-Glu-Leu-His-Lys-Leu-Gln-Thr-Tyr-Pro-Arg-Thr-Asn-Thr-Gly-Ser-Gly-Thr-Pro-NH2", "The salmon registry specifies a 32-residue chain with a Cys1–Cys7 disulfide and C-terminal prolinamide. Link indices are rendered separately from sequence notation. The human hormone is not interchangeable with this selected form."),
+  "tb-500": peptideRegistry("tb-500", "Registry-defined N-acetylated seven-residue TB-500 fragment, excluding acetate", 7, 889.0, 62707662, 62707662, "Ac-Leu-Lys-Lys-Thr-Glu-Thr-Gln-OH", "The registry identifies the N-acetylated seven-residue fragment with a free carboxyl end. This is not full-length thymosin beta-4."),
+  humanin: registryBackbone("humanin", "Registry-defined 24-residue Humanin research sequence", 24, "H-Met-Ala-Pro-Arg-Gly-Phe-Ser-Cys-Leu-Leu-Leu-Leu-Thr-Ser-Glu-Ile-Asp-Leu-Pro-Val-Lys-Arg-Arg-Ala-OH", "https://pubchem.ncbi.nlm.nih.gov/compound/16131438", "PubChem CID 16131438. Biologic Description · IUPAC Condensed.", "The registry identifies the 24-residue reference peptide. The original report and correction delimit the reading-frame interpretation; depiction does not establish endogenous production, localization or a native assembly."),
+  shlp2: registryBackbone("shlp2", "Registry-defined 26-residue SHLP2 research sequence", 26, "H-Met-Gly-Val-Lys-Phe-Phe-Thr-Leu-Ser-Thr-Arg-Phe-Phe-Pro-Ser-Val-Gln-Arg-Ala-Val-Pro-Leu-Trp-Thr-Asn-Ser-OH", "https://pubchem.ncbi.nlm.nih.gov/compound/171716852", "PubChem CID 171716852. Compound title and identity.", "The registry identifies the same 26-residue sequence filed in the catalog's small reading-frame report. Depiction does not establish native proteoform, tissue abundance or assembly."),
+  filgrastim: registryBackbone("filgrastim", "FDA GSRS-defined filgrastim recombinant chain", 175, "Met-Thr-Pro-Leu-Gly-Pro-Ala-Ser-Ser-Leu-Pro-Gln-Ser-Phe-Leu-Leu-Lys-Cys-Leu-Glu-Gln-Val-Arg-Lys-Ile-Gln-Gly-Asp-Gly-Ala-Ala-Leu-Gln-Glu-Lys-Leu-Cys-Ala-Thr-Tyr-Lys-Leu-Cys-His-Pro-Glu-Glu-Leu-Val-Leu-Leu-Gly-His-Ser-Leu-Gly-Ile-Pro-Trp-Ala-Pro-Leu-Ser-Ser-Cys-Pro-Ser-Gln-Ala-Leu-Gln-Leu-Ala-Gly-Cys-Leu-Ser-Gln-Leu-His-Ser-Gly-Leu-Phe-Leu-Tyr-Gln-Gly-Leu-Leu-Gln-Ala-Leu-Glu-Gly-Ile-Ser-Pro-Glu-Leu-Gly-Pro-Thr-Leu-Asp-Thr-Leu-Gln-Leu-Asp-Val-Ala-Asp-Phe-Ala-Thr-Thr-Ile-Trp-Gln-Gln-Met-Glu-Glu-Leu-Gly-Met-Ala-Pro-Ala-Leu-Gln-Pro-Thr-Gln-Gly-Ala-Met-Pro-Ala-Phe-Ala-Ser-Ala-Phe-Gln-Arg-Arg-Ala-Gly-Gly-Val-Leu-Val-Ala-Ser-His-Leu-Gln-Ser-Phe-Leu-Glu-Val-Ser-Tyr-Arg-Val-Leu-Arg-His-Leu-Ala-Gln-Pro", "https://precision.fda.gov/ginas/app/ui/substances/PVI5M0M1GW", "FDA GSRS, UNII PVI5M0M1GW, record version 62. Protein Subunits and Protein Disulfide Links.", "The complete 175-residue recombinant chain includes an N-terminal methionine. FDA GSRS files two disulfides, Cys37–Cys43 and Cys65–Cys75. No formulation or product-specific mass is assigned."),
+  follistatin: matureChain("follistatin", "Selected canonical FS315 human follistatin chain, not FS288", 30, 344, 344,
+    "GNCWLRQAKNGRCQVLYKTELSKEECCSTGRLSTSWTEEDVNDNTLFKWMIFNGGAPNCIPCKETCENVDCGPGKKCRMNKKNKPRCVCAPDCSNITWKGPVCGLDGKTYRNECALLKARCKEQPELEVQYQGRCKKTCRDVFCPGSSTCVVDQTNNAYCVTCNRICPEPASSEQYLCGNDGVTYSSACHLRKATCLLGRSIGLAYEGKCIKAKSCEDIQCTGGKKCLWDFKVGRGRCSLCDELCPDSKSDEPVCASDNATYASECAMKEAACSSGVLLEVKHSGSCNSISEDTEEEEEDEDQDYSFPISSILEW", "https://rest.uniprot.org/uniprotkb/P19883.txt",
+    "UniProtKB P19883, canonical sequence version 2, entry version 226. CHAIN, DISULFID, VAR_SEQ, CARBOHYD and SQ.", "The selected FS315 chain has eighteen experimentally supported intrachain disulfide annotations. FS288 lacks canonical precursor positions 318–344. Two N-linked sites are registry predictions, not measured occupancy. No activin-bound assembly is depicted.", [], "fst-uniprot"),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */

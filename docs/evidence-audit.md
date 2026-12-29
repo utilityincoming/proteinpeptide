@@ -18,13 +18,13 @@ The types live in `src/lib/compound.ts`. Records come from `src/lib/catalog.ts`,
 
 | Part | Records | Claims | Status |
 | --- | --- | --- | --- |
-| Proteins | 66 | 293 | approved 17, reference 49 |
-| U.S. peptide product records | 32 | 165 | approved 31, discontinued 1 |
-| Research-use-only peptides | 27 | 112 | research use only 27 |
+| Proteins | 66 | 295 | approved 17, reference 49 |
+| U.S. peptide product records | 32 | 166 | approved 31, discontinued 1 |
+| Research-use-only peptides | 27 | 115 | research use only 27 |
 
 | Tier | Claims | Records |
 | --- | --- | --- |
-| REF | 238 | 125 |
+| REF | 244 | 125 |
 | CLIN | 252 | 121 |
 | PRE | 80 | 77 |
 | 3P | 0 | 0 |
@@ -35,20 +35,20 @@ The 3P, VEN and COMM rules guard future entries. No filed claim uses those tiers
 
 | Date type | Claims | Oldest | Latest |
 | --- | --- | --- | --- |
-| Registry lookup | 137 | 2026-11-20 | 2026-12-28 |
-| Publication or label | 433 | 1978-05 | 2026-12-28 |
-| Passage check | 570 | 2026-11-28 | 2026-12-28 |
+| Registry lookup | 139 | 2026-11-20 | 2026-12-28 |
+| Publication or label | 437 | 1978-05 | 2026-12-28 |
+| Passage check | 576 | 2026-11-28 | 2026-12-28 |
 
 | Molecular detail | Records |
 | --- | --- |
-| Residue count | 114 |
-| Residue notation | 98 |
-| Sequence that can be aligned | 76 |
-| Precursor length only | 42 |
+| Residue count | 117 |
+| Residue notation | 101 |
+| Sequence that can be aligned | 79 |
+| Precursor length only | 43 |
 | Molar mass | 54 |
 | Mass basis · Unmodified chain | 12 |
-| Mass basis · Modified compound | 41 |
-| Mass basis · Mass without a chain to check | 1 |
+| Mass basis · Modified compound | 42 |
+| Mass basis · Mass without a chain to check | 0 |
 | Mass basis · No cited mass | 71 |
 
 ## Findings
@@ -80,9 +80,9 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Insulin](https://proteinpeptide.com/compounds/insulin) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-27 | 51 | 5808 |
 | [Semaglutide](https://proteinpeptide.com/compounds/semaglutide) | approved | REF, CLIN, PRE | 10 | 2026-12-12 | 2026-12-27 | 31 | 4113.58 |
 | [Erythropoietin](https://proteinpeptide.com/compounds/epo) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
-| [Filgrastim](https://proteinpeptide.com/compounds/filgrastim) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-13 | none | none |
+| [Filgrastim](https://proteinpeptide.com/compounds/filgrastim) | approved | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 175 | none |
 | [Epidermal growth factor](https://proteinpeptide.com/compounds/egf) | reference | REF, CLIN | 3 | 2026-11-20 | 2026-12-28 | 53 | none |
-| [Follistatin](https://proteinpeptide.com/compounds/follistatin) | reference | REF, CLIN | 3 | 2026-11-20 | 2026-12-16 | none | none |
+| [Follistatin](https://proteinpeptide.com/compounds/follistatin) | reference | REF, CLIN | 4 | 2026-11-20 | 2026-12-28 | 315 | none |
 | [Interferon alfa](https://proteinpeptide.com/compounds/interferon-alfa) | approved | REF, CLIN | 3 | 2026-11-20 | 2026-12-23 | none | none |
 | [Insulin lispro](https://proteinpeptide.com/compounds/insulin-lispro) | approved | REF, CLIN | 6 | none | 2026-12-16 | 51 | none |
 | [Insulin aspart](https://proteinpeptide.com/compounds/insulin-aspart) | approved | REF, CLIN | 9 | 2026-12-12 | 2026-12-25 | 51 | 5825.8 |
@@ -116,7 +116,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Desmopressin](https://proteinpeptide.com/compounds/desmopressin) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 9 | 1069.2 |
 | [Teriparatide](https://proteinpeptide.com/compounds/teriparatide) | approved | REF, CLIN | 6 | 2026-11-24 | 2026-12-28 | 34 | 4118 |
 | [Abaloparatide](https://proteinpeptide.com/compounds/abaloparatide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 34 | 3961 |
-| [Calcitonin](https://proteinpeptide.com/compounds/calcitonin) | approved | REF, CLIN | 3 | 2026-11-24 | 2026-12-23 | none | 3431.9 |
+| [Calcitonin](https://proteinpeptide.com/compounds/calcitonin) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 32 | 3431.9 |
 | [Etelcalcetide](https://proteinpeptide.com/compounds/etelcalcetide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 7 | 1048.3 |
 | [Teduglutide](https://proteinpeptide.com/compounds/teduglutide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 33 | 3752.1 |
 | [Linaclotide](https://proteinpeptide.com/compounds/linaclotide) | approved | REF, CLIN | 4 | 2026-11-24 | 2026-12-28 | 14 | 1526.8 |
@@ -136,7 +136,7 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Kisspeptin-10](https://proteinpeptide.com/compounds/kisspeptin-10) | research use only | REF, CLIN, PRE | 5 | 2026-11-23 | 2026-12-16 | 10 | 1302.4 |
 | [Melanotan II](https://proteinpeptide.com/compounds/melanotan-ii) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-16 | 7 | 1024.2 |
 | [BPC-157](https://proteinpeptide.com/compounds/bpc-157) | research use only | REF, CLIN, PRE | 3 | 2026-11-23 | 2026-12-16 | 15 | 1419.5 |
-| [TB-500](https://proteinpeptide.com/compounds/tb-500) | research use only | REF, PRE | 3 | 2026-11-23 | 2026-12-14 | 7 | 889 |
+| [TB-500](https://proteinpeptide.com/compounds/tb-500) | research use only | REF, PRE | 4 | 2026-11-23 | 2026-12-28 | 7 | 889 |
 | [Thymosin alpha-1](https://proteinpeptide.com/compounds/thymosin-alpha-1) | research use only | REF, CLIN, PRE | 6 | 2026-11-23 | 2026-12-28 | 28 | 3108.3 |
 | [LL-37](https://proteinpeptide.com/compounds/ll-37) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-28 | 37 | 4493 |
 | [Selank](https://proteinpeptide.com/compounds/selank) | research use only | REF, CLIN, PRE | 6 | 2026-11-23 | 2026-12-28 | 7 | 751.9 |
@@ -144,8 +144,8 @@ These are proposals. No field has been added and no record needs migrating. Each
 | [Epitalon](https://proteinpeptide.com/compounds/epitalon) | research use only | REF, CLIN, PRE | 6 | 2026-11-23 | 2026-12-28 | 4 | 390.35 |
 | [DSIP](https://proteinpeptide.com/compounds/dsip) | research use only | REF, CLIN | 4 | 2026-11-23 | 2026-12-28 | 9 | 848.8 |
 | [MOTS-c](https://proteinpeptide.com/compounds/mots-c) | research use only | REF, CLIN, PRE | 4 | 2026-11-23 | 2026-12-28 | 16 | 2174.6 |
-| [Humanin](https://proteinpeptide.com/compounds/humanin) | research use only | REF, CLIN, PRE | 5 | none | 2026-12-16 | 24 | none |
-| [SHLP2](https://proteinpeptide.com/compounds/shlp2) | research use only | REF, CLIN, PRE | 4 | none | 2026-12-16 | 26 | none |
+| [Humanin](https://proteinpeptide.com/compounds/humanin) | research use only | REF, CLIN, PRE | 6 | none | 2026-12-28 | 24 | none |
+| [SHLP2](https://proteinpeptide.com/compounds/shlp2) | research use only | REF, CLIN, PRE | 5 | none | 2026-12-28 | 26 | none |
 | [Cagrilintide](https://proteinpeptide.com/compounds/cagrilintide) | research use only | REF, CLIN, PRE | 3 | none | 2026-12-14 | 37 | none |
 | [Survodutide](https://proteinpeptide.com/compounds/survodutide) | research use only | REF, CLIN, PRE | 4 | none | 2026-12-15 | 29 | none |
 | [Mazdutide](https://proteinpeptide.com/compounds/mazdutide) | research use only | REF, CLIN, PRE | 4 | none | 2026-12-14 | 34 | none |

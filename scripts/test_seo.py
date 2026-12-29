@@ -238,7 +238,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertNotIn("data-comparative-architecture=", Page("/compare/ferritin-heavy-vs-mitochondrial-ferritin").html)
         atlas = Page("/molecular-atlas")
         links = [a["href"] for tag, a in atlas.tags if tag == "a" and "data-atlas-comparison" in a]
-        self.assertEqual(len(set(links)), 121)
+        self.assertEqual(len(set(links)), 126)
         with urlopen(LOCAL + "/sitemap.xml") as response:
             urls = {node.text for node in ElementTree.parse(response).iterfind(".//{*}loc")}
         for link in links:
@@ -310,7 +310,7 @@ class ProductionSEO(unittest.TestCase):
                     self.assertIn("Covalent N-terminal acetyl group", figure)
                 else:
                     self.assertIn("free C-terminal carboxyl group", figure)
-        for slug in ("tb-500", "humanin", "shlp2"):
+        for slug in ("adiponectin", "resistin", "dulaglutide"):
             self.assertNotIn("data-molecular-architecture=", Page("/compounds/" + slug).html)
 
     def test_therapeutic_peptide_architecture(self):
@@ -404,6 +404,18 @@ class ProductionSEO(unittest.TestCase):
                 self.assertEqual(figure.count('data-architecture-feature="bond"'), 1 if slug == "neuroglobin" else 0)
                 if slug == "neuroglobin":
                     self.assertIn("Cys46–Cys55", figure)
+
+    def test_identity_architecture(self):
+        for slug, bonds in (("calcitonin", 1), ("tb-500", 0), ("humanin", 0), ("shlp2", 0), ("filgrastim", 2), ("follistatin", 18)):
+            with self.subTest(slug=slug):
+                figure = Page("/compounds/" + slug).html.split(f'data-architecture-identity="{slug}"', 1)[1].split("</figure>", 1)[0]
+                self.assertIn('data-structural-provenance=""', figure)
+                self.assertIn('data-architecture-reference="sequence"', figure)
+                self.assertEqual(figure.count('data-backbone-link="bond"'), bonds)
+                if slug in ("calcitonin", "tb-500"):
+                    self.assertIn('data-architecture-reference="mass"', figure)
+                else:
+                    self.assertNotIn('data-architecture-reference="mass"', figure)
 
     def test_regulatory_architecture(self):
         for slug, markers in (("amh", 1), ("renin", 2)):
@@ -505,7 +517,7 @@ class ProductionSEO(unittest.TestCase):
                     "abaloparatide", "cosyntropin", "desmopressin", "etelcalcetide", "exenatide", "glucagon",
                     "linaclotide", "lixisenatide", "plecanatide", "teduglutide", "teriparatide",
                     "egf", "leptin", "parathyroid-hormone", "fgf21", "prolactin",
-                    "bdnf", "ngf", "nt-3", "nt-4", "fgf1", "fgf2", "fgf23", "igfbp-1", "igfbp-3", "hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin", "catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3", "albumin", "apoa1", "apoe", "lactoferrin", "tbg", "transferrin", "transthyretin", "gm-csf", "il-3", "kit-ligand", "thrombopoietin", "cardiac-troponin-i", "cardiac-troponin-t", "amh", "renin"}
+                    "bdnf", "ngf", "nt-3", "nt-4", "fgf1", "fgf2", "fgf23", "igfbp-1", "igfbp-3", "hemoglobin-alpha", "hemoglobin-beta", "myoglobin", "neuroglobin", "catalase", "ferritin-heavy", "ferritin-light", "sod1", "sod2", "sod3", "albumin", "apoa1", "apoe", "lactoferrin", "tbg", "transferrin", "transthyretin", "gm-csf", "il-3", "kit-ligand", "thrombopoietin", "cardiac-troponin-i", "cardiac-troponin-t", "amh", "renin", "calcitonin", "tb-500", "humanin", "shlp2", "filgrastim", "follistatin"}
         self.assertCountEqual(cards, expected)
         graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
         self.assertCountEqual([part["@id"] for part in graph["hasPart"]],
@@ -518,7 +530,7 @@ class ProductionSEO(unittest.TestCase):
                               ["input", "select", "select", "select", "select", "select", "input"])
         self.assertEqual(sum("data-atlas-topology" in a for _, a in page.tags), len(expected))
         self.assertEqual(sum("data-atlas-provenance" in a for _, a in page.tags), len(expected))
-        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 57)
+        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 63)
         self.assertEqual(sum(a.get("data-atlas-topology") == "head_to_tail" for _, a in page.tags), 1)
         main_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-comparison" in a]
         related_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-related" in a]
@@ -1246,10 +1258,10 @@ class ProductionSEO(unittest.TestCase):
                 medical, = [n for n in page.graph if n["@type"] == "MedicalWebPage"]
                 self.assertIn(medical["lastReviewed"], [a.get("datetime") for t, a in page.tags if t == "time"])
                 # A lesson or summary edit changes the page without renewing the clinical review.
-                reviewed = {"tb-500": "2026-12-14", "retatrutide": "2026-12-14", "bpc-157": "2026-12-16",
+                reviewed = {"tb-500": "2026-12-28", "retatrutide": "2026-12-14", "bpc-157": "2026-12-16",
                             "ghk-cu": "2026-12-16", "semaglutide": "2026-12-27"}
                 self.assertEqual(medical["lastReviewed"], reviewed[slug])
-                modified = {"semaglutide": "2026-12-27", "retatrutide": "2026-12-28"}
+                modified = {"semaglutide": "2026-12-27", "retatrutide": "2026-12-28", "tb-500": "2026-12-28"}
                 self.assertEqual(medical["dateModified"], modified.get(slug, "2026-12-26"))
                 self.assertIn("Evidence summary", page.html)
                 ids = {attrs.get("id") for tag, attrs in page.tags}
