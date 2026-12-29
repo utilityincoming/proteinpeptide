@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useSyncExternalStore, type ReactNode } from "react";
+import { SharedMotifExplorer, type MotifComparison } from "./SharedMotifExplorer";
 import { atlasBackbones, atlasFeatures, atlasTopologies, atlasProvenance, motifMatches, type AtlasFilters, type AtlasIndexEntry } from "@/lib/atlas-filter";
 
 import { atlasSectionId, atlasViewHash, emptyAtlasView, filterAtlasView, parseAtlasView, type AtlasView } from "@/lib/atlas-view";
@@ -28,7 +29,7 @@ function writeView(view: AtlasView) {
 
 const field = "mt-1 block min-h-11 w-full min-w-0 rounded-lg border border-rule bg-paper px-3 font-normal text-base text-ink";
 
-export function AtlasDirectory({ entries, directories }: { entries: Entry[]; directories: ReactNode }) {
+export function AtlasDirectory({ entries, directories, motifComparisons }: { entries: Entry[]; directories: ReactNode; motifComparisons: MotifComparison[] }) {
   const hash = useSyncExternalStore(subscribe, getHash, serverHash);
   const view = parseAtlasView(hash) ?? emptyAtlasView;
   const { filters, record } = view;
@@ -112,6 +113,7 @@ export function AtlasDirectory({ entries, directories }: { entries: Entry[]; dir
         </div>
         {active && <p className="text-xs text-muted">Bookmark or share the address to restore this view.</p>}
       </div>
+      <SharedMotifExplorer entries={entries} comparisons={motifComparisons} />
       {directories}
       <div id="atlas-results">
         {families.map(family => {
