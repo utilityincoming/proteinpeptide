@@ -51,9 +51,11 @@ try {
       await page.goto(root + "#atlas-search?query=P01241");
       const search = page.locator("#atlas-search input[type=search]").first();
       await page.waitForFunction(() => document.querySelector("#atlas-search input[type=search]")?.value === "P01241");
-      await page.waitForFunction(() => document.querySelector("#atlas-search [role=status]")?.textContent?.includes("1 of 125"));
-      assert.equal(await page.locator("[data-atlas-record]").count(), 1);
-      assert.equal(await page.locator("[data-atlas-record]").getAttribute("data-atlas-record"), "hgh");
+      await page.waitForFunction(() => document.querySelector("#atlas-search [role=status]")?.textContent?.includes("2 of 125"));
+      // A shared checked registry reference identifies the source, not product equivalence.
+      assert.deepEqual(await page.locator("[data-atlas-record]").evaluateAll(cards =>
+        cards.map(card => card.getAttribute("data-atlas-record")).sort()), ["hgh", "hgh-fragment-176-191"]);
+      console.log(name + ": exact registry lookup returned both separately filed records.");
 
       await page.locator("#atlas-search").getByRole("link", { name: "Workspace" }).click();
       await focusIs(page, "atlas-workspace");
@@ -100,6 +102,13 @@ try {
       assert.deepEqual(errors, [], "Uncaught browser errors");
       await noOverflow(page);
       console.log(name + ": disclosure, keyboard focus, exact search, history, retained state, layout and request budget passed.");
+    } catch (error) {
+      console.error(name + " failure at " + page.url(), await page.evaluate(() => ({
+        focus: document.activeElement?.id,
+        open: [...document.querySelectorAll("[data-workspace-panel][open]")].map(panel => panel.id),
+        result: document.querySelector("#atlas-search [role=status]")?.textContent,
+      })), { requests, errors });
+      throw error;
     } finally {
       await context.close();
     }
