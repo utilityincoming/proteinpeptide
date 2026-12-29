@@ -113,6 +113,13 @@ const il3PrecursorReference: Source = {
   text: "The 152-position precursor has an exact 133-residue suffix at positions 20–152 matching the complete FDA GSRS subunit. This supports the displayed precursor-to-mature mapping, not a measured glycoform.",
 };
 
+const reninPrecursorReference: Source = {
+  id: "renin-precursor-registry", tier: "reference", source: "NCBI PubChem Protein Target, UniProtKB P00797.", date: checkedOn, checkedOn,
+  url: "https://pubchem.ncbi.nlm.nih.gov/protein/P00797", locator: { label: "Sequence (section 5)", url: "https://pubchem.ncbi.nlm.nih.gov/protein/P00797#section=Sequence" },
+  scope: "Human renin precursor identity and canonical sequence; mature chain matched to FDA GSRS.",
+  text: "The 406-position precursor has an exact 340-residue suffix at positions 67–406 matching the complete FDA GSRS subunit. No glycoform is assigned.",
+};
+
 export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = {
   "insulin-glulisine": {
     form: "Insulin glulisine, mature modified insulin",
@@ -354,6 +361,12 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   "cardiac-troponin-t": matureChain("cardiac-troponin-t", "Selected canonical human cardiac troponin t chain; no assigned proteoform or assembly mass", 2, 298, 298,
     "SDIEEVVEEYEEEEQEEAAVEEEEDWREDEDEQEEAAEEDAEAEAETEETRAEEDEEEEEAKEAEDGPMEESKPKPRSFMPNLVPPKIPDGERVDFDDIHRKRMEKDLNELQALIEAHFENRKKEEEELVSLKDRIERRRAERAEQQRIRNEREKERQNRLAEERARREEEENRRKAEDEARKKKALSNMMHFGGYIQKQAQTERKSGKRQTEREKKKKILAERRKVLAIDHLNEDQLREKAKELWQSIYNLEAEKFDLQEKFKQQKYEINVLRNRINDNQKVSKTRGKAKVTGRWK", "https://rest.uniprot.org/uniprotkb/P45379.txt",
     "UniProtKB P45379, canonical sequence version 3, entry version 230. INIT_MET, CHAIN, MOD_RES, VAR_SEQ and SQ.", "The entry records a canonical 297-residue mature backbone and alternative splice deletions, which are not interchangeable. N-terminal acetylation and phosphorylation annotations at mature Ser1 and phosphorylation at Thr203, Ser207, Thr212 and Thr293 are filed by similarity, not as direct observations in this chain. No specific proteoform or assay target fragment is assigned."),
+  "amh": matureChain("amh", "Selected human AMH C-terminal processed chain; not the prodomain or dimer", 452, 560, 560,
+    "SAGATAADGPCALRELSVDLRAERSVLIPETYQANNCQGVCGWPQSDRNPRYGNHVVLLLKMQVRGAALARPPCCVPTAYAGKLLISLSEERISAHHVPNMVATECGCR", "https://rest.uniprot.org/uniprotkb/P03971.txt",
+    "UniProtKB P03971, canonical sequence version 3, entry version 219. CHAIN, PROPEP, DISULFID, REGION and SQ.", "Three experimentally supported intrachain disulfides are filed at mature Cys11–Cys75, Cys37–Cys106 and Cys41–Cys108. Mature Cys74 is an interchain linkage site, not an intrachain bond. The prodomain and native dimer assembly are not displayed."),
+  "renin": matureChain("renin", "Selected human mature renin chain; no assigned glycoform", 67, 406, 406,
+    "LTLGNTTSSVILTNYMDTQYYGEIGIGTPPQTFKVVFDTGSSNVWVPSSKCSRLYTACVYHKLFDASDSSSYKHNGTELTLRYSTGTVSGFLSQDIITVGGITVTQMFGEVTEMPALPFMLAEFDGVVGMGFIEQAIGRVTPIFDNIISQGVLKEDVFSFYYNRDSENSQSLGGQIVLGGSDPQHYEGNFHYINLIKTGVWQIQMKGVSVGSSTLLCEDGCLALVDTGASYISGSTSSIEKLMEALGAKKRLFDYVVKCNEGPTLPDISFHLGGKEYTLTSADYVFQESYSSKKLCTLAIHAMDIPPPTGPTWALGATFIRKFYTEFDRRNNRIGFALAR", "https://precision.fda.gov/ginas/app/ui/substances/2MS130CE0A",
+    "FDA GSRS, UNII 2MS130CE0A, record version 21. Protein Subunits and Protein Disulfide Links.", "The registry lists a complete 340-residue subunit with disulfides Cys51–Cys58, Cys217–Cys221 and Cys259–Cys296. The sequence matches precursor positions 67–406 of PubChem P00797. N-linked sites at mature Asn5 and Asn75 do not establish occupancy.", [reninPrecursorReference]),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */

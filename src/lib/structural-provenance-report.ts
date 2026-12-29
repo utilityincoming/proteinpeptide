@@ -1,12 +1,12 @@
 import type { Compound } from "./compound";
-import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier, architectureHematopoietic, architectureCardiac } from "./molecular-architecture";
+import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier, architectureHematopoietic, architectureCardiac, architectureRegulatory } from "./molecular-architecture";
 import { insulinParentClaim, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
 
 /** Deterministic, offline editorial inventory. No fabricated freshness or live-source health check. */
 export function structuralProvenanceReport(records: readonly Compound[]) {
   const errors: string[] = [];
   const catalog = new Map(records.map(record => [record.slug, record]));
-  const cohorts = [architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier, architectureHematopoietic, architectureCardiac];
+  const cohorts = [architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier, architectureHematopoietic, architectureCardiac, architectureRegulatory];
   const registered = new Set<string>();
   for (const cohort of cohorts) {
     for (const slug of Object.keys(cohort)) {
@@ -24,7 +24,7 @@ export function structuralProvenanceReport(records: readonly Compound[]) {
   }
   for (const [slug, entry] of Object.entries(structuralEvidence)) {
     const record = catalog.get(slug);
-    if (!record || !(Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug) || Object.hasOwn(architectureHematopoietic, slug) || Object.hasOwn(architectureCardiac, slug)) || !structuralEvidenceFor(record))
+    if (!record || !(Object.hasOwn(architectureProvenance, slug) || Object.hasOwn(architectureChemistry, slug) || Object.hasOwn(architectureNamed, slug) || Object.hasOwn(architectureTherapeutic, slug) || Object.hasOwn(architectureMature, slug) || Object.hasOwn(architectureNeurotrophic, slug) || Object.hasOwn(architectureFgf, slug) || Object.hasOwn(architectureIgfbp, slug) || Object.hasOwn(architectureGlobin, slug) || Object.hasOwn(architectureRedox, slug) || Object.hasOwn(architectureCarrier, slug) || Object.hasOwn(architectureHematopoietic, slug) || Object.hasOwn(architectureCardiac, slug) || Object.hasOwn(architectureRegulatory, slug)) || !structuralEvidenceFor(record))
       errors.push(`${slug}: reviewed structural source lacks a matching record and architecture`);
     const url = new URL(entry.claim.url!);
     const hasVersion = url.searchParams.has("version");

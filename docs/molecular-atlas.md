@@ -1,10 +1,10 @@
 # Molecular architecture atlas
 
-The canonical /molecular-atlas provides a searchable collection of the 100 diagrams introduced in PRs 249, 252, 255, 256, 258, 261, 262, 264, 265, 266, 267, 268, 269, 270, 271 and 272. It uses the same source-position renderer and architecture validation as monographs. The six PR 258 additions carry separately checked structural provenance.
+The canonical /molecular-atlas provides a searchable collection of the 102 diagrams introduced in PRs 249, 252, 255, 256, 258, 261, 262, 264, 265, 266, 267, 268, 269, 270, 271, 272 and 273. It uses the same source-position renderer and architecture validation as monographs. The six PR 258 additions carry separately checked structural provenance.
 
 The filters use the existing molecular classes, actual number of displayed chains, and filed annotation kinds (disulfides, cyclic links, marked residues/modifications and structural notes). Search matches names, aliases, filed notation, numbering and annotation labels. One displayed chain does not imply a linear or unmodified molecule. GHK-Cu depicts its ligand backbone, and PDB 3LRI is scope-limited to the deposited chain A.
 
-All 100 cards and links are present in the initial HTML; filters operate on this bounded collection in the browser, with no new query routes, request-time search, URL query strings, or new custom analytics events. The atlas has one canonical sitemap entry and collection metadata pointing to existing monographs. The molecular reference inspector and tools page link to the atlas; the global navigation and existing research discovery event definitions remain unchanged. Individual feature and sequence links target filed reference claims directly. The sixteen architecture cohorts remain separate for analytics.
+All 102 cards and links are present in the initial HTML; filters operate on this bounded collection in the browser, with no new query routes, request-time search, URL query strings, or new custom analytics events. The atlas has one canonical sitemap entry and collection metadata pointing to existing monographs. The molecular reference inspector and tools page link to the atlas; the global navigation and existing research discovery event definitions remain unchanged. Individual feature and sequence links target filed reference claims directly. The seventeen architecture cohorts remain separate for analytics.
 
 The shared renderer remains a schematic, not a 3D model. No mass calculation, generated structural prediction, or medical recommendation is introduced.
 
@@ -19,7 +19,7 @@ Tests cover exact atlas membership, filters, claim targets, initial HTML, metada
 
 All controls combine locally and clear together. No motif or filter text is sent in analytics or added to URLs. All 45 cards, recorded topology, source types and related links are present before JavaScript; only filtering and match positions require it. No new clinical or molecular claims are introduced.
 
-PR 260 adds the offline [structural coverage intelligence report](structural-coverage-report.md) covering all 125 catalog records. The remaining 25 unillustrated records are editorial review candidates, not atlas entries. Generate JSON with `npm run report:coverage`; refresh the committed review inventory with `npm run report:coverage -- --write`, and verify it with `npm run check:coverage`.
+PR 260 adds the offline [structural coverage intelligence report](structural-coverage-report.md) covering all 125 catalog records. The remaining 23 unillustrated records are editorial review candidates, not atlas entries. Generate JSON with `npm run report:coverage`; refresh the committed review inventory with `npm run report:coverage -- --write`, and verify it with `npm run check:coverage`.
 
 PR 261 adds seven registry-defined named peptides, with distinct free-peptide termini and a source-specific N-acetyl annotation for thymosin alpha-1. The atlas links to the existing indexed Selank–Semax comparison without inferring an alignment; exact motif search can identify their shared filed tokens.
 
@@ -42,3 +42,5 @@ PR 270 adds [circulating protein architecture](circulating-protein-architecture.
 PR 271 adds [hematopoietic signaling architecture](hematopoietic-signaling-architecture.md): four chain schematics, including distinct KIT ligand soluble-chain coordinates and FDA GSRS-supported IL-3. Six reviewed dual-diagram comparisons are available without creating new indexed routes or inferring sequence alignment.
 
 PR 272 adds [cardiac contractile architecture](cardiac-contractile-architecture.md), with exact reference chains, evidence-specific modification labels and a side-by-side comparison. The existing cardiac-troponin guide now references both canonical sequence records.
+
+PR 273 adds [endocrine regulatory architecture](endocrine-regulatory-architecture.md): the processed AMH C-terminal chain and mature renin. No new indexed comparisons or alignments are introduced. Adiponectin and resistin remain offline pending feature-table review.
