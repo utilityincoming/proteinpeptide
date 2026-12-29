@@ -753,7 +753,7 @@ export const architectureRedox: Readonly<Record<string, Architecture>> = {
       marker([0, 74], "H", "Catalytic His74", "catalase-mature-backbone"),
       marker([0, 147], "N", "Catalytic Asn147", "catalase-mature-backbone"),
       marker([0, 357], "Y", "Heme axial Tyr357", "catalase-mature-backbone"),
-      note("NADP+ contacts are filed at mature positions 193, 200, 202, 212, 236, 302, 304 and 305; ligand occupancy is not drawn.", "catalase-mature-backbone"),
+      note("Filed NADP+ contacts (mature): 193, 200, 202, 212, 236, 302, 304, 305.", "catalase-mature-backbone"),
     ],
   },
   "ferritin-heavy": {
