@@ -485,6 +485,17 @@ class ProductionSEO(unittest.TestCase):
                     coordinates = [float(v) for v in re.findall(r'-?\d+(?:\.\d+)?', path)]
                     self.assertTrue(all(0 <= y <= height for y in coordinates[1::2]), path)
 
+    def test_parent_precursor_scope(self):
+        for slug, label, count in (("palifermin", "Parent FGF7 precursor", 194), ("becaplermin", "Parent PDGF-B precursor", 241)):
+            with self.subTest(slug=slug):
+                page = Page("/compounds/" + slug)
+                self.assertIn('data-precursor-scope="parent_protein"', page.html)
+                self.assertIn(label, page.html)
+                self.assertIn('#claim-' + slug + '-uniprot', page.html)
+                self.assertRegex(page.html, rf'{count}(?:<!-- -->)? residues')
+        self.assertIn('data-precursor-scope="mapped_precursor"', Page("/compounds/albumin").html)
+        self.assertIn('data-precursor-scope="parent_protein"', Page("/molecular-atlas").html)
+
     def test_backbone_schematic_readability(self):
         albumin = Page("/compounds/albumin").html.split('data-architecture-carrier="albumin"', 1)[1].split("</figure>", 1)[0]
         self.assertEqual(re.findall(r'data-backbone-tick="(\d+)"', albumin), ["1", "200", "400", "585"])

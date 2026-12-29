@@ -1,3 +1,4 @@
+import { molecularIdentityReport } from "./molecular-identity-report";
 import { backboneLayout } from "./backbone-layout";
 import { readFileSync as readArchitectureReview } from "node:fs";
 import { structuralProvenanceReport } from "./structural-provenance-report";
@@ -3057,4 +3058,45 @@ test("backbone schematic scales and lanes accommodate every reviewed architectur
   const layout = backboneLayout(relaxin);
   assert.equal(layout.point([0, 10]).x, layout.point([1, 10]).x);
   assert.ok(layout.point([0, 23]).x < layout.point([1, 31]).x);
+});
+
+
+test("molecular identity audit scopes all backbone and precursor references", () => {
+  const report = molecularIdentityReport(compounds);
+  assert.equal(report.illustrated, 125);
+  assert.equal(report.parentPrecursors, 2);
+  assert.equal(report.mappedPrecursors, 50);
+  assert.equal(report.normalizedNames, 349);
+  assert.equal(report.reportedPrecursors, 0);
+  assert.deepEqual(report.errors, []);
+  for (const [slug, count, precursorCount, label] of [["palifermin", 140, 194, "Parent FGF7 precursor"], ["becaplermin", 218, 241, "Parent PDGF-B precursor"]] as const) {
+    const record = getCompound(slug)!;
+    const data = molecularData(record);
+    assert.equal(data.count, count);
+    assert.equal(data.precursorCount, precursorCount);
+    assert.equal(data.precursorReference?.kind, "parent_protein");
+    assert.equal(data.precursorReference?.label, label);
+    assert.equal(data.precursorReference?.claimId, slug + "-uniprot");
+    const entry = molecularRecord(record);
+    assert.deepEqual(entry.precursorReference, data.precursorReference);
+    assert.equal(entry.identityScope?.claimId, slug + "-backbone");
+    assert.ok(entry.identityScope?.form);
+  }
+  const albumin = getCompound("albumin")!;
+  assert.equal(molecularData(albumin).precursorReference?.kind, "mapped_precursor");
+  const duplicated = { ...albumin, aliases: [...albumin.aliases, "IGF-1"] };
+  assert.ok(molecularIdentityReport(compounds.map(c => c.slug === albumin.slug ? duplicated : c)).errors.some(e => e.includes("normalized name also identifies")));
+  const withoutParentSource = { ...getCompound("palifermin")!, claims: getCompound("palifermin")!.claims.map(c => c.id === "palifermin-uniprot" ? { ...c, checkedOn: undefined } : c) };
+  assert.equal(molecularData(withoutParentSource).precursorReference, undefined);
+  assert.ok(molecularIdentityReport(compounds.map(c => c.slug === "palifermin" ? withoutParentSource : c)).errors.some(e => e.includes("precursor count lacks")));
+  const atlas = molecularAtlas();
+  for (const [query, slug] of [["Parent FGF7 precursor", "palifermin"], ["Parent PDGF-B precursor", "becaplermin"], ["FS315", "follistatin"], ["IFNA2", "interferon-alfa"]]) {
+    assert.deepEqual(filterAtlas(atlas.map(a => a.index), { ...emptyAtlasFilters, query }).map(a => a.slug), [slug]);
+  }
+  for (const { record, architecture } of atlas) {
+    const identity = molecularRecord(record).identityScope;
+    assert.equal(identity?.form, architecture.provenance?.form);
+    assert.equal(identity?.numbering, architecture.numbering);
+    assert.equal(identity?.claimId, architecture.sequenceClaimId);
+  }
 });

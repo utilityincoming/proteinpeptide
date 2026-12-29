@@ -20,7 +20,7 @@ export function MolecularFacts({ compound, molecular, compact = false }: {
   molecular: ReturnType<typeof molecularData>;
   compact?: boolean;
 }) {
-  const { count, precursorCount } = molecular;
+  const { count, precursorCount, precursorReference } = molecular;
   return (
     <dl className={`mt-4 grid gap-px overflow-hidden rounded-lg border border-rule bg-rule [overflow-wrap:anywhere] [&>div]:bg-paper [&>div]:px-4 [&>div]:py-3 [&_dt]:text-sm [&_dt]:text-muted [&_dd]:mt-1 [&_dd]:font-semibold [&_dd]:text-ink ${compact ? "" : "sm:grid-cols-2"}`}>
       <div>
@@ -28,7 +28,9 @@ export function MolecularFacts({ compound, molecular, compact = false }: {
         <dd className="tabular-nums">
           {count === undefined ? "Not yet recorded" : `${count} residues`}
           {precursorCount !== undefined && (
-            <span className="block text-sm font-normal text-ink-soft">Registry precursor · {precursorCount} residues</span>
+            <span data-precursor-scope={precursorReference?.kind ?? "reported_precursor"} className="block text-sm font-normal text-ink-soft">
+              {precursorReference ? <a href={`#claim-${precursorReference.claimId}`} className="text-nitrogen underline underline-offset-4">{precursorReference.label}</a> : "Registry precursor"} · {precursorCount} residues
+            </span>
           )}
         </dd>
       </div>

@@ -79,6 +79,13 @@ export function identitySources(compound: Compound) {
   );
 }
 
+// These product records cite a different, native parent-protein precursor.
+// Keep their existing numeric field for compatibility, but never call it the product's precursor.
+const parentPrecursors: Readonly<Record<string, { claimId: string; label: string }>> = {
+  palifermin: { claimId: "palifermin-uniprot", label: "Parent FGF7 precursor" },
+  becaplermin: { claimId: "becaplermin-uniprot", label: "Parent PDGF-B precursor" },
+};
+
 export function molecularData(compound: Compound) {
   const claims = citedClaims(compound).filter((claim) => claim.tier === "reference" && !claim.placeholder);
   const filed = structuralEvidenceFor(compound);
@@ -111,7 +118,17 @@ export function molecularData(compound: Compound) {
     : compound.slug === "oxytocin" ? sequenceClaim ?? oxytocinSequenceSource
     : notation ? sequenceClaim ?? registry : undefined;
   // A registry precursor can differ from the molecule named on the page.
-  const precursorCount = claims.map(c => c.text.match(/precursor length (\d+) amino acids/i)?.[1]).find(Boolean);
+  const precursorClaim = claims.find(c => /precursor length (\d+) amino acids/i.test(c.text));
+  const precursorCount = precursorClaim?.text.match(/precursor length (\d+) amino acids/i)?.[1];
+  const parent = parentPrecursors[compound.slug];
+  const isParent = !!parent && parent.claimId === precursorClaim?.id;
+  const precursorReference = precursorClaim && precursorCount && precursorClaim.checkedOn && precursorClaim.url ? {
+    count: Number(precursorCount),
+    kind: isParent ? "parent_protein" as const : filed?.basis.kind === "mature_chain" ? "mapped_precursor" as const : "reported_precursor" as const,
+    label: isParent ? parent.label : "Registry precursor",
+    claimId: precursorClaim.id,
+    source: sourceDetails(precursorClaim)!,
+  } : undefined;
   const countPattern = /\b(\d+)(?:-(?:amino-acid|residue) (?:sequence|secreted protein|erythropoiesis-stimulating protein)| residues\.)/;
   const residueLabels = parseNotation(backboneNotation);
   const tokens = residueLabels?.map(part => aminoAcids[part] ?? part);
@@ -122,7 +139,7 @@ export function molecularData(compound: Compound) {
   const count = chains.length ? chains.reduce((sum, chain) => sum + chain.sequence.length, 0)
     : tokens?.length ?? (explicitCount ? Number(explicitCount) : undefined);
   return {
-    precursorCount: precursorCount ? Number(precursorCount) : undefined,
+    precursorCount: precursorCount ? Number(precursorCount) : undefined, precursorReference,
     formula, weight: mass === undefined ? undefined : Number(mass), notation, chains, count, tokens, residueLabels,
     formulaSource: formula ? sourceDetails(registry) : undefined,
     weightSource: mass ? sourceDetails(registry) : undefined,

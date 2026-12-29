@@ -24,6 +24,9 @@ function ArchitectureColumn({ record, architecture }: { record: Compound; archit
       </div>
       <p className="mt-2 text-sm leading-relaxed text-muted">{architecture.numbering}</p>
       {architecture.provenance && <p className="mt-2 text-xs text-muted">{architecture.provenance.form}</p>}
+      {architecture.molecular.precursorReference?.kind === "parent_protein" && <p data-precursor-scope="parent_protein" className="mt-2 text-xs text-muted">
+        <Link href={path + "#claim-" + architecture.molecular.precursorReference.claimId} prefetch={false} className={sourceLink}>{architecture.molecular.precursorReference.label}</Link> · {architecture.molecular.precursorReference.count} residues
+      </p>}
       <ul className="mt-3 flex-1 space-y-2 text-sm leading-relaxed text-ink-soft">
         {architecture.features.map(feature => (
           <li key={feature.label} data-comparison-feature={feature.kind}>

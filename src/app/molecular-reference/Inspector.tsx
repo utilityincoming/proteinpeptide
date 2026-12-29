@@ -59,6 +59,11 @@ export function Inspector({ records }: { records: Entry[] }) {
     </label>
     {!record ? <p>Unknown compound. Choose a catalog entry.</p> : <>
       <Link className="my-4 inline-block text-nitrogen underline" href={"/compounds/" + record.slug}>View {record.name} record</Link>
+      {record.identityScope && <div data-molecular-identity-scope="" className="mb-4 border-l-2 border-reference pl-3 text-sm leading-relaxed text-ink-soft">
+        {record.identityScope.form && <p className="font-semibold">{record.identityScope.form}</p>}
+        <p>{record.identityScope.numbering}</p>
+        <Link href={`/compounds/${record.slug}#claim-${record.identityScope.claimId}`} className="text-nitrogen underline underline-offset-4">Sequence reference</Link>
+      </div>}
       <div className="grid gap-4 sm:grid-cols-2">
         <section className="rounded-xl border border-rule bg-paper-raised p-5">
           <h2 className="font-semibold">Molar mass</h2>
@@ -78,7 +83,11 @@ export function Inspector({ records }: { records: Entry[] }) {
             <p>{record.countBasis}</p>
             <Citation source={record.countSource} />
           </>}
-          {record.precursorCount && <p className="mt-3">The linked record lists {record.precursorCount} residues for the precursor. This is a separate count.</p>}
+          {record.precursorReference ? <div data-precursor-scope={record.precursorReference.kind} className="mt-3 border-t border-rule pt-3 text-sm">
+            <p>{record.precursorReference.label} · {record.precursorReference.count} residues.</p>
+            <p className="text-muted">Separate from the displayed backbone count.</p>
+            <Citation source={record.precursorReference.source} />
+          </div> : record.precursorCount && <p className="mt-3">The linked record lists {record.precursorCount} residues for the precursor. This is a separate count.</p>}
         </section>
       </div>
       <Sequence key={record.slug} record={record} />
