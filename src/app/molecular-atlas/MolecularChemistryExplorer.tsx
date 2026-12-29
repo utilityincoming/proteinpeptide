@@ -112,8 +112,7 @@ export function MolecularChemistryExplorer() {
       setStatus("error");
     }
   }
-  return <section id="molecular-chemistry" aria-labelledby="molecular-chemistry-title" className="mt-4 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
-    <h2 id="molecular-chemistry-title" className="font-serif text-xl text-ink">Molecular chemistry explorer</h2>
+  return <div>
     <p className="mt-1 text-sm leading-relaxed text-ink-soft">Browse explicitly filed covalent topology, terminal notation, attached groups and modified residue tokens. An annotation may describe a predicted or similarity-based site; it does not establish occupancy or a complete chemical structure.</p>
     <div className="mt-3 flex flex-wrap items-center gap-x-4">
       {!data && <button type="button" data-chemistry-open="" className={button} onClick={open} disabled={status === "loading"}>{status === "loading" ? "Loading chemistry…" : status === "error" ? "Retry chemistry explorer" : "Open chemistry explorer"}</button>}
@@ -123,5 +122,5 @@ export function MolecularChemistryExplorer() {
     {status === "error" && <p role="alert" className="mt-2 text-sm text-ink-soft">The chemistry inventory could not be loaded. Retry or use the download.</p>}
     {data && <Explorer data={data} />}
     <p className="mt-3 text-xs text-muted">This inventory does not infer unannotated bonds or terminal groups, glycan structures, mass, a 3D conformation, or biological equivalence. Multiple observations may describe the same chemical feature.</p>
-  </section>;
+  </div>;
 }

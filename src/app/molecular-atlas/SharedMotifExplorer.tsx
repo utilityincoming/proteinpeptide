@@ -102,11 +102,10 @@ function MotifExplorer({ entries, comparisons }: { entries: readonly Entry[]; co
 
 export function SharedMotifExplorer({ entries, comparisons }: { entries: readonly Entry[]; comparisons: readonly MotifComparison[] }) {
   const [open, setOpen] = useState(false);
-  return <section id="shared-motifs" aria-labelledby="shared-motifs-heading" className="mt-4 scroll-mt-36 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
-    <h2 id="shared-motifs-heading" className="font-serif text-xl text-ink">Shared residue motif explorer</h2>
+  return <div>
     <p className="mt-1 text-sm text-ink-soft">Find exact sequence windows shared by filed backbones across the entire atlas, then inspect their chain positions.</p>
     <button type="button" data-motif-explorer-open="" aria-expanded={open} aria-controls="shared-motifs-panel" onClick={() => setOpen(value => !value)}
       className={"mt-3 min-h-11 rounded-md border border-rule bg-paper px-3 font-semibold text-sm text-nitrogen " + focus}>{open ? "Close motif explorer" : "Open motif explorer"}</button>
     <div id="shared-motifs-panel" hidden={!open}>{open && <MotifExplorer entries={entries} comparisons={comparisons} />}</div>
-  </section>;
+  </div>;
 }

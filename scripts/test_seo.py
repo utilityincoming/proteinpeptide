@@ -611,6 +611,27 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             self.assertNotIn(ORIGIN + "/molecular-graph.json", response.read().decode())
 
+    def test_atlas_workspace_navigation(self):
+        atlas = Page("/molecular-atlas")
+        panels = {"atlas-comparisons", "shared-motifs", "molecular-chemistry", "molecular-forms",
+                  "molecular-relationships", "knowledge-graph"}
+        details = [a for tag, a in atlas.tags if tag == "details" and "data-workspace-panel" in a]
+        self.assertEqual(len(details), 6)
+        self.assertEqual({a["data-workspace-panel"] for a in details}, panels)
+        for a in details:
+            self.assertEqual(a["id"], a["data-workspace-panel"])
+            self.assertNotIn("open", a)
+        for target in panels | {"atlas-workspace", "atlas-search", "atlas-results"}:
+            self.assertEqual(sum(a.get("id") == target for _, a in atlas.tags), 1)
+        self.assertLess(atlas.html.index('id="atlas-workspace"'), atlas.html.index('id="atlas-search"'))
+        self.assertLess(atlas.html.index('id="atlas-search"'), atlas.html.index('id="atlas-results"'))
+        self.assertTrue(any(tag == "a" and a.get("href") == "#atlas-results" for tag, a in atlas.tags))
+        self.assertTrue(any(tag == "a" and a.get("href") == "/method#evidence-coverage" for tag, a in atlas.tags))
+        for path in ("/tools", "/molecular-reference"):
+            hrefs = {a.get("href") for tag, a in Page(path).tags if tag == "a"}
+            for target in panels:
+                self.assertIn("/molecular-atlas#" + target, hrefs)
+
     def test_molecular_form_explorer(self):
         with urlopen(LOCAL + "/molecular-forms.json") as response:
             self.assertIn("application/json", response.headers.get("Content-Type", ""))
