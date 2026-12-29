@@ -1,7 +1,7 @@
 {
   "asOf": "2026-12-28",
   "scope": "Offline candidate material only; never runtime-import this manifest or interpret drafts as verified architectures.",
-  "published": 100,
+  "published": 102,
   "catalog": 125,
   "records": [
     {
@@ -28,59 +28,7 @@
         }
       ],
       "stage": "sequence-draft",
-      "blocker": "Sequence transcription from accession-based input; no predicted structural annotations imported. Verify primary feature table."
-    },
-    {
-      "slug": "amh",
-      "name": "Anti-Müllerian hormone",
-      "publicArchitecture": false,
-      "existingFiledCount": 109,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "amh-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P03971/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "mapped-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P03971.txt",
-      "accession": "P03971",
-      "precursorCount": 560,
-      "sequenceVersion": "3",
-      "entryVersion": "219",
-      "chains": [
-        {
-          "start": 452,
-          "end": 560,
-          "sequence": "SAGATAADGPCALRELSVDLRAERSVLIPETYQANNCQGVCGWPQSDRNPRYGNHVVLLLKMQVRGAALARPPCCVPTAYAGKLLISLSEERISAHHVPNMVATECGCR"
-        }
-      ],
-      "candidateLinks": [
-        {
-          "canonicalStart": 462,
-          "canonicalEnd": 526,
-          "matureStart": 11,
-          "matureEnd": 75,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:34155118,"
-        },
-        {
-          "canonicalStart": 488,
-          "canonicalEnd": 557,
-          "matureStart": 37,
-          "matureEnd": 106,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:34155118,"
-        },
-        {
-          "canonicalStart": 492,
-          "canonicalEnd": 559,
-          "matureStart": 41,
-          "matureEnd": 108,
-          "evidenceLine": "FT                   /evidence=\"ECO:0000269|PubMed:34155118,"
-        }
-      ],
-      "excludedSourceLinks": 5,
-      "blocker": "Verify molecular form, source annotation evidence, alternate links and assembly before promotion."
+      "blocker": "Canonical precursor sequence cross-checked against UniProtKB on 2026-12-28; complete selected-chain feature table unavailable. Verify intrachain and interchain annotation scope before promotion."
     },
     {
       "slug": "angiotensinogen",
@@ -413,36 +361,6 @@
       "blocker": "Secondary accession sequence; verify current UniProt chain and link evidence before publication."
     },
     {
-      "slug": "renin",
-      "name": "Renin",
-      "publicArchitecture": false,
-      "existingFiledCount": 340,
-      "existingFiledPrecursorCount": null,
-      "filedReferences": [
-        {
-          "id": "renin-uniprot",
-          "url": "https://www.uniprot.org/uniprotkb/P00797/entry",
-          "checkedOn": "2026-12-13"
-        }
-      ],
-      "stage": "sequence-draft",
-      "source": "https://rest.uniprot.org/uniprotkb/P00797.fasta",
-      "accession": "P00797",
-      "precursorCount": 406,
-      "sequenceVersion": null,
-      "entryVersion": null,
-      "chains": [
-        {
-          "start": 67,
-          "end": 406,
-          "sequence": "LTLGNTTSSVILTNYMDTQYYGEIGIGTPPQTFKVVFDTGSSNVWVPSSKCSRLYTACVYHKLFDASDSSSYKHNGTELTLRYSTGTVSGFLSQDIITVGGITVTQMFGEVTEMPALPFMLAEFDGVVGMGFIEQAIGRVTPIFDNIISQGVLKEDVFSFYYNRDSENSQSLGGQIVLGGSDPQHYEGNFHYINLIKTGVWQIQMKGVSVGSSTLLCEDGCLALVDTGASYISGSTSSIEKLMEALGAKKRLFDYVVKCNEGPTLPDISFHLGGKEYTLTSADYVFQESYSSKKLCTLAIHAMDIPPPTGPTWALGATFIRKFYTEFDRRNNRIGFALAR"
-        }
-      ],
-      "candidateLinks": [],
-      "excludedSourceLinks": 0,
-      "blocker": "Feature table unavailable; verify complete chain and linkage evidence."
-    },
-    {
       "slug": "resistin",
       "name": "Resistin",
       "publicArchitecture": false,
@@ -470,7 +388,7 @@
       ],
       "candidateLinks": [],
       "excludedSourceLinks": 0,
-      "blocker": "Feature table unavailable; verify complete chain and linkage evidence."
+      "blocker": "Canonical precursor sequence cross-checked against UniProtKB on 2026-12-28; complete selected-chain feature table unavailable. Verify intrachain and interchain annotation scope before promotion."
     },
     {
       "slug": "shbg",
