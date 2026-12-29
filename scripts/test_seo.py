@@ -492,6 +492,7 @@ class ProductionSEO(unittest.TestCase):
         self.assertEqual(relaxin.count("data-backbone-track="), 2)
         self.assertEqual(relaxin.count('data-backbone-link="bond"'), 3)
         atlas = Page("/molecular-atlas").html
+        self.assertIn('data-atlas-annotation-count="23"', atlas)
         self.assertIn("Filed annotations (23)", atlas)
         self.assertIn("data-backbone-tick=", atlas)
 
