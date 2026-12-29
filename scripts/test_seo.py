@@ -611,6 +611,35 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/sitemap.xml") as response:
             self.assertNotIn(ORIGIN + "/molecular-graph.json", response.read().decode())
 
+    def test_molecular_chemistry_explorer(self):
+        with urlopen(LOCAL + "/molecular-chemistry.json") as response:
+            self.assertIn("application/json", response.headers.get("Content-Type", ""))
+            self.assertEqual(response.headers.get("X-Robots-Tag"), "noindex")
+            data = json.load(response)
+        self.assertEqual(data["schemaVersion"], 1)
+        self.assertEqual(data["recordCount"], 125)
+        self.assertEqual(len(data["records"]), 125)
+        categories = {item["category"]: item["records"] for item in data["categories"]}
+        self.assertEqual(len(categories), 10)
+        self.assertEqual(categories["head_to_tail"], 1)
+        self.assertEqual(categories["nonstandard"], 27)
+        for record in data["records"]:
+            source_ids = {source["id"] for source in record["sources"]}
+            for observation in record["observations"]:
+                self.assertIn(observation["category"], categories)
+                self.assertIn(observation["claimId"], source_ids)
+        atlas = Page("/molecular-atlas")
+        self.assertTrue(any(a.get("id") == "molecular-chemistry" for _, a in atlas.tags))
+        self.assertEqual(sum(tag == "button" and "data-chemistry-open" in a for tag, a in atlas.tags), 1)
+        self.assertFalse(any("data-chemistry-loaded" in a for _, a in atlas.tags))
+        self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-chemistry.json" and "download" in a for tag, a in atlas.tags))
+        for path in ("/tools", "/molecular-reference"):
+            self.assertTrue(any(tag == "a" and a.get("href") == "/molecular-atlas#molecular-chemistry" for tag, a in Page(path).tags))
+        with urlopen(LOCAL + "/llms.txt") as response:
+            self.assertIn(ORIGIN + "/molecular-chemistry.json", response.read().decode())
+        with urlopen(LOCAL + "/sitemap.xml") as response:
+            self.assertNotIn(ORIGIN + "/molecular-chemistry.json", response.read().decode())
+
     def test_shared_motif_explorer(self):
         atlas = Page("/molecular-atlas")
         self.assertTrue(any(a.get("id") == "shared-motifs" for _, a in atlas.tags))
