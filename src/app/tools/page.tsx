@@ -39,6 +39,11 @@ export default function ToolsPage() {
         <Link href="/molecular-atlas" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Open the atlas →</Link>
         <Link href="/molecular-atlas#knowledge-graph" prefetch={false} className="ml-4 inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Scientific knowledge graph</Link>
       </section>
+      <section className="mb-6 border-b border-rule pb-4">
+        <h2 className="font-serif text-2xl">Catalog evidence coverage</h2>
+        <p className="mt-1 text-ink-soft">Explore filed citations, recorded passage checks and backbone provenance by molecular class.</p>
+        <Link href="/method#evidence-coverage" prefetch={false} className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Explore evidence coverage →</Link>
+      </section>
       <p>New to the catalog? <Link className="text-nitrogen underline" href="/method#evidence-tiers">Learn how to read evidence tiers</Link>.</p>
     </div>
   );

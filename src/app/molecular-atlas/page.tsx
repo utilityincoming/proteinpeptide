@@ -66,6 +66,7 @@ export default function MolecularAtlasPage() {
         <p className="mt-1 leading-relaxed text-ink-soft">Version {graph.schemaVersion} · {graph.summary.nodeCount} nodes and {graph.summary.edgeCount} edges from the checked catalog. Class membership is an editorial filing category; biological relationships are limited to the explicitly filed references.</p>
         <a href={graphPath} download="molecular-graph.json" className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Download graph (JSON)</a>
         <KnowledgeGraphExplorer />
+        <Link href="/method#evidence-coverage" prefetch={false} className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">Explore catalog evidence coverage →</Link>
       </section>
       </>} entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
