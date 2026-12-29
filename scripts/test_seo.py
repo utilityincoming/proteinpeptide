@@ -433,7 +433,7 @@ class ProductionSEO(unittest.TestCase):
                 else:
                     self.assertIn("renin-precursor-registry", page.html)
         for slug in ("adiponectin", "resistin"):
-            self.assertNotIn('data-molecular-architecture=', Page("/compounds/" + slug).html)
+            self.assertIn('data-molecular-architecture=', Page("/compounds/" + slug).html)
 
     def test_cardiac_architecture(self):
         for slug in ("cardiac-troponin-i", "cardiac-troponin-t"):
