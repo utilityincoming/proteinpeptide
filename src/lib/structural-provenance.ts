@@ -98,6 +98,14 @@ const nt4Assembly: Source = {
  * Parent-relative changes use mature insulin B-chain coordinates, not precursor
  * numbering. An empty replacement is a deletion, never a residue.
  */
+const sod2MnSites: Source = {
+  id: "sod2-manganese-sites", tier: "reference", source: "Manganese Superoxide Dismutase: Structure, Function, and Implications in Human Disease (2025), coordination environment.",
+  date: checkedOn, checkedOn, url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291727/",
+  locator: {label: "Manganese coordination environment", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC12291727/"},
+  scope: "Mature human MnSOD coordination residues, not cofactor occupancy or biological assembly.",
+  text: "Mature His26, His74, Asp159 and His163 participate in manganese coordination. This describes the cited coordination environment rather than a universal oxidation state."
+};
+
 export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = {
   "insulin-glulisine": {
     form: "Insulin glulisine, mature modified insulin",
@@ -282,6 +290,24 @@ export const structuralEvidence: Readonly<Record<string, StructuralEvidence>> = 
   "neuroglobin": matureChain("neuroglobin", "Selected canonical human neuroglobin chain; no assembly or cofactor mass", 1, 151, 151,
     "MERPEPELIRQSWRAVSRSPLEHGTVLFARLFALEPDLLPLFQYNCRQFSSPEDCLSSPEFLDHIRKVMLVIDAAVTNVEDLSSLEEYLASLGRKHRAVGVKLSSFSTVGESLLYMLEKCLGPAFTPATRAAWSQLYGAVVQAMSRGWDGE", "https://rest.uniprot.org/uniprotkb/Q9NPG2.txt",
     "UniProtKB Q9NPG2, canonical sequence version 1, entry version 183. CHAIN, BINDING, DISULFID and SQ.", "His64 and His96 are experimentally supported heme sites. Cys46–Cys55 is a redox-sensitive disulfide supported by experiments including PDB 4MPM. The bridge is not asserted to occupy every redox state."),
+  "catalase": matureChain("catalase", "Selected canonical human catalase chain; no assigned cofactor or assembly mass", 2, 527, 527,
+    "ADSRDPASDQMQHWKEQRAAQKADVLTTGAGNPVGDKLNVITVGPRGPLLVQDVVFTDEMAHFDRERIPERVVHAKGAGAFGYFEVTHDITKYSKAKVFEHIGKKTPIAVRFSTVAGESGSADTVRDPRGFAVKFYTEDGNWDLVGNNTPIFFIRDPILFPSFIHSQKRNPQTHLKDPDMVWDFWSLRPESLHQVSFLFSDRGIPDGHRHMNGYGSHTFKLVNANGEAVYCKFHYKTDQGIKNLSVEDAARLSQEDPDYGIRDLFNAIATGKYPSWTFYIQVMTFNQAETFPFNPFDLTKVWPHKDYPLIPVGKLVLNRNPVNYFAEVEQIAFDPSNMPPGIEASPDKMLQGRLFAYPDTHRHRLGPNYLHIPVNCPYRARVANYQRDGPMCMQDNQGGAPNYYPNSFGAPEQQPSALEHSIQYSGEVRRFNTANDDNVTQVRAFYVNVLNEEQRKRLCENIAGHLKDAQIFIQKKAVKNFTEVHPDYGSHIQALLDKYNAEKPKNAIHTFVQSGSHLAAREKANL", "https://rest.uniprot.org/uniprotkb/P04040.txt",
+    "UniProtKB P04040, canonical sequence version 3, entry version 256. CHAIN, BINDING and SQ.", "Catalytic His74 and Asn147 and axial heme ligand Tyr357 are mapped. The selected catalase subunit omits assembly and bound cofactors."),
+  "ferritin-heavy": matureChain("ferritin-heavy", "Selected canonical human ferritin heavy chain; no assigned cofactor or assembly mass", 1, 183, 183,
+    "MTTASTSQVRQNYHQDSEAAINRQINLELYASYVYLSMSYYFDRDDVALKNFAKYFLHQSHEEREHAEKLMKLQNQRGGRIFLQDIKKPDCDDWESGLNAMECALHLEKNVNQSLLELHKLATDKNDPHLCDFIETHYLNEQVKAIKELGDHVTNLRKMGAPESGLAEYLFDKHTLGDSDNES", "https://rest.uniprot.org/uniprotkb/P02794.txt",
+    "UniProtKB P02794, canonical sequence version 2, entry version 264. CHAIN, BINDING and SQ.", "The 183-residue chain includes the initiator methionine; an alternative processed chain starts at position 2. Filed iron contacts are 28, 63, 66, 108 and 142. A subunit does not specify the ferritin shell's iron loading."),
+  "ferritin-light": matureChain("ferritin-light", "Selected canonical human ferritin light chain; no assigned cofactor or assembly mass", 2, 175, 175,
+    "SSQIRQNYSTDVEAAVNSLVNLYLQASYTYLSLGFYFDRDDVALEGVSHFFRELAEEKREGYERLLKMQNQRGGRALFQDIKKPAEDEWGKTPDAMKAAMALEKKLNQALLDLHALGSARTDPHLCDFLETHFLDEEVKLIKKMGDHLTNLHRLGGPEAGLGEYLFERLTLKHD", "https://rest.uniprot.org/uniprotkb/P02792.txt",
+    "UniProtKB P02792, canonical sequence version 2, entry version 244. CHAIN, BINDING and SQ.", "The selected 174-residue chain excludes initiator methionine. Filed Fe contacts map to Glu53, Glu56, Glu57, Glu60 and Glu63. Iron occupancy is outside the diagram's scope."),
+  "sod1": matureChain("sod1", "Selected canonical human sod1 chain; no assigned cofactor or assembly mass", 2, 154, 154,
+    "ATKAVCVLKGDGPVQGIINFEQKESNGPVKVWGSIKGLTEGLHGFHVHEFGDNTAGCTSAGPHFNPLSRKHGGPKDEERHVGDLGNVTADKDGVADVSIEDSVISLSGDHCIIGRTLVVHEKADDLGKGGNEESTKTGNAGSRLACGVIGIAQ", "https://rest.uniprot.org/uniprotkb/P00441.txt",
+    "UniProtKB P00441, canonical sequence version 2, entry version 280. CHAIN, BINDING and SQ.", "Cu and Zn contacts are mapped to the mature chain. Cys57–Cys146 is an experimentally supported disulfide. Metal sites describe the source annotation rather than a measured holoenzyme composition."),
+  "sod2": matureChain("sod2", "Selected canonical human sod2 chain; no assigned cofactor or assembly mass", 25, 222, 222,
+    "KHSLPDLPYDYGALEPHINAQIMQLHHSKHHAAYVNNLNVTEEKYQEALAKGDVTAQIALQPALKFNGGGHINHSIFWTNLSPNGGGEPKGELLEAIKRDFGSFDKFKEKLTAASVGVQGSGWGWLGFNKERGHLQIAACPNQDPLQGTTGLIPLLGIDVWEHAYYLQYKNVRPDYLKAIWNVINWENVTERYMACKK", "https://www.rcsb.org/fasta/entry/2ADQ/display",
+    "RCSB PDB 2ADQ entity 1 deposited sequence, mapped to UniProtKB P04179.", "The mature sequence matches PDB 2ADQ entity 1 (unmutated human SOD2, 198 deposited residues). Four manganese coordination residues are cited separately. No ion occupancy or assembly geometry is inferred.", [sod2MnSites]),
+  "sod3": matureChain("sod3", "Selected canonical human sod3 chain; no assigned cofactor or assembly mass", 19, 240, 240,
+    "WTGEDSAEPNSDSAEWIRDMYAKVTEIWQEVMQRRDDDGALHAACQVQPSATLDAAQPRVTGVVLFRQLAPRAKLDAFFALEGFPTEPNSSSRAIHVHQFGDLSQGCESTGPHYNPLAVPHPQHPGDFGNFAVRDGSLWRYRAGLAASLAGPHSIVGRAVVVHAGEDDLGRGGNQASVENGNAGRRLACCVVGVCGPGLWERQAREHSERKKRRRESECKAA", "https://rest.uniprot.org/uniprotkb/P08294.txt",
+    "UniProtKB P08294, canonical sequence version 2, entry version 237. CHAIN, BINDING and SQ.", "Mature Cu/Zn contacts and two filed intrachain links, Cys45–Cys190 and Cys107–Cys189, are mapped. Binding and connectivity labels do not establish glycoform or metal occupancy."),
 };
 
 /** Claims are filed from the same reviewed manifest rather than copied twice. */
