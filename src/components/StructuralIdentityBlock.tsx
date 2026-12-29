@@ -1,3 +1,4 @@
+import { MolecularRelationships } from "./MolecularRelationships";
 import { InsulinLessonLink } from "./InsulinLesson";
 import { insulinIdentities } from "@/lib/insulin-identities";
 import { ClaimSource } from "./ClaimSource";
@@ -55,6 +56,7 @@ export function StructuralIdentityBlock({ compound }: { compound: Compound }) {
         </div>
       )}
       <MolecularFacts compound={compound} molecular={molecular} />
+      <MolecularRelationships recordSlug={compound.slug} />
       <dl className="mt-4 grid gap-4 empty:hidden">
         {isStub(compound) && <div>
           <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Other records in this class</dt>

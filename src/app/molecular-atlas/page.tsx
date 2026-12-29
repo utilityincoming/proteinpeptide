@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { MolecularRelationships } from "@/components/MolecularRelationships";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { BackboneSchematic } from "@/components/BackboneSchematic";
 import { atlasComparisonPairs, atlasRelatedComparisons } from "@/lib/comparison-architecture";
@@ -53,6 +54,7 @@ export default function MolecularAtlasPage() {
           ))}
         </nav>
       </details>
+      <MolecularRelationships />
       <AtlasDirectory entries={entries.map(({ record, architecture, index }) => {
         const path = `/compounds/${record.slug}`;
         const count = architecture.tracks.reduce((total, track) => total + track.residues.length, 0);

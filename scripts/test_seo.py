@@ -564,6 +564,20 @@ class ProductionSEO(unittest.TestCase):
         with urlopen(LOCAL + "/llms.txt") as response:
             self.assertIn(ORIGIN + "/molecular-atlas", response.read().decode())
 
+    def test_molecular_relationships(self):
+        def edges(path):
+            return [a["data-molecular-relationship"] for _, a in Page(path).tags if "data-molecular-relationship" in a]
+        atlas = edges("/molecular-atlas")
+        self.assertEqual(len(atlas), 19)
+        self.assertEqual(len(set(atlas)), 19)
+        self.assertEqual(len(edges("/compounds/insulin")), 6)
+        self.assertIn("hgh--hgh-fragment-176-191", edges("/compounds/hgh"))
+        self.assertIn("hgh--hgh-fragment-176-191", edges("/compounds/hgh-fragment-176-191"))
+        self.assertEqual(edges("/compounds/abaloparatide"), [])
+        sources = [a.get("href") for tag, a in Page("/compounds/pegfilgrastim").tags if tag == "a" and "data-relationship-source" in a]
+        self.assertIn("/compounds/pegfilgrastim#claim-pegfilgrastim-attachment", sources)
+        self.assertIn("/compounds/filgrastim#claim-filgrastim-backbone", sources)
+
     def test_research_tools_navigation(self):
         routes = {"/compare", "/explore", "/trials", "/clinical-research", "/regulatory",
                   "/molecular-reference", "/sources"}
