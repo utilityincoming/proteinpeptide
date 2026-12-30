@@ -163,7 +163,7 @@ export default async function ComparePairPage({
   const placeholders = (claims: Claim[]) => claims.filter((claim) => claim.placeholder).length;
 
   return (
-    <article data-research-pair={slugs} className="mx-auto w-full max-w-4xl px-5 py-10 sm:px-8 sm:py-14">
+    <article data-research-pair={slugs} className="mx-auto w-full max-w-4xl px-5 pt-6 pb-10 sm:px-8 sm:pt-9 sm:pb-14">
       <ComparisonOpen pair={slugs} />
       <CompoundJsonLd compound={compoundA} comparison={compoundB} />
       <nav aria-label="Breadcrumb" className="mb-3">
@@ -185,9 +185,26 @@ export default async function ComparePairPage({
           </li>
         </ol>
       </nav>
-      <h1 className="font-serif text-4xl leading-tight text-ink">
+      <h1 className="font-serif text-4xl leading-tight tracking-tight text-ink [overflow-wrap:anywhere] sm:text-5xl">
         {compoundA.name} vs {compoundB.name}
       </h1>
+      <nav aria-label="Comparison sections" className="mt-5 grid grid-cols-2 gap-px overflow-hidden rounded-lg border border-rule bg-rule text-sm font-semibold text-nitrogen sm:flex">
+        {[
+          ...(studies ? [["clinical-studies", "Clinical trials", "M3 17h14M6 14V8m4 6V3m4 11V6"]] : []),
+          ...(architectureComparison ? [["comparative-architecture", "Structure", "M2 14h16M5 14C5 2 15 2 15 14M5 12v4m10-4v4"]] : []),
+          ["attributes", "Attribute table", "M2 3h16v14H2zM2 8h16M2 12.5h16M8 3v14"],
+          ["structural-comparison", "Shared sources", "M8 4H3v12h5M12 4h5v12h-5M7 8h6m-6 4h6"],
+        ].map(([id, label, path]) => (
+          <a key={id} href={`#${id}`}
+            className="flex min-h-12 flex-1 items-center justify-center gap-2 bg-paper-raised px-2 py-2 hover:bg-nitrogen-wash hover:underline focus-visible:-outline-offset-4 max-sm:odd:last:col-span-2">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.6"
+              strokeLinecap="round" strokeLinejoin="round" className="size-5 shrink-0 text-reference">
+              <path d={path} />
+            </svg>
+            {label}
+          </a>
+        ))}
+      </nav>
       <PairSummary first={compoundA} second={compoundB} />
       {slugs === fragmentPair && molA.count && molB.count && (
         <figure className="mt-5 rounded-xl border border-rule bg-paper-raised p-4">
@@ -240,7 +257,7 @@ export default async function ComparePairPage({
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
 
       <section aria-labelledby="structural-comparison" className="mt-8 space-y-4 text-[1.05rem] leading-relaxed text-ink-soft">
-        <h2 id="structural-comparison" className="font-serif text-2xl text-ink">
+        <h2 id="structural-comparison" tabIndex={-1} className="scroll-mt-24 font-serif text-2xl text-ink">
           Which sources do these records share?
         </h2>
         <p>

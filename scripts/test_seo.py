@@ -1698,6 +1698,16 @@ class ProductionSEO(unittest.TestCase):
                     self.assertNotIn(heading, pair_headings)
                     pair_headings.add(heading)
                     pair = path.removeprefix("/compare/").replace("-vs-", ",")
+                    nav = page.html.split('aria-label="Comparison sections"', 1)[1].split("</nav>", 1)[0]
+                    sections = ("clinical-studies", "comparative-architecture", "attributes", "structural-comparison")
+                    self.assertEqual(re.findall(r'href="#([^"]+)"', nav), [key for key in sections if key in ids])
+                    for row, target in (("claims", "claims"), ("residues", "architecture")):
+                        cells = page.html.split(f'id="attribute-{row}"', 1)[1].split("</tr>", 1)[0]
+                        values = re.findall(r"<td\b[^>]*>(.*?)</td>", cells, re.S)
+                        self.assertEqual(len(values), 2)
+                        for slug, value in zip(pair.split(","), values):
+                            if "Not recorded" not in value:
+                                self.assertIn(f'href="/compounds/{slug}#{target}"', value)
                     self.assertTrue(any(tag == "form" and attrs.get("action") == "/compare"
                                         and attrs.get("method", "").lower() == "get" for tag, attrs in page.tags))
                     self.assertEqual([attrs.get("value") for tag, attrs in page.tags

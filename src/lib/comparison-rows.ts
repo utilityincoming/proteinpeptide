@@ -51,9 +51,9 @@ export function comparisonRows(profiles: readonly ComparisonProfile[]): Comparis
     row("highest-tier", "Highest evidence tier", p => p.highestTier
       ? { text: p.highestTier.label, href: `/compounds/${p.slug}#tier-${p.highestTier.id}` } : { text: "None" }),
     row("tiers", "Evidence tiers present", p => ({ text: p.tiers.join(", ") || "None" })),
-    row("claims", "Cited claims", p => ({ text: String(p.claimCount) })),
+    row("claims", "Cited claims", p => ({ text: String(p.claimCount), href: `/compounds/${p.slug}#claims` })),
     row("residues", "Residue count", p => p.residues
-      ? { text: `${p.residues.count} residues`, source: p.residues.source, sourceLabel: p.residues.basis } : missing),
+      ? { text: `${p.residues.count} residues`, href: `/compounds/${p.slug}#architecture`, source: p.residues.source, sourceLabel: p.residues.basis } : missing),
   ];
 
   // A delta needs exactly one baseline.
