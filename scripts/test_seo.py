@@ -848,6 +848,23 @@ class ProductionSEO(unittest.TestCase):
                     self.assertEqual(item["position"], i)
                     self.assertIn(item["item"], links)
 
+    def test_catalog_preview_evidence(self):
+        page = Page("/")
+        with urlopen(LOCAL + "/catalog-search") as response:
+            records = {entry["slug"]: entry for entry in json.load(response)}
+        results = page.html.split('id="catalog-results"', 1)[1].split("</aside>", 1)[0]
+        links = re.findall(r'<a [^>]*href="/compounds/([^"/]+)"[^>]*>(.*?)</a>', results, re.S)
+        self.assertEqual(len(links), 12)
+        for slug, link in links:
+            with self.subTest(slug=slug):
+                record = records[slug]
+                label = unescape(re.sub(r"<[^>]+>", "", link))
+                self.assertIn(record["name"], label)
+                self.assertIn("Catalog status " + record["market"].replace("_", " ").capitalize(), label)
+                evidence = label.split("Evidence", 1)[1]
+                expected = "".join(tier.replace("_", " ").capitalize() for tier in record["tiers"])
+                self.assertEqual(evidence, expected or "Stub")
+
     def test_catalog_search_metadata(self):
         page = Page("/")
         self.assertIn("</span> evidence tiers defined", page.html)

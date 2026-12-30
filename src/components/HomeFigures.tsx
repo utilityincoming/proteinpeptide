@@ -129,6 +129,15 @@ export function PeptideBackbone() {
   );
 }
 
+export function TierLabel({ tier }: { tier: EvidenceTier }) {
+  return (
+    <span className="inline-flex items-center gap-1.5" style={{ color: INK[tier] }}>
+      <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-current" />
+      {TIER_META[tier].label}
+    </span>
+  );
+}
+
 export function TierScale() {
   return (
     <figure>
@@ -137,9 +146,8 @@ export function TierScale() {
       </figcaption>
       <ol className="mt-4 space-y-2.5">
         {EVIDENCE_TIERS.map((tier) => (
-          <li key={tier} className="grid grid-cols-[5rem_1fr] items-center gap-3">
-            <span aria-hidden className="text-sm font-medium text-ink">{TIER_META[tier].short}</span>
-            <span className="sr-only">{TIER_META[tier].label}</span>
+          <li key={tier} className="grid grid-cols-[1fr_auto] items-center gap-3">
+            <span className="text-sm font-medium text-ink"><TierLabel tier={tier} /></span>
             <span aria-hidden className="flex gap-[3px]" style={{ color: INK[tier] }}>
               {Array.from({ length: TICKS[tier] }, (_, i) => (
                 <span key={i} className="h-[3px] w-[6px] rounded-full bg-current" />
