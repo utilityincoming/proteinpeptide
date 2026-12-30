@@ -35,7 +35,7 @@ try {
       await page.goto(origin + path, { waitUntil: "networkidle" });
       await checkCard(path);
       if (name === "index") {
-        for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold", "peptide-recognition#coordinates", "molecular-defense#coordinates", "molecular-clock#coordinates"]) {
+        for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold", "peptide-recognition#coordinates", "molecular-defense#coordinates", "molecular-clock#coordinates", "the-messenger#coordinates"]) {
           assert.ok(await page.locator('a[href="/cinema/' + target + '"]').isVisible());
         }
       }
@@ -106,7 +106,7 @@ try {
       if (label === "atlas") {
         await discovery.locator("summary").press("Enter");
         const models = discovery.locator('details a[href*="#model-"]');
-        assert.equal(await models.count(), 16);
+        assert.equal(await models.count(), 18);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         await discovery.screenshot({ path: "cinema-screens/structures-" + width + ".png" });
         await discovery.getByRole("link", { name: /PDB 6X18/ }).press("Enter");
@@ -165,7 +165,7 @@ try {
       await page.waitForURL(origin + "/cinema/protein-folding#" + anchor);
       await page.locator("#" + anchor).waitFor();
     }
-    for (const slug of ["peptide-recognition", "molecular-defense", "molecular-clock"]) {
+    for (const slug of ["peptide-recognition", "molecular-defense", "molecular-clock", "the-messenger"]) {
       requests.length = 0;
       await page.goto(origin + "/cinema/" + slug, { waitUntil: "networkidle" });
       await checkCard("/cinema/" + slug);
@@ -190,7 +190,17 @@ try {
         await page.emulateMedia({ reducedMotion: "reduce" });
         assert.ok(await short.locator("circle[data-pending]").first().isVisible());
       }
+      if (slug === "the-messenger") {
+        assert.equal(await short.locator('[data-chain="A"]').count(), 21);
+        assert.equal(await short.locator('[data-chain="B"]').count(), 30);
+        assert.equal(await short.locator("[data-bridge]").count(), 3);
+        await short.screenshot({ path: "cinema-screens/insulin-chains-" + width + ".png" });
+      }
       await position.press("End");
+      if (slug === "the-messenger") {
+        assert.equal(await short.locator("[data-insulin]").count(), 4);
+        for (const id of ["1ZNJ", "6PXV"]) assert.ok(await page.locator("#model-" + id).isVisible());
+      }
       if (slug === "molecular-clock") {
         assert.equal(await short.locator("circle[data-pending]").count(), 0);
         for (const id of ["7CZ5", "3HHR"]) assert.ok(await page.locator("#model-" + id).isVisible());
@@ -210,13 +220,13 @@ try {
     }
     const order = page.getByRole("navigation", { name: "Screening order" });
     const credits = page.getByRole("navigation", { name: "Continue screening" });
-    assert.equal(await order.locator('[aria-current="page"]').innerText(), "005");
+    assert.equal(await order.locator('[aria-current="page"]').innerText(), "006");
     await credits.screenshot({ path: "cinema-screens/credits-" + width + ".png" });
     await credits.getByRole("link", { name: /Next/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/protein-synthesis-1971#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "001" }).waitFor();
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
-    await page.waitForURL(origin + "/cinema/molecular-clock#screen");
+    await page.waitForURL(origin + "/cinema/the-messenger#screen");
     await order.getByRole("link", { name: /Film 003/ }).press("Enter");
     await page.waitForURL(origin + "/cinema/peptide-recognition#screen");
     await page.locator("#screen").getByRole("button", { name: "Play", exact: true }).waitFor();

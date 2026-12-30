@@ -1,5 +1,6 @@
 "use client";
 
+import { InsulinFilm } from "./InsulinPrint";
 import { useEffect, useState } from "react";
 import type { ScientificFilm } from "@/lib/cinema";
 import { ClockFilm } from "./ClockPrint";
@@ -35,7 +36,8 @@ export function SilentFilm({ shots, duration, study }: { study: ScientificFilm["
   return <>
     <small>Silent · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "clock" ? <ClockFilm index={index} fraction={fraction} /> : study === "defense" ? <>
+      {study === "insulin" ? <InsulinFilm index={index} progress={progress} /> :
+        study === "clock" ? <ClockFilm index={index} fraction={fraction} /> : study === "defense" ? <>
         {ground}
         {index === 2 ? <>
           {signal}
