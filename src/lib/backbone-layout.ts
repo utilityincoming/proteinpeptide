@@ -1,6 +1,6 @@
 import type { architectureFor } from "./molecular-architecture";
 
-type Architecture = NonNullable<ReturnType<typeof architectureFor>>;
+type Architecture = Pick<NonNullable<ReturnType<typeof architectureFor>>, "tracks" | "features">;
 
 const LEFT = 24;
 const WIDTH = 252;
