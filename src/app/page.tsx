@@ -1,3 +1,4 @@
+import { MolecularDiscovery } from "@/components/MolecularDiscovery";
 import { ClassIcon } from "@/components/ClassIcon";
 import { guides } from "@/lib/guides";
 import { guideCharts } from "@/lib/guide-charts";
@@ -127,20 +128,22 @@ export default function HomePage() {
       </section>
 
       <div className="border-b border-rule bg-paper-raised">
-        <div className="mx-auto max-w-5xl px-5 py-6 sm:px-8 sm:py-9">
-          <section>
-            <div className="flex items-center justify-between gap-2">
-              <h2 className="font-serif text-2xl tracking-tight sm:text-3xl">Browse by class</h2>
-              <Link prefetch={false} href="/classes" className="shrink-0 py-3 text-sm font-semibold text-nitrogen hover:underline sm:text-base">All classes →</Link>
-            </div>
-            <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+        <div className="mx-auto max-w-5xl px-5 sm:px-8">
+          <MolecularDiscovery />
+          <section className="grid grid-cols-[1fr_auto] items-center py-3 sm:py-4 lg:grid-cols-[auto_1fr_auto] lg:gap-8">
+            <h2 className="font-serif text-xl tracking-tight">Browse by class</h2>
+            <Link prefetch={false} href="/classes" className="inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen hover:underline lg:col-start-3 lg:row-start-1">
+              All classes
+              <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="ml-1 size-4">
+                <path d="M3 12h17m-7-7 7 7-7 7" />
+              </svg>
+            </Link>
+            <div className="col-span-2 grid grid-cols-2 gap-x-3 sm:flex sm:justify-between lg:col-span-1 lg:col-start-2 lg:row-start-1">
               {featuredClasses.map((id) => (
                 <Link key={id} prefetch={false} href={classPath(id)}
-                  className="group rounded-xl border border-rule bg-paper p-3 hover:border-nitrogen sm:p-4">
-                  <ClassIcon class={id} size={24} className="mb-2 w-auto text-nitrogen group-even:text-reference sm:h-8" />
-                  <span className="flex items-center gap-1 font-semibold sm:text-lg">
-                    {CLASS_META[id].label}<span aria-hidden="true" className="w-5 shrink-0 text-nitrogen">→</span>
-                  </span>
+                  className="group flex min-h-11 items-center gap-2 text-sm font-semibold text-ink-soft hover:text-nitrogen hover:underline hover:underline-offset-4 lg:text-base">
+                  <ClassIcon class={id} size={20} className="w-6 shrink-0 text-nitrogen group-even:text-reference" />
+                  {CLASS_META[id].label}
                 </Link>
               ))}
             </div>
