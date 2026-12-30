@@ -110,7 +110,7 @@ function DifferenceTable({ alignment, first, second }: { alignment: Alignment; f
 
 export function ComparativeArchitecture({ first, second, comparison }: { first: Compound; second: Compound; comparison: Comparison }) {
   return (
-    <section id="comparative-architecture" data-comparative-architecture="" aria-labelledby="comparative-architecture-heading" className="my-8 border-y border-rule py-5">
+    <section id="comparative-architecture" data-comparative-architecture="" aria-labelledby="comparative-architecture-heading" className="my-8 scroll-mt-24 border-y border-rule py-5">
       <div className="flex flex-wrap items-center justify-between gap-x-4">
         <h2 id="comparative-architecture-heading" className="font-serif text-2xl">Comparative molecular architecture</h2>
         <Link href="/molecular-atlas" prefetch={false} className={`inline-flex min-h-11 items-center text-sm ${sourceLink}`}>Molecular atlas</Link>

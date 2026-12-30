@@ -142,6 +142,72 @@ body {
   background-position: center;
 }
 
+.attribute-table tbody tr + tr > * {
+  border-top: 1px solid var(--rule);
+}
+
+.attribute-table tbody a {
+  scroll-margin-top: calc(var(--sticky-header-offset, 4rem) + 7rem);
+}
+
+.attribute-table td:focus-within {
+  background: var(--nitrogen-wash);
+}
+
+/* Full-width attribute labels leave room for both values on phones. */
+@media (width < 1024px) {
+  .attribute-table,
+  .attribute-table :is(thead, tbody) {
+    display: block;
+  }
+
+  .attribute-table tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .attribute-table thead th:first-child {
+    @apply sr-only;
+  }
+
+  .attribute-table tbody th {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 0.5rem;
+    background: var(--nitrogen-wash);
+  }
+
+  .attribute-table tbody th span {
+    margin: 0;
+  }
+
+  .attribute-table tr > :nth-child(even) {
+    border-left: 0;
+  }
+
+  /* Wrapped multi-record comparisons need a name beside each value. */
+  .attribute-table:not([data-columns="2"]) thead {
+    position: static;
+  }
+
+  .attribute-table:not([data-columns="2"]) td > span {
+    display: block;
+  }
+}
+
+@media (width < 360px) {
+  .attribute-table:not([data-columns="2"]) tr {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .attribute-table:not([data-columns="2"]) tr > * {
+    border-left: 0;
+  }
+}
+
 .comparison-heading {
   top: var(--sticky-header-offset, 4rem);
 }
