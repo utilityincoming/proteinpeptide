@@ -13,13 +13,13 @@ export default function Cinema() {
     <Trail />
     <h1>Molecular Cinema</h1>
     <p className={s.deck}>Life, frame by frame.</p>
-    <p className={s.intro}>How do you film something too small to see? Follow a chain from assembly to folding, then watch a peptide carry a message to a cell.</p>
+    <p className={s.intro}>How do you film something too small to see? Follow a chain from assembly to folding, then see how peptides carry signals and help defend the body.</p>
     <div className={s.program}>
       {films.map(f => {
         const room = "/cinema/" + f.slug;
         const folding = f.study === "folding";
-        const recognition = f.study === "recognition";
-        return <article key={f.slug} className={recognition ? s.feature : folding ? s.cool : undefined}>
+        const original = f.video.provider === "original";
+        return <article key={f.slug} className={f.study === "defense" ? s.crimson : original ? s.feature : folding ? s.cool : undefined}>
           <small>Film {f.number} · {f.yearLabel} {f.year}</small>
           <Link className={s.ticket} href={room} prefetch={false}>
             <Poster study={f.study} />
@@ -28,8 +28,8 @@ export default function Cinema() {
           <p><em>{f.original}</em></p>
           <div className={s.actions}>
             <Link href={room + "#screen"} prefetch={false} aria-label={"Watch " + f.original}>Watch film →</Link>
-            <Link href={room + (recognition ? "#coordinates" : folding ? "#fold" : "#theater")} prefetch={false}>
-              {recognition ? "Compare structures" : folding ? "Explore the contact map" : "Explore translation theater"}
+            <Link href={room + (original ? "#coordinates" : folding ? "#fold" : "#theater")} prefetch={false}>
+              {original ? "Compare structures" : folding ? "Explore the contact map" : "Explore translation theater"}
             </Link>
           </div>
         </article>;

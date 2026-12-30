@@ -62,17 +62,11 @@
   .trail { margin-bottom: 2rem; }
 }
 
+.crimson { --accent: #ff9299; }
 .feature { --accent: #ff927f; }
 .reel { display: block; width: 100%; margin-top: .75rem; }
 .reel + .controls input { flex: 1; min-width: 4rem; width: 0; accent-color: #ff927f; min-height: 44px; }
 .reel + .controls span { font-variant-numeric: tabular-nums; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
   .reel > g { transform: none; }
-}
-@media (min-width: 44rem) {
-  .program .feature { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; column-gap: 2rem; }
-  .feature small { grid-column: 1 / -1; }
-  .feature .ticket { display: contents; }
-  .feature .ticket svg { grid-row: 2 / 5; }
-  .feature .ticket:focus-visible h2 { outline: 3px solid var(--accent); }
 }
