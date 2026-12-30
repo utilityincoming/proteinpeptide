@@ -1,3 +1,4 @@
+import { ScreeningRoom } from "../ScreeningRoom";
 import { SilentFilm } from "../SilentFilm";
 import { FoldStudy } from "../FoldStudy";
 import { Poster } from "../Poster";
@@ -54,11 +55,13 @@ export default async function Screening(props: Props) {
       </nav>
       <section id="screen" tabIndex={-1}>
         <h2 className={s.film}>{f.original}</h2>
+        <ScreeningRoom key={f.slug} title={"Film " + f.number + " · " + f.title}>
         {f.video.provider === "original" ?
           <SilentFilm key={f.slug} study={f.study} shots={f.annotations} duration={f.video.duration} /> : <>
         <ScientificVideo video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
+        </ScreeningRoom>
         <nav aria-label="Screening order" className={s.order}>
           <Link href="/cinema">All films</Link>
           {films.map(item => <Link key={item.slug} prefetch={false}

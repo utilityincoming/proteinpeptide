@@ -1,6 +1,9 @@
+import { Overture } from "./Overture";
+import { Timeline } from "./Timeline";
+import v from "./volume.module.css";
 import { Poster } from "./Poster";
 import Link from "next/link";
-import { films } from "@/lib/cinema";
+import { films, milestones } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { cinemaMeta, Trail } from "./Exhibition";
 import s from "./cinema.module.css";
@@ -11,18 +14,27 @@ export default function Cinema() {
   return <div className={s.hall}><div className={s.wrap}>
     <EditorialJsonLd type="CollectionPage" metadata={metadata} parts={films.map(f => "/cinema/" + f.slug)} />
     <Trail />
-    <h1>Molecular Cinema</h1>
+    <Overture />
     <p className={s.deck}>Life, frame by frame.</p>
-    <p className={s.intro}>How do you film something too small to see? Follow a chain from assembly to folding, then see how peptides carry signals, help defend the body and mark the rhythms of sleep.</p>
-    <div className={s.program}>
+    <nav aria-label="Volume I" className={v.links}>
+      <a href="#program">Film posters ↓</a>
+      <a href="#timeline">Scientific timeline ↓</a>
+      <Link href={"/cinema/" + films[0].slug + "#screen"} prefetch={false}>Start with Film 001 →</Link>
+    </nav>
+    <div className={s.program} id="program">
       {films.map(f => {
         const room = "/cinema/" + f.slug;
         const folding = f.study === "folding";
         const original = f.video.provider === "original";
         return <article key={f.slug} data-study={f.study}>
-          <small>Film {f.number} · {f.yearLabel} {f.year}</small>
           <Link className={s.ticket} href={room} prefetch={false}>
-            <Poster study={f.study} />
+            <div className={v.print}>
+              <Poster study={f.study} />
+              <div className={v.imprint}>
+                <span>{f.number}</span>
+                <small>{f.yearLabel} {f.year}</small>
+              </div>
+            </div>
             <h2>{f.title}</h2>
           </Link>
           <p><em>{f.original}</em></p>
@@ -35,6 +47,7 @@ export default function Cinema() {
         </article>;
       })}
     </div>
+    <Timeline events={milestones} />
     <Link href="/molecular-atlas#cinema-strip" prefetch={false} className={s.atlasLink}>
       Browse film structures in the molecular atlas →
     </Link>

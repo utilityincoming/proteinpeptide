@@ -344,3 +344,21 @@ function validate(films: ScientificFilm[]) {
 }
 
 export const films = validate([synthesis, folding, recognition, defense, clock, insulin]);
+
+// A date belongs to the research or historical event, independently of the film's release.
+export const milestones = [
+  { film: insulin, year: 1922, heading: "Twelve days in Toronto", source: insulin.archive.url,
+    text: "A second pancreatic extract brought Leonard Thompson a clear clinical improvement. The film opens with the twelve days between treatments in Toronto." },
+  { film: clock, year: 1968, heading: "A pulse follows sleep", source: clock.archive.url,
+    text: "Researchers tracked sleep and blood hormone levels over 38 nights. When sleep began later, the growth hormone peak shifted too." },
+  { film: synthesis, year: 1971, heading: "A field becomes a ribosome", source: synthesis.sources[0].url,
+    text: "At Stanford, dancers took the parts of RNA, amino acids and the ribosome. A crowd made the steps of translation visible." },
+  { film: folding, year: 1997, heading: "Three helices in solution", source: "https://www.rcsb.org/structure/1VII",
+    text: "An NMR study resolved the fold of a villin headpiece fragment. The model offers a point of comparison for a later simulation." },
+  { film: defense, year: 2008, heading: "A bend in a defense peptide", source: defense.archive.url,
+    text: "A family of NMR models revealed a bend in LL-37 in a micelle environment. Each model fits the measurements." },
+  { film: recognition, year: 2017, heading: "Across a membrane", source: recognition.sources[0].url,
+    text: "Cryo-electron microscopy brought GLP-1, its receptor and a G protein into one view. The signal could be traced from outside the cell to inside." },
+].map(({ film, ...event }) => ({
+  ...event, number: film.number, title: film.title, slug: film.slug, study: film.study,
+}));
