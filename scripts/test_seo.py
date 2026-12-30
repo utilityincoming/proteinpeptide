@@ -2043,6 +2043,20 @@ class ProductionSEO(unittest.TestCase):
             self.assertIn("Tier schema", page.html)
             self.assertIn("/method#version", [a.get("href") for tag, a in page.tags if tag == "a"])
 
+    def test_comparison_builder_and_story(self):
+        page = Page("/compare")
+        by_id = {attrs["id"]: attrs for _, attrs in page.tags if "id" in attrs}
+        self.assertEqual(by_id["compare-search"]["role"], "combobox")
+        self.assertEqual(by_id["compare-search"]["aria-controls"], "compare-options")
+        self.assertEqual(by_id["compare-options"]["role"], "listbox")
+        story = page.html.split('id="signal-story"', 1)[1].split("</details>", 1)[0]
+        for slug in ("ll-37", "afamelanotide"):
+            self.assertIn(f'href="/compounds/{slug}"', story)
+        for pmid in ("11015447", "6777774"):
+            self.assertIn(f'href="https://pubmed.ncbi.nlm.nih.gov/{pmid}/"', story)
+        with urlopen(LOCAL + "/signal-pass.svg", timeout=15) as response:
+            self.assertEqual(ElementTree.parse(response).getroot().tag, "{http://www.w3.org/2000/svg}svg")
+
     def test_comparison_table(self):
         html = Page("/compare/semaglutide-vs-tirzepatide").html
         for row in ("class", "status", "highest-tier", "residues", "sequence", "mass-basis", "endpoints", "caveats"):

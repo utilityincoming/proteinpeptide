@@ -1,9 +1,10 @@
 "use client";
 
-import { Cited, EmptyMark } from "@/components/Cited";
+import { Cited } from "@/components/Cited";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { comparisonHref, useComparison } from "./ComparisonState";
+import { useEffect, useState, type ReactNode } from "react";
+import { ComparisonBuilder, type Option } from "./ComparisonBuilder";
+import { useComparison } from "./ComparisonState";
 import { InsulinLesson } from "./InsulinLesson";
 import { ClaimSource } from "./ClaimSource";
 import type { Claim } from "@/lib/compound";
@@ -27,8 +28,6 @@ export type ComparisonRecord = {
 };
 
 const heading = "font-serif text-lg text-ink";
-
-type Option = Pick<ComparisonRecord, "slug" | "name">;
 
 type Details = Record<string, ComparisonRecord | null>;
 
@@ -56,9 +55,8 @@ function LoadingRecord({ slug, save }: {
   return <p role="status">Loading record…</p>;
 }
 
-export function Comparison({ records }: { records: Option[] }) {
-  const { selected, ready, toggle } = useComparison();
-  const [candidate, setCandidate] = useState("");
+export function Comparison({ records, children }: { records: Option[]; children: ReactNode }) {
+  const { selected, toggle } = useComparison();
   const [details, setDetails] = useState<Details>({});
 
   const chosen = selected.flatMap(slug => details[slug] ?? []);
@@ -69,39 +67,8 @@ export function Comparison({ records }: { records: Option[] }) {
 
   return (
     <>
-      <div className="my-6 flex flex-wrap items-center gap-x-5 gap-y-2">
-        <form className="flex flex-wrap items-center gap-2" onSubmit={(event) => {
-          event.preventDefault();
-          if (!candidate || selected.includes(candidate) || selected.length === 4) return;
-          toggle(candidate);
-          setCandidate("");
-        }}>
-          <label className="flex flex-wrap items-center gap-2 text-sm font-semibold">
-            Add a compound
-            <select
-              value={selected.includes(candidate) ? "" : candidate}
-              disabled={!ready || selected.length === 4}
-              onChange={(event) => setCandidate(event.target.value)}
-              className="min-h-11 max-w-full rounded-md border border-muted bg-paper-raised px-2 text-ink"
-            >
-              <option value="" disabled>{selected.length === 4 ? "Comparison full" : "Select a compound"}</option>
-              {records.filter(({ slug }) => !selected.includes(slug)).map(({ name, slug }) => (
-                <option key={slug} value={slug}>{name}</option>
-              ))}
-            </select>
-          </label>
-          <button type="submit" disabled={!ready || !candidate || selected.includes(candidate) || selected.length === 4} className="min-h-11 rounded-md bg-nitrogen-wash px-3 text-sm font-semibold text-nitrogen disabled:text-muted">
-            Add
-          </button>
-        </form>
-        <p className="text-sm text-muted">{selected.length} of 4 selected</p>
-        {selected.length === 2 && (
-          <Link href={comparisonHref(selected)} className="inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">
-            View pair comparison
-          </Link>
-        )}
-        <Link href="/#record" className="text-sm text-nitrogen underline">Browse catalog</Link>
-      </div>
+      <ComparisonBuilder records={records} hasTable={chosen.length >= 2} />
+      {children}
       {insulinSource && lisproSource && <InsulinLesson humanSource={insulinSource} lisproSource={lisproSource} />}
       {chosen.length >= 2 && <div className="mb-6"><ComparisonTable profiles={chosen.map(({ profile }) => profile)} /></div>}
       {withSequence.length >= 2 && (
@@ -114,8 +81,7 @@ export function Comparison({ records }: { records: Option[] }) {
           )}
         </div>
       )}
-      {selected.length < 2 && <p className="mb-6 text-muted"><EmptyMark />Choose at least two compounds to compare.</p>}
-      <div className="comparison-grid grid gap-3" style={{ "--comparison-columns": Math.max(2, selected.length) } as React.CSSProperties}>
+      <div id="comparison-records" className="comparison-grid grid scroll-mt-24 gap-3" style={{ "--comparison-columns": Math.max(2, selected.length) } as React.CSSProperties}>
         {selected.map(key => {
           const record = details[key];
           if (!record) {
@@ -192,6 +158,7 @@ export function Comparison({ records }: { records: Option[] }) {
           );
         })}
       </div>
+      {selected.length > 0 && <a href="#builder" className="mt-4 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline">Edit selection</a>}
     </>
   );
 }

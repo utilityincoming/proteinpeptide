@@ -8,6 +8,7 @@ import { GuideLinks } from "@/components/GuideLinks";
 import { FeaturedComparisons } from "@/components/FeaturedComparisons";
 import { ComparisonDirectory } from "@/components/ComparisonDirectory";
 import { indexableComparisonPairs } from "@/lib/compare-pairs";
+import { SignalStory } from "@/components/SignalStory";
 import { Comparison } from "@/components/Comparison";
 import { compounds } from "@/lib/catalog";
 import { CLASS_META } from "@/lib/compound";
@@ -26,15 +27,15 @@ export default function ComparePage() {
     entries: pairs.filter(({ first }) => first.molecularClass === id)
       .map(({ first, second, slugs }) => ({ first: first.name, second: second.name, slugs })),
   })).filter(({ entries }) => entries.length > 0);
-  const records = compounds.map(({ slug, name }) => ({ slug, name }));
+  const records = compounds.map(({ slug, name, aliases }) => ({ slug, name, aliases }));
   return (
-    <div className="mx-auto max-w-7xl px-5 py-10 sm:px-8">
+    <div className="mx-auto max-w-7xl px-5 pt-6 pb-10 sm:px-8">
       <ToolNav current="/compare" />
       <ToolJsonLd metadata={metadata} list={itemList("Clinical comparisons", studies.map(({ first, second, slugs }) => ({
         title: `${first.name} vs ${second.name}`, path: `/compare/${slugs}`,
       })))} />
       <h1 className="font-serif text-4xl text-ink">Compare compounds</h1>
-      <Comparison records={records} />
+      <Comparison records={records}><SignalStory /></Comparison>
       <section id="clinical-comparisons" aria-labelledby="clinical-title" className="mt-8 scroll-mt-24">
         <h2 id="clinical-title" className="font-serif text-3xl">Clinical comparisons</h2>
         <p className="mt-2 text-ink-soft">Compare study populations, follow-up and endpoints. Each page explains which findings come from direct comparisons.</p>
