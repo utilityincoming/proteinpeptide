@@ -83,7 +83,7 @@ export const contentDates: Readonly<Record<string, string>> = {
 
   // cc2c857 added six guides and their questions to these directories.
   "/basics": "2026-12-29",
-  "/cinema": "2026-12-29",
+  "/cinema": "2026-12-30",
   ...Object.fromEntries(films.map(f => ["/cinema/" + f.slug, f.reviewed])),
   "/complete-proteins": "2026-12-24",
   "/null-results": "2026-12-25",

@@ -35,7 +35,7 @@ try {
       await page.goto(origin + path, { waitUntil: "networkidle" });
       await checkCard(path);
       if (name === "index") {
-        for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold"]) {
+        for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold", "peptide-recognition#coordinates"]) {
           assert.ok(await page.locator('a[href="/cinema/' + target + '"]').isVisible());
         }
       }
@@ -152,6 +152,26 @@ try {
       await page.waitForURL(origin + "/cinema/protein-folding#" + anchor);
       await page.locator("#" + anchor).waitFor();
     }
+    requests.length = 0;
+    await page.goto(origin + "/cinema/peptide-recognition", { waitUntil: "networkidle" });
+    await checkCard("/cinema/peptide-recognition");
+    const short = page.locator("#screen");
+    assert.equal(await short.locator("iframe").count(), 0);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    await short.getByRole("button", { name: "Play", exact: true }).press("Enter");
+    const position = short.getByRole("slider");
+    await page.waitForFunction(() => document.querySelector("#screen input").valueAsNumber > 0);
+    await short.getByRole("button", { name: "Pause" }).click();
+    await short.locator("summary").click();
+    await short.getByRole("button", { name: "Seek to 8 seconds" }).press("Enter");
+    assert.equal(await position.inputValue(), "8");
+    await position.press("End");
+    assert.ok(await short.getByText("Shot 3.", { exact: true }).isVisible());
+    await short.getByRole("button", { name: "Replay" }).press("Space");
+    await short.getByRole("button", { name: "Pause" }).click();
+    assert.ok(Number(await position.inputValue()) < 8);
+    assert.deepEqual(requests, []);
+    await page.screenshot({ path: "cinema-screens/recognition-" + width + ".png", fullPage: true });
     await page.close();
   }
 } finally {
