@@ -1,0 +1,8 @@
+{
+  "name": "@proteinpeptide/lint",
+  "private": true,
+  "devDependencies": {
+    "eslint-config-next": "16.5.3",
+    "typescript": "6.0.3"
+  }
+}
