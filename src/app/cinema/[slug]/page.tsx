@@ -31,7 +31,9 @@ export default async function Screening(props: Props) {
       <p className={s.deck}>{f.subtitle}</p>
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
-        <a href="#screen">Film</a><a href="#cast">Molecular cast</a>
+        <a href="#screen">Film</a>
+        {f.slug === "protein-synthesis-1971" && <a href="#theater">Translation theater</a>}
+        <a href="#cast">Molecular cast</a>
         <a href="#coordinates">Structures</a><a href="#limits">Limitations</a>
       </nav>
       <section id="screen">
@@ -43,11 +45,11 @@ export default async function Screening(props: Props) {
       </section>
     </div>
     <div className={s.paper}><div className={s.wrap}>
+      {f.slug === "protein-synthesis-1971" && <TranslationPlate />}
       <section id="cast">
         <small>Fig. 01 / {f.topics.join(" · ")}</small>
         <h2>Every molecule has a role.</h2>
         <p>Read the italic parts as stage directions. Follow each PDB code to its experimental model below.</p>
-        <TranslationPlate />
         {f.cast.map(c => <div className={s.row} key={c.name}>
           <h3>{c.name}<em>{c.metaphor}</em></h3>
           <div><p>{c.role}</p><a href={"#model-" + c.pdb}>PDB {c.pdb}</a> · <Link href={c.href}>{c.reading}</Link></div>

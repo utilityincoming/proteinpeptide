@@ -21,6 +21,28 @@ try {
       await page.screenshot({ path: "cinema-screens/" + name + width + ".png", fullPage: true });
     }
     assert.deepEqual(requests, []);
+    const theater = page.locator("#theater");
+    const current = theater.locator('[aria-current="step"]');
+    const next = theater.getByRole("button", { name: "Next", exact: true });
+    for (const [index, pdb] of ["4V51", "1IBM", "1VY4", "4V7B", "4V7P", "4V7P"].entries()) {
+      if (index) await next.press("Enter");
+      assert.equal(await current.textContent(), "0" + (index + 1));
+      assert.equal(await theater.locator('a[href*="/3d-view/"]').getAttribute("href"),
+        "https://www.rcsb.org/3d-view/" + pdb);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      if (index === 2) await theater.screenshot({ path: "cinema-screens/transfer-" + width + ".png" });
+    }
+    assert.ok(await next.isDisabled());
+    await theater.getByRole("button", { name: "Replay" }).press("Space");
+    await theater.getByRole("button", { name: "Pause" }).press("Enter");
+    assert.equal(await current.textContent(), "01");
+    assert.equal(await theater.locator("svg g[style]").first().evaluate(el => getComputedStyle(el).transitionDuration), "0s");
+    await theater.getByRole("button", { name: "Play", exact: true }).press("Enter");
+    await theater.locator('[aria-current="step"][aria-label^="Frame 2"]').waitFor({ timeout: 12000 });
+    await theater.getByRole("button", { name: /Frame 4/ }).press("Space");
+    await theater.getByRole("button", { name: "Previous" }).press("Enter");
+    assert.equal(await current.textContent(), "03");
+    assert.deepEqual(requests, []);
     const load = page.getByRole("button", { name: /Load film/ });
     await load.press("Enter");
     const frame = page.locator("iframe");
