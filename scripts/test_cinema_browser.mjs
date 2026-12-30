@@ -96,13 +96,26 @@ try {
       const link = discovery.locator('a[href$="#theater"]');
       assert.equal(await link.getAttribute("href"), theaterPath);
       if (label === "atlas") {
-        assert.equal(await discovery.locator('a[href$="#screen"]').getAttribute("href"), film + "#screen");
+        assert.equal(await discovery.locator('a[href$="#screen"]').first().getAttribute("href"), film + "#screen");
       }
       await page.evaluate(() => document.fonts.ready);
       await discovery.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       assert.equal(await page.locator("iframe").count(), 0);
       await page.screenshot({ path: "cinema-screens/discovery-" + label + "-" + width + ".png" });
+      if (label === "atlas") {
+        await discovery.locator("summary").press("Enter");
+        const models = discovery.locator('details a[href*="#model-"]');
+        assert.equal(await models.count(), 14);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+        await discovery.screenshot({ path: "cinema-screens/structures-" + width + ".png" });
+        await discovery.getByRole("link", { name: /PDB 6X18/ }).press("Enter");
+        await page.waitForURL(origin + "/cinema/peptide-recognition#model-6X18");
+        await page.locator("#model-6X18").waitFor();
+        await page.locator('#coordinates a[href="/molecular-atlas#cinema-strip"]').press("Enter");
+        await page.waitForURL(origin + "/molecular-atlas#cinema-strip");
+        await discovery.waitFor();
+      }
       if (label === "glossary") {
         await link.press("Enter");
         await page.waitForURL(origin + theaterPath);
@@ -180,6 +193,21 @@ try {
       assert.deepEqual(requests, []);
       await page.screenshot({ path: "cinema-screens/" + slug + "-" + width + ".png", fullPage: true });
     }
+    const order = page.getByRole("navigation", { name: "Screening order" });
+    const credits = page.getByRole("navigation", { name: "Continue screening" });
+    assert.equal(await order.locator('[aria-current="page"]').innerText(), "004");
+    await credits.screenshot({ path: "cinema-screens/credits-" + width + ".png" });
+    await credits.getByRole("link", { name: /Next/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/protein-synthesis-1971#screen");
+    await order.locator('[aria-current="page"]').filter({ hasText: "001" }).waitFor();
+    await credits.getByRole("link", { name: /Previous/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/molecular-defense#screen");
+    await order.getByRole("link", { name: /Film 003/ }).press("Enter");
+    await page.waitForURL(origin + "/cinema/peptide-recognition#screen");
+    await page.locator("#screen").getByRole("button", { name: "Play", exact: true }).waitFor();
+    assert.equal(await page.locator("#screen input").inputValue(), "0");
+    assert.equal(await page.locator("iframe").count(), 0);
+    assert.deepEqual(requests, []);
     await page.close();
   }
 } finally {

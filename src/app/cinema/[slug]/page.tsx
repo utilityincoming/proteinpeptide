@@ -28,8 +28,10 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const defense = f.study === "defense";
-  const other = films[(films.indexOf(f) + 1) % films.length];
-  return <article className={s.hall}>
+  const position = films.indexOf(f);
+  const previous = films[(position + films.length - 1) % films.length];
+  const next = films[(position + 1) % films.length];
+  return <article className={s.hall} data-study={f.study} key={f.slug}>
     <EditorialJsonLd type="Article" metadata={cinemaMeta(f)} parent={{ name: "Molecular Cinema", path: "/cinema" }} citation={f.sources[0].url} />
     <div className={s.wrap}>
       <Trail title={f.title} />
@@ -43,13 +45,19 @@ export default async function Screening(props: Props) {
         <a href="#cast">{folding ? "Levels of structure" : "Molecular cast"}</a>
         <a href="#coordinates">Structures</a><a href="#limits">Limitations</a>
       </nav>
-      <section id="screen">
+      <section id="screen" tabIndex={-1}>
         <h2 className={s.film}>{f.original}</h2>
         {f.video.provider === "original" ?
           <SilentFilm key={f.slug} defense={defense} shots={f.annotations} duration={f.video.duration} /> : <>
         <ScientificVideo video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
+        <nav aria-label="Screening order" className={s.order}>
+          <Link href="/cinema">All films</Link>
+          {films.map(item => <Link key={item.slug} prefetch={false}
+            href={"/cinema/" + item.slug + "#screen"} aria-current={item === f ? "page" : undefined}
+            aria-label={"Film " + item.number + " · " + item.title}>{item.number}</Link>)}
+        </nav>
         <p className={s.intro}>{f.history}</p>
         <p>{f.credits} <a href="#sources">Film sources ↓</a></p>
       </section>
@@ -75,6 +83,9 @@ export default async function Screening(props: Props) {
             <div><a href={"https://www.rcsb.org/structure/" + m.id}>PDB {m.id}</a> · <a href={"https://www.rcsb.org/3d-view/" + m.id}>Explore {m.id} in 3D ↗</a></div>
           </figcaption>
         </figure>)}
+        <Link className={s.atlasLink} prefetch={false} href="/molecular-atlas#cinema-strip">
+          Browse film structures in the molecular atlas →
+        </Link>
       </section>
       <section id="limits">
         <small>After the credits</small>
@@ -86,9 +97,18 @@ export default async function Screening(props: Props) {
         {f.sources.map(ref => <p key={ref.url}><a href={ref.url}>{ref.title}</a></p>)}
         <p>{f.rights}</p>
         <p>Published {f.published} · Editorial check {f.reviewed}</p>
-        {other && <p><Link href={"/cinema/" + other.slug}>Film {other.number} · {other.title} →</Link></p>}
-        <Link href="/cinema">← Molecular Cinema</Link>
       </section>
     </div></div>
+    <footer className={s.wrap}>
+      <nav className={s.continue} aria-label="Continue screening">
+        {([["Previous", previous], ["Next", next]] as const).map(([label, item]) =>
+          <Link key={label} data-study={item.study} prefetch={false} href={"/cinema/" + item.slug + "#screen"}>
+            <Poster study={item.study} />
+            <span><small>{label} · {item.number}</small>{item.title}</span>
+          </Link>
+        )}
+      </nav>
+      <Link href="/cinema">← All films</Link>
+    </footer>
   </article>;
 }

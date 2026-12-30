@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { films } from "@/lib/cinema";
 import { CinemaPrint } from "./CinemaPrint";
 import { cinemaNote } from "@/lib/cinema-discovery";
 
@@ -27,21 +28,43 @@ export function CinemaNote({ slug }: { slug?: string }) {
 }
 
 export function CinemaStrip() {
+  const total = films.reduce((sum, film) => sum + film.structures.length, 0);
   return (
-    <aside id="cinema-strip" aria-label="Molecular Cinema" className="mt-5 flex scroll-mt-28 items-center gap-4 bg-[#171a17] p-4 text-[#f8f3e4] sm:gap-6 sm:pr-6">
-      <div className="w-20 shrink-0 self-start sm:w-44 sm:self-center"><CinemaPrint /></div>
-      <div className="min-w-0 flex-1">
-        <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#efbc79]">Molecular Cinema · Film 001</p>
-        <p className="mt-1 font-serif text-2xl leading-tight">How does a chain grow?</p>
-        <div className="mt-1 -ml-24 flex flex-wrap gap-x-6 sm:ml-0 text-sm font-semibold">
-          <Link prefetch={false} href={feature + "#screen"} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#efbc79] focus-visible:outline-2 focus-visible:outline-[#efbc79]">
-            Watch the 1971 film →
-          </Link>
-          <Link prefetch={false} href={theater} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#efbc79] focus-visible:outline-2 focus-visible:outline-[#efbc79]">
-            Step through translation →
-          </Link>
+    <aside id="cinema-strip" aria-label="Molecular Cinema" className="mt-5 scroll-mt-28 bg-[#171a17] p-4 text-[#f8f3e4] sm:pr-6">
+      <div className="flex items-center gap-4 sm:gap-6">
+        <div className="w-20 shrink-0 self-start sm:w-44 sm:self-center"><CinemaPrint /></div>
+        <div className="min-w-0 flex-1">
+          <p className="font-mono text-xs font-semibold uppercase tracking-wider text-[#efbc79]">Molecular Cinema · Film 001</p>
+          <p className="mt-1 font-serif text-2xl leading-tight">How does a chain grow?</p>
+          <div className="mt-1 -ml-24 flex flex-wrap gap-x-6 sm:ml-0 text-sm font-semibold">
+            <Link prefetch={false} href={feature + "#screen"} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#efbc79] focus-visible:outline-2 focus-visible:outline-[#efbc79]">
+              Watch the 1971 film →
+            </Link>
+            <Link prefetch={false} href={theater} className="inline-flex min-h-11 items-center underline underline-offset-4 hover:text-[#efbc79] focus-visible:outline-2 focus-visible:outline-[#efbc79]">
+              Step through translation →
+            </Link>
+          </div>
         </div>
       </div>
+      <details className="mt-3 border-t border-white/30 text-sm">
+        <summary className="cursor-pointer py-3 font-semibold">Structure index · {total} models across {films.length} films</summary>
+        {films.map(film => (
+          <div key={film.slug} className="grid gap-x-4 border-t border-white/20 py-2 sm:grid-cols-[minmax(13rem,2fr)_3fr]">
+            <Link href={"/cinema/" + film.slug + "#screen"} prefetch={false}
+              className="inline-flex min-h-11 items-center gap-3 font-semibold underline underline-offset-4">
+              <span className="font-mono text-[#efbc79]">{film.number}</span>{film.title}
+            </Link>
+            <div className="flex flex-wrap gap-x-4">
+              {film.structures.map(model => <Link key={model.id} prefetch={false}
+                href={"/cinema/" + film.slug + "#model-" + model.id}
+                aria-label={"PDB " + model.id + " · " + model.stage}
+                className="inline-flex min-h-11 min-w-11 items-center font-mono text-[#f6d29f] underline underline-offset-4">
+                {model.id}
+              </Link>)}
+            </div>
+          </div>
+        ))}
+      </details>
     </aside>
   );
 }
