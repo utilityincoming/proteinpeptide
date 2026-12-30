@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import type { ScientificFilm } from "@/lib/cinema";
+import { ClockFilm } from "./ClockPrint";
 import { RecognitionFilm } from "./RecognitionFilm";
 import { ground, membrane, neutrophil, ribbon, signal } from "./DefensePrint";
 import s from "./cinema.module.css";
 
-export function SilentFilm({ shots, duration, defense }: { defense: boolean; shots: ScientificFilm["annotations"]; duration: number }) {
+export function SilentFilm({ shots, duration, study }: { study: ScientificFilm["study"]; shots: ScientificFilm["annotations"]; duration: number }) {
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(false);
   const ended = time === duration;
@@ -32,9 +33,9 @@ export function SilentFilm({ shots, duration, defense }: { defense: boolean; sho
   const closeUp = index === 1 ? 1 + progress * .6 : 1;
   const running = playing && time < duration;
   return <>
-    <small>Silent · {duration} seconds · Illustrated camera study</small>
+    <small>Silent · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {defense ? <>
+      {study === "clock" ? <ClockFilm index={index} fraction={fraction} /> : study === "defense" ? <>
         {ground}
         {index === 2 ? <>
           {signal}
