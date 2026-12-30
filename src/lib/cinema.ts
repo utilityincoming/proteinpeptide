@@ -1,6 +1,6 @@
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition";
+  study: "translation" | "folding" | "recognition" | "defense";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -175,6 +175,52 @@ const recognition: ScientificFilm = {
   reviewed: "2026-12-30",
 };
 
+const defense: ScientificFilm = {
+  slug: "molecular-defense",
+  study: "defense",
+  number: "004",
+  title: "The Molecular Defense",
+  subtitle: "The choreography of innate immunity.",
+  original: "LL-37 · A boundary and a signal",
+  metaTitle: "The Molecular Defense · LL-37 and innate immunity",
+  description: "Watch a silent short about the human defense peptide LL-37. Compare two experimental structures and see how immune cells respond to a chemical signal.",
+  year: 2026,
+  yearLabel: "Produced",
+  institution: "ProteinPeptide",
+  credits: "Original illustration and direction by ProteinPeptide. Three shots, eight seconds each.",
+  video: { provider: "original", duration: 24 },
+  archive: { label: "the LL-37 ensemble", url: "https://www.rcsb.org/structure/2K6O" },
+  introduction: "A peptide meets a membrane. A white blood cell changes course. What connects these two scenes is one human defense peptide, LL-37.",
+  history: "A microscope can follow a moving cell. To see the bend in a peptide, researchers turned to nuclear magnetic resonance. Then X-ray crystallography revealed a pair of LL-37 chains packed together. Each instrument gives the film a different scale.",
+  topics: ["LL-37", "Lipids", "Innate immunity"],
+  annotations: [
+    { seconds: 0, text: "The crimson ribbon is LL-37, a human antimicrobial peptide. Much of its 37-residue chain forms a bent helix in a model of a membrane surface." },
+    { seconds: 8, text: "The ivory beads mark the heads of lipids. LL-37 can associate with a lipid surface. The two faces of its helix differ in how they interact with water." },
+    { seconds: 16, text: "Cut to a separate experiment. A neutrophil, a white blood cell, moves toward a stronger LL-37 signal. Researchers call this directed movement chemotaxis." },
+  ],
+  cast: [
+    { name: "LL-37", metaphor: "The crimson ribbon", role: "LL-37 belongs to a family of defense peptides called cathelicidins. In the NMR models, the helical part bends and the short tail takes several shapes.", pdb: "2K6O", reading: "Alpha helix", href: "/glossary#alpha-helix" },
+    { name: "The lipid surface", metaphor: "An ivory shoreline", role: "A membrane has water-facing heads and an oily interior. The NMR study used small clusters called micelles to examine how LL-37 associates with a surface.", pdb: "2K6O", reading: "Molecular atlas", href: "/molecular-atlas" },
+    { name: "Two chains", metaphor: "A duet in a crystal", role: "In a crystal, two copies of the peptide share an interface. Compare that contact with the exposed surfaces of a single chain in the NMR models.", pdb: "5NNM", reading: "Protein structure", href: "/basics#tertiary-structure" },
+  ],
+  structures: [
+    { id: "2K6O", topic: "Solution NMR", stage: "A family of shapes", evidence: "Look for the bend in the helix. The ensemble represents models consistent with the measurements. Their order carries no information about time." },
+    { id: "5NNM", topic: "X-ray crystallography", stage: "Two chains together", evidence: "Open the biological assembly and trace the two chains. The crystal captures one arrangement of LL-37. Other environments can favor other arrangements." },
+  ],
+  sources: [
+    { title: "RCSB PDB · Human LL-37 in a micelle environment · 2K6O", url: "https://www.rcsb.org/structure/2K6O" },
+    { title: "RCSB PDB · Dimeric LL-37 · 5NNM", url: "https://www.rcsb.org/structure/5NNM" },
+    { title: "Human eosinophils and neutrophils respond to LL-37 · Cell migration study", url: "https://pubmed.ncbi.nlm.nih.gov/16557028/" },
+  ],
+  limitations: [
+    "The first two shots use a flat membrane as a visual guide. A micelle has a curved surface, and neither structure shows an intact microbial cell. Surface binding alone cannot tell us whether a membrane will leak.",
+    "The final shot changes scale. Each crimson dot represents a relative signal level. The migration study measured a cellular response separately from the structural experiments. The film’s timing and distances are illustrative.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. The drawings interpret published findings. The Protein Data Bank hosts the experimental models.",
+  published: "2026-12-30",
+  reviewed: "2026-12-30",
+};
+
 function validate(films: ScientificFilm[]) {
   const seen = new Set<string>();
   for (const f of films) {
@@ -202,4 +248,4 @@ function validate(films: ScientificFilm[]) {
   return films;
 }
 
-export const films = validate([synthesis, folding, recognition]);
+export const films = validate([synthesis, folding, recognition, defense]);
