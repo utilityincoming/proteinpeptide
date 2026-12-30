@@ -11,6 +11,8 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { CompareButton } from "./ComparisonState";
 import { CopyCitation } from "@/components/CopyCitation";
+import { BackbonePreview } from "./BackboneSchematic";
+import { TierLabel } from "./HomeFigures";
 import { TierBadge } from "@/components/TierBadge";
 import { CLASS_META, EVIDENCE_TIERS, MARKET_META, SUBSTANCE_KIND_LABEL, TIER_META, citedClaims, groupClaimsByTier, isStub, type Compound } from "@/lib/compound";
 import { claimCitation, claimPath } from "@/lib/evidence-export";
@@ -42,6 +44,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
     .sort((a, b) => b.checkedOn!.localeCompare(a.checkedOn!));
   const stub = isStub(compound) || visibleClaims.length === 0;
   const groups = groupClaimsByTier(visibleClaims);
+  const architecture = architectureFor(compound);
   const classLabel = CLASS_META[compound.molecularClass].label;
   const summary = compoundSummary(compound);
   const layout = profileLayout(compound);
@@ -61,31 +64,50 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
     <article data-research-compound={compound.slug} data-profile-layout={lead} className="pb-12">
       <CompoundJsonLd compound={compound} />
       <div className="home-hero border-b border-rule">
-        <div className="mx-auto max-w-5xl px-5 py-5 sm:px-8 sm:py-7">
+        <div className="mx-auto max-w-5xl px-5 pt-5 pb-1 sm:px-8 sm:pt-7">
           <Breadcrumbs compound={compound} />
-          <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className={architecture ? "grid items-center gap-4 md:grid-cols-[minmax(0,1fr)_19rem] lg:grid-cols-[minmax(0,1fr)_22rem] lg:gap-8" : ""}>
             <div className="min-w-0">
-              <p className="text-xs font-semibold tracking-widest text-reference uppercase">
-                {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link prefetch={false} href={classPath(compound.molecularClass)} className="hover:underline">{classLabel}</Link> · {MARKET_META[compound.market].label}
-              </p>
-              <h1 className="mt-1 font-serif text-4xl leading-tight tracking-tight text-ink [overflow-wrap:anywhere] sm:text-[3.25rem]">{compound.name}</h1>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-semibold">
+                <p className="tracking-widest text-reference uppercase">
+                  {SUBSTANCE_KIND_LABEL[compound.kind]} · <Link prefetch={false} href={classPath(compound.molecularClass)} className="hover:underline">{classLabel}</Link>
+                </p>
+                <span className="rounded border border-rule bg-paper-raised px-2 py-1 text-ink-soft">
+                  <span className="sr-only">Catalog status </span>{MARKET_META[compound.market].label}
+                </span>
+              </div>
+              <h1 className="mt-2 font-serif text-4xl leading-tight tracking-tight text-ink [overflow-wrap:anywhere] sm:text-[3.25rem]">{compound.name}</h1>
               {compound.aliases.length > 0 && compound.slug !== "insulin" && compound.slug !== "insulin-lispro" && (
-                <p className="mt-1 text-base text-muted [overflow-wrap:anywhere]">Other catalog search terms · {compound.aliases.join(", ")}</p>
+                <p className="mt-2 text-sm text-muted [overflow-wrap:anywhere]">Other catalog search terms · {compound.aliases.join(", ")}</p>
               )}
-            </div>
-            <div className="shrink-0 text-sm lg:text-right">
-              <div className="flex flex-wrap items-center gap-2 lg:justify-end">
+              <div className="mt-4 flex flex-wrap items-center gap-2 text-sm">
                 <CompareButton slug={compound.slug} name={compound.name} />
                 {!!sources.length && <a href="#sources" className="inline-flex min-h-11 items-center rounded-lg border border-rule bg-paper-raised px-3 font-semibold text-nitrogen hover:underline">
                   {sources.length} {sources.length === 1 ? "source" : "sources"} ↓
                 </a>}
               </div>
-              <p className="mt-2 text-muted">Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time></p>
-              <a href="#evidence-changelog" className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
-                Changelog · Tier schema {methodology.tierSchema}
-              </a>
+              <p className="mt-1 flex flex-wrap items-center gap-x-3 text-sm text-muted">
+                <span>Last reviewed <time dateTime={compound.lastReviewed}>{compound.lastReviewed}</time></span>
+                <a href="#evidence-changelog" className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">
+                  Changelog · Tier schema {methodology.tierSchema}
+                </a>
+              </p>
             </div>
+            {architecture && <BackbonePreview architecture={architecture} drawingId="record-backbone" />}
           </div>
+          {groups.length > 0 && (
+            <nav aria-label="Cited claims by evidence tier" className="mt-4 flex flex-wrap items-center gap-x-5 border-y border-rule py-1 text-sm">
+              <a href="#claims" className="inline-flex min-h-11 items-center font-semibold text-nitrogen hover:underline">
+                {visibleClaims.length} cited {visibleClaims.length === 1 ? "claim" : "claims"}
+              </a>
+              {groups.map(({ tier, claims }) => (
+                <a key={tier} href={`#tier-${tier}`} aria-label={`${TIER_META[tier].label} · ${claims.length} ${claims.length === 1 ? "claim" : "claims"}`} className="inline-flex min-h-11 items-center gap-1.5 hover:underline hover:underline-offset-4">
+                  <TierLabel tier={tier} />
+                  <span className="font-semibold tabular-nums text-ink">{claims.length}</span>
+                </a>
+              ))}
+            </nav>
+          )}
           {compound.slug === "hgh" && (
             <p className="mt-4 max-w-prose leading-relaxed text-ink-soft">
               Mature human growth hormone (HGH) contains <a href="#claim-hgh-uniprot-identity" className="text-nitrogen underline underline-offset-4">191 amino acids</a>.
@@ -100,8 +122,8 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             </p>
           )}
           {!stub && (
-            <details className="mt-3 text-sm text-ink-soft">
-              <summary className="cursor-pointer text-nitrogen">Review history and source checks</summary>
+            <details className="mt-1 text-sm text-ink-soft">
+              <summary className="min-h-11 cursor-pointer py-3 text-nitrogen">Review history and source checks</summary>
               <p className="mt-3">Record review · {compound.lastReviewed}. Each date below applies to the linked passage. The citation lists the source date separately.</p>
               <ul className="my-3 space-y-2">
                 {checks.map(c => (
@@ -160,7 +182,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
         {!stub ? (
           <>
-            {lead !== "identity" && !architectureFor(compound) && <CompoundSequenceDiagram compound={compound} />}
+            {lead !== "identity" && !architecture && <CompoundSequenceDiagram compound={compound} />}
             {illustration && (
               <>
                 <a href="#evidence" className="mt-3 inline-flex min-h-11 items-center text-sm font-semibold text-nitrogen underline underline-offset-4">
@@ -172,24 +194,21 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             <section id="claims" aria-labelledby="evidence" className="mt-8 scroll-mt-36">
               <div className="flex flex-wrap items-end justify-between gap-3">
                 <h2 id="evidence" tabIndex={-1} className="scroll-mt-36 font-serif text-3xl text-ink">Evidence</h2>
-                <ul aria-label="Evidence tiers on this record" className="flex flex-wrap gap-1.5">
+                <ul aria-label="Evidence tiers on this record" className="grid w-full gap-x-5 sm:grid-cols-2">
                   {EVIDENCE_TIERS.map((tier) => {
-                    const cited = groups.some((group) => group.tier === tier);
+                    const group = groups.find((entry) => entry.tier === tier);
+                    const code = <span className="text-xs font-semibold tracking-wide text-muted">{TIER_META[tier].short}</span>;
                     return (
-                      <li key={tier}>
-                        {cited ? (
-                          <a
-                            href={`#tier-${tier}`}
-                            className="inline-flex min-h-11 items-center border border-rule bg-paper-raised px-2 text-[0.65rem] font-semibold tracking-wide text-ink uppercase"
-                          >
-                            {TIER_META[tier].short}
+                      <li key={tier} className="border-b border-rule text-sm">
+                        {group ? (
+                          <a href={`#tier-${tier}`} className="flex min-h-11 items-center justify-between gap-2 hover:underline">
+                            <TierLabel tier={tier} />
+                            {code}
                           </a>
                         ) : (
-                          <span
-                            className="inline-flex min-h-11 items-center border border-dashed border-rule px-2 text-[0.65rem] font-semibold tracking-wide text-muted uppercase"
-                            title={`${TIER_META[tier].label}, none cited`}
-                          >
-                            {TIER_META[tier].short}
+                          <span className="flex min-h-11 items-center justify-between gap-2 text-muted">
+                            <span>{TIER_META[tier].label} · None cited</span>
+                            {code}
                           </span>
                         )}
                       </li>
@@ -208,7 +227,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
 
               <ol className="mt-8 space-y-10">
                 {groups.map((group) => (
-                  <li key={group.tier} id={`tier-${group.tier}`} className="scroll-mt-36">
+                  <li key={group.tier} id={`tier-${group.tier}`} tabIndex={-1} className="scroll-mt-36">
                     <header className="flex flex-wrap items-baseline gap-x-3 gap-y-1 border-b border-rule pb-2">
                       <h3 className="font-serif text-2xl text-ink">
                         {group.meta.label}

@@ -4,11 +4,13 @@ export function Diagram({
   title,
   description,
   height,
+  drawingId,
   children,
 }: {
   title: string;
   description: string;
   height: number;
+  drawingId?: string;
   children: ReactNode;
 }) {
   const descriptionId = useId();
@@ -23,7 +25,7 @@ export function Diagram({
     >
       <title>{title}</title>
       <desc id={descriptionId}>{description}</desc>
-      {children}
+      {drawingId ? <g id={drawingId}>{children}</g> : children}
     </svg>
   );
 }
