@@ -18,12 +18,13 @@ const Context = createContext<{
   selected: string[];
   ready: boolean;
   toggle: (slug: string) => void;
+  choose: (slugs: string[]) => void;
   clear: () => void;
   showTray: boolean;
 }>({
   selected: [],
   ready: false,
-  toggle: () => {}, clear: () => {}, showTray: false,
+  toggle: () => {}, choose: () => {}, clear: () => {}, showTray: false,
 });
 
 export function ComparisonProvider({ children }: { children: ReactNode }) {
@@ -80,9 +81,19 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
     const included = selected.includes(slug);
     if (!included && selected.length === limit) return;
     const next = included ? selected.filter((item) => item !== slug) : [...selected, slug];
+    choose(next);
+  }
+
+  function choose(values: string[]) {
+    const next = [...new Set(values.filter(slug => slugs.has(slug)))].slice(0, limit);
     setSelected(next);
     if (window.location.pathname === "/compare") {
       const url = new URL(window.location.href);
+      // Give Back an explicit starting selection before storage changes.
+      if (!url.searchParams.has("compounds") && !url.searchParams.has("ids")) {
+        url.searchParams.set("compounds", selected.join(","));
+        window.history.replaceState(null, "", url);
+      }
       url.searchParams.delete("ids");
       url.searchParams.set("compounds", next.join(","));
       window.history.pushState(null, "", url);
@@ -92,7 +103,7 @@ export function ComparisonProvider({ children }: { children: ReactNode }) {
   }
 
   return (
-    <Context.Provider value={{ selected, ready, toggle, clear, showTray }}>
+    <Context.Provider value={{ selected, ready, toggle, choose, clear, showTray }}>
       {children}
       <p className="sr-only" role="status">{announcement}</p>
     </Context.Provider>
