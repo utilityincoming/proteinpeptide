@@ -156,7 +156,7 @@ class ProductionSEO(unittest.TestCase):
                          r"© [0-9]{4} Protein Peptide · Structure\. Function\. Evidence\.")
         links = re.findall(r'<a\b[^>]* href="([^"]+)"', footer)
         self.assertCountEqual(links, [
-            "/", "/#record", "/classes", "/basics", "/complete-proteins", "/glossary", "/explore",
+            "/", "/#record", "/classes", "/basics", "/complete-proteins", "/cinema", "/glossary", "/explore",
             "/compare", "/clinical-research", "/molecular-reference", "/method",
             "/method#evidence-tiers", "/sources", "/trust", "/story",
             "/trust#publication-history", "#content",
@@ -166,6 +166,16 @@ class ProductionSEO(unittest.TestCase):
             target = Page(path) if path else page
             if fragment:
                 self.assertIn(fragment, [attrs.get("id") for _, attrs in target.tags])
+
+    def test_cinema_screening(self):
+        path = "/cinema/protein-synthesis-1971"
+        self.assertIn(f'href="{path}"', Page("/cinema").html)
+        page = Page(path)
+        self.assertNotIn("iframe", [tag for tag, _ in page.tags])
+        self.assertNotIn("VideoObject", [n["@type"] for n in page.graph])
+        self.assertIn('href="https://www.youtube.com/watch?v=u9dhO0iCLww"', page.html)
+        for code in ("1ASZ", "4V51", "1IBM", "1VY4", "4V7B", "3JBU", "3JAG"):
+            self.assertIn(f'href="https://www.rcsb.org/structure/{code}"', page.html)
 
     def test_footer_removed_pages_remain_available(self):
         # The method article retains a contextual route to null results,

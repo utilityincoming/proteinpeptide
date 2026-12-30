@@ -37,6 +37,7 @@ export default async function Screening(props: Props) {
       <section id="screen">
         <h2 className={s.film}>{f.original}</h2>
         <ScientificVideo video={f.video} title={f.original} annotations={f.annotations}><Print /></ScientificVideo>
+        {f.sources[1] && <p>Playback unavailable? <a href={f.sources[1].url}>Visit Stanford’s film archive ↗</a></p>}
         <p className={s.intro}>{f.history}</p>
         <p>{f.credits} <a href="#sources">Film sources ↓</a></p>
       </section>
