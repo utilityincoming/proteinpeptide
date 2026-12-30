@@ -154,9 +154,12 @@ export default function HomePage() {
       {/* Reserve the collapsed catalog height while mobile browsers skip offscreen layout. */}
       <div className="mx-auto grid w-full max-w-5xl gap-10 px-5 py-10 max-lg:[content-visibility:auto] max-sm:[contain-intrinsic-height:auto_4340px] sm:px-8 sm:max-lg:[contain-intrinsic-height:auto_3400px] lg:grid-cols-[minmax(0,1fr)_17rem]">
         <section id="record" tabIndex={-1} aria-labelledby="record-title" className="min-w-0 scroll-mt-24">
-          <h2 id="record-title" className="mb-4 font-serif text-3xl text-ink">Compound catalog</h2>
-          <details className="mb-2">
-            <summary className="min-h-11 cursor-pointer py-2 font-semibold text-nitrogen">What the tier abbreviations mean</summary>
+          <h2 id="record-title" className="font-serif text-3xl text-ink">Compound catalog</h2>
+          <details className="mb-2 text-sm">
+            <summary className="min-h-11 cursor-pointer py-3 font-semibold text-nitrogen">
+              <span>{EVIDENCE_TIERS.length}</span> evidence tiers defined
+            </summary>
+            <p className="mb-3 text-ink-soft">Each tier identifies the source of a claim. Research-use-only entries have a separate catalog section.</p>
             <dl className="space-y-3">
               {EVIDENCE_TIERS.map(tier => {
                 const { short, label, meaning } = TIER_META[tier];
@@ -165,9 +168,6 @@ export default function HomePage() {
             </dl>
             <Link href="/method#evidence-tiers" className="inline-flex min-h-11 items-center text-nitrogen underline">Evidence tiers and method →</Link>
           </details>
-          <p className="mb-4 text-sm text-muted">
-            <span className="font-semibold">{EVIDENCE_TIERS.length}</span> evidence tiers defined. Research-use-only entries have a separate catalog section.
-          </p>
           <RecordIndex parts={catalogParts} />
         </section>
 

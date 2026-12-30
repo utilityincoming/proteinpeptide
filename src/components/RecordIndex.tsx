@@ -90,13 +90,16 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="space-y-6">
       <Suspense><CatalogUrlState sync={sync} /></Suspense>
-      <div className="flex flex-col gap-4 rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
+      <div className="rounded-xl border border-rule bg-paper-raised px-3 py-3 sm:px-5 sm:py-4">
         <div role="search" aria-label="Compound catalog filters">
-          <label htmlFor="compound-search" className="block text-base font-semibold text-ink">
-            Search compounds
-          </label>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+            <label htmlFor="compound-search" className="font-semibold text-ink">Search compounds</label>
+            <p role="status" className="text-sm text-muted tabular-nums">
+              {waiting ? (error ? "Search could not load." : "Loading catalog search…") : count === 0 ? "No matching compounds" : `${count} ${count === 1 ? "compound" : "compounds"}`}
+            </p>
+          </div>
           <input
             ref={input}
             id="compound-search"
@@ -105,12 +108,12 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             value={filters.q}
             onFocus={() => setInteracted(true)}
             onChange={(event) => update({ ...filters, q: event.target.value })}
-            placeholder={chartsOnly ? "Compound, trial or outcome" : "Name, alias, sequence, category, or claim"}
+            placeholder={chartsOnly ? "Compound, trial or outcome" : "Name, alias, sequence or claim"}
             className="mt-2 min-h-12 w-full rounded-lg border border-muted/60 bg-paper-raised px-3 text-base text-ink placeholder:text-muted"
           />
-          <fieldset className="mt-2 flex flex-wrap gap-x-6">
+          <fieldset className="mt-1 flex min-w-0 flex-wrap justify-between gap-x-2 sm:justify-start sm:gap-x-6">
             <legend className="sr-only">Catalog filters</legend>
-            {([["cited", "Only entries with verified citations"], ["chart", "Has clinical chart"]] as const).map(([key, label]) => (
+            {([["cited", "Verified citations"], ["chart", "Clinical chart"]] as const).map(([key, label]) => (
               <label key={key} className="inline-flex min-h-11 items-center gap-2 text-sm text-ink">
                 <input
                   type="checkbox"
@@ -128,10 +131,7 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
           <summary className="min-h-11 py-3 text-sm font-semibold text-nitrogen">Advanced filters</summary>
           <CatalogFilters filters={filters} hidden={entries && active ? hiddenByRange(entries, filters) : undefined} update={(key, value) => update({ ...filters, [key]: value })} />
         </details>
-        <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
-          <p role="status" className="text-muted">
-            {waiting ? (error ? "Search could not load." : "Loading catalog search…") : count === 0 ? "No matching compounds" : `${count} ${count === 1 ? "compound" : "compounds"}`}
-          </p>
+        <div className="flex flex-wrap items-center justify-between gap-x-2 text-sm">
           {chartsOnly && (
             <Link href="/clinical-research?chart=1" className="order-last inline-flex min-h-11 w-full sm:order-none sm:w-auto items-center font-semibold text-nitrogen hover:underline">
               Browse all charts by study →
@@ -144,18 +144,21 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
         {waiting && error && <button type="button" onClick={retry} className="min-h-11 self-start text-sm text-nitrogen underline">Retry</button>}
         {visible.length > 0 && (
           <nav aria-label="Catalog parts">
-            <ul className="grid gap-2 sm:grid-cols-3">
+            <ul className="grid divide-y divide-rule border-t border-rule sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:pt-3">
               {visible.map((part) => {
                 const count = part.total;
                 return (
                   <li key={part.meta.id} className="max-w-full">
                     <a
                       href={`#${part.meta.id}`}
-                      className="flex h-full flex-col justify-between gap-1 rounded-lg border border-rule bg-nitrogen-wash/50 px-3 py-2 text-sm font-semibold leading-snug text-ink transition-colors hover:border-nitrogen hover:bg-nitrogen-wash"
+                      className="flex h-full min-h-11 items-center justify-between gap-2 py-1 text-sm font-semibold leading-snug text-nitrogen hover:bg-nitrogen-wash sm:flex-col sm:items-start sm:gap-1 sm:px-3"
                     >
                       {part.meta.label}
-                      <span className="text-sm font-normal text-muted tabular-nums">
-                        {count} {count === 1 ? "compound" : "compounds"}
+                      <span className="flex items-center gap-2 font-normal text-ink-soft tabular-nums">
+                        {count} <span className="sr-only sm:not-sr-only">{count === 1 ? "compound" : "compounds"}</span>
+                        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4 text-nitrogen" fill="none" stroke="currentColor" strokeWidth="1.5">
+                          <path d="M8 2v12m-5-5 5 5 5-5" />
+                        </svg>
                       </span>
                     </a>
                   </li>
@@ -192,30 +195,28 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
             const shown = part.classes.reduce((sum, section) => sum + section.compounds.length, 0);
             const otherClasses = part.classes.filter((section) => !section.compounds.length);
             return (
-              <div key={part.meta.id} className="space-y-8">
+              <div key={part.meta.id} className="space-y-5">
                 <header>
-                  <h3
-                    id={part.meta.id}
-                    tabIndex={-1}
-                    className="scroll-mt-24 font-serif text-3xl text-ink"
-                  >
-                    <Mark size={12} tone="mono" className="mr-2 inline-block align-[0.13em] text-reference" />
-                    {part.meta.label}
-                  </h3>
-                  <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+                  <div className="flex items-center justify-between gap-2">
+                    <h3
+                      id={part.meta.id}
+                      tabIndex={-1}
+                      className="scroll-mt-24 font-serif text-2xl leading-tight text-ink sm:text-3xl"
+                    >
+                      <Mark size={12} tone="mono" className="mr-2 inline-block align-[0.13em] text-reference" />
+                      {part.meta.label}
+                    </h3>
+                    <a href="#record" className="inline-flex min-h-11 shrink-0 items-center gap-1 text-sm font-semibold text-nitrogen hover:underline">
+                      Filters
+                      <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+                        <path d="M8 14V2m-5 5 5-5 5 5" />
+                      </svg>
+                    </a>
+                  </div>
+                  <p className="mt-1 max-w-xl text-sm text-muted">
                     {part.meta.description}
                     {shown < part.total && ` Showing the first ${shown} of ${part.total} records.`}
                   </p>
-                  {otherClasses.length > 0 && (
-                    <div className="mt-2 flex flex-wrap gap-x-4 text-sm">
-                      <span className="inline-flex min-h-11 items-center text-muted">More classes</span>
-                      {otherClasses.map((section) => (
-                        <Link key={section.href} prefetch={false} href={section.href} className="inline-flex min-h-11 items-center text-nitrogen underline">
-                          {section.meta.label}
-                        </Link>
-                      ))}
-                    </div>
-                  )}
                 </header>
                 {part.classes.filter((section) => section.compounds.length > 0).map((section) => (
                   <section
@@ -225,15 +226,15 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                     <div className="flex items-baseline justify-between gap-4 border-b-2 border-ink pb-1.5">
                       <h4
                         id={`${part.meta.id}-${section.meta.id}`}
-                        className="scroll-mt-24 font-serif text-2xl text-ink"
+                        className="scroll-mt-24 text-lg font-semibold text-ink"
                       >
-                        <Link prefetch={false} href={section.href} className="underline decoration-rule underline-offset-4 hover:text-nitrogen">{section.meta.label}</Link>
+                        <Link prefetch={false} href={section.href} className="text-nitrogen hover:underline hover:underline-offset-4">{section.meta.label}</Link>
                       </h4>
-                      <p className="text-xs tracking-[0.12em] text-nitrogen uppercase">
-                        {section.total}
+                      <p className="shrink-0 text-sm text-muted tabular-nums">
+                        {section.total} {section.total === 1 ? "record" : "records"}
                       </p>
                     </div>
-                    <p className="mt-2 text-sm text-muted">
+                    <p className="mt-1.5 text-sm text-muted">
                       {section.meta.description}
                     </p>
                     <ul className="mt-2">
@@ -251,11 +252,21 @@ export function RecordIndex({ parts }: { parts: CatalogParts }) {
                   ) : (
                     <button type="button" aria-controls="catalog-results"
                       onClick={() => setExpanded((current) => [...current, part.meta.id])}
-                      className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline"
+                      className="inline-flex min-h-11 w-full items-center justify-center rounded-lg border border-rule bg-paper-raised px-3 py-2 text-sm font-semibold text-nitrogen hover:border-nitrogen hover:bg-nitrogen-wash"
                     >
                       View all {part.total} records in {part.meta.label}
                     </button>
                   )
+                )}
+                {otherClasses.length > 0 && (
+                  <div className="flex flex-wrap gap-x-4 text-sm">
+                    <span className="inline-flex min-h-11 items-center text-muted">More classes</span>
+                    {otherClasses.map((section) => (
+                      <Link key={section.href} prefetch={false} href={section.href} className="inline-flex min-h-11 items-center text-nitrogen underline">
+                        {section.meta.label}
+                      </Link>
+                    ))}
+                  </div>
                 )}
               </div>
             );
