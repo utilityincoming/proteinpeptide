@@ -114,3 +114,15 @@
   .order { gap: 0; }
   .order a:first-child { font-size: .8rem; }
 }
+
+.hall[data-study="insulin"], .hall [data-study="insulin"] {
+  --accent: #f7bf63;
+  --stock: #092c29;
+  --ink: #215948;
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel [data-date-marker], .reel [data-bond-light] { display: none; }
+}
+@media (max-width: 28rem) {
+  .order a:first-child { flex-basis: 100%; justify-items: start; }
+}

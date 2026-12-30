@@ -27,8 +27,14 @@ export default async function Screening(props: Props) {
   const f = await entry(props);
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
-  const clock = f.study === "clock";
-  const defense = f.study === "defense";
+  const [castTitle, atlasTitle] = {
+    translation: ["Every molecule has a role.", "From choreography to coordinates."],
+    folding: ["One sequence, three scales.", "Three views of villin."],
+    recognition: ["Two faces of a receptor.", "From fragment to complex."],
+    defense: ["At the lipid surface.", "One chain and a pair."],
+    clock: ["Two hormones, two signals.", "Either side of the pituitary."],
+    insulin: ["Two chains, three bridges.", "The message and its receiver."],
+  }[f.study];
   const position = films.indexOf(f);
   const previous = films[(position + films.length - 1) % films.length];
   const next = films[(position + 1) % films.length];
@@ -67,7 +73,7 @@ export default async function Screening(props: Props) {
       {original ? null : folding ? <FoldStudy /> : <TranslationPlate />}
       <section id="cast">
         <small>Fig. 01 / {f.topics.join(" · ")}</small>
-        <h2>{clock ? "Two hormones, two signals." : defense ? "At the lipid surface." : original ? "Two faces of a receptor." : folding ? "One sequence, three scales." : "Every molecule has a role."}</h2>
+        <h2>{castTitle}</h2>
         <p>{folding ? "Read the same chain at three levels." : "Read the italic parts as stage directions."} Follow each PDB code to its experimental model below.</p>
         {f.cast.map(c => <div className={s.row} key={c.name}>
           <h3>{c.name}<em>{c.metaphor}</em></h3>
@@ -76,7 +82,7 @@ export default async function Screening(props: Props) {
       </section>
       <section id="coordinates">
         <small>Fig. 02 / A comparative atlas</small>
-        <h2>{clock ? "Either side of the pituitary." : defense ? "One chain and a pair." : original ? "From fragment to complex." : folding ? "Three views of villin." : "From choreography to coordinates."}</h2>
+        <h2>{atlasTitle}</h2>
         <p>Open the 3D model to rotate it, or visit the Protein Data Bank entry for the experiment and its primary paper.</p>
         {f.structures.map((m,i) => <figure className={s.row} id={"model-" + m.id} key={m.id}>
           <div><small>02.{i+1} / {m.topic}</small><em>{m.stage}</em></div>

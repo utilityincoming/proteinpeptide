@@ -1,6 +1,6 @@
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -268,6 +268,54 @@ const clock: ScientificFilm = {
   reviewed: "2026-12-30",
 };
 
+const insulin: ScientificFilm = {
+  slug: "the-messenger",
+  study: "insulin",
+  number: "006",
+  title: "The Messenger",
+  subtitle: "Twelve days in Toronto. Two chains of insulin.",
+  original: "Insulin · From a hospital ward to a cell surface",
+  metaTitle: "The Messenger · Insulin and its receptor",
+  description: "Revisit two January days in Toronto in 1922, trace the three disulfide bonds of human insulin and explore a receptor complex in this silent short.",
+  year: 2026,
+  yearLabel: "Produced",
+  institution: "ProteinPeptide",
+  credits: "Original intertitles and illustrations by ProteinPeptide. The University of Toronto Libraries collection documents the events in the opening shot.",
+  video: { provider: "original", duration: 24 },
+  archive: { label: "the Toronto collection", url: "https://collections.library.utoronto.ca/explore/insulin/about/best" },
+  introduction: "The first clue was a change in a patient’s blood sugar. It would take decades to see where the message arrived.",
+  history: "On January 11, 1922, at Toronto General Hospital, Leonard Thompson received a pancreatic extract prepared by Charles Best. His blood sugar fell, yet his condition improved little. On January 23, a purer extract prepared by James Collip brought a clear clinical response. The film cuts from those twelve days to a modern view of human insulin.",
+  topics: ["Insulin", "Disulfide bonds", "Receptor"],
+  annotations: [
+    { seconds: 0, text: "Toronto, January 1922. Leonard Thompson showed little clinical improvement on the 11th. A purer pancreatic extract made a difference on the 23rd." },
+    { seconds: 8, text: "Each bead represents one amino acid. Two gold bridges join the green A chain to the ivory B chain. A third bridge loops back within A." },
+    { seconds: 16, text: "At the cell surface, insulin binds its receptor. Four small two-tone symbols mark the insulin molecules in this particular T-shaped complex." },
+  ],
+  cast: [
+    { name: "The A and B chains", metaphor: "Two lines of type", role: "Mature human insulin has 21 residues in chain A and 30 in chain B. Read the diagram from left to right, starting at the amino end of each chain.", pdb: "1ZNJ", reading: "Insulin record", href: "/compounds/insulin" },
+    { name: "Disulfide bonds", metaphor: "Three gold bridges", role: "Cysteines form the links. A7 connects to B7 and A20 to B19. The arch above the shorter chain joins A6 to A11.", pdb: "1ZNJ", reading: "Compare insulin and insulin lispro", href: "/compare/insulin-vs-insulin-lispro" },
+    { name: "The insulin receptor", metaphor: "The receiving surface", role: "Insulin binds on the outside of the cell. The receptor carries that signal across the membrane, where its kinase domains can start a response inside the cell.", pdb: "6PXV", reading: "Molecular atlas", href: "/molecular-atlas" },
+  ],
+  structures: [
+    { id: "1ZNJ", topic: "X-ray crystallography", stage: "Inside the insulin crystal", evidence: "The crystal contains multiple copies of human insulin. Pick one A and B chain pair and follow its sulfur bridges. Compare the folded chains with the flat diagram in the film." },
+    { id: "6PXV", topic: "Cryo-electron microscopy", stage: "At the receptor", evidence: "In this 2019 study, researchers focused refinement on the extracellular region. Trace the arms of the T and look for the four bound insulin molecules." },
+  ],
+  sources: [
+    { title: "University of Toronto Libraries · Charles Best and the early development of insulin", url: "https://collections.library.utoronto.ca/explore/insulin/about/best" },
+    { title: "Chang et al. · Disulfide bonds in human insulin (2003)", url: "https://pubmed.ncbi.nlm.nih.gov/14744022/" },
+    { title: "RCSB PDB · Human insulin crystal · 1ZNJ", url: "https://www.rcsb.org/structure/1ZNJ" },
+    { title: "RCSB PDB · Insulin bound to the insulin receptor · 6PXV", url: "https://www.rcsb.org/structure/6PXV" },
+    { title: "Insulin receptor activation · eLife (2019)", url: "https://doi.org/10.7554/eLife.48630" },
+  ],
+  limitations: [
+    "The opening dates come from the Toronto archive. The title cards are contemporary illustrations. The structures depict modern molecular preparations, distinct from the extracts given in 1922.",
+    "The chain diagram preserves residue counts and bond connections. The receptor drawing simplifies the three-dimensional arrangement. Four bound molecules describe one experimental state. The film cannot establish a binding order or a minimum number needed for signaling.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. No archival footage or patient images appear in the film.",
+  published: "2026-12-30",
+  reviewed: "2026-12-30",
+};
+
 function validate(films: ScientificFilm[]) {
   const seen = new Set<string>();
   for (const f of films) {
@@ -295,4 +343,4 @@ function validate(films: ScientificFilm[]) {
   return films;
 }
 
-export const films = validate([synthesis, folding, recognition, defense, clock]);
+export const films = validate([synthesis, folding, recognition, defense, clock, insulin]);
