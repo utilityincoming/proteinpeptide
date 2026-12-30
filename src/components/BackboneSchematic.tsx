@@ -2,7 +2,7 @@ import type { architectureFor } from "@/lib/molecular-architecture";
 import { Diagram } from "./Diagram";
 import { backboneLayout } from "@/lib/backbone-layout";
 
-type Architecture = NonNullable<ReturnType<typeof architectureFor>>;
+type Architecture = Pick<NonNullable<ReturnType<typeof architectureFor>>, "tracks" | "features">;
 
 /** Closed-backbone topology, not a conformation or a free-ended sequence. */
 function CyclicBackbone({ name, architecture }: { name: string; architecture: Architecture }) {

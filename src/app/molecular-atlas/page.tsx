@@ -1,12 +1,11 @@
 import Link from "next/link";
 import { compounds } from "@/lib/catalog";
 import { graphPath, knowledgeGraph } from "@/lib/knowledge-graph";
-import { RegistryReferences } from "@/components/RegistryReferences";
+import { AtlasCard } from "./AtlasCard";
 import { AtlasRelatedRecords, MolecularRelationships } from "@/components/MolecularRelationships";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
-import { BackboneSchematic } from "@/components/BackboneSchematic";
+import { backboneLayout } from "@/lib/backbone-layout";
 import { atlasComparisonPairs, atlasRelatedComparisons } from "@/lib/comparison-architecture";
-import { atlasTopologies, atlasProvenance } from "@/lib/atlas-filter";
 import { CLASS_META } from "@/lib/compound";
 import { molecularAtlas } from "@/lib/molecular-atlas";
 import { pageMetadata } from "@/lib/site";
@@ -70,58 +69,19 @@ export default function MolecularAtlasPage() {
         <a href={graphPath} download="molecular-graph.json" className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline underline-offset-4">Download graph (JSON)</a>
         <KnowledgeGraphExplorer />
         </div>,
-      }} entries={entries.map(({ record, architecture, index }) => {
-        const path = `/compounds/${record.slug}`;
-        const count = architecture.tracks.reduce((total, track) => total + track.residues.length, 0);
-        const related = relationships.get(record.slug) ?? [];
+      }} entries={entries.map(({ record, architecture, index }, position) => {
+        const { tracks, features, numbering, provenance, molecular, sequenceClaim, sequenceClaimId } = architecture;
+        const height = index.topologies.includes("head_to_tail") ? 172 : backboneLayout(architecture).height;
         return {
           ...index,
           name: record.name,
           card: (
-            <article data-atlas-record={record.slug} className="flex min-w-0 flex-1 flex-col rounded-xl border border-rule bg-paper-raised p-4 sm:p-5">
-              <h3 className="font-serif text-xl leading-tight [overflow-wrap:anywhere]">
-                <Link href={path + "#architecture"} data-atlas-monograph="" prefetch={false} className="inline-flex min-h-11 items-center text-nitrogen underline-offset-4 hover:underline">{record.name}</Link>
-              </h3>
-              <p className="mt-1 text-sm tabular-nums text-muted">{count} residues · {architecture.tracks.length === 1 ? "1 displayed chain" : architecture.tracks.length + " displayed chains"}</p>
-              <p data-atlas-topology={index.topologies.join(" ")} className="mt-1 text-xs leading-relaxed text-ink-soft">{index.topologies.map(topology => atlasTopologies[topology]).join(" · ")}</p>
-              <div className="mt-3 flex min-h-28 items-center justify-center rounded-lg border border-rule bg-paper px-1 py-2 sm:px-3">
-                <BackboneSchematic name={record.name} architecture={architecture} />
-              </div>
-              <p className="mt-2 text-xs leading-relaxed text-muted">{architecture.numbering}</p>
-              {architecture.provenance && <p className="mt-2 text-xs text-muted">{architecture.provenance.form}</p>}
-              {architecture.molecular.precursorReference?.kind === "parent_protein" && <p data-precursor-scope="parent_protein" className="mt-2 text-xs text-muted">
-                <Link href={path + "#claim-" + architecture.molecular.precursorReference.claimId} prefetch={false} className="text-nitrogen underline underline-offset-4">{architecture.molecular.precursorReference.label}</Link> · {architecture.molecular.precursorReference.count} residues
-              </p>}
-              <div className="mt-3 flex-1">
-              {architecture.features.length > 0 && <details open={architecture.features.length <= 6} className="border-t border-rule">
-                <summary data-atlas-annotation-count={architecture.features.length} className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-ink-soft">{`Filed annotations (${architecture.features.length})`}</summary>
-                <ul className="space-y-1.5 pb-3 text-sm leading-relaxed text-ink-soft">
-                {architecture.features.map(feature => (
-                  <li key={feature.label}>
-                    <Link href={path + "#claim-" + feature.claimId} prefetch={false} className="inline-block py-1 text-nitrogen underline underline-offset-4">{feature.label}</Link>
-                  </li>
-                ))}
-                </ul>
-              </details>}
-              </div>
-              {record.slug.startsWith("insulin-") && architecture.tracks.length === 2 &&
-                <Link href="/compounds/insulin#claim-insulin-uniprot" prefetch={false} className="mt-2 text-sm text-nitrogen underline underline-offset-4">Mature human insulin baseline</Link>}
-              <div data-atlas-provenance={index.provenance} className="mt-3 border-t border-rule pt-2">
-                <p className="text-xs leading-relaxed text-muted">{atlasProvenance[index.provenance]} · checked <time dateTime={architecture.sequenceClaim.checkedOn}>{architecture.sequenceClaim.checkedOn}</time></p>
-                <Link href={path + "#claim-" + architecture.sequenceClaimId} prefetch={false} className="inline-flex min-h-11 items-center text-sm text-nitrogen underline underline-offset-4">Sequence reference</Link>
-              </div>
-              <RegistryReferences slug={record.slug} identifiers={index.registryIdentifiers ?? []} compact />
+            <AtlasCard index={index} name={record.name} architecture={{ tracks, features, height }}
+              numbering={numbering} form={provenance?.form} parent={molecular.precursorReference}
+              checkedOn={sequenceClaim.checkedOn} sequenceClaimId={sequenceClaimId}
+              related={relationships.get(record.slug) ?? []} eager={position < 6}>
               <AtlasRelatedRecords recordSlug={record.slug} />
-              {related.length > 0 && <details className="border-t border-rule">
-                <summary className="min-h-11 cursor-pointer py-3 text-sm font-semibold text-nitrogen">Related comparisons ({related.length})</summary>
-                <ul className="space-y-2 pb-2">
-                  {related.map(link => <li key={link.pair} className="min-w-0 text-sm">
-                    <Link data-atlas-related={link.aligned ? "aligned" : "side-by-side"} href={`/compare/${link.pair}#comparative-architecture`} prefetch={false} className="inline-flex min-h-11 items-center text-nitrogen underline underline-offset-4">{link.name}</Link>
-                    <p className="text-xs text-muted">{link.aligned ? "Residue alignment available" : "Side-by-side architecture"}</p>
-                  </li>)}
-                </ul>
-              </details>}
-            </article>
+            </AtlasCard>
           ),
         };
       })} />
