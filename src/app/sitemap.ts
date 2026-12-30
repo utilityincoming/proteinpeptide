@@ -1,3 +1,4 @@
+import { films } from "@/lib/cinema";
 import { profileModified } from "@/lib/profile-lessons";
 import { trials } from "@/lib/trial-charts";
 import { guides } from "@/lib/guides";
@@ -10,7 +11,7 @@ import { absoluteUrl } from "@/lib/site";
 import { contentDates } from "@/lib/content-dates";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["/", "/basics", "/complete-proteins", "/null-results", "/method", "/trust", "/brand", "/glossary", "/story",
+  const pages = ["/", "/cinema", ...films.map(f => "/cinema/" + f.slug), "/basics", "/complete-proteins", "/null-results", "/method", "/trust", "/brand", "/glossary", "/story",
     "/tools", "/compare", "/explore", "/molecular-reference", "/molecular-atlas", "/regulatory", "/clinical-research", "/trials", ...trials.map(t => t.path), "/topics", ...guides.map(g => g.path), "/sources", "/classes", ...hubs.map(h => classPath(h.meta.id))];
 
   return [

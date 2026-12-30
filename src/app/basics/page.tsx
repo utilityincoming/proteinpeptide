@@ -116,6 +116,7 @@ export default function BasicsPage() {
       </section>
     ))}
     <p className="mt-5 flex flex-wrap gap-x-5">
+      <Link href="/cinema/protein-synthesis-1971" className="inline-flex min-h-11 items-center text-nitrogen underline">Watch protein synthesis in Molecular Cinema</Link>
       <Link href="/glossary" className="inline-flex min-h-11 items-center text-nitrogen underline">Explore the illustrated glossary</Link>
       <Link href="/complete-proteins" className="inline-flex min-h-11 items-center text-nitrogen underline">Read the complete-proteins primer</Link>
     </p>

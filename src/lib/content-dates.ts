@@ -1,3 +1,4 @@
+import { films } from "./cinema";
 import { trials } from "./trial-charts";
 import { compounds } from "./catalog";
 
@@ -81,7 +82,9 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/topics/research-peptides": "2026-12-14",
 
   // cc2c857 added six guides and their questions to these directories.
-  "/basics": "2026-12-27",
+  "/basics": "2026-12-29",
+  "/cinema": "2026-12-29",
+  ...Object.fromEntries(films.map(f => ["/cinema/" + f.slug, f.reviewed])),
   "/complete-proteins": "2026-12-24",
   "/null-results": "2026-12-25",
   "/compare": "2026-12-27",
