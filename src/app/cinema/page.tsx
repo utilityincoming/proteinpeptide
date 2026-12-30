@@ -19,7 +19,7 @@ export default function Cinema() {
         const room = "/cinema/" + f.slug;
         const folding = f.study === "folding";
         const original = f.video.provider === "original";
-        return <article key={f.slug} className={f.study === "defense" ? s.crimson : original ? s.feature : folding ? s.cool : undefined}>
+        return <article key={f.slug} data-study={f.study}>
           <small>Film {f.number} · {f.yearLabel} {f.year}</small>
           <Link className={s.ticket} href={room} prefetch={false}>
             <Poster study={f.study} />
@@ -35,5 +35,8 @@ export default function Cinema() {
         </article>;
       })}
     </div>
+    <Link href="/molecular-atlas#cinema-strip" prefetch={false} className={s.atlasLink}>
+      Browse film structures in the molecular atlas →
+    </Link>
   </div></div>;
 }

@@ -46,7 +46,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/": compounds.map(record => record.lastReviewed).sort().at(-1)!,
   "/explore": "2026-12-13",
   "/molecular-reference": "2026-12-28",
-  "/molecular-atlas": "2026-12-29",
+  "/molecular-atlas": "2026-12-30",
   "/regulatory": "2026-12-26",
   "/clinical-research": "2026-12-26",
   "/trials": "2026-12-16",
