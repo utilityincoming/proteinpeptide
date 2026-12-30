@@ -93,7 +93,11 @@ try {
     await fold.waitFor();
     assert.equal(await page.locator("#theater, iframe").count(), 0);
     assert.equal(await page.locator("h1").innerText(), "The Shape of a Chain");
+    const summary = fold.locator("summary");
+    await summary.press("Enter");
+    await fold.locator("code").waitFor({ state: "visible" });
     assert.equal(await fold.locator("code").innerText(), "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF");
+    await summary.press("Enter");
     for (const [name, contacts] of [
       ["F10", "F6 · V9 · F17 · K29 · K32 · L34"],
       ["F17", "F6 · F10 · M12 · L20 · Q25 · L28 · K29"],
