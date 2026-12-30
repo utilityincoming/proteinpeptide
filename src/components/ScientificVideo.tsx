@@ -6,7 +6,7 @@ import type { ScientificFilm } from "@/lib/cinema";
 import s from "@/app/cinema/cinema.module.css";
 
 export function ScientificVideo({ video, title, annotations, children }: {
-  video: ScientificFilm["video"];
+  video: Extract<ScientificFilm["video"], { provider: "youtube" }>;
   title: string;
   annotations: ScientificFilm["annotations"];
   children: ReactNode;

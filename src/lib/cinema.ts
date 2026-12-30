@@ -1,6 +1,6 @@
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding";
+  study: "translation" | "folding" | "recognition";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -12,7 +12,7 @@ export type ScientificFilm = {
   year: number;
   institution: string;
   credits: string;
-  video: { provider: "youtube"; id: string };
+  video: { provider: "youtube"; id: string } | { provider: "original"; duration: number };
   introduction: string;
   history: string;
   topics: string[];
@@ -129,6 +129,52 @@ const folding: ScientificFilm = {
   reviewed: "2026-12-29",
 };
 
+const recognition: ScientificFilm = {
+  slug: "peptide-recognition",
+  study: "recognition",
+  number: "003",
+  title: "The Art of Recognition",
+  subtitle: "A message across a membrane.",
+  original: "GLP-1 and its receptor · A silent study in three shots",
+  metaTitle: "The Art of Recognition · GLP-1 and its receptor",
+  description: "Watch GLP-1 meet its receptor in an original silent short. Compare an isolated binding domain with a complete signaling complex in three dimensions.",
+  year: 2026,
+  yearLabel: "Produced",
+  institution: "ProteinPeptide",
+  credits: "Original illustration and direction by ProteinPeptide. Each shot lasts eight seconds.",
+  video: { provider: "original", duration: 24 },
+  archive: { label: "the GLP-1 receptor complex", url: "https://www.rcsb.org/structure/6X18" },
+  introduction: "The hormone stays outside. The cell answers inside. What connects the two sides of the membrane?",
+  history: "In 2010, crystallographers showed where one end of GLP-1 rests on the receptor’s outer domain. Seven years later, cryo-electron microscopy brought the membrane-spanning core and its G protein into the same picture. The camera in this film follows that change in perspective.",
+  topics: ["GLP-1", "Receptor", "G protein"],
+  annotations: [
+    { seconds: 0, text: "Outside the cell, the receptor’s outer domain holds the helical region near the C-terminus of GLP-1." },
+    { seconds: 8, text: "Follow the coral peptide down. Its N-terminus reaches into a pocket between the receptor’s membrane-spanning helices." },
+    { seconds: 16, text: "Inside the cell, the active receptor opens a cavity for part of the G protein Gs. The peptide remains on the other side." },
+  ],
+  cast: [
+    { name: "GLP-1", metaphor: "The coral thread", role: "Glucagon-like peptide 1 is a hormone. The two ends of the same chain make different contacts with the receptor.", pdb: "3IOL", reading: "Residues", href: "/glossary#residue" },
+    { name: "GLP-1 receptor", metaphor: "Seven crossings", role: "Seven helices cross the membrane. Binding favors arrangements of these helices that can engage a signaling partner inside the cell.", pdb: "6X18", reading: "GLP-1 agonists", href: "/topics/glp-1-agonists" },
+    { name: "Gs", metaphor: "The inner voice", role: "The alpha subunit of this stimulatory G protein fits into the receptor’s inner face. Activated Gs can stimulate adenylyl cyclase to produce cyclic AMP.", pdb: "6X18", reading: "Molecular atlas", href: "/molecular-atlas" },
+  ],
+  structures: [
+    { id: "3IOL", topic: "X-ray crystallography", stage: "The outer domain", evidence: "Trace the peptide helix along the surface of the isolated extracellular domain. The experimental construct omits the membrane-spanning core, so this view cannot show the signaling interface." },
+    { id: "6X18", topic: "Cryo-electron microscopy", stage: "Across the membrane", evidence: "Find GLP-1 at the top of the helical bundle. Turn the model over to locate Gs on the opposite face. This preparation stabilizes a coupled state." },
+  ],
+  sources: [
+    { title: "Zhang et al. · Activated GLP-1 receptor in complex with a G protein · Nature (2017)", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC5587415/" },
+    { title: "RCSB PDB · GLP-1 and the extracellular domain (2010)", url: "https://www.rcsb.org/structure/3IOL" },
+    { title: "RCSB PDB · Peptide-bound GLP-1 receptor complex (2020)", url: "https://www.rcsb.org/structure/6X18" },
+  ],
+  limitations: [
+    "The camera moves over a schematic of a bound complex. The colors, distances and timing are artistic choices. Neither experiment recorded a binding trajectory.",
+    "The deposits come from separate preparations. A single structure cannot tell us how often a receptor adopts a particular shape or how strong a cellular response will be.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. The drawings interpret published structures. The linked models remain available through the Protein Data Bank.",
+  published: "2026-12-30",
+  reviewed: "2026-12-30",
+};
+
 function validate(films: ScientificFilm[]) {
   const seen = new Set<string>();
   for (const f of films) {
@@ -136,8 +182,9 @@ function validate(films: ScientificFilm[]) {
     const invalidDate = (d: string) => !/^\d{4}-\d\d-\d\d$/.test(d) ||
       !Number.isFinite(Date.parse(d)) || new Date(d).toISOString().slice(0, 10) !== d;
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(f.slug) || !/^\d{3}$/.test(f.number) || new URL(f.archive.url).protocol !== "https:" ||
-        seen.has(f.slug) || seen.has(f.number) || f.video.provider !== "youtube" ||
-        !/^[\w-]{11}$/.test(f.video.id) || !Number.isInteger(f.year) || f.year < 1888 ||
+        seen.has(f.slug) || seen.has(f.number) || (f.video.provider === "youtube"
+          ? !/^[\w-]{11}$/.test(f.video.id)
+          : f.annotations[0]?.seconds !== 0 || f.video.duration <= (f.annotations.at(-1)?.seconds ?? 0)) || !Number.isInteger(f.year) || f.year < 1888 ||
         invalidDate(f.published) || invalidDate(f.reviewed) || f.reviewed < f.published ||
         f.year > Number(f.published.slice(0, 4)) ||
         [f.topics, f.sources, f.cast, f.annotations, f.structures, f.limitations].some(a => !a.length) ||
@@ -155,4 +202,4 @@ function validate(films: ScientificFilm[]) {
   return films;
 }
 
-export const films = validate([synthesis, folding]);
+export const films = validate([synthesis, folding, recognition]);
