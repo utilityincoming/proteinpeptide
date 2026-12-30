@@ -1,6 +1,6 @@
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -221,6 +221,53 @@ const defense: ScientificFilm = {
   reviewed: "2026-12-30",
 };
 
+const clock: ScientificFilm = {
+  slug: "molecular-clock",
+  study: "clock",
+  number: "005",
+  title: "The Molecular Clock",
+  subtitle: "What time does a hormone keep?",
+  original: "Growth hormone · A night in three movements",
+  metaTitle: "The Molecular Clock · Growth hormone and sleep",
+  description: "Watch a growth hormone pulse shift with sleep, see how sampling changes the picture and compare two hormone-receptor structures in a silent short.",
+  year: 2026,
+  yearLabel: "Produced",
+  institution: "ProteinPeptide",
+  credits: "Original illustration and direction by ProteinPeptide. The curves are schematic. The film compresses a night into 24 seconds.",
+  video: { provider: "original", duration: 24 },
+  archive: { label: "the 1968 sleep study", url: "https://www.jci.org/articles/view/105893" },
+  introduction: "Move bedtime later. Does the hormone peak keep its appointment with the clock, or does it follow sleep?",
+  history: "In 1968, Y. Takahashi, D. M. Kipnis and W. H. Daughaday followed eight young adults across 38 nights. They recorded sleep and collected blood every half hour. In seven participants, a large growth hormone peak appeared around the onset of deep sleep. When sleep began later, the peak also came later.",
+  topics: ["Sleep", "Growth hormone", "Receptors"],
+  annotations: [
+    { seconds: 0, text: "The pituitary releases growth hormone in bursts. The silver line traces an imagined night of rises and falls in blood concentration." },
+    { seconds: 8, text: "Read both nights from left to right. The blue marks show the start of deep sleep. On the lower line, sleep begins later and the large peak follows." },
+    { seconds: 16, text: "Each dot is a sample. A single reading in the valley misses the peak. Repeated samples reveal how the concentration changes over time." },
+  ],
+  cast: [
+    { name: "Growth hormone-releasing hormone", metaphor: "The cue", role: "The hypothalamus sends this peptide, often shortened to GHRH, to the pituitary. Its receptor helps signal pituitary cells to release growth hormone.", pdb: "7CZ5", reading: "Peptide structure", href: "/basics" },
+    { name: "Growth hormone", metaphor: "The pulse", role: "Growth hormone, or GH, travels in the blood. Its concentration reflects both secretion and clearance. Researchers use models to estimate how much the pituitary released from a series of blood measurements.", pdb: "3HHR", reading: "Human growth hormone", href: "/compounds/hgh" },
+    { name: "Growth hormone receptor", metaphor: "The receiving end", role: "A target cell senses GH through a different receptor from the one that senses GHRH. Look for two receptor surfaces touching a single hormone molecule.", pdb: "3HHR", reading: "Receptor recognition", href: "/cinema/peptide-recognition" },
+  ],
+  structures: [
+    { id: "7CZ5", topic: "Cryo-electron microscopy", stage: "A signal to the pituitary", evidence: "Find the peptide GHRH inside its receptor and the stimulatory G protein on the other side. This structure captures one part of the control of GH release." },
+    { id: "3HHR", topic: "X-ray crystallography", stage: "A signal from the pituitary", evidence: "One human growth hormone molecule sits between two extracellular receptor domains. This model shows the binding surfaces. It omits the portions of the receptors inside the cell." },
+  ],
+  sources: [
+    { title: "Takahashi, Kipnis and Daughaday · Growth hormone secretion during sleep (1968)", url: "https://www.jci.org/articles/view/105893" },
+    { title: "Temporal structure of in vivo growth hormone secretory events in humans (1991)", url: "https://pubmed.ncbi.nlm.nih.gov/1987784/" },
+    { title: "RCSB PDB · GHRH bound to its receptor and Gs · 7CZ5", url: "https://www.rcsb.org/structure/7CZ5" },
+    { title: "RCSB PDB · Growth hormone with two receptor domains · 3HHR", url: "https://www.rcsb.org/structure/3HHR" },
+  ],
+  limitations: [
+    "The clock is a metaphor for timing. This film explores pulses linked to sleep. The small sleep study cannot establish a universal schedule or separate every influence of sleep and circadian timing.",
+    "The curves and dots illustrate sampling with invented values. Their heights and spacing have no clinical units. Neither molecular structure records when a pulse occurs.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. The drawings interpret published findings and use no participant records.",
+  published: "2026-12-30",
+  reviewed: "2026-12-30",
+};
+
 function validate(films: ScientificFilm[]) {
   const seen = new Set<string>();
   for (const f of films) {
@@ -248,4 +295,4 @@ function validate(films: ScientificFilm[]) {
   return films;
 }
 
-export const films = validate([synthesis, folding, recognition, defense]);
+export const films = validate([synthesis, folding, recognition, defense, clock]);

@@ -13,7 +13,7 @@ export default function Cinema() {
     <Trail />
     <h1>Molecular Cinema</h1>
     <p className={s.deck}>Life, frame by frame.</p>
-    <p className={s.intro}>How do you film something too small to see? Follow a chain from assembly to folding, then see how peptides carry signals and help defend the body.</p>
+    <p className={s.intro}>How do you film something too small to see? Follow a chain from assembly to folding, then see how peptides carry signals, help defend the body and mark the rhythms of sleep.</p>
     <div className={s.program}>
       {films.map(f => {
         const room = "/cinema/" + f.slug;

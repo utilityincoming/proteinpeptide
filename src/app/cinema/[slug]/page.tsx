@@ -27,6 +27,7 @@ export default async function Screening(props: Props) {
   const f = await entry(props);
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
+  const clock = f.study === "clock";
   const defense = f.study === "defense";
   const position = films.indexOf(f);
   const previous = films[(position + films.length - 1) % films.length];
@@ -48,7 +49,7 @@ export default async function Screening(props: Props) {
       <section id="screen" tabIndex={-1}>
         <h2 className={s.film}>{f.original}</h2>
         {f.video.provider === "original" ?
-          <SilentFilm key={f.slug} defense={defense} shots={f.annotations} duration={f.video.duration} /> : <>
+          <SilentFilm key={f.slug} study={f.study} shots={f.annotations} duration={f.video.duration} /> : <>
         <ScientificVideo video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
@@ -66,7 +67,7 @@ export default async function Screening(props: Props) {
       {original ? null : folding ? <FoldStudy /> : <TranslationPlate />}
       <section id="cast">
         <small>Fig. 01 / {f.topics.join(" · ")}</small>
-        <h2>{defense ? "At the lipid surface." : original ? "Two faces of a receptor." : folding ? "One sequence, three scales." : "Every molecule has a role."}</h2>
+        <h2>{clock ? "Two hormones, two signals." : defense ? "At the lipid surface." : original ? "Two faces of a receptor." : folding ? "One sequence, three scales." : "Every molecule has a role."}</h2>
         <p>{folding ? "Read the same chain at three levels." : "Read the italic parts as stage directions."} Follow each PDB code to its experimental model below.</p>
         {f.cast.map(c => <div className={s.row} key={c.name}>
           <h3>{c.name}<em>{c.metaphor}</em></h3>
@@ -75,7 +76,7 @@ export default async function Screening(props: Props) {
       </section>
       <section id="coordinates">
         <small>Fig. 02 / A comparative atlas</small>
-        <h2>{defense ? "One chain and a pair." : original ? "From fragment to complex." : folding ? "Three views of villin." : "From choreography to coordinates."}</h2>
+        <h2>{clock ? "Either side of the pituitary." : defense ? "One chain and a pair." : original ? "From fragment to complex." : folding ? "Three views of villin." : "From choreography to coordinates."}</h2>
         <p>Open the 3D model to rotate it, or visit the Protein Data Bank entry for the experiment and its primary paper.</p>
         {f.structures.map((m,i) => <figure className={s.row} id={"model-" + m.id} key={m.id}>
           <div><small>02.{i+1} / {m.topic}</small><em>{m.stage}</em></div>

@@ -1,3 +1,4 @@
+import { clockPrint } from "./ClockPrint";
 import { defensePrint } from "./DefensePrint";
 import { receptorPrint } from "./ReceptorPrint";
 import { CinemaPrint } from "@/components/CinemaPrint";
@@ -5,7 +6,7 @@ import type { ScientificFilm } from "@/lib/cinema";
 
 // Original print study. Three offset bands of ink suggest a helix bundle.
 export function Poster({ study }: Pick<ScientificFilm, "study">) {
-  if (study === "recognition" || study === "defense") return <svg viewBox="0 0 960 540" width="960" height="540" aria-hidden="true" className="block h-auto w-full">{study === "defense" ? defensePrint : receptorPrint}</svg>;
+  if (study === "recognition" || study === "defense" || study === "clock") return <svg viewBox="0 0 960 540" width="960" height="540" aria-hidden="true" className="block h-auto w-full">{study === "clock" ? clockPrint : study === "defense" ? defensePrint : receptorPrint}</svg>;
   if (study === "translation") return <CinemaPrint />;
   return <svg viewBox="0 0 960 540" width="960" height="540" aria-hidden="true" className="block h-auto w-full">
     <rect width="960" height="540" fill="#101f29" />

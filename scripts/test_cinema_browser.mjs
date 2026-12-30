@@ -35,7 +35,7 @@ try {
       await page.goto(origin + path, { waitUntil: "networkidle" });
       await checkCard(path);
       if (name === "index") {
-        for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold", "peptide-recognition#coordinates", "molecular-defense#coordinates"]) {
+        for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold", "peptide-recognition#coordinates", "molecular-defense#coordinates", "molecular-clock#coordinates"]) {
           assert.ok(await page.locator('a[href="/cinema/' + target + '"]').isVisible());
         }
       }
@@ -106,7 +106,7 @@ try {
       if (label === "atlas") {
         await discovery.locator("summary").press("Enter");
         const models = discovery.locator('details a[href*="#model-"]');
-        assert.equal(await models.count(), 14);
+        assert.equal(await models.count(), 16);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         await discovery.screenshot({ path: "cinema-screens/structures-" + width + ".png" });
         await discovery.getByRole("link", { name: /PDB 6X18/ }).press("Enter");
@@ -165,7 +165,7 @@ try {
       await page.waitForURL(origin + "/cinema/protein-folding#" + anchor);
       await page.locator("#" + anchor).waitFor();
     }
-    for (const slug of ["peptide-recognition", "molecular-defense"]) {
+    for (const slug of ["peptide-recognition", "molecular-defense", "molecular-clock"]) {
       requests.length = 0;
       await page.goto(origin + "/cinema/" + slug, { waitUntil: "networkidle" });
       await checkCard("/cinema/" + slug);
@@ -179,7 +179,22 @@ try {
       await short.locator("summary").click();
       await short.getByRole("button", { name: "Seek to 8 seconds" }).press("Enter");
       assert.equal(await position.inputValue(), "8");
+      if (slug === "molecular-clock") {
+        assert.ok(await short.getByText("Later sleep", { exact: true }).isVisible());
+        assert.equal(await short.locator("[data-sweep]").isVisible(), false);
+        await short.screenshot({ path: "cinema-screens/sleep-" + width + ".png" });
+        await page.emulateMedia({ reducedMotion: "no-preference" });
+        assert.ok(await short.locator("[data-sweep]").isVisible());
+        await short.getByRole("button", { name: "Seek to 16 seconds" }).press("Enter");
+        assert.equal(await short.locator("circle[data-pending]").count(), 18);
+        await page.emulateMedia({ reducedMotion: "reduce" });
+        assert.ok(await short.locator("circle[data-pending]").first().isVisible());
+      }
       await position.press("End");
+      if (slug === "molecular-clock") {
+        assert.equal(await short.locator("circle[data-pending]").count(), 0);
+        for (const id of ["7CZ5", "3HHR"]) assert.ok(await page.locator("#model-" + id).isVisible());
+      }
       if (slug === "molecular-defense") {
         assert.ok(await short.getByText(/chemotaxis/).first().isVisible());
         for (const id of ["2K6O", "5NNM"]) {
@@ -195,13 +210,13 @@ try {
     }
     const order = page.getByRole("navigation", { name: "Screening order" });
     const credits = page.getByRole("navigation", { name: "Continue screening" });
-    assert.equal(await order.locator('[aria-current="page"]').innerText(), "004");
+    assert.equal(await order.locator('[aria-current="page"]').innerText(), "005");
     await credits.screenshot({ path: "cinema-screens/credits-" + width + ".png" });
     await credits.getByRole("link", { name: /Next/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/protein-synthesis-1971#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "001" }).waitFor();
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
-    await page.waitForURL(origin + "/cinema/molecular-defense#screen");
+    await page.waitForURL(origin + "/cinema/molecular-clock#screen");
     await order.getByRole("link", { name: /Film 003/ }).press("Enter");
     await page.waitForURL(origin + "/cinema/peptide-recognition#screen");
     await page.locator("#screen").getByRole("button", { name: "Play", exact: true }).waitFor();
