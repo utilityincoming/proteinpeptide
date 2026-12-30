@@ -176,7 +176,7 @@ const entries: Entry[] = [
   {
     id: "alpha-helix",
     term: "Alpha helix",
-    definition: "A right-handed coil held by hydrogen bonds between a backbone C=O and the N–H four residues further along.",
+    definition: <>A right-handed coil held by hydrogen bonds between a backbone C=O and the N–H four residues further along. <Link prefetch={false} href="/cinema/protein-folding#screen" className="text-nitrogen underline underline-offset-4">Watch a three-helix bundle fold in Film 002</Link>.</>,
     description: "A coiled line with dashed lines between turns representing backbone hydrogen bonds.",
     caption: "Secondary structure",
     drawing: <Helix />,
