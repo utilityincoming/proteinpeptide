@@ -1,0 +1,25 @@
+.panel {
+  background: #101f29;
+  color: #fcf8e9;
+  --accent: #ffc17e;
+  display: grid;
+  align-items: center;
+  margin: 1.5rem 0;
+}
+.wheel { width: 100%; max-width: 30rem; margin: auto; font-family: ui-monospace, monospace; }
+.notes { min-width: 0; padding: 1.5rem; }
+.choices { display: flex; gap: .5rem; }
+.study .choices button {
+  flex: 1;
+  min-height: 46px;
+  font: 600 1.05rem monospace;
+  border: 1px solid #80d9cf;
+  text-decoration: none;
+}
+.study .choices button[aria-pressed="true"] { background: #ffc17e; color: #101f29; border-color: #ffc17e; }
+.notes a { color: #80d9cf; }
+.study summary { cursor: pointer; padding-block: .8rem; font-weight: 600; }
+.study code { overflow-wrap: anywhere; }
+@media (min-width: 48rem) {
+  .panel { grid-template-columns: 1fr 1fr; }
+}

@@ -1,10 +1,12 @@
+import { FoldStudy } from "../FoldStudy";
+import { Poster } from "../Poster";
 import { TranslationPlate } from "../TranslationPlate";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { films } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { ScientificVideo } from "@/components/ScientificVideo";
-import { cinemaMeta, Print, Trail } from "../Exhibition";
+import { cinemaMeta, Trail } from "../Exhibition";
 import s from "../cinema.module.css";
 
 export const dynamicParams = false;
@@ -22,34 +24,36 @@ export async function generateMetadata(props: Props) {
 
 export default async function Screening(props: Props) {
   const f = await entry(props);
+  const folding = f.study === "folding";
+  const other = films.find(film => film.slug !== f.slug);
   return <article className={s.hall}>
     <EditorialJsonLd type="Article" metadata={cinemaMeta(f)} parent={{ name: "Molecular Cinema", path: "/cinema" }} citation={f.sources[0].url} />
     <div className={s.wrap}>
       <Trail title={f.title} />
-      <small>Film {f.number} / {f.institution}</small>
+      <small>Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
       <h1>{f.title}</h1>
       <p className={s.deck}>{f.subtitle}</p>
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
-        {f.slug === "protein-synthesis-1971" && <a href="#theater">Translation theater</a>}
-        <a href="#cast">Molecular cast</a>
+        {folding ? <a href="#fold">Contact map</a> : <a href="#theater">Translation theater</a>}
+        <a href="#cast">{folding ? "Levels of structure" : "Molecular cast"}</a>
         <a href="#coordinates">Structures</a><a href="#limits">Limitations</a>
       </nav>
       <section id="screen">
         <h2 className={s.film}>{f.original}</h2>
-        <ScientificVideo video={f.video} title={f.original} annotations={f.annotations}><Print /></ScientificVideo>
-        {f.sources[1] && <p>Playback unavailable? <a href={f.sources[1].url}>Visit Stanford’s film archive ↗</a></p>}
+        <ScientificVideo video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
+        <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         <p className={s.intro}>{f.history}</p>
         <p>{f.credits} <a href="#sources">Film sources ↓</a></p>
       </section>
     </div>
     <div className={s.paper}><div className={s.wrap}>
-      {f.slug === "protein-synthesis-1971" && <TranslationPlate />}
+      {folding ? <FoldStudy /> : <TranslationPlate />}
       <section id="cast">
         <small>Fig. 01 / {f.topics.join(" · ")}</small>
-        <h2>Every molecule has a role.</h2>
-        <p>Read the italic parts as stage directions. Follow each PDB code to its experimental model below.</p>
+        <h2>{folding ? "One sequence, three scales." : "Every molecule has a role."}</h2>
+        <p>{folding ? "Read the same chain at three levels." : "Read the italic parts as stage directions."} Follow each PDB code to its experimental model below.</p>
         {f.cast.map(c => <div className={s.row} key={c.name}>
           <h3>{c.name}<em>{c.metaphor}</em></h3>
           <div><p>{c.role}</p><a href={"#model-" + c.pdb}>PDB {c.pdb}</a> · <Link href={c.href}>{c.reading}</Link></div>
@@ -57,8 +61,8 @@ export default async function Screening(props: Props) {
       </section>
       <section id="coordinates">
         <small>Fig. 02 / A comparative atlas</small>
-        <h2>From choreography to coordinates.</h2>
-        <p>Each scene is an interpretation. Open the 3D model to rotate it, or visit the Protein Data Bank entry for the experiment and its primary paper.</p>
+        <h2>{folding ? "Three views of villin." : "From choreography to coordinates."}</h2>
+        <p>Open the 3D model to rotate it, or visit the Protein Data Bank entry for the experiment and its primary paper.</p>
         {f.structures.map((m,i) => <figure className={s.row} id={"model-" + m.id} key={m.id}>
           <div><small>02.{i+1} / {m.topic}</small><em>{m.stage}</em></div>
           <figcaption>{m.evidence}
@@ -68,7 +72,7 @@ export default async function Screening(props: Props) {
       </section>
       <section id="limits">
         <small>After the credits</small>
-        <h2>Where the analogy ends</h2>
+        <h2>{folding ? "What the film can show" : "Where the analogy ends"}</h2>
         {f.limitations.map(p => <p key={p}>{p}</p>)}
       </section>
       <section id="sources">
@@ -76,6 +80,7 @@ export default async function Screening(props: Props) {
         {f.sources.map(ref => <p key={ref.url}><a href={ref.url}>{ref.title}</a></p>)}
         <p>{f.rights}</p>
         <p>Published {f.published} · Editorial check {f.reviewed}</p>
+        {other && <p><Link href={"/cinema/" + other.slug}>Film {other.number} · {other.title} →</Link></p>}
         <Link href="/cinema">← Molecular Cinema</Link>
       </section>
     </div></div>
