@@ -31,7 +31,11 @@ export function MolecularArchitecture({ compound }: { compound: Compound }) {
       <dl className="mt-4 grid gap-3 text-sm">
         {provenance && <div data-structural-provenance="">
           <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Structural provenance</dt>
-          <dd className="mt-1 text-ink-soft">{provenance.form}. {provenance.basis.kind === "insulin_delta" ? "Filed changes relative to mature human insulin." : provenance.basis.kind === "mature_chain" ? "Canonical mature chain with precursor boundaries; no form-specific mass asserted." : "Backbone transcribed from the filed molecular description."} {provenance.revision === "versioned" ? "Versioned label" : provenance.revision === "registry" ? "Registry lookup (not an archived snapshot)" : "Dated label (not an archived version)"} · checked <time dateTime={sequenceClaim.checkedOn}>{sequenceClaim.checkedOn}</time>.</dd>
+          {"review" in provenance ? <dd className="mt-1 text-ink-soft" data-backbone-review={compound.slug}>
+            {provenance.form}.{" "}
+            <a href={provenance.review.url} className={claimLink}>{provenance.review.passage}</a>
+            {" · "}backbone checked <time dateTime={provenance.review.checkedOn}>{provenance.review.checkedOn}</time>.
+          </dd> : <dd className="mt-1 text-ink-soft">{provenance.form}. {provenance.basis.kind === "insulin_delta" ? "Filed changes relative to mature human insulin." : provenance.basis.kind === "mature_chain" ? "Canonical mature chain with precursor boundaries; no form-specific mass asserted." : "Backbone transcribed from the filed molecular description."} {provenance.revision === "versioned" ? "Versioned label" : provenance.revision === "registry" ? "Registry lookup (not an archived snapshot)" : "Dated label (not an archived version)"} · checked <time dateTime={sequenceClaim.checkedOn}>{sequenceClaim.checkedOn}</time>.</dd>}
         </div>}
         <div>
           <dt className="text-xs font-semibold tracking-wider text-muted uppercase">Sequence reference</dt>

@@ -1,5 +1,6 @@
 export const formBases = {
   mature_chain: "Mapped mature chain",
+  reviewed_chains: "Reviewed insulin chains",
   registry_chains: "Registry-defined chains",
   insulin_delta: "Mature insulin chain edits",
   sequence: "Filed sequence notation",
