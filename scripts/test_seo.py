@@ -544,8 +544,22 @@ class ProductionSEO(unittest.TestCase):
         graph, = [n for n in page.graph if n["@type"] == "CollectionPage"]
         self.assertCountEqual([part["@id"] for part in graph["hasPart"]],
                               [ORIGIN + "/compounds/" + slug for slug in expected])
-        self.assertEqual(sum(tag == "svg" and a.get("role") == "img" and "backbone architecture" in a.get("aria-label", "")
-                             for tag, a in page.tags), len(expected))
+        # The initial cards include SVGs. Offscreen cards must still expose
+        # their own diagram without JavaScript, independently of the title link.
+        diagrams = []
+        inline = 0
+        current = None
+        for tag, attrs in page.tags:
+            if tag == "article" and "data-atlas-record" in attrs:
+                current = attrs["data-atlas-record"]
+            if tag == "svg" and attrs.get("role") == "img" and "backbone architecture" in attrs.get("aria-label", ""):
+                diagrams.append(current)
+                inline += 1
+            if tag == "a" and "data-atlas-diagram" in attrs:
+                self.assertEqual(attrs["href"], f"/compounds/{current}#architecture")
+                diagrams.append(current)
+        self.assertEqual(inline, 6)
+        self.assertCountEqual(diagrams, expected)
         links = [a.get("href", "") for tag, a in page.tags if tag == "a" and "data-atlas-monograph" in a]
         self.assertCountEqual(links, ["/compounds/" + slug + "#architecture" for slug in expected])
         self.assertCountEqual([tag for tag, a in page.tags if a.get("aria-controls") == "atlas-results"],

@@ -35,7 +35,7 @@ function AtlasDiagram({ name, architecture, path, eager }: {
 
   return <div ref={slot} className="w-full max-w-[450px]" style={{ aspectRatio: `300 / ${architecture.height}` }}>
     {ready ? <BackboneSchematic name={name} architecture={architecture} /> :
-      <a href={path + "#architecture"}
+      <a data-atlas-diagram="" href={path + "#architecture"}
         className="flex h-full items-center justify-center text-sm text-nitrogen underline">View {name} diagram</a>}
   </div>;
 }
