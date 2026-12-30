@@ -855,7 +855,7 @@ class ProductionSEO(unittest.TestCase):
         masses = {row["slug"]: row.get("weight", float("inf")) for row in expected}
         self.assertEqual([masses[slug] for slug in records(filtered)], sorted(masses.values()))
         self.assertNotIn("mainEntity", next(n for n in filtered.graph if n.get("@id") == ORIGIN + "/explore"))
-        self.assertEqual(records(Page("/explore?q=P01241")), ["hgh"])
+        self.assertCountEqual(records(Page("/explore?q=P01241")), ["hgh", "hgh-fragment-176-191"])
         invalid = Page("/explore?minResidues=15&maxResidues=10")
         self.assertFalse(records(invalid))
         self.assertIn("The minimum exceeds the maximum.", invalid.html)
