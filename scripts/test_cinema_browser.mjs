@@ -57,6 +57,38 @@ try {
     await page.getByRole("button", { name: "5:00" }).press("Space");
     await page.waitForSelector('iframe[src*="start=300"]');
     assert.ok(requests.length);
+    const film = "/cinema/protein-synthesis-1971";
+    const theaterPath = film + "#theater";
+    for (const [path, target, label] of [
+      ["/compounds/insulin", "#architecture #cinema-note", "insulin"],
+      ["/compounds/hgh", "#architecture #cinema-note", "growth-hormone"],
+      ["/compounds/oxytocin", "#architecture #cinema-note", "oxytocin"],
+      ["/glossary", "#peptide-bond #cinema-note", "glossary"],
+      ["/molecular-atlas", "#cinema-strip", "atlas"],
+    ]) {
+      const response = await page.goto(origin + path);
+      assert.equal(response.status(), 200);
+      const discovery = page.locator(target);
+      assert.equal(await discovery.count(), 1);
+      const link = discovery.locator('a[href$="#theater"]');
+      assert.equal(await link.getAttribute("href"), theaterPath);
+      if (label === "atlas") {
+        assert.equal(await discovery.locator('a[href$="#screen"]').getAttribute("href"), film + "#screen");
+      }
+      await page.evaluate(() => document.fonts.ready);
+      await discovery.evaluate(el => el.scrollIntoView({ block: "center", behavior: "instant" }));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+      assert.equal(await page.locator("iframe").count(), 0);
+      await page.screenshot({ path: "cinema-screens/discovery-" + label + "-" + width + ".png" });
+      if (label === "glossary") {
+        await link.press("Enter");
+        await page.waitForURL(origin + theaterPath);
+        await theater.waitFor();
+        assert.equal(await current.textContent(), "01");
+      }
+    }
+    await page.goto(origin + "/compounds/semaglutide");
+    assert.equal(await page.locator("#cinema-note").count(), 0);
     await page.close();
   }
 } finally {

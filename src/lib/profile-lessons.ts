@@ -1,3 +1,4 @@
+import { cinemaNote } from "./cinema-discovery";
 import type { Compound } from "./compound";
 import { architectureEdited } from "./molecular-architecture";
 import { summaryEdited } from "./compound-summaries";
@@ -759,6 +760,6 @@ export const profileLessons: Partial<Record<string, Lesson>> = {
 
 // Presentation edits affect publication metadata independently of clinical review.
 export function profileModified(compound: Compound) {
-  return [compound.lastReviewed, profileLessons[compound.slug]?.edited, summaryEdited(compound.slug), architectureEdited(compound.slug)]
+  return [compound.lastReviewed, cinemaNote(compound.slug)?.edited, profileLessons[compound.slug]?.edited, summaryEdited(compound.slug), architectureEdited(compound.slug)]
     .filter(date => date !== undefined).sort().at(-1)!;
 }

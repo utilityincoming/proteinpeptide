@@ -1,3 +1,4 @@
+import { CinemaStrip } from "@/components/CinemaDiscovery";
 import Link from "next/link";
 import { compounds } from "@/lib/catalog";
 import { graphPath, knowledgeGraph } from "@/lib/knowledge-graph";
@@ -42,6 +43,7 @@ export default function MolecularAtlasPage() {
         <span><span aria-hidden="true" className="inline-block h-2 w-6 rounded-t-full border-t-2 border-reference align-middle mr-2" />Cyclic link / ring closure</span>
         <span><span aria-hidden="true" className="inline-block size-2 rounded-full bg-reference align-middle mr-2" />Marked residue or modification</span>
       </div>
+      <CinemaStrip />
       <AtlasDirectory motifComparisons={comparisons.map(pair => ({ first: pair.first.slug, second: pair.second.slug, pair: pair.slugs }))} panels={{
         "atlas-comparisons": <div>
           <p className="mb-3 text-sm text-muted">{comparisons.length} reviewed comparative architecture panels.</p>

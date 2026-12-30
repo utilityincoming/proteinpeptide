@@ -1,3 +1,4 @@
+import { CinemaNote } from "@/components/CinemaDiscovery";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import { GlossaryDiagrams } from "@/components/EditorialDiagrams";
@@ -52,6 +53,7 @@ export default function GlossaryPage() {
               <dt className="font-serif text-xl text-ink">Peptide bond</dt>
               <dd className={definitionStyle}>
                 The bond from the carbonyl carbon of one residue to the nitrogen of the next. The two thick blue lines mark these bonds.
+                <CinemaNote />
               </dd>
             </div>
             <div id="disulfide-bridge" className={termStyle}>
