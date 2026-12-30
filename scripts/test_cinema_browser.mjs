@@ -87,6 +87,35 @@ try {
         assert.equal(await current.textContent(), "01");
       }
     }
+    requests.length = 0;
+    await page.goto(origin + "/cinema/protein-folding", { waitUntil: "networkidle" });
+    const fold = page.locator("#fold");
+    await fold.waitFor();
+    assert.equal(await page.locator("#theater, iframe").count(), 0);
+    assert.equal(await page.locator("h1").innerText(), "The Shape of a Chain");
+    const summary = fold.locator("summary");
+    await summary.press("Enter");
+    await fold.locator("code").waitFor({ state: "visible" });
+    assert.equal(await fold.locator("code").innerText(), "LSDEDFKAVFGMTRSAFANLPLWKQQHLKKEKGLF");
+    await summary.press("Enter");
+    for (const [name, contacts] of [
+      ["F10", "F6 · V9 · F17 · K29 · K32 · L34"],
+      ["F17", "F6 · F10 · M12 · L20 · Q25 · L28 · K29"],
+      ["F6", "F10 · R14 · F17"],
+    ]) {
+      const choice = fold.getByRole("button", { name, exact: true });
+      await choice.press("Space");
+      assert.equal(await choice.getAttribute("aria-pressed"), "true");
+      assert.ok((await fold.locator("[aria-live]").innerText()).includes(contacts));
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    }
+    assert.deepEqual(requests, []);
+    await page.screenshot({ path: "cinema-screens/folding-" + width + ".png", fullPage: true });
+    await load.press("Enter");
+    const foldingURL = new URL(await frame.getAttribute("src"));
+    assert.equal(foldingURL.origin + foldingURL.pathname, "https://www.youtube-nocookie.com/embed/sD6vyfTtE4U");
+    assert.equal(foldingURL.searchParams.get("autoplay"), "0");
+    assert.ok(await page.locator('a[href*="ks.uiuc.edu"]').count());
     await page.goto(origin + "/compounds/semaglutide");
     assert.equal(await page.locator("#cinema-note").count(), 0);
     await page.close();

@@ -31,7 +31,7 @@ export function ScientificVideo({ video, title, annotations, children }: {
       }}>Close player</button>}
     </div>
     <h3>Viewing notes</h3>
-    <p>Approximate viewing points. Select a time to load the player at that point.</p>
+    <p>{annotations.length === 1 ? "Select the time to load the opening." : "Approximate viewing points. Select a time to load the player at that point."}</p>
     {annotations.map(({ seconds, text }) => <div className={s.cue} key={seconds}>
       <button type="button" onClick={() => setStart(seconds)}>{Math.floor(seconds/60)}:{String(seconds%60).padStart(2,"0")}</button>
       <p>{text}</p>

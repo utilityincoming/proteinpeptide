@@ -1,7 +1,8 @@
+import { Poster } from "./Poster";
 import Link from "next/link";
 import { films } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
-import { cinemaMeta, Print, Trail } from "./Exhibition";
+import { cinemaMeta, Trail } from "./Exhibition";
 import s from "./cinema.module.css";
 
 export const metadata = cinemaMeta();
@@ -14,8 +15,8 @@ export default function Cinema() {
     <p className={s.deck}>Life, frame by frame.</p>
     <p className={s.intro}>How do you film something too small to see? Each screening pairs a filmmaker’s answer with the molecular evidence we can explore today.</p>
     {films.map(f => <Link className={s.bill} key={f.slug} href={"/cinema/" + f.slug}>
-      <Print />
-      <div><small>Film {f.number} / {f.year}</small>
+      <Poster study={f.study} />
+      <div><small>Film {f.number} / {f.yearLabel} {f.year}</small>
         <h2>{f.title}</h2>
         <p>{f.subtitle}</p>
         <p>{f.original}</p>
