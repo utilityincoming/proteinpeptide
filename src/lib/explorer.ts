@@ -40,7 +40,10 @@ export function explore(entries: SearchEntry[], params: URLSearchParams) {
   return { rows, tiers, issue, filters };
 }
 
-export function explorerCsv(rows: SearchEntry[]) {
+export type ExplorerRow = Pick<SearchEntry,
+  "name" | "slug" | "kind" | "category" | "market" | "tiers" | "count" | "weight" | "massBasis">;
+
+export function explorerCsv(rows: ExplorerRow[]) {
   const data = rows.map(r => [
     r.name, r.kind, CLASS_META[r.category].label, MARKET_META[r.market].label,
     r.tiers.map(t => TIER_META[t].short).join(" "), r.count ?? "", r.weight ?? "", MASS_BASIS_META[r.massBasis].label,
