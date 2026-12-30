@@ -825,6 +825,41 @@ class ProductionSEO(unittest.TestCase):
         site, = [n for n in page.graph if n["@type"] == "WebSite"]
         self.assertEqual(site["potentialAction"]["target"]["urlTemplate"], ORIGIN + "/?q={search_term_string}")
 
+    def test_explorer_initial_results(self):
+        with urlopen(LOCAL + "/catalog-search") as response:
+            catalog = json.load(response)
+
+        def records(page):
+            return [a["data-explorer-record"] for tag, a in page.tags
+                    if tag == "li" and "data-explorer-record" in a]
+
+        page = Page("/explore")
+        slugs = records(page)
+        self.assertCountEqual(slugs, [row["slug"] for row in catalog])
+        self.assertNotIn("Loading explorer", page.html)
+        self.assertTrue(any(tag == "form" and a.get("action") == "/explore"
+                            and a.get("method", "").lower() == "get" for tag, a in page.tags))
+        node, = [n for n in page.graph if n.get("@id") == ORIGIN + "/explore"]
+        listing = node["mainEntity"]
+        self.assertEqual(listing["numberOfItems"], len(slugs))
+        self.assertEqual([item["item"] for item in listing["itemListElement"]],
+                         [ORIGIN + "/compounds/" + slug for slug in slugs])
+        links = {a.get("href") for tag, a in page.tags if tag == "a"}
+        self.assertTrue(all("/compounds/" + slug in links for slug in slugs))
+
+        filtered = Page("/explore?kind=protein&tier=reference&tier=clinical&sort=mass")
+        expected = [row for row in catalog if row["kind"] == "protein"
+                    and {"reference", "clinical"}.issubset(row["tiers"])]
+        self.assertTrue(expected)
+        self.assertCountEqual(records(filtered), [row["slug"] for row in expected])
+        masses = {row["slug"]: row.get("weight", float("inf")) for row in expected}
+        self.assertEqual([masses[slug] for slug in records(filtered)], sorted(masses.values()))
+        self.assertNotIn("mainEntity", next(n for n in filtered.graph if n.get("@id") == ORIGIN + "/explore"))
+        self.assertCountEqual(records(Page("/explore?q=P01241")), ["hgh", "hgh-fragment-176-191"])
+        invalid = Page("/explore?minResidues=15&maxResidues=10")
+        self.assertFalse(records(invalid))
+        self.assertIn("The minimum exceeds the maximum.", invalid.html)
+
     def test_tool_graphs(self):
         hub = ORIGIN + "/tools"
         routes = ["/tools", "/explore", "/compare", "/molecular-reference",
