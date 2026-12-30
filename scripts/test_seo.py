@@ -1770,6 +1770,24 @@ class ProductionSEO(unittest.TestCase):
                 if path.startswith("/classes/"):
                     self.assertIn(">" + meta["og:title"] + "</h1>", unescape(page.html))
                 if path.startswith("/compounds/"):
+                    self.assertIn("record-backbone", ids)
+                    self.assertEqual([a.get("href") for tag, a in page.tags
+                                      if tag == "use" and a.get("href") == "#record-backbone"], ["#record-backbone"])
+                    # Compare the header with the evidence actually rendered on each record.
+                    summary = page.html.split('aria-label="Cited claims by evidence tier"', 1)[1].split("</nav>", 1)[0]
+                    counts = {}
+                    for tag, attrs in page.tags:
+                        key = attrs.get("id", "")
+                        if tag == "li" and key.startswith("tier-"):
+                            current_tier = key
+                            counts[current_tier] = 0
+                        if tag == "li" and key.startswith("claim-"):
+                            counts[current_tier] += 1
+                    self.assertEqual(re.findall(r'href="#(tier-[^"]+)"', summary), list(counts))
+                    for tier, count in counts.items():
+                        link = summary.split(f'href="#{tier}"', 1)[1].split("</a>", 1)[0]
+                        self.assertIn(f">{count}</span>", link)
+                    self.assertIn(f'>{sum(counts.values())} cited claim', summary.replace("<!-- -->", ""))
                     self.assertGreaterEqual(len(meta["description"]), 100)
                     section = page.html.split('id="related"', 1)[1].split("</section>", 1)[0]
                     links = re.findall(r'href="(/compounds/[^"#?]+)"', section)

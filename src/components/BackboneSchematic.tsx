@@ -4,8 +4,38 @@ import { backboneLayout } from "@/lib/backbone-layout";
 
 type Architecture = Pick<NonNullable<ReturnType<typeof architectureFor>>, "tracks" | "features">;
 
+type SchematicProps = { name: string; architecture: Architecture; drawingId?: string };
+
+const cyclicHeight = 172;
+const isCyclic = ({ features }: Architecture) =>
+  features.some(f => f.kind === "ring" && f.closure === "backbone");
+
+// Reference the detailed diagram on this page so both views share every annotation.
+export function BackbonePreview({ architecture, drawingId }: { architecture: Architecture; drawingId: string }) {
+  const height = isCyclic(architecture) ? cyclicHeight : backboneLayout(architecture).height;
+  const count = architecture.tracks.reduce((sum, track) => sum + track.residues.length, 0);
+  return (
+    <a href="#architecture" className="group backbone-grid block min-w-0 rounded-xl border border-rule bg-paper-raised px-4 py-3 hover:border-nitrogen">
+      <span className="flex flex-wrap items-center justify-between gap-1 text-sm">
+        <span className="font-semibold text-ink">Backbone schematic</span>
+        <span className="tabular-nums text-ink-soft">{count} positions</span>
+      </span>
+      <svg aria-hidden="true" viewBox={`0 0 300 ${height}`} fontSize="14"
+        className="mx-auto my-2 block max-h-40 w-full max-w-80 fill-current text-ink">
+        <use href={`#${drawingId}`} />
+      </svg>
+      <span className="flex items-center justify-between text-sm font-semibold text-nitrogen group-hover:underline">
+        View structure and sources
+        <svg aria-hidden="true" viewBox="0 0 16 16" className="size-4" fill="none" stroke="currentColor" strokeWidth="1.5">
+          <path d="M8 2v12m-5-5 5 5 5-5" />
+        </svg>
+      </span>
+    </a>
+  );
+}
+
 /** Closed-backbone topology, not a conformation or a free-ended sequence. */
-function CyclicBackbone({ name, architecture }: { name: string; architecture: Architecture }) {
+function CyclicBackbone({ name, architecture, drawingId }: SchematicProps) {
   const track = architecture.tracks[0];
   const total = track.residues.length;
   const polar = (index: number, radius: number) => {
@@ -14,7 +44,7 @@ function CyclicBackbone({ name, architecture }: { name: string; architecture: Ar
   };
   const description = `${total} cyclic backbone positions. ${architecture.features.map(feature => feature.label).join(". ")}. No free N- or C-terminus. Schematic topology, not a three-dimensional structure.`;
   return (
-    <Diagram title={name + " · backbone architecture"} description={description} height={172}>
+    <Diagram drawingId={drawingId} title={name + " · backbone architecture"} description={description} height={cyclicHeight}>
       <g data-backbone-topology="head-to-tail">
         {track.residues.map((_, index) => {
           const a = polar(index, 49), b = polar((index + 1) % total, 49);
@@ -47,9 +77,9 @@ function CyclicBackbone({ name, architecture }: { name: string; architecture: Ar
 }
 
 /** Shared source-position renderer for the monograph and atlas. */
-export function BackboneSchematic({ name, architecture }: { name: string; architecture: Architecture }) {
+export function BackboneSchematic({ name, architecture, drawingId }: SchematicProps) {
   const { tracks, features } = architecture;
-  if (features.some(f => f.kind === "ring" && f.closure === "backbone")) return <CyclicBackbone name={name} architecture={architecture} />;
+  if (isCyclic(architecture)) return <CyclicBackbone drawingId={drawingId} name={name} architecture={architecture} />;
   const { rows, point, arcTop, height } = backboneLayout(architecture);
   const description = [
     ...tracks.map(track => track.name + ": " + track.residues.length + " residues"),
@@ -57,7 +87,7 @@ export function BackboneSchematic({ name, architecture }: { name: string; archit
     "Schematic of backbone positions, not a three-dimensional structure.",
   ].join(". ");
   return (
-    <Diagram title={name + " · backbone architecture"} description={description} height={height}>
+    <Diagram drawingId={drawingId} title={name + " · backbone architecture"} description={description} height={height}>
       {tracks.map((track, chain) => {
         const a = point([chain, 1]);
         const b = point([chain, track.residues.length]);

@@ -79,7 +79,7 @@ try {
       await page.reload();
       await checkCurrent("sources");
     }
-    for (const [slug, expected] of [["igf-1-des", /^67 residues/], ["octreotide", /^Not yet recorded/]]) {
+    for (const [slug, expected] of [["igf-1-des", /^67 residues/], ["octreotide", /^8 residues/]]) {
       await page.goto(url + slug);
       const count = page.locator("#architecture dt").filter({ hasText: "Residue count" });
       assert.match(await count.locator("../dd").innerText(), expected);
