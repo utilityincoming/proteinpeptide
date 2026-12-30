@@ -796,6 +796,27 @@ class ProductionSEO(unittest.TestCase):
         self.assertIn("/sources#" + source, hub)
         self.assertIn(source, [a.get("id") for _, a in Page("/sources").tags])
 
+    def test_homepage_molecular_discovery(self):
+        html = Page("/").html
+        start = html.index('aria-label="Molecular research"')
+        self.assertLess(start, html.index('id="record"'))
+        nav = html[start:html.index("</nav>", start)]
+        self.assertEqual(re.findall(r'href="([^"]+)"', nav), [
+            "/molecular-atlas", "/molecular-atlas#atlas-comparisons", "/molecular-atlas#knowledge-graph",
+        ])
+
+        atlas = Page("/molecular-atlas")
+        ids = {attrs.get("id") for _, attrs in atlas.tags}
+        self.assertTrue({"atlas-comparisons", "knowledge-graph"} <= ids)
+        records = sum("data-atlas-record" in attrs for _, attrs in atlas.tags)
+        pairs = sum("data-atlas-comparison" in attrs for _, attrs in atlas.tags)
+        with urlopen(LOCAL + "/molecular-graph.json") as response:
+            edges = json.load(response)["edges"]
+        labels = re.sub(r"<[^>]+>", "", nav)
+        self.assertIn(f"{records} compounds", labels)
+        self.assertIn(f"{pairs} pairs", labels)
+        self.assertIn(f"{len(edges)} links", labels)
+
     def test_homepage_discovery(self):
         html = Page("/").html
         self.assertLess(html.index('id="home-search"'), html.index("<h1"))
