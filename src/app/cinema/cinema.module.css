@@ -29,7 +29,7 @@
 .hall :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .hall section, .hall figure { scroll-margin-top: 7rem; }
 .row { display: grid; gap: 1.5rem; border-top: 1px solid var(--line); padding: 1.5rem 0; }
-.screen { position: relative; aspect-ratio: 16/9; background: #0e100e; }
+.screen { max-width: var(--film-width, 100%); margin-inline: auto; position: relative; aspect-ratio: 16/9; background: #0e100e; }
 .screen iframe, .screen button { width: 100%; height: 100%; display: block; }
 .screen span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); padding: .8rem 1.25rem; background: var(--accent); color: #171a17; white-space: nowrap; font-weight: 700; }
 .screen button:hover span { background: #fff5db; }
@@ -43,9 +43,9 @@
 .row em { display: block; margin-top: .5rem; font-size: 1.12rem; line-height: 1.4; font-weight: 400; color: var(--accent); }
 .row p { margin: 0; }
 .row a { display: inline-block; margin-top: .65rem; font-size: 1rem; font-weight: 600; }
-.program { display: grid; gap: 2rem; }
-.program article { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
-.program small { margin: 1rem 0; }
+.program { scroll-margin-top: 7rem; display: grid; gap: 2rem; }
+.program article { display: flex; flex-direction: column; }
+
 
 .program .ticket { display: block; text-decoration: none; }
 .ticket h2 { font-size: clamp(1.85rem, 3.7vw, 2.75rem); margin: 1.25rem 0 .5rem; }
@@ -68,7 +68,7 @@
 .hall [data-study="translation"] { --accent: #efbc79; }
 .hall[data-study] { background: var(--stock, #171a17); }
 .hall[data-study] .paper { --accent: var(--ink, #50582e); }
-.reel { display: block; width: 100%; margin-top: .75rem; }
+.reel { max-height: var(--film-height, none); display: block; width: 100%; margin-top: .75rem; }
 .reel + .controls input { flex: 1; min-width: 4rem; width: 0; accent-color: var(--accent); min-height: 44px; }
 .reel + .controls span { font-variant-numeric: tabular-nums; margin: 0; }
 @media (prefers-reduced-motion: reduce) {

@@ -9,6 +9,25 @@ try {
   await mkdir("cinema-screens", { recursive: true });
   for (const width of [375, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+    async function checkRoom(name) {
+      const enter = page.getByRole("button", { name: "Full screen", exact: true });
+      await enter.press("Enter");
+      const exit = page.getByRole("button", { name: "Exit full screen" });
+      await exit.waitFor({ timeout: 5000 });
+      const room = page.locator("#screen [data-mode]");
+      if (width === 375) assert.equal(await room.getAttribute("data-mode"), "window");
+      assert.equal(await room.evaluate(el => el.scrollWidth <= el.clientWidth), true);
+      if (name === "the-messenger") {
+        await page.screenshot({ path: "cinema-screens/fullscreen-" + width + ".png" });
+      }
+      if (width === 375) await page.keyboard.press("Escape");
+      else await exit.press("Enter");
+      await enter.waitFor({ timeout: 5000 });
+      assert.ok(await enter.evaluate(el => el === document.activeElement));
+    }
+    if (width === 375) await page.addInitScript(() => {
+      Object.defineProperty(document, "fullscreenEnabled", { value: false });
+    });
     const requests = [];
     const cards = [];
     async function checkCard(path) {
@@ -35,6 +54,17 @@ try {
       await page.goto(origin + path, { waitUntil: "networkidle" });
       await checkCard(path);
       if (name === "index") {
+        assert.equal(await page.locator("#program article").count(), 6);
+        const years = page.locator('#timeline input[type="radio"]');
+        await years.first().focus();
+        for (const [i, number] of ["006","005","001","002","004","003"].entries()) {
+          if (i) await page.keyboard.press("ArrowRight");
+          assert.ok(await years.nth(i).isChecked());
+          assert.ok(await page.locator("#timeline").getByRole("link", { name: new RegExp("Film " + number) }).isVisible());
+        }
+        await page.locator("#timeline").screenshot({ path: "cinema-screens/timeline-" + width + ".png" });
+        await years.first().check();
+        await page.evaluate(() => window.scrollTo(0, 0));
         for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold", "peptide-recognition#coordinates", "molecular-defense#coordinates", "molecular-clock#coordinates", "the-messenger#coordinates"]) {
           assert.ok(await page.locator('a[href="/cinema/' + target + '"]').isVisible());
         }
@@ -65,6 +95,8 @@ try {
     await theater.getByRole("button", { name: /Frame 4/ }).press("Space");
     await theater.getByRole("button", { name: "Previous" }).press("Enter");
     assert.equal(await current.textContent(), "03");
+    assert.deepEqual(requests, []);
+    await checkRoom("synthesis");
     assert.deepEqual(requests, []);
     const load = page.getByRole("button", { name: /Load film/ });
     await load.press("Enter");
@@ -126,6 +158,7 @@ try {
     requests.length = 0;
     await page.goto(origin + "/cinema/protein-folding", { waitUntil: "networkidle" });
     await checkCard("/cinema/protein-folding");
+    await checkRoom("folding");
     const fold = page.locator("#fold");
     await fold.waitFor();
     assert.equal(await page.locator("#theater, iframe").count(), 0);
@@ -178,6 +211,8 @@ try {
       await short.getByRole("button", { name: "Pause" }).click();
       await short.locator("summary").click();
       await short.getByRole("button", { name: "Seek to 8 seconds" }).press("Enter");
+      assert.equal(await position.inputValue(), "8");
+      await checkRoom(slug);
       assert.equal(await position.inputValue(), "8");
       if (slug === "molecular-clock") {
         assert.ok(await short.getByText("Later sleep", { exact: true }).isVisible());
