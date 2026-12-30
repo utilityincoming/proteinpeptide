@@ -113,6 +113,7 @@ export default function BasicsPage() {
         {figure}
         {examples}
         {detail && <p className="mt-4 text-sm leading-relaxed text-muted">{detail}</p>}
+        {id === "tertiary-structure" && <Link prefetch={false} href="/cinema/protein-folding#fold" className="mt-2 inline-flex min-h-11 items-center text-nitrogen underline">Explore how distant residues meet in the villin contact map →</Link>}
       </section>
     ))}
     <p className="mt-5 flex flex-wrap gap-x-5">

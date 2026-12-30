@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { pathToFileURL } from "node:url";
-import { mkdir } from "node:fs/promises";
+import { mkdir, writeFile } from "node:fs/promises";
 
 const { chromium } = await import(pathToFileURL(process.env.ATLAS_PLAYWRIGHT_MODULE).href);
 const browser = await chromium.launch();
@@ -10,12 +10,35 @@ try {
   for (const width of [375, 1440]) {
     const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
     const requests = [];
+    const cards = [];
+    async function checkCard(path) {
+      for (const selector of ['meta[property="og:image"]', 'meta[name="twitter:image"]']) {
+        const url = new URL(await page.locator(selector).getAttribute("content"));
+        assert.equal(url.pathname, path + "/opengraph-image");
+      }
+      if (width !== 1440) return;
+      const response = await page.request.get(origin + path + "/opengraph-image");
+      assert.equal(response.status(), 200);
+      assert.match(response.headers()["content-type"], /^image\/png/);
+      const png = await response.body();
+      assert.equal(png.readUInt32BE(16), 1200);
+      assert.equal(png.readUInt32BE(20), 630);
+      assert.ok(cards.every(other => !other.equals(png)));
+      cards.push(png);
+      await writeFile("cinema-screens/" + path.split("/").pop() + "-card.png", png);
+    }
     await page.route(/https:\/\/[^/]*(youtube|ytimg)[^/]*\//, route => {
       requests.push(route.request().url());
       return route.abort();
     });
     for (const [name, path] of [["index", "/cinema"], ["film", "/cinema/protein-synthesis-1971"]]) {
       await page.goto(origin + path, { waitUntil: "networkidle" });
+      await checkCard(path);
+      if (name === "index") {
+        for (const target of ["protein-synthesis-1971#theater", "protein-folding#fold"]) {
+          assert.ok(await page.locator('a[href="/cinema/' + target + '"]').isVisible());
+        }
+      }
       await page.evaluate(() => document.fonts.ready);
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await page.screenshot({ path: "cinema-screens/" + name + width + ".png", fullPage: true });
@@ -89,6 +112,7 @@ try {
     }
     requests.length = 0;
     await page.goto(origin + "/cinema/protein-folding", { waitUntil: "networkidle" });
+    await checkCard("/cinema/protein-folding");
     const fold = page.locator("#fold");
     await fold.waitFor();
     assert.equal(await page.locator("#theater, iframe").count(), 0);
@@ -118,6 +142,16 @@ try {
     assert.ok(await page.locator('a[href*="ks.uiuc.edu"]').count());
     await page.goto(origin + "/compounds/semaglutide");
     assert.equal(await page.locator("#cinema-note").count(), 0);
+    for (const [path, anchor] of [["/glossary", "screen"], ["/basics", "fold"]]) {
+      const response = await page.goto(origin + path);
+      assert.equal(response.status(), 200);
+      const link = page.locator('a[href="/cinema/protein-folding#' + anchor + '"]').first();
+      assert.ok(await link.isVisible());
+      await link.focus();
+      await page.keyboard.press("Enter");
+      await page.waitForURL(origin + "/cinema/protein-folding#" + anchor);
+      await page.locator("#" + anchor).waitFor();
+    }
     await page.close();
   }
 } finally {

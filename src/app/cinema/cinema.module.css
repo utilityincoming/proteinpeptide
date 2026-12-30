@@ -28,10 +28,7 @@
 .hall a:hover, .hall button:hover { color: var(--accent); }
 .hall :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .hall section, .hall figure { scroll-margin-top: 7rem; }
-.hall .bill, .row { display: grid; gap: 1.5rem; border-top: 1px solid var(--line); padding: 1.5rem 0; }
-.hall .bill { text-decoration: none; align-items: center; }
-.bill h2 { font-size: clamp(2.3rem,4vw,3.1rem); }
-.bill strong { display: block; margin-top: 1.5rem; color: var(--accent); }
+.row { display: grid; gap: 1.5rem; border-top: 1px solid var(--line); padding: 1.5rem 0; }
 .screen { position: relative; aspect-ratio: 16/9; background: #0e100e; }
 .screen iframe, .screen button { width: 100%; height: 100%; display: block; }
 .screen span { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); padding: .8rem 1.25rem; background: #efbc79; color: #171a17; white-space: nowrap; font-weight: 700; }
@@ -46,8 +43,18 @@
 .row em { display: block; margin-top: .5rem; font-size: 1.12rem; line-height: 1.4; font-weight: 400; color: var(--accent); }
 .row p { margin: 0; }
 .row a { display: inline-block; margin-top: .65rem; font-size: 1rem; font-weight: 600; }
+.program { display: grid; gap: 2rem; }
+.program article { display: flex; flex-direction: column; border-top: 1px solid var(--line); }
+.program small { margin: 1rem 0; }
+.cool { --accent: #82dbd6; }
+.program .ticket { display: block; text-decoration: none; }
+.ticket h2 { font-size: clamp(1.85rem, 3.7vw, 2.75rem); margin: 1.25rem 0 .5rem; }
+.program p { margin: 0 0 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: auto; font-size: 1rem; }
+.actions a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.actions a:first-child { color: var(--accent); font-weight: 650; }
 @media (min-width: 44rem) {
-  .bill { grid-template-columns: 1.55fr 1fr; }
+  .program { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .row { grid-template-columns: 1fr 1.8fr; }
 }
 @media (max-width: 43.99rem) {
