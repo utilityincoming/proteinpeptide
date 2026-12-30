@@ -5,6 +5,8 @@ import { facetHeaders } from "./src/lib/facets";
 const nextConfig: NextConfig = {
   // Inline the public manifest once in the cacheable comparison client bundle.
   env: { COMPARISON_NAMES: JSON.stringify(Object.fromEntries(compounds.map(({ slug, name }) => [slug, name]))) },
+  // Fontkit reads its bundled data via file URLs that need native Node resolution.
+  serverExternalPackages: ["fontkit"],
   poweredByHeader: false,
   turbopack: {
     root: process.cwd(),
