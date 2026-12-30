@@ -1,3 +1,4 @@
+import { backboneReviews } from "./backbone-reviews";
 import type { Compound } from "./compound";
 import { architectureFor, architecturePilot, architectureExpansion, architectureCoverage, architectureProvenance, architectureChemistry, architectureNamed, architectureTherapeutic, architectureMature, architectureNeurotrophic, architectureFgf, architectureIgfbp, architectureGlobin, architectureRedox, architectureCarrier, architectureHematopoietic, architectureCardiac, architectureRegulatory, architectureIdentity } from "./molecular-architecture";
 import { insulinParentClaim, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
@@ -32,6 +33,11 @@ export function structuralProvenanceReport(records: readonly Compound[]) {
     if ((entry.revision === "versioned") !== hasVersion) errors.push(`${slug}: source revision designation is inconsistent`);
     if (!entry.claim.checkedOn || !entry.claim.locator.label || !entry.form) errors.push(`${slug}: missing provenance metadata`);
   }
+  for (const slug of Object.keys(backboneReviews)) {
+    const record = catalog.get(slug);
+    if (!record || !registered.has(slug) || !architectureFor(record)?.provenance)
+      errors.push(`${slug}: backbone review does not resolve`);
+  }
   const queue = Object.entries(structuralReviewQueue).map(([slug, reason]) => {
     if (!catalog.has(slug) || registered.has(slug)) errors.push(`${slug}: stale structural review queue entry`);
     return { slug, reason };
@@ -52,7 +58,10 @@ export function structuralProvenanceReport(records: readonly Compound[]) {
         massClaim: architecture.massClaimId,
       }),
       ...(evidence && { form: evidence.form, basis: evidence.basis.kind, revision: evidence.revision,
-        sourceDate: evidence.claim.date, passage: evidence.claim.locator.label, massSource: evidence.massUrl,
+        ...("review" in evidence
+          ? { passage: evidence.review.passage, reviewSource: evidence.review.url, reviewedOn: evidence.review.checkedOn }
+          : { sourceDate: evidence.claim.date, passage: evidence.claim.locator.label }),
+        massSource: evidence.massUrl,
         ...(evidence.basis.kind === "insulin_delta" && { parentClaim: `insulin#claim-${insulinParentClaim}` }) }),
     };
   });

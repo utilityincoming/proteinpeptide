@@ -78,7 +78,7 @@ export default function MolecularAtlasPage() {
           card: (
             <AtlasCard index={index} name={record.name} architecture={{ tracks, features, height }}
               numbering={numbering} form={provenance?.form} parent={molecular.precursorReference}
-              checkedOn={sequenceClaim.checkedOn} sequenceClaimId={sequenceClaimId}
+              checkedOn={provenance && "review" in provenance ? provenance.review.checkedOn : sequenceClaim.checkedOn} sequenceClaimId={sequenceClaimId}
               related={relationships.get(record.slug) ?? []} eager={position < 6}>
               <AtlasRelatedRecords recordSlug={record.slug} />
             </AtlasCard>

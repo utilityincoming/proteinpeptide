@@ -3,6 +3,7 @@ import { backboneLayout } from "./backbone-layout";
 import { readFileSync as readArchitectureReview } from "node:fs";
 import { structuralProvenanceReport } from "./structural-provenance-report";
 import { structuralCoverageReport, structuralCoverageRow } from "./structural-coverage";
+import { backboneReviews } from "./backbone-reviews";
 import { applyInsulinDelta, structuralEvidence, structuralEvidenceFor, structuralReviewQueue } from "./structural-provenance";
 import { comparativeArchitecture, atlasComparisonPairs, atlasRelatedComparisons } from "./comparison-architecture";
 import { alignTokenPair } from "./sequence-alignment";
@@ -2287,10 +2288,29 @@ test("structural provenance gates all seven new records on the checked molecule-
   assert.deepEqual(report.errors, []);
   assert.equal(report.records, 125);
   assert.equal(report.illustrated, 125);
-  assert.equal(report.sourceVerified, 93);
+  assert.equal(report.sourceVerified, 125);
   assert.equal(report.queue.length, 0);
-  assert.equal(report.rows.filter(row => row.status === "previously-reviewed").length, 32);
+  assert.equal(report.rows.filter(row => row.status === "previously-reviewed").length, 0);
   assert.ok(structuralProvenanceReport(compounds.filter(c => c.slug !== "insulin")).errors.length > 0);
+});
+
+test("backbone reviews preserve the original claim and reject source or mass drift", () => {
+  const early = { ...architecturePilot, ...architectureExpansion, ...architectureCoverage };
+  assert.deepEqual(Object.keys(backboneReviews).sort(), Object.keys(early).sort());
+  for (const slug of Object.keys(early)) {
+    const record = getCompound(slug)!;
+    const a = architectureFor(record)!;
+    assert.ok(a.provenance && "review" in a.provenance, slug);
+    assert.match(a.provenance.review.url, /^https:\/\//);
+    assert.ok(a.provenance.review.passage && a.provenance.form, slug);
+    assert.equal(a.provenance.massUrl, a.molecular.weightSource?.url);
+    for (const patch of [{ text: "Changed" }, { url: "https://example.org/" }, { checkedOn: undefined }]) {
+      assert.equal(architectureFor({ ...record, claims: record.claims.map(c =>
+        c.id === a.sequenceClaimId ? { ...c, ...patch } : c) }), undefined, slug);
+    }
+    if (a.massClaimId) assert.equal(architectureFor({ ...record, claims: record.claims.map(c =>
+      c.id === a.massClaimId ? { ...c, locator: undefined, url: "https://example.org/" } : c) }), undefined, slug);
+  }
 });
 
 test("the molecular atlas includes only resolved monograph architectures and filed annotations", async () => {
@@ -2448,10 +2468,10 @@ test("atlas discovery derives topology and provenance only from filed architectu
   assert.deepEqual(get("insulin").topologies, ["intra_disulfide", "inter_disulfide"]);
   assert.deepEqual(get("goserelin").topologies, ["unannotated"]);
   assert.deepEqual(get("insulin-lispro").topologies, ["unannotated"]);
-  assert.equal(search({ provenance: "versioned" }).length, 6);
+  assert.equal(search({ provenance: "versioned" }).length, 8);
   assert.equal(search({ provenance: "dated" }).length, 7);
-  assert.equal(search({ provenance: "reference" }).length, 32);
-  assert.deepEqual(search({ provenance: "registry" }), ["abaloparatide","adiponectin","albumin","amh","angiotensinogen","apoa1","apoe","bdnf","becaplermin","calcitonin","cardiac-troponin-i","cardiac-troponin-t","catalase","darbepoetin","desmopressin","dsip","dulaglutide","egf","epitalon","epo","etelcalcetide","exenatide","ferritin-heavy","ferritin-light","fgf1","fgf2","fgf21","fgf23","filgrastim","follistatin","glucagon","gm-csf","hemoglobin-alpha","hemoglobin-beta","humanin","igfbp-1","igfbp-3","il-3","interferon-alfa","interferon-beta","kit-ligand","lactoferrin","leptin","linaclotide","lixisenatide","ll-37","mitochondrial-ferritin","mots-c","myoglobin","neuroglobin","ngf","nt-3","nt-4","palifermin","parathyroid-hormone","pasireotide","pegfilgrastim","plecanatide","plgf","prolactin","relaxin-1","renin","resistin","selank","semax","shbg","shlp2","sod1","sod2","sod3","tb-500","tbg","teduglutide","teriparatide","thrombopoietin","thymosin-alpha-1","transferrin","transthyretin","vegf-b","vitamin-d-binding-protein"]);
+  assert.equal(search({ provenance: "reference" }).length, 0);
+  assert.deepEqual(search({ provenance: "registry" }), ["abaloparatide","adiponectin","afamelanotide","albumin","amh","angiotensinogen","aod-9604","apoa1","apoe","bdnf","becaplermin","bpc-157","bremelanotide","cagrilintide","calcitonin","cardiac-troponin-i","cardiac-troponin-t","catalase","cjc-1295","darbepoetin","desmopressin","dsip","dulaglutide","egf","epitalon","epo","etelcalcetide","exenatide","ferritin-heavy","ferritin-light","fgf1","fgf2","fgf21","fgf23","filgrastim","follistatin","ghk-cu","ghrp-2","ghrp-6","glucagon","gm-csf","hemoglobin-alpha","hemoglobin-beta","hexarelin","hgh","hgh-fragment-176-191","humanin","igf-1","igf-1-des","igf-1-lr3","igfbp-1","igfbp-3","il-3","insulin","insulin-aspart","interferon-alfa","interferon-beta","ipamorelin","kisspeptin-10","kit-ligand","lactoferrin","leptin","linaclotide","liraglutide","lixisenatide","ll-37","mazdutide","melanotan-ii","mitochondrial-ferritin","mots-c","myoglobin","neuroglobin","ngf","nt-3","nt-4","oxytocin","palifermin","parathyroid-hormone","pasireotide","pegfilgrastim","plecanatide","plgf","prolactin","relaxin-1","renin","resistin","retatrutide","selank","semaglutide","semax","sermorelin","setmelanotide","shbg","shlp2","sod1","sod2","sod3","survodutide","tb-500","tbg","teduglutide","teriparatide","tesamorelin","thrombopoietin","thymosin-alpha-1","tirzepatide","transferrin","transthyretin","vegf-b","vitamin-d-binding-protein"]);
   assert.deepEqual(search({ topology: "head_to_tail", provenance: "versioned" }), []);
   assert.deepEqual(search({ topology: "head_to_tail", provenance: "registry", motif: "F Hyp(AEC)" }), ["pasireotide"]);
   assert.deepEqual(search({ motif: "D-2-Nal L" }), ["nafarelin"]);

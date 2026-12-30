@@ -524,6 +524,15 @@ class ProductionSEO(unittest.TestCase):
         for term in ("L-citrulline", "15833522", "30770070", "39279185", "nitrates", "No evidence-supported sequence"):
             self.assertIn(term, page.html)
 
+    def test_backbone_review_sources(self):
+        for slug, source in (("hgh", "rest.uniprot.org"), ("igf-1-lr3", "files.rcsb.org"),
+                             ("insulin-lispro", "dailymed.nlm.nih.gov"), ("tirzepatide", "gsrs.ncats.nih.gov"),
+                             ("oxytocin", "pubchem.ncbi.nlm.nih.gov")):
+            page = Page("/compounds/" + slug)
+            block = page.html.split('data-backbone-review="' + slug + '"', 1)[1].split("</dd>", 1)[0]
+            self.assertIn('href="https://' + source + '/', block)
+            self.assertIn('dateTime="2026-12-29"'.lower(), block.lower())
+
     def test_molecular_atlas(self):
         page = Page("/molecular-atlas")
         cards = [a["data-atlas-record"] for tag, a in page.tags if tag == "article" and "data-atlas-record" in a]
@@ -566,7 +575,7 @@ class ProductionSEO(unittest.TestCase):
                               ["input", "select", "select", "select", "select", "select", "input"])
         self.assertEqual(sum("data-atlas-topology" in a for _, a in page.tags), len(expected))
         self.assertEqual(sum("data-atlas-provenance" in a for _, a in page.tags), len(expected))
-        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 80)
+        self.assertEqual(sum(a.get("data-atlas-provenance") == "registry" for _, a in page.tags), 110)
         self.assertEqual(sum(a.get("data-atlas-topology") == "head_to_tail" for _, a in page.tags), 1)
         main_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-comparison" in a]
         related_links = [a["href"] for tag, a in page.tags if tag == "a" and "data-atlas-related" in a]
