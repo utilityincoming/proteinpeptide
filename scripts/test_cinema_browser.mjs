@@ -268,6 +268,49 @@ try {
     assert.equal(await page.locator("#screen input").inputValue(), "0");
     assert.equal(await page.locator("iframe").count(), 0);
     assert.deepEqual(requests, []);
+    await page.goto(origin + "/cinema#projection", { waitUntil: "networkidle" });
+    const room = page.locator("#projection");
+    await room.screenshot({ path: "cinema-screens/projection-" + width + ".png" });
+    await room.getByLabel("Projector sound", { exact: true }).check();
+    await room.getByRole("button", { name: /Originals only/ }).click();
+    await room.locator("[data-caption]").waitFor();
+    await room.getByRole("button", { name: "Pause" }).click();
+    await room.locator("summary").click();
+    await room.getByRole("button", { name: "Seek to 8 seconds" }).click();
+    assert.match(await room.locator("[data-caption]").innerText(), /pocket/);
+    await room.getByLabel("Captions", { exact: true }).uncheck();
+    assert.equal(await room.locator("[data-caption]").count(), 0);
+    await room.getByLabel("Captions", { exact: true }).check();
+    await room.screenshot({ path: "cinema-screens/projection-player-" + width + ".png" });
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
+    const seek = room.getByRole("slider");
+    await seek.press("End");
+    await seek.press("ArrowLeft");
+    await room.getByRole("button", { name: "Play", exact: true }).click();
+    await room.getByText(/Film 004 · The Molecular Defense/).waitFor({ timeout: 5000 });
+    await room.getByRole("button", { name: "Stop", exact: true }).click();
+    assert.deepEqual(requests, []);
+
+    // Exercise both archive handoffs without contacting the video provider in CI.
+    await page.route("https://www.youtube.com/iframe_api", route => route.fulfill({
+      contentType: "application/javascript",
+      body: `window.YT = {Player: class {
+        constructor(frame, {events}) {
+          window.endArchive = () => events.onStateChange({data: 0});
+          events.onReady({target: this});
+        }
+        playVideo() {}
+        destroy() {}
+      }};
+      window.onYouTubeIframeAPIReady();`,
+    }));
+    await room.getByRole("button", { name: "Play all six" }).click();
+    for (const movie of ["u9dhO0iCLww", "sD6vyfTtE4U"]) {
+      await room.locator('iframe[src*="' + movie + '"]').waitFor();
+      await page.evaluate(() => window.endArchive());
+    }
+    await room.getByText(/Film 003 · The Art of Recognition/).waitFor();
+    await room.getByRole("button", { name: "Stop", exact: true }).click();
     await page.close();
   }
 } finally {

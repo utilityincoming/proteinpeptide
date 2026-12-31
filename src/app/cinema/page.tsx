@@ -1,3 +1,4 @@
+import { ProjectionRoom } from "./ProjectionRoom";
 import { Overture } from "./Overture";
 import { Timeline } from "./Timeline";
 import v from "./volume.module.css";
@@ -19,7 +20,7 @@ export default function Cinema() {
     <nav aria-label="Volume I" className={v.links}>
       <a href="#program">Film posters ↓</a>
       <a href="#timeline">Scientific timeline ↓</a>
-      <Link href={"/cinema/" + films[0].slug + "#screen"} prefetch={false}>Start with Film 001 →</Link>
+      <a href="#projection">Projection Room ↓</a>
     </nav>
     <div className={s.program} id="program">
       {films.map(f => {
@@ -47,6 +48,8 @@ export default function Cinema() {
         </article>;
       })}
     </div>
+    <ProjectionRoom program={films.map(({ slug, number, title, video, annotations, study }) =>
+      ({ slug, number, title, video, annotations, study }))} />
     <Timeline events={milestones} />
     <Link href="/molecular-atlas#cinema-strip" prefetch={false} className={s.atlasLink}>
       Browse film structures in the molecular atlas →
