@@ -9,6 +9,10 @@ const ease = (v: number) => (1 - Math.cos(Math.PI * Math.max(0, Math.min(1, v)))
 function Chain({ row, reveal = 1, letters = true }: { row: number; reveal?: number; letters?: boolean }) {
   const { sequence, color } = pair[row];
   return <g>
+    {reveal < 1 && <g opacity=".34" stroke={color} fill="none" strokeWidth="2">
+      <polyline points={loop.map(p => p.join(",")).join(" ")} />
+      {loop.map(([x,y], i) => <circle key={i} cx={x} cy={y} r="25" />)}
+    </g>}
     <path d="M68 48V-48" stroke={gold} strokeWidth="8" opacity={ease(4*reveal-3)} />
     {loop.map(([x,y], i) => {
       const t = ease(reveal*4-i*.33);
