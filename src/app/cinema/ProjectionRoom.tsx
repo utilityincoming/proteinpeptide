@@ -14,12 +14,13 @@ const Short = dynamic(() => import("./SilentFilm").then(mod => mod.SilentFilm));
 type Entry = { volume: "I" | "II" | "III" } & Pick<ScientificFilm, "slug" | "title" | "number" | "study" | "annotations" | "video"> & { track: CommentaryTrack };
 
 export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
-  const [edition, setEdition] = useState<"all" | "pair" | "trilogy" | "second" | "motors">("all");
+  const [edition, setEdition] = useState<"all" | "pair" | "trilogy" | "second" | "motors" | "motion">("all");
   const pair = collection.filter(f => f.study === "relay" || f.study === "silence");
   const trilogy = collection.filter(f => pair.includes(f) || f.study === "fade");
   const second = collection.filter(f => f.volume === "II");
   const motors = collection.filter(f => f.study === "motor" || f.study === "rotor");
-  const program = edition === "motors" ? motors : edition === "second" ? second : edition === "trilogy" ? trilogy : edition === "pair" ? pair : collection;
+  const motion = collection.filter(f => f.volume === "III");
+  const program = edition === "motion" ? motion : edition === "motors" ? motors : edition === "second" ? second : edition === "trilogy" ? trilogy : edition === "pair" ? pair : collection;
   const [index, setIndex] = useState(-1);
   const [first, setFirst] = useState(0);
   const [enabled, setEnabled] = useState(false);
@@ -71,7 +72,7 @@ export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
       {sound.controls}
       <Link className={s.notes} prefetch={false} href={"/cinema/" + current.slug}>Leave for film notes →</Link>
     </ScreeningRoom> : <>
-      {index === program.length && <p role="status">{edition === "motors" ? "End of A Step and a Turn." : edition === "second" ? "End of Volume II." : edition === "trilogy" ? "End of The Signal Trilogy." : edition === "pair" ? "End of Signal & Silence." : "End of the collection."} Thank you for watching.</p>}
+      {index === program.length && <p role="status">{edition === "motion" ? "End of the Motor Trilogy." : edition === "motors" ? "End of A Step and a Turn." : edition === "second" ? "End of Volume II." : edition === "trilogy" ? "End of The Signal Trilogy." : edition === "pair" ? "End of Signal & Silence." : "End of the collection."} Thank you for watching.</p>}
       <p>Watch the complete program or start with the original shorts. Films 001 and 002 connect to YouTube and use its audio and available captions. Narration uses your browser’s voice.</p>
       {sound.controls}
       <div className={s.launch}>
@@ -80,6 +81,7 @@ export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
         {pair.length === 2 && <button type="button" onClick={() => select(0, "pair")}>Signal &amp; Silence · 009 + 010</button>}
         <button type="button" onClick={() => select(0, "second")}>Play Volume II · {second.length} films</button>
         <button type="button" onClick={() => select(0, "motors")}>A Step and a Turn · 013 + 014</button>
+        <button type="button" onClick={() => select(0, "motion")}>The Motor Trilogy · 013–015</button>
         {trilogy.length === 3 && <button type="button" onClick={() => select(0, "trilogy")}>The Signal Trilogy · 009–011</button>}
       </div>
     </>}

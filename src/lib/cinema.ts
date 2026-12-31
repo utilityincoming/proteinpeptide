@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor" | "rotor";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor" | "rotor" | "force";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -691,9 +691,52 @@ export const rotor: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const force: ScientificFilm = {
+  slug: "the-tension-between-us", study: "force", number: "015",
+  title: "The Tension Between Us", subtitle: "How much force can one molecule exert?",
+  metaTitle: "The Tension Between Us · Myosin and muscle contraction",
+  description: "Follow one myosin head from an actin filament to a contracting sarcomere. Switch optical trap conditions to compare nanometers of motion with piconewtons of force.",
+  original: "The Tension Between Us · A study in three movements",
+  archive: { label: "the 1994 optical trap study", url: "https://pubmed.ncbi.nlm.nih.gov/8139653/" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "Hold a book at arm’s length. The book stays still. Your muscles keep working. What would stillness look like at the scale of a single motor?",
+  history: "In 1994 Finer, Simmons and Spudich suspended an actin filament between two laser traps. When a single myosin molecule pulled against a light load, the filament moved. When feedback held its position nearly fixed, the researchers could measure the brief tug itself.",
+  credits: "Original animation by ProteinPeptide. The optical trap scene reconstructs the principle of the experiment.",
+  topics: ["Myosin", "Actin", "Optical trapping", "Muscle contraction"],
+  video: { provider: "original", duration: 24, narration: [
+    "One head catches a filament. A change in shape draws the filament along.",
+    "Let the filament slide and you can measure distance. Hold it still and you can measure the pull.",
+    "Across a muscle, countless heads take turns. The filaments keep their length. The space between the ends narrows.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "The Catch. An ivory myosin head binds a crimson actin filament. The lever swings and the filament slides to the right." },
+    { seconds: 8, text: "The Balance. Beads suspend actin in two traps. The filament moves under low load. A second view holds it steady as opposing arrows appear." },
+    { seconds: 16, text: "The Chorus. The view widens into rows of sarcomeres. Thin filaments slide toward the middle and the boundaries draw closer." },
+  ],
+  cast: [
+    { name: "Myosin II", metaphor: "The pull", role: "A motor domain binds actin. Motion of its lever can move the filament or develop tension against a load. ATP binding allows the head to detach.", pdb: "5H53", reading: "Change the load", href: "/cinema/the-tension-between-us#force" },
+    { name: "Actin", metaphor: "The thread", role: "In muscle, thin filaments anchor at the Z discs. Their overlap with thick filaments increases as the sarcomere shortens.", pdb: "5H53", reading: "Compare three motors", href: "/cinema/classroom#motion" },
+  ],
+  structures: [
+    { id: "5H53", topic: "Cryo-electron microscopy", stage: "Rabbit skeletal muscle · Rigor complex", evidence: "This model shows a myosin head tightly bound to actin without nucleotide in the active site. One bound arrangement cannot tell us the path of the lever or the force of a stroke." },
+  ],
+  sources: [
+    { title: "Finer, Simmons and Spudich · Single myosin molecule mechanics (1994)", url: "https://pubmed.ncbi.nlm.nih.gov/8139653/" },
+    { title: "Characterization of single actin–myosin interactions", url: "https://pubmed.ncbi.nlm.nih.gov/7787094/" },
+    { title: "RCSB PDB · Rabbit skeletal muscle actomyosin in rigor", url: "https://www.rcsb.org/structure/5H53" },
+    { title: "Poorly understood aspects of striated muscle contraction", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4415482/" },
+  ],
+  limitations: [
+    "The two averages describe different conditions in one experiment. They cannot be paired to calculate the work of a single stroke.",
+    "The film exaggerates displacement and simplifies the lever, bead attachments and filament geometry. It omits the ATPase cycle and calcium regulation. The final shot illustrates shortening. Muscle can also sustain force at fixed length.",
+  ],
+  rights: "Original illustrations by ProteinPeptide. The trap views are diagrams based on published observations.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const volumeThree = [motor, rotor];
+export const volumeThree = [motor, rotor, force];
 export const collection = validate([...films, conversation, letters, relay, silence, fade, frame, ...volumeThree]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : volumeThree.includes(entry) ? "III" : "II";
@@ -707,6 +750,8 @@ export const milestones = [
     text: "Researchers tracked sleep and blood hormone levels over 38 nights. When sleep began later, the growth hormone peak shifted too." },
   { film: synthesis, year: 1971, heading: "A field becomes a ribosome", source: synthesis.sources[0].url,
     text: "At Stanford, dancers took the parts of RNA, amino acids and the ribosome. A crowd made the steps of translation visible." },
+  { film: force, year: 1994, heading: "A tug in a beam of light", source: force.archive.url,
+    text: "Finer and colleagues used laser traps to measure a single myosin molecule pulling on actin. Changing the load changed what they could measure." },
   { film: relay, year: 1996, heading: "Two seats for a messenger", source: relay.archive.url,
     text: "The release of 1RGS revealed two binding sites for cyclic AMP in a fragment of a protein kinase A regulatory subunit." },
   { film: folding, year: 1997, heading: "Three helices in solution", source: "https://www.rcsb.org/structure/1VII",

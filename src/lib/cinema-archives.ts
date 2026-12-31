@@ -3,6 +3,7 @@ import { commentaryFor } from "./cinema-commentary";
 import { absoluteUrl } from "./site";
 
 export const plates = {
+  force: ["A pull without travel", "Two traps hold a suspended actin filament nearly fixed.", "The arrows represent opposing forces. Their length is illustrative.", "Isometric view · Finer et al. (1994) · Compare PDB 5H53"],
   rotor: ["A third of a turn", "Gold marks the shaft inside the catalytic head.", "Three sites change shape in sequence as the shaft turns.", "Schematic view from the membrane · Compare PDB 6OQR"],
   motor: ["One walk, two rulers", "One head advances two repeats, then waits a turn.", "The midpoint travels one repeat on each turn.", "Idealized positions · Compare Yildiz et al. (2004) and PDB 3J8Y"],
   frame: ["The space between experiments", "The two portraits represent separate experimental models of V2.", "The dotted connection is a hypothesis. Amber marks the editor’s timing.", "Compare PDB 7KH0 and 7R0C · No elapsed time is implied"],

@@ -15,6 +15,17 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  force: {
+    objective: "Distinguish displacement under low load from force at nearly fixed length.",
+    before: "If a bead stays still, what can you say about the forces on it?",
+    watch: "At 00:08 watch the bead relative to the dashed line. In the force explorer select Pull and change the load.",
+    check: "Which observation came from the isometric condition?",
+    choices: ["Force transients averaging 3–4 pN", "Steps averaging 11 nm"], correct: 0,
+    why: "Feedback opposed displacement during the force measurement. The 11 nm average came from low load.",
+    discuss: "Could you multiply these averages to find the work of one stroke?",
+    response: "No. The measurements came from different conditions. You would need the force along the displacement for the same event.",
+    model: "5H53", term: ["polypeptide", "Polypeptide"],
+  },
   rotor: {
     objective: "Identify what powered the observed rotation and what made it visible.",
     before: "If a shaft is too small to see, what could you attach to it?",
@@ -364,6 +375,30 @@ export const pathways = [
         response: "The midpoint moves each time. Tracking it alone would hide the alternating motion of the two heads.",
       } },
       lesson("rotor"),
+    ],
+  },
+  {
+    id: "motion", title: "Walk, turn, pull",
+    question: "What does each instrument let us see?",
+    synthesis: "Make three columns for dye, filament and trapped bead. Match each to its motor and its measurement. Which motor can exert force while its marker barely moves?",
+    lessons: [
+      { ...lesson("motor"), anchor: "motion-013", guide: {
+        ...guides.motor,
+        objective: "Choose a reference point for a linear step.",
+        before: "Does a head move as far as the midpoint?",
+        watch: "Advance once. Switch from head A to motor center and compare the distances.",
+        discuss: "Why would a dye on the midpoint miss the alternating steps?",
+        response: "The midpoint advances on each turn. Only the labeled head alternates a long jump with a pause.",
+      } },
+      { ...lesson("rotor"), anchor: "motion-014", guide: {
+        ...guides.rotor,
+        objective: "Choose an angle to describe a rotary motor.",
+        before: "How far has a clock hand traveled when it returns to twelve?",
+        watch: "Choose the 1997 experiment. Advance three times and compare the initial and final orientations.",
+        discuss: "What would you miss with only the first and last pictures?",
+        response: "A full turn and no motion share an endpoint. Intermediate frames reveal direction and rotation.",
+      } },
+      lesson("force"),
     ],
   },
 ];

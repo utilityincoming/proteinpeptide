@@ -8,7 +8,7 @@ import { Trail } from "../Exhibition";
 import s from "../cinema.module.css";
 
 export const metadata = pageMetadata("The Cutting Room · Molecular Cinema",
-  "Edit fourteen diagrams from Molecular Cinema. Separate observations from inferences, reverse a sequence and see which parts of a scientific illustration change.",
+  "Edit fifteen diagrams from Molecular Cinema. Separate observations from inferences, reverse a sequence and see which parts of a scientific illustration change.",
   "/cinema/cutting-room");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · The Cutting Room" },
@@ -27,7 +27,7 @@ export default function Studio() {
       <nav className={s.controls} aria-label="Cutting Room resources">
         <a href="#method">How we make the films ↓</a>
         <Link href="/cinema/classroom#intervals">Teaching exercise →</Link>
-        <a download href="/cinema-archives/evidence-collection.txt">All fourteen cards (TXT) ↓</a>
+        <a download href="/cinema-archives/evidence-collection.txt">All fifteen cards (TXT) ↓</a>
       </nav>
       <CuttingRoom cards={collection.map(lensFor)} />
     </div>
