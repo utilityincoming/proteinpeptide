@@ -39,6 +39,7 @@
 .study button[aria-pressed=true] { font-weight: 700; }
 @media (min-width: 48rem) {
   .premiere { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .premiere article:last-child:nth-child(even) { grid-column: 1 / -1; width: 64%; justify-self: center; }
   .plate { grid-template-columns: 46% 1fr; }
   .cues button:last-child { margin-left: auto; }
 }

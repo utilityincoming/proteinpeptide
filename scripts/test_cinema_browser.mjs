@@ -57,7 +57,7 @@ try {
         assert.equal(await page.locator("#program article").count(), 6);
         const years = page.locator('#timeline input[type="radio"]');
         await years.first().focus();
-        for (const [i, number] of ["006","005","001","009","002","010","004","003","007","008"].entries()) {
+        for (const [i, number] of ["006","005","001","009","002","010","004","003","007","008","011"].entries()) {
           if (i) await page.keyboard.press("ArrowRight");
           assert.ok(await years.nth(i).isChecked());
           assert.ok(await page.locator("#timeline").getByRole("link", { name: new RegExp("Film " + number) }).isVisible());
@@ -138,7 +138,8 @@ try {
       if (label === "atlas") {
         await discovery.locator("summary").press("Enter");
         const models = discovery.locator('details a[href*="#model-"]');
-        assert.equal(await models.count(), 25);
+        assert.equal(await models.count(), 27);
+        assert.equal(await models.filter({ hasText: "7R0C" }).getAttribute("href"), "/cinema/after-the-fade#model-7R0C");
         assert.equal(await models.filter({ hasText: "1PTW" }).getAttribute("href"), "/cinema/the-art-of-silence#model-1PTW");
         for (const id of ["1AZS", "1RGS"]) {
           assert.equal(await models.filter({ hasText: id }).getAttribute("href"), "/cinema/the-second-messenger#model-" + id);
@@ -298,8 +299,13 @@ try {
     await page.waitForURL(origin + "/cinema/the-art-of-silence#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "010" }).waitFor();
     await credits.getByRole("link", { name: /Next/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/after-the-fade#screen");
+    await order.locator('[aria-current="page"]').filter({ hasText: "011" }).waitFor();
+    await credits.getByRole("link", { name: /Next/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/protein-synthesis-1971#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "001" }).waitFor();
+    await credits.getByRole("link", { name: /Previous/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/after-the-fade#screen");
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/the-art-of-silence#screen");
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
@@ -390,7 +396,18 @@ try {
     await room.screenshot({ path: "cinema-screens/double-feature-" + width + ".png" });
     await room.getByRole("button", { name: "Finish" }).click();
     await room.getByText(/End of Signal & Silence/).waitFor();
-    await room.getByRole("button", { name: "Play all 10" }).click();
+    await room.getByRole("button", { name: /The Signal Trilogy/ }).click();
+    await room.getByText(/Film 009 · The Second Messenger/).waitFor();
+    await room.getByRole("button", { name: "Next →" }).click();
+    await room.getByText(/Film 010 · The Art of Silence/).waitFor();
+    await seek.press("End");
+    await seek.press("ArrowLeft");
+    await room.getByRole("button", { name: "Play", exact: true }).click();
+    await room.getByText(/Film 011 · After the Fade/).waitFor({ timeout: 5000 });
+    await room.locator("[data-caption]").filter({ hasText: "Look again" }).waitFor();
+    await room.getByRole("button", { name: "Finish" }).click();
+    await room.getByText(/End of The Signal Trilogy/).waitFor();
+    await room.getByRole("button", { name: "Play all 11" }).click();
     for (const movie of ["u9dhO0iCLww", "sD6vyfTtE4U"]) {
       await room.locator('iframe[src*="' + movie + '"]').waitFor();
       const notes = room.locator("[data-commentary]");
@@ -408,10 +425,10 @@ try {
     await room.getByRole("button", { name: "Stop", exact: true }).click();
     await page.goto(origin + "/cinema/archives", { waitUntil: "networkidle" });
     const entries = page.locator('section[id^="film-"]');
-    assert.equal(await entries.count(), 10);
+    assert.equal(await entries.count(), 11);
     assert.equal(await page.locator("iframe").count(), 0);
     assert.equal(await entries.getByText("Viewing guide", { exact: true }).count(), 2);
-    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 8);
+    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 9);
     await page.screenshot({ path: "cinema-screens/archives-" + width + ".png", fullPage: true });
     await page.locator('a[href="#film-003"]').click();
     const record = page.locator("#film-003");
@@ -422,9 +439,9 @@ try {
     await record.screenshot({ path: "cinema-screens/archives-entry-" + width + ".png" });
     if (width === 1440) {
       const files = await page.locator('a[download][href^="/cinema-archives/"]').evaluateAll(nodes => nodes.map(a => a.href));
-      assert.equal(new Set(files).size, 57);
-      assert.equal(files.filter(url => url.endsWith(".svg")).length, 23);
-      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 8);
+      assert.equal(new Set(files).size, 64);
+      assert.equal(files.filter(url => url.endsWith(".svg")).length, 26);
+      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 9);
       for (const url of files) {
         const response = await page.request.get(url);
         assert.equal(response.status(), 200, url);
@@ -447,8 +464,8 @@ try {
     }
     await page.goto(origin + "/cinema/classroom", { waitUntil: "networkidle" });
     const classroom = page.locator("main section");
-    assert.equal(await classroom.count(), 7);
-    assert.equal(await classroom.locator("article").count(), 14);
+    assert.equal(await classroom.count(), 8);
+    assert.equal(await classroom.locator("article").count(), 17);
     await page.screenshot({ path: "cinema-screens/classroom-" + width + ".png" });
     for (const lesson of await classroom.locator("article").all()) {
       await lesson.locator("fieldset button").first().click();
@@ -458,17 +475,19 @@ try {
       await lesson.locator('[role="status"] strong').filter({ hasText: first === "Correct." ? "Look again." : "Correct." }).waitFor();
       assert.equal(await lesson.locator('button[aria-pressed="true"]').count(), 1);
     }
-    const pair = page.locator("#silence");
-    await pair.getByText("Read answer key ↓").click();
-    await page.locator("#key-silence").waitFor();
+    const trilogy = page.locator("#trilogy");
+    await trilogy.locator("#trilogy-009").getByRole("link", { name: /Next screening/ }).click();
+    await page.waitForURL(origin + "/cinema/classroom#trilogy-010");
+    await trilogy.getByText("Read answer key ↓").click();
+    await page.locator("#key-trilogy").waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.locator("#film-010").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
+    await page.locator("#film-011").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
     if (width === 1440) {
       await page.evaluate(() => { window.print = () => {}; });
       for (const key of [false, true]) {
-        await pair.locator("header").getByRole("button", { name: key ? "Print answer key" : "Print handouts" }).click();
+        await trilogy.locator("header").getByRole("button", { name: key ? "Print answer key" : "Print handouts" }).click();
         await page.emulateMedia({ media: "print" });
-        assert.equal(await classroom.locator("article:visible").count(), key ? 0 : 2);
+        assert.equal(await classroom.locator("article:visible").count(), key ? 0 : 3);
         assert.equal(await classroom.locator("aside:visible").count(), key ? 1 : 0);
         assert.equal(await classroom.locator('[role="status"]:visible').count(), 0);
         await page.pdf({ path: "cinema-screens/" + (key ? "key" : "handouts") + ".pdf", format: "Letter",
@@ -595,6 +614,33 @@ try {
     await filmTime.press("Home");
     assert.deepEqual(await values.allTextContents(), ["1.30","1.30","0.18"]);
     await screen.screenshot({ path: "cinema-screens/010-" + width + ".png" });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await filmTime.press("End");
+    const lastFrame = await screen.locator("svg[viewBox='0 0 960 540']").first().innerHTML();
+    const eleventh = "/cinema/after-the-fade";
+    await page.goto(origin + "/cinema", { waitUntil: "networkidle" });
+    await page.getByRole("link", { name: "Open Film 011" }).click();
+    await page.waitForURL(origin + eleventh);
+    await checkCard(eleventh);
+    assert.equal(await screen.locator("svg[viewBox='0 0 960 540']").first().innerHTML(), lastFrame);
+    await screen.getByRole("button", { name: /Director’s commentary/ }).click();
+    for (const [cue, code] of [["0:00","7KH0"],["0:08","7R0C"],["0:16","7KH0"]]) {
+      await track.getByRole("button", { name: cue, exact: true }).click();
+      await track.getByRole("link", { name: "PDB " + code }).waitFor();
+    }
+    await filmTime.press("End");
+    await screen.screenshot({ path: "cinema-screens/011-" + width + ".png" });
+    const partners = page.locator("#partners");
+    for (const [name, id] of [["Gs","7KH0"],["β-arrestin 1","7R0C"]]) {
+      const choice = partners.getByRole("button", { name, exact: true });
+      await choice.press("Enter");
+      assert.equal(await choice.getAttribute("aria-pressed"), "true");
+      assert.equal(await partners.getByRole("link", { name: /Evidence/ }).getAttribute("href"), "#model-" + id);
+      assert.equal(await partners.getByRole("link", { name: /Rotate/ }).getAttribute("href"), "https://www.rcsb.org/3d-view/" + id);
+    }
+    await partners.getByRole("button", { name: "Side by side" }).click();
+    await partners.locator("summary").click();
+    await partners.screenshot({ path: "cinema-screens/partners-" + width + ".png" });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.close();
   }

@@ -1,3 +1,4 @@
+import { PartnerStudy } from "../PartnerStudy";
 import { ScreeningOrder, ContinueScreening } from "../ScreeningLinks";
 import { commentaryFor } from "@/lib/cinema-commentary";
 import { ScreeningRoom } from "../ScreeningRoom";
@@ -32,6 +33,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    fade: ["Inside the vesicle", "Two views of V2"],
     silence: ["The messenger and the enzyme", "A view of the product"],
     relay: ["A signal inside the cell", "Two views of the relay"],
     letters: ["Two peptide messengers", "Two bound complexes"],
@@ -53,6 +55,7 @@ export default async function Screening(props: Props) {
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {f.study === "fade" && <a href="#partners">Compare partners</a>}
         {f.study === "silence" && <a href="#decay">Explore decay</a>}
         {f.study === "relay" && <a href="#pathway">Explore the signal</a>}
         {f.study === "letters" && <a href="#compare">Compare sequences</a>}
@@ -75,11 +78,16 @@ export default async function Screening(props: Props) {
       </section>
     </div>
     <div className={s.paper}><div className={s.wrap}>
+      {f.study === "fade" && <PartnerStudy />}
       {f.study === "letters" && <PairStudy />}
       {original ? null : folding ? <FoldStudy /> : <TranslationPlate />}
       {(f.study === "relay" || f.study === "silence") && <p>
         <Link href="/cinema#projection">Signal &amp; Silence · Screen 009 + 010 together →</Link>{" · "}
         <Link href="/cinema/classroom#silence">Compare the two films →</Link>
+      </p>}
+      {["relay", "silence", "fade"].includes(f.study) && <p>
+        <Link href="/cinema#projection">The Signal Trilogy · Screen 009–011 →</Link>{" · "}
+        <Link href="/cinema/classroom#trilogy">Study the trilogy →</Link>
       </p>}
       <p><Link href={"/cinema/classroom#film-" + f.number}>Classroom · Study film {f.number} →</Link></p>
       <section id="cast">
