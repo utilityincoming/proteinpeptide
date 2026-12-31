@@ -3,6 +3,7 @@ import { commentaryFor } from "./cinema-commentary";
 import { absoluteUrl } from "./site";
 
 export const plates = {
+  letters: ["Two letters apart", "The filled circles mark positions 3 and 8. Gold connects cysteines 1 and 6.", "Both chains end in amidated glycine. The arcs show bonds, not distances.", "Oxytocin and arginine vasopressin · Compare PDB 7RYC and 7KH0"],
   conversation: ["Two faces of a receptor", "Vasopressin binds the V2 receptor on the blood side of a kidney cell.", "The receptor couples to Gs inside. The copper loop represents the peptide.", "Compare PDB 7KH0 · Human vasopressin receptor complex"],
   translation: ["Reading a triplet", "Three bases of a messenger RNA codon face three bases of a tRNA anticodon.", "The strands run in opposite directions. The letters show an illustrative pairing.", "Compare the decoding center in PDB 1IBM"],
   folding: ["Contacts in the villin headpiece", "Each dot marks one position in HP35. The arcs connect phenylalanines", "that touch in the folded core. Arc height carries no distance information.", "PDB 1YRF · HP35 numbering"],

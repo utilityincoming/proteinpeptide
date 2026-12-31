@@ -1,25 +1,26 @@
 import { ScreeningOrder, ContinueScreening } from "../ScreeningLinks";
 import { commentaryFor } from "@/lib/cinema-commentary";
 import { ScreeningRoom } from "../ScreeningRoom";
+import { PairStudy } from "../PairStudy";
 import { SilentFilm } from "../SilentFilm";
 import { FoldStudy } from "../FoldStudy";
 import { Poster } from "../Poster";
 import { TranslationPlate } from "../TranslationPlate";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { films } from "@/lib/cinema";
+import { screeningPages } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { ScientificVideo } from "@/components/ScientificVideo";
 import { cinemaMeta, Trail } from "../Exhibition";
 import s from "../cinema.module.css";
 
 export const dynamicParams = false;
-export const generateStaticParams = () => films.map(({ slug }) => ({ slug }));
+export const generateStaticParams = () => screeningPages.map(({ slug }) => ({ slug }));
 type Props = { params: Promise<{ slug: string }> };
 
 async function entry({ params }: Props) {
   const { slug } = await params;
-  return films.find(f => f.slug === slug) ?? notFound();
+  return screeningPages.find(f => f.slug === slug) ?? notFound();
 }
 
 export async function generateMetadata(props: Props) {
@@ -31,6 +32,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    letters: ["Two peptide messengers", "Two bound complexes"],
     conversation: ["The messenger", "Water transport"],
     translation: ["Every molecule has a role.", "From choreography to coordinates."],
     folding: ["One sequence, three scales.", "Three views of villin."],
@@ -43,12 +45,13 @@ export default async function Screening(props: Props) {
     <EditorialJsonLd type="Article" metadata={cinemaMeta(f)} parent={{ name: "Molecular Cinema", path: "/cinema" }} citation={f.sources[0].url} />
     <div className={s.wrap}>
       <Trail title={f.title} />
-      <small>Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
+      <small>{f.study === "letters" && "Volume II / "}Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
       <h1>{f.title}</h1>
       <p className={s.deck}>{f.subtitle}</p>
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {f.study === "letters" && <a href="#compare">Compare sequences</a>}
         {original ? <a href="#sources">Sources</a> : folding ? <a href="#fold">Contact map</a> : <a href="#theater">Translation theater</a>}
         <a href="#cast">{folding ? "Levels of structure" : "Molecular cast"}</a>
         <a href="#coordinates">Structures</a><a href="#limits">Limitations</a>
@@ -57,7 +60,7 @@ export default async function Screening(props: Props) {
         <h2 className={s.film}>{f.original}</h2>
         <ScreeningRoom key={f.slug} title={"Film " + f.number + " · " + f.title}>
         {f.video.provider === "original" ?
-          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} shots={f.annotations} duration={f.video.duration} /> : <>
+          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} narration={f.study === "letters" ? f.video.narration : undefined} shots={f.annotations} duration={f.video.duration} /> : <>
         <ScientificVideo track={commentaryFor(f)} video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
@@ -68,6 +71,7 @@ export default async function Screening(props: Props) {
       </section>
     </div>
     <div className={s.paper}><div className={s.wrap}>
+      {f.study === "letters" && <PairStudy />}
       {original ? null : folding ? <FoldStudy /> : <TranslationPlate />}
       <p><Link href={"/cinema/classroom#film-" + f.number}>Classroom · Study film {f.number} →</Link></p>
       <section id="cast">

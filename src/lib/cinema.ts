@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -393,9 +393,54 @@ export const conversation: ScientificFilm = {
   published: film.date, reviewed: film.date,
 };
 
+export const letters: ScientificFilm = {
+  slug: "two-letters-apart", study: "letters", number: "008",
+  title: "Two Letters Apart", subtitle: "Oxytocin and vasopressin, side by side.",
+  metaTitle: "Two Letters Apart · Oxytocin and vasopressin",
+  description: "Watch two nine-residue hormones meet their receptors. Compare oxytocin and vasopressin at positions 3 and 8, then explore two experimental structures.",
+  original: "Two Letters Apart · A study in three movements",
+  archive: { label: "the oxytocin receptor complex", url: "https://www.rcsb.org/structure/7RYC" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "Nine letters in each line. Seven match. Follow the two that change, one inside a loop and one on a short tail.",
+  history: "In 2022 the Protein Data Bank released 7RYC, a view of oxytocin bound to its receptor. A year earlier, 7KH0 had captured arginine vasopressin at the V2 receptor. Put the two views together and a question emerges. How much can we tell from a pair of portraits?",
+  credits: "Original animation and scientific diagrams by ProteinPeptide.",
+  topics: ["Oxytocin", "Arginine vasopressin", "Receptor selectivity"],
+  video: { provider: "original", duration: 24, narration: [
+    "Two hormones, nine residues each. A disulfide bridge closes each loop between positions one and six.",
+    "Look at three, inside the loop. Now eight, on the tail. Only these two letters differ.",
+    "Each portrait shows one bound pair. To measure preference, we need to test both hormones at both receptors.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "Resemblance. Turquoise oxytocin and copper arginine vasopressin each trace a six-residue loop and a three-residue tail." },
+    { seconds: 8, text: "Divergence. The rows align. Position 3 pairs isoleucine with phenylalanine. Position 8 pairs leucine with arginine." },
+    { seconds: 16, text: "Recognition. Oxytocin meets the oxytocin receptor above Gq. Vasopressin meets the V2 receptor above Gs. The two drawings represent separate experiments." },
+  ],
+  cast: [
+    { name: "Oxytocin", metaphor: "Follow the turquoise loop", role: "Cysteines 1 and 6 form a disulfide bridge. Isoleucine sits at position 3 and leucine at position 8.", pdb: "7RYC", reading: "Oxytocin record", href: "/compounds/oxytocin" },
+    { name: "Arginine vasopressin", metaphor: "Trace the copper tail", role: "Phenylalanine occupies position 3. The positively charged side chain of arginine at position 8 gives this form of vasopressin its name.", pdb: "7KH0", reading: "Follow vasopressin to the kidney", href: "/cinema/the-chemical-conversation" },
+  ],
+  structures: [
+    { id: "7RYC", topic: "Cryo-electron microscopy", stage: "Oxytocin · OTR · Gq", evidence: "Locate oxytocin in the receptor pocket. Follow the helical bundle to the G protein on the intracellular face. The experimental complex stabilizes a bound state." },
+    { id: "7KH0", topic: "Cryo-electron microscopy", stage: "Vasopressin · V2 · Gs", evidence: "Find the cyclic part of vasopressin at the V2 receptor. The G protein on the far side differs from the one in 7RYC. The two preparations also differ in receptor and peptide." },
+  ],
+  sources: [
+    { title: "Oxytocin bound to its receptor · RCSB PDB 7RYC", url: "https://www.rcsb.org/structure/7RYC" },
+    { title: "Arginine vasopressin at V2 · RCSB PDB 7KH0", url: "https://www.rcsb.org/structure/7KH0" },
+    { title: "Oxytocin and vasopressin · Sequences and disulfide bridges", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916674/" },
+    { title: "Molecular basis for agonist selectivity in the vasopressin/oxytocin receptor family", url: "https://pubmed.ncbi.nlm.nih.gov/8713982/" },
+  ],
+  limitations: [
+    "Receptor selectivity describes a relative preference. These peptides can also interact with other members of the receptor family. Two bound structures cannot rank affinity or assign a response to either substitution alone.",
+    "The lines show sequence order. Spacing, colors and simultaneous docking are editorial choices. The drawings omit solvent, experimental stabilizers and much of each signaling complex.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. Optional narration uses the browser’s voice.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const collection = validate([...films, conversation]);
+export const collection = validate([...films, conversation, letters]);
+export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : "II";
 
 
@@ -415,6 +460,8 @@ export const milestones = [
     text: "Cryo-electron microscopy brought GLP-1, its receptor and a G protein into one view. The signal could be traced from outside the cell to inside." },
   { film: conversation, year: 2021, heading: "A message across the kidney cell", source: conversation.archive.url,
     text: conversation.history },
+  { film: letters, year: 2022, heading: "Oxytocin meets its receptor", source: letters.archive.url,
+    text: "The release of 7RYC made it possible to compare an oxytocin receptor complex with the earlier view of vasopressin at V2." },
 ].map(({ film, ...event }) => ({
   ...event, number: film.number, title: film.title, slug: film.slug, study: film.study,
 }));

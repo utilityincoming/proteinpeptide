@@ -1,4 +1,4 @@
-import { films } from "./cinema";
+import { screeningPages } from "./cinema";
 import { trials } from "./trial-charts";
 import { compounds } from "./catalog";
 
@@ -87,7 +87,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/cinema/classroom": "2026-12-31",
   "/cinema/archives": "2026-12-31",
   "/cinema": "2026-12-31",
-  ...Object.fromEntries(films.map(f => ["/cinema/" + f.slug, f.reviewed])),
+  ...Object.fromEntries(screeningPages.map(f => ["/cinema/" + f.slug, f.reviewed])),
   "/complete-proteins": "2026-12-24",
   "/null-results": "2026-12-25",
   "/compare": "2026-12-27",

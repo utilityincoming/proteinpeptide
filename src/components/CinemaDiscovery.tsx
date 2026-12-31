@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { collection, conversation } from "@/lib/cinema";
+import { collection, conversation, letters } from "@/lib/cinema";
 import { CinemaPrint } from "./CinemaPrint";
 import { cinemaNote } from "@/lib/cinema-discovery";
 
@@ -36,11 +36,13 @@ export function SignalNote({ slug }: { slug?: string }) {
     <p className="mt-2 max-w-lg">{question}</p>
     <Link className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline" prefetch={false}
       href={"/cinema/" + conversation.slug + "#screen"}>Film {conversation.number} · {conversation.title} →</Link>
+    <div><Link className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline" prefetch={false}
+      href={"/cinema/" + letters.slug + "#compare"}>Film {letters.number} · Compare oxytocin and vasopressin →</Link></div>
   </aside>;
 }
 
 export function CinemaStrip() {
-  const total = collection.reduce((sum, film) => sum + film.structures.length, 0);
+  const total = new Set(collection.flatMap(f => f.structures.map(m => m.id))).size;
   return (
     <aside id="cinema-strip" aria-label="Molecular Cinema" className="mt-5 scroll-mt-28 bg-[#171a17] p-4 text-[#f8f3e4] sm:pr-6">
       <div className="flex items-center gap-4 sm:gap-6">
@@ -59,7 +61,7 @@ export function CinemaStrip() {
         </div>
       </div>
       <details className="mt-3 border-t border-white/30 text-sm">
-        <summary className="cursor-pointer py-3 font-semibold">Structure index · {total} models across {collection.length} films</summary>
+        <summary className="cursor-pointer py-3 font-semibold">Structure index · {total} distinct models across {collection.length} films</summary>
         {collection.map(film => (
           <div key={film.slug} className="grid gap-x-4 border-t border-white/20 py-2 sm:grid-cols-[minmax(13rem,2fr)_3fr]">
             <Link href={"/cinema/" + film.slug + "#screen"} prefetch={false}
@@ -69,7 +71,7 @@ export function CinemaStrip() {
             <div className="flex flex-wrap gap-x-4">
               {film.structures.map(model => <Link key={model.id} prefetch={false}
                 href={"/cinema/" + film.slug + "#model-" + model.id}
-                aria-label={"PDB " + model.id + " · " + model.stage}
+                aria-label={"PDB " + model.id + " · " + model.stage + " · Film " + film.number}
                 className="inline-flex min-h-11 min-w-11 items-center font-mono text-[#f6d29f] underline underline-offset-4">
                 {model.id}
               </Link>)}

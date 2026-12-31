@@ -1,5 +1,4 @@
 import { volumeTwo } from "@/lib/cinema-volume-two";
-import { Frame } from "./the-chemical-conversation/Frame";
 import ii from "./the-chemical-conversation/conversation.module.css";
 import { commentaryFor } from "@/lib/cinema-commentary";
 import { ProjectionRoom } from "./ProjectionRoom";
@@ -8,7 +7,7 @@ import { Timeline } from "./Timeline";
 import v from "./volume.module.css";
 import { Poster } from "./Poster";
 import Link from "next/link";
-import { collection, films, milestones } from "@/lib/cinema";
+import { collection, films, milestones, volumeOf } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { cinemaMeta, Trail } from "./Exhibition";
 import s from "./cinema.module.css";
@@ -26,18 +25,26 @@ export default function Cinema() {
       <a href="#volume-one">I · The Choreography of Life ↓</a>
     </nav>
     <section className={ii.premiere} id="volume-two">
-      <Link href={volumeTwo.film.path} aria-label="Open Film 007">
-        <Frame index={1} fraction={1} />
-      </Link>
-      <div>
-        <small>Volume II / Film {volumeTwo.film.number}</small>
+      <header className={ii.heading}>
+        <small>Volume II</small>
         <h2>{volumeTwo.title}</h2>
-        <p><em>{volumeTwo.film.title}</em><br />{volumeTwo.film.subtitle}</p>
-        <div className={ii.links}>
-          <Link href={volumeTwo.film.path + "#screen"}>Watch film →</Link>
-          <Link href={volumeTwo.film.path + "#study"}>Study guide →</Link>
-        </div>
-      </div>
+      </header>
+      {collection.filter(f => volumeOf(f) === "II").map(f => {
+        const room = "/cinema/" + f.slug;
+        return <article key={f.slug} data-study={f.study}>
+          <Link href={room} aria-label={"Open Film " + f.number}>
+            <Poster study={f.study} />
+            <small>Film {f.number}</small>
+            <h3>{f.title}</h3>
+          </Link>
+          <p><em>{f.subtitle}</em></p>
+          <div className={ii.links}>
+            <Link href={room + "#screen"}>Watch film →</Link>
+            {f.study === "letters" ? <Link href={room + "#compare"}>Compare sequences →</Link> :
+              <Link href={room + "#study"}>Study guide →</Link>}
+          </div>
+        </article>;
+      })}
     </section>
     <section id="volume-one">
       <small>Volume I / {films.length} films</small>

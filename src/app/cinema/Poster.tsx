@@ -1,3 +1,4 @@
+import { LetterFilm } from "./LetterFilm";
 import { insulinPrint } from "./InsulinPrint";
 import { clockPrint } from "./ClockPrint";
 import { defensePrint } from "./DefensePrint";
@@ -8,6 +9,9 @@ import type { ScientificFilm } from "@/lib/cinema";
 
 // Original print study. Three offset bands of ink suggest a helix bundle.
 export function Poster({ study }: Pick<ScientificFilm, "study">) {
+  if (study === "letters") return <svg viewBox="0 0 960 540" width="960" height="540" aria-hidden="true" className="block h-auto w-full">
+    <LetterFilm index={0} fraction={1} />
+  </svg>;
   if (study === "conversation") return <Frame index={1} fraction={1} />;
   if (study === "translation") return <CinemaPrint />;
   if (study !== "folding") {

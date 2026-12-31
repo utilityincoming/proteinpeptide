@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  letters: [
+    { title: "Resemblance", direction: "Follow the gold bridge from cysteine 1 to cysteine 6.",
+      note: "The same outline appears twice. It preserves the shared connections while leaving the three-dimensional folds open.", pdb: "7RYC", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916674/" },
+    { title: "Divergence", direction: "Read down the highlighted columns.",
+      note: "The arc keeps the bridge in view as the beads become rows of letters. The first change falls under that arc and the second beyond it.", pdb: "7KH0", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916674/" },
+    { title: "Recognition", direction: "Look below each receptor for a second change.",
+      note: "The split screen pairs two experiments in a single instant. It leaves two combinations off screen. What happens if each hormone meets the other receptor?", pdb: "7RYC", source: "https://pubmed.ncbi.nlm.nih.gov/8713982/" },
+  ],
   conversation: movements.map((m, i) => ({
     title: m.title, note: m.commentary, direction: m.question,
     pdb: i === 2 ? "4NEF" : "7KH0", source: m.source,

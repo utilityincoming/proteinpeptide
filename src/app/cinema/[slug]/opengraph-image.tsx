@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
-import { films } from "@/lib/cinema";
+import { screeningPages } from "@/lib/cinema";
 import { Poster } from "../Poster";
 
 export const size = { width: 1200, height: 630 };
@@ -8,9 +8,10 @@ export const contentType = "image/png";
 
 export default async function FilmCard({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const film = films.find(entry => entry.slug === slug);
+  const film = screeningPages.find(entry => entry.slug === slug);
   if (!film) notFound();
   const [label, accent, background, width, fontSize] = ({
+    letters: ["Oxytocin and vasopressin", "#70e1cc", "#08182f", 535, 90],
     conversation: ["Vasopressin", "#ffad78", "#08182f", 540, 80],
     translation: ["Protein synthesis", "#efbc79", "#181c19", 500, 94],
     folding: ["Protein folding", "#82dbd6", "#101f29", 500, 94],

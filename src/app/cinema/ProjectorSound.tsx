@@ -63,7 +63,7 @@ export function useProjectorSound() {
   }, []);
 
   const controls = <fieldset className={s.sound}>
-    <legend>Sound and captions for the four original shorts</legend>
+    <legend>Sound and captions</legend>
     <label><input type="checkbox" checked={bed !== null} onChange={toggleBed} /> Projector sound</label>
     <label><input type="checkbox" checked={voice} onChange={() => {
       setNotice("");

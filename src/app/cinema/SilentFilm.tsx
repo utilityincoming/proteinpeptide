@@ -1,6 +1,7 @@
 "use client";
 
-import { ShotSound, type Sound } from "./ProjectorSound";
+import { LetterFilm } from "./LetterFilm";
+import { ShotSound, useProjectorSound, type Sound } from "./ProjectorSound";
 import { Commentary, FrameMarker, type CommentaryOptions } from "./Commentary";
 import type { CommentaryTrack } from "@/lib/cinema-commentary";
 import { InsulinFilm } from "./InsulinPrint";
@@ -12,10 +13,29 @@ import { RecognitionFilm } from "./RecognitionFilm";
 import { ground, membrane, neutrophil, ribbon, signal } from "./DefensePrint";
 import s from "./cinema.module.css";
 
-export function SilentFilm({ shots, duration, study, projection, track, commentary }: {
+type FilmProps = {
   track: CommentaryTrack; commentary?: CommentaryOptions;
+  narration?: string[];
   projection?: { sound: Sound; lines: string[]; advance: () => void };
-  study: ScientificFilm["study"]; shots: ScientificFilm["annotations"]; duration: number }) {
+  study: ScientificFilm["study"]; shots: ScientificFilm["annotations"]; duration: number;
+};
+
+export function SilentFilm(props: FilmProps) {
+  if (props.narration) return <NarratedFilm {...props} lines={props.narration} />;
+  return <Player {...props} />;
+}
+
+function NarratedFilm({ lines, ...props }: FilmProps & { lines: string[] }) {
+  const sound = useProjectorSound();
+  return <>
+    <Player {...props} audio={{ sound, lines }} />
+    {sound.controls}
+  </>;
+}
+
+function Player({ shots, duration, study, projection, track, commentary, audio = projection }: FilmProps & {
+  audio?: { sound: Sound; lines: string[] };
+}) {
   const [enabled, setEnabled] = useState(false);
   const options = commentary ?? { track, enabled, toggle: () => setEnabled(!enabled) };
   const [time, setTime] = useState(0);
@@ -53,9 +73,10 @@ export function SilentFilm({ shots, duration, study, projection, track, commenta
   const closeUp = index === 1 ? 1 + progress * .6 : 1;
   const running = playing && time < duration;
   return <>
-    <small>{projection ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
+    <small>{audio ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "conversation" ? <Frame index={index} fraction={fraction} /> :
+      {study === "letters" ? <LetterFilm index={index} fraction={fraction} /> :
+        study === "conversation" ? <Frame index={index} fraction={fraction} /> :
         study === "insulin" ? <InsulinFilm index={index} progress={progress} /> :
         study === "clock" ? <ClockFilm index={index} fraction={fraction} /> : study === "defense" ? <>
         {ground}
@@ -78,10 +99,10 @@ export function SilentFilm({ shots, duration, study, projection, track, commenta
         min="0" max={duration} step="0.1" value={time} onChange={e => seek(e.currentTarget.valueAsNumber)} />
       <span>{Math.floor(time)} / {duration} s</span>
     </div>
-    {projection ? <>
-      <ShotSound sound={projection.sound} line={projection.lines[index]} running={running} />
-      {projection.sound.captions && <p data-caption="" aria-live={projection.sound.voice ? "off" : "polite"}>
-        {projection.lines[index]}
+    {audio ? <>
+      <ShotSound sound={audio.sound} line={audio.lines[index]} running={running} />
+      {audio.sound.captions && <p data-caption="" aria-live={audio.sound.voice ? "off" : "polite"}>
+        {audio.lines[index]}
       </p>}
     </> : <p aria-live="polite"><strong>Shot {index + 1}.</strong> {shot.text}</p>}
     <Commentary options={options} index={index} time={time} frozen={!running}
@@ -95,7 +116,7 @@ export function SilentFilm({ shots, duration, study, projection, track, commenta
         <button type="button" aria-label={"Seek to " + seconds + " seconds"} onClick={() => seek(seconds)}>
           0:{String(seconds).padStart(2, "0")}
         </button>
-        <p>{projection?.lines[i] ?? text}</p>
+        <p>{audio?.lines[i] ?? text}</p>
       </div>)}
     </details>
   </>;
