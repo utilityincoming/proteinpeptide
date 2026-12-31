@@ -1,0 +1,72 @@
+.classroom {
+  --rule: #c4bcab;
+  --umber: #85441f;
+  background: #f7f3e8;
+  color: #20241e;
+  font-size: 1.1rem;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.classroom :is(section, nav, article, aside, .compare) { scroll-margin-top: 6rem; }
+.index { margin-top: 2rem; display: grid; gap: 1.5rem; }
+.index a { padding-top: 1rem; border-top: 1px solid #777a6c; }
+.index span { display: flex; margin-top: 1rem; }
+.index img { width: 50%; height: auto; }
+.path { margin: auto; max-width: 64rem; padding: 4rem clamp(1rem,4vw,2rem); }
+.path + .path { border-top: 3px solid currentColor; }
+.path small, .path h4, .lesson figcaption {
+  color: var(--umber);
+  font: 600 .82rem/1.45 ui-monospace, monospace;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.path h2, .path h3 { line-height: 1.07; font-weight: 650; letter-spacing: -.04em; margin: .6rem 0; }
+.path h2 { font-size: clamp(2.25rem,6vw,4rem); }
+.path h3 { font-size: clamp(1.8rem,4vw,2.7rem); }
+.question { font: italic 1.65rem/1.35 var(--font-serif, Georgia, serif); max-width: 44ch; }
+.path h4:not(:first-child) { margin-top: 1.5rem; }
+.path p { margin: .5rem 0; }
+.path a, .links button { text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+.path :is(a,button):hover { color: var(--umber); }
+.links { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem 1.25rem; margin-top: .75rem; font-size: 1rem; }
+.links > * { padding: .65rem 0; }
+.lesson { border-top: 1px solid var(--rule); display: grid; gap: 2rem; padding: 2.5rem 0; }
+.lesson figure { margin: 1.5rem 0 0; }
+.lesson img { border: 1px solid var(--rule); width: 100%; height: auto; margin-bottom: .5rem; }
+.check { min-width: 0; margin-top: .5rem; }
+.check button { display: block; width: 100%; border: 1px solid var(--rule); text-align: left; margin-top: .5rem; cursor: pointer; padding: .65rem; }
+.check button[aria-pressed=true] { background: #ebe1cb; border-color: var(--umber); }
+.check p { padding-left: .75rem; border-left: 3px solid var(--umber); }
+.next { grid-column: 1/-1; justify-self: end; }
+.compare { border-top: 1px solid var(--rule); padding-top: 2rem; }
+.key, .printOnly { display: none; }
+.key:target { display: block; }
+.key { margin-top: 2rem; padding: clamp(1rem,4vw,2rem); background: #eee7d7; }
+.key > div { margin-top: 1.5rem; }
+.key ul { font-size: .95rem; padding-left: 1rem; list-style: square; }
+@media (min-width: 45rem) {
+  .index { grid-template-columns: repeat(3,1fr); }
+  .index a { display: flex; flex-direction: column; }
+  .index span { margin-top: auto; padding-top: 1rem; }
+  .lesson { grid-template-columns: 42% 1fr; }
+}
+@media print {
+  :global(body):has(.classroom) > :not(main),
+  :global(main):has(.classroom) > :not(.classroom),
+  .classroom > header, .path > header, .links, .next, .check [role=status],
+  .classroom .key, .lesson figcaption span,
+  .classroom:has([data-print]) .path:not([data-print]),
+  .path[data-print=key] :is(.lesson,.compare) { display: none; }
+  .classroom, .classroom .path, .classroom .key { margin: 0; padding: 0; background: white; color: black; border: 0; font: 11pt/1.3 Georgia, serif; }
+  .path[data-print=key] .key, .printOnly { display: block; }
+  .classroom .lesson { display: block; padding: 0; border: 0; break-before: page; }
+  .lesson figure { float: right; width: 44%; margin: 0 0 1rem 1rem; break-inside: avoid; }
+  .path h3 { font-size: 21pt; }
+  .path h4:not(:first-child), .key > div { margin-top: .65rem; }
+  .path p, .check { margin: .25rem 0; }
+  .path .check button { border: 0; padding: 0; background: transparent; margin-top: .2rem; }
+  .compare { clear: both; padding-top: .5rem; }
+  .question { font-size: 13pt; }
+  .key ul, .printOnly { margin-top: .6rem; font-size: 9pt; }
+  .key li a::after { content: " (" attr(href) ")"; }
+}

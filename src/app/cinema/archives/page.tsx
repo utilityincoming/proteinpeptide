@@ -71,7 +71,7 @@ export default function Archives() {
               <ul>{references.map(ref => <li key={ref.url}><a href={ref.url}>{ref.title}</a></li>)}</ul>
               <p>{f.rights}</p>
             </details>
-            <div className={a.links}><Link href={"/cinema/" + f.slug}>Screen film {f.number} →</Link><a href="#index">Index ↑</a></div>
+            <div className={a.links}><Link href={"/cinema/" + f.slug}>Screen film {f.number} →</Link><Link href={"/cinema/classroom#film-" + f.number}>Study guide</Link><a href="#index">Index ↑</a></div>
           </div>
         </section>;
       })}

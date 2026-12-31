@@ -1,0 +1,119 @@
+import { films, type ScientificFilm } from "./cinema";
+
+type Lesson = {
+  objective: string;
+  before: string;
+  watch: string;
+  check: string;
+  choices: [string, string];
+  correct: 0 | 1;
+  why: string;
+  discuss: string;
+  response: string;
+  model: string;
+  term: [string, string];
+};
+
+const guides: Record<ScientificFilm["study"], Lesson> = {
+  translation: {
+    objective: "Distinguish the message from the adapter that reads it.",
+    before: "If one dancer carries an amino acid, who tells that dancer where to stand?",
+    watch: "Around 05:00, pick a group of three. Trace the line it belongs to, then look for a partner arriving from outside the line.",
+    check: "Which part of the adapter pairs with a codon?",
+    choices: ["The attached amino acid", "The anticodon"],
+    correct: 1,
+    why: "The anticodon on tRNA pairs with the mRNA codon. The amino acid rides on the other end of a charged tRNA.",
+    discuss: "What would you have to add to the triplet diagram to show how the chain grows?",
+    response: "Add a second tRNA carrying the growing chain and show the ribosome bringing the partners together for peptide bond formation. The diagram isolates decoding.",
+    model: "1IBM", term: ["peptide-bond", "Peptide bond"],
+  },
+  folding: {
+    objective: "Relate positions in a sequence to contacts in a folded structure.",
+    before: "How can two residues meet if ten others lie between them?",
+    watch: "Follow one colored stretch through the simulation. Watch when a helix forms and when it settles against another helix.",
+    check: "What does the arc from F6 to F17 represent?",
+    choices: ["A contact in the folded protein", "A new link in the backbone"],
+    correct: 0,
+    why: "F6 and F17 pack against each other in the folded core. The backbone still passes through residues 7 to 16.",
+    discuss: "Can the crystal structure tell us which contact formed first?",
+    response: "The crystal model describes a folded arrangement. A simulation proposes a sequence of events, and other trajectories may reach the same fold by different routes.",
+    model: "1YRF", term: ["residue", "Residue"],
+  },
+  recognition: {
+    objective: "Locate the peptide and the G protein on opposite sides of the membrane.",
+    before: "How can a message reach the inside of a cell while its messenger stays outside?",
+    watch: "At 00:08 follow the coral peptide into the receptor. At 00:16 look below the membrane for the G protein.",
+    check: "Which component spans the membrane?",
+    choices: ["GLP-1", "The GLP-1 receptor"],
+    correct: 1,
+    why: "The receptor’s helices cross the membrane. GLP-1 binds from outside, and the G protein couples to the receptor inside the cell.",
+    discuss: "What information disappears if you crop the picture to the outer binding domain?",
+    response: "The crop preserves one binding surface but loses the membrane-spanning bundle and the contact with the G protein. A single bound structure also leaves the timing of activation unresolved.",
+    model: "6X18", term: ["alpha-helix", "Alpha helix"],
+  },
+  insulin: {
+    objective: "Distinguish bonds within a chain from bonds between chains.",
+    before: "What keeps the two chains of mature insulin together?",
+    watch: "Pause at 00:08. Trace each gold bridge from one end to the other and record the chain letters at its ends.",
+    check: "Which pattern accounts for all three bridges?",
+    choices: ["Two A–B and one A–A", "Three A–B"],
+    correct: 0,
+    why: "Two disulfide bonds join A to B. The third connects two cysteines on chain A.",
+    discuss: "What changes when you move from the flat diagram to a crystal model?",
+    response: "The bridge endpoints stay the same. The model adds the spatial arrangement of the folded chains. Choose a single A and B pair when comparing copies in the crystal.",
+    model: "1ZNJ", term: ["disulfide-bridge", "Disulfide bridge"],
+  },
+  defense: {
+    objective: "Separate evidence for peptide shape from evidence for cell movement.",
+    before: "What could a drawing of one peptide tell you about the movement of a whole cell?",
+    watch: "At 00:08 locate the lipid heads. At 00:16 notice the change of scale and identify the object that moves.",
+    check: "What does the LL-37 NMR ensemble show?",
+    choices: ["Successive frames of cell migration", "Shapes consistent with the measurements"],
+    correct: 1,
+    why: "The ensemble describes LL-37 in a micelle environment. The ordering of the models gives no time course.",
+    discuss: "Which observation would support a claim about directional movement?",
+    response: "Look for a cell moving toward a stronger signal in a migration experiment. The peptide structure alone cannot establish how a neutrophil moves.",
+    model: "2K6O", term: ["alpha-helix", "Alpha helix"],
+  },
+  clock: {
+    objective: "Explain why sampling time affects the interpretation of a hormone measurement.",
+    before: "Could a night with a large pulse and a quiet night give the same reading at one instant?",
+    watch: "At 00:08 compare the blue sleep markers with the silver peaks. At 00:16 choose a sample that misses the peak.",
+    check: "What can a single low sample establish?",
+    choices: ["The concentration was low at that instant", "There was no pulse that night"],
+    correct: 0,
+    why: "A low reading can fall between pulses. Repeated measurements reveal changes that a single sample misses.",
+    discuss: "Which parts of the illustration could you check against the original sleep study?",
+    response: "Compare the shift in peak timing when sleep was delayed. The film’s curves are illustrative, so their exact heights cannot be read as participant measurements.",
+    model: "3HHR", term: ["polypeptide", "Polypeptide"],
+  },
+};
+
+function lesson(study: ScientificFilm["study"]) {
+  const film = films.find(f => f.study === study);
+  const guide = guides[study];
+  const model = film?.structures.find(m => m.id === guide.model);
+  if (!film || !model) throw new Error("Missing classroom evidence for " + study);
+  return { film, guide, model };
+}
+
+export const pathways = [
+  {
+    id: "architecture", title: "The Architecture of Life",
+    question: "How does a line of instructions become a folded object?",
+    synthesis: "Trace the message from a codon to a residue. Then explain how folding brings distant positions together while preserving their order.",
+    lessons: [lesson("translation"), lesson("folding")],
+  },
+  {
+    id: "language", title: "The Language of Cells",
+    question: "Where does a messenger end and its receptor begin?",
+    synthesis: "Compare the bonds holding insulin together with the surface where GLP-1 meets its receptor. Distinguish the shape of a messenger from the interactions that transmit a signal.",
+    lessons: [lesson("recognition"), lesson("insulin")],
+  },
+  {
+    id: "rhythm", title: "The Rhythm of Survival",
+    question: "When does a series of images become evidence of change?",
+    synthesis: "Ask which images have a time stamp. The order of NMR models is arbitrary, while the order of blood samples is essential for identifying a pulse.",
+    lessons: [lesson("defense"), lesson("clock")],
+  },
+];
