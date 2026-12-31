@@ -9,7 +9,7 @@ import s from "../cinema.module.css";
 import a from "./archives.module.css";
 
 export const metadata = pageMetadata("The Molecular Cinema Archives",
-  "Download posters, scientific figures, transcripts, viewing guides and citation files for eleven films across both volumes of Molecular Cinema.",
+  "Download posters, scientific figures, transcripts, viewing guides and citation files for twelve films across both volumes of Molecular Cinema.",
   "/cinema/archives");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I and II" },
@@ -23,12 +23,15 @@ export default function Archives() {
       <Trail title="Archives" />
       <small>Volumes I and II · Study collection</small>
       <h1>The Molecular Cinema Archives</h1>
-      <p className={s.deck}>Eleven films for the classroom.</p>
+      <p className={s.deck}>Twelve films for the classroom.</p>
       <p>Take a poster to the print room, bring a figure into a lesson or read a film shot by shot. The SVG prints stay sharp at any size.</p>
       <nav className={a.index} aria-label="Archive index" id="index">
         {collection.map(f => <a key={f.slug} href={"#film-" + f.number}><small>{f.number}</small>{f.title}</a>)}
       </nav>
       <p><a download href="/cinema-archives/collection.ris">Download both volumes (RIS) ↓</a></p>
+      <p><a download href="/cinema-archives/volume-ii.svg">Volume II collector’s poster (SVG) ↓</a></p>
+      <p><a download href="/cinema-archives/volume-ii-evidence.txt">Volume II evidence guide and essay (TXT) ↓</a></p>
+      <p><a download href="/cinema-archives/volume-ii.ris">Volume II references (RIS) ↓</a></p>
       <a download href="/cinema-archives/volume-i.ris">Download all Volume I references (RIS) ↓</a>
     </header>
     <div className={a.paper}><div className={s.wrap}>

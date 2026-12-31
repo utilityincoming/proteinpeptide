@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -571,9 +571,45 @@ export const fade: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const frame: ScientificFilm = {
+  slug: "the-missing-frame", study: "frame", number: "012",
+  title: "The Missing Frame", subtitle: "What did we see? What did we draw?",
+  metaTitle: "The Missing Frame · Evidence in molecular animation",
+  description: "Rewind a molecular animation. Use the Evidence Lens to separate experimental structures, scientific inference and illustration in the Volume II finale.",
+  original: "The Missing Frame · A study in three movements",
+  archive: { label: "the 2025 study of sustained signaling", url: "https://pubmed.ncbi.nlm.nih.gov/40136046/" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "Watch the light beneath the endosome. It appears just as the receptor arrives. Who decided those two things should happen together?",
+  history: "The two receptor portraits came from separate cryo-electron microscopy experiments. Neither team filmed a handoff. In 2023 researchers measured G protein activation at endosomes. In 2025 another group found that signaling could persist without arrestin-mediated receptor uptake in their system.",
+  credits: "Original animation by ProteinPeptide. The opening replays a sequence from Film 011.",
+  topics: ["Structural evidence", "Inference", "Scientific illustration"],
+  video: { provider: "original", duration: 24, narration: [
+    "A receptor moves inside. A light comes on. It looks like one continuous event.",
+    "Stop. Run it back. Two experiments gave us two structures. Who put the motion between them?",
+    "Between two structures lies a story. Someone has to decide how to tell it.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "The Illusion. Film 011 plays in miniature. A vesicle descends and amber light appears beneath an endosome." },
+    { seconds: 8, text: "The Interruption. The image holds, then runs backward. Two drawings of experimental complexes flank an empty frame." },
+    { seconds: 16, text: "The Reconstruction. A dotted line joins the portraits. An amber pulse enters the gap. Between two structures lies a story. Someone has to decide how to tell it." },
+  ],
+  cast: [
+    { name: "The receptor", metaphor: "A fixed point", role: "Vasopressin and its V2 receptor appear in both preparations. Aligning the drawings makes it easier to compare the partners on the intracellular side.", pdb: "7KH0", reading: "Compare the two partners", href: "/cinema/after-the-fade#partners" },
+    { name: "The cut", metaphor: "A missing interval", role: "A cut from Gs to β-arrestin 1 suggests a sequence. Establishing the timing of a transition requires evidence beyond either structure.", pdb: "7R0C", reading: "Try the editing exercise", href: "/cinema/classroom#editing" },
+  ],
+  structures: fade.structures,
+  sources: fade.sources,
+  limitations: [
+    "Even the observed layer uses drawings. Follow the Protein Data Bank links to inspect the experimental models. The colors and positions on the filmstrip belong to this edition.",
+    "The dotted line proposes a possible connection. The amber pulse sets a rhythm. Neither establishes the path, order or rate of a molecular exchange.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. Optional narration uses the browser’s voice.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const collection = validate([...films, conversation, letters, relay, silence, fade]);
+export const collection = validate([...films, conversation, letters, relay, silence, fade, frame]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : "II";
 
@@ -602,6 +638,8 @@ export const milestones = [
     text: "The release of 7RYC made it possible to compare an oxytocin receptor complex with the earlier view of vasopressin at V2." },
   { film: fade, year: 2023, heading: "A signal inside the cell", source: fade.sources[2].url,
     text: "Researchers detected G protein activation at endosomes after V2 stimulation. Later work asked whether sustained signaling requires receptor uptake." },
+  { film: frame, year: 2025, heading: "A question of necessity", source: frame.archive.url,
+    text: "Researchers found that V2 signaling could persist without arrestin-mediated receptor uptake. In their experiments, how long the ligand stayed bound helped explain the duration of signaling." },
 ].map(({ film, ...event }) => ({
   ...event, number: film.number, title: film.title, slug: film.slug, study: film.study,
 }));
