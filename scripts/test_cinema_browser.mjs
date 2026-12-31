@@ -418,11 +418,11 @@ try {
       await lesson.locator('[role="status"] strong').filter({ hasText: first === "Correct." ? "Look again." : "Correct." }).waitFor();
       assert.equal(await lesson.locator('button[aria-pressed="true"]').count(), 1);
     }
-    const pair = page.locator("#language");
+    const pair = page.locator("#signals");
     await pair.getByText("Read answer key ↓").click();
-    await page.locator("#key-language").waitFor();
+    await page.locator("#key-signals").waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.locator("#film-003").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
+    await page.locator("#film-007").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
     if (width === 1440) {
       await page.evaluate(() => { window.print = () => {}; });
       for (const key of [false, true]) {
