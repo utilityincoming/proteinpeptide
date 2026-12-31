@@ -13,7 +13,7 @@ export function Filmstrip({ connection = 1, light = 1, position = .5, heading = 
     {[110,416].map(y => <g key={y} fill={paper}>
       {Array.from({length:24}, (_,i) => <rect key={i} x={10+40*i} y={y} width="20" height="14" rx="3" />)}
     </g>)}
-    {(["7KH0","7R0C"] as const).map((id,i) => <svg key={id} x={19+624*i} y="137" width="298" height="266" viewBox="180 0 600 540">
+    {(["7KH0","7R0C"] as const).map((id,i) => <svg key={id} aria-hidden="true" x={19+624*i} y="137" width="298" height="266" viewBox="180 0 600 540">
       <Partners selected={id} />
     </svg>)}
     <rect x="331" y="137" width="298" height="266" fill="#070f1b" stroke="#718398" strokeDasharray="9 7" />
