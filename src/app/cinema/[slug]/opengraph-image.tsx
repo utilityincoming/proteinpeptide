@@ -12,6 +12,7 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
   const film = screeningPages.find(entry => entry.slug === slug);
   if (!film) notFound();
   const [label, accent, background, width, fontSize] = ({
+    silence: ["Signal decay", "#ccdce9", "#061427", 540, 94],
     relay: ["Cyclic AMP", "#ffbd56", "#071930", 540, 86],
     letters: ["Oxytocin and vasopressin", "#70e1cc", "#08182f", 535, 90],
     conversation: ["Vasopressin", "#ffad78", "#08182f", 540, 80],
@@ -39,7 +40,13 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
       <div style={{ display: "flex", width: 580, height: 630, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ display: "flex", width: 960, height: 540, flexShrink: 0 }}>
           {/* The social renderer only accepts native SVG elements inside the artwork. */}
-          {film.study === "relay" ?
+          {film.study === "silence" ?
+            <svg width="960" height="540" viewBox="0 0 960 540">
+              {Array.from({ length: 16 }, (_, i) =>
+                <circle key={i} cx="480" cy="270" r={65+12*i} fill="none"
+                  stroke={i < 4 ? "#ffbd56" : accent} opacity={1-i*.05} strokeWidth={i===0 ? 9 : 3}
+                  strokeDasharray={5*(65+12*i) + " 2000"} transform={"rotate(" + (i*5-87) + " 480 270)"} />)}
+            </svg> : film.study === "relay" ?
             <svg width="960" height="540" viewBox="0 0 960 540">
               {[78,120,160,200,240].map(r => <circle key={r} cx="480" cy="270" r={r} fill="none" stroke="#284761" strokeWidth="2" />)}
               {Array.from({ length: 23 }, (_, i) => {

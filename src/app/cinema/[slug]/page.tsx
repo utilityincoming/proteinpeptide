@@ -8,7 +8,7 @@ import { Poster } from "../Poster";
 import { TranslationPlate } from "../TranslationPlate";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { screeningPages } from "@/lib/cinema";
+import { screeningPages, volumeOf } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { ScientificVideo } from "@/components/ScientificVideo";
 import { cinemaMeta, Trail } from "../Exhibition";
@@ -32,6 +32,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    silence: ["The messenger and the enzyme", "A view of the product"],
     relay: ["A signal inside the cell", "Two views of the relay"],
     letters: ["Two peptide messengers", "Two bound complexes"],
     conversation: ["The messenger", "Water transport"],
@@ -46,12 +47,13 @@ export default async function Screening(props: Props) {
     <EditorialJsonLd type="Article" metadata={cinemaMeta(f)} parent={{ name: "Molecular Cinema", path: "/cinema" }} citation={f.sources[0].url} />
     <div className={s.wrap}>
       <Trail title={f.title} />
-      <small>{(f.study === "letters" || f.study === "relay") && "Volume II / "}Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
+      <small>{volumeOf(f) === "II" && "Volume II / "}Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
       <h1>{f.title}</h1>
       <p className={s.deck}>{f.subtitle}</p>
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {f.study === "silence" && <a href="#decay">Explore decay</a>}
         {f.study === "relay" && <a href="#pathway">Explore the signal</a>}
         {f.study === "letters" && <a href="#compare">Compare sequences</a>}
         {original ? <a href="#sources">Sources</a> : folding ? <a href="#fold">Contact map</a> : <a href="#theater">Translation theater</a>}
@@ -62,7 +64,7 @@ export default async function Screening(props: Props) {
         <h2 className={s.film}>{f.original}</h2>
         <ScreeningRoom key={f.slug} title={"Film " + f.number + " · " + f.title}>
         {f.video.provider === "original" ?
-          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} narration={f.study === "letters" || f.study === "relay" ? f.video.narration : undefined} shots={f.annotations} duration={f.video.duration} /> : <>
+          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} narration={volumeOf(f) === "II" ? f.video.narration : undefined} shots={f.annotations} duration={f.video.duration} /> : <>
         <ScientificVideo track={commentaryFor(f)} video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
@@ -75,6 +77,10 @@ export default async function Screening(props: Props) {
     <div className={s.paper}><div className={s.wrap}>
       {f.study === "letters" && <PairStudy />}
       {original ? null : folding ? <FoldStudy /> : <TranslationPlate />}
+      {(f.study === "relay" || f.study === "silence") && <p>
+        <Link href="/cinema#projection">Signal &amp; Silence · Screen 009 + 010 together →</Link>{" · "}
+        <Link href="/cinema/classroom#silence">Compare the two films →</Link>
+      </p>}
       <p><Link href={"/cinema/classroom#film-" + f.number}>Classroom · Study film {f.number} →</Link></p>
       <section id="cast">
         <small>Fig. 01 / {f.topics.join(" · ")}</small>

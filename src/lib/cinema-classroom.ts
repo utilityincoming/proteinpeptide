@@ -15,6 +15,18 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  silence: {
+    objective: "Separate the effect of stopping synthesis from the effect of clearing an existing pool.",
+    before: "If the source stops, what happens to the molecules already present?",
+    watch: "At 00:08 watch the ring approach PDE4D. At 00:14 identify the product. Set clearance to zero in the explorer and follow the amber curve after the cut.",
+    check: "What does the crystal of PDE4D2 contain?",
+    choices: ["AMP after hydrolysis", "Cyclic AMP before hydrolysis"],
+    correct: 0,
+    why: "The active site in 1PTW contains AMP. The film supplies the motion.",
+    discuss: "Why does the amber curve stay flat with zero clearance after the cut?",
+    response: "Once production stops there is no input. Zero clearance also removes the loss term, leaving the existing amount unchanged.",
+    model: "1PTW", term: ["polypeptide", "Polypeptide"],
+  },
   relay: {
     objective: "Locate the step that amplifies a signal and distinguish production from binding.",
     before: "The hormone remains outside. What could carry its message inside?",
@@ -201,6 +213,21 @@ export const pathways = [
         response: "Cyclic AMP. The cut skips its production by adenylyl cyclase.",
       } },
       lesson("relay"),
+    ],
+  },
+  {
+    id: "silence", title: "Signal & Silence",
+    question: "What sets the lifetime of a chemical message?",
+    synthesis: "Draw the cut between films. Hold production at 3 and compare clearance settings of 1 and 2. Which curve peaks lower? Which loses a larger fraction after the cut? Mark the part of the comparison that a crystal alone cannot establish.",
+    lessons: [
+      { ...lesson("relay"), anchor: "silence-009", guide: {
+        ...guides.relay,
+        objective: "Identify what enters the pool of cyclic AMP and predict what happens when production stops.",
+        watch: "At 00:12 find the source of the amber circles. Predict the shape of the curve if the source stays on while clearance doubles.",
+        discuss: "Why does faster clearance lower the peak even before the cut?",
+        response: "Production and loss occur together. At the same amount, a larger clearance setting removes more messenger per unit time. After the cut the larger setting also removes a greater fraction.",
+      } },
+      lesson("silence"),
     ],
   },
 ];

@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -483,9 +483,52 @@ export const relay: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const silence: ScientificFilm = {
+  slug: "the-art-of-silence", study: "silence", number: "010",
+  title: "The Art of Silence", subtitle: "How a cell knows when to stop listening.",
+  metaTitle: "The Art of Silence · How cells clear cyclic AMP",
+  description: "Watch phosphodiesterase open the ring of cyclic AMP. Compare production and breakdown in a signal decay explorer and inspect the product bound to PDE4D.",
+  original: "The Art of Silence · A study in three movements",
+  archive: { label: "AMP bound to PDE4D", url: "https://www.rcsb.org/structure/1PTW" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "Turn off the projector and the image disappears. Turn off the source of a chemical signal and the molecules are still there. What clears the frame?",
+  history: "In 2003 researchers caught a human phosphodiesterase holding AMP. The crystal gave them the end of a reaction. From the position of the phosphate and two metal ions, they proposed how the enzyme might have opened the ring.",
+  credits: "Original animation and scientific diagrams by ProteinPeptide.",
+  topics: ["Cyclic AMP", "Phosphodiesterase", "Signal termination"],
+  video: { provider: "original", duration: 24, narration: [
+    "The source falls quiet. The cyclic AMP already inside the cell can still carry a message.",
+    "Phosphodiesterase uses water to open the cyclic phosphate ring. The product is AMP.",
+    "As cyclic AMP falls, the signal fades. A message that never ends loses its meaning.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "Echo. Amber rings radiate from the center. The source dims while rings remain in the frame." },
+    { seconds: 8, text: "Erasure. An amber ring enters the silver contours of PDE4D. The ring opens to represent hydrolysis, leaving a silver arc for AMP." },
+    { seconds: 16, text: "Silence. Amber rings give way to silver arcs. The field darkens. A message that never ends loses its meaning." },
+  ],
+  cast: [
+    { name: "Cyclic AMP", metaphor: "The echo", role: "Adenylyl cyclase makes this messenger. Even after production slows, the existing pool can still bind targets such as protein kinase A.", pdb: "1PTW", reading: "Revisit the source in Film 009", href: "/cinema/the-second-messenger#pathway" },
+    { name: "Phosphodiesterase 4D", metaphor: "The open ring", role: "PDE4D hydrolyzes the cyclic phosphate linkage of cAMP to yield 5′-AMP. The nucleotide remains, but its role as a cyclic messenger ends.", pdb: "1PTW", reading: "Compare production and clearance", href: "/cinema/classroom#silence" },
+  ],
+  structures: [
+    { id: "1PTW", topic: "X-ray crystallography", stage: "AMP in the active site of PDE4D2", evidence: "Find the phosphate of AMP near two metal ions in the human catalytic domain. This is the product. The crystal cannot show the ring opening or tell us how long a signal lasts." },
+  ],
+  sources: [
+    { title: "AMP bound to PDE4D · RCSB PDB 1PTW", url: "https://www.rcsb.org/structure/1PTW" },
+    { title: "The crystal structure of AMP-bound PDE4 suggests a mechanism for phosphodiesterase catalysis", url: "https://pubmed.ncbi.nlm.nih.gov/14609333/" },
+    { title: "Optical mapping of cAMP signaling at the nanometer scale", url: "https://pubmed.ncbi.nlm.nih.gov/32846156/" },
+    { title: "Second messengers · NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK10794/" },
+  ],
+  limitations: [
+    "The ring stands for a cyclic phosphate linkage. The arc stands for AMP. Neither symbol maps individual atoms. The final darkness is an editorial choice.",
+    "Production and breakdown can overlap. This film isolates one route of clearance. Cyclic AMP can vary across small regions of a cell, and downstream responses can outlast a local pulse.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. Optional narration uses the browser’s voice.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const collection = validate([...films, conversation, letters, relay]);
+export const collection = validate([...films, conversation, letters, relay, silence]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : "II";
 
@@ -502,6 +545,8 @@ export const milestones = [
     text: "The release of 1RGS revealed two binding sites for cyclic AMP in a fragment of a protein kinase A regulatory subunit." },
   { film: folding, year: 1997, heading: "Three helices in solution", source: "https://www.rcsb.org/structure/1VII",
     text: "An NMR study resolved the fold of a villin headpiece fragment. The model offers a point of comparison for a later simulation." },
+  { film: silence, year: 2003, heading: "After the ring opens", source: silence.archive.url,
+    text: "A crystal of human PDE4D2 caught the product AMP beside two metal ions. The arrangement helped researchers propose a mechanism for hydrolysis." },
   { film: defense, year: 2008, heading: "A bend in a defense peptide", source: defense.archive.url,
     text: "A family of NMR models revealed a bend in LL-37 in a micelle environment. Each model fits the measurements." },
   { film: recognition, year: 2017, heading: "Across a membrane", source: recognition.sources[0].url,
