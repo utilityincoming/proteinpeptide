@@ -27,7 +27,7 @@
 .entry .links a:first-child { color: var(--accent); }
 @media (max-width: 42rem) {
   .opening + p + .links a:last-child { margin-left: 0; }
-  .years { grid-template-columns: repeat(4, 1fr); }
+  .years { grid-template-columns: repeat(3, 1fr); }
   .entry { grid-template-columns: 1fr; gap: 1rem; }
 }
 .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 1rem; font-size: .95rem; }

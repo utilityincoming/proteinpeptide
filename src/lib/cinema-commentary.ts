@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  relay: [
+    { title: "The stationary messenger", direction: "Keep your eye on the copper loop above the membrane.",
+      note: "I kept the color of vasopressin from Film 007. The loop stays on the far side while the lettering changes below. The next crystal picks up the story at the enzyme.", pdb: "1AZS", source: "https://www.rcsb.org/structure/7KH0", point: [480,210] },
+    { title: "One becomes many", direction: "Watch the center of the burst.",
+      note: "Each flash stands for a fresh round of catalysis. I arranged the paths like spokes to keep the source visible. Measuring amplification would require counting products over time.", pdb: "1AZS", source: "https://pubmed.ncbi.nlm.nih.gov/9417641/", point: [480,265] },
+    { title: "A change of scale", direction: "Compare the two curved pockets.",
+      note: "I cut from a field of messengers to a single regulatory fragment. The two sites come from the structure. Their mirrored outlines and simultaneous filling belong to the drawing.", pdb: "1RGS", source: "https://www.rcsb.org/structure/1RGS", point: [325,281] },
+  ],
   letters: [
     { title: "Resemblance", direction: "Follow the gold bridge from cysteine 1 to cysteine 6.",
       note: "The same outline appears twice. It preserves the shared connections while leaving the three-dimensional folds open.", pdb: "7RYC", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC9916674/" },

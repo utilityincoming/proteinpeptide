@@ -40,7 +40,8 @@ export default function Cinema() {
           <p><em>{f.subtitle}</em></p>
           <div className={ii.links}>
             <Link href={room + "#screen"}>Watch film →</Link>
-            {f.study === "letters" ? <Link href={room + "#compare"}>Compare sequences →</Link> :
+            {f.study === "relay" ? <Link href={room + "#pathway"}>Explore the signal →</Link> :
+              f.study === "letters" ? <Link href={room + "#compare"}>Compare sequences →</Link> :
               <Link href={room + "#study"}>Study guide →</Link>}
           </div>
         </article>;

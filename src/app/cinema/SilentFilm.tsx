@@ -1,5 +1,6 @@
 "use client";
 
+import { RelayFilm } from "./RelayFilm";
 import { LetterFilm } from "./LetterFilm";
 import { ShotSound, useProjectorSound, type Sound } from "./ProjectorSound";
 import { Commentary, FrameMarker, type CommentaryOptions } from "./Commentary";
@@ -75,7 +76,8 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
   return <>
     <small>{audio ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "letters" ? <LetterFilm index={index} fraction={fraction} /> :
+      {study === "relay" ? <RelayFilm index={index} fraction={fraction} /> :
+        study === "letters" ? <LetterFilm index={index} fraction={fraction} /> :
         study === "conversation" ? <Frame index={index} fraction={fraction} /> :
         study === "insulin" ? <InsulinFilm index={index} progress={progress} /> :
         study === "clock" ? <ClockFilm index={index} fraction={fraction} /> : study === "defense" ? <>
@@ -105,6 +107,7 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
         {audio.lines[index]}
       </p>}
     </> : <p aria-live="polite"><strong>Shot {index + 1}.</strong> {shot.text}</p>}
+    {study === "relay" && !projection && <RelayExplorer time={time} seek={seek} />}
     <Commentary options={options} index={index} time={time} frozen={!running}
       pause={() => setPlaying(false)} resume={() => {
         if (ended) setTime(0);
@@ -120,4 +123,27 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
       </div>)}
     </details>
   </>;
+}
+
+const stops = [
+  { at: 0, name: "V2 receptor", note: "Vasopressin binds outside the cell. Follow the seven helices down to Gs on the inside.", model: "7KH0" },
+  { at: 4, name: "Gs", note: "The receptor helps Gαs release GDP. GTP takes its place. The receptor complex captures an intermediate in this exchange.", model: "7KH0" },
+  { at: 8, name: "Cyclase", note: "The view turns toward the membrane. Gαs stimulates adenylyl cyclase. Find the contact between them in the crystal.", model: "1AZS" },
+  { at: 12, name: "Cyclic AMP", note: "Each amber circle represents a new messenger made from ATP. Repeated turnover explains the burst. The crystal alone cannot tell us its size.", model: "1AZS" },
+  { at: 16, name: "Binding sites", note: "Look for two sites on one regulatory subunit of protein kinase A. Each can hold a cyclic AMP molecule.", model: "1RGS" },
+  { at: 20, name: "PKA activity", note: "Binding relieves inhibition of the kinase. The film suggests this with a turn of the contours. The crystal contains only the regulatory fragment.", model: "1RGS" },
+];
+
+function RelayExplorer({ time, seek }: { time: number; seek: (seconds: number) => void }) {
+  const current = stops.reduce((active, stop) => time >= stop.at ? stop : active);
+  return <div id="pathway" className={s.pathway} role="group" aria-label="Explore the signal">
+    <small>Explore the signal · Select a stop to pause</small>
+    <div>{stops.map(stop => <button key={stop.at} type="button" aria-pressed={current === stop}
+      onClick={() => seek(stop.at)}>{stop.name}</button>)}</div>
+    <p>{current.note}{" "}
+      <a href={current.model === "7KH0" ? "/cinema/the-chemical-conversation#model-7KH0" : "#model-" + current.model}>
+        PDB {current.model} ↓
+      </a>
+    </p>
+  </div>;
 }

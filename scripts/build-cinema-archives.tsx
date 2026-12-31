@@ -1,3 +1,4 @@
+import { RelayFilm } from "../src/app/cinema/RelayFilm";
 import { LetterFilm } from "../src/app/cinema/LetterFilm";
 import { commentaryFor } from "../src/lib/cinema-commentary";
 import { Frame } from "../src/app/cinema/the-chemical-conversation/Frame";
@@ -13,12 +14,13 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
 function Diagram({ study }: Pick<ScientificFilm, "study">) {
   switch (study) {
+    case "relay": return <RelayFilm index={1} fraction={.85} />;
     case "letters": return <LetterFilm index={1} fraction={1} />;
     case "clock": return <ClockFilm index={1} fraction={0} />;
     case "insulin": return <InsulinFilm index={1} progress={0} />;
@@ -112,16 +114,17 @@ for (const f of collection) {
     all.set(link, record);
     if (volumeOf(f) === "I") volume.set(link, record);
   });
-  if (f.study === "letters") {
+  if (f.study === "letters" || f.study === "relay") {
+    const response = f.study === "relay";
     const track = commentaryFor(f);
     save("commentary.txt", [f.title + " · Director’s commentary", ...track.moments.map((m,i) =>
       cues[i].label + " · " + m.title + "\n" + m.direction + "\n" + m.note + "\n" + m.source), citation, f.rights].join("\n\n") + "\n");
-    save("receptors.svg", renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" fontFamily="sans-serif">
-      <title>Two bound complexes</title><desc>{f.annotations[2].text}</desc>
+    save(response ? "response.svg" : "receptors.svg", renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" fontFamily="sans-serif">
+      <title>{response ? "Two sites for cyclic AMP" : "Two bound complexes"}</title><desc>{f.annotations[2].text}</desc>
       <rect width="960" height="690" fill="#faf6e9" />
-      <LetterFilm index={2} fraction={1} />
-      <text x="42" y="585" fontSize="23">008 · Two Letters Apart / 7RYC (left) and 7KH0 (right)</text>
-      <text x="42" y="624" fontSize="21">These schematic views show binding partners. They cannot rank affinity.</text>
+      {response ? <RelayFilm index={2} fraction={1} /> : <LetterFilm index={2} fraction={1} />}
+      <text x="42" y="585" fontSize="23">{response ? "009 · The Second Messenger / 1RGS" : "008 · Two Letters Apart / 7RYC (left) and 7KH0 (right)"}</text>
+      <text x="42" y="624" fontSize="21">{response ? "Two cAMP sites on one regulatory fragment. The catalytic subunit is absent." : "These schematic views show binding partners. They cannot rank affinity."}</text>
       <text x="42" y="662" fontSize="18">{url}</text>
     </svg>));
   }
