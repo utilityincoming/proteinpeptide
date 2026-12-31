@@ -2,6 +2,7 @@ import type { LensCard } from "@/lib/cinema-cuts";
 import { Filmstrip } from "./FrameFilm";
 import { Crown } from "./RotorFilm";
 import { Trap } from "./ForceFilm";
+import { WavePlate } from "./WaveFilm";
 
 const mint = "#85ddcf";
 const amber = "#ffc567";
@@ -18,6 +19,9 @@ function Light({ x, y }: { x: number; y: number }) {
 function Diagram({ study, level, t }: { study: LensCard["study"]; level: number; t: number }) {
   const infer = level > 0, edit = level === 2;
   switch (study) {
+    case "wave": return <g transform="translate(7 0) scale(.777)">
+      <WavePlate linked={infer} phase={edit ? t : .25} markers={edit} />
+    </g>;
     case "force": return <g transform="translate(5 0) scale(.78)">
       <Trap fixed pull={edit ? t : 1} head={infer} arrows={edit} />
     </g>;

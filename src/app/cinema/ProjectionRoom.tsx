@@ -19,7 +19,7 @@ export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
   const trilogy = collection.filter(f => pair.includes(f) || f.study === "fade");
   const second = collection.filter(f => f.volume === "II");
   const motors = collection.filter(f => f.study === "motor" || f.study === "rotor");
-  const motion = collection.filter(f => f.volume === "III");
+  const motion = collection.filter(f => motors.includes(f) || f.study === "force");
   const program = edition === "motion" ? motion : edition === "motors" ? motors : edition === "second" ? second : edition === "trilogy" ? trilogy : edition === "pair" ? pair : collection;
   const [index, setIndex] = useState(-1);
   const [first, setFirst] = useState(0);

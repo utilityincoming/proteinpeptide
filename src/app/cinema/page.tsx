@@ -41,12 +41,13 @@ export default function Cinema() {
           <p>{f.subtitle}</p>
           <div className={v.links}>
             <Link href={"/cinema/" + f.slug + "#screen"}>Screen the film →</Link>
-            <Link href={"/cinema/" + f.slug + "#" + f.study}>{f.study === "force" ? "Change the load" : f.study === "rotor" ? "Turn the shaft" : "Track a head"} →</Link>
+            <Link href={"/cinema/" + f.slug + "#" + f.study}>{f.study === "wave" ? "Follow the bend" : f.study === "force" ? "Change the load" : f.study === "rotor" ? "Turn the shaft" : "Track a head"} →</Link>
           </div>
         </div>
       </article>)}
       <div className={v.links}>
         <a href="#projection">Screen the motor trilogy ↓</a>
+        <Link href="/cinema/classroom#field">Two fields, 1971 →</Link>
         <Link href="/cinema/classroom#motion">Compare three motors →</Link>
       </div>
     </section>

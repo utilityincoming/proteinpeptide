@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  wave: [
+    { title: "The Slide", direction: "Keep your eye on the vertical line.",
+      note: "I borrowed the bright edges of dark-field microscopy and added a registration mark. A disrupted preparation lets you see sliding that the intact bundle constrains.", pdb: "7KZM", source: "https://pubmed.ncbi.nlm.nih.gov/5289252/" },
+    { title: "The Bend", direction: "Look between the two tracks.",
+      note: "I drew a ladder to make the constraint visible. The algal model gives a much closer view of the point where a dynein arm attaches.", pdb: "7KZM", source: "https://www.rcsb.org/structure/7KZM" },
+    { title: "The Beat", direction: "Follow an open circle as a bend passes.",
+      note: "Most motors stay bright. I used a few open circles for the inactive group. The researchers compared frozen shapes. I chose the rhythm between them.", pdb: "7KZM", source: "https://pubmed.ncbi.nlm.nih.gov/29700238/" },
+  ],
   force: [
     { title: "The Catch", direction: "Keep an eye on the dark pin in the ivory head.",
       note: "The pin helps you see the lever change angle. I drew it for the film. The rigor structure gave us a view of the contact with actin.", pdb: "5H53", source: "https://www.rcsb.org/structure/5H53" },

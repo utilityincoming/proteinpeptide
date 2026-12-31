@@ -12,6 +12,7 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
   const film = screeningPages.find(entry => entry.slug === slug);
   if (!film) notFound();
   const [label, accent, background, width, fontSize] = ({
+    wave: ["Axonemal dynein", "#65f3db", "#031b2b", 540, 88],
     force: ["Actin and myosin", "#ff9c9c", "#210f19", 540, 82],
     rotor: ["ATP synthase", "#ffce62", "#07152e", 540, 88],
     motor: ["Kinesin", "#68ebe6", "#101d21", 540, 88],
@@ -45,7 +46,15 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
       <div style={{ display: "flex", width: 580, height: 630, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ display: "flex", width: 960, height: 540, flexShrink: 0 }}>
           {/* The social renderer only accepts native SVG elements inside the artwork. */}
-          {film.study === "force" ?
+          {film.study === "wave" ?
+            <svg width="960" height="540" viewBox="0 0 960 540">
+              <path d="M68 270C235 -105 376 645 558 270S800 215 911 270" fill="none" stroke="#276079" strokeWidth="88" />
+              <path d="M68 270C235 -105 376 645 558 270S800 215 911 270" fill="none" stroke="#e1f4ff" strokeWidth="58" />
+              <path d="M68 270C235 -105 376 645 558 270S800 215 911 270" fill="none" stroke="#031b2b" strokeWidth="36" />
+              <path d="M68 270C235 -105 376 645 558 270S800 215 911 270" fill="none" stroke="#65f3db" strokeWidth="16" strokeDasharray="12 14" />
+              <circle cx="68" cy="270" r="43" fill="#031b2b" stroke="#65f3db" strokeWidth="10" />
+            </svg> :
+          film.study === "force" ?
             <svg width="960" height="540" viewBox="0 0 960 540">
               <path d="M140 438H820" stroke="#93634c" strokeWidth="39" />
               <path d="M400 438L512 239" stroke="#fff0cd" strokeWidth="38" />

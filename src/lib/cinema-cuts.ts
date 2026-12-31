@@ -13,6 +13,14 @@ type Cut = {
 };
 
 const cuts: Record<Exclude<Study, "frame">, Cut> = {
+  wave: {
+    question: "Did the microscope record a traveling wave?",
+    subject: "Sliding tracks and a reconstructed bend",
+    models: ["7KZM"], sources: ["https://pubmed.ncbi.nlm.nih.gov/5289252/", "https://pubmed.ncbi.nlm.nih.gov/29700238/"],
+    observed: "In 1971 researchers watched groups of doublets slide in disrupted flagella. In 2018 a different team mapped motor conformations in frozen sea urchin flagella.",
+    inferred: "Constraints can convert sliding into bending. Lin and Nicastro proposed that inhibiting a minority of motors on alternating sides creates the force imbalance.",
+    illustrated: "Move the slider to carry a bend down the tracks. The smooth path, open circles and pace are editorial choices. No single tomogram records this sequence.",
+  },
   force: {
     question: "Can a stationary filament be under tension?",
     subject: "Suspended actin in an isometric measurement",
