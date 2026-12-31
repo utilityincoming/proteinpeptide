@@ -30,7 +30,7 @@ export default function Classroom() {
       <nav id="pathways" aria-label="Learning pathways" className={s.index}>
         {pathways.map(({ id, title, lessons }, i) => <a key={id} href={"#" + id}>
           <small>0{i+1} / Films {lessons.map(l => l.film.number).join(" + ")}</small>
-          {title} ↓
+          <div>{title} ↓</div>
           <span>{lessons.map(({ film }) => <Image key={film.slug} unoptimized width={960} height={1200}
             alt="" src={archiveEntry(film).base + "poster.svg"} />)}</span>
         </a>)}
