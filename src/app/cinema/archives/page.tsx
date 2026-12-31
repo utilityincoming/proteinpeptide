@@ -9,7 +9,7 @@ import s from "../cinema.module.css";
 import a from "./archives.module.css";
 
 export const metadata = pageMetadata("The Molecular Cinema Archives",
-  "Download posters, scientific figures, transcripts, viewing guides and citation files for seven films across both volumes of Molecular Cinema.",
+  "Download posters, scientific figures, transcripts, viewing guides and citation files for eight films across both volumes of Molecular Cinema.",
   "/cinema/archives");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I and II" },
@@ -23,7 +23,7 @@ export default function Archives() {
       <Trail title="Archives" />
       <small>Volumes I and II · Study collection</small>
       <h1>The Molecular Cinema Archives</h1>
-      <p className={s.deck}>Seven films for the classroom.</p>
+      <p className={s.deck}>Eight films for the classroom.</p>
       <p>Take a poster to the print room, bring a figure into a lesson or read a film shot by shot. The SVG prints stay sharp at any size.</p>
       <nav className={a.index} aria-label="Archive index" id="index">
         {collection.map(f => <a key={f.slug} href={"#film-" + f.number}><small>{f.number}</small>{f.title}</a>)}
@@ -50,7 +50,8 @@ export default function Archives() {
                 <a download href={base + "figure.svg"}>Download figure (SVG) ↓</a>
               </figcaption>
             </figure>
-            {f.study === "conversation" && <p><a download href={base + "commentary.txt"}>Director’s commentary (TXT) ↓</a></p>}
+            {f.study === "letters" && <p><a download href={base + "receptors.svg"}>Receptor comparison (SVG) ↓</a></p>}
+            {volumeOf(f) === "II" && <p><a download href={base + "commentary.txt"}>Director’s commentary (TXT) ↓</a></p>}
             <details>
               <summary>{label}</summary>
               <p>{original ? "The film is silent. Each shot includes a visual description and the optional Projection Room narration." :

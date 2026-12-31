@@ -45,7 +45,7 @@
 .key > div { margin-top: 1.5rem; }
 .key ul { font-size: .95rem; padding-left: 1rem; list-style: square; }
 @media (min-width: 45rem) {
-  .index { grid-template-columns: repeat(4,minmax(0,1fr)); }
+  .index { grid-template-columns: repeat(auto-fit,minmax(10rem,1fr)); }
   .index a { display: flex; flex-direction: column; }
   .index span { margin-top: auto; padding-top: 1rem; }
   .lesson { grid-template-columns: 42% 1fr; }

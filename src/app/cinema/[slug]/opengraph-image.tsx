@@ -1,6 +1,7 @@
+import { pair, positions } from "@/lib/peptide-pair";
 import { ImageResponse } from "next/og";
 import { notFound } from "next/navigation";
-import { films } from "@/lib/cinema";
+import { screeningPages } from "@/lib/cinema";
 import { Poster } from "../Poster";
 
 export const size = { width: 1200, height: 630 };
@@ -8,9 +9,10 @@ export const contentType = "image/png";
 
 export default async function FilmCard({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const film = films.find(entry => entry.slug === slug);
+  const film = screeningPages.find(entry => entry.slug === slug);
   if (!film) notFound();
   const [label, accent, background, width, fontSize] = ({
+    letters: ["Oxytocin and vasopressin", "#70e1cc", "#08182f", 535, 90],
     conversation: ["Vasopressin", "#ffad78", "#08182f", 540, 80],
     translation: ["Protein synthesis", "#efbc79", "#181c19", 500, 94],
     folding: ["Protein folding", "#82dbd6", "#101f29", 500, 94],
@@ -35,7 +37,17 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
       </div>
       <div style={{ display: "flex", width: 580, height: 630, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ display: "flex", width: 960, height: 540, flexShrink: 0 }}>
-          <Poster study={film.study} />
+          {/* The social renderer only accepts native SVG elements inside the artwork. */}
+          {film.study === "letters" ?
+            <svg width="960" height="540" viewBox="0 0 960 540">
+              {pair.map(({color}, row) => <g key={color} transform={"translate(" + (row ? 587 : 351) + " 198)"}>
+                {[105,119,132].map(r => <circle key={r} r={r} fill="none" stroke={color} strokeOpacity=".35" strokeWidth="2" />)}
+                <path d="M-74 40L-74 -40L0 -83L74 -40L74 40L0 83L0 152L-34 210L0 268" stroke={color} strokeWidth="6" fill="none" />
+                <path d="M-74 40L0 83" stroke="#f7d37e" strokeWidth="6" />
+                {[[-74,40],[-74,-40],[0,-83],[74,-40],[74,40],[0,83],[0,152],[-34,210],[0,268]].map(([x,y],i) =>
+                  <circle key={i} cx={x} cy={y} r="24" stroke={color} strokeWidth="4" fill={positions[i].different ? color : background} />)}
+              </g>)}
+            </svg> : <Poster study={film.study} />}
         </div>
       </div>
     </div>, size);

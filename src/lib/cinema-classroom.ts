@@ -15,6 +15,18 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  letters: {
+    objective: "Locate both sequence differences and distinguish structural evidence from binding measurements.",
+    before: "Where would you look for a change in a peptide with a loop and a tail?",
+    watch: "At 00:08 find the gold arc. Compare the highlighted positions inside and outside it. At 00:16 read the labels beneath both receptors.",
+    check: "Which difference lies beyond the disulfide loop?",
+    choices: ["Isoleucine and phenylalanine at 3", "Leucine and arginine at 8"],
+    correct: 1,
+    why: "The bridge connects cysteines 1 and 6. Residue 8 belongs to the three-residue tail.",
+    discuss: "Can these two portraits establish which peptide binds more tightly to V2?",
+    response: "Only the vasopressin portrait shows V2. We would need comparable affinity measurements for both peptides at V2 to rank them.",
+    model: "7RYC", term: ["disulfide-bridge", "Disulfide bridge"],
+  },
   conversation: {
     objective: "Distinguish a receptor from a water channel by locating each on the cell.",
     before: "Does the hormone have to enter the cell for water to cross it?",
@@ -142,6 +154,22 @@ export const pathways = [
         why: "Gs contacts the intracellular face of the receptor. GLP-1 occupies the outer binding site.",
       } },
       lesson("conversation"),
+    ],
+  },
+  {
+    id: "loops", title: "A Loop and a Tail",
+    question: "How far can a sequence comparison take us toward explaining receptor preference?",
+    synthesis: "Position 3 changes inside the loop and position 8 changes on the tail. Both structures capture binding, but the receptor changes too. Draw a two-by-two table of hormones and receptors and mark which two combinations the films show.",
+    lessons: [
+      { ...lesson("conversation"), anchor: "loops-007", guide: {
+        ...guides.conversation,
+        objective: "Track vasopressin from a free peptide symbol to a bound receptor complex.",
+        before: "Which part of the copper symbol forms a closed loop?",
+        watch: "Pause at 00:10. Sketch the peptide above V2 and mark which side of the membrane contains Gs.",
+        discuss: "Does seeing the peptide at V2 tell you whether it can bind a different receptor?",
+        response: "This structure establishes one bound arrangement. It gives no direct comparison with another receptor.",
+      } },
+      lesson("letters"),
     ],
   },
 ];
