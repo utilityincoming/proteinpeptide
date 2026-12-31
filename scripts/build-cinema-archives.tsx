@@ -1,3 +1,4 @@
+import { MotorDiagram } from "../src/app/cinema/MotorDiagram";
 import { lensFor } from "../src/lib/cinema-cuts";
 import { Filmstrip } from "../src/app/cinema/FrameFilm";
 import { directorEssay, layers } from "../src/lib/cinema-lens";
@@ -20,12 +21,13 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  frame: "#ffcd80", fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  motor: "#68ebe6", frame: "#ffcd80", fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
 function Diagram({ study }: Pick<ScientificFilm, "study">) {
   switch (study) {
+    case "motor": return <MotorDiagram step={1} />;
     case "frame": return <Filmstrip heading="OBSERVED / INFERRED / ILLUSTRATED" />;
     case "fade": return <FadeFilm index={1} fraction={.3} />;
     case "silence": return <SilenceFilm index={1} fraction={.7} />;
@@ -133,9 +135,10 @@ for (const f of collection) {
   for (const ref of references) records.set(ref.url, ref);
   records.forEach((record, link) => {
     all.set(link, record);
-    (volumeOf(f) === "I" ? volume : second).set(link, record);
+    if (volumeOf(f) === "I") volume.set(link, record);
+    else if (volumeOf(f) === "II") second.set(link, record);
   });
-  if (volumeOf(f) === "II" && f.study !== "conversation") {
+  if (volumeOf(f) !== "I" && f.study !== "conversation") {
     const track = commentaryFor(f);
     save("commentary.txt", [f.title + " · Director’s commentary", ...track.moments.map((m,i) =>
       cues[i].label + " · " + m.title + "\n" + m.direction + "\n" + m.note + "\n" + m.source), citation, f.rights].join("\n\n") + "\n");

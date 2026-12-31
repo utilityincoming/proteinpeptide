@@ -9,7 +9,7 @@ import { Timeline } from "./Timeline";
 import v from "./volume.module.css";
 import { Poster } from "./Poster";
 import Link from "next/link";
-import { collection, films, milestones, volumeOf } from "@/lib/cinema";
+import { collection, films, milestones, motor, volumeOf } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { cinemaMeta, Trail } from "./Exhibition";
 import s from "./cinema.module.css";
@@ -24,9 +24,26 @@ export default function Cinema() {
     <p className={s.deck}>Life, frame by frame.</p>
     <nav aria-label="Volumes" className={v.links}>
       <Link href="/cinema/cutting-room">The Cutting Room →</Link>
+      <a href="#volume-three">III · The Machinery of Motion ↓</a>
       <a href="#volume-two">II · {volumeTwo.title} ↓</a>
       <a href="#volume-one">I · The Choreography of Life ↓</a>
     </nav>
+    <section className={v.motion} id="volume-three" data-study="motor">
+      <header>
+        <small>Volume III / Life does not stand still.</small>
+        <h2>The Machinery of Motion</h2>
+      </header>
+      <Link href={"/cinema/" + motor.slug} aria-label="Open Film 013"><Poster study={motor.study} /></Link>
+      <div>
+        <small>Film {motor.number} / 24 seconds</small>
+        <h3>{motor.title}</h3>
+        <p>{motor.subtitle}</p>
+        <div className={v.links}>
+          <Link href={"/cinema/" + motor.slug + "#screen"}>Screen the film →</Link>
+          <Link href={"/cinema/" + motor.slug + "#motor"}>Track a head →</Link>
+        </div>
+      </div>
+    </section>
     <section className={ii.premiere} id="volume-two">
       <header className={ii.heading}>
         <small>Volume II / Special edition · 007–012</small>

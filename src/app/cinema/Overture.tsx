@@ -3,7 +3,7 @@ import s from "./volume.module.css";
 
 export function Overture() {
   return <header className={s.opening}>
-    <small>The collection / Volumes I &amp; II</small>
+    <small>The collection / Volumes I–III</small>
     <h1>Molecular Cinema</h1>
     <svg viewBox="0 0 960 154" aria-hidden="true" className={s.score}>
       {films.map(({study}, i) => <g key={study} data-study={study} stroke="var(--accent)" fill="none">

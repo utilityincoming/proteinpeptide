@@ -7,7 +7,7 @@ export function cinemaMeta(f?: ScientificFilm) {
   const path = f ? "/cinema/" + f.slug : "/cinema";
   const meta = pageMetadata(f ? f.metaTitle : "Molecular Cinema · Life, frame by frame",
     f ? f.description
-      : "Explore two volumes of molecular cinema, from the choreography of protein synthesis to the chemistry of cell signaling, with study guides and film notes.", path);
+      : "Explore three volumes of molecular cinema, from the choreography of protein synthesis to the steps of a molecular motor, with study guides and film notes.", path);
   const images = [{ url: path + "/opengraph-image", width: 1200, height: 630, alt: f ? "Film " + f.number + " · " + f.title : "Molecular Cinema · Life, frame by frame" }];
   meta.openGraph.images = images;
   meta.twitter.images = images;

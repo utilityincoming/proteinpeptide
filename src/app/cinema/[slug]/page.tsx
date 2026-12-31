@@ -1,4 +1,5 @@
 import { lensFor } from "@/lib/cinema-cuts";
+import { MotorExplorer } from "../MotorExplorer";
 import { EvidenceLens } from "../EvidenceLens";
 import { PartnerStudy } from "../PartnerStudy";
 import { ScreeningOrder, ContinueScreening } from "../ScreeningLinks";
@@ -35,6 +36,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    motor: ["The motor and its track", "One motor domain on the rail"],
     frame: ["A receptor and a cut", "What remains when the film stops"],
     fade: ["Inside the vesicle", "Two views of V2"],
     silence: ["The messenger and the enzyme", "A view of the product"],
@@ -52,12 +54,13 @@ export default async function Screening(props: Props) {
     <EditorialJsonLd type="Article" metadata={cinemaMeta(f)} parent={{ name: "Molecular Cinema", path: "/cinema" }} citation={f.sources[0].url} />
     <div className={s.wrap}>
       <Trail title={f.title} />
-      <small>{volumeOf(f) === "II" && "Volume II / "}Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
+      <small>{volumeOf(f) !== "I" && "Volume " + volumeOf(f) + " / "}Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
       <h1>{f.title}</h1>
       <p className={s.deck}>{f.subtitle}</p>
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {f.study === "motor" && <a href="#motor">Motor explorer</a>}
         <a href="#lens">Evidence Lens</a>
         {f.study === "fade" && <a href="#partners">Compare partners</a>}
         {f.study === "silence" && <a href="#decay">Explore decay</a>}
@@ -71,7 +74,7 @@ export default async function Screening(props: Props) {
         <h2 className={s.film}>{f.original}</h2>
         <ScreeningRoom key={f.slug} title={"Film " + f.number + " · " + f.title}>
         {f.video.provider === "original" ?
-          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} narration={volumeOf(f) === "II" ? f.video.narration : undefined} shots={f.annotations} duration={f.video.duration} /> : <>
+          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} narration={volumeOf(f) !== "I" ? f.video.narration : undefined} shots={f.annotations} duration={f.video.duration} /> : <>
         <ScientificVideo track={commentaryFor(f)} video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
@@ -83,6 +86,7 @@ export default async function Screening(props: Props) {
     </div>
     <div className={s.paper}><div className={s.wrap}>
       {f.study === "fade" && <PartnerStudy />}
+      {f.study === "motor" && <MotorExplorer />}
       <EvidenceLens card={lensFor(f)} />
       {f.study === "frame" && <p><Link href="/cinema#edition">Volume II · Read the director’s essay →</Link></p>}
       {f.study === "letters" && <PairStudy />}

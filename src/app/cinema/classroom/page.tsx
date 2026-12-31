@@ -11,10 +11,10 @@ import hall from "../cinema.module.css";
 import s from "./classroom.module.css";
 
 export const metadata = pageMetadata("Molecular Cinema Classroom",
-  "Teach molecular biology through twelve films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
+  "Teach molecular biology through thirteen films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
   "/cinema/classroom");
 metadata.openGraph.images = metadata.twitter.images = [
-  { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I and II" },
+  { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I–III" },
 ];
 
 export default function Classroom() {
@@ -23,7 +23,7 @@ export default function Classroom() {
       parts={collection.map(film => "/cinema/" + film.slug)} />
     <header className={hall.hall}><div className={hall.wrap}>
       <Trail title="Classroom" />
-      <small>Volumes I and II · Guided screenings</small>
+      <small>Volumes I–III · Guided screenings</small>
       <h1>Molecular Cinema Classroom</h1>
       <p className={hall.deck}>One question per screening.</p>
       <p>Choose a double feature or the trilogy. Read each viewing prompt, screen the film, then return to test your interpretation against the evidence.</p>
@@ -38,7 +38,7 @@ export default function Classroom() {
     </div></header>
     {pathways.map(({ id, title, lessons, question, synthesis }, i) => <section key={id} id={id} className={s.path}>
       <header>
-        <small>Pathway {String(i+1).padStart(2, "0")} / {id === "loops" || id === "relay" || id === "silence" || id === "trilogy" || id === "editing" ? "Volume II" : id === "signals" || id === "intervals" ? "Volumes I and II" : "Volume I"}</small>
+        <small>Pathway {String(i+1).padStart(2, "0")} / {id === "steps" ? "Volumes I and III" : id === "loops" || id === "relay" || id === "silence" || id === "trilogy" || id === "editing" ? "Volume II" : id === "signals" || id === "intervals" ? "Volumes I and II" : "Volume I"}</small>
         <h2>{title}</h2>
         <p className={s.question}>{question}</p>
         <div className={s.links}><PrintEdition id={id} /><a href={"#key-" + id}>Read answer key ↓</a></div>
