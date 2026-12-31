@@ -1,3 +1,6 @@
+import { volumeTwo } from "@/lib/cinema-volume-two";
+import { Frame } from "./the-chemical-conversation/Frame";
+import ii from "./the-chemical-conversation/conversation.module.css";
 import { commentaryFor } from "@/lib/cinema-commentary";
 import { ProjectionRoom } from "./ProjectionRoom";
 import { Overture } from "./Overture";
@@ -14,10 +17,32 @@ export const metadata = cinemaMeta();
 
 export default function Cinema() {
   return <div className={s.hall}><div className={s.wrap}>
-    <EditorialJsonLd type="CollectionPage" metadata={metadata} parts={films.map(f => "/cinema/" + f.slug)} />
+    <EditorialJsonLd type="CollectionPage" metadata={metadata} parts={[volumeTwo.film.path, ...films.map(f => "/cinema/" + f.slug)]} />
     <Trail />
     <Overture />
     <p className={s.deck}>Life, frame by frame.</p>
+    <nav aria-label="Volumes" className={v.links}>
+      <a href="#volume-two">II · {volumeTwo.title} ↓</a>
+      <a href="#volume-one">I · The Choreography of Life ↓</a>
+    </nav>
+    <section className={ii.premiere} id="volume-two">
+      <Link href={volumeTwo.film.path} aria-label="Open Film 007">
+        <Frame index={1} fraction={1} />
+      </Link>
+      <div>
+        <small>Volume II / Film {volumeTwo.film.number}</small>
+        <h2>{volumeTwo.title}</h2>
+        <p><em>{volumeTwo.film.title}</em><br />{volumeTwo.film.subtitle}</p>
+        <div className={ii.links}>
+          <Link href={volumeTwo.film.path + "#screen"}>Watch film →</Link>
+          <Link href={volumeTwo.film.path + "#study"}>Study guide →</Link>
+        </div>
+      </div>
+    </section>
+    <section id="volume-one">
+      <small>Volume I / {films.length} films</small>
+      <h2>The Choreography of Life</h2>
+    </section>
     <nav aria-label="Volume I" className={v.links}>
       <a href="#program">Film posters ↓</a>
       <a href="#timeline">Scientific timeline ↓</a>

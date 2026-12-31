@@ -417,6 +417,38 @@ try {
         await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
       }
     }
+    const premiere = "/cinema/the-chemical-conversation";
+    await page.goto(origin + "/cinema", { waitUntil: "networkidle" });
+    assert.equal(await page.locator("#volume-one").count(), 1);
+    await page.locator("#volume-two").getByRole("link", { name: "Open Film 007" }).click();
+    await page.waitForURL(origin + premiere);
+    await checkCard(premiere);
+    const screen = page.locator("#screen");
+    await screen.getByRole("button", { name: "Play film" }).click();
+    await screen.getByRole("button", { name: "Pause" }).click();
+    await screen.getByRole("button", { name: "Director’s commentary" }).click();
+    for (const [i, name] of ["Release", "Recognition", "Response"].entries()) {
+      const still = screen.getByRole("button", { name: new RegExp(name) });
+      await still.press("Enter");
+      assert.equal(await still.getAttribute("aria-pressed"), "true");
+      assert.equal(await screen.locator("svg title").textContent(), name);
+      assert.equal(await screen.getByRole("link").getAttribute("href"), "#plate-" + (i+1));
+      const plate = page.locator("#plate-" + (i+1));
+      const file = await plate.locator("a[download]").getAttribute("href");
+      const response = await page.request.get(origin + file);
+      assert.equal(response.status(), 200);
+      const svg = await response.text();
+      assert.ok(svg.includes("<title>" + name + "</title>") && svg.endsWith("</svg>"));
+      assert.doesNotMatch(svg, /NaN|undefined|<script/);
+      await screen.screenshot({ path: "cinema-screens/007-" + name + "-" + width + ".png" });
+    }
+    await screen.getByRole("slider").press("End");
+    await screen.getByRole("button", { name: "Replay" }).click();
+    await screen.getByRole("button", { name: "Pause" }).click();
+    assert.equal(await screen.locator("svg title").textContent(), "Release");
+    await page.locator("#study fieldset button").last().click();
+    await page.locator("#study").getByText("Correct.", { exact: true }).waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.close();
   }
 } finally {
