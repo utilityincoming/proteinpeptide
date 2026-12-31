@@ -1,0 +1,105 @@
+import { mkdirSync, writeFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import { films, type ScientificFilm } from "../src/lib/cinema";
+import { archiveEntry, timestamp } from "../src/lib/cinema-archives";
+import { Poster } from "../src/app/cinema/Poster";
+import { ClockFilm } from "../src/app/cinema/ClockPrint";
+import { InsulinFilm } from "../src/app/cinema/InsulinPrint";
+import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
+import { defensePrint } from "../src/app/cinema/DefensePrint";
+
+const inks = {
+  translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
+};
+
+function Diagram({ study }: Pick<ScientificFilm, "study">) {
+  switch (study) {
+    case "clock": return <ClockFilm index={1} fraction={0} />;
+    case "insulin": return <InsulinFilm index={1} progress={0} />;
+    case "recognition": return <>{receptorPrint}
+      <path d="M407 85H240M351 273H240M560 395H664" stroke="white" strokeWidth="2" />
+      <g fontSize="27" fill="white"><text x="124" y="94">GLP-1</text>
+        <text x="92" y="282">Receptor</text><text x="680" y="404">G protein</text></g>
+    </>;
+    case "defense": return <>{defensePrint}
+      <g fontSize="29" fill="white"><text x="72" y="70">LL-37</text><text x="610" y="496">Lipid bilayer</text></g>
+    </>;
+    case "translation": return <g textAnchor="middle">
+      {["AUG","UAC"].map((row,i) => <g key={row} transform={"translate(0 " + (180+i*180) + ")"}
+        fill={i ? "#82dbd6" : inks.translation} fontSize="44">
+        <text x="140" y="14" fontSize="30">{i ? "tRNA" : "mRNA"}</text>
+        <text x="265" y="14">{i ? "3′" : "5′"}</text><text x="695" y="14">{i ? "5′" : "3′"}</text>
+        <text x="820" y="10" fontSize="28">{i ? "anticodon" : "codon"}</text>
+        {Array.from(row, (letter,j) => <g key={letter} transform={"translate(" + (360+120*j) + " 0)"}>
+          {!i && <path d="M0 52V128" stroke="#fff" strokeDasharray="6 6" strokeWidth="3" />}
+          <rect x="-46" y="-46" width="92" height="92" /><text fill="#171a17" y="16">{letter}</text>
+        </g>)}
+      </g>)}
+    </g>;
+    case "folding": return <g textAnchor="middle" fill={inks.folding}>
+      {Array.from({ length: 35 }, (_, i) => {
+        const core = [6,10,17].includes(i+1);
+        return <g key={i} transform={"translate(" + (72+i*24) + " 336)"}>
+          <circle r={core ? 11 : 6} fill={core ? "#efbc79" : "#82dbd6"} />
+          {(core || i===0 || i===34) && <text y="58" fontSize="28">{core && "F"}{i+1}</text>}
+        </g>;
+      })}
+      <path d="M192 316Q240 134 288 316Q372 50 456 316M192 316Q324 -126 456 316" fill="none" stroke="#efbc79" strokeWidth="4"/>
+    </g>;
+  }
+}
+
+function print(f: ScientificFilm, poster: boolean) {
+  const { plate, url } = archiveEntry(f);
+  const height = poster ? 1200 : 900;
+  const ink = poster ? inks[f.study] : "#171a17";
+  return renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width="960" height={height}
+    viewBox={"0 0 960 " + height} fontFamily="Arial, sans-serif" fill={ink} role="img">
+    <title>{poster ? f.title : plate[0]}</title><desc>{poster ? f.subtitle : plate.slice(1).join(" ")}</desc>
+    <rect width="960" height={height} fill={poster ? "#171a17" : "#faf6e9"} />
+    <text x="42" y="54" fontSize="22" letterSpacing="3">MOLECULAR CINEMA   /   VOL. I</text>
+    <text x="918" y="54" fontSize="22" textAnchor="end">{poster ? "FILM" : "SCHEMATIC"}   /   {f.number}</text>
+    <path d="M42 79H918" stroke={ink} />
+    {poster ? <>
+      <text x="38" y="212" fontSize="68" fontWeight="bold" letterSpacing="-2" fill="#fff8e5">{f.title}</text>
+      <text x="42" y="275" fontSize="27">{f.subtitle}</text>
+      <g transform="translate(0 350)" color="#191e19" fill="black"><Poster study={f.study} /></g>
+      <text x="42" y="1008" fontSize="32">{f.institution} · {f.yearLabel} {f.year}</text>
+      <path d="M42 1090H918" stroke={ink} />
+    </> : <>
+      <text x="42" y="139" fontSize="43" fontWeight="bold">{plate[0]}</text>
+      <svg y="166" width="960" height="540" viewBox="0 0 960 540" fill="black">
+        <rect width="960" height="540" fill="#171a17" /><Diagram study={f.study} />
+      </svg>
+      {plate.slice(1).map((line,i) => <text key={line} x="42" y={753+35*i} fontSize={i===2 ? 19 : 22}>{line}</text>)}
+    </>}
+    <text x="42" y={height-34} fontSize="20">ProteinPeptide   /   {url}</text>
+  </svg>);
+}
+
+function ris(records: Map<string, string>) {
+  return Array.from(records, ([url, title]) => "TY  - ELEC\nTI  - " + title + "\nUR  - " + url + "\nER  - \n").join("\n").replaceAll("\n", "\r\n");
+}
+
+mkdirSync("public/cinema-archives", { recursive: true });
+const volume = new Map<string, string>();
+for (const f of films) {
+  const { base, cues, label, citation, url, references } = archiveEntry(f);
+  const save = (name: string, content: string) => writeFileSync("public" + base + name, content);
+  save("poster.svg", print(f, true));
+  save("figure.svg", print(f, false));
+  const records = new Map<string, string>();
+  records.set(url, f.title + " · Molecular Cinema, Film " + f.number + " [screening notes]\nPY  - " + f.published.slice(0,4) + "\nAU  - ProteinPeptide");
+  for (const ref of references) records.set(ref.url, ref.title);
+  records.forEach((title, link) => volume.set(link, title));
+  save("references.ris", ris(records));
+  save("notes.txt", [f.title + " · " + label, f.original, ...cues.map(c => c.label + "\n" + c.text +
+    (c.narration ? "\nOptional narration — " + c.narration : "")), citation, f.rights].join("\n\n") + "\n");
+  const video = f.video;
+  if (video.provider === "original") {
+    save("narration.vtt", "WEBVTT\n\n" + cues.map((c,i) => "00:" + c.label + ".000 --> 00:" +
+      timestamp(f.annotations[i+1]?.seconds ?? video.duration) + ".000\n" + c.narration + "\n").join("\n"));
+  }
+}
+writeFileSync("public/cinema-archives/volume-i.ris", ris(volume));
