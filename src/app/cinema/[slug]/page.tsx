@@ -1,3 +1,4 @@
+import { ScreeningOrder, ContinueScreening } from "../ScreeningLinks";
 import { commentaryFor } from "@/lib/cinema-commentary";
 import { ScreeningRoom } from "../ScreeningRoom";
 import { SilentFilm } from "../SilentFilm";
@@ -30,6 +31,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    conversation: ["The messenger", "Water transport"],
     translation: ["Every molecule has a role.", "From choreography to coordinates."],
     folding: ["One sequence, three scales.", "Three views of villin."],
     recognition: ["Two faces of a receptor.", "From fragment to complex."],
@@ -37,9 +39,6 @@ export default async function Screening(props: Props) {
     clock: ["Two hormones, two signals.", "Either side of the pituitary."],
     insulin: ["Two chains, three bridges.", "The message and its receiver."],
   }[f.study];
-  const position = films.indexOf(f);
-  const previous = films[(position + films.length - 1) % films.length];
-  const next = films[(position + 1) % films.length];
   return <article className={s.hall} data-study={f.study} key={f.slug}>
     <EditorialJsonLd type="Article" metadata={cinemaMeta(f)} parent={{ name: "Molecular Cinema", path: "/cinema" }} citation={f.sources[0].url} />
     <div className={s.wrap}>
@@ -63,12 +62,7 @@ export default async function Screening(props: Props) {
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
         </ScreeningRoom>
-        <nav aria-label="Screening order" className={s.order}>
-          <Link href="/cinema">All films</Link>
-          {films.map(item => <Link key={item.slug} prefetch={false}
-            href={"/cinema/" + item.slug + "#screen"} aria-current={item === f ? "page" : undefined}
-            aria-label={"Film " + item.number + " · " + item.title}>{item.number}</Link>)}
-        </nav>
+        <ScreeningOrder film={f} />
         <p className={s.intro}>{f.history}</p>
         <p>{f.credits} <a href="#sources">Film sources ↓</a></p>
       </section>
@@ -108,19 +102,13 @@ export default async function Screening(props: Props) {
         <h3>Film sources and rights</h3>
         {f.sources.map(ref => <p key={ref.url}><a href={ref.url}>{ref.title}</a></p>)}
         <p>{f.rights}</p>
+        {f.study === "recognition" && <p><Link href="/cinema/classroom#signals">Compare GLP-1 with vasopressin in Film 007 →</Link></p>}
         <p><Link href={"/cinema/archives#film-" + f.number}>Film {f.number} in the Archives · Prints, notes and citations →</Link></p>
         <p>Published {f.published} · Editorial check {f.reviewed}</p>
       </section>
     </div></div>
     <footer className={s.wrap}>
-      <nav className={s.continue} aria-label="Continue screening">
-        {([["Previous", previous], ["Next", next]] as const).map(([label, item]) =>
-          <Link key={label} data-study={item.study} prefetch={false} href={"/cinema/" + item.slug + "#screen"}>
-            <Poster study={item.study} />
-            <span><small>{label} · {item.number}</small>{item.title}</span>
-          </Link>
-        )}
-      </nav>
+      <ContinueScreening film={f} />
       <Link href="/cinema">← All films</Link>
     </footer>
   </article>;

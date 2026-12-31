@@ -1,3 +1,4 @@
+import { movements } from "./cinema-volume-two";
 import type { ScientificFilm } from "./cinema";
 
 type Cue = {
@@ -12,6 +13,10 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  conversation: movements.map((m, i) => ({
+    title: m.title, note: m.commentary, direction: m.question,
+    pdb: i === 2 ? "4NEF" : "7KH0", source: m.source,
+  })),
   translation: [
     { title: "Two kinds of carrier", direction: "Separate the instructions from the cargo.",
       note: "Berg gives us a cast before anyone starts moving. In the ribosome, the message runs between two subunits and transfer RNAs reach across the gap.", pdb: "4V51" },
@@ -70,7 +75,10 @@ export function commentaryFor(film: ScientificFilm) {
     if (!model || at === undefined || (cue.source && !film.sources.some(s => s.url === cue.source))) {
       throw new Error("Missing commentary reference for " + film.slug + " / " + cue.title);
     }
-    return { ...cue, at, evidence: model.evidence };
+    const evidence = film.study === "conversation" && i === 0
+      ? "The receptor complex shows the destination of the peptide. It cannot show release from the pituitary."
+      : model.evidence;
+    return { ...cue, at, evidence };
   });
   return { relative, moments };
 }

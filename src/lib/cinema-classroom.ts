@@ -1,4 +1,4 @@
-import { films, type ScientificFilm } from "./cinema";
+import { collection, type ScientificFilm } from "./cinema";
 
 type Lesson = {
   objective: string;
@@ -15,6 +15,18 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  conversation: {
+    objective: "Distinguish a receptor from a water channel by locating each on the cell.",
+    before: "Does the hormone have to enter the cell for water to cross it?",
+    watch: "At 00:10 mark the blood side of the cell. At 00:20 label the tubule side. The camera has changed sides.",
+    check: "Which protein couples to Gs in the recognition scene?",
+    choices: ["Aquaporin-2", "The V2 receptor"],
+    correct: 1,
+    why: "Vasopressin binds V2, which couples to Gs. Aquaporin-2 serves as a water channel on the opposite surface.",
+    discuss: "Could the structure of the receptor alone tell us how many channels reach the surface?",
+    response: "The structure shows a bound complex. To count changes in surface channels we would need separate observations of channel location over time.",
+    model: "7KH0", term: ["disulfide-bridge", "Disulfide bridge"],
+  },
   translation: {
     objective: "Distinguish the message from the adapter that reads it.",
     before: "If one dancer carries an amino acid, who tells that dancer where to stand?",
@@ -90,7 +102,7 @@ const guides: Record<ScientificFilm["study"], Lesson> = {
 };
 
 function lesson(study: ScientificFilm["study"]) {
-  const film = films.find(f => f.study === study);
+  const film = collection.find(f => f.study === study);
   const guide = guides[study];
   const model = film?.structures.find(m => m.id === guide.model);
   if (!film || !model) throw new Error("Missing classroom evidence for " + study);
@@ -115,5 +127,21 @@ export const pathways = [
     question: "When does a series of images become evidence of change?",
     synthesis: "Ask which images have a time stamp. The order of NMR models is arbitrary, while the order of blood samples is essential for identifying a pulse.",
     lessons: [lesson("defense"), lesson("clock")],
+  },
+  {
+    id: "signals", title: "Two Messages, One Relay",
+    question: "Where do the GLP-1 and vasopressin stories overlap, and where does the evidence end?",
+    synthesis: "Both structures place a peptide outside and Gs inside. Compare 6X18 with 7KH0. Only Film 007 follows the signal to water transport. A shared G protein alone cannot establish a shared cellular response.",
+    lessons: [
+      { ...lesson("recognition"), anchor: "signals-003", guide: {
+        ...guides.recognition,
+        objective: "Use the GLP-1 receptor complex as a reference for comparing the two films.",
+        watch: "At 00:16 sketch three features. Mark the peptide, the receptor bundle and Gs. Keep the same orientation for Film 007.",
+        check: "Which partner sits on the cytoplasmic face of this complex?",
+        choices: ["Gs", "GLP-1"] as [string, string], correct: 0 as const,
+        why: "Gs contacts the intracellular face of the receptor. GLP-1 occupies the outer binding site.",
+      } },
+      lesson("conversation"),
+    ],
   },
 ];

@@ -41,8 +41,8 @@ export function ProjectionRoom({ program }: { program: Entry[] }) {
   return <section className={s.projection} id="projection" ref={section} tabIndex={-1}
     aria-labelledby="projection-heading" data-study={current?.study}>
     <div className={s.marquee}>
-      <small>Volume I / Continuous screening</small>
-      <svg viewBox="0 0 156 35" aria-hidden="true">
+      <small>Volumes I &amp; II / Continuous screening</small>
+      <svg viewBox={"0 0 " + program.length * 26 + " 35"} aria-hidden="true">
         {program.map(({number,study}, i) => <g key={number} data-study={study}>
           <rect x={i*26} y="4" width="21" height="27" fill="var(--accent)" opacity={current && current.number !== number ? .35 : 1} />
           {[7,23].map(y => <rect key={y} x={i*26+4} y={y} width="13" height="5" fill="#101412" />)}
@@ -64,12 +64,12 @@ export function ProjectionRoom({ program }: { program: Entry[] }) {
       {sound.controls}
       <Link className={s.notes} prefetch={false} href={"/cinema/" + current.slug}>Leave for film notes →</Link>
     </ScreeningRoom> : <>
-      {index === program.length && <p role="status">End of Volume I. Thank you for watching.</p>}
-      <p>Watch the complete program or start with the four original shorts. Films 001 and 002 connect to YouTube and use its audio and available captions. Narration uses your browser’s voice.</p>
+      {index === program.length && <p role="status">End of the collection. Thank you for watching.</p>}
+      <p>Watch the complete program or start with the original shorts. Films 001 and 002 connect to YouTube and use its audio and available captions. Narration uses your browser’s voice.</p>
       {sound.controls}
       <div className={s.launch}>
-        <button type="button" onClick={() => select(0)}>Play all six</button>
-        <button type="button" onClick={() => select(originals)}>Originals only · 96 s</button>
+        <button type="button" onClick={() => select(0)}>Play all {program.length}</button>
+        <button type="button" onClick={() => select(originals)}>Originals only · {program.reduce((seconds, f) => seconds + (f.video.provider === "original" ? f.video.duration : 0), 0)} s</button>
       </div>
     </>}
   </section>;

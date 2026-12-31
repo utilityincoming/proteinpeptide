@@ -11,6 +11,7 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
   const film = films.find(entry => entry.slug === slug);
   if (!film) notFound();
   const [label, accent, background, width, fontSize] = ({
+    conversation: ["Vasopressin", "#ffad78", "#08182f", 540, 80],
     translation: ["Protein synthesis", "#efbc79", "#181c19", 500, 94],
     folding: ["Protein folding", "#82dbd6", "#101f29", 500, 94],
     recognition: ["GLP-1", "#ff927f", "#201926", 540, 86],

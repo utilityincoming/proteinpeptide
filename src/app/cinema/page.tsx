@@ -8,7 +8,7 @@ import { Timeline } from "./Timeline";
 import v from "./volume.module.css";
 import { Poster } from "./Poster";
 import Link from "next/link";
-import { films, milestones } from "@/lib/cinema";
+import { collection, films, milestones } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { cinemaMeta, Trail } from "./Exhibition";
 import s from "./cinema.module.css";
@@ -17,7 +17,7 @@ export const metadata = cinemaMeta();
 
 export default function Cinema() {
   return <div className={s.hall}><div className={s.wrap}>
-    <EditorialJsonLd type="CollectionPage" metadata={metadata} parts={[volumeTwo.film.path, ...films.map(f => "/cinema/" + f.slug)]} />
+    <EditorialJsonLd type="CollectionPage" metadata={metadata} parts={collection.map(f => "/cinema/" + f.slug)} />
     <Trail />
     <Overture />
     <p className={s.deck}>Life, frame by frame.</p>
@@ -43,8 +43,8 @@ export default function Cinema() {
       <small>Volume I / {films.length} films</small>
       <h2>The Choreography of Life</h2>
     </section>
-    <nav aria-label="Volume I" className={v.links}>
-      <a href="#program">Film posters ↓</a>
+    <nav aria-label="Collection resources" className={v.links}>
+      <a href="#program">Volume I posters ↓</a>
       <a href="#timeline">Scientific timeline ↓</a>
       <Link href="/cinema/archives">The Archives →</Link>
       <Link href="/cinema/classroom">Classroom →</Link>
@@ -76,7 +76,7 @@ export default function Cinema() {
         </article>;
       })}
     </div>
-    <ProjectionRoom program={films.map(film => {
+    <ProjectionRoom program={collection.map(film => {
       const { slug, number, title, video, annotations, study } = film;
       return { slug, number, title, video, annotations, study, track: commentaryFor(film) };
     })} />

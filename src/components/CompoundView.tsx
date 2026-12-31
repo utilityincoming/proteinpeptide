@@ -2,6 +2,7 @@ import { clinicalReviews } from "@/lib/clinical-review";
 import { TrialChart } from "./TrialChart";
 import { ProfileLesson } from "./ProfileLesson";
 import { profileLessons } from "@/lib/profile-lessons";
+import { SignalNote } from "./CinemaDiscovery";
 import { RecordNavigation } from "./RecordNavigation";
 import { ResearchDiscovery } from "./ResearchDiscovery";
 import { recordDiscovery } from "@/lib/research-discovery";
@@ -296,6 +297,7 @@ export function CompoundView({ compound, illustration }: { compound: Compound; i
             {milestone.question}
           </Link>
         )}
+        {["desmopressin", "oxytocin"].includes(compound.slug) && <SignalNote slug={compound.slug} />}
         <RelatedCompounds compound={compound} />
       </div>
     </article>

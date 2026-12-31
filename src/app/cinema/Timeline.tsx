@@ -9,7 +9,7 @@ export function Timeline({ events }: { events: typeof milestones }) {
   const [selected, select] = useState(0);
   const current = events[selected];
   return <section id="timeline" className={s.timeline} aria-labelledby="timeline-title">
-    <small>Volume I / Research and film history</small>
+    <small>Volumes I &amp; II / Research and film history</small>
     <h2 id="timeline-title">Scientific timeline</h2>
     <fieldset className={s.years}>
       <legend>Choose a year to explore the evidence behind a film.</legend>

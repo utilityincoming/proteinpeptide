@@ -1,3 +1,5 @@
+import { conversation } from "@/lib/cinema";
+import { ScreeningOrder, ContinueScreening } from "../ScreeningLinks";
 import Link from "next/link";
 import Image from "next/image";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
@@ -10,8 +12,7 @@ import hall from "../cinema.module.css";
 import s from "./conversation.module.css";
 
 const { film, title } = volumeTwo;
-export const metadata = pageMetadata("The Chemical Conversation · Vasopressin",
-  "Follow vasopressin from the pituitary to the kidney in a short film with director’s commentary, structural evidence and a classroom study guide.", film.path);
+export const metadata = pageMetadata(conversation.metaTitle, conversation.description, film.path);
 metadata.openGraph.images = metadata.twitter.images = [
   { url: film.path + "/opengraph-image", width: 1200, height: 630, alt: film.title },
 ];
@@ -24,12 +25,13 @@ export default function Conversation() {
       <small>Volume II · {title} / Film {film.number}</small>
       <h1>{film.title}</h1>
       <p className={hall.deck}>{film.subtitle}</p>
-      <p className={hall.intro}>A nerve ending releases a peptide. Far away, a kidney cell changes how readily it lets water through. What travels between them?</p>
+      <p className={hall.intro}>{conversation.introduction}</p>
       <nav className={s.links} aria-label="Film sections">
         <a href="#screen">Screening · 30 s</a><a href="#coordinates">Evidence and transcript</a>
         <a href="#study">Study guide</a>
       </nav>
       <Screen />
+      <ScreeningOrder film={conversation} />
       <p>Original silent film · ProteinPeptide · 2026. The drawings simplify scale, timing and molecular shape. Each cut changes the viewpoint.</p>
       <section id="coordinates" className={s.evidence}>
         <small>Film notes / Descriptive transcript</small>
@@ -39,17 +41,23 @@ export default function Conversation() {
             <Image unoptimized src={plateUrl(i)} alt={m.drawing} width={960} height={680} />
             <a href={plateUrl(i)} download>Download plate 0{i+1} (SVG) ↓</a>
           </div>
-          <figcaption>
+          <figcaption id={i ? "model-" + conversation.structures[i-1].id : undefined} className="scroll-mt-32">
             <small>00:{String(i*shotSeconds).padStart(2,"0")} · Movement 0{i+1}</small>
             <h3>{m.title}</h3>
             <p>{m.caption}</p>
             <p>{m.evidence}</p>
             <a href={m.source}>{m.credit} ↗</a>
+            {i > 0 && <div><a href={"https://www.rcsb.org/3d-view/" + conversation.structures[i-1].id}>Rotate in 3D ↗</a></div>}
             <details><summary>Director’s note</summary><p>{m.commentary}</p></details>
           </figcaption>
         </figure>)}
         <p>Between the second and third shots, Gs activates adenylyl cyclase, which makes cyclic AMP. This signaling pathway helps bring more aquaporin-2 to the tubule-facing surface. Water follows an osmotic gradient.</p>
         <a href="https://www.ncbi.nlm.nih.gov/books/NBK526069/">Further reading · Physiology, Vasopressin</a>
+        <nav className={s.links} aria-label="Explore the evidence">
+          <Link href="/molecular-atlas#cinema-strip">Atlas structure index</Link>
+          <Link href="/glossary#disulfide-bridge">Disulfide bridge</Link>
+          <Link href="/cinema/archives#film-007">Transcript, commentary and citations</Link>
+        </nav>
       </section>
       <section className={s.study} id="study">
         <small>Classroom · Film 007</small>
@@ -66,8 +74,9 @@ export default function Conversation() {
         <details><summary>Educator key · Discuss the cuts</summary>
           <p>The first cut skips transport through the circulation. V2 spans the membrane and couples the outside signal to Gs. The last cut switches sides of the cell. Water crosses through aquaporin-2, while the hormone acts outside and cyclic AMP relays the signal inside.</p>
         </details>
-        <Link href="/cinema/classroom#film-003">Compare with GLP-1 recognition in Film 003 →</Link>
+        <Link href="/cinema/classroom#signals">Compare with GLP-1 recognition in Film 003 →</Link>
       </section>
+      <ContinueScreening film={conversation} />
       <nav className={s.links} aria-label="Collection"><Link href="/cinema">← Molecular Cinema</Link><Link href="/cinema#volume-one">Volume I · Six films</Link></nav>
     </div>
   </article>;

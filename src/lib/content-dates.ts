@@ -46,7 +46,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/": compounds.map(record => record.lastReviewed).sort().at(-1)!,
   "/explore": "2026-12-13",
   "/molecular-reference": "2026-12-28",
-  "/molecular-atlas": "2026-12-30",
+  "/molecular-atlas": "2026-12-31",
   "/regulatory": "2026-12-26",
   "/clinical-research": "2026-12-26",
   "/trials": "2026-12-16",
@@ -54,7 +54,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   "/method": "2026-12-26",
   "/trust": "2026-12-26",
   "/brand": "2026-12-16", // 59f76ad
-  "/glossary": "2026-12-29",
+  "/glossary": "2026-12-31",
   "/story": "2026-12-01", // 50fe117
   "/sources": "2026-12-13", // f702ab7
   "/classes/transferrins": "2026-12-21",
@@ -83,10 +83,10 @@ export const contentDates: Readonly<Record<string, string>> = {
 
   // cc2c857 added six guides and their questions to these directories.
   "/basics": "2026-12-29",
-  "/cinema/the-chemical-conversation": "2026-12-30",
-  "/cinema/classroom": "2026-12-30",
-  "/cinema/archives": "2026-12-30",
-  "/cinema": "2026-12-30",
+  "/cinema/the-chemical-conversation": "2026-12-31",
+  "/cinema/classroom": "2026-12-31",
+  "/cinema/archives": "2026-12-31",
+  "/cinema": "2026-12-31",
   ...Object.fromEntries(films.map(f => ["/cinema/" + f.slug, f.reviewed])),
   "/complete-proteins": "2026-12-24",
   "/null-results": "2026-12-25",

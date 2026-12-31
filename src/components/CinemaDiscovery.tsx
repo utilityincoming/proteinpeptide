@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { films } from "@/lib/cinema";
+import { collection, conversation } from "@/lib/cinema";
 import { CinemaPrint } from "./CinemaPrint";
 import { cinemaNote } from "@/lib/cinema-discovery";
 
@@ -27,8 +27,20 @@ export function CinemaNote({ slug }: { slug?: string }) {
   );
 }
 
+export function SignalNote({ slug }: { slug?: string }) {
+  const question = slug === "desmopressin"
+    ? "Desmopressin is a vasopressin analogue. Follow the natural hormone from the pituitary to the kidney."
+    : "Oxytocin and vasopressin both contain a disulfide bridge. Look for the loop in the copper symbol for vasopressin.";
+  return <aside className="mt-4 border-l-2 border-reference pl-4 text-base" aria-label="Film 007">
+    <p className="font-mono text-xs uppercase tracking-wider text-reference">Molecular Cinema · Volume II</p>
+    <p className="mt-2 max-w-lg">{question}</p>
+    <Link className="inline-flex min-h-11 items-center font-semibold text-nitrogen underline" prefetch={false}
+      href={"/cinema/" + conversation.slug + "#screen"}>Film {conversation.number} · {conversation.title} →</Link>
+  </aside>;
+}
+
 export function CinemaStrip() {
-  const total = films.reduce((sum, film) => sum + film.structures.length, 0);
+  const total = collection.reduce((sum, film) => sum + film.structures.length, 0);
   return (
     <aside id="cinema-strip" aria-label="Molecular Cinema" className="mt-5 scroll-mt-28 bg-[#171a17] p-4 text-[#f8f3e4] sm:pr-6">
       <div className="flex items-center gap-4 sm:gap-6">
@@ -47,8 +59,8 @@ export function CinemaStrip() {
         </div>
       </div>
       <details className="mt-3 border-t border-white/30 text-sm">
-        <summary className="cursor-pointer py-3 font-semibold">Structure index · {total} models across {films.length} films</summary>
-        {films.map(film => (
+        <summary className="cursor-pointer py-3 font-semibold">Structure index · {total} models across {collection.length} films</summary>
+        {collection.map(film => (
           <div key={film.slug} className="grid gap-x-4 border-t border-white/20 py-2 sm:grid-cols-[minmax(13rem,2fr)_3fr]">
             <Link href={"/cinema/" + film.slug + "#screen"} prefetch={false}
               className="inline-flex min-h-11 items-center gap-3 font-semibold underline underline-offset-4">

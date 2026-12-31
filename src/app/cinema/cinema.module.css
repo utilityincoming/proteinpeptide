@@ -82,6 +82,7 @@
 .atlasLink { display: inline-block; margin-top: 1rem; padding: .8rem 0; font-weight: 600; }
 .continue { display: grid; gap: 1.5rem; padding: 2rem 0; }
 .continue a { display: grid; align-items: center; grid-template-columns: 32% 1fr; gap: 1rem; border-top: 2px solid var(--accent); padding-top: 1rem; font-size: clamp(1.15rem, 2.4vw, 1.6rem); line-height: 1.15; font-weight: 600; text-decoration: none; }
+.continue svg { display: block; width: 100%; height: auto; }
 .continue small { margin-bottom: .4rem; }
 @media (min-width: 44rem) {
   .continue { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -126,3 +127,5 @@
 @media (max-width: 28rem) {
   .order a:first-child { flex-basis: 100%; justify-items: start; }
 }
+
+.hall [data-study="conversation"] { --accent: #ffad78; --stock: #08182f; --ink: #18555f; }
