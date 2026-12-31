@@ -385,6 +385,38 @@ try {
         }
       }
     }
+    await page.goto(origin + "/cinema/classroom", { waitUntil: "networkidle" });
+    const classroom = page.locator("main section");
+    assert.equal(await classroom.count(), 3);
+    assert.equal(await classroom.locator("article").count(), 6);
+    await page.screenshot({ path: "cinema-screens/classroom-" + width + ".png" });
+    for (const lesson of await classroom.locator("article").all()) {
+      await lesson.locator("fieldset button").first().click();
+      await lesson.locator('[role="status"] strong').waitFor();
+      const first = await lesson.locator("strong").first().textContent();
+      await lesson.locator("fieldset button").last().press("Enter");
+      await lesson.locator('[role="status"] strong').filter({ hasText: first === "Correct." ? "Look again." : "Correct." }).waitFor();
+      assert.equal(await lesson.locator('button[aria-pressed="true"]').count(), 1);
+    }
+    const pair = page.locator("#language");
+    await pair.getByText("Read answer key ↓").click();
+    await page.locator("#key-language").waitFor();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.locator("#film-003").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
+    if (width === 1440) {
+      await page.evaluate(() => { window.print = () => {}; });
+      for (const key of [false, true]) {
+        await pair.locator("header").getByRole("button", { name: key ? "Print answer key" : "Print handouts" }).click();
+        await page.emulateMedia({ media: "print" });
+        assert.equal(await classroom.locator("article:visible").count(), key ? 0 : 2);
+        assert.equal(await classroom.locator("aside:visible").count(), key ? 1 : 0);
+        assert.equal(await classroom.locator('[role="status"]:visible').count(), 0);
+        await page.pdf({ path: "cinema-screens/" + (key ? "key" : "handouts") + ".pdf", format: "Letter",
+          margin: { top: "15mm", bottom: "15mm", left: "15mm", right: "15mm" } });
+        await page.emulateMedia({ media: "screen" });
+        await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
+      }
+    }
     await page.close();
   }
 } finally {

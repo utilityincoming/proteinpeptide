@@ -75,6 +75,7 @@ export default async function Screening(props: Props) {
     </div>
     <div className={s.paper}><div className={s.wrap}>
       {original ? null : folding ? <FoldStudy /> : <TranslationPlate />}
+      <p><Link href={"/cinema/classroom#film-" + f.number}>Classroom · Study film {f.number} →</Link></p>
       <section id="cast">
         <small>Fig. 01 / {f.topics.join(" · ")}</small>
         <h2>{castTitle}</h2>
