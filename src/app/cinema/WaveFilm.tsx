@@ -25,19 +25,24 @@ function Slide({ amount }: { amount: number }) {
 
 // Integrate the tangent along equal-length segments so each bend travels
 // without stretching the centerline. The two offset rails are schematic.
-export function Bundle({ phase, amplitude = 1, markers = true }: {
-  phase: number; amplitude?: number; markers?: boolean;
-}) {
+function centerline(phase: number, amplitude: number) {
   let x = 99, y = 270;
-  const points = range(97).map(i => {
+  const points = [];
+  for (let i=0; i<=96; i++) {
     const position = tau*(1.45*i/96-phase);
     const angle = .82*amplitude*Math.sin(position);
     const dx = Math.cos(angle), dy = Math.sin(angle);
-    const point = { x, y, dx, dy, bend: Math.cos(position) };
+    points.push({ x, y, dx, dy, bend: Math.cos(position) });
     x += 8.45*dx;
     y += 8.45*dy;
-    return point;
-  });
+  }
+  return points;
+}
+
+export function Bundle({ phase, amplitude = 1, markers = true }: {
+  phase: number; amplitude?: number; markers?: boolean;
+}) {
+  const points = centerline(phase, amplitude);
   const path = (offset: number) => points.map(({x,y,dx,dy},i) =>
     (i ? "L" : "M") + (x-offset*dy).toFixed(2) + " " + (y+offset*dx).toFixed(2)).join("");
   return <g>
