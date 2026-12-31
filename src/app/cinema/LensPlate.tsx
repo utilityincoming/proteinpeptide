@@ -1,5 +1,6 @@
 import type { LensCard } from "@/lib/cinema-cuts";
 import { Filmstrip } from "./FrameFilm";
+import { Crown } from "./RotorFilm";
 
 const mint = "#85ddcf";
 const amber = "#ffc567";
@@ -16,6 +17,10 @@ function Light({ x, y }: { x: number; y: number }) {
 function Diagram({ study, level, t }: { study: LensCard["study"]; level: number; t: number }) {
   const infer = level > 0, edit = level === 2;
   switch (study) {
+    case "rotor": return <g transform="translate(380 210) scale(.8)">
+      <Crown angle={edit ? -360*t : -120} probe showMotor={infer} />
+      {[0,120,240].map(angle => <circle key={angle} transform={`rotate(${angle})`} cy="-207" r="9" fill="#bcff88" />)}
+    </g>;
     case "motor": return <>
       <text x="380" y="72">{infer ? "One turn · predicted" : "Reported distances"}</text>
       <path d="M220 128V340" stroke={ice} strokeWidth="3" />

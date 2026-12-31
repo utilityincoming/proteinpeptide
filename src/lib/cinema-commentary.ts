@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  rotor: [
+    { title: "The Current", direction: "Find the gold ring in the silver membrane.",
+      note: "The membrane separates two reservoirs. The gold marks suggest the direction of proton flow. Counting them would tell you how I timed the scene.", pdb: "6OQR", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538427/" },
+    { title: "The Crown", direction: "Watch the outer rim as the shaft turns.",
+      note: "I kept the crown still so you could read the angle. The gold flashes mark a sequence of changes that a single structure cannot show.", pdb: "6OQR", source: "https://www.rcsb.org/structure/6OQR" },
+    { title: "The Witness", direction: "Look for the long, bright arm.",
+      note: "The researchers added that arm. We have crossed from synthesis into an experiment powered by ATP hydrolysis. That is why the direction changes.", pdb: "6OQR", source: "https://pubmed.ncbi.nlm.nih.gov/9069291/" },
+  ],
   motor: [
     { title: "The Railway", direction: "Follow a single row toward the horizon.",
       note: "I gave the track a vanishing point so that the nearest pair of tubulin subunits could serve as a ruler.", pdb: "3J8Y", source: "https://www.rcsb.org/structure/3J8Y" },

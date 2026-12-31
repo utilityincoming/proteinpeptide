@@ -1,4 +1,5 @@
 import { Filmstrip } from "./FrameFilm";
+import { RotorFilm } from "./RotorFilm";
 import { MotorFilm } from "./MotorFilm";
 import { FadeFilm } from "./FadeFilm";
 import { SilenceFilm } from "./SilenceFilm";
@@ -14,6 +15,9 @@ import type { ScientificFilm } from "@/lib/cinema";
 
 // Original print study. Three offset bands of ink suggest a helix bundle.
 export function Poster({ study }: Pick<ScientificFilm, "study">) {
+  if (study === "rotor") return <svg viewBox="0 0 960 540" width="960" height="540" aria-hidden="true" className="block h-auto w-full">
+    <RotorFilm index={1} fraction={.67} />
+  </svg>;
   if (study === "motor") return <svg viewBox="0 0 960 540" width="960" height="540" aria-hidden="true" className="block h-auto w-full">
     <MotorFilm index={2} fraction={1} />
   </svg>;

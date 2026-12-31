@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { landing, repeatNm } from "@/lib/kinesin";
 import { MotorDiagram } from "./MotorDiagram";
@@ -41,5 +42,6 @@ export function MotorExplorer() {
     </div>
     <p><strong>Model.</strong> The white dot sits halfway between the heads. Each turn moves it 8.3 nm in either walk. In the inchworm hypothesis B always leads. Trading places instead gives A a 16.6 nm jump followed by a pause.</p>
     <p><strong>Experiment.</strong> <a href="https://pubmed.ncbi.nlm.nih.gov/14684828/">Yildiz and colleagues</a> measured jumps of 17.3 ± 3.3 nm for a labeled head. The waiting times support alternating jumps and pauses, favoring hand-over-hand motion. <a href="#model-3J8Y">Inspect the foothold ↓</a></p>
+    <p><Link href="/cinema/the-turning-point#rotor">Trade the ruler for a dial · Explore Film 014 →</Link></p>
   </section>;
 }

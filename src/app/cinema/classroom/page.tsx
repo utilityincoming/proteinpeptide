@@ -1,4 +1,4 @@
-import { collection } from "@/lib/cinema";
+import { collection, volumeOf } from "@/lib/cinema";
 import Image from "next/image";
 import Link from "next/link";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
@@ -10,8 +10,13 @@ import { Check, PrintEdition } from "./Controls";
 import hall from "../cinema.module.css";
 import s from "./classroom.module.css";
 
+function volumes(lessons: (typeof pathways)[number]["lessons"]) {
+  const ids = [...new Set(lessons.map(({ film }) => volumeOf(film)))].sort();
+  return (ids.length === 1 ? "Volume " : "Volumes ") + ids.join(" and ");
+}
+
 export const metadata = pageMetadata("Molecular Cinema Classroom",
-  "Teach molecular biology through thirteen films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
+  "Teach molecular biology through fourteen films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
   "/cinema/classroom");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I–III" },
@@ -38,7 +43,7 @@ export default function Classroom() {
     </div></header>
     {pathways.map(({ id, title, lessons, question, synthesis }, i) => <section key={id} id={id} className={s.path}>
       <header>
-        <small>Pathway {String(i+1).padStart(2, "0")} / {id === "steps" ? "Volumes I and III" : id === "loops" || id === "relay" || id === "silence" || id === "trilogy" || id === "editing" ? "Volume II" : id === "signals" || id === "intervals" ? "Volumes I and II" : "Volume I"}</small>
+        <small>Pathway {String(i+1).padStart(2, "0")} / {volumes(lessons)}</small>
         <h2>{title}</h2>
         <p className={s.question}>{question}</p>
         <div className={s.links}><PrintEdition id={id} /><a href={"#key-" + id}>Read answer key ↓</a></div>

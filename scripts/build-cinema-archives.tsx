@@ -1,3 +1,4 @@
+import { Crown } from "../src/app/cinema/RotorFilm";
 import { MotorDiagram } from "../src/app/cinema/MotorDiagram";
 import { lensFor } from "../src/lib/cinema-cuts";
 import { Filmstrip } from "../src/app/cinema/FrameFilm";
@@ -21,12 +22,13 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  motor: "#68ebe6", frame: "#ffcd80", fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  rotor: "#ffce62", motor: "#68ebe6", frame: "#ffcd80", fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
 function Diagram({ study }: Pick<ScientificFilm, "study">) {
   switch (study) {
+    case "rotor": return <g transform="translate(480 270)"><Crown angle={120} /></g>;
     case "motor": return <MotorDiagram step={1} />;
     case "frame": return <Filmstrip heading="OBSERVED / INFERRED / ILLUSTRATED" />;
     case "fade": return <FadeFilm index={1} fraction={.3} />;

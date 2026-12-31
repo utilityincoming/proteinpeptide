@@ -9,7 +9,7 @@ import { Timeline } from "./Timeline";
 import v from "./volume.module.css";
 import { Poster } from "./Poster";
 import Link from "next/link";
-import { collection, films, milestones, motor, volumeOf } from "@/lib/cinema";
+import { collection, films, milestones, volumeThree, volumeOf } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { cinemaMeta, Trail } from "./Exhibition";
 import s from "./cinema.module.css";
@@ -33,15 +33,21 @@ export default function Cinema() {
         <small>Volume III / Life does not stand still.</small>
         <h2>The Machinery of Motion</h2>
       </header>
-      <Link href={"/cinema/" + motor.slug} aria-label="Open Film 013"><Poster study={motor.study} /></Link>
-      <div>
-        <small>Film {motor.number} / 24 seconds</small>
-        <h3>{motor.title}</h3>
-        <p>{motor.subtitle}</p>
-        <div className={v.links}>
-          <Link href={"/cinema/" + motor.slug + "#screen"}>Screen the film →</Link>
-          <Link href={"/cinema/" + motor.slug + "#motor"}>Track a head →</Link>
+      {[...volumeThree].reverse().map(f => <article key={f.slug} className={v.machine} data-study={f.study}>
+        <Link href={"/cinema/" + f.slug} aria-label={"Open Film " + f.number}><Poster study={f.study} /></Link>
+        <div>
+          <small>Film {f.number}{f.video.provider === "original" && " / " + f.video.duration + " seconds"}</small>
+          <h3>{f.title}</h3>
+          <p>{f.subtitle}</p>
+          <div className={v.links}>
+            <Link href={"/cinema/" + f.slug + "#screen"}>Screen the film →</Link>
+            <Link href={"/cinema/" + f.slug + "#" + f.study}>{f.study === "rotor" ? "Turn the shaft" : "Track a head"} →</Link>
+          </div>
         </div>
+      </article>)}
+      <div className={v.links}>
+        <a href="#projection">Screen A Step and a Turn ↓</a>
+        <Link href="/cinema/classroom#motors">Compare the two motors →</Link>
       </div>
     </section>
     <section className={ii.premiere} id="volume-two">
