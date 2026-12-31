@@ -29,7 +29,7 @@ export default function Classroom() {
       <p>Choose a double feature or the trilogy. Read each viewing prompt, screen the film, then return to test your interpretation against the evidence.</p>
       <nav id="pathways" aria-label="Learning pathways" className={s.index}>
         {pathways.map(({ id, title, lessons }, i) => <a key={id} href={"#" + id}>
-          <small>0{i+1} / Films {lessons.map(l => l.film.number).join(" + ")}</small>
+          <small>{String(i+1).padStart(2, "0")} / Films {lessons.map(l => l.film.number).join(" + ")}</small>
           <div>{title} ↓</div>
           <span>{lessons.map(({ film }) => <Image key={film.slug} unoptimized width={960} height={1200}
             alt="" src={archiveEntry(film).base + "poster.svg"} />)}</span>
@@ -38,7 +38,7 @@ export default function Classroom() {
     </div></header>
     {pathways.map(({ id, title, lessons, question, synthesis }, i) => <section key={id} id={id} className={s.path}>
       <header>
-        <small>Pathway 0{i+1} / {id === "loops" || id === "relay" || id === "silence" || id === "trilogy" || id === "editing" ? "Volume II" : id === "signals" ? "Volumes I and II" : "Volume I"}</small>
+        <small>Pathway {String(i+1).padStart(2, "0")} / {id === "loops" || id === "relay" || id === "silence" || id === "trilogy" || id === "editing" ? "Volume II" : id === "signals" || id === "intervals" ? "Volumes I and II" : "Volume I"}</small>
         <h2>{title}</h2>
         <p className={s.question}>{question}</p>
         <div className={s.links}><PrintEdition id={id} /><a href={"#key-" + id}>Read answer key ↓</a></div>
@@ -64,6 +64,7 @@ export default function Classroom() {
             <h4>Watch for</h4><p>{guide.watch}</p>
             <div className={s.links}>
               <Link href={"/cinema/" + film.slug + "#screen"} prefetch={false}>Screen film {film.number} →</Link>
+              <Link href={"/cinema/" + film.slug + "#lens"}>Evidence Lens →</Link>
               <Link href={"/cinema/archives#film-" + film.number}>{film.video.provider === "original" ? "Transcript" : "Viewing guide"}</Link>
             </div>
             <h4>After viewing</h4>

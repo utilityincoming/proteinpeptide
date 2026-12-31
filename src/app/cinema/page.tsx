@@ -23,6 +23,7 @@ export default function Cinema() {
     <Overture />
     <p className={s.deck}>Life, frame by frame.</p>
     <nav aria-label="Volumes" className={v.links}>
+      <Link href="/cinema/cutting-room">The Cutting Room →</Link>
       <a href="#volume-two">II · {volumeTwo.title} ↓</a>
       <a href="#volume-one">I · The Choreography of Life ↓</a>
     </nav>

@@ -1,3 +1,4 @@
+import { lensFor } from "../src/lib/cinema-cuts";
 import { Filmstrip } from "../src/app/cinema/FrameFilm";
 import { directorEssay, layers } from "../src/lib/cinema-lens";
 import { FadeFilm, Partners } from "../src/app/cinema/FadeFilm";
@@ -105,12 +106,23 @@ function ris(records: Map<string, WebReference>) {
 }
 
 mkdirSync("public/cinema-archives", { recursive: true });
+const cards: string[] = [];
 const second = new Map<string, WebReference>();
 const volume = new Map<string, WebReference>();
 const all = new Map<string, WebReference>();
 for (const f of collection) {
   const { base, cues, label, citation, url, references } = archiveEntry(f);
   const save = (name: string, content: string) => writeFileSync("public" + base + name, content);
+  const card = lensFor(f);
+  const text = [citation, card.question, "Schematic study · " + card.subject,
+    ...card.views.map(view => [
+      view.name.toUpperCase(), view.note, view.question,
+      ...view.sources.map(([name, href]) => name + " · " + new URL(href, url).href),
+    ].filter(Boolean).join("\n")),
+    "Try the diagram · " + url + "#lens", ...f.limitations,
+  ].join("\n\n") + "\n";
+  cards.push(text);
+  save("evidence.txt", text);
   save("poster.svg", print(f, true));
   save("figure.svg", print(f, false));
   const records = new Map<string, WebReference>();
@@ -175,6 +187,8 @@ for (const f of collection) {
       timestamp(f.annotations[i+1]?.seconds ?? video.duration) + ".000\n" + c.narration + "\n").join("\n"));
   }
 }
+writeFileSync("public/cinema-archives/evidence-collection.txt", cards.join("\n────────────────────\n\n"));
+
 const program = collection.filter(f => volumeOf(f) === "II");
 writeFileSync("public/cinema-archives/volume-ii.ris", ris(second));
 writeFileSync("public/cinema-archives/volume-ii-evidence.txt", [

@@ -28,6 +28,7 @@ export default function Archives() {
       <nav className={a.index} aria-label="Archive index" id="index">
         {collection.map(f => <a key={f.slug} href={"#film-" + f.number}><small>{f.number}</small>{f.title}</a>)}
       </nav>
+      <p><Link href="/cinema/cutting-room">The Cutting Room →</Link> · <a download href="/cinema-archives/evidence-collection.txt">All twelve evidence cards (TXT) ↓</a></p>
       <p><a download href="/cinema-archives/collection.ris">Download both volumes (RIS) ↓</a></p>
       <p><a download href="/cinema-archives/volume-ii.svg">Volume II collector’s poster (SVG) ↓</a></p>
       <p><a download href="/cinema-archives/volume-ii-evidence.txt">Volume II evidence guide and essay (TXT) ↓</a></p>
@@ -53,6 +54,7 @@ export default function Archives() {
                 <a download href={base + "figure.svg"}>Download figure (SVG) ↓</a>
               </figcaption>
             </figure>
+            <p><a download href={base + "evidence.txt"}>Evidence card (TXT) ↓</a></p>
             {f.study === "fade" && <p><a download href={base + "partners.svg"}>V2 receptor interfaces (SVG) ↓</a></p>}
             {f.study === "silence" && <p><a download href={base + "decay.svg"}>Signal &amp; Silence curves (SVG) ↓</a></p>}
             {f.study === "relay" && <p><a download href={base + "response.svg"}>Cyclic AMP binding sites (SVG) ↓</a></p>}

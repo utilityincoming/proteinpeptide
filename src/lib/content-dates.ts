@@ -84,6 +84,7 @@ export const contentDates: Readonly<Record<string, string>> = {
   // cc2c857 added six guides and their questions to these directories.
   "/basics": "2026-12-29",
   "/cinema/the-chemical-conversation": "2026-12-31",
+  "/cinema/cutting-room": "2026-12-31",
   "/cinema/classroom": "2026-12-31",
   "/cinema/archives": "2026-12-31",
   "/cinema": "2026-12-31",
