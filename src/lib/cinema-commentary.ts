@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  force: [
+    { title: "The Catch", direction: "Keep an eye on the dark pin in the ivory head.",
+      note: "The pin helps you see the lever change angle. I drew it for the film. The rigor structure gave us a view of the contact with actin.", pdb: "5H53", source: "https://www.rcsb.org/structure/5H53" },
+    { title: "The Balance", direction: "Compare the bead with the dashed line.",
+      note: "The cut changes the experimental condition. In the second view I drew opposing arrows because a stationary bead gives the eye almost nothing to follow.", pdb: "5H53", source: "https://pubmed.ncbi.nlm.nih.gov/8139653/" },
+    { title: "The Chorus", direction: "Follow the crimson ends toward the middle.",
+      note: "The repeated pattern is a sarcomere. The ends approach as overlap increases. Individual heads in muscle bind and release at different times.", pdb: "5H53", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4415482/" },
+  ],
   rotor: [
     { title: "The Current", direction: "Find the gold ring in the silver membrane.",
       note: "The membrane separates two reservoirs. The gold marks suggest the direction of proton flow. Counting them would tell you how I timed the scene.", pdb: "6OQR", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538427/" },

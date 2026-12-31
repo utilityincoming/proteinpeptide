@@ -13,6 +13,14 @@ type Cut = {
 };
 
 const cuts: Record<Exclude<Study, "frame">, Cut> = {
+  force: {
+    question: "Can a stationary filament be under tension?",
+    subject: "Suspended actin in an isometric measurement",
+    models: ["5H53"], sources: ["https://pubmed.ncbi.nlm.nih.gov/8139653/", "https://pubmed.ncbi.nlm.nih.gov/7787094/"],
+    observed: "Finer and colleagues measured brief forces averaging 3–4 pN under isometric conditions. The beads here represent a filament held nearly fixed.",
+    inferred: "The bound head helps explain where the pull originates. The rigor model shows a contact. The trap provided the force measurement.",
+    illustrated: "Scrub to reveal the opposing arrows. Their length and timing are drawing choices. The filament stays in place throughout the edit.",
+  },
   rotor: {
     question: "What did the camera actually follow?",
     subject: "An actin filament attached to the central shaft",
