@@ -1,5 +1,6 @@
 "use client";
 
+import { ShotSound, type Sound } from "./ProjectorSound";
 import { InsulinFilm } from "./InsulinPrint";
 import { useEffect, useState } from "react";
 import type { ScientificFilm } from "@/lib/cinema";
@@ -8,10 +9,17 @@ import { RecognitionFilm } from "./RecognitionFilm";
 import { ground, membrane, neutrophil, ribbon, signal } from "./DefensePrint";
 import s from "./cinema.module.css";
 
-export function SilentFilm({ shots, duration, study }: { study: ScientificFilm["study"]; shots: ScientificFilm["annotations"]; duration: number }) {
+export function SilentFilm({ shots, duration, study, projection }: {
+  projection?: { sound: Sound; lines: string[]; advance: () => void };
+  study: ScientificFilm["study"]; shots: ScientificFilm["annotations"]; duration: number }) {
   const [time, setTime] = useState(0);
-  const [playing, setPlaying] = useState(false);
+  const [playing, setPlaying] = useState(Boolean(projection));
   const ended = time === duration;
+  const advance = projection?.advance;
+  useEffect(() => {
+    if (ended && playing) advance?.();
+  }, [ended, playing, advance]);
+
   useEffect(() => {
     if (!playing || ended) return;
     let previous = performance.now();
@@ -21,7 +29,12 @@ export function SilentFilm({ shots, duration, study }: { study: ScientificFilm["
       previous = now;
       if (!document.hidden) setTime(t => Math.min(duration, t + delta));
     }, 40);
-    return () => clearInterval(timer);
+    const pauseHidden = () => { if (document.hidden) setPlaying(false); };
+    document.addEventListener("visibilitychange", pauseHidden);
+    return () => {
+      clearInterval(timer);
+      document.removeEventListener("visibilitychange", pauseHidden);
+    };
   }, [playing, ended, duration]);
   function seek(t: number) {
     setPlaying(false);
@@ -34,7 +47,7 @@ export function SilentFilm({ shots, duration, study }: { study: ScientificFilm["
   const closeUp = index === 1 ? 1 + progress * .6 : 1;
   const running = playing && time < duration;
   return <>
-    <small>Silent · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
+    <small>{projection ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
       {study === "insulin" ? <InsulinFilm index={index} progress={progress} /> :
         study === "clock" ? <ClockFilm index={index} fraction={fraction} /> : study === "defense" ? <>
@@ -57,14 +70,19 @@ export function SilentFilm({ shots, duration, study }: { study: ScientificFilm["
         min="0" max={duration} step="0.1" value={time} onChange={e => seek(e.currentTarget.valueAsNumber)} />
       <span>{Math.floor(time)} / {duration} s</span>
     </div>
-    <p aria-live="polite"><strong>Shot {index + 1}.</strong> {shot.text}</p>
+    {projection ? <>
+      <ShotSound sound={projection.sound} line={projection.lines[index]} running={running} />
+      {projection.sound.captions && <p data-caption="" aria-live={projection.sound.voice ? "off" : "polite"}>
+        {projection.lines[index]}
+      </p>}
+    </> : <p aria-live="polite"><strong>Shot {index + 1}.</strong> {shot.text}</p>}
     <details>
       <summary>Transcript and shot selection</summary>
-      {shots.map(({seconds, text}) => <div key={seconds} className={s.cue}>
+      {shots.map(({seconds, text}, i) => <div key={seconds} className={s.cue}>
         <button type="button" aria-label={"Seek to " + seconds + " seconds"} onClick={() => seek(seconds)}>
           0:{String(seconds).padStart(2, "0")}
         </button>
-        <p>{text}</p>
+        <p>{projection?.lines[i] ?? text}</p>
       </div>)}
     </details>
   </>;

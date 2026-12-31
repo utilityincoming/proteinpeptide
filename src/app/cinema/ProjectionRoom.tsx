@@ -1,0 +1,73 @@
+"use client";
+
+import dynamic from "next/dynamic";
+import Link from "next/link";
+import { useCallback, useRef, useState } from "react";
+import type { ScientificFilm } from "@/lib/cinema";
+import { ScreeningRoom } from "./ScreeningRoom";
+import { useProjectorSound } from "./ProjectorSound";
+import { ArchiveScreen } from "./ArchiveScreen";
+import s from "./projection.module.css";
+
+const Short = dynamic(() => import("./SilentFilm").then(mod => mod.SilentFilm));
+type Entry = Pick<ScientificFilm, "slug" | "title" | "number" | "study" | "annotations" | "video">;
+
+export function ProjectionRoom({ program }: { program: Entry[] }) {
+  const [index, setIndex] = useState(-1);
+  const [first, setFirst] = useState(0);
+  const sound = useProjectorSound();
+  const section = useRef<HTMLElement>(null);
+  const current = program[index];
+  const originals = program.findIndex(f => f.video.provider === "original");
+  const { release } = sound;
+  const advance = useCallback(() => {
+    if (index + 1 === program.length) release();
+    setIndex(index + 1);
+  }, [index, program.length, release]);
+
+  function select(start: number) {
+    if (start < 0) release();
+    setIndex(start);
+    setFirst(start);
+    requestAnimationFrame(() => {
+      section.current?.focus({preventScroll: true});
+      section.current?.scrollIntoView({block: "start"});
+    });
+  }
+
+  return <section className={s.projection} id="projection" ref={section} tabIndex={-1}
+    aria-labelledby="projection-heading" data-study={current?.study}>
+    <div className={s.marquee}>
+      <small>Volume I / Continuous screening</small>
+      <svg viewBox="0 0 156 35" aria-hidden="true">
+        {program.map(({number,study}, i) => <g key={number} data-study={study}>
+          <rect x={i*26} y="4" width="21" height="27" fill="var(--accent)" opacity={current && current.number !== number ? .35 : 1} />
+          {[7,23].map(y => <rect key={y} x={i*26+4} y={y} width="13" height="5" fill="#101412" />)}
+        </g>)}
+      </svg>
+    </div>
+    <h2 id="projection-heading">Projection Room</h2>
+    {current ? <ScreeningRoom title={"Film " + current.number + " · " + current.title}>
+      <div className={s.transport}>
+        <button type="button" disabled={index === first} onClick={() => setIndex(index - 1)}>← Previous</button>
+        <span aria-live="polite">{index - first + 1} / {program.length - first}</span>
+        <button type="button" onClick={advance}>{index + 1 === program.length ? "Finish" : "Next →"}</button>
+        <button type="button" onClick={() => select(-1)}>Stop</button>
+      </div>
+      {current.video.provider === "youtube"
+        ? <ArchiveScreen key={current.slug} id={current.video.id} title={current.title} advance={advance} />
+        : <Short key={current.slug} study={current.study} shots={current.annotations}
+            duration={current.video.duration} projection={{ sound, lines: current.video.narration, advance }} />}
+      {sound.controls}
+      <Link className={s.notes} prefetch={false} href={"/cinema/" + current.slug}>Leave for film notes →</Link>
+    </ScreeningRoom> : <>
+      {index === program.length && <p role="status">End of Volume I. Thank you for watching.</p>}
+      <p>Watch the complete program or start with the four original shorts. Films 001 and 002 connect to YouTube and use its audio and available captions. Narration uses your browser’s voice.</p>
+      {sound.controls}
+      <div className={s.launch}>
+        <button type="button" onClick={() => select(0)}>Play all six</button>
+        <button type="button" onClick={() => select(originals)}>Originals only · 96 s</button>
+      </div>
+    </>}
+  </section>;
+}

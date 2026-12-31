@@ -12,7 +12,7 @@ export type ScientificFilm = {
   year: number;
   institution: string;
   credits: string;
-  video: { provider: "youtube"; id: string } | { provider: "original"; duration: number };
+  video: { provider: "youtube"; id: string } | { provider: "original"; duration: number; narration: string[] };
   introduction: string;
   history: string;
   topics: string[];
@@ -142,7 +142,11 @@ const recognition: ScientificFilm = {
   yearLabel: "Produced",
   institution: "ProteinPeptide",
   credits: "Original illustration and direction by ProteinPeptide. Each shot lasts eight seconds.",
-  video: { provider: "original", duration: 24 },
+  video: { provider: "original", duration: 24, narration: [
+    "Outside the cell, the receptor holds one end of the hormone.",
+    "The other end reaches into a pocket between the receptor’s helices.",
+    "Inside the cell, a G protein meets the receptor. The hormone stays outside.",
+  ] },
   archive: { label: "the GLP-1 receptor complex", url: "https://www.rcsb.org/structure/6X18" },
   introduction: "The hormone stays outside. The cell answers inside. What connects the two sides of the membrane?",
   history: "In 2010, crystallographers showed where one end of GLP-1 rests on the receptor’s outer domain. Seven years later, cryo-electron microscopy brought the membrane-spanning core and its G protein into the same picture. The camera in this film follows that change in perspective.",
@@ -188,7 +192,11 @@ const defense: ScientificFilm = {
   yearLabel: "Produced",
   institution: "ProteinPeptide",
   credits: "Original illustration and direction by ProteinPeptide. Three shots, eight seconds each.",
-  video: { provider: "original", duration: 24 },
+  video: { provider: "original", duration: 24, narration: [
+    "In this model, a human defense peptide forms a bent helix.",
+    "The ivory beads mark the lipid surface where the peptide can bind.",
+    "In a separate experiment, a white blood cell follows a chemical signal.",
+  ] },
   archive: { label: "the LL-37 ensemble", url: "https://www.rcsb.org/structure/2K6O" },
   introduction: "A peptide meets a membrane. A white blood cell changes course. What connects these two scenes is one human defense peptide, LL-37.",
   history: "A microscope can follow a moving cell. To see the bend in a peptide, researchers turned to nuclear magnetic resonance. Then X-ray crystallography revealed a pair of LL-37 chains packed together. Each instrument gives the film a different scale.",
@@ -234,7 +242,11 @@ const clock: ScientificFilm = {
   yearLabel: "Produced",
   institution: "ProteinPeptide",
   credits: "Original illustration and direction by ProteinPeptide. The curves are schematic. The film compresses a night into 24 seconds.",
-  video: { provider: "original", duration: 24 },
+  video: { provider: "original", duration: 24, narration: [
+    "The pituitary releases growth hormone in bursts. This curve illustrates one imagined night.",
+    "On the lower line, deep sleep begins later. The large hormone peak shifts too.",
+    "One blood sample can miss a peak. Repeated measurements reveal the rhythm.",
+  ] },
   archive: { label: "the 1968 sleep study", url: "https://www.jci.org/articles/view/105893" },
   introduction: "Move bedtime later. Does the hormone peak keep its appointment with the clock, or does it follow sleep?",
   history: "In 1968, Y. Takahashi, D. M. Kipnis and W. H. Daughaday followed eight young adults across 38 nights. They recorded sleep and collected blood every half hour. In seven participants, a large growth hormone peak appeared around the onset of deep sleep. When sleep began later, the peak also came later.",
@@ -281,7 +293,11 @@ const insulin: ScientificFilm = {
   yearLabel: "Produced",
   institution: "ProteinPeptide",
   credits: "Original intertitles and illustrations by ProteinPeptide. The University of Toronto Libraries collection documents the events in the opening shot.",
-  video: { provider: "original", duration: 24 },
+  video: { provider: "original", duration: 24, narration: [
+    "Toronto, January nineteen twenty-two. Twelve days separated two treatments for Leonard Thompson.",
+    "Two gold bridges join the insulin chains. A third connects two points on the shorter chain.",
+    "In this structure, four insulin molecules bind to one T-shaped receptor.",
+  ] },
   archive: { label: "the Toronto collection", url: "https://collections.library.utoronto.ca/explore/insulin/about/best" },
   introduction: "The first clue was a change in a patient’s blood sugar. It would take decades to see where the message arrived.",
   history: "On January 11, 1922, at Toronto General Hospital, Leonard Thompson received a pancreatic extract prepared by Charles Best. His blood sugar fell, yet his condition improved little. On January 23, a purer extract prepared by James Collip brought a clear clinical response. The film cuts from those twelve days to a modern view of human insulin.",
@@ -325,7 +341,7 @@ function validate(films: ScientificFilm[]) {
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(f.slug) || !/^\d{3}$/.test(f.number) || new URL(f.archive.url).protocol !== "https:" ||
         seen.has(f.slug) || seen.has(f.number) || (f.video.provider === "youtube"
           ? !/^[\w-]{11}$/.test(f.video.id)
-          : f.annotations[0]?.seconds !== 0 || f.video.duration <= (f.annotations.at(-1)?.seconds ?? 0)) || !Number.isInteger(f.year) || f.year < 1888 ||
+          : f.video.narration.length !== f.annotations.length || f.video.narration.some(line => !line.trim()) || f.annotations[0]?.seconds !== 0 || f.video.duration <= (f.annotations.at(-1)?.seconds ?? 0)) || !Number.isInteger(f.year) || f.year < 1888 ||
         invalidDate(f.published) || invalidDate(f.reviewed) || f.reviewed < f.published ||
         f.year > Number(f.published.slice(0, 4)) ||
         [f.topics, f.sources, f.cast, f.annotations, f.structures, f.limitations].some(a => !a.length) ||
