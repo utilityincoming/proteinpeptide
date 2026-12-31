@@ -11,7 +11,7 @@ import { ArchiveScreen } from "./ArchiveScreen";
 import s from "./projection.module.css";
 
 const Short = dynamic(() => import("./SilentFilm").then(mod => mod.SilentFilm));
-type Entry = { volume: "I" | "II" } & Pick<ScientificFilm, "slug" | "title" | "number" | "study" | "annotations" | "video"> & { track: CommentaryTrack };
+type Entry = { volume: "I" | "II" | "III" } & Pick<ScientificFilm, "slug" | "title" | "number" | "study" | "annotations" | "video"> & { track: CommentaryTrack };
 
 export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
   const [edition, setEdition] = useState<"all" | "pair" | "trilogy" | "second">("all");
@@ -47,7 +47,7 @@ export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
   return <section className={s.projection} id="projection" ref={section} tabIndex={-1}
     aria-labelledby="projection-heading" data-study={current?.study}>
     <div className={s.marquee}>
-      <small>Volumes I &amp; II / Continuous screening</small>
+      <small>Volumes I–III / Continuous screening</small>
       <svg viewBox={"0 0 " + program.length * 26 + " 35"} aria-hidden="true">
         {program.map(({number,study}, i) => <g key={number} data-study={study}>
           <rect x={i*26} y="4" width="21" height="27" fill="var(--accent)" opacity={current && current.number !== number ? .35 : 1} />

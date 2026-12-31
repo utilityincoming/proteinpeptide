@@ -16,6 +16,16 @@ function Light({ x, y }: { x: number; y: number }) {
 function Diagram({ study, level, t }: { study: LensCard["study"]; level: number; t: number }) {
   const infer = level > 0, edit = level === 2;
   switch (study) {
+    case "motor": return <>
+      <text x="380" y="72">{infer ? "One turn · predicted" : "Reported distances"}</text>
+      <path d="M220 128V340" stroke={ice} strokeWidth="3" />
+      <text x="113" y="175">Head</text><text x="113" y="305">Center</text>
+      <path d={infer ? "M220 164H620" : "M220 164H637"} stroke={mint} strokeWidth="12" />
+      <path d="M220 294H420" stroke={amber} strokeWidth="12" />
+      <text x="450" y="222">{infer ? "16.6 nm" : "17.3 ± 3.3 nm"}</text>
+      <text x="323" y="352">8.3 nm</text>
+      {edit && <Light x={620-200*t} y={164+130*t} />}
+    </>;
     case "translation": return <>
       {[142,298].map(y => <path key={y} d={`M90 ${y}H670`} stroke={ice} strokeWidth="4" />)}
       {[210,380,550].map((x,i) => <g key={x}>

@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  motor: [
+    { title: "The Railway", direction: "Follow a single row toward the horizon.",
+      note: "I gave the track a vanishing point so that the nearest pair of tubulin subunits could serve as a ruler.", pdb: "3J8Y", source: "https://www.rcsb.org/structure/3J8Y" },
+    { title: "The Walker", direction: "Cover the copper head and count the blue jumps.",
+      note: "The dye in the experiment gave one head a private history. I gave it a color. The arc between landings is my invention.", pdb: "3J8Y", source: "https://pubmed.ncbi.nlm.nih.gov/14684828/" },
+    { title: "The Cargo", direction: "Look up the twisted stalk.",
+      note: "We have been watching the feet of a courier. I saved the parcel for the last shot. The structural model stops at the motor and its track.", pdb: "3J8Y", source: "https://www.rcsb.org/structure/3J8Y" },
+  ],
   frame: [
     { title: "The Illusion", direction: "Watch for the first instant of amber.",
       note: "I cut from a moving vesicle to an endosome. The eye supplies the journey between them. The study measured local activity. I chose when to switch on the light.", pdb: "7KH0", source: "https://pubmed.ncbi.nlm.nih.gov/37855711/" },

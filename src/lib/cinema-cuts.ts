@@ -13,6 +13,14 @@ type Cut = {
 };
 
 const cuts: Record<Exclude<Study, "frame">, Cut> = {
+  motor: {
+    question: "Which point did the experiment follow?",
+    subject: "A fluorescent label on one kinesin head",
+    models: ["3J8Y"], sources: ["https://pubmed.ncbi.nlm.nih.gov/14684828/"],
+    observed: "The study reports jumps of 17.3 ± 3.3 nm for one labeled head. The motor center advances about 8.3 nm per step. The structure shows where a motor domain meets tubulin.",
+    inferred: "Waiting times support alternating turns. In the ideal geometry a head advances two repeats (16.6 nm), then stays put while its partner passes.",
+    illustrated: "Move the spotlight between the head and the midpoint. The editor chooses where you look. The predicted distances stay the same.",
+  },
   translation: {
     question: "Where do the dancers leave the evidence behind?",
     subject: "Three bases face three partners",

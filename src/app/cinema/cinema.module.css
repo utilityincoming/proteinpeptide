@@ -130,12 +130,13 @@
 
 .hall [data-study="conversation"] { --accent: #ffad78; --stock: #08182f; --ink: #18555f; }
 
+.hall[data-study="motor"], .hall [data-study="motor"] { --accent: #68ebe6; --stock: #101d21; --ink: #215051; }
 .hall[data-study="frame"], .hall [data-study="frame"] { --accent: #ffcd80; --stock: #091321; --ink: #754116; }
 .hall[data-study="fade"], .hall [data-study="fade"] { --accent: #c6abff; --stock: #061427; --ink: #523e80; }
 .hall[data-study="silence"], .hall [data-study="silence"] { --accent: #ccdce9; --stock: #061427; --ink: #24445c; }
 .hall[data-study="relay"], .hall [data-study="relay"] { --accent: #ffbd56; --stock: #071930; --ink: #69451c; }
 .hall[data-study="letters"], .hall [data-study="letters"] { --accent: #70e1cc; --stock: #08182f; --ink: #195959; }
-.hall[data-study="frame"], .hall[data-study="fade"], .hall[data-study="silence"], .hall[data-study="relay"], .hall[data-study="letters"] { background: var(--stock); --line: #45647b; }
+.hall[data-study="motor"], .hall[data-study="frame"], .hall[data-study="fade"], .hall[data-study="silence"], .hall[data-study="relay"], .hall[data-study="letters"] { background: var(--stock); --line: #45647b; }
 
 .pathway { margin-block: 1.5rem; border-block: 1px solid var(--line); padding-block: 1.2rem; scroll-margin-top: 5rem; }
 .pathway > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(8.4rem, 100%), 1fr)); gap: 4px; margin-top: .75rem; }

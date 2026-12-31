@@ -8,7 +8,7 @@ import { Trail } from "../Exhibition";
 import s from "../cinema.module.css";
 
 export const metadata = pageMetadata("The Cutting Room · Molecular Cinema",
-  "Edit twelve diagrams from Molecular Cinema. Separate observations from inferences, reverse a sequence and see which parts of a scientific illustration change.",
+  "Edit thirteen diagrams from Molecular Cinema. Separate observations from inferences, reverse a sequence and see which parts of a scientific illustration change.",
   "/cinema/cutting-room");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · The Cutting Room" },
@@ -20,14 +20,14 @@ export default function Studio() {
       parts={collection.map(f => "/cinema/" + f.slug)} />
     <div className={s.wrap}>
       <Trail title="The Cutting Room" />
-      <small>Scientific Integrity Edition · Volumes I and II</small>
+      <small>Scientific Integrity Edition · Volumes I–III</small>
       <h1>The Cutting Room</h1>
       <p className={s.deck}>Change the edit. What stays true?</p>
       <p>Pick a film. Open Illustrated to change the timing of a diagram, then strip the picture back to its sources.</p>
       <nav className={s.controls} aria-label="Cutting Room resources">
         <a href="#method">How we make the films ↓</a>
         <Link href="/cinema/classroom#intervals">Teaching exercise →</Link>
-        <a download href="/cinema-archives/evidence-collection.txt">All twelve cards (TXT) ↓</a>
+        <a download href="/cinema-archives/evidence-collection.txt">All thirteen cards (TXT) ↓</a>
       </nav>
       <CuttingRoom cards={collection.map(lensFor)} />
     </div>

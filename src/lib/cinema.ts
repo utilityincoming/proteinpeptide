@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -607,11 +607,52 @@ export const frame: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const motor: ScientificFilm = {
+  slug: "eight-nanometers", study: "motor", number: "013",
+  title: "Eight Nanometers", subtitle: "The smallest walk you will ever see.",
+  metaTitle: "Eight Nanometers · How kinesin walks",
+  description: "Watch kinesin carry cargo along a microtubule. Track one head in two competing models and compare your prediction with a single-molecule experiment.",
+  original: "Eight Nanometers · A study in three movements",
+  archive: { label: "the single-head tracking study", url: "https://pubmed.ncbi.nlm.nih.gov/14684828/" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "A parcel moves through a cell. If you could put a drop of paint on the machine carrying it, where would you put it? The answer changes the size of a step.",
+  history: "Two proposed walks gave the same advance at the center of kinesin. In 2004, Ahmet Yildiz and colleagues reported what happened when they attached a fluorescent dye to just one head. Big jumps alternated with pauses. The heads were trading places.",
+  credits: "Original animation and diagrams by ProteinPeptide.",
+  topics: ["Kinesin", "Microtubules", "Intracellular transport"],
+  video: { provider: "original", duration: 24, narration: [
+    "Inside a cell, a railway builds itself from repeating pairs of proteins.",
+    "Watch the blue head. It passes its partner, then waits a turn.",
+    "Somewhere inside you, a journey of eight nanometers has just begun.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "The Railway. Rows of tubulin emerge from the dark. A ruler marks the repeat along one row of the microtubule." },
+    { seconds: 8, text: "The Walker. Two kinesin heads take turns passing each other. The center advances with every step." },
+    { seconds: 16, text: "The Cargo. The camera draws back along a stalk to reveal a vesicle riding above the track." },
+  ],
+  cast: [
+    { name: "Kinesin", metaphor: "The walker", role: "The two motor domains take turns advancing as the motor consumes ATP.", pdb: "3J8Y", reading: "Track one head", href: "/cinema/eight-nanometers#motor" },
+    { name: "Microtubule", metaphor: "The railway", role: "Pairs of alpha and beta tubulin repeat along the track. Their spacing sets the stride of the motor.", pdb: "3J8Y", reading: "Compare measurements", href: "/cinema/classroom#steps" },
+  ],
+  structures: [
+    { id: "3J8Y", topic: "Cryo-electron microscopy", stage: "A foothold", evidence: "The model places an ATP analog bound motor domain on a microtubule. It shows the interface at one state. The second head, the walk and the cargo are outside this view." },
+  ],
+  sources: [
+    { title: "Yildiz et al. · Kinesin walks hand-over-hand (2004)", url: "https://pubmed.ncbi.nlm.nih.gov/14684828/" },
+    { title: "RCSB PDB · Kinesin on microtubules with an ATP analog", url: "https://www.rcsb.org/structure/3J8Y" },
+  ],
+  limitations: [
+    "The title rounds 8.3 nanometers. The explorer uses the midpoint of two binding sites as a proxy for the motor center.",
+    "The drawings simplify the track, stalk and cargo. The timing, lift and relative sizes are artistic choices. The film omits nucleotide changes and cargo adaptors.",
+  ],
+  rights: "Original illustrations by ProteinPeptide. Experimental references appear below.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const collection = validate([...films, conversation, letters, relay, silence, fade, frame]);
+export const collection = validate([...films, conversation, letters, relay, silence, fade, frame, motor]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
-export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : "II";
+export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : entry.study === "motor" ? "III" : "II";
 
 
 // A date belongs to the research or historical event, independently of the film's release.
@@ -628,6 +669,8 @@ export const milestones = [
     text: "An NMR study resolved the fold of a villin headpiece fragment. The model offers a point of comparison for a later simulation." },
   { film: silence, year: 2003, heading: "After the ring opens", source: silence.archive.url,
     text: "A crystal of human PDE4D2 caught the product AMP beside two metal ions. The arrangement helped researchers propose a mechanism for hydrolysis." },
+  { film: motor, year: 2004, heading: "One head in the spotlight", source: motor.archive.url,
+    text: "A dye on one kinesin head revealed long jumps alternating with pauses. The center alone could hide that pattern." },
   { film: defense, year: 2008, heading: "A bend in a defense peptide", source: defense.archive.url,
     text: "A family of NMR models revealed a bend in LL-37 in a micelle environment. Each model fits the measurements." },
   { film: recognition, year: 2017, heading: "Across a membrane", source: recognition.sources[0].url,

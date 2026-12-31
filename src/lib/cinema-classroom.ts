@@ -15,6 +15,17 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  motor: {
+    objective: "Use a single labeled head to distinguish two proposed walks.",
+    before: "Where would you attach a dye to find out which head leads?",
+    watch: "At 00:08 follow the blue head. Open the motor explorer and advance twice. Switch to Inchworm and repeat from the start.",
+    check: "Which pair of advances for head A supports a hand-over-hand walk in this model?",
+    choices: ["16.6 nm then 0 nm", "8.3 nm then 8.3 nm"], correct: 0,
+    why: "A passes B, then waits. Both walks give the same total after two turns.",
+    discuss: "Could a single structure or a measurement every second step settle the question?",
+    response: "The structure shows a contact. Sampling only even steps hides the alternating jumps. Follow one head on consecutive turns.",
+    model: "3J8Y", term: ["polypeptide", "Polypeptide"],
+  },
   frame: {
     objective: "Separate an experimental observation from a proposed sequence and an editing decision.",
     before: "Could you reverse the order of the portraits without changing either structure?",
@@ -312,6 +323,21 @@ export const pathways = [
         discuss: "How is the gap different from the gap between samples in 005?",
         response: "The blood samples have a known order. The two receptor preparations are separate experiments with no shared timeline.",
       } },
+    ],
+  },
+  {
+    id: "steps", title: "Between measurements",
+    question: "When does a regular sampling interval hide a pattern?",
+    synthesis: "Draw two walks that agree every second step. Circle the extra observation that tells them apart. Try the same idea with a hormone pulse.",
+    lessons: [
+      { ...lesson("clock"), anchor: "steps-005", guide: {
+        ...guides.clock,
+        objective: "Identify a pulse that could fall between blood samples.",
+        watch: "Compare two curves that agree at the sampling times. Point to where they differ most.",
+        discuss: "Where would you add one sample to test the proposed peak?",
+        response: "Sample where the curves are farthest apart. The original readings fit both curves.",
+      } },
+      lesson("motor"),
     ],
   },
 ];
