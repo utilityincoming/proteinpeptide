@@ -29,6 +29,15 @@ function Railway({ time }: { time: number }) {
   </g>;
 }
 
+// Reuse the track artwork while the camera moves around the motor.
+const track = range(36).map(i => <g key={i} transform={`translate(${(i-12)*63} 0)`}>
+  {range(4).map(j => <g key={j} transform={`translate(0 ${30+j*58})`} opacity={1-j*.23}>
+    <rect x="-32" y="-30" width="64" height="62" rx="24" fill={i%2 ? "#235359" : "#367579"} stroke="#0c2225" strokeWidth="3" />
+    <path d="M-27 4 Q-24 -35 20 -19 Q-14 -20 -27 4" fill="#a0dbcc" />
+    <path d="M-25 12 Q5 22 27 -5 Q21 41 -25 12" fill="#183638" />
+  </g>)}
+</g>);
+
 function Courier({ time, zoom }: { time: number; zoom: number }) {
   const n = Math.floor(time), u = ease(time-n), from = landing(n), to = landing(n+1);
   const center = (from.center+u)*126;
@@ -37,13 +46,7 @@ function Courier({ time, zoom }: { time: number; zoom: number }) {
     return { id, color: i ? copper : cyan, x: 126*(from[id]+u*(to[id]-from[id])), y: -61-lift };
   });
   return <g transform={`translate(${356+time*42} ${360+zoom*66}) scale(${1-zoom*.53}) translate(${-center} 0)`}>
-    {range(36).map(i => <g key={i} transform={`translate(${(i-12)*63} 0)`}>
-      {range(4).map(j => <g key={j} transform={`translate(0 ${30+j*58})`} opacity={1-j*.23}>
-        <rect x="-32" y="-30" width="64" height="62" rx="24" fill={i%2 ? "#235359" : "#367579"} stroke="#0c2225" strokeWidth="3" />
-        <path d="M-27 4 Q-24 -35 20 -19 Q-14 -20 -27 4" fill="#a0dbcc" />
-        <path d="M-25 12 Q5 22 27 -5 Q21 41 -25 12" fill="#183638" />
-      </g>)}
-    </g>)}
+    {track}
     <g transform={`translate(${center} 0)`}>
       <g transform="translate(-76 -644)">
         <circle r="190" fill="#243338" stroke={copper} strokeWidth="5" />

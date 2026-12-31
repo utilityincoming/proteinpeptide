@@ -634,7 +634,7 @@ export const motor: ScientificFilm = {
     { name: "Microtubule", metaphor: "The railway", role: "Pairs of alpha and beta tubulin repeat along the track. Their spacing sets the stride of the motor.", pdb: "3J8Y", reading: "Compare measurements", href: "/cinema/classroom#steps" },
   ],
   structures: [
-    { id: "3J8Y", topic: "Cryo-electron microscopy", stage: "A foothold", evidence: "The model places an ATP analog bound motor domain on a microtubule. It shows the interface at one state. The second head, the walk and the cargo are outside this view." },
+    { id: "3J8Y", topic: "Cryo-electron microscopy", stage: "A foothold", evidence: "The model shows a kinesin motor domain bound to an ATP analog on a microtubule. It shows the interface at one state. The second head, the walk and the cargo are outside this view." },
   ],
   sources: [
     { title: "Yildiz et al. · Kinesin walks hand-over-hand (2004)", url: "https://pubmed.ncbi.nlm.nih.gov/14684828/" },
