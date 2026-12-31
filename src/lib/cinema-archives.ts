@@ -1,0 +1,41 @@
+import type { ScientificFilm } from "./cinema";
+import { commentaryFor } from "./cinema-commentary";
+import { absoluteUrl } from "./site";
+
+export const plates = {
+  translation: ["Reading a triplet", "Three bases of a messenger RNA codon face three bases of a tRNA anticodon.", "The strands run in opposite directions. The letters show an illustrative pairing.", "Compare the decoding center in PDB 1IBM"],
+  folding: ["Contacts in the villin headpiece", "Each dot marks one position in HP35. The arcs connect phenylalanines", "that touch in the folded core. Arc height carries no distance information.", "PDB 1YRF · HP35 numbering"],
+  recognition: ["Across the membrane", "The coral GLP-1 peptide reaches into the violet receptor bundle.", "The receptor couples to a G protein on the inner side of the membrane.", "Compare PDB 3IOL and 6X18"],
+  defense: ["LL-37 at a lipid surface", "The red helix represents LL-37. Ivory beads mark the lipid head groups.", "The drawing leaves open how the peptide affects the membrane.", "Compare LL-37 in a micelle · PDB 2K6O"],
+  clock: ["Sleep and growth hormone", "Blue marks the onset of deep sleep. Silver traces growth hormone over time.", "On the second night both shift later. These curves illustrate the pattern.", "After Takahashi, Kipnis and Daughaday (1968) · doi.org/10.1172/JCI105893"],
+  insulin: ["Insulin’s three disulfide bonds", "Count the residues in chain A (green, 21) and chain B (ivory, 30).", "Two gold bridges connect the chains. The third joins two sites on chain A.", "Compare a single insulin molecule in PDB 1ZNJ"],
+} satisfies Record<ScientificFilm["study"], [string, string, string, string]>;
+
+export function timestamp(seconds: number) {
+  return [Math.floor(seconds / 60), seconds % 60].map(n => String(n).padStart(2, "0")).join(":");
+}
+
+export function archiveEntry(f: ScientificFilm) {
+  const video = f.video;
+  const base = "/cinema-archives/" + f.slug + "-";
+  const url = absoluteUrl("/cinema/" + f.slug);
+  const citation = "ProteinPeptide (" + f.published.slice(0, 4) + "). " + f.title +
+    ". Molecular Cinema, Volume I, Film " + f.number + " [screening notes]. " + url;
+  const cues = video.provider === "original"
+    ? f.annotations.map(({ seconds, text }, i) => ({
+        label: timestamp(seconds), text, narration: video.narration[i],
+      }))
+    : commentaryFor(f).moments.map(({ at, direction, note }, i) => ({
+        label: f.study === "folding" ? ["Opening", "Middle", "Final third"][i] : timestamp(at),
+        text: direction + " " + note, narration: "",
+      }));
+  const references = [
+    ...f.sources,
+    ...f.structures.filter(({ id }) => !f.sources.some(source => source.url.endsWith("/" + id))).map(({ id, topic }) => ({ title: "RCSB PDB " + id + " · " + topic, url: "https://www.rcsb.org/structure/" + id })),
+  ];
+  return {
+    url, citation, references, cues, base,
+    label: video.provider === "original" ? "Descriptive transcript" : "Viewing guide",
+    plate: plates[f.study],
+  };
+}

@@ -40,3 +40,5 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 /tools/lint/node_modules/
+
+/public/cinema-archives/

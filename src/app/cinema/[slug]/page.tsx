@@ -107,6 +107,7 @@ export default async function Screening(props: Props) {
         <h3>Film sources and rights</h3>
         {f.sources.map(ref => <p key={ref.url}><a href={ref.url}>{ref.title}</a></p>)}
         <p>{f.rights}</p>
+        <p><Link href={"/cinema/archives#film-" + f.number}>Film {f.number} in the Archives · Prints, notes and citations →</Link></p>
         <p>Published {f.published} · Editorial check {f.reviewed}</p>
       </section>
     </div></div>

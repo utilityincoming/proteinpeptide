@@ -21,6 +21,7 @@ export default function Cinema() {
     <nav aria-label="Volume I" className={v.links}>
       <a href="#program">Film posters ↓</a>
       <a href="#timeline">Scientific timeline ↓</a>
+      <Link href="/cinema/archives">The Archives →</Link>
       <a href="#projection">Projection Room ↓</a>
     </nav>
     <div className={s.program} id="program">

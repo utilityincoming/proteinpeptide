@@ -350,6 +350,41 @@ try {
     await room.getByText(/Film 003 · The Art of Recognition/).waitFor();
     await room.locator("[data-commentary]").getByRole("link", { name: "PDB 3IOL" }).waitFor();
     await room.getByRole("button", { name: "Stop", exact: true }).click();
+    await page.goto(origin + "/cinema/archives", { waitUntil: "networkidle" });
+    const entries = page.locator('section[id^="film-"]');
+    assert.equal(await entries.count(), 6);
+    assert.equal(await page.locator("iframe").count(), 0);
+    assert.equal(await entries.getByText("Viewing guide", { exact: true }).count(), 2);
+    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 4);
+    await page.screenshot({ path: "cinema-screens/archives-" + width + ".png", fullPage: true });
+    await page.locator('a[href="#film-003"]').click();
+    const record = page.locator("#film-003");
+    await record.locator("summary").first().click();
+    await record.getByText("00:16", { exact: true }).waitFor();
+    await record.locator("summary").last().click();
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await record.screenshot({ path: "cinema-screens/archives-entry-" + width + ".png" });
+    if (width === 1440) {
+      const files = await page.locator('a[download][href^="/cinema-archives/"]').evaluateAll(nodes => nodes.map(a => a.href));
+      assert.equal(new Set(files).size, 29);
+      assert.equal(files.filter(url => url.endsWith(".svg")).length, 12);
+      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 4);
+      for (const url of files) {
+        const response = await page.request.get(url);
+        assert.equal(response.status(), 200, url);
+        const content = await response.text();
+        assert.doesNotMatch(content, /<script|NaN|undefined/);
+        if (url.endsWith(".svg")) assert.match(content, /^<svg .*<title>.+<\/title><desc>.+<\/desc>/s);
+        if (url.endsWith(".vtt")) assert.match(content, /^WEBVTT[\s\S]+00:00:16.000 --> 00:00:24.000/);
+        if (url.endsWith(".txt")) assert.match(content, /ProteinPeptide \(2026\)/);
+        if (url.endsWith(".ris")) {
+          const links = content.match(/^UR  - https:\/\/.+$/gm) ?? [];
+          assert.ok(links.length >= 2);
+          assert.equal(new Set(links).size, links.length);
+          assert.equal(content.match(/^ER  -/gm)?.length, links.length);
+        }
+      }
+    }
     await page.close();
   }
 } finally {
