@@ -695,7 +695,7 @@ export const force: ScientificFilm = {
   slug: "the-tension-between-us", study: "force", number: "015",
   title: "The Tension Between Us", subtitle: "How much force can one molecule exert?",
   metaTitle: "The Tension Between Us · Myosin and muscle contraction",
-  description: "Follow one myosin head from an actin filament to a contracting sarcomere. Switch optical trap conditions to compare nanometers of motion with piconewtons of force.",
+  description: "Follow myosin from one actin filament to a contracting sarcomere. Compare nanometers of motion with piconewtons of force in an optical trap.",
   original: "The Tension Between Us · A study in three movements",
   archive: { label: "the 1994 optical trap study", url: "https://pubmed.ncbi.nlm.nih.gov/8139653/" },
   year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
