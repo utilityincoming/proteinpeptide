@@ -1,0 +1,78 @@
+import type { ScientificFilm } from "./cinema";
+
+type Cue = {
+  title: string;
+  direction: string;
+  note: string;
+  pdb: string;
+  point?: [number, number];
+  source?: string;
+};
+
+// The Stanford times follow the existing viewing notes. The simulation uses
+// relative positions so the commentary doesn't assume a runtime or folding rate.
+const cues: Record<ScientificFilm["study"], Cue[]> = {
+  translation: [
+    { title: "Two kinds of carrier", direction: "Separate the instructions from the cargo.",
+      note: "Berg gives us a cast before anyone starts moving. In the ribosome, the message runs between two subunits and transfer RNAs reach across the gap.", pdb: "4V51" },
+    { title: "Read in threes", direction: "Pick out a triplet in the crowd.",
+      note: "A group of dancers makes a codon easy to count. In the decoding center, the more interesting question is whether its bases pair with the approaching anticodon.", pdb: "1IBM" },
+    { title: "The smoke cue", direction: "Look for the instant the formation shifts.",
+      note: "Smoke gives GTP hydrolysis a visible cue. The comparison structure captures transfer RNAs partway through a shift. It cannot tell us the timing of the burst.", pdb: "4V7B", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3312549/" },
+  ],
+  folding: [
+    { title: "The ending comes first", direction: "Find the three helices in the opening bundle.",
+      note: "The reference crystal gives us a destination. Keep its compact center in mind when the simulation begins.", pdb: "1YRF" },
+    { title: "Follow a single stretch", direction: "Trace one color through the moving chain.",
+      note: "A local coil can form before the helices pack together. The NMR comparison shows a related construct with an extra residue at the beginning.", pdb: "1VII" },
+    { title: "Which way is it facing?", direction: "Compare the orientation of neighboring helices.",
+      note: "Counting three helices tells only part of the story. Look at how they meet. This second crystal is an independent reference, separate from the simulated trajectory.", pdb: "1YRI" },
+  ],
+  recognition: [
+    { title: "The outer grip", direction: "Find the upper end of the coral peptide.",
+      note: "The first close-up crops out the cell interior. The isolated receptor domain in the crystal gives us a similarly limited view of recognition.", pdb: "3IOL", point: [435,85] },
+    { title: "Below the surface", direction: "Follow the coral thread between the violet helices.",
+      note: "The camera follows the peptide into a pocket. This is a change of viewpoint over an already bound complex. The speed of that move has no molecular meaning.", pdb: "6X18", point: [483,224] },
+    { title: "A change of partners", direction: "Look at the green contact on the inner face.",
+      note: "The cut across the membrane is the key to the scene. The hormone stays outside while a different protein, Gs, meets the receptor inside.", pdb: "6X18", point: [515,365] },
+  ],
+  defense: [
+    { title: "The bend", direction: "Follow the turn in the crimson ribbon.",
+      note: "We draw a single contour to make the bend legible. The NMR experiment permits a family of models, especially near the flexible tail.", pdb: "2K6O", point: [410,210] },
+    { title: "An ivory shoreline", direction: "Compare the ribbon with the row of lipid heads.",
+      note: "The flat edge lets us see two surfaces together. The NMR study used curved micelles. The crystal offers a different comparison between two copies of the peptide.", pdb: "5NNM", point: [462,326] },
+    { title: "A cut between scales", direction: "Notice the increasing density of crimson dots.",
+      note: "The dots now represent signal strength. The cell migration experiment addresses a different question from the structural study of the peptide.", pdb: "2K6O", point: [812,211], source: "https://pubmed.ncbi.nlm.nih.gov/16557028/" },
+  ],
+  clock: [
+    { title: "Read the curve", direction: "Find the crest of the largest pulse.",
+      note: "The silver line combines the effects of release and clearance. The receptor structure gives context for a signal that helps control release. It contains no timing data.", pdb: "7CZ5", point: [391,145], source: "https://pubmed.ncbi.nlm.nih.gov/1987784/" },
+    { title: "Two nights, one axis", direction: "Compare the two blue markers for deep sleep.",
+      note: "The lower marker moves later along the same time axis. The shift illustrates a finding in a small sleep study. The lines are invented for the comparison.", pdb: "7CZ5", point: [482,363], source: "https://www.jci.org/articles/view/105893" },
+    { title: "Between samples", direction: "Find the valley between the peaks.",
+      note: "One sample in this valley would miss both peaks. A concentration trace and a crystal of the hormone bound to its receptor answer different questions.", pdb: "3HHR", point: [536,381], source: "https://pubmed.ncbi.nlm.nih.gov/1987784/" },
+  ],
+  insulin: [
+    { title: "Twelve days", direction: "Read the second date on the title card.",
+      note: "The dates come from Toronto’s account of Leonard Thompson’s treatment. The modern insulin crystal is a comparison, distinct from the extracts used in 1922.", pdb: "1ZNJ", point: [654,238], source: "https://collections.library.utoronto.ca/explore/insulin/about/best" },
+    { title: "The returning bridge", direction: "Trace the arch above the A chain.",
+      note: "Two gold lines cross between chains. The third joins residues six and eleven within A. Flattening the chains makes the difference easy to see.", pdb: "1ZNJ", point: [338,118], source: "https://pubmed.ncbi.nlm.nih.gov/14744022/" },
+    { title: "Count the messengers", direction: "Find the two-tone symbols around the T.",
+      note: "The four symbols refer to four insulin molecules in this particular complex. Their positions do not establish which molecule arrived first.", pdb: "6PXV", point: [568,95] },
+  ],
+};
+
+export function commentaryFor(film: ScientificFilm) {
+  const relative = film.study === "folding";
+  const moments = cues[film.study].map((cue, i) => {
+    const model = film.structures.find(entry => entry.id === cue.pdb);
+    const at = relative ? i / 3 : film.annotations[i]?.seconds;
+    if (!model || at === undefined || (cue.source && !film.sources.some(s => s.url === cue.source))) {
+      throw new Error("Missing commentary reference for " + film.slug + " / " + cue.title);
+    }
+    return { ...cue, at, evidence: model.evidence };
+  });
+  return { relative, moments };
+}
+
+export type CommentaryTrack = ReturnType<typeof commentaryFor>;

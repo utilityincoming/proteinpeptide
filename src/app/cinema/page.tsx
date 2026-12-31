@@ -1,3 +1,4 @@
+import { commentaryFor } from "@/lib/cinema-commentary";
 import { ProjectionRoom } from "./ProjectionRoom";
 import { Overture } from "./Overture";
 import { Timeline } from "./Timeline";
@@ -48,8 +49,10 @@ export default function Cinema() {
         </article>;
       })}
     </div>
-    <ProjectionRoom program={films.map(({ slug, number, title, video, annotations, study }) =>
-      ({ slug, number, title, video, annotations, study }))} />
+    <ProjectionRoom program={films.map(film => {
+      const { slug, number, title, video, annotations, study } = film;
+      return { slug, number, title, video, annotations, study, track: commentaryFor(film) };
+    })} />
     <Timeline events={milestones} />
     <Link href="/molecular-atlas#cinema-strip" prefetch={false} className={s.atlasLink}>
       Browse film structures in the molecular atlas →

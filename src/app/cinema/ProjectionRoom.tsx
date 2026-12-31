@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useCallback, useRef, useState } from "react";
+import type { CommentaryTrack } from "@/lib/cinema-commentary";
 import type { ScientificFilm } from "@/lib/cinema";
 import { ScreeningRoom } from "./ScreeningRoom";
 import { useProjectorSound } from "./ProjectorSound";
@@ -10,14 +11,16 @@ import { ArchiveScreen } from "./ArchiveScreen";
 import s from "./projection.module.css";
 
 const Short = dynamic(() => import("./SilentFilm").then(mod => mod.SilentFilm));
-type Entry = Pick<ScientificFilm, "slug" | "title" | "number" | "study" | "annotations" | "video">;
+type Entry = Pick<ScientificFilm, "slug" | "title" | "number" | "study" | "annotations" | "video"> & { track: CommentaryTrack };
 
 export function ProjectionRoom({ program }: { program: Entry[] }) {
   const [index, setIndex] = useState(-1);
   const [first, setFirst] = useState(0);
+  const [enabled, setEnabled] = useState(false);
   const sound = useProjectorSound();
   const section = useRef<HTMLElement>(null);
   const current = program[index];
+  const commentary = { track: current?.track, enabled, toggle: () => setEnabled(!enabled) };
   const originals = program.findIndex(f => f.video.provider === "original");
   const { release } = sound;
   const advance = useCallback(() => {
@@ -55,8 +58,8 @@ export function ProjectionRoom({ program }: { program: Entry[] }) {
         <button type="button" onClick={() => select(-1)}>Stop</button>
       </div>
       {current.video.provider === "youtube"
-        ? <ArchiveScreen key={current.slug} id={current.video.id} title={current.title} advance={advance} />
-        : <Short key={current.slug} study={current.study} shots={current.annotations}
+        ? <ArchiveScreen commentary={commentary} key={current.slug} id={current.video.id} title={current.title} advance={advance} />
+        : <Short track={current.track} commentary={commentary} key={current.slug} study={current.study} shots={current.annotations}
             duration={current.video.duration} projection={{ sound, lines: current.video.narration, advance }} />}
       {sound.controls}
       <Link className={s.notes} prefetch={false} href={"/cinema/" + current.slug}>Leave for film notes →</Link>
