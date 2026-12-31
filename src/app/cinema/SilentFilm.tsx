@@ -1,5 +1,8 @@
 "use client";
 
+import { SilenceFilm } from "./SilenceFilm";
+import { Decay } from "./Decay";
+import { Trace } from "./Trace";
 import { RelayFilm } from "./RelayFilm";
 import { LetterFilm } from "./LetterFilm";
 import { ShotSound, useProjectorSound, type Sound } from "./ProjectorSound";
@@ -17,7 +20,7 @@ import s from "./cinema.module.css";
 type FilmProps = {
   track: CommentaryTrack; commentary?: CommentaryOptions;
   narration?: string[];
-  projection?: { sound: Sound; lines: string[]; advance: () => void };
+  projection?: { paired?: boolean; sound: Sound; lines: string[]; advance: () => void };
   study: ScientificFilm["study"]; shots: ScientificFilm["annotations"]; duration: number;
 };
 
@@ -76,7 +79,8 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
   return <>
     <small>{audio ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "relay" ? <RelayFilm index={index} fraction={fraction} /> :
+      {study === "silence" ? <SilenceFilm index={index} fraction={fraction} /> :
+        study === "relay" ? <RelayFilm index={index} fraction={fraction} /> :
         study === "letters" ? <LetterFilm index={index} fraction={fraction} /> :
         study === "conversation" ? <Frame index={index} fraction={fraction} /> :
         study === "insulin" ? <InsulinFilm index={index} progress={progress} /> :
@@ -107,6 +111,12 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
         {audio.lines[index]}
       </p>}
     </> : <p aria-live="polite"><strong>Shot {index + 1}.</strong> {shot.text}</p>}
+    {study === "silence" && !projection && <Decay fraction={time/duration} />}
+    {projection?.paired && <div className={s.comparison}>
+      <small>Signal &amp; Silence · Illustrative cAMP levels</small>
+      <Trace input={3} rate={2} progress={(study === "silence" ? 1 : 0) + time/duration} />
+      <p>Amber clears twice as fast as dashed silver at the same level. The source stops at the cut.</p>
+    </div>}
     {study === "relay" && !projection && <RelayExplorer time={time} seek={seek} />}
     <Commentary options={options} index={index} time={time} frozen={!running}
       pause={() => setPlaying(false)} resume={() => {

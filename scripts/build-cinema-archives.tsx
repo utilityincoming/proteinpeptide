@@ -1,3 +1,5 @@
+import { SilenceFilm } from "../src/app/cinema/SilenceFilm";
+import { Trace } from "../src/app/cinema/Trace";
 import { RelayFilm } from "../src/app/cinema/RelayFilm";
 import { LetterFilm } from "../src/app/cinema/LetterFilm";
 import { commentaryFor } from "../src/lib/cinema-commentary";
@@ -14,12 +16,13 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
 function Diagram({ study }: Pick<ScientificFilm, "study">) {
   switch (study) {
+    case "silence": return <SilenceFilm index={1} fraction={.7} />;
     case "relay": return <RelayFilm index={1} fraction={.85} />;
     case "letters": return <LetterFilm index={1} fraction={1} />;
     case "clock": return <ClockFilm index={1} fraction={0} />;
@@ -114,11 +117,25 @@ for (const f of collection) {
     all.set(link, record);
     if (volumeOf(f) === "I") volume.set(link, record);
   });
-  if (f.study === "letters" || f.study === "relay") {
-    const response = f.study === "relay";
+  if (f.study === "letters" || f.study === "relay" || f.study === "silence") {
     const track = commentaryFor(f);
     save("commentary.txt", [f.title + " · Director’s commentary", ...track.moments.map((m,i) =>
       cues[i].label + " · " + m.title + "\n" + m.direction + "\n" + m.note + "\n" + m.source), citation, f.rights].join("\n\n") + "\n");
+  }
+  if (f.study === "silence") {
+    save("decay.svg", renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width="660" height="450" viewBox="0 0 660 450" fontFamily="Arial, sans-serif">
+      <title>Signal &amp; Silence · Relative cyclic AMP</title>
+      <desc>Production stops halfway through. The amber curve has twice the first-order clearance rate of the dashed silver curve.</desc>
+      <rect width="660" height="450" fill="#faf6e9" />
+      <Trace input={3} rate={2} />
+      <text x="22" y="316" fontSize="21">009 + 010 · Relative cyclic AMP</text>
+      <text x="22" y="348" fontSize="16">Production falls from 3 to 0 at the cut. Each film lasts one model unit.</text>
+      <text x="22" y="376" fontSize="16">First-order clearance · Amber 2, dashed silver 1. Illustrative values.</text>
+      <text x="22" y="422" fontSize="15">{url}</text>
+    </svg>));
+  }
+  if (f.study === "letters" || f.study === "relay") {
+    const response = f.study === "relay";
     save(response ? "response.svg" : "receptors.svg", renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" fontFamily="sans-serif">
       <title>{response ? "Two sites for cyclic AMP" : "Two bound complexes"}</title><desc>{f.annotations[2].text}</desc>
       <rect width="960" height="690" fill="#faf6e9" />

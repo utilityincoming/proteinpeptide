@@ -11,7 +11,7 @@ import hall from "../cinema.module.css";
 import s from "./classroom.module.css";
 
 export const metadata = pageMetadata("Molecular Cinema Classroom",
-  "Teach molecular biology through nine films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
+  "Teach molecular biology through ten films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
   "/cinema/classroom");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I and II" },
@@ -38,7 +38,7 @@ export default function Classroom() {
     </div></header>
     {pathways.map(({ id, title, lessons, question, synthesis }, i) => <section key={id} id={id} className={s.path}>
       <header>
-        <small>Pathway 0{i+1} / {id === "loops" || id === "relay" ? "Volume II" : id === "signals" ? "Volumes I and II" : "Volume I"}</small>
+        <small>Pathway 0{i+1} / {id === "loops" || id === "relay" || id === "silence" ? "Volume II" : id === "signals" ? "Volumes I and II" : "Volume I"}</small>
         <h2>{title}</h2>
         <p className={s.question}>{question}</p>
         <div className={s.links}><PrintEdition id={id} /><a href={"#key-" + id}>Read answer key ↓</a></div>

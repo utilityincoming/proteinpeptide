@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  silence: [
+    { title: "After the source", direction: "Watch the center go dark before the edges.",
+      note: "I borrowed the amber of Film 009 and took away its source. The rings linger because stopping production leaves a pool of messenger to clear.", pdb: "1PTW", source: "https://www.ncbi.nlm.nih.gov/books/NBK10794/" },
+    { title: "The missing instant", direction: "Look for the gap in the ring.",
+      note: "We have the product in a crystal. I drew the opening to connect two chemical states. The silver arcs describe a change in connectivity, with no claim about the path of individual atoms.", pdb: "1PTW", source: "https://pubmed.ncbi.nlm.nih.gov/14609333/", point: [480,265] },
+    { title: "Room tone", direction: "Follow one amber ring until it opens.",
+      note: "I let the whole field fade together for the closing line. Optical measurements can separate local signals that disappear in a wide shot.", pdb: "1PTW", source: "https://pubmed.ncbi.nlm.nih.gov/32846156/" },
+  ],
   relay: [
     { title: "The stationary messenger", direction: "Keep your eye on the copper loop above the membrane.",
       note: "I kept the color of vasopressin from Film 007. The loop stays on the far side while the lettering changes below. The next crystal picks up the story at the enzyme.", pdb: "1AZS", source: "https://www.rcsb.org/structure/7KH0", point: [480,210] },
