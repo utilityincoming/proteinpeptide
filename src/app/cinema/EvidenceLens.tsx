@@ -94,11 +94,13 @@ export function CuttingRoom({ cards }: { cards: LensCard[] }) {
     return () => window.removeEventListener("hashchange", sync);
   }, [cards]);
   return <>
-    <label className={s.pick}>Choose a film
-      <select value={card.number} onChange={e => { location.hash = "film-" + e.target.value; }}>
-        {cards.map(c => <option key={c.slug} value={c.number}>{c.number} · {c.title}</option>)}
-      </select>
-    </label>
+    <nav className={s.pick} aria-label="Choose a film">
+      {cards.map(c => <a key={c.slug} id={"film-" + c.number} href={"#film-" + c.number}
+        title={c.title} aria-label={c.number + " · " + c.title} aria-current={card === c ? "location" : undefined}>
+        {c.number}
+      </a>)}
+    </nav>
+    <p aria-live="polite">{card.number} · {card.title}</p>
     <EvidenceLens key={card.slug} card={card} studio />
   </>;
 }

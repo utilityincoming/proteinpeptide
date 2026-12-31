@@ -689,13 +689,13 @@ try {
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await lens.getByRole("link", { name: /The Cutting Room/ }).click();
     await page.waitForURL(origin + "/cinema/cutting-room#film-012");
-    const picker = page.getByRole("combobox", { name: "Choose a film" });
-    await page.waitForFunction(() => document.querySelector("main select")?.value === "012");
-    assert.equal(await picker.locator("option").count(), 12);
+    const picker = page.getByRole("navigation", { name: "Choose a film" });
+    await picker.locator('#film-012[aria-current="location"]').waitFor();
+    assert.equal(await picker.getByRole("link").count(), 12);
     const questions = new Set();
     for (let i = 1; i <= 12; i++) {
       const number = String(i).padStart(3, "0");
-      await picker.selectOption(number);
+      await picker.locator("#film-" + number).press("Enter");
       await lens.getByText("Evidence Lens / Film " + number).waitFor();
       questions.add(await lens.locator("h2").innerText());
       const cardPath = await lens.getByRole("link", { name: /Evidence card/ }).getAttribute("href");

@@ -13,7 +13,7 @@
 .lens h2 { font-size: clamp(1.7rem, 4vw, 3rem); margin: 1rem 0; line-height: 1.1; }
 .tabs, .row, .refs { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
 .tabs { gap: 2px; }
-.lens button, .lens select, .pick select { cursor: pointer; min-height: 44px; padding: .45rem .8rem; border: 1px solid currentColor; font-size: 1rem; }
+.lens button, .lens select { cursor: pointer; min-height: 44px; padding: .45rem .8rem; border: 1px solid currentColor; font-size: 1rem; }
 .tabs button { flex: 1; }
 .lens button[aria-pressed=true], .lens.lens button:hover { color: white; background: #164846; }
 .lens button:focus-visible, .lens input:focus-visible, .lens select:focus-visible { outline: 3px solid #ae4b0e; outline-offset: 2px; }
@@ -27,8 +27,12 @@
 .lens a { padding-block: .5rem; }
 .lens > .row { margin-block: 1rem; }
 .lens input { display: block; width: 100%; min-height: 44px; accent-color: #164846; }
-.pick { display: grid; gap: .5rem; margin-top: 1.75rem; }
-.pick select { min-width: 0; width: 100%; color: #172334; background: #fff5df; }
+.pick { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 3px; margin-top: 1.75rem; }
+.pick a { display: grid; place-items: center; min-height: 46px; scroll-margin-top: 10rem; background: #22374a; color: #fff1d6; font: 600 .95rem ui-monospace, monospace; }
+.pick a[aria-current], .pick a:hover { color: #142339; background: #ffcd80; }
+@media (min-width: 48rem) {
+  .pick { grid-template-columns: repeat(12,minmax(0,1fr)); }
+}
 @media (max-width: 33rem) {
   .tabs button { font-size: .875rem; padding: .25rem; }
 }
