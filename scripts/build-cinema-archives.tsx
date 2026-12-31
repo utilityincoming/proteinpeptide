@@ -1,3 +1,5 @@
+import { Frame } from "../src/app/cinema/the-chemical-conversation/Frame";
+import { movements, plateUrl } from "../src/lib/cinema-volume-two";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import { films, type ScientificFilm } from "../src/lib/cinema";
@@ -112,3 +114,9 @@ for (const f of films) {
   }
 }
 writeFileSync("public/cinema-archives/volume-i.ris", ris(volume));
+
+// Keep Volume II teaching plates separate from the Volume I citation collection.
+movements.forEach((_, index) => {
+  const figure = <Frame index={index} fraction={index === 0 ? .62 : index === 1 ? 1 : .8} plate />;
+  writeFileSync("public" + plateUrl(index), renderToStaticMarkup(figure));
+});
