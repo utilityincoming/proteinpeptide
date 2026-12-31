@@ -1,0 +1,18 @@
+.panel { margin: 1.2rem auto; border-block: 1px solid var(--line); font-size: 1rem; }
+.bar, .cues { display: flex; align-items: center; flex-wrap: wrap; gap: 0 1.25rem; }
+.bar a, .panel button { display: inline-flex; align-items: center; min-height: 44px; }
+.panel > .bar { justify-content: space-between; padding-block: .35rem; }
+.panel > .bar button:first-child { color: var(--accent); font-weight: 600; }
+.cues { gap: .5rem; margin: .5rem 0 1.25rem; }
+.cues button { justify-content: center; flex: 1; padding: .25rem; border: 1px solid var(--line); font: 600 .9rem ui-monospace, monospace; text-decoration: none; }
+.panel .cues button[aria-pressed="true"] { background: var(--accent); color: #101412; }
+.note { padding-left: 1rem; border-left: 2px solid var(--accent); }
+.note .direction { font: 1.35rem/1.35 var(--font-serif, Georgia, serif); font-style: italic; }
+.evidence { margin-top: 1.25rem; padding: 1rem; background: #0003; }
+.evidence p { max-width: 68ch; }
+@media (min-width: 48rem) {
+  .panel:has(.note) { display: grid; gap: 0 2rem; grid-template-columns: 1fr 1fr; padding-bottom: 1.25rem; }
+  .bar, .cues { grid-column: 1 / -1; }
+  .evidence { margin: 0; }
+  .note { align-self: start; }
+}

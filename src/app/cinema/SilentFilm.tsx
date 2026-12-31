@@ -1,6 +1,8 @@
 "use client";
 
 import { ShotSound, type Sound } from "./ProjectorSound";
+import { Commentary, FrameMarker, type CommentaryOptions } from "./Commentary";
+import type { CommentaryTrack } from "@/lib/cinema-commentary";
 import { InsulinFilm } from "./InsulinPrint";
 import { useEffect, useState } from "react";
 import type { ScientificFilm } from "@/lib/cinema";
@@ -9,9 +11,12 @@ import { RecognitionFilm } from "./RecognitionFilm";
 import { ground, membrane, neutrophil, ribbon, signal } from "./DefensePrint";
 import s from "./cinema.module.css";
 
-export function SilentFilm({ shots, duration, study, projection }: {
+export function SilentFilm({ shots, duration, study, projection, track, commentary }: {
+  track: CommentaryTrack; commentary?: CommentaryOptions;
   projection?: { sound: Sound; lines: string[]; advance: () => void };
   study: ScientificFilm["study"]; shots: ScientificFilm["annotations"]; duration: number }) {
+  const [enabled, setEnabled] = useState(false);
+  const options = commentary ?? { track, enabled, toggle: () => setEnabled(!enabled) };
   const [time, setTime] = useState(0);
   const [playing, setPlaying] = useState(Boolean(projection));
   const ended = time === duration;
@@ -60,6 +65,7 @@ export function SilentFilm({ shots, duration, study, projection }: {
           <g transform={`translate(480 305) scale(${closeUp}) translate(-480 ${-305 + (index === 0 ? -50 * (1-progress) : 11 * progress)})`}>{ribbon}</g>
         </>}
       </> : <RecognitionFilm index={index} fraction={fraction} />}
+      {options.enabled && !running && <FrameMarker point={track.moments[index].point} />}
     </svg>
     <div className={s.controls}>
       <button type="button" onClick={() => {
@@ -76,6 +82,11 @@ export function SilentFilm({ shots, duration, study, projection }: {
         {projection.lines[index]}
       </p>}
     </> : <p aria-live="polite"><strong>Shot {index + 1}.</strong> {shot.text}</p>}
+    <Commentary options={options} index={index} time={time} frozen={!running}
+      pause={() => setPlaying(false)} resume={() => {
+        if (ended) setTime(0);
+        setPlaying(true);
+      }} jump={i => seek(track.moments[i].at)} />
     <details>
       <summary>Transcript and shot selection</summary>
       {shots.map(({seconds, text}, i) => <div key={seconds} className={s.cue}>

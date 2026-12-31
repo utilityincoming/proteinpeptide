@@ -212,7 +212,31 @@ try {
       await short.locator("summary").click();
       await short.getByRole("button", { name: "Seek to 8 seconds" }).press("Enter");
       assert.equal(await position.inputValue(), "8");
+      const comments = short.locator("[data-commentary]");
+      const toggle = comments.getByRole("button", { name: /Director’s commentary/ });
+      assert.equal(await toggle.getAttribute("aria-expanded"), "false");
+      await toggle.press("Enter");
+      const markers = short.locator("[data-frame-marker]");
+      assert.equal(await markers.count(), 1);
+      const codes = {
+        "peptide-recognition": ["3IOL", "6X18", "6X18"],
+        "molecular-defense": ["2K6O", "5NNM", "2K6O"],
+        "molecular-clock": ["7CZ5", "7CZ5", "3HHR"],
+        "the-messenger": ["1ZNJ", "1ZNJ", "6PXV"],
+      }[slug];
+      for (const i of [0, 2, 1]) {
+        await comments.getByRole("button", { name: ["0:00", "0:08", "0:16"][i], exact: true }).press("Enter");
+        assert.equal(await position.inputValue(), String(i * 8));
+        assert.ok(await comments.locator('a[href="https://www.rcsb.org/structure/' + codes[i] + '"]').isVisible());
+      }
+      await comments.getByRole("button", { name: "Resume film" }).click();
+      await comments.getByRole("button", { name: "Freeze frame" }).click();
+      assert.equal(await markers.count(), 1);
+      await comments.getByRole("button", { name: "0:08" }).click();
+      await short.screenshot({ path: "cinema-screens/commentary-" + slug + width + ".png" });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
       await checkRoom(slug);
+      await toggle.click();
       assert.equal(await position.inputValue(), "8");
       if (slug === "molecular-clock") {
         assert.ok(await short.getByText("Later sleep", { exact: true }).isVisible());
@@ -296,10 +320,16 @@ try {
       contentType: "application/javascript",
       body: `window.YT = {Player: class {
         constructor(frame, {events}) {
+          this.events = events;
+          this.time = 0;
           window.endArchive = () => events.onStateChange({data: 0});
           events.onReady({target: this});
         }
-        playVideo() {}
+        playVideo() { this.events.onStateChange({data: 1}); }
+        pauseVideo() { this.events.onStateChange({data: 2}); }
+        getCurrentTime() { return this.time; }
+        getDuration() { return 900; }
+        seekTo(seconds) { this.time = seconds; }
         destroy() {}
       }};
       window.onYouTubeIframeAPIReady();`,
@@ -307,9 +337,18 @@ try {
     await room.getByRole("button", { name: "Play all six" }).click();
     for (const movie of ["u9dhO0iCLww", "sD6vyfTtE4U"]) {
       await room.locator('iframe[src*="' + movie + '"]').waitFor();
+      const notes = room.locator("[data-commentary]");
+      if (movie === "u9dhO0iCLww") await notes.getByRole("button", { name: /Director’s commentary/ }).click();
+      await notes.getByRole("button", { name: "Freeze frame" }).click();
+      const cue = movie === "u9dhO0iCLww" ? "5:00" : "Middle";
+      await notes.getByRole("button", { name: cue, exact: true }).click();
+      const code = movie === "u9dhO0iCLww" ? "1IBM" : "1VII";
+      await notes.getByRole("link", { name: "PDB " + code }).waitFor();
+      await notes.getByRole("button", { name: "Resume film" }).click();
       await page.evaluate(() => window.endArchive());
     }
     await room.getByText(/Film 003 · The Art of Recognition/).waitFor();
+    await room.locator("[data-commentary]").getByRole("link", { name: "PDB 3IOL" }).waitFor();
     await room.getByRole("button", { name: "Stop", exact: true }).click();
     await page.close();
   }

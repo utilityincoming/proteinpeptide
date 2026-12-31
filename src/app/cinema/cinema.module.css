@@ -72,7 +72,7 @@
 .reel + .controls input { flex: 1; min-width: 4rem; width: 0; accent-color: var(--accent); min-height: 44px; }
 .reel + .controls span { font-variant-numeric: tabular-nums; margin: 0; }
 @media (prefers-reduced-motion: reduce) {
-  .reel > g { transform: none; }
+  .reel > g:not([data-frame-marker]) { transform: none; }
 }
 
 .order { display: flex; flex-wrap: wrap; gap: .35rem; align-items: center; border-block: 1px solid var(--line); padding: .5rem 0; margin-top: 1.5rem; }

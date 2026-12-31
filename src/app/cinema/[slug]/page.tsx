@@ -1,3 +1,4 @@
+import { commentaryFor } from "@/lib/cinema-commentary";
 import { ScreeningRoom } from "../ScreeningRoom";
 import { SilentFilm } from "../SilentFilm";
 import { FoldStudy } from "../FoldStudy";
@@ -57,8 +58,8 @@ export default async function Screening(props: Props) {
         <h2 className={s.film}>{f.original}</h2>
         <ScreeningRoom key={f.slug} title={"Film " + f.number + " · " + f.title}>
         {f.video.provider === "original" ?
-          <SilentFilm key={f.slug} study={f.study} shots={f.annotations} duration={f.video.duration} /> : <>
-        <ScientificVideo video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
+          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} shots={f.annotations} duration={f.video.duration} /> : <>
+        <ScientificVideo track={commentaryFor(f)} video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
         </ScreeningRoom>
