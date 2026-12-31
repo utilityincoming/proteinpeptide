@@ -78,21 +78,30 @@ function print(f: ScientificFilm, poster: boolean) {
   </svg>);
 }
 
-function ris(records: Map<string, string>) {
-  return Array.from(records, ([url, title]) => "TY  - ELEC\nTI  - " + title + "\nUR  - " + url + "\nER  - \n").join("\n").replaceAll("\n", "\r\n");
+type WebReference = { title: string; year?: string };
+
+function ris(records: Map<string, WebReference>) {
+  return Array.from(records, ([url, { title, year }]) => [
+    "TY  - ELEC", "TI  - " + title,
+    ...(year ? ["PY  - " + year, "AU  - ProteinPeptide"] : []),
+    "UR  - " + url, "ER  - ", "",
+  ].join("\r\n")).join("\r\n");
 }
 
 mkdirSync("public/cinema-archives", { recursive: true });
-const volume = new Map<string, string>();
+const volume = new Map<string, WebReference>();
 for (const f of films) {
   const { base, cues, label, citation, url, references } = archiveEntry(f);
   const save = (name: string, content: string) => writeFileSync("public" + base + name, content);
   save("poster.svg", print(f, true));
   save("figure.svg", print(f, false));
-  const records = new Map<string, string>();
-  records.set(url, f.title + " · Molecular Cinema, Film " + f.number + " [screening notes]\nPY  - " + f.published.slice(0,4) + "\nAU  - ProteinPeptide");
-  for (const ref of references) records.set(ref.url, ref.title);
-  records.forEach((title, link) => volume.set(link, title));
+  const records = new Map<string, WebReference>();
+  records.set(url, {
+    title: f.title + " · Molecular Cinema, Film " + f.number + " [screening notes]",
+    year: f.published.slice(0, 4),
+  });
+  for (const ref of references) records.set(ref.url, ref);
+  records.forEach((record, link) => volume.set(link, record));
   save("references.ris", ris(records));
   save("notes.txt", [f.title + " · " + label, f.original, ...cues.map(c => c.label + "\n" + c.text +
     (c.narration ? "\nOptional narration — " + c.narration : "")), citation, f.rights].join("\n\n") + "\n");

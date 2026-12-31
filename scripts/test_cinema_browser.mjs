@@ -366,7 +366,9 @@ try {
     await record.screenshot({ path: "cinema-screens/archives-entry-" + width + ".png" });
     if (width === 1440) {
       const files = await page.locator('a[download][href^="/cinema-archives/"]').evaluateAll(nodes => nodes.map(a => a.href));
-      assert.equal(new Set(files).size, 35);
+      assert.equal(new Set(files).size, 29);
+      assert.equal(files.filter(url => url.endsWith(".svg")).length, 12);
+      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 4);
       for (const url of files) {
         const response = await page.request.get(url);
         assert.equal(response.status(), 200, url);
