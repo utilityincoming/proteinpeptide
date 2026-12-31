@@ -126,3 +126,5 @@
 @media (max-width: 28rem) {
   .order a:first-child { flex-basis: 100%; justify-items: start; }
 }
+
+.hall [data-study="conversation"] { --accent: #ffad78; --stock: #08182f; --ink: #18555f; }

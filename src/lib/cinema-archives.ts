@@ -1,8 +1,9 @@
-import type { ScientificFilm } from "./cinema";
+import { volumeOf, type ScientificFilm } from "./cinema";
 import { commentaryFor } from "./cinema-commentary";
 import { absoluteUrl } from "./site";
 
 export const plates = {
+  conversation: ["Two faces of a receptor", "Vasopressin binds the V2 receptor on the blood side of a kidney cell.", "The receptor couples to Gs inside. The copper loop represents the peptide.", "Compare PDB 7KH0 · Human vasopressin receptor complex"],
   translation: ["Reading a triplet", "Three bases of a messenger RNA codon face three bases of a tRNA anticodon.", "The strands run in opposite directions. The letters show an illustrative pairing.", "Compare the decoding center in PDB 1IBM"],
   folding: ["Contacts in the villin headpiece", "Each dot marks one position in HP35. The arcs connect phenylalanines", "that touch in the folded core. Arc height carries no distance information.", "PDB 1YRF · HP35 numbering"],
   recognition: ["Across the membrane", "The coral GLP-1 peptide reaches into the violet receptor bundle.", "The receptor couples to a G protein on the inner side of the membrane.", "Compare PDB 3IOL and 6X18"],
@@ -20,7 +21,7 @@ export function archiveEntry(f: ScientificFilm) {
   const base = "/cinema-archives/" + f.slug + "-";
   const url = absoluteUrl("/cinema/" + f.slug);
   const citation = "ProteinPeptide (" + f.published.slice(0, 4) + "). " + f.title +
-    ". Molecular Cinema, Volume I, Film " + f.number + " [screening notes]. " + url;
+    ". Molecular Cinema, Volume " + volumeOf(f) + ", Film " + f.number + " [screening notes]. " + url;
   const cues = video.provider === "original"
     ? f.annotations.map(({ seconds, text }, i) => ({
         label: timestamp(seconds), text, narration: video.narration[i],

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
-import { films } from "@/lib/cinema";
+import { collection, volumeOf } from "@/lib/cinema";
 import { archiveEntry } from "@/lib/cinema-archives";
 import { pageMetadata } from "@/lib/site";
 import { Trail } from "../Exhibition";
@@ -9,29 +9,30 @@ import s from "../cinema.module.css";
 import a from "./archives.module.css";
 
 export const metadata = pageMetadata("The Molecular Cinema Archives",
-  "Download posters, scientific figures, transcripts, viewing guides and citation files for all six films in Molecular Cinema, Volume I.",
+  "Download posters, scientific figures, transcripts, viewing guides and citation files for seven films across both volumes of Molecular Cinema.",
   "/cinema/archives");
 metadata.openGraph.images = metadata.twitter.images = [
-  { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volume I" },
+  { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I and II" },
 ];
 
 export default function Archives() {
   return <div className={s.hall}>
     <EditorialJsonLd type="CollectionPage" metadata={metadata} parent={{ name: "Molecular Cinema", path: "/cinema" }}
-      parts={films.map(f => "/cinema/" + f.slug)} />
+      parts={collection.map(f => "/cinema/" + f.slug)} />
     <header className={s.wrap}>
       <Trail title="Archives" />
-      <small>Volume I · Study collection</small>
+      <small>Volumes I and II · Study collection</small>
       <h1>The Molecular Cinema Archives</h1>
-      <p className={s.deck}>Six films for the classroom.</p>
+      <p className={s.deck}>Seven films for the classroom.</p>
       <p>Take a poster to the print room, bring a figure into a lesson or read a film shot by shot. The SVG prints stay sharp at any size.</p>
       <nav className={a.index} aria-label="Archive index" id="index">
-        {films.map(f => <a key={f.slug} href={"#film-" + f.number}><small>{f.number}</small>{f.title}</a>)}
+        {collection.map(f => <a key={f.slug} href={"#film-" + f.number}><small>{f.number}</small>{f.title}</a>)}
       </nav>
+      <p><a download href="/cinema-archives/collection.ris">Download both volumes (RIS) ↓</a></p>
       <a download href="/cinema-archives/volume-i.ris">Download all Volume I references (RIS) ↓</a>
     </header>
     <div className={a.paper}><div className={s.wrap}>
-      {films.map(f => {
+      {collection.map(f => {
         const { plate, base, label, cues, citation, references } = archiveEntry(f);
         const original = f.video.provider === "original";
         return <section key={f.slug} id={"film-" + f.number} className={a.entry} aria-labelledby={f.slug}>
@@ -40,7 +41,7 @@ export default function Archives() {
             <a download href={base + "poster.svg"}>Film {f.number} poster (SVG) ↓</a>
           </div>
           <div>
-            <small>Film {f.number} · {f.yearLabel} {f.year}</small>
+            <small>Volume {volumeOf(f)} · Film {f.number} · {f.yearLabel} {f.year}</small>
             <h2 id={f.slug}>{f.title}</h2>
             <p><cite>{f.original}</cite> · {f.institution}</p>
             <figure className={a.figure}>
@@ -49,6 +50,7 @@ export default function Archives() {
                 <a download href={base + "figure.svg"}>Download figure (SVG) ↓</a>
               </figcaption>
             </figure>
+            {f.study === "conversation" && <p><a download href={base + "commentary.txt"}>Director’s commentary (TXT) ↓</a></p>}
             <details>
               <summary>{label}</summary>
               <p>{original ? "The film is silent. Each shot includes a visual description and the optional Projection Room narration." :

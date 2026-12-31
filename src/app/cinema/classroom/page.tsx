@@ -1,3 +1,4 @@
+import { collection } from "@/lib/cinema";
 import Image from "next/image";
 import Link from "next/link";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
@@ -10,19 +11,19 @@ import hall from "../cinema.module.css";
 import s from "./classroom.module.css";
 
 export const metadata = pageMetadata("Molecular Cinema Classroom",
-  "Teach molecular biology through six films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
+  "Teach molecular biology through seven films with guided screenings, interactive questions, printable study sheets and separate educator answer keys.",
   "/cinema/classroom");
 metadata.openGraph.images = metadata.twitter.images = [
-  { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volume I" },
+  { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I and II" },
 ];
 
 export default function Classroom() {
   return <div className={s.classroom}>
     <EditorialJsonLd type="CollectionPage" metadata={metadata} parent={{ name: "Molecular Cinema", path: "/cinema" }}
-      parts={pathways.flatMap(p => p.lessons.map(({ film }) => "/cinema/" + film.slug))} />
+      parts={collection.map(film => "/cinema/" + film.slug)} />
     <header className={hall.hall}><div className={hall.wrap}>
       <Trail title="Classroom" />
-      <small>Volume I · Guided screenings</small>
+      <small>Volumes I and II · Guided screenings</small>
       <h1>Molecular Cinema Classroom</h1>
       <p className={hall.deck}>Two films. One question.</p>
       <p>Choose a double feature. Read each viewing prompt, screen the film, then return to test your interpretation against the evidence.</p>
@@ -37,15 +38,16 @@ export default function Classroom() {
     </div></header>
     {pathways.map(({ id, title, lessons, question, synthesis }, i) => <section key={id} id={id} className={s.path}>
       <header>
-        <small>Pathway 0{i+1} / Volume I</small>
+        <small>Pathway 0{i+1} / {id === "signals" ? "Volumes I and II" : "Volume I"}</small>
         <h2>{title}</h2>
         <p className={s.question}>{question}</p>
         <div className={s.links}><PrintEdition id={id} /><a href={"#key-" + id}>Read answer key ↓</a></div>
       </header>
-      {lessons.map(({ film, guide, model }, j) => {
+      {lessons.map((lesson, j) => {
+        const { film, guide, model } = lesson;
         const { plate, base, url } = archiveEntry(film);
         const next = lessons[j+1]?.film;
-        return <article key={film.slug} id={"film-" + film.number} className={s.lesson}>
+        return <article key={film.slug} id={"anchor" in lesson ? lesson.anchor : "film-" + film.number} className={s.lesson}>
           <div>
             <small>{title} · Film {film.number}</small>
             <h3>{film.title}</h3>

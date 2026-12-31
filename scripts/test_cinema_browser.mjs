@@ -57,7 +57,7 @@ try {
         assert.equal(await page.locator("#program article").count(), 6);
         const years = page.locator('#timeline input[type="radio"]');
         await years.first().focus();
-        for (const [i, number] of ["006","005","001","002","004","003"].entries()) {
+        for (const [i, number] of ["006","005","001","002","004","003","007"].entries()) {
           if (i) await page.keyboard.press("ArrowRight");
           assert.ok(await years.nth(i).isChecked());
           assert.ok(await page.locator("#timeline").getByRole("link", { name: new RegExp("Film " + number) }).isVisible());
@@ -138,7 +138,7 @@ try {
       if (label === "atlas") {
         await discovery.locator("summary").press("Enter");
         const models = discovery.locator('details a[href*="#model-"]');
-        assert.equal(await models.count(), 18);
+        assert.equal(await models.count(), 20);
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
         await discovery.screenshot({ path: "cinema-screens/structures-" + width + ".png" });
         await discovery.getByRole("link", { name: /PDB 6X18/ }).press("Enter");
@@ -282,8 +282,13 @@ try {
     assert.equal(await order.locator('[aria-current="page"]').innerText(), "006");
     await credits.screenshot({ path: "cinema-screens/credits-" + width + ".png" });
     await credits.getByRole("link", { name: /Next/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/the-chemical-conversation#screen");
+    await order.locator('[aria-current="page"]').filter({ hasText: "007" }).waitFor();
+    await credits.getByRole("link", { name: /Next/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/protein-synthesis-1971#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "001" }).waitFor();
+    await credits.getByRole("link", { name: /Previous/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/the-chemical-conversation#screen");
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/the-messenger#screen");
     await order.getByRole("link", { name: /Film 003/ }).press("Enter");
@@ -312,6 +317,17 @@ try {
     await seek.press("ArrowLeft");
     await room.getByRole("button", { name: "Play", exact: true }).click();
     await room.getByText(/Film 004 · The Molecular Defense/).waitFor({ timeout: 5000 });
+    for (const number of ["005", "006", "007"]) {
+      await room.getByRole("button", { name: "Next →" }).click();
+      await room.getByText(new RegExp("Film " + number + " ·")).waitFor();
+    }
+    await room.getByRole("button", { name: "Pause" }).click();
+    await room.locator("summary").click();
+    await room.getByRole("button", { name: "Seek to 10 seconds" }).click();
+    assert.match(await room.locator("[data-caption]").innerText(), /vasopressin/);
+    await room.screenshot({ path: "cinema-screens/volume-ii-room-" + width + ".png" });
+    await room.getByRole("button", { name: "← Previous" }).click();
+    await room.getByText(/Film 006 · The Messenger/).waitFor();
     await room.getByRole("button", { name: "Stop", exact: true }).click();
     assert.deepEqual(requests, []);
 
@@ -334,7 +350,7 @@ try {
       }};
       window.onYouTubeIframeAPIReady();`,
     }));
-    await room.getByRole("button", { name: "Play all six" }).click();
+    await room.getByRole("button", { name: "Play all 7" }).click();
     for (const movie of ["u9dhO0iCLww", "sD6vyfTtE4U"]) {
       await room.locator('iframe[src*="' + movie + '"]').waitFor();
       const notes = room.locator("[data-commentary]");
@@ -352,10 +368,10 @@ try {
     await room.getByRole("button", { name: "Stop", exact: true }).click();
     await page.goto(origin + "/cinema/archives", { waitUntil: "networkidle" });
     const entries = page.locator('section[id^="film-"]');
-    assert.equal(await entries.count(), 6);
+    assert.equal(await entries.count(), 7);
     assert.equal(await page.locator("iframe").count(), 0);
     assert.equal(await entries.getByText("Viewing guide", { exact: true }).count(), 2);
-    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 4);
+    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 5);
     await page.screenshot({ path: "cinema-screens/archives-" + width + ".png", fullPage: true });
     await page.locator('a[href="#film-003"]').click();
     const record = page.locator("#film-003");
@@ -366,16 +382,20 @@ try {
     await record.screenshot({ path: "cinema-screens/archives-entry-" + width + ".png" });
     if (width === 1440) {
       const files = await page.locator('a[download][href^="/cinema-archives/"]').evaluateAll(nodes => nodes.map(a => a.href));
-      assert.equal(new Set(files).size, 29);
-      assert.equal(files.filter(url => url.endsWith(".svg")).length, 12);
-      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 4);
+      assert.equal(new Set(files).size, 36);
+      assert.equal(files.filter(url => url.endsWith(".svg")).length, 14);
+      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 5);
       for (const url of files) {
         const response = await page.request.get(url);
         assert.equal(response.status(), 200, url);
         const content = await response.text();
         assert.doesNotMatch(content, /<script|NaN|undefined/);
         if (url.endsWith(".svg")) assert.match(content, /^<svg .*<title>.+<\/title><desc>.+<\/desc>/s);
-        if (url.endsWith(".vtt")) assert.match(content, /^WEBVTT[\s\S]+00:00:16.000 --> 00:00:24.000/);
+        if (url.endsWith(".vtt")) {
+          assert.ok(content.startsWith("WEBVTT"));
+          assert.ok(content.includes(url.includes("chemical-conversation")
+            ? "00:00:20.000 --> 00:00:30.000" : "00:00:16.000 --> 00:00:24.000"));
+        }
         if (url.endsWith(".txt")) assert.match(content, /ProteinPeptide \(2026\)/);
         if (url.endsWith(".ris")) {
           const links = content.match(/^UR  - https:\/\/.+$/gm) ?? [];
@@ -387,8 +407,8 @@ try {
     }
     await page.goto(origin + "/cinema/classroom", { waitUntil: "networkidle" });
     const classroom = page.locator("main section");
-    assert.equal(await classroom.count(), 3);
-    assert.equal(await classroom.locator("article").count(), 6);
+    assert.equal(await classroom.count(), 4);
+    assert.equal(await classroom.locator("article").count(), 8);
     await page.screenshot({ path: "cinema-screens/classroom-" + width + ".png" });
     for (const lesson of await classroom.locator("article").all()) {
       await lesson.locator("fieldset button").first().click();
@@ -416,6 +436,12 @@ try {
         await page.emulateMedia({ media: "screen" });
         await page.evaluate(() => window.dispatchEvent(new Event("afterprint")));
       }
+    }
+    assert.equal(await page.locator("#film-003").count(), 1);
+    assert.equal(await page.locator("#signals #film-007").count(), 1);
+    for (const ref of ["/compounds/desmopressin", "/compounds/oxytocin", "/glossary"]) {
+      await page.goto(origin + ref);
+      assert.equal(await page.locator('aside a[href="/cinema/the-chemical-conversation#screen"]').count(), 1);
     }
     const premiere = "/cinema/the-chemical-conversation";
     await page.goto(origin + "/cinema", { waitUntil: "networkidle" });

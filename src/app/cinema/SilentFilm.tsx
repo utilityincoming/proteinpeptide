@@ -5,6 +5,7 @@ import { Commentary, FrameMarker, type CommentaryOptions } from "./Commentary";
 import type { CommentaryTrack } from "@/lib/cinema-commentary";
 import { InsulinFilm } from "./InsulinPrint";
 import { useEffect, useState } from "react";
+import { Frame } from "./the-chemical-conversation/Frame";
 import type { ScientificFilm } from "@/lib/cinema";
 import { ClockFilm } from "./ClockPrint";
 import { RecognitionFilm } from "./RecognitionFilm";
@@ -54,7 +55,8 @@ export function SilentFilm({ shots, duration, study, projection, track, commenta
   return <>
     <small>{projection ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "insulin" ? <InsulinFilm index={index} progress={progress} /> :
+      {study === "conversation" ? <Frame index={index} fraction={fraction} /> :
+        study === "insulin" ? <InsulinFilm index={index} progress={progress} /> :
         study === "clock" ? <ClockFilm index={index} fraction={fraction} /> : study === "defense" ? <>
         {ground}
         {index === 2 ? <>

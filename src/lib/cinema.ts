@@ -1,6 +1,8 @@
+import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two";
+
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -359,7 +361,43 @@ function validate(films: ScientificFilm[]) {
   return films;
 }
 
-export const films = validate([synthesis, folding, recognition, defense, clock, insulin]);
+const { film } = volumeTwo;
+export const conversation: ScientificFilm = {
+  ...film,
+  slug: film.path.split("/").pop()!,
+  study: "conversation",
+  metaTitle: "The Chemical Conversation · Vasopressin",
+  description: "Follow vasopressin from the pituitary to the kidney in a short film with director’s commentary, structural evidence and a classroom study guide.",
+  original: "Vasopressin · From nerve ending to water channel",
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  archive: { label: movements[1].credit, url: movements[1].source },
+  credits: "Original illustrations by ProteinPeptide.",
+  introduction: "A nerve ending releases a peptide. Far away, a kidney cell changes how readily it lets water through. What travels between them?",
+  history: "In 2021 a cryo-EM structure brought vasopressin, the V2 receptor and Gs into one view.",
+  topics: ["Vasopressin", "Receptor signaling", "Water transport"],
+  annotations: movements.map((m, i) => ({ seconds: i * shotSeconds, text: m.drawing })),
+  video: { provider: "original", duration, narration: movements.map(m => m.caption) },
+  structures: movements.slice(1).map(m => ({
+    id: m.source.split("/").pop()!, topic: m.credit.split(" · ")[1], stage: m.title, evidence: m.evidence,
+  })),
+  sources: [
+    ...movements.map(m => ({ title: m.credit, url: m.source })),
+    { title: "Physiology, Vasopressin", url: "https://www.ncbi.nlm.nih.gov/books/NBK526069/" },
+  ],
+  cast: [
+    { name: "Vasopressin", metaphor: "Copper ring", role: movements[1].caption, pdb: "7KH0", reading: "Disulfide bridge", href: "/glossary#disulfide-bridge" },
+    { name: "Aquaporin-2", metaphor: "Water pathway", role: movements[2].caption, pdb: "4NEF", reading: "Molecular atlas", href: "/molecular-atlas#cinema-strip" },
+  ],
+  limitations: ["The drawings simplify scale, timing and molecular shape. Each cut changes the viewpoint."],
+  rights: "Original silent film © 2026 ProteinPeptide. The diagrams are schematic.",
+  published: film.date, reviewed: film.date,
+};
+
+// Keep the original exhibition and its dedicated dynamic routes intact.
+export const films = [synthesis, folding, recognition, defense, clock, insulin];
+export const collection = validate([...films, conversation]);
+export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : "II";
+
 
 // A date belongs to the research or historical event, independently of the film's release.
 export const milestones = [
@@ -375,6 +413,8 @@ export const milestones = [
     text: "A family of NMR models revealed a bend in LL-37 in a micelle environment. Each model fits the measurements." },
   { film: recognition, year: 2017, heading: "Across a membrane", source: recognition.sources[0].url,
     text: "Cryo-electron microscopy brought GLP-1, its receptor and a G protein into one view. The signal could be traced from outside the cell to inside." },
+  { film: conversation, year: 2021, heading: "A message across the kidney cell", source: conversation.archive.url,
+    text: conversation.history },
 ].map(({ film, ...event }) => ({
   ...event, number: film.number, title: film.title, slug: film.slug, study: film.study,
 }));

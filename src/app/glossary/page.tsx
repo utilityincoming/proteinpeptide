@@ -1,4 +1,4 @@
-import { CinemaNote } from "@/components/CinemaDiscovery";
+import { CinemaNote, SignalNote } from "@/components/CinemaDiscovery";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { pageMetadata } from "@/lib/site";
 import { GlossaryDiagrams } from "@/components/EditorialDiagrams";
@@ -61,6 +61,7 @@ export default function GlossaryPage() {
               <dd className={definitionStyle}>
                 A covalent bond between the sulfur atoms of two cysteine side chains. It can join parts of one chain or two chains. The insulin figure on{" "}
                 <Link href="/basics#disulfide-bridge" className={linkStyle}>basics</Link> shows the three bridges in mature human insulin.
+                <SignalNote />
               </dd>
             </div>
             <div id="polypeptide" className={termStyle}>

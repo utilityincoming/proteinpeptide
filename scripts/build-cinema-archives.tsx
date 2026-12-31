@@ -2,7 +2,7 @@ import { Frame } from "../src/app/cinema/the-chemical-conversation/Frame";
 import { movements, plateUrl } from "../src/lib/cinema-volume-two";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
-import { films, type ScientificFilm } from "../src/lib/cinema";
+import { collection, volumeOf, type ScientificFilm } from "../src/lib/cinema";
 import { archiveEntry, timestamp } from "../src/lib/cinema-archives";
 import { Poster } from "../src/app/cinema/Poster";
 import { ClockFilm } from "../src/app/cinema/ClockPrint";
@@ -11,7 +11,7 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
@@ -27,6 +27,7 @@ function Diagram({ study }: Pick<ScientificFilm, "study">) {
     case "defense": return <>{defensePrint}
       <g fontSize="29" fill="white"><text x="72" y="70">LL-37</text><text x="610" y="496">Lipid bilayer</text></g>
     </>;
+    case "conversation": return <Frame index={1} fraction={1} />;
     case "translation": return <g textAnchor="middle">
       {["AUG","UAC"].map((row,i) => <g key={row} transform={"translate(0 " + (180+i*180) + ")"}
         fill={i ? "#82dbd6" : inks.translation} fontSize="44">
@@ -60,11 +61,11 @@ function print(f: ScientificFilm, poster: boolean) {
     viewBox={"0 0 960 " + height} fontFamily="Arial, sans-serif" fill={ink} role="img">
     <title>{poster ? f.title : plate[0]}</title><desc>{poster ? f.subtitle : plate.slice(1).join(" ")}</desc>
     <rect width="960" height={height} fill={poster ? "#171a17" : "#faf6e9"} />
-    <text x="42" y="54" fontSize="22" letterSpacing="3">MOLECULAR CINEMA   /   VOL. I</text>
+    <text x="42" y="54" fontSize="22" letterSpacing="3">MOLECULAR CINEMA   /   VOL. {volumeOf(f)}</text>
     <text x="918" y="54" fontSize="22" textAnchor="end">{poster ? "FILM" : "SCHEMATIC"}   /   {f.number}</text>
     <path d="M42 79H918" stroke={ink} />
     {poster ? <>
-      <text x="38" y="212" fontSize="68" fontWeight="bold" letterSpacing="-2" fill="#fff8e5">{f.title}</text>
+      <text x="38" y="212" fontSize={f.study === "conversation" ? 59 : 68} fontWeight="bold" letterSpacing="-2" fill="#fff8e5">{f.title}</text>
       <text x="42" y="275" fontSize="27">{f.subtitle}</text>
       <g transform="translate(0 350)" color="#191e19" fill="black"><Poster study={f.study} /></g>
       <text x="42" y="1008" fontSize="32">{f.institution} · {f.yearLabel} {f.year}</text>
@@ -92,7 +93,8 @@ function ris(records: Map<string, WebReference>) {
 
 mkdirSync("public/cinema-archives", { recursive: true });
 const volume = new Map<string, WebReference>();
-for (const f of films) {
+const all = new Map<string, WebReference>();
+for (const f of collection) {
   const { base, cues, label, citation, url, references } = archiveEntry(f);
   const save = (name: string, content: string) => writeFileSync("public" + base + name, content);
   save("poster.svg", print(f, true));
@@ -103,7 +105,14 @@ for (const f of films) {
     year: f.published.slice(0, 4),
   });
   for (const ref of references) records.set(ref.url, ref);
-  records.forEach((record, link) => volume.set(link, record));
+  records.forEach((record, link) => {
+    all.set(link, record);
+    if (volumeOf(f) === "I") volume.set(link, record);
+  });
+  if (f.study === "conversation") {
+    save("commentary.txt", [f.title + " · Director’s commentary", ...movements.map((m,i) =>
+      cues[i].label + " · " + m.title + "\n" + m.commentary + "\n" + m.source), citation, f.rights].join("\n\n") + "\n");
+  }
   save("references.ris", ris(records));
   save("notes.txt", [f.title + " · " + label, f.original, ...cues.map(c => c.label + "\n" + c.text +
     (c.narration ? "\nOptional narration — " + c.narration : "")), citation, f.rights].join("\n\n") + "\n");
@@ -114,6 +123,7 @@ for (const f of films) {
   }
 }
 writeFileSync("public/cinema-archives/volume-i.ris", ris(volume));
+writeFileSync("public/cinema-archives/collection.ris", ris(all));
 
 // Keep Volume II teaching plates separate from the Volume I citation collection.
 movements.forEach((_, index) => {

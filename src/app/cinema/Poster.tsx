@@ -3,10 +3,12 @@ import { clockPrint } from "./ClockPrint";
 import { defensePrint } from "./DefensePrint";
 import { receptorPrint } from "./ReceptorPrint";
 import { CinemaPrint } from "@/components/CinemaPrint";
+import { Frame } from "./the-chemical-conversation/Frame";
 import type { ScientificFilm } from "@/lib/cinema";
 
 // Original print study. Three offset bands of ink suggest a helix bundle.
 export function Poster({ study }: Pick<ScientificFilm, "study">) {
+  if (study === "conversation") return <Frame index={1} fraction={1} />;
   if (study === "translation") return <CinemaPrint />;
   if (study !== "folding") {
     const prints = { recognition: receptorPrint, defense: defensePrint, clock: clockPrint, insulin: insulinPrint };
