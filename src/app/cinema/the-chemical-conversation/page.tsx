@@ -76,6 +76,7 @@ export default function Conversation() {
         </details>
         <Link href="/cinema/classroom#signals">Compare with GLP-1 recognition in Film 003 →</Link>
       </section>
+      <p><Link href="/cinema/the-second-messenger#screen">Film 009 · Follow the signal from Gs to protein kinase A →</Link></p>
       <p><Link href="/cinema/two-letters-apart#compare">Film 008 · Compare vasopressin with oxytocin →</Link></p>
       <ContinueScreening film={conversation} />
       <nav className={s.links} aria-label="Collection"><Link href="/cinema">← Molecular Cinema</Link><Link href="/cinema#volume-one">Volume I · Six films</Link></nav>

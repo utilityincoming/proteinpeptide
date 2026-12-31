@@ -32,6 +32,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    relay: ["A signal inside the cell", "Two views of the relay"],
     letters: ["Two peptide messengers", "Two bound complexes"],
     conversation: ["The messenger", "Water transport"],
     translation: ["Every molecule has a role.", "From choreography to coordinates."],
@@ -45,12 +46,13 @@ export default async function Screening(props: Props) {
     <EditorialJsonLd type="Article" metadata={cinemaMeta(f)} parent={{ name: "Molecular Cinema", path: "/cinema" }} citation={f.sources[0].url} />
     <div className={s.wrap}>
       <Trail title={f.title} />
-      <small>{f.study === "letters" && "Volume II / "}Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
+      <small>{(f.study === "letters" || f.study === "relay") && "Volume II / "}Film {f.number} / {f.institution} · {f.yearLabel} {f.year}</small>
       <h1>{f.title}</h1>
       <p className={s.deck}>{f.subtitle}</p>
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {f.study === "relay" && <a href="#pathway">Explore the signal</a>}
         {f.study === "letters" && <a href="#compare">Compare sequences</a>}
         {original ? <a href="#sources">Sources</a> : folding ? <a href="#fold">Contact map</a> : <a href="#theater">Translation theater</a>}
         <a href="#cast">{folding ? "Levels of structure" : "Molecular cast"}</a>
@@ -60,7 +62,7 @@ export default async function Screening(props: Props) {
         <h2 className={s.film}>{f.original}</h2>
         <ScreeningRoom key={f.slug} title={"Film " + f.number + " · " + f.title}>
         {f.video.provider === "original" ?
-          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} narration={f.study === "letters" ? f.video.narration : undefined} shots={f.annotations} duration={f.video.duration} /> : <>
+          <SilentFilm track={commentaryFor(f)} key={f.slug} study={f.study} narration={f.study === "letters" || f.study === "relay" ? f.video.narration : undefined} shots={f.annotations} duration={f.video.duration} /> : <>
         <ScientificVideo track={commentaryFor(f)} video={f.video} title={f.original} annotations={f.annotations}><Poster study={f.study} /></ScientificVideo>
         <p>Playback unavailable? <a href={f.archive.url}>Visit {f.archive.label} ↗</a></p>
         </>}
@@ -106,6 +108,7 @@ export default async function Screening(props: Props) {
         <h3>Film sources and rights</h3>
         {f.sources.map(ref => <p key={ref.url}><a href={ref.url}>{ref.title}</a></p>)}
         <p>{f.rights}</p>
+        {f.study === "relay" && <p><Link href="/cinema/classroom#relay">Compare the missing steps with Film 007 →</Link></p>}
         {f.study === "recognition" && <p><Link href="/cinema/classroom#signals">Compare GLP-1 with vasopressin in Film 007 →</Link></p>}
         <p><Link href={"/cinema/archives#film-" + f.number}>Film {f.number} in the Archives · Prints, notes and citations →</Link></p>
         <p>Published {f.published} · Editorial check {f.reviewed}</p>

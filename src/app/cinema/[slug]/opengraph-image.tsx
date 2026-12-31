@@ -12,6 +12,7 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
   const film = screeningPages.find(entry => entry.slug === slug);
   if (!film) notFound();
   const [label, accent, background, width, fontSize] = ({
+    relay: ["Cyclic AMP", "#ffbd56", "#071930", 540, 86],
     letters: ["Oxytocin and vasopressin", "#70e1cc", "#08182f", 535, 90],
     conversation: ["Vasopressin", "#ffad78", "#08182f", 540, 80],
     translation: ["Protein synthesis", "#efbc79", "#181c19", 500, 94],
@@ -38,7 +39,19 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
       <div style={{ display: "flex", width: 580, height: 630, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ display: "flex", width: 960, height: 540, flexShrink: 0 }}>
           {/* The social renderer only accepts native SVG elements inside the artwork. */}
-          {film.study === "letters" ?
+          {film.study === "relay" ?
+            <svg width="960" height="540" viewBox="0 0 960 540">
+              {[78,120,160,200,240].map(r => <circle key={r} cx="480" cy="270" r={r} fill="none" stroke="#284761" strokeWidth="2" />)}
+              {Array.from({ length: 23 }, (_, i) => {
+                const a = i * 2.4;
+                const r = 48 * Math.sqrt(i);
+                const cx = 480 + r * Math.cos(a), cy = 270 + r * Math.sin(a);
+                return <g key={i}>
+                  <circle cx={cx} cy={cy} r="32" fill={accent} opacity=".12" />
+                  <circle cx={cx} cy={cy} r="14" fill={accent} stroke="#ffe7ba" strokeWidth="3" />
+                </g>;
+              })}
+            </svg> : film.study === "letters" ?
             <svg width="960" height="540" viewBox="0 0 960 540">
               {pair.map(({color}, row) => <g key={color} transform={"translate(" + (row ? 587 : 351) + " 198)"}>
                 {[105,119,132].map(r => <circle key={r} r={r} fill="none" stroke={color} strokeOpacity=".35" strokeWidth="2" />)}

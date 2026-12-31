@@ -15,6 +15,18 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  relay: {
+    objective: "Locate the step that amplifies a signal and distinguish production from binding.",
+    before: "The hormone remains outside. What could carry its message inside?",
+    watch: "Pause at 00:12. Mark the source of the amber circles. At 00:20 mark their destination on the regulatory subunit.",
+    check: "Which step produces new cyclic AMP molecules?",
+    choices: ["Binding to PKA", "Conversion of ATP by adenylyl cyclase"],
+    correct: 1,
+    why: "Cyclase can turn over repeatedly. PKA binds the messenger that cyclase produces.",
+    discuss: "Would two binding sites in 1RGS tell us how many messengers one enzyme made?",
+    response: "The structure shows two occupied sites on a fragment. Estimating production requires a separate measurement of enzyme turnover.",
+    model: "1RGS", term: ["polypeptide", "Polypeptide"],
+  },
   letters: {
     objective: "Locate both sequence differences and distinguish structural evidence from binding measurements.",
     before: "Where would you look for a change in a peptide with a loop and a tail?",
@@ -170,6 +182,25 @@ export const pathways = [
         response: "This structure establishes one bound arrangement. It gives no direct comparison with another receptor.",
       } },
       lesson("letters"),
+    ],
+  },
+  {
+    id: "relay", title: "Between Two Frames",
+    question: "What happens between recognition at V2 and the water response in Film 007?",
+    synthesis: "Insert the three shots of Film 009 between recognition and response in Film 007. Label Gs, cyclase, cyclic AMP and PKA. Circle the step that can amplify the message. Leave a gap for the events that bring aquaporin-2 to the surface.",
+    lessons: [
+      { ...lesson("conversation"), anchor: "relay-007", guide: {
+        ...guides.conversation,
+        objective: "Find the missing steps between the two sides of the kidney cell.",
+        before: "Where is vasopressin when the cell responds?",
+        watch: "Pause at 00:10 and locate Gs. At 00:20 mark the new surface and name the channel.",
+        check: "Which partner connects the receptor to the next film?",
+        choices: ["Gs", "Aquaporin-2"] as [string, string], correct: 0 as const,
+        why: "Gs contacts the receptor. Aquaporin-2 carries water at the other surface.",
+        discuss: "Which messenger appears in the last caption without a scene showing how the cell makes it?",
+        response: "Cyclic AMP. The cut skips its production by adenylyl cyclase.",
+      } },
+      lesson("relay"),
     ],
   },
 ];

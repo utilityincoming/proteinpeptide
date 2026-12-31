@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -437,9 +437,55 @@ export const letters: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const relay: ScientificFilm = {
+  slug: "the-second-messenger", study: "relay", number: "009",
+  title: "The Second Messenger", subtitle: "One signal outside. Many messengers within.",
+  metaTitle: "The Second Messenger · How cyclic AMP carries a signal",
+  description: "Follow a signal from the V2 receptor to protein kinase A. Pause the film to explore Gs, adenylyl cyclase and cyclic AMP alongside two crystal structures.",
+  original: "The Second Messenger · A study in three movements",
+  archive: { label: "the binding sites for cyclic AMP", url: "https://www.rcsb.org/structure/1RGS" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "The hormone stays outside. How does a message reach the other side of the membrane? Step into the cut between the last two scenes of Film 007.",
+  history: "The pictures arrived in reverse order. In 1996 the Protein Data Bank released a view of cyclic AMP at its destination on a protein kinase. In 1998 came a view of the machinery that makes it. Run those pictures the other way and a story begins to take shape.",
+  credits: "Original animation and scientific diagrams by ProteinPeptide.",
+  topics: ["G proteins", "Cyclic AMP", "Protein kinase A"],
+  video: { provider: "original", duration: 24, narration: [
+    "Vasopressin stays outside. Its receptor activates a G protein just inside the cell.",
+    "Adenylyl cyclase makes cyclic AMP from ATP, over and over.",
+    "The new messenger binds the regulatory part of protein kinase A. The kinase can now phosphorylate targets.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "Activation. A copper loop settles on the V2 receptor. Below the membrane, the alpha subunit of Gs exchanges GDP for GTP." },
+    { seconds: 8, text: "Amplification. Gαs stimulates adenylyl cyclase. Amber circles spread out as the enzyme converts successive ATP molecules into cyclic AMP." },
+    { seconds: 16, text: "Response. Two amber circles settle into sites on a regulatory subunit of protein kinase A. A change in outline suggests relief of inhibition." },
+  ],
+  cast: [
+    { name: "Gαs", metaphor: "The switch", role: "When vasopressin binds V2, the receptor promotes exchange of GDP for GTP on the alpha subunit of Gs. GTP-bound Gαs stimulates adenylyl cyclase.", pdb: "1AZS", reading: "See the receptor in Film 007", href: "/cinema/the-chemical-conversation#model-7KH0" },
+    { name: "Adenylyl cyclase", metaphor: "The source", role: "An active enzyme can convert many ATP molecules into cyclic AMP and pyrophosphate. Repeated turnover can amplify a signal.", pdb: "1AZS", reading: "Study amplification", href: "/cinema/classroom#relay" },
+    { name: "Protein kinase A", metaphor: "The receiver", role: "Cyclic AMP binds the regulatory subunits of PKA. This relieves inhibition of catalytic activity, allowing phosphate transfer from ATP to target proteins.", pdb: "1RGS", reading: "Follow the kidney response", href: "/cinema/the-chemical-conversation#screen" },
+  ],
+  structures: [
+    { id: "1AZS", topic: "X-ray crystallography", stage: "Gαs and adenylyl cyclase", evidence: "Find Gαs against the soluble catalytic domains of adenylyl cyclase. The preparation includes forskolin and a GTP analogue. The receptor and membrane are outside this view." },
+    { id: "1RGS", topic: "X-ray crystallography", stage: "Cyclic AMP and PKA", evidence: "Look for two cyclic AMP molecules on a truncated regulatory subunit. The crystal shows their binding sites. The catalytic subunit and its targets are absent." },
+  ],
+  sources: [
+    { title: "Vasopressin at the V2 receptor · RCSB PDB 7KH0", url: "https://www.rcsb.org/structure/7KH0" },
+    { title: "The Gαs–cyclase complex · RCSB PDB 1AZS", url: "https://www.rcsb.org/structure/1AZS" },
+    { title: "Regulatory subunit of PKA · RCSB PDB 1RGS", url: "https://www.rcsb.org/structure/1RGS" },
+    { title: "Second messengers · NCBI Bookshelf", url: "https://www.ncbi.nlm.nih.gov/books/NBK10794/" },
+    { title: "Tesmer and colleagues · The catalytic domains of adenylyl cyclase", url: "https://pubmed.ncbi.nlm.nih.gov/9417641/" },
+  ],
+  limitations: [
+    "The drawings combine separate experiments. The number, speed and paths of the amber circles illustrate repeated production. They carry no measurement of concentration or gain.",
+    "We follow one branch of signaling and one regulatory subunit. Other targets, local barriers to diffusion and the breakdown of cyclic AMP by phosphodiesterases are outside the frame.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. Optional narration uses the browser’s voice.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const collection = validate([...films, conversation, letters]);
+export const collection = validate([...films, conversation, letters, relay]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : "II";
 
@@ -452,6 +498,8 @@ export const milestones = [
     text: "Researchers tracked sleep and blood hormone levels over 38 nights. When sleep began later, the growth hormone peak shifted too." },
   { film: synthesis, year: 1971, heading: "A field becomes a ribosome", source: synthesis.sources[0].url,
     text: "At Stanford, dancers took the parts of RNA, amino acids and the ribosome. A crowd made the steps of translation visible." },
+  { film: relay, year: 1996, heading: "Two seats for a messenger", source: relay.archive.url,
+    text: "The release of 1RGS revealed two binding sites for cyclic AMP in a fragment of a protein kinase A regulatory subunit." },
   { film: folding, year: 1997, heading: "Three helices in solution", source: "https://www.rcsb.org/structure/1VII",
     text: "An NMR study resolved the fold of a villin headpiece fragment. The model offers a point of comparison for a later simulation." },
   { film: defense, year: 2008, heading: "A bend in a defense peptide", source: defense.archive.url,
