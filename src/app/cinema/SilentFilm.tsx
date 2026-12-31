@@ -1,5 +1,6 @@
 "use client";
 
+import { FadeFilm } from "./FadeFilm";
 import { SilenceFilm } from "./SilenceFilm";
 import { Decay } from "./Decay";
 import { Trace } from "./Trace";
@@ -79,7 +80,8 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
   return <>
     <small>{audio ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "silence" ? <SilenceFilm index={index} fraction={fraction} /> :
+      {study === "fade" ? <FadeFilm index={index} fraction={fraction} /> :
+        study === "silence" ? <SilenceFilm index={index} fraction={fraction} /> :
         study === "relay" ? <RelayFilm index={index} fraction={fraction} /> :
         study === "letters" ? <LetterFilm index={index} fraction={fraction} /> :
         study === "conversation" ? <Frame index={index} fraction={fraction} /> :

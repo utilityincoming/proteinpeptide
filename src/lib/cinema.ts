@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -526,9 +526,54 @@ export const silence: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const fade: ScientificFilm = {
+  slug: "after-the-fade", study: "fade", number: "011",
+  title: "After the Fade", subtitle: "Where does a signal go when a receptor leaves the surface?",
+  metaTitle: "After the Fade · Vasopressin and endosomal signaling",
+  description: "Follow the V2 receptor into the cell. Compare vasopressin receptor complexes with Gs and β-arrestin 1, then examine the evidence for sustained signaling.",
+  original: "After the Fade · A study in three movements",
+  archive: { label: "V2 bound to β-arrestin 1", url: "https://www.rcsb.org/structure/7R0C" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "Film 010 ended when the amber light went out. This time, keep watching. A point of light appears deeper in the cell.",
+  history: "In 2023 researchers measured G protein activation at endosomes after stimulating the vasopressin V2 receptor. In 2025 another team found that signaling could persist even without arrestin-mediated receptor uptake. How long a hormone stayed bound mattered in their experiments.",
+  credits: "Original illustration and animation by ProteinPeptide.",
+  topics: ["Vasopressin", "Endosomes", "β-arrestin 1"],
+  video: { provider: "original", duration: 24, narration: [
+    "Look again. At the surface, the vasopressin receptor can recruit a partner called arrestin.",
+    "The membrane curves inward. A small vesicle carries the receptor into the cell.",
+    "Researchers detected G protein activity at endosomes. The message had changed its address.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "Departure. The closing words of Film 010 fade. A violet partner meets the teal V2 receptor as the membrane bends inward." },
+    { seconds: 8, text: "Descent. A vesicle moves into the cell. The copper hormone faces the interior of the vesicle. The violet partner fades from the drawing." },
+    { seconds: 16, text: "Persistence. After a cut to an endosome, an amber light appears on its cytoplasmic side. The message had changed its address." },
+  ],
+  cast: [
+    { name: "Vasopressin and V2", metaphor: "The copper loop and the teal bundle", role: "The hormone binds the outer face of V2. When a patch of membrane folds inward and pinches off, that face lines the vesicle interior.", pdb: "7KH0", reading: "Track the hormone in Film 007", href: "/cinema/the-chemical-conversation#screen" },
+    { name: "β-arrestin 1", metaphor: "The violet partner", role: "In one preparation, β-arrestin 1 contacts the intracellular loops and phosphorylated tail of V2. Arrestins can help recruit receptors into the cell.", pdb: "7R0C", reading: "Compare the trilogy", href: "/cinema/classroom#trilogy" },
+    { name: "Gs", metaphor: "The returning light", role: "V2 can activate Gs. The amber light here represents G protein activity detected near endosomes. The experiments address a different question from the structure of a bound complex.", pdb: "7KH0", reading: "Follow Gs in Film 009", href: "/cinema/the-second-messenger#pathway" },
+  ],
+  structures: [
+    { id: "7KH0", topic: "Cryo-electron microscopy", stage: "Vasopressin · V2 · Gs", evidence: "Look for the end of the Gαs helix in the intracellular cavity of V2. The model captures a bound complex. It cannot locate that complex in a living cell." },
+    { id: "7R0C", topic: "Cryo-electron microscopy", stage: "Vasopressin · V2 · β-arrestin 1", evidence: "Follow the receptor tail to the N-terminal lobe of β-arrestin 1. The preparation includes a stabilizing antibody fragment. A single structure cannot establish the order of recruitment or the duration of signaling." },
+  ],
+  sources: [
+    { title: "V2 and Gs · RCSB PDB 7KH0", url: "https://www.rcsb.org/structure/7KH0" },
+    { title: "V2 and β-arrestin 1 · RCSB PDB 7R0C", url: "https://www.rcsb.org/structure/7R0C" },
+    { title: "Endosomal G protein activation by V2 · 2023", url: "https://pubmed.ncbi.nlm.nih.gov/37855711/" },
+    { title: "Ligand dependence of sustained V2 signaling · 2025", url: "https://pubmed.ncbi.nlm.nih.gov/40136046/" },
+  ],
+  limitations: [
+    "This is one possible route. The cut skips vesicle delivery to an endosome. The violet fade leaves the fate of arrestin open. The amber light represents activity, with no measured intensity or timing.",
+    "Film 010 showed clearance of an existing pool of cyclic AMP. Here we follow an upstream source of signaling. Sustained signaling alone cannot establish where it occurs or whether a receptor had to move.",
+  ],
+  rights: "Original silent film © 2026 ProteinPeptide. Optional narration uses the browser’s voice.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const collection = validate([...films, conversation, letters, relay, silence]);
+export const collection = validate([...films, conversation, letters, relay, silence, fade]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : "II";
 
@@ -555,6 +600,8 @@ export const milestones = [
     text: conversation.history },
   { film: letters, year: 2022, heading: "Oxytocin meets its receptor", source: letters.archive.url,
     text: "The release of 7RYC made it possible to compare an oxytocin receptor complex with the earlier view of vasopressin at V2." },
+  { film: fade, year: 2023, heading: "A signal inside the cell", source: fade.sources[2].url,
+    text: "Researchers detected G protein activation at endosomes after V2 stimulation. Later work asked whether sustained signaling requires receptor uptake." },
 ].map(({ film, ...event }) => ({
   ...event, number: film.number, title: film.title, slug: film.slug, study: film.study,
 }));

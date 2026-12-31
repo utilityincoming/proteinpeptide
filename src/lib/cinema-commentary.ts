@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  fade: [
+    { title: "Hold the frame", direction: "Watch the last words of Film 010 disappear.",
+      note: "I held the old title card to carry a question across the cut. Clearing cyclic AMP tells us about the messenger. What became of the receptor that helped start the signal?", pdb: "7KH0", source: "https://www.rcsb.org/structure/7KH0" },
+    { title: "Inside out", direction: "Locate the copper loop on the inside of the circle.",
+      note: "The outside face of the membrane now lines the vesicle. I let violet fade so that you can follow the receptor. The drawing leaves open how long arrestin stays bound.", pdb: "7R0C", source: "https://www.rcsb.org/structure/7R0C" },
+    { title: "A different light", direction: "Look below the rim of the endosome.",
+      note: "Amber stood for cyclic AMP in the previous films. Here it marks local G protein activity. We cut across time and change the measurement. Persistence can also occur without arrestin-mediated uptake.", pdb: "7KH0", source: "https://pubmed.ncbi.nlm.nih.gov/37855711/" },
+  ],
   silence: [
     { title: "After the source", direction: "Watch the center go dark before the edges.",
       note: "I borrowed the amber of Film 009 and took away its source. The rings linger because stopping production leaves a pool of messenger to clear.", pdb: "1PTW", source: "https://www.ncbi.nlm.nih.gov/books/NBK10794/" },

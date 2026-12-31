@@ -1,3 +1,4 @@
+import { FadeFilm, Partners } from "../src/app/cinema/FadeFilm";
 import { SilenceFilm } from "../src/app/cinema/SilenceFilm";
 import { Trace } from "../src/app/cinema/Trace";
 import { RelayFilm } from "../src/app/cinema/RelayFilm";
@@ -16,12 +17,13 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
 function Diagram({ study }: Pick<ScientificFilm, "study">) {
   switch (study) {
+    case "fade": return <FadeFilm index={1} fraction={.3} />;
     case "silence": return <SilenceFilm index={1} fraction={.7} />;
     case "relay": return <RelayFilm index={1} fraction={.85} />;
     case "letters": return <LetterFilm index={1} fraction={1} />;
@@ -117,10 +119,21 @@ for (const f of collection) {
     all.set(link, record);
     if (volumeOf(f) === "I") volume.set(link, record);
   });
-  if (f.study === "letters" || f.study === "relay" || f.study === "silence") {
+  if (f.study === "letters" || f.study === "relay" || f.study === "silence" || f.study === "fade") {
     const track = commentaryFor(f);
     save("commentary.txt", [f.title + " · Director’s commentary", ...track.moments.map((m,i) =>
       cues[i].label + " · " + m.title + "\n" + m.direction + "\n" + m.note + "\n" + m.source), citation, f.rights].join("\n\n") + "\n");
+  }
+  if (f.study === "fade") {
+    save("partners.svg", renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width="960" height="690" viewBox="0 0 960 690" fontFamily="Arial, sans-serif">
+      <title>Vasopressin and V2 · Two interfaces</title>
+      <desc>Gs contacts V2 on the left. On the right, β-arrestin 1 contacts the receptor and its phosphorylated tail. Both partners face the cytoplasm.</desc>
+      <rect width="960" height="690" fill="#faf6e9" />
+      <Partners />
+      <text x="42" y="585" fontSize="23">011 · After the Fade / Two views of V2</text>
+      <text x="42" y="624" fontSize="21">Separate experiments. These schematics cannot establish a sequence of events.</text>
+      <text x="42" y="662" fontSize="18">{url}</text>
+    </svg>));
   }
   if (f.study === "silence") {
     save("decay.svg", renderToStaticMarkup(<svg xmlns="http://www.w3.org/2000/svg" width="660" height="450" viewBox="0 0 660 450" fontFamily="Arial, sans-serif">

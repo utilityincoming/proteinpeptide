@@ -14,9 +14,10 @@ const Short = dynamic(() => import("./SilentFilm").then(mod => mod.SilentFilm));
 type Entry = Pick<ScientificFilm, "slug" | "title" | "number" | "study" | "annotations" | "video"> & { track: CommentaryTrack };
 
 export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
-  const [paired, setPaired] = useState(false);
+  const [edition, setEdition] = useState<"all" | "pair" | "trilogy">("all");
   const pair = collection.filter(f => f.study === "relay" || f.study === "silence");
-  const program = paired ? pair : collection;
+  const trilogy = collection.filter(f => pair.includes(f) || f.study === "fade");
+  const program = edition === "trilogy" ? trilogy : edition === "pair" ? pair : collection;
   const [index, setIndex] = useState(-1);
   const [first, setFirst] = useState(0);
   const [enabled, setEnabled] = useState(false);
@@ -31,8 +32,8 @@ export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
     setIndex(index + 1);
   }, [index, program.length, release]);
 
-  function select(start: number, doubleFeature = false) {
-    setPaired(doubleFeature);
+  function select(start: number, selection: typeof edition = "all") {
+    setEdition(selection);
     if (start < 0) release();
     setIndex(start);
     setFirst(start);
@@ -64,17 +65,18 @@ export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
       {current.video.provider === "youtube"
         ? <ArchiveScreen commentary={commentary} key={current.slug} id={current.video.id} title={current.title} advance={advance} />
         : <Short track={current.track} commentary={commentary} key={current.slug} study={current.study} shots={current.annotations}
-            duration={current.video.duration} projection={{ paired, sound, lines: current.video.narration, advance }} />}
+            duration={current.video.duration} projection={{ paired: edition === "pair", sound, lines: current.video.narration, advance }} />}
       {sound.controls}
       <Link className={s.notes} prefetch={false} href={"/cinema/" + current.slug}>Leave for film notes →</Link>
     </ScreeningRoom> : <>
-      {index === program.length && <p role="status">{paired ? "End of Signal & Silence." : "End of the collection."} Thank you for watching.</p>}
+      {index === program.length && <p role="status">{edition === "trilogy" ? "End of The Signal Trilogy." : edition === "pair" ? "End of Signal & Silence." : "End of the collection."} Thank you for watching.</p>}
       <p>Watch the complete program or start with the original shorts. Films 001 and 002 connect to YouTube and use its audio and available captions. Narration uses your browser’s voice.</p>
       {sound.controls}
       <div className={s.launch}>
         <button type="button" onClick={() => select(0)}>Play all {collection.length}</button>
         <button type="button" onClick={() => select(originals)}>Originals only · {collection.reduce((seconds, f) => seconds + (f.video.provider === "original" ? f.video.duration : 0), 0)} s</button>
-        {pair.length === 2 && <button type="button" onClick={() => select(0, true)}>Signal &amp; Silence · 009 + 010</button>}
+        {pair.length === 2 && <button type="button" onClick={() => select(0, "pair")}>Signal &amp; Silence · 009 + 010</button>}
+        {trilogy.length === 3 && <button type="button" onClick={() => select(0, "trilogy")}>The Signal Trilogy · 009–011</button>}
       </div>
     </>}
   </section>;

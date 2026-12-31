@@ -15,6 +15,18 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  fade: {
+    objective: "Distinguish a receptor interface from a measurement of local signaling.",
+    before: "Could a messenger disappear while its source remains active elsewhere?",
+    watch: "At 00:08 locate the copper loop. At 00:16 look for the first amber pulse and mark which side of the endosome it occupies.",
+    check: "What evidence locates G protein activity at endosomes?",
+    choices: ["A structure of V2 bound to arrestin", "A local measurement of G protein activation"],
+    correct: 1,
+    why: "The structure identifies a binding interface. A measurement in cells can locate activity.",
+    discuss: "Does a prolonged response prove that the receptor moved?",
+    response: "No. Sustained signaling has also been observed without arrestin-mediated receptor uptake. Duration and location require different measurements.",
+    model: "7R0C", term: ["alpha-helix", "Alpha helix"],
+  },
   silence: {
     objective: "Separate the effect of stopping synthesis from the effect of clearing an existing pool.",
     before: "If the source stops, what happens to the molecules already present?",
@@ -228,6 +240,26 @@ export const pathways = [
         response: "Production and loss occur together. At the same amount, a larger clearance setting removes more messenger per unit time. After the cut the larger setting also removes a greater fraction.",
       } },
       lesson("silence"),
+    ],
+  },
+  {
+    id: "trilogy", title: "The Signal Trilogy",
+    question: "Can one local signal fade while another persists?",
+    synthesis: "Mark the source in 009, the loss of cyclic AMP in 010 and the site of G protein activation in 011. The first two films track a messenger. The third changes both location and measurement. A falling local concentration cannot rule out signaling elsewhere.",
+    lessons: [
+      { ...lesson("relay"), anchor: "trilogy-009", guide: {
+        ...guides.relay,
+        before: "What does each amber circle represent in the opening film?",
+        discuss: "Which measurement would reveal whether a local supply of cyclic AMP is growing?",
+        response: "Follow cyclic AMP concentration in the same region over time. A rise reflects net accumulation there.",
+      } },
+      { ...lesson("silence"), anchor: "trilogy-010", guide: {
+        ...guides.silence,
+        before: "If the amber circles disappear, what can we infer about the receptor?",
+        discuss: "What is missing from the single pool model when the third film begins?",
+        response: "The model has no spatial information. A local measurement is needed to distinguish activity at the surface from activity at endosomes.",
+      } },
+      lesson("fade"),
     ],
   },
 ];
