@@ -57,7 +57,7 @@ try {
         assert.equal(await page.locator("#program article").count(), 6);
         const years = page.locator('#timeline input[type="radio"]');
         await years.first().focus();
-        for (const [i, number] of ["006","005","001","009","002","010","013","004","003","007","008","011","012"].entries()) {
+        for (const [i, number] of ["006","005","001","009","002","014","010","013","004","003","007","008","011","012"].entries()) {
           if (i) await page.keyboard.press("ArrowRight");
           assert.ok(await years.nth(i).isChecked());
           assert.ok(await page.locator("#timeline").getByRole("link", { name: new RegExp("Film " + number) }).isVisible());
@@ -138,7 +138,8 @@ try {
       if (label === "atlas") {
         await discovery.locator("summary").press("Enter");
         const models = discovery.locator('details a[href*="#model-"]');
-        assert.equal(await models.count(), 30);
+        assert.equal(await models.count(), 31);
+        assert.equal(await models.filter({ hasText: "6OQR" }).getAttribute("href"), "/cinema/the-turning-point#model-6OQR");
         assert.equal(await models.filter({ hasText: "3J8Y" }).getAttribute("href"), "/cinema/eight-nanometers#model-3J8Y");
         assert.deepEqual(await models.filter({ hasText: "7R0C" }).evaluateAll(nodes => nodes.map(a => a.getAttribute("href"))),
           ["/cinema/after-the-fade#model-7R0C", "/cinema/the-missing-frame#model-7R0C"]);
@@ -310,8 +311,13 @@ try {
     await page.waitForURL(origin + "/cinema/eight-nanometers#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "013" }).waitFor();
     await credits.getByRole("link", { name: /Next/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/the-turning-point#screen");
+    await order.locator('[aria-current="page"]').filter({ hasText: "014" }).waitFor();
+    await credits.getByRole("link", { name: /Next/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/protein-synthesis-1971#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "001" }).waitFor();
+    await credits.getByRole("link", { name: /Previous/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/the-turning-point#screen");
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/eight-nanometers#screen");
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
@@ -426,7 +432,13 @@ try {
     }
     await room.getByRole("button", { name: "Finish" }).click();
     await room.getByText(/End of Volume II/).waitFor();
-    await room.getByRole("button", { name: "Play all 13" }).click();
+    await room.getByRole("button", { name: /A Step and a Turn/ }).click();
+    await room.getByText(/Film 013 · Eight Nanometers/).waitFor();
+    await room.getByRole("button", { name: "Next →" }).click();
+    await room.getByText(/Film 014 · The Turning Point/).waitFor();
+    await room.getByRole("button", { name: "Finish" }).click();
+    await room.getByText(/End of A Step and a Turn/).waitFor();
+    await room.getByRole("button", { name: "Play all 14" }).click();
     for (const movie of ["u9dhO0iCLww", "sD6vyfTtE4U"]) {
       await room.locator('iframe[src*="' + movie + '"]').waitFor();
       const notes = room.locator("[data-commentary]");
@@ -444,10 +456,10 @@ try {
     await room.getByRole("button", { name: "Stop", exact: true }).click();
     await page.goto(origin + "/cinema/archives", { waitUntil: "networkidle" });
     const entries = page.locator('section[id^="film-"]');
-    assert.equal(await entries.count(), 13);
+    assert.equal(await entries.count(), 14);
     assert.equal(await page.locator("iframe").count(), 0);
     assert.equal(await entries.getByText("Viewing guide", { exact: true }).count(), 2);
-    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 11);
+    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 12);
     await page.screenshot({ path: "cinema-screens/archives-" + width + ".png", fullPage: true });
     await page.locator('a[href="#film-003"]').click();
     const record = page.locator("#film-003");
@@ -458,9 +470,9 @@ try {
     await record.screenshot({ path: "cinema-screens/archives-entry-" + width + ".png" });
     if (width === 1440) {
       const files = await page.locator('a[download][href^="/cinema-archives/"]').evaluateAll(nodes => nodes.map(a => a.href));
-      assert.equal(new Set(files).size, 93);
-      assert.equal(files.filter(url => url.endsWith(".svg")).length, 31);
-      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 11);
+      assert.equal(new Set(files).size, 100);
+      assert.equal(files.filter(url => url.endsWith(".svg")).length, 33);
+      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 12);
       for (const url of files) {
         const response = await page.request.get(url);
         assert.equal(response.status(), 200, url);
@@ -470,7 +482,7 @@ try {
         if (url.endsWith("-evidence.txt") && !url.endsWith("volume-ii-evidence.txt")) {
           for (const label of ["OBSERVED","INFERRED","ILLUSTRATED"]) assert.ok(content.includes(label));
         }
-        if (url.endsWith("evidence-collection.txt")) assert.equal(content.match(/#lens/g)?.length, 13);
+        if (url.endsWith("evidence-collection.txt")) assert.equal(content.match(/#lens/g)?.length, 14);
         if (url.endsWith(".vtt")) {
           assert.ok(content.startsWith("WEBVTT"));
           assert.ok(content.includes(url.includes("chemical-conversation")
@@ -487,8 +499,8 @@ try {
     }
     await page.goto(origin + "/cinema/classroom", { waitUntil: "networkidle" });
     const classroom = page.locator("main section");
-    assert.equal(await classroom.count(), 11);
-    assert.equal(await classroom.locator("article").count(), 23);
+    assert.equal(await classroom.count(), 12);
+    assert.equal(await classroom.locator("article").count(), 25);
     await page.screenshot({ path: "cinema-screens/classroom-" + width + ".png" });
     for (const lesson of await classroom.locator("article").all()) {
       await lesson.locator("fieldset button").first().click();
@@ -501,11 +513,11 @@ try {
     const trilogy = page.locator("#trilogy");
     await trilogy.locator("#trilogy-009").getByRole("link", { name: /Next screening/ }).click();
     await page.waitForURL(origin + "/cinema/classroom#trilogy-010");
-    const editing = page.locator("#steps");
+    const editing = page.locator("#motors");
     await editing.getByText("Read answer key ↓").click();
-    await page.locator("#key-steps").waitFor();
+    await page.locator("#key-motors").waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.locator("#film-013").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
+    await page.locator("#film-014").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
     if (width === 1440) {
       await page.evaluate(() => { window.print = () => {}; });
       for (const key of [false, true]) {
@@ -697,9 +709,9 @@ try {
     await page.waitForURL(origin + "/cinema/cutting-room#film-012");
     const picker = page.getByRole("navigation", { name: "Choose a film" });
     await picker.locator('#film-012[aria-current="location"]').waitFor();
-    assert.equal(await picker.getByRole("link").count(), 13);
+    assert.equal(await picker.getByRole("link").count(), 14);
     const questions = new Set();
-    for (let i = 1; i <= 13; i++) {
+    for (let i = 1; i <= 14; i++) {
       const number = String(i).padStart(3, "0");
       await picker.locator("#film-" + number).press("Enter");
       await lens.getByText("Evidence Lens / Film " + number).waitFor();
@@ -732,7 +744,7 @@ try {
       await lens.getByRole("button", { name: "Restore diagram" }).click();
       await lens.getByRole("img").waitFor();
     }
-    assert.equal(questions.size, 13);
+    assert.equal(questions.size, 14);
     await page.goto(origin + "/cinema", { waitUntil: "networkidle" });
     await page.locator("#volume-three").screenshot({ path: "cinema-screens/volume-three-" + width + ".png" });
     await page.getByRole("link", { name: "Open Film 013" }).click();
@@ -767,6 +779,33 @@ try {
     assert.ok(await control(/Step forward/).isDisabled());
     await control("Reset").click();
     assert.ok(await control(/Back/).isDisabled());
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await explorer.getByRole("link", { name: /Explore Film 014/ }).click();
+    await page.waitForURL(origin + "/cinema/the-turning-point#rotor");
+    await checkCard("/cinema/the-turning-point");
+    const dial = page.locator("#rotor");
+    const turn = dial.getByRole("button", { name: /Turn 120/ });
+    const dialReading = () => dial.locator("output").innerText();
+    await turn.press("Enter");
+    assert.match(await dialReading(), /120° clockwise · 1 of 3 · ATP made/);
+    await dial.getByRole("button", { name: "1997 experiment" }).click();
+    assert.match(await dialReading(), /120° counterclockwise · 1 of 3 · ATP spent/);
+    await dial.screenshot({ path: "cinema-screens/rotor-" + width + ".png" });
+    await turn.click();
+    await turn.click();
+    assert.ok(await turn.isDisabled());
+    assert.match(await dialReading(), /360° counterclockwise/);
+    await dial.getByRole("button", { name: /Back/ }).click();
+    assert.match(await dialReading(), /240° counterclockwise/);
+    await dial.getByRole("button", { name: "Reset" }).click();
+    assert.ok(await dial.getByRole("button", { name: /Back/ }).isDisabled());
+    await screen.getByRole("button", { name: /Director’s commentary/ }).click();
+    for (const [i,cue] of ["0:00","0:08","0:16"].entries()) {
+      await track.getByRole("button", { name: cue, exact: true }).click();
+      await track.getByRole("link", { name: "PDB 6OQR" }).waitFor();
+      assert.equal(await filmTime.inputValue(), String(i*8));
+    }
+    await screen.screenshot({ path: "cinema-screens/014-" + width + ".png" });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.close();
   }

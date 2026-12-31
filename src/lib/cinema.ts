@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor" | "rotor";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -648,11 +648,55 @@ export const motor: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const rotor: ScientificFilm = {
+  slug: "the-turning-point", study: "rotor", number: "014",
+  title: "The Turning Point", subtitle: "Life runs in circles.",
+  metaTitle: "The Turning Point · How ATP synthase rotates",
+  description: "Watch ATP synthase turn. Compare proton-driven ATP synthesis with the rotating actin filament that made a molecular motor visible in 1997.",
+  original: "The Turning Point · A study in three movements",
+  archive: { label: "the 1997 rotation paper", url: "https://pubmed.ncbi.nlm.nih.gov/9069291/" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "The first time anyone saw this motor turn, the most conspicuous thing in the picture was a piece the scientists had added.",
+  history: "In 1997 Hiroyuki Noji and colleagues fixed part of a bacterial F₁ motor to glass. They attached a fluorescent actin filament to its central shaft. As the motor consumed ATP, the filament swung like the hand of a clock. In 1998 Ryohei Yasuda and colleagues resolved individual 120° steps at low ATP concentrations.",
+  credits: "Original animation by ProteinPeptide. The final scene reconstructs the experiment.",
+  topics: ["ATP synthase", "Proton motive force", "Rotary motors"],
+  video: { provider: "original", duration: 24, narration: [
+    "Across a membrane, an imbalance of charge and acidity can set a motor turning.",
+    "A shaft turns inside a crown. Three sites take turns making and releasing ATP.",
+    "To see the shaft turn, scientists gave it a luminous hand. This time, the motor spent ATP.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "The Current. Gold marks approach the membrane motor. A shaft links the embedded ring to a silver crown." },
+    { seconds: 8, text: "The Crown. Looking along the shaft, a gold pointer turns past three catalytic sites. Each lights in sequence." },
+    { seconds: 16, text: "The Witness. The membrane disappears. A fluorescent actin filament sweeps in the opposite direction above an isolated F₁ motor." },
+  ],
+  cast: [
+    { name: "Fₒ", metaphor: "The turbine", role: "Protons moving down their electrochemical gradient through the membrane sector drive the rotation of a ring of proteins.", pdb: "6OQR", reading: "Follow the energy", href: "/cinema/the-turning-point#rotor" },
+    { name: "F₁", metaphor: "The crown", role: "The central shaft turns within a ring of three alpha and three beta subunits. The three catalytic sites change shape in sequence.", pdb: "6OQR", reading: "Compare two motors", href: "/cinema/classroom#motors" },
+  ],
+  structures: [
+    { id: "6OQR", topic: "Cryo-electron microscopy", stage: "E. coli ATP synthase · ADP state 1a", evidence: "This bacterial complex shows how the membrane ring connects to the catalytic head. It captures one arrangement. The 1997 researchers used a different bacterium and an isolated part of the motor." },
+  ],
+  sources: [
+    { title: "Noji et al. · Direct observation of rotation (1997)", url: "https://pubmed.ncbi.nlm.nih.gov/9069291/" },
+    { title: "Yasuda et al. · Discrete 120° steps (1998)", url: "https://pubmed.ncbi.nlm.nih.gov/9657145/" },
+    { title: "Twisting and subunit rotation in single ATP synthases", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC3538427/" },
+    { title: "RCSB PDB · E. coli ATP synthase, ADP state 1a", url: "https://www.rcsb.org/structure/6OQR" },
+  ],
+  limitations: [
+    "The film compresses several experiments into one sequence. The actin filament was a marker added to the isolated motor. It has no role in ATP synthesis.",
+    "The angular scale groups smaller movements into thirds. The gold particles indicate flow. Neither their number nor their spacing specifies a proton count, route or rate.",
+  ],
+  rights: "Original diagrams and animation by ProteinPeptide. No experimental footage appears in the film.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const collection = validate([...films, conversation, letters, relay, silence, fade, frame, motor]);
+export const volumeThree = [motor, rotor];
+export const collection = validate([...films, conversation, letters, relay, silence, fade, frame, ...volumeThree]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
-export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : entry.study === "motor" ? "III" : "II";
+export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : volumeThree.includes(entry) ? "III" : "II";
 
 
 // A date belongs to the research or historical event, independently of the film's release.
@@ -667,6 +711,8 @@ export const milestones = [
     text: "The release of 1RGS revealed two binding sites for cyclic AMP in a fragment of a protein kinase A regulatory subunit." },
   { film: folding, year: 1997, heading: "Three helices in solution", source: "https://www.rcsb.org/structure/1VII",
     text: "An NMR study resolved the fold of a villin headpiece fragment. The model offers a point of comparison for a later simulation." },
+  { film: rotor, year: 1998, heading: "A third of a turn", source: rotor.sources[1].url,
+    text: "A year after the first direct observation of F₁ rotation, Yasuda and colleagues resolved steps of 120° as the motor consumed ATP." },
   { film: silence, year: 2003, heading: "After the ring opens", source: silence.archive.url,
     text: "A crystal of human PDE4D2 caught the product AMP beside two metal ions. The arrangement helped researchers propose a mechanism for hydrolysis." },
   { film: motor, year: 2004, heading: "One head in the spotlight", source: motor.archive.url,

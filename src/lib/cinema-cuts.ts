@@ -13,6 +13,14 @@ type Cut = {
 };
 
 const cuts: Record<Exclude<Study, "frame">, Cut> = {
+  rotor: {
+    question: "What did the camera actually follow?",
+    subject: "An actin filament attached to the central shaft",
+    models: ["6OQR"], sources: ["https://pubmed.ncbi.nlm.nih.gov/9069291/", "https://pubmed.ncbi.nlm.nih.gov/9657145/"],
+    observed: "The camera followed a fluorescent filament on an isolated motor consuming ATP. A later experiment resolved steps of 120°. The dots mark three orientations schematically.",
+    inferred: "The filament reports the rotation of the shaft to which it was attached. The surrounding crown and shaft here represent that mechanical link.",
+    illustrated: "Scrub the sweep of the filament. The arc and its timing come from the animator. Reversing the edit cannot turn the isolated preparation into a proton-driven synthesis experiment.",
+  },
   motor: {
     question: "Which point did the experiment follow?",
     subject: "A fluorescent label on one kinesin head",

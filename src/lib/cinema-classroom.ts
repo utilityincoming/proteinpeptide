@@ -15,6 +15,17 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  rotor: {
+    objective: "Identify what powered the observed rotation and what made it visible.",
+    before: "If a shaft is too small to see, what could you attach to it?",
+    watch: "At 00:16 find the filament. In the rotary explorer switch from synthesis to the 1997 experiment. Advance three times.",
+    check: "What supplied energy to the isolated motor in the 1997 experiment?",
+    choices: ["Protons crossing a membrane", "ATP hydrolysis"], correct: 1,
+    why: "The isolated F₁ preparation consumed ATP. The fluorescent filament reported the motion.",
+    discuss: "Does one turn of the filament prove that the motor made ATP?",
+    response: "No. The assay used ATP to drive rotation. Demonstrating synthesis requires evidence of ATP production under the relevant conditions.",
+    model: "6OQR", term: ["polypeptide", "Polypeptide"],
+  },
   motor: {
     objective: "Use a single labeled head to distinguish two proposed walks.",
     before: "Where would you attach a dye to find out which head leads?",
@@ -338,6 +349,21 @@ export const pathways = [
         response: "Sample where the curves are farthest apart. The original readings fit both curves.",
       } },
       lesson("motor"),
+    ],
+  },
+  {
+    id: "motors", title: "A step and a turn",
+    question: "How do you make motion visible at the scale of a protein?",
+    synthesis: "Draw a straight ruler for kinesin and a circular one for F₁. Mark the fluorescent probe on each. Explain why nanometers answer one question and degrees answer the other.",
+    lessons: [
+      { ...lesson("motor"), anchor: "motors-013", guide: {
+        ...guides.motor,
+        objective: "Distinguish the fluorescent marker from the motor it reports on.",
+        watch: "Follow head A through two steps. Sketch the position of its dye after each landing.",
+        discuss: "What information would you lose by labeling the midpoint instead?",
+        response: "The midpoint moves each time. Tracking it alone would hide the alternating motion of the two heads.",
+      } },
+      lesson("rotor"),
     ],
   },
 ];

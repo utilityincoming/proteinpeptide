@@ -1,4 +1,5 @@
 import { lensFor } from "@/lib/cinema-cuts";
+import { RotorExplorer } from "../RotorExplorer";
 import { MotorExplorer } from "../MotorExplorer";
 import { EvidenceLens } from "../EvidenceLens";
 import { PartnerStudy } from "../PartnerStudy";
@@ -36,6 +37,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    rotor: ["The turbine and the crown", "A shaft between two motors"],
     motor: ["The motor and its track", "One motor domain on the rail"],
     frame: ["A receptor and a cut", "What remains when the film stops"],
     fade: ["Inside the vesicle", "Two views of V2"],
@@ -60,6 +62,7 @@ export default async function Screening(props: Props) {
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {f.study === "rotor" && <a href="#rotor">Rotary explorer</a>}
         {f.study === "motor" && <a href="#motor">Motor explorer</a>}
         <a href="#lens">Evidence Lens</a>
         {f.study === "fade" && <a href="#partners">Compare partners</a>}
@@ -86,6 +89,7 @@ export default async function Screening(props: Props) {
     </div>
     <div className={s.paper}><div className={s.wrap}>
       {f.study === "fade" && <PartnerStudy />}
+      {f.study === "rotor" && <RotorExplorer />}
       {f.study === "motor" && <MotorExplorer />}
       <EvidenceLens card={lensFor(f)} />
       {f.study === "frame" && <p><Link href="/cinema#edition">Volume II · Read the director’s essay →</Link></p>}
