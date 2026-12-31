@@ -15,6 +15,18 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  frame: {
+    objective: "Separate an experimental observation from a proposed sequence and an editing decision.",
+    before: "Could you reverse the order of the portraits without changing either structure?",
+    watch: "At 00:08 watch the scene reverse. At 00:16 identify the gap. Open the Evidence Lens and move the timing slider under Illustrated.",
+    check: "Which feature comes from the editor?",
+    choices: ["The time the amber light appears", "The presence of Gs in 7KH0"],
+    correct: 0,
+    why: "The experimental model includes Gs. The editor determines the timing of the moving symbol.",
+    discuss: "What evidence could test a proposed order of recruitment?",
+    response: "A measurement that distinguishes the partners over time in the same system could test the order. The two structures alone lack that timing.",
+    model: "7KH0", term: ["alpha-helix", "Alpha helix"],
+  },
   fade: {
     objective: "Distinguish a receptor interface from a measurement of local signaling.",
     before: "Could a messenger disappear while its source remains active elsewhere?",
@@ -260,6 +272,21 @@ export const pathways = [
         response: "The model has no spatial information. A local measurement is needed to distinguish activity at the surface from activity at endosomes.",
       } },
       lesson("fade"),
+    ],
+  },
+  {
+    id: "editing", title: "The Editing Room",
+    question: "Which part of a scientific film could you change without changing the evidence?",
+    synthesis: "Draw three frames. Label a binding partner in each experimental portrait. In the middle, sketch one possible transition and mark it as an inference. Change the tempo and explain whether your evidence changed.",
+    lessons: [
+      { ...lesson("fade"), anchor: "editing-011", guide: {
+        ...guides.fade,
+        before: "What would you expect the light to mean if it appeared before the vesicle moved?",
+        watch: "At 00:16 mark the position of the first amber pulse. Describe what the cut suggests happened just before it.",
+        discuss: "Does the light prove the vesicle caused the signal?",
+        response: "No. A measurement can locate activity. The cut suggests a causal connection that requires separate evidence.",
+      } },
+      lesson("frame"),
     ],
   },
 ];

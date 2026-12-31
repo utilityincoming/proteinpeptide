@@ -1,3 +1,4 @@
+import { EvidenceLens } from "../EvidenceLens";
 import { PartnerStudy } from "../PartnerStudy";
 import { ScreeningOrder, ContinueScreening } from "../ScreeningLinks";
 import { commentaryFor } from "@/lib/cinema-commentary";
@@ -33,6 +34,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    frame: ["A receptor and a cut", "What remains when the film stops"],
     fade: ["Inside the vesicle", "Two views of V2"],
     silence: ["The messenger and the enzyme", "A view of the product"],
     relay: ["A signal inside the cell", "Two views of the relay"],
@@ -55,6 +57,7 @@ export default async function Screening(props: Props) {
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {(f.study === "frame" || f.study === "fade") && <a href="#lens">Evidence Lens</a>}
         {f.study === "fade" && <a href="#partners">Compare partners</a>}
         {f.study === "silence" && <a href="#decay">Explore decay</a>}
         {f.study === "relay" && <a href="#pathway">Explore the signal</a>}
@@ -79,6 +82,8 @@ export default async function Screening(props: Props) {
     </div>
     <div className={s.paper}><div className={s.wrap}>
       {f.study === "fade" && <PartnerStudy />}
+      {(f.study === "frame" || f.study === "fade") && <EvidenceLens />}
+      {f.study === "frame" && <p><Link href="/cinema#edition">Volume II · Read the director’s essay →</Link></p>}
       {f.study === "letters" && <PairStudy />}
       {original ? null : folding ? <FoldStudy /> : <TranslationPlate />}
       {(f.study === "relay" || f.study === "silence") && <p>

@@ -3,6 +3,7 @@ import { commentaryFor } from "./cinema-commentary";
 import { absoluteUrl } from "./site";
 
 export const plates = {
+  frame: ["The space between experiments", "The two portraits represent separate experimental models of V2.", "The dotted connection is a hypothesis. Amber marks the editor’s timing.", "Compare PDB 7KH0 and 7R0C · No elapsed time is implied"],
   fade: ["Which side faces the hormone?", "The copper loop faces the vesicle interior. The receptor spans the rim.", "The violet partner faces the cytoplasm. The drawing omits transport steps.", "Compare the V2 receptor interfaces in PDB 7KH0 and 7R0C"],
   silence: ["Opening the ring", "PDE4D hydrolyzes cyclic AMP to 5′-AMP. A gap marks the opened ring.", "The silver arc represents the product. The outlines are schematic.", "Compare the product in the active site of PDB 1PTW"],
   relay: ["One enzyme, many messengers", "Adenylyl cyclase converts ATP to cyclic AMP and pyrophosphate.", "Amber marks repeated production. The drawing assigns no rate or yield.", "Compare Gαs and the catalytic domains in PDB 1AZS"],

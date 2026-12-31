@@ -13,6 +13,14 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  frame: [
+    { title: "The Illusion", direction: "Watch for the first instant of amber.",
+      note: "I cut from a moving vesicle to an endosome. The eye supplies the journey between them. The study measured local activity. I chose when to switch on the light.", pdb: "7KH0", source: "https://pubmed.ncbi.nlm.nih.gov/37855711/" },
+    { title: "The Interruption", direction: "Find the empty frame between the two portraits.",
+      note: "Running the drawing backward breaks the illusion of a single take. I placed two experiments on one strip. The gap stands for the observations we would need to connect them in time.", pdb: "7R0C", source: "https://www.rcsb.org/structure/7R0C" },
+    { title: "The Reconstruction", direction: "Separate the dotted line from the moving light.",
+      note: "The line proposes a relationship. The light gives it a tempo. A later experiment found sustained signaling without arrestin-mediated uptake, so I left the line dotted.", pdb: "7KH0", source: "https://pubmed.ncbi.nlm.nih.gov/40136046/" },
+  ],
   fade: [
     { title: "Hold the frame", direction: "Watch the last words of Film 010 disappear.",
       note: "I held the old title card to carry a question across the cut. Clearing cyclic AMP tells us about the messenger. What became of the receptor that helped start the signal?", pdb: "7KH0", source: "https://www.rcsb.org/structure/7KH0" },

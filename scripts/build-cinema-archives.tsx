@@ -1,3 +1,5 @@
+import { Filmstrip } from "../src/app/cinema/FrameFilm";
+import { directorEssay, layers } from "../src/lib/cinema-lens";
 import { FadeFilm, Partners } from "../src/app/cinema/FadeFilm";
 import { SilenceFilm } from "../src/app/cinema/SilenceFilm";
 import { Trace } from "../src/app/cinema/Trace";
@@ -17,12 +19,13 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  frame: "#ffcd80", fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
 function Diagram({ study }: Pick<ScientificFilm, "study">) {
   switch (study) {
+    case "frame": return <Filmstrip heading="OBSERVED / INFERRED / ILLUSTRATED" />;
     case "fade": return <FadeFilm index={1} fraction={.3} />;
     case "silence": return <SilenceFilm index={1} fraction={.7} />;
     case "relay": return <RelayFilm index={1} fraction={.85} />;
@@ -102,6 +105,7 @@ function ris(records: Map<string, WebReference>) {
 }
 
 mkdirSync("public/cinema-archives", { recursive: true });
+const second = new Map<string, WebReference>();
 const volume = new Map<string, WebReference>();
 const all = new Map<string, WebReference>();
 for (const f of collection) {
@@ -117,9 +121,9 @@ for (const f of collection) {
   for (const ref of references) records.set(ref.url, ref);
   records.forEach((record, link) => {
     all.set(link, record);
-    if (volumeOf(f) === "I") volume.set(link, record);
+    (volumeOf(f) === "I" ? volume : second).set(link, record);
   });
-  if (f.study === "letters" || f.study === "relay" || f.study === "silence" || f.study === "fade") {
+  if (volumeOf(f) === "II" && f.study !== "conversation") {
     const track = commentaryFor(f);
     save("commentary.txt", [f.title + " · Director’s commentary", ...track.moments.map((m,i) =>
       cues[i].label + " · " + m.title + "\n" + m.direction + "\n" + m.note + "\n" + m.source), citation, f.rights].join("\n\n") + "\n");
@@ -171,6 +175,47 @@ for (const f of collection) {
       timestamp(f.annotations[i+1]?.seconds ?? video.duration) + ".000\n" + c.narration + "\n").join("\n"));
   }
 }
+const program = collection.filter(f => volumeOf(f) === "II");
+writeFileSync("public/cinema-archives/volume-ii.ris", ris(second));
+writeFileSync("public/cinema-archives/volume-ii-evidence.txt", [
+  "ProteinPeptide (2026) · Molecular Cinema · Volume II",
+  "The Invisible Conversation / Evidence guide",
+  "Choose a scene. Describe what the experiment measured, what you infer and what the illustrator supplied.",
+  ...layers.map(l => [l.name.toUpperCase(), l.note, l.question, ...l.sources.map(([name,url]) =>
+    name + " · " + (url.startsWith("/") ? "https://proteinpeptide.com" : "") + url)].join("\n")),
+  ...program.map(f => [
+    f.number + " / " + f.title, archiveEntry(f).url,
+    ...f.structures.map(m => m.stage + " · https://www.rcsb.org/structure/" + m.id + "\n" + m.evidence),
+    ...f.limitations, ...f.sources.map(s => s.title + " · " + s.url),
+  ].join("\n")),
+  "Director’s essay / One second earlier", ...directorEssay,
+].join("\n\n") + "\n");
+
+const printII = <svg xmlns="http://www.w3.org/2000/svg" width="960" height="1280" viewBox="0 0 960 1280"
+  fill="#fff1d6" fontFamily="Arial, sans-serif">
+  <title>The Invisible Conversation · Volume II</title>
+  <desc>Six concentric paths trace the collection from a copper hormone to an amber point of light. Films 007 through 012.</desc>
+  <rect width="960" height="1280" fill="#091321" />
+  <text x="52" y="72" letterSpacing="5" fontSize="25">MOLECULAR CINEMA</text>
+  <text x="905" y="72" textAnchor="end" fontSize="25">VOL. II</text>
+  <path d="M52 101H908M52 937H908" stroke="#809caf" strokeWidth="2" />
+  <text x="47" y="202" fontSize="104" letterSpacing="-5" fontWeight="bold">The Invisible</text>
+  <text x="47" y="306" fontSize="104" letterSpacing="-5" fontWeight="bold">Conversation</text>
+  <g transform="translate(480 626)">
+    {program.map((f,i) => <g key={f.slug} transform={`rotate(${-120+51*i})`} stroke={inks[f.study]}>
+      <circle r={79+41*i} fill="none" strokeWidth="5" strokeDasharray={i===5 ? "7 9" : (79+41*i)*5.5 + " 2000"} />
+      <circle cx={79+41*i} r="17" fill={inks[f.study]} />
+    </g>)}
+    <path d="M-31 18V-18L0 -36L31 -18V18L0 36Z M31 -18L54 -34L66 -30" fill="none" stroke="#ffa477" strokeWidth="8" />
+  </g>
+  {program.map((f,i) => <g key={f.slug} transform={`translate(${52+440*Math.floor(i/3)} ${1005+58*(i%3)})`}>
+    <text fontFamily="monospace" fontSize="25" fill={inks[f.study]}>{f.number}</text>
+    <text x="68" fontSize="26">{f.title}</text>
+  </g>)}
+  <text x="52" y="1220" fontSize="23" letterSpacing="3">PROTEINPEPTIDE.COM / CINEMA</text>
+</svg>;
+writeFileSync("public/cinema-archives/volume-ii.svg", renderToStaticMarkup(printII));
+
 writeFileSync("public/cinema-archives/volume-i.ris", ris(volume));
 writeFileSync("public/cinema-archives/collection.ris", ris(all));
 

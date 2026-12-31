@@ -1,3 +1,5 @@
+import { directorEssay } from "@/lib/cinema-lens";
+import Image from "next/image";
 import { volumeTwo } from "@/lib/cinema-volume-two";
 import ii from "./the-chemical-conversation/conversation.module.css";
 import { commentaryFor } from "@/lib/cinema-commentary";
@@ -26,8 +28,9 @@ export default function Cinema() {
     </nav>
     <section className={ii.premiere} id="volume-two">
       <header className={ii.heading}>
-        <small>Volume II</small>
+        <small>Volume II / Special edition · 007–012</small>
         <h2>{volumeTwo.title}</h2>
+        <div className={ii.links}><a href="#projection">Screen Volume II ↓</a><a href="#edition">Director’s essay &amp; prints ↓</a></div>
       </header>
       {collection.filter(f => volumeOf(f) === "II").map(f => {
         const room = "/cinema/" + f.slug;
@@ -40,7 +43,8 @@ export default function Cinema() {
           <p><em>{f.subtitle}</em></p>
           <div className={ii.links}>
             <Link href={room + "#screen"}>Watch film →</Link>
-            {f.study === "fade" ? <Link href={room + "#partners"}>Compare partners →</Link> :
+            {f.study === "frame" ? <Link href={room + "#lens"}>Evidence Lens →</Link> :
+              f.study === "fade" ? <Link href={room + "#partners"}>Compare partners →</Link> :
               f.study === "silence" ? <Link href={room + "#decay"}>Explore decay →</Link> :
               f.study === "relay" ? <Link href={room + "#pathway"}>Explore the signal →</Link> :
               f.study === "letters" ? <Link href={room + "#compare"}>Compare sequences →</Link> :
@@ -48,6 +52,22 @@ export default function Cinema() {
           </div>
         </article>;
       })}
+    </section>
+    <section className={v.edition} id="edition">
+      <a download href="/cinema-archives/volume-ii.svg">
+        <Image unoptimized width={960} height={1280} src="/cinema-archives/volume-ii.svg" alt="Volume II collector’s poster · Download SVG" />
+      </a>
+      <div>
+        <small>Director’s essay / Volume II</small>
+        <h2>One second earlier</h2>
+        {directorEssay.map(p => <p key={p}>{p}</p>)}
+        <div className={ii.links}>
+          <Link href="/cinema/the-missing-frame#lens">Try the Evidence Lens →</Link>
+          <Link href="/cinema/classroom#editing">Compare 011 and 012 →</Link>
+          <a download href="/cinema-archives/volume-ii.svg">Collector’s poster (SVG) ↓</a>
+          <a download href="/cinema-archives/volume-ii-evidence.txt">Evidence guide (TXT) ↓</a>
+        </div>
+      </div>
     </section>
     <section id="volume-one">
       <small>Volume I / {films.length} films</small>
@@ -88,7 +108,7 @@ export default function Cinema() {
     </div>
     <ProjectionRoom program={collection.map(film => {
       const { slug, number, title, video, annotations, study } = film;
-      return { slug, number, title, video, annotations, study, track: commentaryFor(film) };
+      return { volume: volumeOf(film), slug, number, title, video, annotations, study, track: commentaryFor(film) };
     })} />
     <Timeline events={milestones} />
     <Link href="/molecular-atlas#cinema-strip" prefetch={false} className={s.atlasLink}>
