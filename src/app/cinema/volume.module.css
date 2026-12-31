@@ -14,7 +14,7 @@
 .imprint { display: flex; align-items: center; justify-content: space-between; padding: .5rem 1rem; border-top: 1px solid var(--accent); color: var(--accent); }
 .imprint span { font: 550 clamp(2rem, 4vw, 3.25rem)/1 ui-monospace, monospace; letter-spacing: -.07em; }
 .timeline { border-top: 1px solid var(--line); margin-top: 4rem; padding-top: 2rem; }
-.years { display: grid; grid-template-columns: repeat(auto-fit, minmax(4rem, 1fr)); border: 0; min-width: 0; padding: 0; margin: 0; }
+.years { display: grid; grid-template-columns: repeat(auto-fit, minmax(3.75rem, 1fr)); border: 0; min-width: 0; padding: 0; margin: 0; }
 .years legend { font-size: 1rem; margin-bottom: 1.25rem; }
 .years label { position: relative; cursor: pointer; }
 .years input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; }
@@ -73,5 +73,5 @@
 .motion a { color: #68ebe6; }
 .machine { display: grid; gap: 1.5rem; align-items: center; }
 .machine > a { display: block; border: 1px solid #396466; }
-.machine[data-study="force"] a, .machine[data-study="rotor"] a { color: var(--accent); }
+.machine[data-study="wave"] a, .machine[data-study="force"] a, .machine[data-study="rotor"] a { color: var(--accent); }
 @media (min-width: 880px) { .machine { grid-template-columns: 1.5fr 1fr; } }

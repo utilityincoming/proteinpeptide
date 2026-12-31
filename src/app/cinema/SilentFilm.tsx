@@ -3,6 +3,7 @@
 import { FrameFilm } from "./FrameFilm";
 import { RotorFilm } from "./RotorFilm";
 import { ForceFilm } from "./ForceFilm";
+import { WaveFilm } from "./WaveFilm";
 import { MotorFilm } from "./MotorFilm";
 import { FadeFilm } from "./FadeFilm";
 import { SilenceFilm } from "./SilenceFilm";
@@ -84,7 +85,8 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
   return <>
     <small>{audio ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "force" ? <ForceFilm index={index} fraction={fraction} /> :
+      {study === "wave" ? <WaveFilm index={index} fraction={fraction} /> :
+      study === "force" ? <ForceFilm index={index} fraction={fraction} /> :
       study === "rotor" ? <RotorFilm index={index} fraction={fraction} /> :
       study === "motor" ? <MotorFilm index={index} fraction={fraction} /> :
       study === "frame" ? <FrameFilm index={index} fraction={fraction} /> :

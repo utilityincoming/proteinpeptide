@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor" | "rotor" | "force";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor" | "rotor" | "force" | "wave";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -734,9 +734,51 @@ export const force: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const wave: ScientificFilm = {
+  slug: "the-wave-within", study: "wave", number: "016",
+  title: "The Wave Within", subtitle: "How does a straight pull become a wave?",
+  metaTitle: "The Wave Within · How dynein bends a flagellum",
+  description: "Compare sliding with bending in a flagellum. Follow the evidence from a 1971 sea urchin experiment to a 2018 map of dynein activity.",
+  original: "The Wave Within · A study in three movements",
+  archive: { label: "the 1971 sliding study", url: "https://pubmed.ncbi.nlm.nih.gov/5289252/" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "A flagellum bends first one way, then the other. Look inside and the motors pull along its length. Where does the curve come from?",
+  history: "In 1971, the year Stanford put a ribosome on a playing field, Summers and Gibbons watched sea urchin flagella come apart under a microscope. In partially digested specimens, groups of microtubules slid past each other when the researchers added ATP. They proposed that the intact structure resists sliding and converts it into bending.",
+  credits: "Original animation by ProteinPeptide. The dark-field sequence is a reconstruction.",
+  topics: ["Axonemal dynein", "Motile cilia", "Flagellar bending"],
+  video: { provider: "original", duration: 24, narration: [
+    "In 1971, a flagellum coming apart gave away a secret. Its inner fibers could slide.",
+    "Hold those fibers together. As the motors pull, the bundle bends.",
+    "Watch for the quiet motors. Their positions change sides, and a bend travels down the tail.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "The Slide. In a dark field, two silver bundles slip past each other. A fixed line marks their original alignment." },
+    { seconds: 8, text: "The Bend. A close view shows linked tracks curving together. Open circles pick out a few quiet motors." },
+    { seconds: 16, text: "The Beat. The view widens to a beating flagellum. The pattern of open circles switches sides as bends pass from base to tip." },
+  ],
+  cast: [
+    { name: "Axonemal dynein", metaphor: "The pull", role: "Dynein arms anchored on one microtubule doublet use ATP to generate force against a neighboring doublet.", pdb: "7KZM", reading: "Follow the quiet motors", href: "/cinema/the-wave-within#wave" },
+    { name: "Microtubule doublets", metaphor: "The tracks", role: "Doublets run lengthwise in the axoneme, the internal framework of a motile cilium or flagellum. Connections limit how far they can slide.", pdb: "7KZM", reading: "Compare two views from 1971", href: "/cinema/classroom#field" },
+  ],
+  structures: [
+    { id: "7KZM", topic: "Cryo-electron microscopy", stage: "An outer dynein arm on its doublet", evidence: "This model shows dynein attached to a doublet in the green alga Chlamydomonas reinhardtii. The two experiments in the film used sea urchin sperm. The algal structure helps locate the motor, but cannot show a beat or identify which side is inhibited." },
+  ],
+  sources: [
+    { title: "Summers and Gibbons · Sliding in sea urchin flagella (1971)", url: "https://pubmed.ncbi.nlm.nih.gov/5289252/" },
+    { title: "Lin and Nicastro · Spatial switching of dynein activity (2018)", url: "https://pubmed.ncbi.nlm.nih.gov/29700238/" },
+    { title: "RCSB PDB · Outer dynein arm on an algal doublet", url: "https://www.rcsb.org/structure/7KZM" },
+  ],
+  limitations: [
+    "Two drawn tracks stand in for a three-dimensional array. The film omits the central pair, most connecting structures and the helical coiling seen in some disrupted specimens.",
+    "The 2018 team compared frozen specimens. The proposed switching mechanism, the drawn motor symbols and the timing of a continuous wave carry different levels of evidence.",
+  ],
+  rights: "Original diagrams and animation by ProteinPeptide. The images reconstruct published findings.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const volumeThree = [motor, rotor, force];
+export const volumeThree = [motor, rotor, force, wave];
 export const collection = validate([...films, conversation, letters, relay, silence, fade, frame, ...volumeThree]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : volumeThree.includes(entry) ? "III" : "II";
@@ -766,6 +808,8 @@ export const milestones = [
     text: "A family of NMR models revealed a bend in LL-37 in a micelle environment. Each model fits the measurements." },
   { film: recognition, year: 2017, heading: "Across a membrane", source: recognition.sources[0].url,
     text: "Cryo-electron microscopy brought GLP-1, its receptor and a G protein into one view. The signal could be traced from outside the cell to inside." },
+  { film: wave, year: 2018, heading: "Which motors fall quiet?", source: wave.sources[1].url,
+    text: "Lin and Nicastro mapped dynein conformations along sea urchin flagella. The smaller population of inactive motors changed sides with bend direction." },
   { film: conversation, year: 2021, heading: "A message across the kidney cell", source: conversation.archive.url,
     text: conversation.history },
   { film: letters, year: 2022, heading: "Oxytocin meets its receptor", source: letters.archive.url,

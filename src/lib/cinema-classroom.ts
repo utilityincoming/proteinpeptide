@@ -15,6 +15,17 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  wave: {
+    objective: "Separate observed sliding from a proposed mechanism for bending.",
+    before: "What happens when two strips can slide but must stay together?",
+    watch: "Switch the wave explorer from Free sliding to Linked bundle. Advance half a cycle and follow the open circles.",
+    check: "What did Summers and Gibbons see in 1971?",
+    choices: ["Sliding groups of microtubules", "Individual inactive dynein motors"], correct: 0,
+    why: "The dark-field images showed sliding. Mapping motor conformations came decades later.",
+    discuss: "Why is a continuous wave an interpretation of the 2018 data?",
+    response: "Tomography captured frozen configurations. Comparing bends suggests how inhibition switches sides. The film supplies the intervening motion.",
+    model: "7KZM", term: ["polypeptide", "Polypeptide"],
+  },
   force: {
     objective: "Distinguish displacement under low load from force at nearly fixed length.",
     before: "If a bead stays still, what can you say about the forces on it?",
@@ -399,6 +410,22 @@ export const pathways = [
         response: "A full turn and no motion share an endpoint. Intermediate frames reveal direction and rotation.",
       } },
       lesson("force"),
+    ],
+  },
+  {
+    id: "field", title: "Two fields, 1971",
+    question: "What could a playing field and a dark-field microscope each reveal about a molecular machine?",
+    synthesis: "Sketch one frame from each film. Label what a camera could record directly, then mark the part of the explanation supplied by the filmmakers.",
+    lessons: [
+      { ...lesson("translation"), anchor: "field-001", guide: {
+        ...guides.translation,
+        objective: "Identify a choreography choice in the Stanford film.",
+        before: "How could a group of people represent a ribosome?",
+        watch: "Pick one movement on the field. Identify the molecular event it represents.",
+        discuss: "Could you use the dancers’ speed to measure the rate of translation?",
+        response: "The dancers show relationships. Their timing belongs to the performance.",
+      } },
+      lesson("wave"),
     ],
   },
 ];
