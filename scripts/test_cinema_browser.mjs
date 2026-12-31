@@ -452,7 +452,7 @@ try {
     await record.screenshot({ path: "cinema-screens/archives-entry-" + width + ".png" });
     if (width === 1440) {
       const files = await page.locator('a[download][href^="/cinema-archives/"]').evaluateAll(nodes => nodes.map(a => a.href));
-      assert.equal(new Set(files).size, 73);
+      assert.equal(new Set(files).size, 86);
       assert.equal(files.filter(url => url.endsWith(".svg")).length, 29);
       assert.equal(files.filter(url => url.endsWith(".vtt")).length, 10);
       for (const url of files) {
@@ -461,6 +461,10 @@ try {
         const content = await response.text();
         assert.doesNotMatch(content, /<script|NaN|undefined/);
         if (url.endsWith(".svg")) assert.match(content, /^<svg .*<title>.+<\/title><desc>.+<\/desc>/s);
+        if (url.endsWith("-evidence.txt") && !url.endsWith("volume-ii-evidence.txt")) {
+          for (const label of ["OBSERVED","INFERRED","ILLUSTRATED"]) assert.ok(content.includes(label));
+        }
+        if (url.endsWith("evidence-collection.txt")) assert.equal(content.match(/#lens/g)?.length, 12);
         if (url.endsWith(".vtt")) {
           assert.ok(content.startsWith("WEBVTT"));
           assert.ok(content.includes(url.includes("chemical-conversation")
@@ -477,8 +481,8 @@ try {
     }
     await page.goto(origin + "/cinema/classroom", { waitUntil: "networkidle" });
     const classroom = page.locator("main section");
-    assert.equal(await classroom.count(), 9);
-    assert.equal(await classroom.locator("article").count(), 19);
+    assert.equal(await classroom.count(), 10);
+    assert.equal(await classroom.locator("article").count(), 21);
     await page.screenshot({ path: "cinema-screens/classroom-" + width + ".png" });
     for (const lesson of await classroom.locator("article").all()) {
       await lesson.locator("fieldset button").first().click();
@@ -491,11 +495,11 @@ try {
     const trilogy = page.locator("#trilogy");
     await trilogy.locator("#trilogy-009").getByRole("link", { name: /Next screening/ }).click();
     await page.waitForURL(origin + "/cinema/classroom#trilogy-010");
-    const editing = page.locator("#editing");
+    const editing = page.locator("#intervals");
     await editing.getByText("Read answer key ↓").click();
-    await page.locator("#key-editing").waitFor();
+    await page.locator("#key-intervals").waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.locator("#film-012").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
+    await page.locator("#intervals-012").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
     if (width === 1440) {
       await page.evaluate(() => { window.print = () => {}; });
       for (const key of [false, true]) {
@@ -683,6 +687,46 @@ try {
     assert.equal(await timing.inputValue(), "0");
     await lens.screenshot({ path: "cinema-screens/lens-" + width + ".png" });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await lens.getByRole("link", { name: /The Cutting Room/ }).click();
+    await page.waitForURL(origin + "/cinema/cutting-room#film-012");
+    const picker = page.getByRole("navigation", { name: "Choose a film" });
+    await picker.locator('#film-012[aria-current="location"]').waitFor();
+    assert.equal(await picker.getByRole("link").count(), 12);
+    const questions = new Set();
+    for (let i = 1; i <= 12; i++) {
+      const number = String(i).padStart(3, "0");
+      await picker.locator("#film-" + number).press("Enter");
+      await lens.getByText("Evidence Lens / Film " + number).waitFor();
+      questions.add(await lens.locator("h2").innerText());
+      const cardPath = await lens.getByRole("link", { name: /Evidence card/ }).getAttribute("href");
+      const filmPath = await lens.getByRole("link", { name: /Screen film/ }).getAttribute("href");
+      assert.equal(cardPath, filmPath.replace("/cinema/", "/cinema-archives/").replace("#screen", "-evidence.txt"));
+      if (width === 1440) {
+        const html = await (await page.request.get(origin + filmPath)).text();
+        assert.ok(html.includes('id="lens"') && html.includes(cardPath), filmPath);
+      }
+      for (const name of ["Inferred", "Illustrated"]) {
+        const button = lens.getByRole("button", { name, exact: true });
+        await button.press("Enter");
+        assert.equal(await button.getAttribute("aria-pressed"), "true");
+      }
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      if (i === 5) {
+        await lens.getByRole("combobox", { name: "Speed" }).selectOption("2");
+        await lens.getByRole("button", { name: "Reverse" }).click();
+        await lens.getByRole("button", { name: "Play edit" }).click();
+        await page.waitForFunction(() => document.querySelector("#lens input").valueAsNumber < 50);
+        await lens.getByRole("button", { name: "Pause edit" }).click();
+        await lens.screenshot({ path: "cinema-screens/cutting-room-" + width + ".png" });
+      }
+      await lens.getByRole("button", { name: "Show only what we know" }).click();
+      assert.equal(await lens.getByRole("img").count(), 0);
+      assert.equal(await lens.getByRole("slider").count(), 0);
+      await lens.getByText("Source record", { exact: true }).waitFor();
+      await lens.getByRole("button", { name: "Restore diagram" }).click();
+      await lens.getByRole("img").waitFor();
+    }
+    assert.equal(questions.size, 12);
     await page.close();
   }
 } finally {

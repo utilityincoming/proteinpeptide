@@ -1,0 +1,44 @@
+.lens {
+  --ink: #172334;
+  --accent: #754116;
+  background: #f6f1e5;
+  color: var(--ink);
+  border-block: 2px solid var(--ink);
+  padding: clamp(1rem, 3vw, 2.5rem);
+  margin-block: 2rem;
+  scroll-margin-top: 5rem;
+  overflow-wrap: anywhere;
+}
+.top { font: 600 .88rem ui-monospace, monospace; letter-spacing: .08em; text-transform: uppercase; }
+.lens h2 { font-size: clamp(1.7rem, 4vw, 3rem); margin: 1rem 0; line-height: 1.1; }
+.tabs, .row, .refs { display: flex; flex-wrap: wrap; gap: .5rem 1rem; align-items: center; }
+.tabs { gap: 2px; }
+.lens button, .lens select { cursor: pointer; min-height: 44px; padding: .45rem .8rem; border: 1px solid currentColor; font-size: 1rem; }
+.tabs button { flex: 1; }
+.lens button[aria-pressed=true], .lens.lens button:hover { color: white; background: #164846; }
+.lens button:focus-visible, .lens input:focus-visible, .lens select:focus-visible { outline: 3px solid #ae4b0e; outline-offset: 2px; }
+.lens figure { margin: 0; background: #091726; color: #f6f1e5; }
+.lens svg { display: block; width: 100%; max-height: 25rem; }
+.lens figcaption { padding: .7rem 1rem; font-size: .98rem; }
+.note, .edit { border-bottom: 1px solid #acaa99; padding-block: 1rem; }
+.note strong { font: 600 1rem ui-monospace, monospace; color: #164846; }
+.lens p, .lens a { font-size: 1.05rem; line-height: 1.55; }
+.lens p { margin: .5rem 0; }
+.lens a { padding-block: .5rem; }
+.lens > .row { margin-block: 1rem; }
+.lens input { display: block; width: 100%; min-height: 44px; accent-color: #164846; }
+.pick { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: 3px; margin-top: 1.75rem; }
+.pick a { display: grid; place-items: center; min-height: 46px; scroll-margin-top: 10rem; background: #22374a; color: #fff1d6; font: 600 .95rem ui-monospace, monospace; }
+.pick a[aria-current], .pick a:hover { color: #142339; background: #ffcd80; }
+@media (min-width: 48rem) {
+  .pick { grid-template-columns: repeat(12,minmax(0,1fr)); }
+}
+@media (max-width: 33rem) {
+  .tabs button { font-size: .875rem; padding: .25rem; }
+}
+.picture { display: grid; grid-template-rows: 1fr; }
+.picture figure { min-height: 0; overflow: hidden; }
+.picture[aria-hidden=true] { opacity: 0; grid-template-rows: 0fr; }
+@media (prefers-reduced-motion: no-preference) {
+  .picture { transition: opacity .18s, grid-template-rows .28s; }
+}

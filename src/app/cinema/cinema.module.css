@@ -156,6 +156,3 @@
 .partners button[aria-pressed=true] { background: var(--accent); color: white; text-decoration: none; }
 .partners + svg { max-height: 30rem; background: #061427; }
 
-.lens { scroll-margin-top: 5rem; }
-.lens label { display: grid; margin-top: 1rem; }
-.lens input { width: 100%; accent-color: var(--ink); min-height: 44px; }

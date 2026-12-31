@@ -289,4 +289,29 @@ export const pathways = [
       lesson("frame"),
     ],
   },
+  {
+    id: "intervals", title: "Between Measurements",
+    question: "How can two different edits agree with the same observations?",
+    synthesis: "Sketch two curves through the same sample points from 005. Then reverse the amber light in 012. Underline what stayed fixed in each case. To distinguish the alternatives, suggest a new sample time or a measurement of partner recruitment.",
+    lessons: [
+      { ...lesson("clock"), anchor: "intervals-005", guide: {
+        ...guides.clock,
+        objective: "Distinguish the sampling schedule from the curve an illustrator draws between samples.",
+        before: "Could the highest concentration occur between two blood draws?",
+        watch: "Open the Evidence Lens. Choose Illustrated and shift the peak. Record which dots move, then select Show only what we know.",
+        check: "Which detail comes from the sleep study?",
+        choices: ["Half-hour sampling", "The height of the diagram’s peak"] as [string, string], correct: 0 as const,
+        why: "The half-hour interval comes from the study. The diagram uses invented values.",
+        discuss: "Where would an extra measurement be most informative?",
+        response: "Choose a time when the proposed curves disagree most. The growth hormone receptor structure alone gives no sampling times.",
+      } },
+      { ...lesson("frame"), anchor: "intervals-012", guide: {
+        ...guides.frame,
+        objective: "Test whether a change in playback direction changes the information in a molecular model.",
+        watch: "Choose Illustrated, play the edit and reverse it. Switch to Observed. Name one partner that stayed fixed and one implication that changed.",
+        discuss: "How is the gap different from the gap between samples in 005?",
+        response: "The blood samples have a known order. The two receptor preparations are separate experiments with no shared timeline.",
+      } },
+    ],
+  },
 ];

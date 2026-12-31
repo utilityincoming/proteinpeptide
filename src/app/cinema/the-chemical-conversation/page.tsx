@@ -1,3 +1,5 @@
+import { lensFor } from "@/lib/cinema-cuts";
+import { EvidenceLens } from "../EvidenceLens";
 import { conversation } from "@/lib/cinema";
 import { ScreeningOrder, ContinueScreening } from "../ScreeningLinks";
 import Link from "next/link";
@@ -28,6 +30,7 @@ export default function Conversation() {
       <p className={hall.intro}>{conversation.introduction}</p>
       <nav className={s.links} aria-label="Film sections">
         <a href="#screen">Screening · 30 s</a><a href="#coordinates">Evidence and transcript</a>
+        <a href="#lens">Evidence Lens</a>
         <a href="#study">Study guide</a>
       </nav>
       <Screen />
@@ -59,6 +62,7 @@ export default function Conversation() {
           <Link href="/cinema/archives#film-007">Transcript, commentary and citations</Link>
         </nav>
       </section>
+      <EvidenceLens card={lensFor(conversation)} />
       <section className={s.study} id="study">
         <small>Classroom · Film 007</small>
         <h2>Follow the water</h2>
