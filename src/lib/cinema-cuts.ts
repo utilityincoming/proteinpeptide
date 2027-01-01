@@ -13,6 +13,14 @@ type Cut = {
 };
 
 const cuts: Record<Exclude<Study, "frame">, Cut> = {
+  photon: {
+    question: "Which bond changes when light arrives?",
+    subject: "Retinal attached to the side chain of lysine 296",
+    models: ["1F88","3PXO"], sources: ["https://pmc.ncbi.nlm.nih.gov/articles/PMC4050118/"],
+    observed: "Two separately prepared structures show a bent 11-cis chromophore and an all-trans chromophore. Both show the lysine tether.",
+    inferred: "Light changes the geometry around the C11=C12 double bond in retinal. The polypeptide backbone stays connected as the receptor responds.",
+    illustrated: "Scrub between the shapes. The flat hinge and the time it takes to open are drawing choices. This is neither a measured path nor a simulation.",
+  },
   wave: {
     question: "Did the microscope record a traveling wave?",
     subject: "Sliding tracks and a reconstructed bend",

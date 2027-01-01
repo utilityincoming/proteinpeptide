@@ -13,6 +13,26 @@ type Cue = {
 // The Stanford times follow the existing viewing notes. The simulation uses
 // relative positions so the commentary doesn't assume a runtime or folding rate.
 const cues: Record<ScientificFilm["study"], Cue[]> = {
+  photon: [
+    { title: "The Light", direction: "Count the frames in the beam.",
+      note: "Each mark recalls one film. I wanted the projector to look like a source of molecules.", pdb: "1F88", source: "https://www.rcsb.org/structure/1F88" },
+    { title: "The Field", direction: "Watch for the line forming in the crowd.",
+      note: "These dots recall Stanford’s dancers. They stand in for residues, with no claim about the sequence the dancers performed.", pdb: "1F88", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4050118/" },
+    { title: "The Bond", direction: "Find the link from carbon to nitrogen.",
+      note: "The peptide backbone is our oldest recurring character. The bond that holds retinal will be different.", pdb: "1F88", source: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4050118/" },
+    { title: "The Fold", direction: "Count the membrane crossings.",
+      note: "The flat diagram separates the seven helices so that you can find number seven. In the structure they pack together.", pdb: "1F88", source: "https://www.rcsb.org/structure/1F88" },
+    { title: "The Photon", direction: "Watch the bend in retinal.",
+      note: "The side chain remains tethered. I drew the kink opening in a plane to isolate the change around one double bond.", pdb: "3PXO", source: "https://www.rcsb.org/structure/3PXO" },
+    { title: "The Signal", direction: "Watch the spaces between the dots.",
+      note: "The surprising response to light is a reduction in transmitter release. I let the picture grow quieter.", pdb: "3PXO", source: "https://www.ncbi.nlm.nih.gov/books/NBK10806/" },
+    { title: "The Eye", direction: "Look for the reflected rectangle.",
+      note: "The eye hands information to neural circuits. The reflected screen is a visual cue to the viewer’s location.", pdb: "3PXO", source: "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work" },
+    { title: "The Audience", direction: "Read the first line again.",
+      note: "Vision depends on many cells. We followed one molecular event to give the whole collection a point of view.", pdb: "3PXO", source: "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work" },
+    { title: "The Last Frame", direction: "Wait for the light to leave.",
+      note: "When the image disappears, the viewer remains. The credits lead back to the field.", pdb: "3PXO", source: "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work" },
+  ],
   wave: [
     { title: "The Slide", direction: "Keep your eye on the vertical line.",
       note: "I borrowed the bright edges of dark-field microscopy and added a registration mark. A disrupted preparation lets you see sliding that the intact bundle constrains.", pdb: "7KZM", source: "https://pubmed.ncbi.nlm.nih.gov/5289252/" },

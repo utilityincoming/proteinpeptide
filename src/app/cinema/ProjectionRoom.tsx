@@ -72,6 +72,7 @@ export function ProjectionRoom({ program: collection }: { program: Entry[] }) {
       {sound.controls}
       <Link className={s.notes} prefetch={false} href={"/cinema/" + current.slug}>Leave for film notes →</Link>
     </ScreeningRoom> : <>
+      {index === program.length && edition === "all" && <Link href="/cinema/the-audience#credits">Closing credits · Films 001–017 →</Link>}
       {index === program.length && <p role="status">{edition === "motion" ? "End of the Motor Trilogy." : edition === "motors" ? "End of A Step and a Turn." : edition === "second" ? "End of Volume II." : edition === "trilogy" ? "End of The Signal Trilogy." : edition === "pair" ? "End of Signal & Silence." : "End of the collection."} Thank you for watching.</p>}
       <p>Watch the complete program or start with the original shorts. Films 001 and 002 connect to YouTube and use its audio and available captions. Narration uses your browser’s voice.</p>
       {sound.controls}

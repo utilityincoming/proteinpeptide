@@ -9,7 +9,7 @@ import s from "../cinema.module.css";
 import a from "./archives.module.css";
 
 export const metadata = pageMetadata("The Molecular Cinema Archives",
-  "Download posters, scientific figures, transcripts, viewing guides and citation files for sixteen films across three volumes of Molecular Cinema.",
+  "Download posters, scientific figures, transcripts, viewing guides and citation files for seventeen films across three volumes of Molecular Cinema.",
   "/cinema/archives");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · Volumes I–III" },
@@ -23,12 +23,12 @@ export default function Archives() {
       <Trail title="Archives" />
       <small>Volumes I–III · Study collection</small>
       <h1>The Molecular Cinema Archives</h1>
-      <p className={s.deck}>Sixteen films for the classroom.</p>
+      <p className={s.deck}>Seventeen films for the classroom.</p>
       <p>Take a poster to the print room, bring a figure into a lesson or read a film shot by shot. The SVG prints stay sharp at any size.</p>
       <nav className={a.index} aria-label="Archive index" id="index">
         {collection.map(f => <a key={f.slug} href={"#film-" + f.number}><small>{f.number}</small>{f.title}</a>)}
       </nav>
-      <p><Link href="/cinema/cutting-room">The Cutting Room →</Link> · <a download href="/cinema-archives/evidence-collection.txt">All sixteen evidence cards (TXT) ↓</a></p>
+      <p><Link href="/cinema/cutting-room">The Cutting Room →</Link> · <a download href="/cinema-archives/evidence-collection.txt">All seventeen evidence cards (TXT) ↓</a></p>
       <p><a download href="/cinema-archives/collection.ris">Download both volumes (RIS) ↓</a></p>
       <p><a download href="/cinema-archives/volume-ii.svg">Volume II collector’s poster (SVG) ↓</a></p>
       <p><a download href="/cinema-archives/volume-ii-evidence.txt">Volume II evidence guide and essay (TXT) ↓</a></p>
@@ -62,7 +62,7 @@ export default function Archives() {
             {volumeOf(f) !== "I" && <p><a download href={base + "commentary.txt"}>Director’s commentary (TXT) ↓</a></p>}
             <details>
               <summary>{label}</summary>
-              <p>{original ? "The film is silent. Each shot includes a visual description and the optional Projection Room narration." :
+              <p>{f.study === "photon" ? "The final reel includes an optional score and narration. Each shot has a visual description." : original ? "The film is silent. Each shot includes a visual description and the optional Projection Room narration." :
                 "These viewing notes are by ProteinPeptide. For dialogue or captions, check the original player."}</p>
               {cues.map(c => <div key={c.label}>
                 <small>{c.label}</small><p>{c.text}</p>

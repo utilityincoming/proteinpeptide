@@ -1,4 +1,6 @@
 import { lensFor } from "@/lib/cinema-cuts";
+import { EndCredits } from "../EndCredits";
+import { OnePhoton } from "../OnePhoton";
 import { WaveExplorer } from "../WaveExplorer";
 import { ForceExplorer } from "../ForceExplorer";
 import { RotorExplorer } from "../RotorExplorer";
@@ -39,6 +41,7 @@ export default async function Screening(props: Props) {
   const folding = f.study === "folding";
   const original = f.video.provider === "original";
   const [castTitle, atlasTitle] = {
+    photon: ["The chain and the light", "Two structures, two preparations"],
     wave: ["The motor and the bundle", "A foothold on the doublet"],
     force: ["The thread and the pull", "A single contact in rigor"],
     rotor: ["The turbine and the crown", "A shaft between two motors"],
@@ -66,6 +69,7 @@ export default async function Screening(props: Props) {
       <p className={s.intro}>{f.introduction}</p>
       <nav className={s.controls} aria-label="Exhibition sections">
         <a href="#screen">Film</a>
+        {f.study === "photon" && <><a href="#photon">One Photon</a><a href="#credits">Closing credits</a></>}
         {f.study === "wave" && <a href="#wave">Wave explorer</a>}
         {f.study === "force" && <a href="#force">Force explorer</a>}
         {f.study === "rotor" && <a href="#rotor">Rotary explorer</a>}
@@ -95,6 +99,7 @@ export default async function Screening(props: Props) {
     </div>
     <div className={s.paper}><div className={s.wrap}>
       {f.study === "fade" && <PartnerStudy />}
+      {f.study === "photon" && <OnePhoton />}
       {f.study === "wave" && <WaveExplorer />}
       {f.study === "force" && <ForceExplorer />}
       {f.study === "rotor" && <RotorExplorer />}
@@ -150,9 +155,9 @@ export default async function Screening(props: Props) {
         <p>Published {f.published} · Editorial check {f.reviewed}</p>
       </section>
     </div></div>
-    <footer className={s.wrap}>
+    {f.study === "photon" ? <EndCredits /> : <footer className={s.wrap}>
       <ContinueScreening film={f} />
       <Link href="/cinema">← All films</Link>
-    </footer>
+    </footer>}
   </article>;
 }

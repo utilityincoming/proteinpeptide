@@ -1,0 +1,25 @@
+.premiere { display: grid; align-items: center; gap: 1.8rem; background: #06070c; padding: clamp(1rem,4vw,3rem); margin: 2rem 0 4rem; border-block: 1px solid #9a7249; }
+.premiere a, .credits a { color: #ffc371; }
+.premiere > a { display: block; }
+.premiere h2, .credits h2 { font-family: Georgia, serif; font-weight: 400; }
+.premiere p { font: italic 1.3rem/1.55 Georgia, serif; margin: 1rem 0; }
+.premiere nav, .steps, .pdb { display: flex; flex-wrap: wrap; gap: .7rem 1.2rem; }
+.explorer { scroll-margin-top: 5rem; padding: 3rem 0; }
+.steps { gap: .5rem; margin: 1.6rem 0; }
+.steps button { min-height: 44px; padding: .5rem 1rem; border: 1px solid #673710; background: transparent; color: #673710; cursor: pointer; }
+.steps button[aria-pressed="true"], .steps button:hover { background: #43230e; color: #fff0d5; }
+.study { display: grid; align-items: center; gap: 1.5rem; margin: 1rem 0 2rem; }
+.study svg { width: 100%; height: auto; }
+.study h3 { margin: .5rem 0; }
+.credits { max-width: 62rem; padding: clamp(1.2rem,5vw,4rem); margin: auto; scroll-margin-top: 5rem; }
+.credits ol { list-style: none; margin: 3rem 0; padding: 0; }
+.credits li { display: grid; gap: .8rem; padding: 1.6rem 0; border-top: 1px solid #514231; font-size: .95rem; }
+.credits li p { color: #d0ccbf; margin: .7rem 0; line-height: 1.65; }
+.credits li div:first-of-type > a:first-child { font: 1.6rem/1.15 Georgia, serif; color: #fff0d5; }
+.pdb { align-content: start; font: .88rem/1.6 monospace; gap: .6rem; }
+.coda { padding: 5rem 0; text-align: center; }
+.coda p { font: italic clamp(2rem,5vw,4rem)/1.3 Georgia, serif; margin-bottom: 2rem; }
+@media (min-width: 50rem) {
+  .study, .premiere { grid-template-columns: 1.4fr 1fr; }
+  .credits li { grid-template-columns: 7rem 1fr 9rem; gap: 2rem; }
+}

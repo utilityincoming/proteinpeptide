@@ -9,7 +9,8 @@ import { Timeline } from "./Timeline";
 import v from "./volume.module.css";
 import { Poster } from "./Poster";
 import Link from "next/link";
-import { collection, films, milestones, volumeThree, volumeOf } from "@/lib/cinema";
+import finale from "./finale.module.css";
+import { audience, collection, films, milestones, volumeThree, volumeOf } from "@/lib/cinema";
 import { EditorialJsonLd } from "@/components/EditorialJsonLd";
 import { cinemaMeta, Trail } from "./Exhibition";
 import s from "./cinema.module.css";
@@ -28,12 +29,26 @@ export default function Cinema() {
       <a href="#volume-two">II · {volumeTwo.title} ↓</a>
       <a href="#volume-one">I · The Choreography of Life ↓</a>
     </nav>
+    <section className={finale.premiere} id="final-reel" data-study="photon">
+      <Link href="/cinema/the-audience" aria-label="Open Film 017"><Poster study={audience.study} /></Link>
+      <div>
+        <small>Film 017 / Series finale · 72 seconds</small>
+        <h2>{audience.title}</h2>
+        <p>{audience.subtitle}</p>
+        <nav aria-label="The final reel">
+          <Link href="/cinema/the-audience#screen">Screen the finale →</Link>
+          <Link href="/cinema/the-audience#photon">One Photon →</Link>
+          <Link href="/cinema/the-audience#credits">Closing credits →</Link>
+        </nav>
+      </div>
+    </section>
     <section className={v.motion} id="volume-three" data-study="motor">
       <header>
         <small>Volume III / Life does not stand still.</small>
         <h2>The Machinery of Motion</h2>
+        <a href="#final-reel">Volume III closes with The Audience ↑</a>
       </header>
-      {[...volumeThree].reverse().map(f => <article key={f.slug} className={v.machine} data-study={f.study}>
+      {volumeThree.filter(f => f !== audience).reverse().map(f => <article key={f.slug} className={v.machine} data-study={f.study}>
         <Link href={"/cinema/" + f.slug} aria-label={"Open Film " + f.number}><Poster study={f.study} /></Link>
         <div>
           <small>Film {f.number}{f.video.provider === "original" && " / " + f.video.duration + " seconds"}</small>
