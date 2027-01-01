@@ -905,6 +905,14 @@ try {
     const recording = await page.request.get(origin + "/cinema/afterimage.m4a");
     assert.equal(recording.status(), 200);
     assert.equal((await recording.body()).toString("ascii",4,8),"ftyp");
+    const audio = screen.locator("audio");
+    if (await audio.evaluate(el => Boolean(el.canPlayType('audio/mp4; codecs="mp4a.40.2"')))) {
+      await screen.getByRole("button", { name: "Play", exact: true }).click();
+      await page.waitForFunction(() => document.querySelector("#screen audio")?.played.length > 0);
+      await screen.getByRole("button", { name: "Pause", exact: true }).click();
+      await page.waitForFunction(() => document.querySelector("#screen audio")?.paused);
+      assert.ok(await audio.evaluate(el => Math.abs(el.duration - 72) < .2));
+    }
     await score.uncheck();
     await screen.getByRole("button", { name: /Director’s commentary/ }).click();
     for (const [i,cue] of ["0:00","0:08","0:16","0:24","0:32","0:40","0:48","0:56","1:04"].entries()) {

@@ -8,7 +8,7 @@ import { Trail } from "../Exhibition";
 import s from "../cinema.module.css";
 
 export const metadata = pageMetadata("The Cutting Room · Molecular Cinema",
-  "Edit seventeen diagrams from Molecular Cinema. Separate observations from inferences, reverse a sequence and see which parts of a scientific illustration change.",
+  "Edit seventeen diagrams from Molecular Cinema. Separate observations from inferences, reverse a sequence and see how the illustration changes.",
   "/cinema/cutting-room");
 metadata.openGraph.images = metadata.twitter.images = [
   { url: "/cinema/opengraph-image", width: 1200, height: 630, alt: "Molecular Cinema · The Cutting Room" },
