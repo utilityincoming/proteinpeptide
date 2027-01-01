@@ -3,6 +3,7 @@ import { commentaryFor } from "./cinema-commentary";
 import { absoluteUrl } from "./site";
 
 export const plates = {
+  photon: ["The bond that holds the light", "Lysine 296 belongs to the opsin polypeptide.", "A Schiff base joins its side chain to retinal.", "Bovine rhodopsin · Compare PDB 1F88 and 3PXO"],
   wave: ["A bend in the bundle", "The two tracks represent a constrained bundle.", "Open circles mark an illustrative minority of inactive motors.", "Compare sea urchin studies (1971, 2018) with algal PDB 7KZM"],
   force: ["A pull without travel", "Two traps hold a suspended actin filament nearly fixed.", "The arrows represent opposing forces. Their length is illustrative.", "Isometric view · Finer et al. (1994) · Compare PDB 5H53"],
   rotor: ["A third of a turn", "Gold marks the shaft inside the catalytic head.", "Three sites change shape in sequence as the shaft turns.", "Schematic view from the membrane · Compare PDB 6OQR"],

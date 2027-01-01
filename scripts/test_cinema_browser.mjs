@@ -57,7 +57,7 @@ try {
         assert.equal(await page.locator("#program article").count(), 6);
         const years = page.locator('#timeline input[type="radio"]');
         await years.first().focus();
-        for (const [i, number] of ["006","005","001","015","009","002","014","010","013","004","003","016","007","008","011","012"].entries()) {
+        for (const [i, number] of ["006","005","001","015","009","002","014","017","010","013","004","003","016","007","008","011","012"].entries()) {
           if (i) await page.keyboard.press("ArrowRight");
           assert.ok(await years.nth(i).isChecked());
           assert.ok(await page.locator("#timeline").getByRole("link", { name: new RegExp("Film " + number) }).isVisible());
@@ -138,7 +138,8 @@ try {
       if (label === "atlas") {
         await discovery.locator("summary").press("Enter");
         const models = discovery.locator('details a[href*="#model-"]');
-        assert.equal(await models.count(), 33);
+        assert.equal(await models.count(), 35);
+        for (const id of ["1F88","3PXO"]) assert.equal(await models.filter({ hasText: id }).getAttribute("href"), "/cinema/the-audience#model-" + id);
         assert.equal(await models.filter({ hasText: "7KZM" }).getAttribute("href"), "/cinema/the-wave-within#model-7KZM");
         assert.equal(await models.filter({ hasText: "5H53" }).getAttribute("href"), "/cinema/the-tension-between-us#model-5H53");
         assert.equal(await models.filter({ hasText: "6OQR" }).getAttribute("href"), "/cinema/the-turning-point#model-6OQR");
@@ -322,9 +323,15 @@ try {
     await page.waitForURL(origin + "/cinema/the-wave-within#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "016" }).waitFor();
     await credits.getByRole("link", { name: /Next/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/the-audience#screen");
+    await order.locator('[aria-current="page"]').filter({ hasText: "017" }).waitFor();
+    assert.equal(await page.locator("#credits li").count(), 17);
+    await page.locator("#credits").getByRole("link", { name: /Return to where it began/ }).press("Enter");
     await page.waitForURL(origin + "/cinema/protein-synthesis-1971#screen");
     await order.locator('[aria-current="page"]').filter({ hasText: "001" }).waitFor();
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
+    await page.waitForURL(origin + "/cinema/the-audience#screen");
+    await order.getByRole("link", { name: /Film 016/ }).press("Enter");
     await page.waitForURL(origin + "/cinema/the-wave-within#screen");
     await credits.getByRole("link", { name: /Previous/i }).press("Enter");
     await page.waitForURL(origin + "/cinema/the-tension-between-us#screen");
@@ -457,7 +464,7 @@ try {
     }
     await room.getByRole("button", { name: "Finish" }).click();
     await room.getByText(/End of the Motor Trilogy/).waitFor();
-    await room.getByRole("button", { name: "Play all 16" }).click();
+    await room.getByRole("button", { name: "Play all 17" }).click();
     for (const movie of ["u9dhO0iCLww", "sD6vyfTtE4U"]) {
       await room.locator('iframe[src*="' + movie + '"]').waitFor();
       const notes = room.locator("[data-commentary]");
@@ -475,10 +482,10 @@ try {
     await room.getByRole("button", { name: "Stop", exact: true }).click();
     await page.goto(origin + "/cinema/archives", { waitUntil: "networkidle" });
     const entries = page.locator('section[id^="film-"]');
-    assert.equal(await entries.count(), 16);
+    assert.equal(await entries.count(), 17);
     assert.equal(await page.locator("iframe").count(), 0);
     assert.equal(await entries.getByText("Viewing guide", { exact: true }).count(), 2);
-    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 14);
+    assert.equal(await entries.getByText("Descriptive transcript", { exact: true }).count(), 15);
     await page.screenshot({ path: "cinema-screens/archives-" + width + ".png", fullPage: true });
     await page.locator('a[href="#film-003"]').click();
     const record = page.locator("#film-003");
@@ -489,9 +496,9 @@ try {
     await record.screenshot({ path: "cinema-screens/archives-entry-" + width + ".png" });
     if (width === 1440) {
       const files = await page.locator('a[download][href^="/cinema-archives/"]').evaluateAll(nodes => nodes.map(a => a.href));
-      assert.equal(new Set(files).size, 114);
-      assert.equal(files.filter(url => url.endsWith(".svg")).length, 37);
-      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 14);
+      assert.equal(new Set(files).size, 121);
+      assert.equal(files.filter(url => url.endsWith(".svg")).length, 39);
+      assert.equal(files.filter(url => url.endsWith(".vtt")).length, 15);
       for (const url of files) {
         const response = await page.request.get(url);
         assert.equal(response.status(), 200, url);
@@ -501,11 +508,11 @@ try {
         if (url.endsWith("-evidence.txt") && !url.endsWith("volume-ii-evidence.txt")) {
           for (const label of ["OBSERVED","INFERRED","ILLUSTRATED"]) assert.ok(content.includes(label));
         }
-        if (url.endsWith("evidence-collection.txt")) assert.equal(content.match(/#lens/g)?.length, 16);
+        if (url.endsWith("evidence-collection.txt")) assert.equal(content.match(/#lens/g)?.length, 17);
         if (url.endsWith(".vtt")) {
           assert.ok(content.startsWith("WEBVTT"));
           assert.ok(content.includes(url.includes("chemical-conversation")
-            ? "00:00:20.000 --> 00:00:30.000" : "00:00:16.000 --> 00:00:24.000"));
+            ? "00:00:20.000 --> 00:00:30.000" : url.includes("the-audience") ? "00:01:04.000 --> 00:01:12.000" : "00:00:16.000 --> 00:00:24.000"));
         }
         if (url.endsWith(".txt")) assert.match(content, /ProteinPeptide \(2026\)/);
         if (url.endsWith(".ris")) {
@@ -518,8 +525,8 @@ try {
     }
     await page.goto(origin + "/cinema/classroom", { waitUntil: "networkidle" });
     const classroom = page.locator("main section");
-    assert.equal(await classroom.count(), 14);
-    assert.equal(await classroom.locator("article").count(), 30);
+    assert.equal(await classroom.count(), 15);
+    assert.equal(await classroom.locator("article").count(), 32);
     await page.screenshot({ path: "cinema-screens/classroom-" + width + ".png" });
     for (const lesson of await classroom.locator("article").all()) {
       await lesson.locator("fieldset button").first().click();
@@ -532,11 +539,11 @@ try {
     const trilogy = page.locator("#trilogy");
     await trilogy.locator("#trilogy-009").getByRole("link", { name: /Next screening/ }).click();
     await page.waitForURL(origin + "/cinema/classroom#trilogy-010");
-    const editing = page.locator("#field");
+    const editing = page.locator("#sight");
     await editing.getByText("Read answer key ↓").click();
-    await page.locator("#key-field").waitFor();
+    await page.locator("#key-sight").waitFor();
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
-    await page.locator("#film-016").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
+    await page.locator("#film-017").screenshot({ path: "cinema-screens/lesson-" + width + ".png" });
     if (width === 1440) {
       await page.evaluate(() => { window.print = () => {}; });
       for (const key of [false, true]) {
@@ -728,9 +735,9 @@ try {
     await page.waitForURL(origin + "/cinema/cutting-room#film-012");
     const picker = page.getByRole("navigation", { name: "Choose a film" });
     await picker.locator('#film-012[aria-current="location"]').waitFor();
-    assert.equal(await picker.getByRole("link").count(), 16);
+    assert.equal(await picker.getByRole("link").count(), 17);
     const questions = new Set();
-    for (let i = 1; i <= 16; i++) {
+    for (let i = 1; i <= 17; i++) {
       const number = String(i).padStart(3, "0");
       await picker.locator("#film-" + number).press("Enter");
       await lens.getByText("Evidence Lens / Film " + number).waitFor();
@@ -763,7 +770,7 @@ try {
       await lens.getByRole("button", { name: "Restore diagram" }).click();
       await lens.getByRole("img").waitFor();
     }
-    assert.equal(questions.size, 16);
+    assert.equal(questions.size, 17);
     await page.goto(origin + "/cinema", { waitUntil: "networkidle" });
     await page.locator("#volume-three").screenshot({ path: "cinema-screens/volume-three-" + width + ".png" });
     await page.getByRole("link", { name: "Open Film 013" }).click();
@@ -886,6 +893,43 @@ try {
     await wave.getByRole("button", { name: "Reset phase" }).click();
     assert.equal(await cycle.inputValue(), "25");
     await wave.screenshot({ path: "cinema-screens/wave-" + width + ".png" });
+    assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+    await page.goto(origin + "/cinema", { waitUntil: "networkidle" });
+    await page.getByRole("link", { name: "Open Film 017" }).click();
+    await page.waitForURL(origin + "/cinema/the-audience");
+    await checkCard("/cinema/the-audience");
+    const score = screen.getByRole("checkbox", { name: /Original score/ });
+    assert.equal(await screen.locator("audio").count(), 0);
+    await score.check();
+    assert.equal(await screen.locator("audio").getAttribute("src"), "/cinema/afterimage.m4a");
+    const recording = await page.request.get(origin + "/cinema/afterimage.m4a");
+    assert.equal(recording.status(), 200);
+    assert.equal((await recording.body()).toString("ascii",4,8),"ftyp");
+    const audio = screen.locator("audio");
+    if (await audio.evaluate(el => Boolean(el.canPlayType('audio/mp4; codecs="mp4a.40.2"')))) {
+      await screen.getByRole("button", { name: "Play", exact: true }).click();
+      await page.waitForFunction(() => document.querySelector("#screen audio")?.played.length > 0);
+      await screen.getByRole("button", { name: "Pause", exact: true }).click();
+      await page.waitForFunction(() => document.querySelector("#screen audio")?.paused);
+      assert.ok(await audio.evaluate(el => Math.abs(el.duration - 72) < .2));
+    }
+    await score.uncheck();
+    await screen.getByRole("button", { name: /Director’s commentary/ }).click();
+    for (const [i,cue] of ["0:00","0:08","0:16","0:24","0:32","0:40","0:48","0:56","1:04"].entries()) {
+      await track.getByRole("button", { name: cue, exact: true }).click();
+      await track.getByRole("link", { name: "PDB " + (i<4 ? "1F88" : "3PXO") }).waitFor();
+      assert.equal(await filmTime.inputValue(), String(i*8));
+    }
+    await filmTime.press("End");
+    await screen.getByRole("link", { name: /Closing credits/ }).waitFor();
+    await screen.screenshot({ path: "cinema-screens/017-" + width + ".png" });
+    const studyLight = page.locator("#photon");
+    for (const name of ["Chain","Tether","Photon","Signal","Vision"]) {
+      const button = studyLight.getByRole("button", { name, exact: true });
+      await button.press("Enter");
+      assert.equal(await button.getAttribute("aria-pressed"), "true");
+      if (name === "Photon") await studyLight.screenshot({ path: "cinema-screens/photon-" + width + ".png" });
+    }
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
     await page.close();
   }

@@ -1,3 +1,4 @@
+import { Pocket } from "../src/app/cinema/AudienceFilm";
 import { WavePlate } from "../src/app/cinema/WaveFilm";
 import { Trap } from "../src/app/cinema/ForceFilm";
 import { Crown } from "../src/app/cinema/RotorFilm";
@@ -24,12 +25,13 @@ import { receptorPrint } from "../src/app/cinema/ReceptorPrint";
 import { defensePrint } from "../src/app/cinema/DefensePrint";
 
 const inks = {
-  wave: "#65f3db", force: "#ff9c9c", rotor: "#ffce62", motor: "#68ebe6", frame: "#ffcd80", fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
+  photon: "#ffc371", wave: "#65f3db", force: "#ff9c9c", rotor: "#ffce62", motor: "#68ebe6", frame: "#ffcd80", fade: "#c6abff", silence: "#ccdce9", relay: "#ffbd56", letters: "#70e1cc", conversation: "#ffad78", translation: "#efbc79", folding: "#82dbd6", recognition: "#ff927f",
   defense: "#ff9299", clock: "#bdd7fa", insulin: "#f7bf63",
 };
 
 function Diagram({ study }: Pick<ScientificFilm, "study">) {
   switch (study) {
+    case "photon": return <Pocket light={0} />;
     case "wave": return <WavePlate linked phase={.25} />;
     case "force": return <Trap fixed pull={1} />;
     case "rotor": return <g transform="translate(480 270)"><Crown angle={120} /></g>;

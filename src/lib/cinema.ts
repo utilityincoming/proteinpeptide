@@ -2,7 +2,7 @@ import { duration, movements, shotSeconds, volumeTwo } from "./cinema-volume-two
 
 export type ScientificFilm = {
   slug: string;
-  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor" | "rotor" | "force" | "wave";
+  study: "translation" | "folding" | "recognition" | "defense" | "clock" | "insulin" | "conversation" | "letters" | "relay" | "silence" | "fade" | "frame" | "motor" | "rotor" | "force" | "wave" | "photon";
   metaTitle: string;
   description: string;
   archive: { label: string; url: string };
@@ -776,9 +776,67 @@ export const wave: ScientificFilm = {
   published: "2026-12-31", reviewed: "2026-12-31",
 };
 
+export const audience: ScientificFilm = {
+  slug: "the-audience", study: "photon", number: "017",
+  title: "The Audience", subtitle: "The last molecular machine is you.",
+  metaTitle: "The Audience · Rhodopsin and the chemistry of sight",
+  description: "Follow a peptide bond from the ribosome to the eye. Explore rhodopsin, lysine 296 and the signal that begins when a rod absorbs light.",
+  original: "The Audience · The final reel",
+  archive: { label: "the dark-state rhodopsin structure", url: "https://www.rcsb.org/structure/1F88" },
+  year: 2026, yearLabel: "Produced", institution: "ProteinPeptide",
+  introduction: "In our first film, a crowd on a field built a protein. For the last film, we follow a protein in the eye of someone watching.",
+  history: "In 2000, Krzysztof Palczewski and colleagues published a crystal structure of bovine rhodopsin. Inside seven helices lay a small molecule called retinal. One amino acid in the protein held it in place. The same chemistry that joined the dancers on that field now brings us to the other side of the screen.",
+  credits: "An original 72-second film by ProteinPeptide. The score, Afterimage, was composed with Sound for this final reel.",
+  topics: ["Peptide bonds", "Rhodopsin", "Phototransduction"],
+  video: { provider: "original", duration: 72, narration: [
+    "First, a little light in a dark room.",
+    "On a field in 1971, people stood in for amino acids. One by one, they joined hands.",
+    "A ribosome makes that connection in the language of chemistry. A peptide bond.",
+    "In a rod cell, a chain of 348 amino acids crosses a membrane seven times.",
+    "At position 296, a lysine holds retinal. One photon changes the shape of retinal.",
+    "The protein changes shape, too. Channels close. The rod releases less of its chemical messenger.",
+    "The signal travels through the retina and on to the brain. And here you are.",
+    "You have spent seventeen films watching molecules move. It took molecules moving for you to see them.",
+    "You were part of the film all along.",
+  ] },
+  annotations: [
+    { seconds: 0, text: "The Light. A projector opens in the dark. Sixteen miniature motifs pass through its beam." },
+    { seconds: 8, text: "The Field. A crowd seen from above gathers into a chain, echoing the Stanford film." },
+    { seconds: 16, text: "The Bond. A schematic ribosome frames a growing chain. A single carbon–nitrogen link glows." },
+    { seconds: 24, text: "The Fold. Seven helices traverse a membrane. A gold mark locates lysine 296 on the seventh." },
+    { seconds: 32, text: "The Photon. A point of light reaches the pigment. The bent retinal symbol straightens." },
+    { seconds: 40, text: "The Signal. A channel closes. Fewer points of light leave the rod terminal." },
+    { seconds: 48, text: "The Eye. The camera withdraws through a luminous iris. A spectator faces a distant screen." },
+    { seconds: 56, text: "The Audience. The screen goes dark. Two lines recall the molecules on both sides of the screen." },
+    { seconds: 64, text: "The Last Frame. A final sentence appears and fades to black." },
+  ],
+  cast: [
+    { name: "Opsin", metaphor: "The chain", role: "Peptide bonds join the amino acids of rod opsin. Seven stretches of this polypeptide form helices across the membrane.", pdb: "1F88", reading: "Return to the ribosome", href: "/cinema/protein-synthesis-1971#screen" },
+    { name: "Lysine 296", metaphor: "The tether", role: "Its side chain attaches to retinal through a Schiff base. The peptide bonds on either side of the lysine remain intact when light arrives.", pdb: "1F88", reading: "Find the two bonds", href: "/cinema/the-audience#photon" },
+    { name: "Retinal", metaphor: "The light switch", role: "This vitamin A derivative absorbs light. Its change from 11-cis to all-trans helps activate rhodopsin.", pdb: "3PXO", reading: "Follow the response", href: "/cinema/classroom#sight" },
+  ],
+  structures: [
+    { id: "1F88", topic: "Bovine rhodopsin", stage: "Before light", evidence: "The dark-state crystal structure places 11-cis-retinal inside the helical bundle, attached to lysine 296. The sequence has 348 residues. Some flexible regions lack coordinates." },
+    { id: "3PXO", topic: "Metarhodopsin II", stage: "An active state", evidence: "Researchers introduced all-trans-retinal into opsin crystals. The model shows a linkage to lysine 296 in an active state. It comes from a separate preparation." },
+  ],
+  sources: [
+    { title: "Palczewski et al. · Bovine rhodopsin (2000)", url: "https://www.rcsb.org/structure/1F88" },
+    { title: "RCSB PDB · Metarhodopsin II", url: "https://www.rcsb.org/structure/3PXO" },
+    { title: "Rod opsin, its chromophore and transducin", url: "https://pmc.ncbi.nlm.nih.gov/articles/PMC4050118/" },
+    { title: "Neuroscience · Phototransduction", url: "https://www.ncbi.nlm.nih.gov/books/NBK10806/" },
+    { title: "National Eye Institute · How the eyes work", url: "https://www.nei.nih.gov/eye-health-information/healthy-vision/how-eyes-work" },
+  ],
+  limitations: [
+    "We follow one rod pathway in dim light. Cones contribute to daylight and color vision. Seeing a film requires many receptors and extensive neural processing.",
+    "The field, molecular drawings and spectator are original illustrations. The cut between two crystal structures invents a path and a timescale. The Stanford film illustrates translation. Its dancers do not assemble this specific opsin sequence.",
+  ],
+  rights: "Original animation and score for Molecular Cinema. The field sequence is an illustrated homage.",
+  published: "2026-12-31", reviewed: "2026-12-31",
+};
+
 // Keep the original exhibition and its dedicated dynamic routes intact.
 export const films = [synthesis, folding, recognition, defense, clock, insulin];
-export const volumeThree = [motor, rotor, force, wave];
+export const volumeThree = [motor, rotor, force, wave, audience];
 export const collection = validate([...films, conversation, letters, relay, silence, fade, frame, ...volumeThree]);
 export const screeningPages = collection.filter(f => f.study !== "conversation");
 export const volumeOf = (entry: ScientificFilm) => films.includes(entry) ? "I" : volumeThree.includes(entry) ? "III" : "II";
@@ -800,6 +858,8 @@ export const milestones = [
     text: "An NMR study resolved the fold of a villin headpiece fragment. The model offers a point of comparison for a later simulation." },
   { film: rotor, year: 1998, heading: "A third of a turn", source: rotor.sources[1].url,
     text: "A year after the first direct observation of F₁ rotation, Yasuda and colleagues resolved steps of 120° as the motor consumed ATP." },
+  { film: audience, year: 2000, heading: "A protein that catches light", source: audience.archive.url,
+    text: "Palczewski and colleagues resolved bovine rhodopsin. In the pocket of a membrane protein, a lysine side chain connects the chain to retinal." },
   { film: silence, year: 2003, heading: "After the ring opens", source: silence.archive.url,
     text: "A crystal of human PDE4D2 caught the product AMP beside two metal ions. The arrangement helped researchers propose a mechanism for hydrolysis." },
   { film: motor, year: 2004, heading: "One head in the spotlight", source: motor.archive.url,

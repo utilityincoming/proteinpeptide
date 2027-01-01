@@ -15,6 +15,17 @@ type Lesson = {
 };
 
 const guides: Record<ScientificFilm["study"], Lesson> = {
+  photon: {
+    objective: "Distinguish a backbone peptide bond from the linkage between opsin and retinal.",
+    before: "Which part of rhodopsin comes from translation?",
+    watch: "At 00:16 find the peptide bond. At 00:32 follow retinal. In One Photon compare the dark and light states.",
+    check: "Where does retinal attach?",
+    choices: ["The side chain of lysine 296", "A backbone peptide bond"], correct: 0,
+    why: "The lysine side chain forms a Schiff base with retinal. Peptide bonds connect residues along the chain.",
+    discuss: "Does a single photon carry a complete image?",
+    response: "No. A photon can trigger a receptor response. Vision depends on signals across many receptors and processing by neural circuits.",
+    model: "1F88", term: ["peptide-bond", "Peptide bond"],
+  },
   wave: {
     objective: "Separate observed sliding from a proposed mechanism for bending.",
     before: "What happens when two strips can slide but must stay together?",
@@ -426,6 +437,21 @@ export const pathways = [
         response: "The dancers show relationships. Their timing belongs to the performance.",
       } },
       lesson("wave"),
+    ],
+  },
+  {
+    id: "sight", title: "From a field to an eye",
+    question: "How can the same kind of bond connect a dancer on a field with a spectator in the dark?",
+    synthesis: "Draw a short peptide backbone and give one lysine a side chain. Mark where retinal attaches and where it changes shape. Trace the signal to the spectator.",
+    lessons: [
+      { ...lesson("translation"), anchor: "sight-001", guide: {
+        ...guides.translation,
+        objective: "Connect the human chain on the field with the chemistry of translation.",
+        watch: "Choose two neighboring dancers and draw the peptide bond their connection represents.",
+        discuss: "Does a ribosome add retinal to the chain as an amino acid?",
+        response: "Retinal is a separate molecule. The ribosome builds the polypeptide that provides its binding site.",
+      } },
+      lesson("photon"),
     ],
   },
 ];

@@ -12,6 +12,7 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
   const film = screeningPages.find(entry => entry.slug === slug);
   if (!film) notFound();
   const [label, accent, background, width, fontSize] = ({
+    photon: ["Series finale", "#ffc371", "#06070c", 540, 90],
     wave: ["Axonemal dynein", "#65f3db", "#031b2b", 540, 88],
     force: ["Actin and myosin", "#ff9c9c", "#210f19", 540, 82],
     rotor: ["ATP synthase", "#ffce62", "#07152e", 540, 88],
@@ -46,7 +47,16 @@ export default async function FilmCard({ params }: { params: Promise<{ slug: str
       <div style={{ display: "flex", width: 580, height: 630, alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
         <div style={{ display: "flex", width: 960, height: 540, flexShrink: 0 }}>
           {/* The social renderer only accepts native SVG elements inside the artwork. */}
-          {film.study === "wave" ?
+          {film.study === "photon" ?
+            <svg width="960" height="540" viewBox="0 0 960 540">
+              <circle cx="480" cy="270" r="231" fill="#392b24" stroke="#405966" strokeWidth="9" />
+              {Array.from({length:348},(_,i) => <path key={i} transform={`rotate(${360*i/348} 480 270)`}
+                d={`M480 197Q${472+i%17} 130 480 ${54+i*29%35}`} fill="none"
+                stroke={["#ffc371","#765740","#d78a45","#8dc8cd"][i%4]} strokeWidth={1+i%3} />)}
+              <circle cx="480" cy="270" r="88" fill="#030408" />
+              <rect x="395" y="199" width="67" height="37" fill="#fff0d5" />
+            </svg> :
+          film.study === "wave" ?
             <svg width="960" height="540" viewBox="0 0 960 540">
               <path d="M68 270C235 -105 376 645 558 270S800 215 911 270" fill="none" stroke="#276079" strokeWidth="88" />
               <path d="M68 270C235 -105 376 645 558 270S800 215 911 270" fill="none" stroke="#e1f4ff" strokeWidth="58" />

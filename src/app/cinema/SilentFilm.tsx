@@ -4,6 +4,8 @@ import { FrameFilm } from "./FrameFilm";
 import { RotorFilm } from "./RotorFilm";
 import { ForceFilm } from "./ForceFilm";
 import { WaveFilm } from "./WaveFilm";
+import { FinalScore } from "./FinalScore";
+import { AudienceFilm } from "./AudienceFilm";
 import { MotorFilm } from "./MotorFilm";
 import { FadeFilm } from "./FadeFilm";
 import { SilenceFilm } from "./SilenceFilm";
@@ -85,7 +87,8 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
   return <>
     <small>{audio ? "Original" : "Silent"} · {duration} seconds · {study === "clock" ? "Illustrative curves" : "Illustrated camera study"}</small>
     <svg className={s.reel} viewBox="0 0 960 540" aria-hidden="true">
-      {study === "wave" ? <WaveFilm index={index} fraction={fraction} /> :
+      {study === "photon" ? <AudienceFilm index={index} fraction={fraction} /> :
+      study === "wave" ? <WaveFilm index={index} fraction={fraction} /> :
       study === "force" ? <ForceFilm index={index} fraction={fraction} /> :
       study === "rotor" ? <RotorFilm index={index} fraction={fraction} /> :
       study === "motor" ? <MotorFilm index={index} fraction={fraction} /> :
@@ -117,12 +120,14 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
         min="0" max={duration} step="0.1" value={time} onChange={e => seek(e.currentTarget.valueAsNumber)} />
       <span>{Math.floor(time)} / {duration} s</span>
     </div>
+    {study === "photon" && <FinalScore time={time} running={running} voice={Boolean(audio?.sound.voice)} />}
     {audio ? <>
       <ShotSound sound={audio.sound} line={audio.lines[index]} running={running} />
       {audio.sound.captions && <p data-caption="" aria-live={audio.sound.voice ? "off" : "polite"}>
         {audio.lines[index]}
       </p>}
     </> : <p aria-live="polite"><strong>Shot {index + 1}.</strong> {shot.text}</p>}
+    {study === "photon" && ended && !projection && <a href="#credits">Closing credits ↓</a>}
     {study === "silence" && !projection && <Decay fraction={time/duration} />}
     {projection?.paired && <div className={s.comparison}>
       <small>Signal &amp; Silence · Illustrative cAMP levels</small>
@@ -139,7 +144,7 @@ function Player({ shots, duration, study, projection, track, commentary, audio =
       <summary>Transcript and shot selection</summary>
       {shots.map(({seconds, text}, i) => <div key={seconds} className={s.cue}>
         <button type="button" aria-label={"Seek to " + seconds + " seconds"} onClick={() => seek(seconds)}>
-          0:{String(seconds).padStart(2, "0")}
+          {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
         </button>
         <p>{audio?.lines[i] ?? text}</p>
       </div>)}
